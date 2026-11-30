@@ -1,5 +1,13 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### ガイドラインの違反行為・OK/NG リストを AI 向けに機械可読化（2026-11-30）
+
+- `tools/build-ai-content-policy.mjs` を追加。`guideline.md`（正本）/ `guideline.en.md` の「違反行為（①〜⑤）」と「OK/NG リスト」（17 項目 × 7 列）から `data/ai_content_policy.json` を生成する。段階は表の語の先頭一致だけで決め、元の表記も残す。AI での扱いは `Levels[*].AI_Content`（NG は禁止、許可が必要は要許可）。ガイドライン本文は変更していない。
+- 理由: 下流の CreationsAI へ伝わっていたのは `AI_Optout` 系（誰の・どの画像を使ってよいか）だけで、内容面の禁止が機械可読な形で載っていなかった。宣言は権利軸の JSON と同じく `develop` を正典とし、`addon-ai-tag` は取り込みで追従する。
+- `tests/ai-content-policy.sync.test.js` が、再生成忘れ・注釈参照切れ・公開作品の列割り当てを検査する。npm scripts は `content-policy:plan` / `content-policy:write`。
+- 日英で段階が食い違うセルは厳しい側を採る（`OK` < `Tolerated` < 注釈のみ < `PermitRequired` < `NG`）。現状は 2 件で、うちよそ × その他は英語版の `※9`、ギャグなど軽い傷物表現 × 獣爾騎兵は日本語版の `黙認（※6）` を採用。ツールが実行のたびに表示する。
+- 下流への波及: このツールとテストは本リポジトリ固有（`guideline.md` と作品カタログに依存）。下流の除外リストへ対で追加するかは未対応。テストは `guideline.md` が無ければスキップするため、同期されても下流の `npm test` は落ちない。SW・`lib/`・`pages/` は変更なし（ロード性能への影響なし）。
+
 ### NumberTales の人間キャラクターを `PrimaryHuman` / `SemiPrimaryHuman` へ分離（2026-11-28）
 
 - 種族が人間（コアフォルダを持たない）の 4 レコードを新 DB へ移した。`Primary` の `0`・`00` → `db_PrimaryHuman.json`、`SemiPrimary` の `%`・`∞` → `db_SemiPrimaryHuman.json`。`000` は実体が `PortableHumanoid` のため `Primary` に残す。

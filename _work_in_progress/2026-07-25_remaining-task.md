@@ -369,6 +369,7 @@
 | ログ | 主題 | 関連タスク | 状態 |
 | --- | --- | --- | --- |
 | [2026-07-25_remaining-task.md](./2026-07-25_remaining-task.md) | **本ファイル**（残タスクの起点） | — | 🟢 現行 |
+| [2026-11-30_progress_ai-content-policy.md](./2026-11-30_progress_ai-content-policy.md) | ガイドラインの違反行為・OK/NG リストを AI 向けに機械可読化（`data/ai_content_policy.json`） | — | 🟡 実装・テスト完了。`addon-ai-tag` へのマージと下流の除外リスト判断が残り |
 | [2026-11-28_progress_numbertales-human-db-split.md](./2026-11-28_progress_numbertales-human-db-split.md) | NumberTales の人間キャラクター 4 人を `PrimaryHuman` / `SemiPrimaryHuman` へ分離 | — | 🟡 実装・テスト完了。仮置きラベルの確定・実機目視・`addon-ai-tag` と R2 / D1 の追従が残り |
 | [2026-11-19_progress_aihints-develop-db-prep.md](./2026-11-19_progress_aihints-develop-db-prep.md) | AIHints 拡張に合わせた `develop` 側の DB 整備（獣爾騎兵の形態辞書・ナンバーテールズ `0` の外見英訳修正・5 DB の整形。`main` で実施） | — | 🟡 `addon-ai-tag` 側で豹変系女子 `N` の AIHints 作り直し待ち・カミツの `beasted` 外見は User 入力待ち |
 | [2026-11-19_progress_appearance-image-audit.md](./2026-11-19_progress_appearance-image-audit.md) | 画像と外見・配色データの検査（`ColorPalette` / `AppearanceDetail` / `Laterality` の原画照合と修正。`sub3` で実施） | **T-20 / T-23** | ⚠️ 修正は反映済み・「要確認の候補」が残 |

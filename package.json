@@ -19,6 +19,8 @@
     "agents:plan": "node tools/build-agent-instructions.mjs",
     "agents:build": "node tools/build-agent-instructions.mjs --write",
     "agents:check": "node tools/build-agent-instructions.mjs --check",
+    "content-policy:plan": "node tools/build-ai-content-policy.mjs",
+    "content-policy:write": "node tools/build-ai-content-policy.mjs --write",
     "calendar:build": "node tools/build-calendar-ics.mjs",
     "deepl:build-glossary": "node tools/deepl/build-glossary-source.mjs && node tools/deepl/build-copilot-quickref.mjs",
     "deepl:build-glossary:only": "node tools/deepl/build-glossary-source.mjs",
