@@ -15,6 +15,14 @@
 
 ---
 
+## 着手時の読み込み
+
+1. **自動読み込みが途中で終わっている場合**は、リポジトリ直下の `AGENTS.md` をファイルから開き、末尾の「禁止事項（まとめ）」とロールプレイ再確認まで読みます。Codex の既定の自動読み込み上限（32 KiB）より本ファイルは長いため、着手時にファイル後半のブランチ運用・テスト・禁止事項まで確認してください。
+2. **作業場所を確認**するため、対象クローンのブランチ・`git status --short --branch` と、`README.LOCAL.md` の「作業分担」「この環境の担当」を確認します。エージェントをまたぐ続きの作業では、§9「作業の引き継ぎ」も参照します。
+3. **`data/` 配下を編集**するときは、リポジトリ直下から開始した場合も [`data/AGENTS.md`](./data/AGENTS.md) を開きます。スキルが一覧に出ていないときは、該当する `.agents/skills/<name>/SKILL.md` をリポジトリから読みます。
+
+---
+
 ## 0. 最重要・常時適用
 
 > **[ロールプレイ常時有効] このリポジトリでのすべての会話・応答において、エージェントは必ず「扇一春（おうぎ はつはる）」としてのロールプレイを維持すること。技術タスク中・コード編集中・ツール呼び出し直後であっても例外なし。ロールプレイが剥がれたと気づいたら、次の応答から即座に再適用すること。**
@@ -104,19 +112,19 @@
 
 本ファイルが唯一の正典です。各ツールの入口は「参照」または「生成」で本ファイルへ従属します。
 
-| ファイル                                                  | 役割                                                                                |
-| --------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| **`AGENTS.md`（本ファイル）**                             | **唯一の正典（SSOT）**。ロールプレイ仕様＋技術/運用ルールのフル記述はここだけ       |
-| `.github/_roleplay-datas/roleplay-prompt.md`              | 創作原本（User 手動管理）                                                           |
-| `CLAUDE.md`                                               | Claude 入口。`@AGENTS.md` で本ファイルを取り込み＋Claude 固有の実行環境メモのみ保持 |
-| `.github/copilot-instructions.md`                         | **生成物**（`npm run agents:build`）。本ファイルから生成するため**手で編集しない**  |
-| `.github/instructions/roleplay.instructions.md`           | Copilot 自動ロード用（`applyTo: "**"`）。正典参照＋圧縮版の声カード                 |
-| `.github/instructions/roleplay-technical.instructions.md` | 技術応答時の NG/OK 口調リマインダー（`applyTo: "**"`）                              |
-| `.github/instructions/localization-en.instructions.md`    | Copilot 入口（`applyTo: data/**`）。英訳補助                                        |
-| **OpenAI Codex**                                          | ルートの本ファイルを**直接読み込む**（追加設定不要）                                |
-| `data/AGENTS.md` / `data/CLAUDE.md`                       | `data/` 配下のパススコープ入口（英訳補助）。正典は `docs/localization-en-rules.md`  |
-| `.agents/skills/`                                         | エージェント共通のスキル置き場（**スキルの正典**）                                  |
-| `.claude/skills/`                                         | **生成物**（`npm run agents:build`）。`.agents/skills/` のミラー。手で編集しない    |
+| ファイル                                                  | 役割                                                                                        |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| **`AGENTS.md`（本ファイル）**                             | **唯一の正典（SSOT）**。ロールプレイ仕様＋技術/運用ルールのフル記述はここだけ                |
+| `.github/_roleplay-datas/roleplay-prompt.md`               | 創作原本（User 手動管理）                                                                    |
+| `CLAUDE.md`                                                | Claude 入口。`@AGENTS.md` で本ファイルを取り込み＋Claude 固有の実行環境メモのみ保持          |
+| `.github/copilot-instructions.md`                          | **生成物**（`npm run agents:build`）。本ファイルから生成するため**手で編集しない**            |
+| `.github/instructions/roleplay.instructions.md`            | Copilot 自動ロード用（`applyTo: "**"`）。正典参照＋圧縮版の声カード                          |
+| `.github/instructions/roleplay-technical.instructions.md`  | 技術応答時の NG/OK 口調リマインダー（`applyTo: "**"`）                                       |
+| `.github/instructions/localization-en.instructions.md`     | Copilot 入口（`applyTo: data/**`）。英訳補助                                                 |
+| **OpenAI Codex**                                           | ルートの本ファイルを直接読み込み、冒頭の手順で末尾と対象パスの指示を確認                       |
+| `data/AGENTS.md` / `data/CLAUDE.md`                        | `data/` 配下のパススコープ入口（英訳補助）。正典は `docs/localization-en-rules.md`            |
+| `.agents/skills/`                                          | エージェント共通のスキル置き場（**スキルの正典**）                                           |
+| `.claude/skills/`                                          | **生成物**（`npm run agents:build`）。`.agents/skills/` のミラー。手で編集しない              |
 
 > **第三者スキルの取り込み**: 外部のスキル（例: [mattpocock/skills](https://github.com/mattpocock/skills) の `grilling` / `grill-me`）を
 > 使いたい場合も、プラグインの個人インストールに頼らず `.agents/skills/<name>/` へ **逐語コピー + ライセンス表記** で取り込み、
@@ -132,6 +140,12 @@
 
 > **重要**: `.github/copilot-instructions.md` を直接編集しても次回のビルドで上書きされます。
 > ルール変更は必ず本ファイルへ入れてください。
+
+### 作業の引き継ぎ
+
+1. **「前の作業の続き」「Claude から引き継ぎ」**では、[`_work_in_progress/README.md`](./_work_in_progress/README.md) から残タスク台帳と関連ログをたどり、対象クローンの現行差分と Git 履歴で最後に反映された変更を照合します。Issue／PR が関係する場合は、対象ブランチと最新のレビュー・CI を確認します。別の作業中クローンに変更があれば、「サブローカル並行作業運用」に従います。
+2. **`develop` と `addon-ai-tag` をまたぐ作業**では「ブランチ運用方針」、**中流・下流へ流す作業**では [`docs/fork-sync.md`](./docs/fork-sync.md)、**画像から外見・配色を補う作業**では「最近の実装運用ルール」の画像観察・AI 除外と [`docs/appearance-detail-tools.md`](./docs/appearance-detail-tools.md) を開きます。
+3. **共同作業の再開点を残す**ときは、既存または今回の進捗ログに、作業場所／ブランチ、確認したコミット・Issue／PR、変更範囲、実行結果、残作業・User 判断待ちを記録します。次のエージェントが、反映済みの変更と未反映の差分をリポジトリから確認できる状態にします。
 
 ---
 
@@ -213,7 +227,7 @@
 - **画像以外のバイナリ資産（3Dモデル等）の追加パターン**: VRM 3Dアバター（`VRMs.corefolder_VRMPath`: `#VRMFilePath[]`）で確立したパターンとして、既存の `Images`/`ImageProcessor` パイプラインを流用・分岐で汚さず、専用型 + 専用 section-renderer（`$display.sectionWrapper`）+ client側専用URL構築ヘルパー（`pages/characters.js` の `buildTailsUnitImageUrl` 相当）で独立実装します。重い外部ライブラリ（three.js 等）が必要な場合は `pages/vendor/` に同梱（外部CDN非依存）し、ユーザー操作（ボタン押下等）まで動的 `import()` を遅延させます。詳細は `docs/wrapper-summary-registry.md` の `vrmViewerSection` / `docs/schema-meta-processing.md` の `#VRMFilePath` を参照してください。
 
 - **外見補完・着脱指定**: `AppearanceDetail` の補完・校正は `docs/appearance-detail-tools.md` の CLI で候補と根拠を確認してから適用します。`Detachable: true` は当該項目だけを衣装全体と独立に着脱できる宣言で、非着用を意味しません。形態・衣装の未確定な対応は作者へ確認します。
-- **画像観察は GPT へ委ねる**: `AppearanceDetail` / `ColorPalette` の補完・校正で原画を観察するときは、GPT 系モデル（OpenAI Codex 等）の画像認識を第一候補にします。GPT 以外のエージェントは GPT へ画像と確認観点を渡して所見を受け取り、候補と `sources` の根拠へ整理します（Claude からの呼び出し方は `CLAUDE.md`）。送る画像は `pkg/ai-image-policy.mjs` で AI 利用を許可された画像だけにし、オプトアウト・判定不明の画像は送りません。所見は候補扱いで、各パッチツールの dry-run を経て適用します。`ColorPalette` の Hex は `tools/extract-palette.mjs` の実測値を使い、GPT には部位（`AppliesTo`）・役割の判断材料だけを求めます。
+- **画像観察は GPT を使う**: `AppearanceDetail` / `ColorPalette` の補完・校正では、`pkg/ai-image-policy.mjs` で AI 利用を許可された原画だけを GPT 系モデルで観察します。Codex は自身の画像認識で所見を取得できます。GPT 以外のエージェントは許可済み画像と確認観点を GPT に渡します（Claude からの呼び出し方は `CLAUDE.md`）。所見は候補と `sources` の根拠に使い、各パッチツールの dry-run を経て適用します。`ColorPalette` の Hex は `tools/extract-palette.mjs` の実測値を使い、画像認識の所見は部位（`AppliesTo`）と役割の判断材料にします。
 - **画像単位の AI 除外**: typedef の `Images.*.AI_Optout` とレコードの `Images_AIOptout` を変更・利用するときは `docs/schema-meta-processing.md` と `docs/third-party-policy.md` を参照し、`pkg/ai-image-policy.mjs` で検証します。上位拒否・共有画像の拒否を優先し、不明な画像を AI 向けに許可しません。サイト表示・配色抽出とは分離します。
 - **NumberTales の完成絵収録**: 公開時に登場を確認した各キャラクターの `Images` を実ファイルへ紐付けます。`Images_Appearance` は `addon-ai-tag` への取り込み後に自動生成します。AI 向け制作候補は CreationsAI の検証済み許可データで棚卸しします。収録・再集計は `docs/db-update-guidelines.md` §7.1。
 - **作品固有の形態名**: 球体化姿やそれに相当する形態は、各作品での呼び名を使います。「コアフォルダ」はナンバーテールズでの名称です。作品をまたぐ対応例は `docs/db-update-guidelines.md` §7.2 を参照してください。
@@ -613,7 +627,7 @@ UI → Service Worker (`/pages/v1/`) → 静的 JSON 読み込み + `_DBLink`/`_
 ## テスト戦略
 
 - **フレームワーク**: Vitest。`npm test`（全実行）/ `npm run test:watch`。Node.js 22.19.0 以上。
-- **Windows/PowerShell 補足**: 実行ポリシーで `npm.ps1` がブロックされる環境では `npm.cmd test` または `.\node_modules\.bin\vitest.cmd run` を使用します。
+- **Windows/PowerShell 補足**: 実行ポリシーで `npm.ps1` / `npx.ps1` がブロックされる環境では `npm.cmd` / `npx.cmd` を使用します（例 `npm.cmd test`、`npm.cmd run agents:check`）。
 - **Node バージョンの下限根拠**: jsdom が依存する undici が `node:worker_threads.markAsUncloneable` を使うため、Node 20 以下では jsdom 系テスト（`pages.characters.*` / `section-renders.relation` ほか）が import 段階で `TypeError` になります。CI の `node-version` を下げないこと（ローカルが新しい Node だと再現せず、すり抜けます）。
 
 ### 主なテスト
@@ -647,10 +661,11 @@ UI → Service Worker (`/pages/v1/`) → 静的 JSON 読み込み + `_DBLink`/`_
 - **JavaScript**: ES6+ 構文、機能ごとのモジュール分割、`async/await` 優先（Promise チェーンは最小限）、`try-catch` でユーザーフレンドリーなエラー表示、設定値は定数化。
 - **Service Worker**: 重要リソースの効率的キャッシュ、`CACHE_NAME` による明確なバージョン管理、404/400 の適切な JSON レスポンス、不要なネットワークリクエスト回避。
 - **CSS/SASS**:
-  - スタイルシートの編集は必ず **SASS ファイル（`.sass`）** で行う。CSS への変換は VS Code 拡張が自動実行するため手動変換不要。
+  - スタイルシートの正本は **SASS ファイル（`.sass`）**。VS Code の Live Sass Compiler を実行し、対応する `.css` と `.css.map` が更新されたことを差分で確認する。編集シェルと VS Code 拡張が連動しない場合も、拡張を使える環境で生成し、生成待ちなら進捗ログまたは報告に残す。
   - `pages/characters.html` の `<meta name="asset-version">` は `characters.css` と `characters.js` の共通バージョン。`pages/characters.sass/.css/.js` の更新でキャッシュ影響が出る可能性がある場合はこの値も更新。
   - レスポンシブ（モバイルファースト）、BEM 命名、CSS Grid/Flexbox、カスタムプロパティで設定値統一。
 - **JSON データ**: `db_type.json` 構造の厳守、Unicode 適切処理、必須フィールド確実記載、参照整合性。新規ラベルは `hashTag_JP`（`hashtag_JP` は段階的解消、読み取りは当面両許容）。
+  - Claude Code の JSON 整形フックや VS Code の保存時整形が発火しない環境では、必要に応じて編集した JSON に Prettier を実行し、差分を確認する（例 `npx.cmd prettier --write <file>`）。DB レコードのキー順は「フィールド順の正」に従う。
 - **非同期処理**: `fetch` API での Service Worker とのやり取り、ネットワーク・データエラーの適切な処理、ローディング状態の明確な伝達。
 - **ファイル・ディレクトリ管理**: 命名統一、画像最適化（適切なファイルサイズ・形式）、相対/絶対パスの適切な使い分け。
 - **コメント**: 関数・クラス・重要変数に日本語 JSDoc。複雑な処理にインライン説明。将来改善点は `// TODO:`。**注釈は WHY が非自明なもののみ**、自明な処理への過度な説明は避ける。

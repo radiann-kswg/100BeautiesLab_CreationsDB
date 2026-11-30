@@ -19,14 +19,14 @@
 
 | 印 | 意味 |
 | --- | --- |
-| 🔴 | Claude 側ですぐ着手できる（判断待ちが無い） |
-| 🟡 | User の判断・入力を待っている（Claude 側の準備は完了） |
+| 🔴 | エージェントがすぐ着手できる（判断待ちが無い） |
+| 🟡 | User の判断・入力を待っている（準備は完了） |
 | 🔵 | 長期保留（着手判断そのものが保留、または外部要因待ち） |
 | ✅ | 完了（次の棚卸しで削除） |
 
 ---
 
-## A. 技術タスク（Claude 側で着手できる）
+## A. 技術タスク（エージェントが着手できる）
 
 ### T-01 ✅ Cloudflare Worker のデプロイ（`Works_OfficialLinks` の本番反映）— **完了**（2026-07-29 実測）
 
@@ -179,7 +179,7 @@
   `pages/characters.js`（`getWorkIndexAliasDefs` 他）/ `docs/schema-meta-processing.md` /
   キー順テスト（`/#Index\b/` は `#IndexAlt` にマッチしないため判定の明示的拡張が必要）
 
-## B. User の判断・入力を待っているもの（Claude 側の準備は完了）
+## B. User の判断・入力を待っているもの
 
 「滞留」は 2026-07-25 時点で当該ログが動いていない日数。**放置しても壊れないが、長いものは
 「進めるか畳むか」の判断が要る**ものです。
@@ -204,7 +204,7 @@
 - **関連ログ**: `2026-06-28_progress_conversationpattern-handoff.md`（単一）／滞留 15 日
 - **手順（2026-07-10 に変更・こちらが正）**:
   1. **User が先に `DialogueExamples[].value_JP` / `about_JP` を入力**
-  2. その `DialogueExamples` と既存フィールドのみを根拠に、Claude が 6 項目（`TalkingTone` / `TopicPreference` /
+  2. その `DialogueExamples` と既存フィールドのみを根拠に、エージェントが 6 項目（`TalkingTone` / `TopicPreference` /
      `TalkFrequency` / `PreferredTopics` / `AvoidedTopics` / `ConversationNotes`）を**仮入力**
   3. `DialogueExamples` 自体には手を加えない
 - **対象**: Num 92/94/95/98/99/2/10
@@ -234,7 +234,7 @@
     FL78 の現象・能力 3 件）＋ 第1〜7界の個別 Summary（世界観確定後）
   - `TransPolicy` / `Category` の仮判定に対する原作者確認
   - `trans_PlaceName.json` の Scope 空 4 件（登場作品確定後）
-- **Claude 側の残タスク**: Localization 層の enum 解決（`data/Localization/db_meta.json` の `$VarsDef` を
+- **エージェント側の残タスク**: Localization 層の enum 解決（`data/Localization/db_meta.json` の `$VarsDef` を
   `metaForLookup` へ合流）は、UI で enum ラベル表示が必要になった時点で対応
 
 ### T-25 🔵 Issue #13（モチーフ解説 / 接触反応フィールド）— Phase 1〜3 完了（2026-08-20）・**保留**（2026-11-19）
@@ -372,7 +372,8 @@
 | ログ | 主題 | 関連タスク | 状態 |
 | --- | --- | --- | --- |
 | [2026-07-25_remaining-task.md](./2026-07-25_remaining-task.md) | **本ファイル**（残タスクの起点） | — | 🟢 現行 |
-| [2026-11-30_progress_ai-content-policy.md](./2026-11-30_progress_ai-content-policy.md) | ガイドラインの違反行為・OK/NG リストを AI 向けに機械可読化（`data/ai_content_policy.json`） | — | 🟡 コミット・`addon-ai-tag` へのローカルマージまで完了。push と下流の除外リスト判断が残り |
+| [2026-11-30_progress_claude-codex-handoff.md](./2026-11-30_progress_claude-codex-handoff.md) | Claude の作業履歴と Codex への引き継ぎ | — | 正典・入口を更新。11/30 時点の関連する残件を記録 |
+| [2026-11-30_progress_ai-content-policy.md](./2026-11-30_progress_ai-content-policy.md) | ガイドラインの違反行為・OK/NG リストを AI 向けに機械可読化（`data/ai_content_policy.json`） | — | 🟡 両ブランチへ push・CreationsAI PR #8 取り込み・データセット生成まで確認。フォークの除外リスト判断は残り |
 | [2026-11-28_progress_numbertales-human-db-split.md](./2026-11-28_progress_numbertales-human-db-split.md) | NumberTales の人間キャラクター 4 人を `PrimaryHuman` / `SemiPrimaryHuman` へ分離 | — | 🟡 実装・テスト完了。仮置きラベルの確定・実機目視・`addon-ai-tag` と R2 / D1 の追従が残り |
 | [2026-11-19_progress_aihints-develop-db-prep.md](./2026-11-19_progress_aihints-develop-db-prep.md) | AIHints 拡張に合わせた `develop` 側の DB 整備（獣爾騎兵の形態辞書・ナンバーテールズ `0` の外見英訳修正・5 DB の整形。`main` で実施） | — | 🟡 `addon-ai-tag` 側で豹変系女子 `N` の AIHints 作り直し待ち・カミツの `beasted` 外見は User 入力待ち |
 | [2026-11-19_progress_appearance-image-audit.md](./2026-11-19_progress_appearance-image-audit.md) | 画像と外見・配色データの検査（`ColorPalette` / `AppearanceDetail` / `Laterality` の原画照合と修正。`sub3` で実施） | **T-20 / T-23** | ⚠️ 修正は反映済み・「要確認の候補」が残 |

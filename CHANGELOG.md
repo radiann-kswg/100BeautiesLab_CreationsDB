@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### エージェント指示の SSOT を Codex でも末尾まで読める形に整備（2026-11-30）
+
+- `AGENTS.md` 冒頭に「着手時の読み込み」を追加。本ファイルは Codex の既定の自動読み込み上限（32 KiB）を超えるため、末尾の禁止事項まで読み直す手順・作業分担の確認・`data/AGENTS.md` とスキルの開き方を先頭 32 KiB 内に置いた。§9 に「作業の引き継ぎ」（進捗台帳 → Git → Issue／PR・CI の照合順と再開点の残し方）を追加。
+- 画像観察の節を「GPT を使う」へ改め、Codex は自身の画像認識で所見を取れることを明記。Prettier・Live Sass Compiler・`npm.cmd` / `npx.cmd` の読み替えを Claude 固有メモから正典へ移した。
+- `CLAUDE.md` から `@SOUL.md` の重複 import と、正典と重複していた手順を外した（`SOUL.md` は正典の人格本文と一致を確認済み）。`.github/copilot-instructions.md` は `npm run agents:build` で再生成。
+- 下流への波及: `docs/implementation-playbook.md` の指示書更新先を「生成済み Copilot 指示」から「正典 + `agents:build`」へ変更（3 箇所）と SASS 確認の 1 行。コード・スキーマ・SW の変更はなし。経緯は `_work_in_progress/2026-11-30_progress_claude-codex-handoff.md`。
+
 ### ガイドラインの違反行為・OK/NG リストを AI 向けに機械可読化（2026-11-30）
 
 - `tools/build-ai-content-policy.mjs` を追加。`guideline.md`（正本）/ `guideline.en.md` の「違反行為（①〜⑤）」と「OK/NG リスト」（17 項目 × 7 列）から `data/ai_content_policy.json` を生成する。段階は表の語の先頭一致だけで決め、元の表記も残す。AI での扱いは `Levels[*].AI_Content`（NG は禁止、許可が必要は要許可）。ガイドライン本文は変更していない。
