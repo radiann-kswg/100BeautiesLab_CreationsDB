@@ -1,6 +1,6 @@
 # 2026-11-30 ガイドラインの違反行為・OK/NG リストを AI 向けに機械可読化
 
-作業環境: `main`（本体ローカル）/ ブランチ `develop`。下流は CreationsAI の作業ツリー（ブランチ `claude/goofy-mendeleev-fe07c5`）。どちらもコミットは未実施。
+作業環境: `main`（本体ローカル）/ ブランチ `develop`。下流は CreationsAI の作業ツリー（ブランチ `claude/goofy-mendeleev-fe07c5`）。コミット済み（CreationsDB `00e49eac` / CreationsAI `83dfff7`）。`addon-ai-tag` へはローカルでマージ済みで、どのブランチも push は未実施。
 
 ## 目的
 
@@ -36,11 +36,13 @@
 - CreationsDB: `npm test` 87 ファイル 1,543 件すべて成功。生成物の 1 セルを書き換えると同期検査が落ちることを確認。
 - CreationsAI: `node --test lib/policy.test.js` 27 件成功（うち新規 2 件）。
 - 通し: `addon-ai-tag@70c4159b` の `data/` `pkg/`（画像抜き）へ今回の宣言を足した作業コピーに対して `build-dataset.js` と `validate-dataset.js` を実行し成功。`policy.json` の作品別件数の合計が宣言と一致（NG 31 / 要許可 20 / 注釈のみ 9）。
-- 未実施: `addon-ai-tag` へのマージ、CreationsAI の submodule 更新と `ai-dataset/` の再生成（CI が行う）、R2 への反映。
+- `addon-ai-tag` へのマージ後、同ブランチで `npm test` 104 ファイル 1,889 件成功（1 件は既存のスキップ）。`CHANGELOG.md` と `docs/third-party-policy.md` は双方の追記を残して競合を解消した。
+- 未実施: 各ブランチの push、CreationsAI の submodule 更新と `ai-dataset/` の再生成（CI が行う）、R2 への反映。
 
 ## 未完了タスク
 
-- [ ] `develop` → `addon-ai-tag` のマージ（宣言が下流へ届くのはこの後）。
+- [x] `develop` → `addon-ai-tag` のマージ（ローカル。2026-11-30）。
+- [ ] `develop` / `addon-ai-tag` の push と、CreationsAI の作業ブランチの取り込み（宣言が下流へ届くのはこの後）。
 - [ ] 下流 2 リポジトリ（JsonCharacterDB-Framework / RadianNs_SecondaryWorksDB）の除外リストへ、ツールとテストを対で追加するかの判断。テストは `guideline.md` が無ければスキップするので、未対応でも下流の `npm test` は落ちない。
 - [ ] ガイドライン本文の 2 セルの差異をどちらへ揃えるか（User 判断・本文は User 管理）。揃えるまでは厳しい側が宣言に載る。
 
