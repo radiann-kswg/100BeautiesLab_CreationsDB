@@ -2,7 +2,8 @@
  * 物語年代（`StoryEra`）と年齢（`Age`）の実データ不変条件
  *
  * 1. **創世紀元年との一貫性**: `FromEra` / `ToEra` / `InEra` の各点（`$Def_StoryEra`）で、
- *    `EraGen` の元年（`data/db_meta.json` の `General.StoryEraEpochs` に `YearInEra: 1` の点として宣言）と
+ *    `EraGen` の元年（`data/db_meta.json` の `General.StoryEraEpochs` に `YearInEra: 1` の点として宣言。
+ *    作品別 `data/Works_<作品>/DataBases/db_meta.json` の `General.StoryEraEpochs` があれば、その作品だけ EraGen 単位で上書き）と
  *    `YearInEra` の相対年数が、同じ配列に置かれた `byRealYear` と合うこと。
  *    - `YearInEra >= 1` … byRealYear = 元年 + YearInEra - 1
  *    - `YearInEra <= -1` … 元前（0 年は無い。-1 = 元年の前年）… byRealYear = 元年 + YearInEra
@@ -15,6 +16,9 @@
  *      年代に連動しないとみなして除外する。
  *    - 参照先は `Age` が数値で `ConceptAge` / `AnivDay` を持たないレコードを対象にする（`BirthDay` は enrich で
  *      参照元から穴埋めされ得るため、参照先側には要求しない）。
+ *
+ * どちらも宣言されたデータに対する整合だけを見る（データ非依存）。`StoryEra` や実年齢キャラクターを持たない
+ * 中流・下流リポジトリでは照合対象が 0 件になり、そのまま通る。
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -30,10 +34,9 @@ const toPoints = (v) => (Array.isArray(v) ? v : Array.isArray(v?.value) ? v.valu
 /** 元年と YearInEra から byRealYear を求める（0 年は無い: 1 = 元年, -1 = 元前1年） */
 const realYearOf = (epoch, yearInEra) => epoch + (yearInEra > 0 ? yearInEra - 1 : yearInEra);
 
-/** `General.StoryEraEpochs` → { [EraGen]: 元年の byRealYear } */
-function loadEpochs() {
-	const epochs = {};
-	for (const p of toPoints(readJson('data/db_meta.json')?.General?.StoryEraEpochs)) {
+/** `General.StoryEraEpochs` の点を { [EraGen]: 元年の byRealYear } へ重ねる */
+function addEpochs(meta, epochs) {
+	for (const p of toPoints(meta?.General?.StoryEraEpochs)) {
 		if (isNum(p?.EraGen) && p?.YearInEra === 1 && isNum(p?.byRealYear)) epochs[p.EraGen] = p.byRealYear;
 	}
 	return epochs;
@@ -53,17 +56,15 @@ const workDirs = readdirSync(path.resolve(repoRoot, 'data')).filter((d) => d.sta
 const metaPath = (wk) => `data/${wk}/DataBases/db_meta.json`;
 
 describe('StoryEra: 創世紀元年（General.StoryEraEpochs）との整合', () => {
-	const epochs = loadEpochs();
-
-	it('元年が宣言されている', () => {
-		expect(Object.keys(epochs).length).toBeGreaterThan(0);
-	});
+	const globalEpochs = addEpochs(readJson('data/db_meta.json'), {});
 
 	it('全 StoryEra 点で YearInEra と byRealYear の相対年数が元年に合う', () => {
 		const problems = [];
 		for (const wk of workDirs) {
 			if (!existsSync(path.resolve(repoRoot, metaPath(wk)))) continue;
-			for (const [trail, storyEra] of collectStoryEras(readJson(metaPath(wk)), wk, [])) {
+			const workMeta = readJson(metaPath(wk));
+			const epochs = addEpochs(workMeta, { ...globalEpochs });
+			for (const [trail, storyEra] of collectStoryEras(workMeta, wk, [])) {
 				for (const role of ['FromEra', 'ToEra', 'InEra']) {
 					const pts = toPoints(storyEra[role]);
 					if (!pts.length) continue;
@@ -161,6 +162,7 @@ const labelOf = (record) => String(record?.Name_JP ?? record?.Num ?? '').split('
 describe('Age: StoryEra.InEra.byRealYear から割り出した誕生年が enrich 付き DBLink の両端で一致する', () => {
 	const works = loadWorks();
 	const problems = [];
+	let linked = 0;
 	let compared = 0;
 
 	for (const [workId, work] of Object.entries(works)) {
@@ -175,6 +177,7 @@ describe('Age: StoryEra.InEra.byRealYear から割り出した誕生年が enric
 					const entries = Array.isArray(record[field]) ? record[field] : record[field] ? [record[field]] : [];
 					for (const entry of entries) {
 						if (!entry || typeof entry !== 'object') continue;
+						linked++;
 						const targetWorkId = entry._Work ?? workId;
 						const targetDb = entry._DB ?? db;
 						const targetWork = works[targetWorkId];
@@ -198,7 +201,8 @@ describe('Age: StoryEra.InEra.byRealYear から割り出した誕生年が enric
 		}
 	}
 
-	it('照合できる組が少なくとも 1 つある（0 件ならこのテストの前提が崩れている）', () => {
+	// 実年齢キャラクターが enrich 付き DBLink を 1 本も持たないリポジトリ（中流・下流）では照合対象が無いので飛ばす
+	it.skipIf(linked === 0)('DBLink を持つ実年齢キャラクターがいれば、照合できる組が少なくとも 1 つある（0 件なら前提が崩れている）', () => {
 		expect(compared).toBeGreaterThan(0);
 	});
 
