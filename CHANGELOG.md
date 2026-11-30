@@ -6,6 +6,7 @@
 - 理由: 下流の CreationsAI へ伝わっていたのは `AI_Optout` 系（誰の・どの画像を使ってよいか）だけで、内容面の禁止が機械可読な形で載っていなかった。宣言は権利軸の JSON と同じく `develop` を正典とし、`addon-ai-tag` は取り込みで追従する。
 - `tests/ai-content-policy.sync.test.js` が、再生成忘れ・注釈参照切れ・公開作品の列割り当てを検査する。npm scripts は `content-policy:plan` / `content-policy:write`。
 - 日英で段階が食い違うセルは厳しい側を採る（`OK` < `Tolerated` < 注釈のみ < `PermitRequired` < `NG`）。現状は 2 件で、うちよそ × その他は英語版の `※9`、ギャグなど軽い傷物表現 × 獣爾騎兵は日本語版の `黙認（※6）` を採用。ツールが実行のたびに表示する。
+- 同日、User の依頼でガイドライン本文の 2 セルも厳しい側へそろえた（`guideline.md` のうちよそ × その他を `※9`、`guideline.en.md` のギャグなど軽い傷物表現 × 獣爾騎兵を `Tacit Accepts (※6)`）。更新日を 2026.11.30 に改めた。宣言の段階は変わらず、日英差異は 0 件。
 - 下流への波及: このツールとテストは本リポジトリ固有（`guideline.md` と作品カタログに依存）。下流の除外リストへ対で追加するかは未対応。テストは `guideline.md` が無ければスキップするため、同期されても下流の `npm test` は落ちない。SW・`lib/`・`pages/` は変更なし（ロード性能への影響なし）。
 
 ### AIHints の参照画像 URL が古くなったらテストで検出する（addon-ai-tag、2026-11-28）

@@ -1,4 +1,4 @@
-(更新日/Updated on 2026.9.11)
+(更新日/Updated on 2026.11.30)
 
 > This file is the canonical English version of the creation guidelines for 100BeautiesLab. (百花繚乱研究所). For the Japanese version (source of truth), see [guideline.md](./guideline.md).
 
@@ -64,7 +64,7 @@ http://creativecommons.org/licenses/by-nc/4.0/
 | TS (State/Shape Change)    | OK (Welcome!)                          | OK (Welcome!)                      | OK (Welcome!)      | OK                             | OK                   | OK (Welcome! ※11) | OK (※9)                                                                             |
 | Transform                  | Tacit Accepts                          | OK                                 | OK                 | OK                             | OK                   | OK                | ※9                                                                                  |
 | Sexual Expressions         | Required Permit                        | PROHIBITED (※5)                    | Tacit Accepts (※6) | Tacit Accepts (≦R15)           | Tacit Accepts (≦R15) | PROHIBITED        | ※9                                                                                  |
-| Damaging in Cartoon        | OK                                     | OK                                 | OK                 | Tacit Accepts                  | Tacit Accepts        | Tacit Accepts     | ※9                                                                                  |
+| Damaging in Cartoon        | OK                                     | OK                                 | Tacit Accepts (※6) | Tacit Accepts                  | Tacit Accepts        | Tacit Accepts     | ※9                                                                                  |
 | Heavy Damaging             | Required Permit                        | Tacit Accepts                      | Tacit Accepts (※6) | PROHIBITED                     | Tacit Accepts (※7)   | Required Permit   | Required Permit (※9)                                                                |
 | Violence                   | PROHIBITED                             | PROHIBITED                         | Tacit Accepts (※6) | Required Permit                | Tacit Accepts (※7)   | PROHIBITED        | Required Permit (※9)                                                                |
 | Excretion                  | Required Permit                        | PROHIBITED (※5)                    | Tacit Accepts (※6) | PROHIBITED                     | PROHIBITED           | PROHIBITED        | PROHIBITED (※9)                                                                     |
