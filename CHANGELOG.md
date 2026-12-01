@@ -1,5 +1,11 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### `docs/implementation-playbook.md` の `AGENTS.md` 参照から節番号のアンカーを外す（2026-12-01）
+
+- §3.1 の「`AGENTS.md` §9」へのリンク（`#9-入口ファイルとの関係ssot-構成`）を、アンカー無しの `AGENTS.md` へのリンク＋「指示書（正典）を更新する手順」という文言に変えた。
+- 理由: 指示書の更新手順の節は、本リポジトリが §9、中流 JsonCharacterDB-Framework が §2、下流 RadianNs_SecondaryWorksDB が §3 と番号も見出しも違い、同期した先でリンクが切れていた（下流 PR のレビューで判明。`tests/docs.links.test.js` はアンカーを検査しない）。
+- 下流への波及: docs 1 行のみ。コード・スキーマ・SW の変更なし。
+
 ### `tests/data.story-era.test.js` をデータ非依存にし、作品別の創作暦宣言を許可（2026-12-01、JsonCharacterDB-Framework#12）
 
 - 作品別 `db_meta.json` の `General.StoryEraEpochs` で、その作品の元年をグローバル宣言から `EraGen` 単位で上書きできるようにした（`docs/schema-meta-processing.md` §4.4）。UI / SW / `lib/` は元年を読まないため変更なし。
