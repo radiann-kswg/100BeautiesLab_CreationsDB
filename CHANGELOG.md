@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 下流リポジトリのロールプレイプロンプトの写しを正本へ合わせるツールを追加（2026-12-02）
+
+- `tools/sync-roleplay-consumers.mjs` と対応表 `tools/roleplay-consumers.json` を追加。各リポジトリの `SOUL.md` などの写しを、キャラクター設定の部分だけ正本へ合わせる（`character-block` / `sections` / `full` / `notify` の 4 方式）。既定は差分の一覧だけで、`--write` で書き込む。ブランチ作成・コミット・PR は行わない。
+- 理由: 写しはすべて手で同期しており、2026-12-02 時点で 13 リポジトリ中 10 リポジトリの写しが正本より古かった。2026-11-28 の `DB_PrimaryHuman` 分離で `DB_Primary/roleplay-prompt-0.md` が無くなったことにも、写し側は追従できていなかった。
+- `tests/sync-roleplay-consumers.test.js` が変換の純関数と対応表の正本パスの実在を検査する。手順は `docs/roleplay-prompt-generation.md`「下流リポジトリの写しの同期」。
+- 下流への波及: このツール・対応表・テストは本リポジトリ固有（下流リポジトリ名と `data/` の正本パスに依存）。JsonCharacterDB-Framework の除外リストへ**3 ファイルを対で**追加する必要がある（未対応）。テストは対応表の正本パスが無いと落ちるため、除外せずに同期すると下流の `npm test` が失敗する。SW・`lib/`・`pages/`・スキーマの変更なし。
+
 ### Cloudflare 同期の D1 投入に一時エラーのリトライを追加（2026-12-02）
 
 - `pkg/cloudflare/scripts/migrate-common.mjs` の `createD1Runner().d1Execute()` が、`wrangler d1 execute` の失敗時に最大 2 回（5 秒・10 秒待ち）同じ SQL を再実行するようにした。R2 アップロードで使っていた `sleepSync()` を共通モジュールへ移して共用する。
