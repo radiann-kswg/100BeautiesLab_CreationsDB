@@ -1,5 +1,10 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### ロールプレイプロンプトの写しの対応表から Tarot の SOUL.md を外す（2026-12-03）
+
+- `tools/roleplay-consumers.json` から Tarot-byFateLineDealer の `SOUL.md` を外した。理由: 2026-12-02 の Tarot 側の更新（f878bca）で `SOUL.md` が `roleplay.instructions.md` を指すだけの案内になり、キャラクター設定ブロックを持たなくなった。対応表に残っていると同期ツールが毎回エラー（写しにキャラクター設定ブロックがありません）を出す。錦野舞の写しは引き続き `roleplay.instructions.md` を `character-block` で同期する。
+- 下流への波及: 本リポジトリ固有の対応表のみ。
+
 ### ロールプレイプロンプトの写しの対応表に零零以外の写しを追加し、浅いクローンの「要確認」誤判定を直す（2026-12-02）
 
 - `tools/roleplay-consumers.json` に、対応表から漏れていた写しを追加した。Tarot-byFateLineDealer の `SOUL.md`（錦野舞。2026-11-30 に `roleplay.instructions.md` と同じ内容で追加されていた）は `character-block` で同期する。GeneratorsAI の `SOUL.md`（57(イズナ)の要約）と、Copilot 自動ロード用の圧縮版（GeneratorsAI の 57、NumberTales-GeneratorsAI のトレッド、CreationsAI・ShauErRider-HTML_CSS・CharacterVRMs の扇一春）は書き換えず `notify` で「要確認」だけ出す。各リポジトリの写しが参照する正本のパスは、すべて develop に実在することを確かめた。

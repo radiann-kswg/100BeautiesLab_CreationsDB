@@ -200,8 +200,7 @@
           "path": "roleplay.instructions.md",
           "source": "fli-79",
           "mode": "character-block"
-        },
-        { "path": "SOUL.md", "source": "fli-79", "mode": "character-block" }
+        }
       ]
     },
     {
