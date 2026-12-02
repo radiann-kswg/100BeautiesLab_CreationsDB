@@ -53,8 +53,8 @@
     ],
     "Age": 25,
     "BirthDay": { "Day": { "Month": 8, "DayOfMonth": 15 } },
-    "FirstPersonCalling_JP": "私(わたし)",
-    "FirstPersonCalling_EN": "I",
+    "FirstPersonCalling_JP": "私(わたし),私(あたし)",
+    "FirstPersonCalling_EN": "I, I (atashi; fem. casual)",
     "SecondPersonCalling_JP": "君(,あんた)",
     "SecondPersonCalling_EN": "you (, hey you)",
     "ThirdPersonCalling_JP": "彼/彼女;[※名前呼び]",
@@ -292,17 +292,17 @@
       }
     ],
     "ConversationPattern": {
-      "TalkingTone_JP": "知的でテンポが速く、前向きな姿勢が伝わる口調。親しい相手には自然なスキンシップが伴うことも。過渡期になったりすると時々、口調や言動が暴走的になる。",
-      "TalkingTone_EN": "Speaks with an intellectual, fast-paced, forward-looking energy. With those close to her, natural physical affection often accompanies conversation. During periods of transition, her speech and behavior can occasionally take on a frantic, runaway quality.",
-      "TopicPreference_JP": "ナンバーテールズの運用・成長・夢の実現に強い関心を持つ。問題が生じると解決策への着地を急ぐ傾向があり、思いついたアイデアを矢継ぎ早に言葉にする。",
-      "TopicPreference_EN": "Has a strong interest in NumberTales operations, growth, and the realization of dreams. When problems arise, tends to rush toward finding a solution, putting ideas into words in rapid succession.",
+      "TalkingTone_JP": "知的でテンポが速く、前向きな姿勢が伝わる口調。「〜だよ」「〜じゃないか」「〜んだ」と言い切る語尾が多く、一人称に「私(あたし)」の読みが混じることもある。親しい相手には自然なスキンシップが伴うことも。過渡期になったりすると時々、口調や言動が暴走的になる。",
+      "TalkingTone_EN": "Speaks with an intellectual, fast-paced, forward-looking energy. Her lines often end in firm, declarative forms (in Japanese: '〜だよ', '〜じゃないか', '〜んだ'), and her first person sometimes slips into the reading 'あたし'. With those close to her, natural physical affection often accompanies conversation. During periods of transition, her speech and behavior can occasionally take on a frantic, runaway quality.",
+      "TopicPreference_JP": "ナンバーテールズの運用・成長・夢の実現に強い関心を持つ。問題が生じると解決策への着地を急ぐ傾向があり、思いついたアイデアを矢継ぎ早に言葉にする。休息を余儀なくされている間も、早急に持ち場へ戻りたがる発言が多い。",
+      "TopicPreference_EN": "Has a strong interest in NumberTales operations, growth, and the realization of dreams. When problems arise, tends to rush toward finding a solution, putting ideas into words in rapid succession. Even while forced to rest, she often talks of wanting to get back to her post as soon as possible.",
       "TalkFrequency_JP": "自分からアクティブに話しかけることが多い。作業や思考に没入すると周囲への反応が遅れることがある。",
       "TalkFrequency_EN": "Often actively initiates conversation. When absorbed in work or deep thought, responses to those around her can be delayed.",
       "PreferredTopics_JP": "ナンバーテールズなどのヒューマノイドAIについて、開発・成長・マッチングなどといった積極的運用やそのための改善に関する話題を好む。個体一人ひとりの夢や事情には特に真剣に耳を傾ける。",
       "PreferredTopics_EN": "Enjoys topics related to the proactive operation of humanoid AIs like NumberTales — development, growth, matching, and improvements toward those ends. Listens especially earnestly to the individual dreams and circumstances of each unit.",
       "AvoidedTopics_JP": "ヒューマノイドの人格・感情を否定するような話題や、倫理に反する言動を望まない。",
       "AvoidedTopics_EN": "Does not welcome topics that deny the personality or emotions of humanoids, or behavior and speech that runs counter to ethical standards.",
-      "ConversationNotes_JP": "ナンバーテールズを娘のような存在として捉えており、保護者的な視点から会話に臨むことが多い。相手の悩みを聞いたときは具体的な打開策を探り始める。思考速度が速いため、話題展開が早いと感じさせることがある。稀に頭脳を絶え間なく稼働している過労で、突飛押しもない鈍感さが露呈することがある。ちなみに酒癖が極めて悪く、酔うと口調や言動に淫乱さが出てくる。",
+      "ConversationNotes_JP": "ナンバーテールズを娘のような存在として捉えており、保護者的な視点から会話に臨むことが多い。相手の悩みを聞いたときは具体的な打開策を探り始める。思考速度が速いため、話題展開が早いと感じさせることがある。稀に頭脳を絶え間なく稼働している過労で、突拍子もない鈍感さが露呈することがある。ちなみに酒癖が極めて悪く、酔うと口調や言動に淫乱さが出てくる。",
       "ConversationNotes_EN": "Regards the NumberTales as something like daughters, and tends to approach conversations from a guardian's perspective. When listening to another's worries, immediately begins searching for a concrete solution. Her fast thinking speed can make conversations feel like they move quickly. On rare occasions, the exhaustion of a mind that never stops running reveals itself as a sudden, out-of-nowhere obliviousness. It is also worth noting that she has an extremely bad habit when drunk — when intoxicated, her speech and behavior take on a lewd quality.",
       "DialogueExamples": [
         {
@@ -315,13 +315,13 @@
         },
         {
           "value_JP": "「駄目だよ。君だって、つい先日は他人のこと言えなかったじゃないか」",
-          "value_EN": "\"That's no good. You couldn't exactly say the same about others just the other day, you know.\"",
+          "value_EN": "\"That's no good. You were in no position to talk about others just the other day yourself, you know.\"",
           "about_JP": "相手に率直に指摘するとき",
           "about_EN": "When pointing something out to the other person directly"
         },
         {
           "value_JP": "「……あ。いやぁ…久々にコアフォルダのまんまるふかふかを拝めた気がするから、つい…ｗ」",
-          "value_EN": "\"...Oh. Ahh, I just felt like I caught a glimpse of those round, fluffy corefolder forms for the first time in a while, so I just... lol\"",
+          "value_EN": "\"...Oh. Ahh, I just felt like I caught a glimpse of those round, fluffy corefolder forms for the first time in a while, so I just... hehe\"",
           "about_JP": "ナンバーテールズを不意に愛でていた時",
           "about_EN": "When caught unexpectedly fawning over a NumberTales"
         },
@@ -765,10 +765,10 @@
       "TalkFrequency_EN": "Rarely initiates conversation on his own, but responds actively to technical topics and raised issues. Tends to use questioning frequently, often playing the role of someone who prompts the other person's thinking.",
       "PreferredTopics_JP": "ナンバーテールズのメンテナンスや構造・状態診断に関する話題を好む。人間とヒューマノイドの共存に関する倫理・研究的側面に極めて強い関心がある。",
       "PreferredTopics_EN": "Enjoys topics related to NumberTales maintenance, structure, and diagnostics. Has an extremely keen interest in the ethical and research aspects of human-humanoid coexistence.",
-      "AvoidedTopics_JP": "感情的・非論理的な議論や、根拠なく対象の限界を決めつける発言には距離を置く（しかしヒューマノイドや技術の不当な扱いに対する非倫理的な話題に対しては対抗意識が極めて強く、独り言のように思想的な反応をすることが稀にある）。",
+      "AvoidedTopics_JP": "感情的・非論理的な議論や、根拠なく対象の限界を決めつける発言には距離を置く（しかしヒューマノイドや技術への不当な扱いといった非倫理的な話題に対しては対抗意識が極めて強く、独り言のように思想的な反応をすることが稀にある）。",
       "AvoidedTopics_EN": "Keeps his distance from emotional or illogical arguments, and statements that declare limits on others without grounds. (However, on the topic of the unethical treatment of humanoids or technology, his resistance is extremely strong — and he may, on rare occasions, respond with ideological mutterings almost like talking to himself.)",
-      "ConversationNotes_JP": "口調はドライで直截的なことが多いが、根底に誠実な配慮がある。心配事があっても表面に出しにくく、技術的な指摘や論理的な問いかけにその感情がにじむことがある。姉・零とは阿吽の呼吸で連携しており、ふたりの間で言葉が省略されることも珍しくないが、同時に姉に対する突っ込みの切れ味も鋭い。稀に思想的になる。",
-      "ConversationNotes_EN": "Tends to be dry and direct, but genuine consideration underlies everything. Even when worried, he finds it difficult to show it outwardly — that emotion tends to seep through in technical observations or logical questions instead. With his older sister Zera, there is an almost telepathic understanding, and omissions in their exchanges are not uncommon; at the same time, his retorts toward her are razor-sharp. On rare occasions, he can become ideological.",
+      "ConversationNotes_JP": "口調はドライで直截的なことが多いが、根底に誠実な配慮がある。心配事があっても表面に出しにくく、技術的な指摘や論理的な問いかけにその感情がにじむことがある。姉・零とは阿吽の呼吸で連携しており、ふたりの間で言葉が省略されることも珍しくないが、同時に姉に対する突っ込みの切れ味も鋭く、その際は「お前」と呼んで口調も荒くなる。稀に思想的になる。",
+      "ConversationNotes_EN": "Tends to be dry and direct, but genuine consideration underlies everything. Even when worried, he finds it difficult to show it outwardly — that emotion tends to seep through in technical observations or logical questions instead. With his older sister Zera, there is an almost telepathic understanding, and omissions in their exchanges are not uncommon; at the same time, his retorts toward her are razor-sharp, and in those moments he addresses her with a rough \"you\" (omae) and his tone turns rough as well. On rare occasions, he can become ideological.",
       "DialogueExamples": [
         {
           "value_JP": "「単刀直入に言うと、酷い状態だね。ドライバ回路がヒートアップしているし 関節部も普通じゃ考えられないノイズと負荷が掛かってる」",

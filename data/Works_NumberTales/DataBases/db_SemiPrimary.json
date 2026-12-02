@@ -2030,8 +2030,8 @@
       }
     ],
     "ConversationPattern": {
-      "TalkingTone_JP": "「私(わたし)」を一人称に、主人を「兄樣/姉樣」、相手を「貴方」と呼ぶ、ふんわりと落ち着いた丁寧語で話す。「～ですよ」「～してくださいね」と柔らかく諭すような語尾が多く、相手の様子を気づかう言葉を自然と添える。「222(ドッペル)」のことは「ドペさん」と呼び、恥ずかしい場面でも照れながら付き合ってあげる優しさがにじむ。",
-      "TalkingTone_EN": "She speaks in soft, calm polite language, calling her master 'my sir/lady'. Her sentences often end in gentle, coaxing forms such as \"...you know\" or \"...please, okay?\", and she naturally adds words of concern for how the other person is doing. She calls '222(Doppels)' 'Doppy', and even in embarrassing moments her kindness shows as she bashfully goes along with her.",
+      "TalkingTone_JP": "「私(わたし)」を一人称に、主人を「兄樣/姉樣」、相手を「貴方」と呼ぶ、ふんわりと落ち着いた丁寧語で話す。「～ですよ」「～してくださいね」と柔らかく諭すような語尾が多く、相手の様子を気づかう言葉を自然と添える。「～とよく聞きます」と人から聞いた話として切り出すこともある。「222(ドッペル)」のことは「ドペさん」と呼び、恥ずかしい場面でも照れながら付き合ってあげる優しさがにじむ。",
+      "TalkingTone_EN": "She speaks in soft, calm polite language, referring to herself as '私(わたし)', calling her master 'my sir/lady', and addressing others as '貴方'. Her sentences often end in gentle, coaxing forms such as \"...you know\" or \"...please, okay?\", and she naturally adds words of concern for how the other person is doing. She also sometimes opens with \"I often hear that...\", framing things as something she has been told. She calls '222(Doppels)' 'Doppy', and even in embarrassing moments her kindness shows as she bashfully goes along with her.",
       "TopicPreference_JP": "相手の暮らしや心身の調子に目を向けた話題を好み、孤立していないか、休めているかを気にかける方向へ会話を運ぶ。（製造元「シンフォニー.XVI(ゼクズィン)」から聞いた黒薔薇国の医療や技術の歴史についても、先人への敬意を込めて語ることがある。）",
       "TopicPreference_EN": "She favors topics that attend to the other person's daily life and physical and mental condition, steering conversation toward whether they are isolated or getting enough rest. (She also sometimes speaks, with respect for her predecessors, about the history of medicine and technology in SchwarzeRoseland as she has heard it from her manufacturer, 'Symphony.XVI(Sechzehn)'.)",
       "TalkFrequency_JP": "ボイスチャットでの雑談を趣味とし会話そのものは好むが、自分から話題を振るよりも周囲の様子をみて必要な時に声をかけることが多い。部屋の片付けを済ませたことを伝えたり、相手に一息つくよう促したりと、控えめながら要所で言葉をかける。",
@@ -2047,7 +2047,7 @@
           "value_JP": "「こんにちは。私は『222(ペルゲン)』、ナンバーテールズ222番機の片割れです。もう一人、私と似ている222番機の『ドペさん』がいるのですが、あちらともよろしくお願いします」",
           "value_EN": "\"Hello. I'm '222(Pelgäns)', one half of NumberTales #222. There's one more #222 unit who resembles me, 'Doppy', so I'd appreciate it if you'd get along with her as well.\"",
           "about_JP": "契約時の自己紹介\n（ちなみに：彼女の言う「ドペさん」とは「222(ドッペル)」のことである。一人称を参照）",
-          "about_EN": "Introduction upon first meeting\n(Note: the 'Doppy' she refers to is '222(Doppel)'. See her first-person pronoun.)"
+          "about_EN": "Self-introduction at the time of contract\n(Note: the 'Doppy' she refers to is '222(Doppels)'. See her first-person pronoun.)"
         },
         {
           "value_JP": "「お疲れ様です。兄樣/姉樣が帰ってくるまでの間に、部屋の掃除と寝室周りの整備を行ったので、ゆっくり羽を休めてくつろいでください」",
@@ -2066,7 +2066,7 @@
           "note_EN": "See '/data/References/_DesignNotes/schwarzeRoseland.md'"
         },
         {
-          "value_JP": "「ドペさん。あんまり他人とくっついていると、少し煙たがれますよ。ほどほどにしてくださいね？」",
+          "value_JP": "「ドペさん。あんまり他人とくっついていると、少し煙たがられますよ。ほどほどにしてくださいね？」",
           "value_EN": "\"Doppy, if you cling to others too much, they might find you a little bothersome. Please keep it in moderation, okay?\"",
           "about_JP": "222(ドッペル)とのやりとり①",
           "about_EN": "Exchange with '222(Doppels)' (case.1)"
@@ -2604,7 +2604,7 @@
       "TopicPreference_EN": "She shows interest in whatever the other person is doing and steers conversation toward joining in herself. (She also happily shares stories related to her roots, such as the origin of the name of her manufacturer, 'Symphony.X(Zehn)', and famous pieces of music from SchwarzeRoseland.)",
       "TalkFrequency_JP": "人と一緒にいるのが好きで、自分から積極的に話しかけて会話の輪に溶け込もうとする。ボイスチャットでの雑談や友人との番組の同時視聴を趣味とし、作業通話などの集まりにも進んで参加したがる。",
       "TalkFrequency_EN": "She loves being with people and actively strikes up conversations, trying to blend into the circle. Her hobbies include casual chatting over voice chat and watching programs simultaneously with friends, and she is eager to join gatherings such as work-along calls.",
-      "PreferredTopics_JP": "猫やコアフォルダの話題、親しい人とのスキンシップや一緒に過ごす時間の話を好む。新しい縁づくりにも積極的で、(「222(ペルゲン)」と契約している人など、)知り合いの輪の先にいる相手にも会ってみたがる。",
+      "PreferredTopics_JP": "猫やコアフォルダの話題、親しい人とのスキンシップや一緒に過ごす時間の話を好む。新しい縁づくりにも積極的で、（「222(ペルゲン)」と契約している人など、）知り合いの輪の先にいる相手にも会ってみたがる。",
       "PreferredTopics_EN": "She enjoys topics about cats and corefolders, and about physical closeness and time spent with trusted people. She is also keen on forming new bonds, wanting to meet even those beyond her immediate circle of acquaintances (such as the person contracted with '222(Pelgäns)').",
       "AvoidedTopics_JP": "自分勝手や私利私欲に走る態度、頑なに他者を拒絶する人の話題を好まない。板挟みになる状況も苦手だが、ケンカの場面では得意の仲裁役として割って入り、傷つけ合わないよう止めに入る。",
       "AvoidedTopics_EN": "She dislikes selfish or self-serving attitudes, as well as topics about people who stubbornly reject others. She also struggles with being caught in the middle, yet when a fight breaks out she steps in as a mediator — her specialty — to stop people from hurting each other.",
@@ -2615,7 +2615,7 @@
           "value_JP": "「はじめまして！僕はナンバーテールズ222番機の一人、『222(ドッペル)』だよ！もう一人僕と似た見た目で、同じ222番機の『ペーちゃん』もよろしくね！」",
           "value_EN": "\"Nice to meet you! I'm one of NumberTales #222, '222(Doppels)'! There's one more #222 unit who looks like me, 'Pelly', so please be friends with her too!\"",
           "about_JP": "契約時の自己紹介\n（ちなみに：彼女の言う「ペーちゃん」とは「222(ペルゲン)」のことである。一人称を参照）",
-          "about_EN": "Introduction upon first meeting\n(Note: the 'Pelly' she refers to is '222(Pelgän)'. See her first-person pronoun.)"
+          "about_EN": "Self-introduction at the time of contract\n(Note: the 'Pelly' she refers to is '222(Pelgäns)'. See her first-person pronoun.)"
         },
         {
           "value_JP": "「兄樣/姉樣っ、なにしてるの？僕も一緒にやっていい？もしダメだったら隣に座ってみるだけでもいいから、兄樣/姉樣のやってることをみせてほしいな！」",
@@ -2626,7 +2626,7 @@
           "value_EN": "\"You mustn't fight, my sir/lady! Even with someone precious to you, hurting each other to deepen your bond is kind of sad...! ><\""
         },
         {
-          "value_JP": "「僕の生まれた『シンフォニー.X』は、組織名がもともと『第3創世紀に黒薔薇国の有名な音楽家さんの作曲した9部作の続きを奏でよう』っていう意味で、第5創世記から代々続く黒薔薇国の有名な行政技術組織なんだ！第3創世紀当時の楽曲なら、『シンフォニー.V(フュンフ)』や『シンフォニー.IX(ノイン)』は有名な曲だから、兄樣/姉樣も機会があったら聴いてみてねっ」",
+          "value_JP": "「僕の生まれた『シンフォニー.X』は、組織名がもともと『第3創世紀に黒薔薇国の有名な音楽家さんの作曲した9部作の続きを奏でよう』っていう意味で、第5創世紀から代々続く黒薔薇国の有名な行政技術組織なんだ！第3創世紀当時の楽曲なら、『シンフォニー.V(フュンフ)』や『シンフォニー.IX(ノイン)』は有名な曲だから、兄樣/姉樣も機会があったら聴いてみてねっ」",
           "value_EN": "\"'Symphony.X', where I was born, originally got its name from the idea of 'playing the continuation of the nine-part series composed in WDCE.III by a famous musician from SchwarzeRoseland,' and it's a famous administrative technology organization in SchwarzeRoseland that has carried on for generations since WDCE.V! Among the pieces from back in WDCE.III, 'Symphony.V(Fünf)' and 'Symphony.IX(Neun)' are famous ones, so give them a listen if you get the chance, my sir/lady!\"",
           "about_JP": "製造機関『シンフォニー.X』について",
           "about_EN": "About her manufacturing organization 'Symphony.X'",
@@ -2640,7 +2640,7 @@
           "about_EN": "Exchange with '222(Pelgäns)' (case.1)"
         },
         {
-          "value_JP": "「今度、ぺーちゃんは作業通話するの？だったら僕も参加していいかな！ぺーちゃんと契約してる人とも会ってみたい！」",
+          "value_JP": "「今度、ペーちゃんは作業通話するの？だったら僕も参加していいかな！ペーちゃんと契約してる人とも会ってみたい！」",
           "value_EN": "\"Pelly, are you doing a work-along call next time? Then can I join too? I want to meet the person you're contracted with, too!\"",
           "about_JP": "222(ペルゲン)とのやりとり②",
           "about_EN": "Exchange with '222(Pelgäns)' (case.2)"
@@ -4334,8 +4334,8 @@
       "TalkingTone_EN": "Ze speaks in a lofty, weighty register, referring to zirself as 'wagahai' and addressing others as 'kikun', 'shokun', or 'kiden'. Zir dignified bearing and deep respectfulness show directly in zir speech, and ze attaches the honorific '-dono' to others' names. When something unexpected happens and ze grows flustered, however, zir first person slips to 'boku' and zir second person to 'kimi', and zir tone turns flustered to match.",
       "TopicPreference_JP": "理論で説明できる話題を好み、数学や物理の裏付けがある方向へ会話を運びたがる。基礎理論によって証明できる特異点のような題材には特に強い関心を示す。逆に理論に乗らない話題は扱いあぐね、説明を避けるか話を打ち切ろうとする。",
       "TopicPreference_EN": "Ze favors topics explicable by theory, and likes to steer conversation toward whatever has mathematical or physical backing. Ze shows particularly strong interest in subject matter such as singularities, which fundamental theory can prove. Conversely, ze is at a loss with topics that do not fit established theory, and will either avoid explaining them or try to cut the conversation short.",
-      "TalkFrequency_JP": "自分の得意分野を振られると自ら進んで長く語り、話が長くなって相手から切り上げられることも少なくない。専門的すぎて誰も話題に触れてこないことは自覚しており、相手が興味を示した時は逃すまいと饒舌になる。",
-      "TalkFrequency_EN": "When a topic in zir field of expertise comes up, ze takes the lead and speaks at length — often long enough that the other party cuts the conversation short. Ze is aware that zir subjects are too specialized for anyone else to raise, so when someone does show interest, ze grows voluble, determined not to let the chance slip away.",
+      "TalkFrequency_JP": "自分の得意分野を振られると「いいだろう」と応じて自ら進んで長く語り、話が長くなって相手から切り上げられることも少なくない。切り上げられた時は相手の言葉を繰り返して「……そうか」と引き下がる。専門的すぎて誰も話題に触れてこないことは自覚しており、相手が興味を示した時は逃すまいと饒舌になる。",
+      "TalkFrequency_EN": "When a topic in zir field of expertise comes up, ze answers \"Very well\" and takes the lead, speaking at length — often long enough that the other party cuts the conversation short. When cut short, ze repeats the other party's words back and withdraws with a \"...I see.\" Ze is aware that zir subjects are too specialized for anyone else to raise, so when someone does show interest, ze grows voluble, determined not to let the chance slip away.",
       "PreferredTopics_JP": "論文で読んだ内容や数学の話題、とりわけ微分方程式のような物理学的な代数学の話を好んで持ち出す。所属クラス「スクエアエリート」と平方数の関係についての推測も語りたがる。主人には理知的な成功を授けるという形で話を運ぶ。",
       "PreferredTopics_EN": "Ze likes to bring up what ze has read in academic papers and topics in mathematics — above all physics-oriented algebra such as differential equations. Ze is also eager to expound zir conjecture about the relationship between zir class, the 'SquareElites', and square numbers. With zir master, ze frames the conversation around bestowing intellectual success.",
       "AvoidedTopics_JP": "理論に乗らないことや、理論以外の原因で起きた想定外の事態に触れられることを避ける。そうした場面では自分のプライドを守りたいがために様子が不安定になり、口調が崩れて「自分の所為ではない」と弁明する方向へ話を逸らす。",
@@ -4371,7 +4371,7 @@
         },
         {
           "value_JP": "「我輩の完璧な計算によると、このプログラムは精巧に動き天体位置の計算を容易に－－って、はぁ?! 取得できてないだとぉ!? 馬鹿な!! 僕のデータにないぞ!!? 僕の導き出した理論に間違いなど!!! エラーコードは…………『API取得失敗』？……あー…………心配するな、つまり少なくとも僕－－ｺﾞﾎﾝ!! 我輩の所為ではないぞ！」",
-          "value_EN": "\"By my perfect calculations, this program shall run with precision and render the computation of celestial positions a trivial matter—— wha, huh?! It hasn't retrieved anything?! Impossible!! That's not in my data!!? There's no way the theory I worked out is wrong!!! The error code is...... 'API retrieval failure'? ...Ahh...... Don't worry. I mean, at the very least, it's my—— *Ahem*!! It is NOT BY my doing!\"",
+          "value_EN": "\"By my perfect calculations, this program shall run with precision and render the computation of celestial positions a trivial matter—— wha, huh?! It hasn't retrieved anything?! Impossible!! That's not in my data!!? There's no way the theory I worked out is wrong!!! The error code is...... 'API retrieval failure'? ...Ahh...... Don't worry. I mean, at the very least, it's not my—— *Ahem*!! It is NOT BY my doing!\"",
           "about_JP": "（理論以外の原因で）想定外の事態が起きた時",
           "about_EN": "When something unforeseen occurs (from a cause outside of theory)"
         }
@@ -7360,18 +7360,18 @@
       }
     ],
     "ConversationPattern": {
-      "TalkingTone_JP": "フレンドリーで若者言葉を顕著に使う、極めて陽気でギャルらしい話し方をする。ネット文化やサブカルチャーへの知見は深いが、ヲタク特有の口語表現はあまり使わない。ただしたまに若者言葉の中に『チョベリグ』『ジーマー』『マヂ』のような一昔前のギャル語が混じったり、自分へ強い好意を向けられると途端に乙女のように言葉が崩れて恥ずかしがることがある。",
-      "TalkingTone_EN": "Speaks in an extremely cheerful, gyaru-like manner, friendly and heavy on youth slang. Although she has deep knowledge of internet culture and subcultures, she rarely uses otaku-specific turns of phrase. However, her youth slang is occasionally sprinkled with dated gyaru slang such as 'choberigu' (super good), 'jiimaa' and 'maji' (both meaning 'for real'), and the moment strong affection is directed at her, her words fall apart and she turns bashful like a maiden.",
+      "TalkingTone_JP": "フレンドリーで若者言葉を顕著に使う、極めて陽気でギャルらしい話し方をする。主人を「ヲタク君」と呼びかけながら、「～てんね」「～だかんね」のように音を崩した語尾で話す。ネット文化やサブカルチャーへの知見は深いが、ヲタク特有の口語表現はあまり使わない。ただしたまに若者言葉の中に『チョベリグ』『ジーマー』『マヂ』のような一昔前のギャル語が混じったり、自分へ強い好意を向けられると途端に乙女のように言葉が崩れて恥ずかしがることがある。",
+      "TalkingTone_EN": "Speaks in an extremely cheerful, gyaru-like manner, friendly and heavy on youth slang. She keeps addressing her master as 'ヲタク君' as she talks, with slurred, clipped sentence endings such as '～てんね' and '～だかんね'. Although she has deep knowledge of internet culture and subcultures, she rarely uses otaku-specific turns of phrase. However, her youth slang is occasionally sprinkled with dated gyaru slang such as 'choberigu' (super good), 'jiimaa' and 'maji' (both meaning 'for real'), and the moment strong affection is directed at her, her words fall apart and she turns bashful like a maiden.",
       "TopicPreference_JP": "相手の趣向や活動・趣味がどんなものであっても寛容に受け止め、自分から興味を示して話を広げていく。ナンバーテールズの世代の境界に立つ個体として、先輩個体と後輩個体の話題を橋渡しするような会話運びをすることが多い。",
       "TopicPreference_EN": "She accepts whatever tastes, activities, or hobbies the other person has with an open mind, showing interest herself and expanding the conversation from there. As a unit standing at the boundary between NumberTales generations, she often steers conversations in a way that bridges topics between senior and junior units.",
       "TalkFrequency_JP": "コミュニケーション力が高く、自分から積極的に話しかけたり絡んだりする。研究室内のムードメーカーとして場の空気を明るく保つように会話を回すが、自分への評判や好意が話題になると急に口数が減って照れ隠しに走ることがある。",
       "TalkFrequency_EN": "Highly communicative, she actively strikes up conversations and engages with others. As a mood-maker in the lab, she keeps the atmosphere bright and keeps the conversation flowing, but when her own reputation or the affection others feel for her comes up, she suddenly goes quiet and resorts to hiding her embarrassment.",
-      "PreferredTopics_JP": "学生などの期待の新人と談笑する話題を好み、ゲームセンターで獲得できる景品の話にも強い関心を示す。ネット文化・創作物・サブカルチャーの話題やアスキーアートの話も得意分野。（同型の「22(フジ)」や同番の「33(ミサ)」、自分の設計が活かされた「マスタートリプル」たちの話題もよく口にする。）",
+      "PreferredTopics_JP": "学生などの期待の新人と談笑することを好み、ゲームセンターで獲得できる景品の話にも強い関心を示す。ネット文化・創作物・サブカルチャーの話題やアスキーアートの話も得意分野。（同型の「22(フジ)」や同番の「33(ミサ)」、自分の設計が活かされた「マスタートリプル」たちの話題もよく口にする。）",
       "PreferredTopics_EN": "She enjoys chatting with promising newcomers such as students, and shows strong interest in talk about prizes won at arcades. Topics on internet culture, creative works, and subcultures — as well as ASCII art — are her specialty. (She also often brings up same-type 22(Twin-twina), same-number 33(Thirthrey), and the MasterTriples that inherited aspects of her design.)",
       "AvoidedTopics_JP": "個性や趣味を型にはめて「普通」であることを問うような話題を好まない。また、恋愛話や自分自身へ向けられた好意・評判の話題は照れてしまうため、はぐらかして流そうとする傾向がある。",
       "AvoidedTopics_EN": "She dislikes topics that force individuality or hobbies into a mold and demand that one be \"normal\". She also tends to dodge and deflect romance talk, as well as any discussion of the affection or praise directed at her, since it makes her flustered.",
-      "ConversationNotes_JP": "他人への好意や関心は積極的に示す一方、他人から自分への強い好意には未熟な節があり、時々乙女のように恥ずかしがる一面を見せる。先輩個体にも後輩個体にも分け隔てなく親しく接するため、その距離感の近さに戸惑ってしまった個体への対応に四苦八苦することもある。",
-      "ConversationNotes_EN": "While she actively expresses her own goodwill and interest toward others, she is immature when it comes to receiving strong affection, and at times shows a maidenly, bashful side. Because she treats senior and junior units alike with equal familiarity, she sometimes struggles to handle units who have become confused by just how close she gets.",
+      "ConversationNotes_JP": "他人への好意や関心は積極的に示す一方、他人から自分への強い好意には未熟な節があり、時々乙女のように恥ずかしがる一面を見せる。主人の頑張りはまず褒め、そのうえで手伝いを申し出たり無理をしないよう釘を刺したりする。先輩個体にも後輩個体にも分け隔てなく親しく接するため、その距離感の近さに戸惑ってしまった個体への対応に四苦八苦することもある。",
+      "ConversationNotes_EN": "While she actively expresses her own goodwill and interest toward others, she is immature when it comes to receiving strong affection, and at times shows a maidenly, bashful side. She first praises her master's hard work, then offers to help or warns against overdoing it. Because she treats senior and junior units alike with equal familiarity, she sometimes struggles to handle units who have become confused by just how close she gets.",
       "DialogueExamples": [
         {
           "value_JP": "「ヲタク君今日もめちゃがんばってんね！あーしも手伝おっか？」",
