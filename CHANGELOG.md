@@ -1,5 +1,18 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### `docs/implementation-playbook.md` の `AGENTS.md` 参照から節番号のアンカーを外す（2026-12-01）
+
+- §3.1 の「`AGENTS.md` §9」へのリンク（`#9-入口ファイルとの関係ssot-構成`）を、アンカー無しの `AGENTS.md` へのリンク＋「指示書（正典）を更新する手順」という文言に変えた。
+- 理由: 指示書の更新手順の節は、本リポジトリが §9、中流 JsonCharacterDB-Framework が §2、下流 RadianNs_SecondaryWorksDB が §3 と番号も見出しも違い、同期した先でリンクが切れていた（下流 PR のレビューで判明。`tests/docs.links.test.js` はアンカーを検査しない）。
+- 下流への波及: docs 1 行のみ。コード・スキーマ・SW の変更なし。
+
+### `tests/data.story-era.test.js` をデータ非依存にし、作品別の創作暦宣言を許可（2026-12-01、JsonCharacterDB-Framework#12）
+
+- 作品別 `db_meta.json` の `General.StoryEraEpochs` で、その作品の元年をグローバル宣言から `EraGen` 単位で上書きできるようにした（`docs/schema-meta-processing.md` §4.4）。UI / SW / `lib/` は元年を読まないため変更なし。
+- テストから「元年が 1 件以上宣言されている」検査を外した（元年の無い `EraGen` を使う点は従来どおり個別に失敗する）。「照合できる組が 1 つ以上ある」検査は、実年齢キャラクターが `$enrich: true` の `*_DBLink` を 1 本も持たない場合だけ skip する。上流の実データでは 3 件とも従来どおり実行される。
+- 理由: 上流の実データ暦（第6〜9創世紀）を前提にしていたため、`Works_Sample` しか持たない中流では「元年未宣言」で落ち、2026-10-22 から同期の `exclude` に入っていた。
+- 下流への波及: 中流は `.sync/upstream.json` の `exclude` から本テストを外して取り込める。`StoryEra` を使う下流作品は、自リポジトリのグローバルか作品別の `General.StoryEraEpochs` に元年を宣言する。data・SW・`pages/` の変更なし（ロード性能への影響なし）。
+
 ### エージェント指示の SSOT を Codex でも末尾まで読める形に整備（2026-11-30）
 
 - `AGENTS.md` 冒頭に「着手時の読み込み」を追加。本ファイルは Codex の既定の自動読み込み上限（32 KiB）を超えるため、末尾の禁止事項まで読み直す手順・作業分担の確認・`data/AGENTS.md` とスキルの開き方を先頭 32 KiB 内に置いた。§9 に「作業の引き継ぎ」（進捗台帳 → Git → Issue／PR・CI の照合順と再開点の残し方）を追加。
