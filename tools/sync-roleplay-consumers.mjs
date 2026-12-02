@@ -13,7 +13,8 @@
  *   - sections        … 正本のキャラクター部分の各節を、同じ見出しの写しの節へ上書きする。
  *                        写しに無い節は正本の並び順で差し込み、`drop` に挙げた節は消す（構成が独自の写し向け）
  *   - full            … ファイル全体を正本で置き換える（`replace` で語句の置換も可）
- *   - notify          … 書き換えない。正本の最終コミットが写しより新しければ「要確認」と報告する
+ *   - notify          … 書き換えない。正本の最終コミットが写しより新しければ「要確認」と報告する。
+ *                        最終コミットを git の履歴で見るので、浅いクローンでは「判定できない」になる
  *
  *   ファイルの読み書きと git の参照は CLI 部分だけで行い、変換は純関数として export する（テスト用）。
  *   書き込みは `--write` を付けたときだけ。下流リポジトリのブランチ作成・コミット・PR は扱わない
@@ -321,18 +322,41 @@ function parseArgs(argv) {
   return opt;
 }
 
-/** ファイルの最終コミット時刻（UNIX 秒）。git が無い・未コミットなら null */
+/** 浅いクローンの履歴の切れ目（.git/shallow に並ぶコミット）。浅くなければ空 */
+function shallowBoundary(repoDir) {
+  try {
+    const rel = execFileSync(
+      "git",
+      ["-C", repoDir, "rev-parse", "--git-path", "shallow"],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+    ).trim();
+    const file = resolve(repoDir, rel);
+    if (!existsSync(file)) return new Set();
+    return new Set(readFileSync(file, "utf8").split(/\s+/).filter(Boolean));
+  } catch {
+    return new Set();
+  }
+}
+
+/**
+ * ファイルの最終コミット時刻（UNIX 秒）。git が無い・未コミットなら null。
+ * 浅いクローンで見つかったのが履歴の切れ目のコミットなら、本当の最終更新はもっと前かもしれない。
+ * その時刻で比べると「要確認」を取り違えるので、判定できない印として undefined を返す
+ */
 function lastCommitTime(repoDir, relPath) {
   try {
     const out = execFileSync(
       "git",
-      ["-C", repoDir, "log", "-1", "--format=%ct", "--", relPath],
+      ["-C", repoDir, "log", "-1", "--format=%H %ct", "--", relPath],
       {
         encoding: "utf8",
         stdio: ["ignore", "pipe", "ignore"],
       },
     ).trim();
-    return out ? Number(out) : null;
+    if (!out) return null;
+    const [hash, time] = out.split(" ");
+    if (shallowBoundary(repoDir).has(hash)) return undefined;
+    return Number(time);
   } catch {
     return null;
   }
@@ -398,10 +422,11 @@ export function run(manifest, ctx) {
       if (target.mode === "notify") {
         const s = lastCommitTime(ctx.dbRoot, srcRel);
         const t = lastCommitTime(repoDir, target.path);
+        const unknown = s === undefined || t === undefined;
         const stale = s != null && t != null && s > t;
         results.push({
           ...row,
-          status: stale ? "stale" : "ok",
+          status: unknown ? "unknown" : stale ? "stale" : "ok",
           sourceTime: s,
           targetTime: t,
         });
@@ -448,6 +473,8 @@ function formatTable(results) {
     differs: "差分あり",
     written: "書き込み済み",
     stale: "要確認（正本が新しい）",
+    unknown:
+      "判定できない（浅いクローン。git fetch --unshallow してから再実行）",
     error: "エラー",
     "repo-missing": "クローン無し",
     "source-missing": "正本無し",
@@ -512,9 +539,14 @@ async function main() {
     console.log(formatTable(results));
   }
   const pending = results.filter((r) =>
-    ["differs", "stale", "error", "source-missing", "target-missing"].includes(
-      r.status,
-    ),
+    [
+      "differs",
+      "stale",
+      "unknown",
+      "error",
+      "source-missing",
+      "target-missing",
+    ].includes(r.status),
   );
   if (opt.check && pending.length) process.exitCode = 1;
   if (results.some((r) => r.status === "error")) process.exitCode = 1;

@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### ロールプレイプロンプトの写しの対応表に零零以外の写しを追加し、浅いクローンの「要確認」誤判定を直す（2026-12-02）
+
+- `tools/roleplay-consumers.json` に、対応表から漏れていた写しを追加した。Tarot-byFateLineDealer の `SOUL.md`（錦野舞。2026-11-30 に `roleplay.instructions.md` と同じ内容で追加されていた）は `character-block` で同期する。GeneratorsAI の `SOUL.md`（57(イズナ)の要約）と、Copilot 自動ロード用の圧縮版（GeneratorsAI の 57、NumberTales-GeneratorsAI のトレッド、CreationsAI・ShauErRider-HTML_CSS・CharacterVRMs の扇一春）は書き換えず `notify` で「要確認」だけ出す。各リポジトリの写しが参照する正本のパスは、すべて develop に実在することを確かめた。
+- `notify` の最終コミット時刻を、浅いクローンの履歴の切れ目（`.git/shallow`）のコミットから取った場合は「判定できない（`unknown`）」にした。理由: 深さ 1 のクローンではどのファイルも HEAD のコミットが最終更新に見え、正本と写しの比較が HEAD の日付の比較になっていた（定期タスクの実行環境のクローンも深さ 1）。`--check` は `unknown` も終了コード 1 にする。履歴は `git fetch --filter=blob:none --unshallow origin` で取れる。
+- `tests/sync-roleplay-consumers.test.js` に、合成リポジトリで `notify` の一致・要確認・浅いクローンの判定を確かめるテストを追加した。
+- 下流への波及: 本リポジトリ固有のツール・対応表・テストのみ（前項の除外リストの申し送りと同じ 3 ファイル）。SW・`lib/`・`pages/`・スキーマの変更なし。
+
 ### 下流リポジトリのロールプレイプロンプトの写しを正本へ合わせるツールを追加（2026-12-02）
 
 - `tools/sync-roleplay-consumers.mjs` と対応表 `tools/roleplay-consumers.json` を追加。各リポジトリの `SOUL.md` などの写しを、キャラクター設定の部分だけ正本へ合わせる（`character-block` / `sections` / `full` / `notify` の 4 方式）。既定は差分の一覧だけで、`--write` で書き込む。ブランチ作成・コミット・PR は行わない。

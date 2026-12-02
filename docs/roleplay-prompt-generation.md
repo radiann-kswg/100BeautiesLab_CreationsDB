@@ -250,7 +250,11 @@ Windows のワークツリーは `.gitattributes` の `* text=auto` ＋ `core.au
     正本の並びで差し込み、`drop` に挙げた節は消す。声カードの表など写し独自の節はそのまま残す
     （SeventyEight-HTML_CSS のように構成が独自の写し向け）。
   - `full` … ファイル全体を正本で置き換える。`replace` で語句を置き換えられる（例: `GitHub Copilot` → `AIエージェント`）。
-  - `notify` … 書き換えない。正本の最終コミットが写しより新しいと「要確認」と表示する（要約版・転記版の写し向け）。
+  - `notify` … 書き換えない。正本の最終コミットが写しより新しいと「要確認」と表示する（要約版・転記版の写し向け。
+    例: GeneratorsAI の `SOUL.md`、各リポジトリの Copilot 自動ロード用の圧縮版 `.github/instructions/roleplay*.instructions.md`）。
+    最終コミットは git の履歴で見るので、浅いクローン（`--depth 1` など）では正しく比べられず「判定できない」と表示する。
+    正本と写しのクローンで `git fetch --filter=blob:none --unshallow origin` を一度流してから実行する
+    （履歴だけを取るので速い）。
 - `post` を持つリポジトリは、`--write` のたびにそのコマンドを実行する（例: APHRNTs_100 の `.muse/SOUL.md` 再生成）。
   写しが一致していても実行するので、前回 `post` だけが失敗したときは `--write` をもう一度流せば生成物が追いつく。
   `post` の生成物が古いかどうかは `--check` では分からない。
@@ -278,4 +282,5 @@ node tools/sync-roleplay-consumers.mjs --root .. --check         # 差分・要�
 - `tests/data.roleplay-prompts.test.js` … 実データ統合（レンダ成功・未解決なし・冪等性・マーカー非混入・
   出力パス規約・非充填除外・マージの実データ回帰）。
 - `tests/sync-roleplay-consumers.test.js` … 下流の写しの同期（`character-block` / `sections` / `full` の変換・
-  `keep` / `drop` の位置・冪等・CRLF・対応表の正本パスの実在）の純関数テスト。
+  `keep` / `drop` の位置・冪等・CRLF・対応表の正本パスの実在）の純関数テスト。`post` の再試行と `notify` の
+  判定（浅いクローンを含む）は一時フォルダの合成リポジトリで確かめる。
