@@ -9,7 +9,7 @@
  *
  *   対応表は tools/roleplay-consumers.json。同期のしかた（mode）は次の 4 種類。
  *   - character-block … `# あなたが演じる「X」というキャラクターについて` から次の H1 までを正本で置き換える。
- *                        `keep` に挙げた写し独自の節は元の位置（直前の節の後ろ）へ戻す
+ *                        `keep` に挙げた写し独自の節は、子見出しごと元の位置（直前の節の後ろ）へ戻す
  *   - sections        … 正本のキャラクター部分の各節を、同じ見出しの写しの節へ上書きする。
  *                        写しに無い節は正本の並び順で差し込み、`drop` に挙げた節は消す（構成が独自の写し向け）
  *   - full            … ファイル全体を正本で置き換える（`replace` で語句の置換も可）
@@ -109,7 +109,7 @@ function spliceLines(lines, start, end, replacement) {
 
 /**
  * character-block モード: 写しのキャラクター設定ブロックを正本のもので置き換える。
- * `keep` の節（見出し行で指定）は、写しで直前にあった節の後ろへ戻す。
+ * `keep` の節（見出し行で指定）は、子見出しごと、写しで直前にあった節の後ろへ戻す。
  * 直前の節が正本側に無ければブロックの末尾へ置く。
  * @param {string} target 写し（LF）
  * @param {string} source 正本（LF）
@@ -127,13 +127,11 @@ export function syncCharacterBlock(target, source, opt = {}) {
     );
   if (!sb) throw new Error("正本にキャラクター設定ブロックがありません");
 
-  const block = s.sections
-    .slice(sb.from, sb.to)
-    .map((x) => ({
-      heading: x.heading,
-      level: x.level,
-      raw: trimBlank(x.raw),
-    }));
+  const block = s.sections.slice(sb.from, sb.to).map((x) => ({
+    heading: x.heading,
+    level: x.level,
+    raw: trimBlank(x.raw),
+  }));
   const keep = new Set((opt.keep || []).map(headKey));
   const tSecs = t.sections.slice(tb.from, tb.to);
   for (let i = 0; i < tSecs.length; i++) {
@@ -141,6 +139,22 @@ export function syncCharacterBlock(target, source, opt = {}) {
     if (!keep.has(headKey(sec.heading))) continue;
     if (block.some((b) => headKey(b.heading) === headKey(sec.heading)))
       continue;
+    // 子見出し（より深い見出し）は節の一部として、まとめて持ち回る。
+    // ただし正本にもある見出しは正本側の節を使うので、持ち回らない（二重になるため）
+    let last = i + 1;
+    while (last < tSecs.length && tSecs[last].level > sec.level) last++;
+    const kept = tSecs
+      .slice(i, last)
+      .filter(
+        (x, k) =>
+          k === 0 ||
+          !block.some((b) => headKey(b.heading) === headKey(x.heading)),
+      )
+      .map((x) => ({
+        heading: x.heading,
+        level: x.level,
+        raw: trimBlank(x.raw),
+      }));
     // 直前にあった節のうち、新しいブロックにも残っているものを探す
     let at = -1;
     for (let j = i - 1; j >= 0 && at < 0; j--) {
@@ -155,11 +169,8 @@ export function syncCharacterBlock(target, source, opt = {}) {
       while (insert < block.length && block[insert].level > block[at].level)
         insert++;
     }
-    block.splice(insert, 0, {
-      heading: sec.heading,
-      level: sec.level,
-      raw: trimBlank(sec.raw),
-    });
+    block.splice(insert, 0, ...kept);
+    i = last - 1;
   }
 
   const start = t.sections[tb.from].start;
@@ -365,7 +376,6 @@ export function run(manifest, ctx) {
       results.push({ ...base, path: null, status: "repo-missing" });
       continue;
     }
-    let wrote = false;
     for (const target of consumer.targets) {
       const srcRel = manifest.sources[target.source];
       const row = {
@@ -402,7 +412,6 @@ export function run(manifest, ctx) {
         const plan = planTarget(target, raw, readFileSync(srcAbs, "utf8"));
         if (plan.changed && ctx.write) {
           writeFileSync(tgtAbs, restoreEol(raw, plan.next), "utf8");
-          wrote = true;
         }
         results.push({
           ...row,
@@ -413,9 +422,12 @@ export function run(manifest, ctx) {
         results.push({ ...row, status: "error", error: e.message });
       }
     }
-    if (wrote && consumer.post) {
+    // post は書き込みの有無によらず実行する。前回 post だけが失敗した場合、写しは書き込み済みで
+    // 今回は「一致」になるので、書き込んだときだけ実行すると生成物が古いまま残る
+    if (ctx.write && consumer.post) {
       try {
-        execSync(consumer.post, { cwd: repoDir, stdio: "inherit" });
+        // 出力は stderr へ流す（--json の標準出力を汚さない）
+        execSync(consumer.post, { cwd: repoDir, stdio: ["ignore", 2, 2] });
       } catch (e) {
         results.push({
           ...base,

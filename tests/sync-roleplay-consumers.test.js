@@ -5,12 +5,22 @@
  *   character-block（キャラクター設定ブロックの置き換え・keep 節の位置保全）／
  *   sections（同名節の上書き・drop・差し込み・独自節の保持）／full（replace）／
  *   改行コードと先頭・末尾の体裁の保持、対応表（roleplay-consumers.json）の整合を確かめる。
- *   ファイル I/O・git は使わない（対応表の正本パスの実在確認のみファイルを見る）。
+ *   変換のテストはファイル I/O・git を使わない（対応表の正本パスの実在確認のみファイルを見る）。
+ *   run() の post の再試行だけは、OS の一時フォルダに作った合成リポジトリで確かめる。
  */
 import { describe, it, expect } from "vitest";
-import { readFileSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
 import {
+  readFileSync,
+  existsSync,
+  mkdtempSync,
+  mkdirSync,
+  writeFileSync,
+  rmSync,
+} from "node:fs";
+import { resolve, join } from "node:path";
+import { tmpdir } from "node:os";
+import {
+  run,
   syncCharacterBlock,
   syncSections,
   planTarget,
@@ -111,6 +121,41 @@ describe("syncCharacterBlock", () => {
       "# 写し独自の H1",
     ]);
     expect(out).toContain("- 写し独自");
+  });
+
+  it("keep の節は子見出しごと残し、並びも保つ（冪等）", () => {
+    const withChildren = target.replace(
+      "# 写し独自の H1",
+      md(
+        "### 写し独自の子ルール",
+        "",
+        "- 子の本文",
+        "",
+        "#### 写し独自の孫ルール",
+        "",
+        "- 孫の本文",
+        "",
+        "# 写し独自の H1",
+      ),
+    );
+    expect(withChildren).toContain("### 写し独自の子ルール");
+    const opt = { keep: ["## 応答スタイルの固定ルール"] };
+    const out = syncCharacterBlock(withChildren, SOURCE, opt);
+    const heads = out.split("\n").filter((l) => l.startsWith("#"));
+    expect(heads).toEqual([
+      "# 命令文",
+      "# あなたが演じる「X」というキャラクターについて",
+      "## 「X」の概要",
+      "## 「X」の口調",
+      "### 「X」の口調の例",
+      "## 応答スタイルの固定ルール",
+      "### 写し独自の子ルール",
+      "#### 写し独自の孫ルール",
+      "# 写し独自の H1",
+    ]);
+    expect(out).toContain("- 子の本文");
+    expect(out).toContain("- 孫の本文");
+    expect(syncCharacterBlock(out, SOURCE, opt)).toBe(out);
   });
 
   it("キャラクター設定ブロックが無ければエラー", () => {
@@ -231,6 +276,80 @@ describe("補助関数", () => {
   });
   it("normalizeForCompare は行末空白と末尾空行を無視する", () => {
     expect(normalizeForCompare("a  \nb\n\n")).toBe(normalizeForCompare("a\nb"));
+  });
+});
+
+describe("run の post", () => {
+  it("写しが一致済みでも --write なら post を実行する（前回 post だけ失敗した後の再試行）", () => {
+    const root = mkdtempSync(join(tmpdir(), "rp-consumers-"));
+    try {
+      const dbRoot = join(root, "db");
+      const repo = join(root, "Consumer");
+      mkdirSync(dbRoot);
+      mkdirSync(repo);
+      writeFileSync(join(dbRoot, "source.md"), "# 正本\n\n本文\n", "utf8");
+      writeFileSync(join(repo, "SOUL.md"), "# 正本\n\n本文\n", "utf8");
+      // post は実行のたびに印を残すだけの小さなスクリプト
+      writeFileSync(
+        join(repo, "post.cjs"),
+        'require("node:fs").appendFileSync("post.log", "ran\\n");\n',
+        "utf8",
+      );
+      const manifest = {
+        sources: { src: "source.md" },
+        consumers: [
+          {
+            repo: "owner/Consumer",
+            base: "develop",
+            post: "node post.cjs",
+            targets: [{ path: "SOUL.md", source: "src", mode: "full" }],
+          },
+        ],
+      };
+      const ctx = { dbRoot, root, repos: null };
+
+      const dry = run(manifest, { ...ctx, write: false });
+      expect(dry.map((r) => r.status)).toEqual(["ok"]);
+      expect(existsSync(join(repo, "post.log"))).toBe(false);
+
+      const wet = run(manifest, { ...ctx, write: true });
+      expect(wet.map((r) => r.status)).toEqual(["ok"]);
+      expect(readFileSync(join(repo, "post.log"), "utf8")).toBe("ran\n");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("post が失敗したらエラーの行を返す", () => {
+    const root = mkdtempSync(join(tmpdir(), "rp-consumers-"));
+    try {
+      const dbRoot = join(root, "db");
+      const repo = join(root, "Consumer");
+      mkdirSync(dbRoot);
+      mkdirSync(repo);
+      writeFileSync(join(dbRoot, "source.md"), "# 正本\n", "utf8");
+      writeFileSync(join(repo, "SOUL.md"), "# 古い写し\n", "utf8");
+      writeFileSync(join(repo, "post.cjs"), "process.exit(3);\n", "utf8");
+      const manifest = {
+        sources: { src: "source.md" },
+        consumers: [
+          {
+            repo: "owner/Consumer",
+            base: "develop",
+            post: "node post.cjs",
+            targets: [{ path: "SOUL.md", source: "src", mode: "full" }],
+          },
+        ],
+      };
+      const rows = run(manifest, { dbRoot, root, repos: null, write: true });
+      expect(rows.map((r) => r.status)).toEqual(["written", "error"]);
+      expect(rows[1].error).toContain("post 失敗");
+      // 写しは書き込み済みなので、次の実行は「一致」でも post をやり直す
+      const again = run(manifest, { dbRoot, root, repos: null, write: true });
+      expect(again.map((r) => r.status)).toEqual(["ok", "error"]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
 
