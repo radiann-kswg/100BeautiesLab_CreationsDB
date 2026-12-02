@@ -255,7 +255,7 @@ Windows のワークツリーは `.gitattributes` の `* text=auto` ＋ `core.au
     最終コミットは git の履歴で見るので、浅いクローン（`--depth 1` など）では正しく比べられず「判定できない」と表示する。
     正本と写しのクローンで `git fetch --filter=blob:none --unshallow origin` を一度流してから実行する
     （履歴だけを取るので速い）。
-- `post` を持つリポジトリは、`--write` のたびにそのコマンドを実行する（例: APHRNTs_100 の `.muse/SOUL.md` 再生成）。
+- `post` を持つリポジトリは、`--write` のたびにそのコマンドを実行する（例: APHRNTs_100 の `.muse/SOUL.md` 再生成、Tarot-byFateLineDealer の外部配布用スキルの写し `plugins/tarot-by-fateline-dealer/` の再生成）。
   写しが一致していても実行するので、前回 `post` だけが失敗したときは `--write` をもう一度流せば生成物が追いつく。
   `post` の生成物が古いかどうかは `--check` では分からない。
 - 写しの改行コード（CRLF）と、先頭の空行・末尾改行の有無は写しのまま保ちます。

@@ -9,7 +9,8 @@
 ### ロールプレイプロンプトの写しの対応表から Tarot の SOUL.md を外す（2026-12-03）
 
 - `tools/roleplay-consumers.json` から Tarot-byFateLineDealer の `SOUL.md` を外した。理由: 2026-12-02 の Tarot 側の更新（f878bca）で `SOUL.md` が `roleplay.instructions.md` を指すだけの案内になり、キャラクター設定ブロックを持たなくなった。対応表に残っていると同期ツールが毎回エラー（写しにキャラクター設定ブロックがありません）を出す。錦野舞の写しは引き続き `roleplay.instructions.md` を `character-block` で同期する。
-- 下流への波及: 本リポジトリ固有の対応表のみ。
+- Tarot に `post: python3 procedures/build_skills.py` を足した。理由: Tarot の外部配布用スキル（`plugins/tarot-by-fateline-dealer/` の `nishikino-mai/references/persona.md`）は `roleplay.instructions.md` の写しで、Tarot の AGENTS.md §5 が正本を変えたら再生成することを求めている。再生成しないと Tarot 側の `build_skills.py --check` が落ちる。`docs/roleplay-prompt-generation.md` の `post` の例にも足した。
+- 下流への波及: 本リポジトリ固有の対応表とドキュメントのみ。
 
 ### ロールプレイプロンプトの写しの対応表に零零以外の写しを追加し、浅いクローンの「要確認」誤判定を直す（2026-12-02）
 

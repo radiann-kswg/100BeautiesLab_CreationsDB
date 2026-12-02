@@ -195,6 +195,7 @@
       "repo": "radiann-kswg/Tarot-byFateLineDealer",
       "dir": "Tarot-byFateLineDealer",
       "base": "develop",
+      "post": "python3 procedures/build_skills.py",
       "targets": [
         {
           "path": "roleplay.instructions.md",
