@@ -36,6 +36,18 @@ export const WRANGLER_BASE_ARGS = ["wrangler"];
 /** Windows では shell: true が必要（.cmd 解決 + パスのスペース対応） */
 export const SPAWN_OPTS_BASE = process.platform === "win32" ? { shell: true } : {};
 
+/**
+ * 同期的に指定ミリ秒だけ待つ（リトライのバックオフ用）。
+ * migrate は逐次処理のスクリプトであり、await へ書き換えずに済ませるため Atomics.wait を使う。
+ * @param {number} ms
+ */
+export function sleepSync(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+/** wrangler d1 execute の一時エラー（fetch failed 等）に備えた試行回数 */
+const D1_MAX_ATTEMPTS = 3;
+
 /** AI 向け許可表を先に無効化し、同期途中・失敗時に古い許可を使わせない。 */
 export function invalidateAIImagePolicy({ repoRoot, bucket, dryRun }) {
   if (!/^[a-z0-9-]+$/.test(bucket)) throw new Error("Invalid R2 bucket name");
@@ -321,16 +333,26 @@ export function createD1Runner({
     mkdirSync(tmpSqlDir, { recursive: true });
     const tmpFile = join(tmpSqlDir, `${label.replace(/\W+/g, "_")}.sql`);
     writeFileSync(tmpFile, sql, "utf8");
-    try {
-      execFileSync(
-        WRANGLER_CMD,
-        [...WRANGLER_BASE_ARGS, "--config", WRANGLER_CONFIG_REL, "d1", "execute", dbId, "--file", relative(repoRoot, tmpFile).replace(/\\/g, "/"), "--remote", "--yes"],
-        { stdio: "inherit", cwd: repoRoot, ...SPAWN_OPTS_BASE }
-      );
-      console.log(`[D1] ✓ ${label}`);
-    } catch (err) {
-      console.error(`[D1] ✗ ${label}: ${err.message}`);
-      throw err;
+    // --clean で全削除した後の投入途中に 1 回の瞬断（wrangler の "fetch failed"）で落ちると、
+    // D1 が欠けたまま残る（2026-12-02 に実際に発生）。投入 SQL は DELETE / INSERT OR REPLACE だけで
+    // 再実行しても結果が変わらないため、同じバッチをリトライする。
+    for (let attempt = 1; ; attempt++) {
+      try {
+        execFileSync(
+          WRANGLER_CMD,
+          [...WRANGLER_BASE_ARGS, "--config", WRANGLER_CONFIG_REL, "d1", "execute", dbId, "--file", relative(repoRoot, tmpFile).replace(/\\/g, "/"), "--remote", "--yes"],
+          { stdio: "inherit", cwd: repoRoot, ...SPAWN_OPTS_BASE }
+        );
+        console.log(`[D1] ✓ ${label}`);
+        return;
+      } catch (err) {
+        if (attempt >= D1_MAX_ATTEMPTS) {
+          console.error(`[D1] ✗ ${label}: ${err.message}`);
+          throw err;
+        }
+        console.warn(`[D1] ⟳ retry ${attempt}/${D1_MAX_ATTEMPTS - 1}: ${label}`);
+        sleepSync(5000 * attempt); // 5s, 10s の線形バックオフ
+      }
     }
   }
 

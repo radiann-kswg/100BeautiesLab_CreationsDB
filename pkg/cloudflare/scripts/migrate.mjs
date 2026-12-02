@@ -51,6 +51,7 @@ import {
   WRANGLER_CMD,
   WRANGLER_BASE_ARGS,
   SPAWN_OPTS_BASE,
+  sleepSync,
 } from "./migrate-common.mjs";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -104,15 +105,6 @@ const r2Failures = [];
 
 /** R2 API が返す一時エラー（500 等）に備えたリトライ回数 */
 const R2_MAX_ATTEMPTS = 3;
-
-/**
- * 同期的に指定ミリ秒だけ待つ（リトライのバックオフ用）。
- * migrate は逐次処理のスクリプトであり、await へ書き換えずに済ませるため Atomics.wait を使う。
- * @param {number} ms
- */
-function sleepSync(ms) {
-  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-}
 
 if (!D1_ONLY) {
   console.log("\n[R2] data/** の JSON ファイルを R2 にアップロード...");
