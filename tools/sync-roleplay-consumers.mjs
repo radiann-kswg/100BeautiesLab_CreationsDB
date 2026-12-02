@@ -79,6 +79,32 @@ function trimBlank(s) {
   return s.replace(/^\n+/, "").replace(/\n+$/, "");
 }
 
+/** 節の末尾にある区切り線（`---` / `***` / `___`）の並び */
+const TRAILING_RULE = /(?:\n+[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*)+$/;
+
+/**
+ * 節の本文と、末尾の区切り線を分ける（区切り線は写しの体裁なので持ち回るため）。
+ * @param {string} raw
+ * @returns {{ body: string, rule: string }} rule は前後の空行を除いた区切り線（無ければ ""）
+ */
+function splitTrailingRule(raw) {
+  const t = trimBlank(raw);
+  const m = t.match(TRAILING_RULE);
+  if (!m) return { body: t, rule: "" };
+  return {
+    body: trimBlank(t.slice(0, m.index)),
+    rule: trimBlank(m[0])
+      .split("\n")
+      .filter((l) => l.trim().length > 0)
+      .join("\n\n"),
+  };
+}
+
+/** 本文の後ろへ区切り線を付け直す */
+function withRule(body, rule) {
+  return rule ? `${body}\n\n${rule}` : body;
+}
+
 /** 見出し行の比較用キー（末尾空白を除く） */
 function headKey(h) {
   return String(h).replace(/\s+$/, "");
@@ -183,6 +209,8 @@ export function syncCharacterBlock(target, source, opt = {}) {
  * sections モード: 正本のキャラクター設定ブロック配下の節を、同じ見出しの写しの節へ上書きする。
  * 写しに無い節は、正本で直前にある節（写しにもあるもの）の後ろへ差し込む。`drop` の節は消す。
  * 写し独自の節（声カードなど）はそのまま残す。
+ * 節の末尾の区切り線（`---` 等）は写しの体裁として扱う。上書きした節は写しの区切り線を保ち、
+ * 消した節の区切り線は直前の節へ移す。正本側の節末尾の区切り線は持ち込まない。
  * @param {string} target 写し（LF）
  * @param {string} source 正本（LF）
  * @param {{ drop?: string[] }} [opt]
@@ -195,18 +223,25 @@ export function syncSections(target, source, opt = {}) {
   if (!sb) throw new Error("正本にキャラクター設定ブロックがありません");
   const srcSecs = s.sections.slice(sb.from + 1, sb.to);
   const srcByKey = new Map(
-    srcSecs.map((x) => [headKey(x.heading), trimBlank(x.raw)]),
+    srcSecs.map((x) => [headKey(x.heading), splitTrailingRule(x.raw).body]),
   );
   const drop = new Set((opt.drop || []).map(headKey));
 
-  /** @type {Array<{ key: string, text: string }>} 写しの節を上書き・削除した列 */
+  /** @type {Array<{ key: string, text: string, rule: string }>} 写しの節を上書き・削除した列 */
   const out = [];
   for (const sec of t.sections) {
     const key = headKey(sec.heading);
-    if (drop.has(key)) continue;
+    const own = splitTrailingRule(sec.raw);
+    if (drop.has(key)) {
+      // 消す節が持っていた区切り線は、直前の節へ移す（後ろの節との境目を保つため）
+      const prev = out[out.length - 1];
+      if (own.rule && prev && !prev.rule) prev.rule = own.rule;
+      continue;
+    }
     out.push({
       key,
-      text: srcByKey.has(key) ? srcByKey.get(key) : trimBlank(sec.raw),
+      text: srcByKey.has(key) ? srcByKey.get(key) : own.body,
+      rule: own.rule,
     });
   }
   // 写しに無い正本の節を差し込む
@@ -218,6 +253,7 @@ export function syncSections(target, source, opt = {}) {
       const k = out.findIndex((o) => o.key === headKey(srcSecs[j].heading));
       if (k >= 0) insert = k + 1;
     }
+    const afterAnchor = insert >= 0;
     if (insert < 0) {
       // 正本で後ろにある節の手前へ
       for (let j = i + 1; j < srcSecs.length && insert < 0; j++) {
@@ -226,11 +262,19 @@ export function syncSections(target, source, opt = {}) {
       }
     }
     if (insert < 0) insert = out.length;
-    out.splice(insert, 0, { key, text: trimBlank(srcSecs[i].raw) });
+    // 錨の節が区切り線で終わっていたら、差し込んだ節の後ろへ送る（境目の位置を保つため）
+    const prev = afterAnchor ? out[insert - 1] : null;
+    const rule = prev && prev.rule ? prev.rule : "";
+    if (prev) prev.rule = "";
+    out.splice(insert, 0, {
+      key,
+      text: splitTrailingRule(srcSecs[i].raw).body,
+      rule,
+    });
   }
 
   const head = trimBlank(t.lines.slice(0, t.firstHead).join("\n"));
-  return [head, ...out.map((o) => o.text)]
+  return [head, ...out.map((o) => withRule(o.text, o.rule))]
     .filter((x) => x.length > 0)
     .join("\n\n");
 }
