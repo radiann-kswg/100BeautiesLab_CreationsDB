@@ -6,7 +6,8 @@
  *   sections（同名節の上書き・drop・差し込み・独自節の保持）／full（replace）／
  *   改行コードと先頭・末尾の体裁の保持、対応表（roleplay-consumers.json）の整合を確かめる。
  *   変換のテストはファイル I/O・git を使わない（対応表の正本パスの実在確認のみファイルを見る）。
- *   run() の post の再試行だけは、OS の一時フォルダに作った合成リポジトリで確かめる。
+ *   run() の post の再試行と notify の判定（浅いクローンを含む）だけは、
+ *   OS の一時フォルダに作った合成リポジトリで確かめる。
  */
 import { describe, it, expect } from "vitest";
 import {
@@ -19,6 +20,7 @@ import {
 } from "node:fs";
 import { resolve, join } from "node:path";
 import { tmpdir } from "node:os";
+import { execFileSync } from "node:child_process";
 import {
   run,
   syncCharacterBlock,
@@ -347,6 +349,81 @@ describe("run の post", () => {
       // 写しは書き込み済みなので、次の実行は「一致」でも post をやり直す
       const again = run(manifest, { dbRoot, root, repos: null, write: true });
       expect(again.map((r) => r.status)).toEqual(["ok", "error"]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("run の notify", () => {
+  /** 日時を固定してコミットする（%ct の比較を決めるため） */
+  const commit = (cwd, file, body, date) => {
+    writeFileSync(join(cwd, file), body, "utf8");
+    const env = {
+      ...process.env,
+      GIT_AUTHOR_DATE: date,
+      GIT_COMMITTER_DATE: date,
+    };
+    const git = (args) =>
+      execFileSync(
+        "git",
+        [
+          "-c",
+          "user.name=test",
+          "-c",
+          "user.email=test@example.invalid",
+          "-c",
+          "commit.gpgsign=false",
+          ...args,
+        ],
+        { cwd, env, stdio: "ignore" },
+      );
+    git(["add", file]);
+    git(["commit", "-q", "-m", file]);
+  };
+
+  it("正本の更新が写しより新しければ要確認、浅いクローンでは判定できない", () => {
+    const root = mkdtempSync(join(tmpdir(), "rp-consumers-"));
+    try {
+      const dbRoot = join(root, "db");
+      const repo = join(root, "Consumer");
+      for (const d of [dbRoot, repo]) {
+        mkdirSync(d);
+        execFileSync("git", ["init", "-q"], { cwd: d, stdio: "ignore" });
+      }
+      commit(dbRoot, "source.md", "# 正本\n", "2026-01-01T00:00:00Z");
+      commit(dbRoot, "other.txt", "別の変更\n", "2026-03-01T00:00:00Z");
+      commit(repo, "SOUL.md", "# 要約した写し\n", "2026-02-01T00:00:00Z");
+      const manifest = {
+        sources: { src: "source.md" },
+        consumers: [
+          {
+            repo: "owner/Consumer",
+            base: "develop",
+            targets: [{ path: "SOUL.md", source: "src", mode: "notify" }],
+          },
+        ],
+      };
+      const status = (db) =>
+        run(manifest, { dbRoot: db, root, repos: null, write: false }).map(
+          (r) => r.status,
+        );
+
+      // 写しのほうが新しい
+      expect(status(dbRoot)).toEqual(["ok"]);
+
+      // 深さ 1 のクローンでは、正本の最終コミットが切れ目（3/1 の別の変更）に見える
+      const shallow = join(root, "db-shallow");
+      execFileSync(
+        "git",
+        ["clone", "-q", "--depth", "1", `file://${dbRoot}`, shallow],
+        { stdio: "ignore" },
+      );
+      expect(status(shallow)).toEqual(["unknown"]);
+
+      // 正本を更新すると要確認
+      commit(dbRoot, "source.md", "# 新しい正本\n", "2026-04-01T00:00:00Z");
+      expect(status(dbRoot)).toEqual(["stale"]);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

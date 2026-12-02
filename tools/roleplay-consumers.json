@@ -17,7 +17,15 @@
       "repo": "radiann-kswg/100BeautiesLab_CreationsAI",
       "dir": "100BeautiesLab_CreationsAI",
       "base": "master",
-      "targets": [{ "path": "SOUL.md", "source": "hatsuharu", "mode": "full" }]
+      "targets": [
+        { "path": "SOUL.md", "source": "hatsuharu", "mode": "full" },
+        {
+          "path": ".github/instructions/roleplay.instructions.md",
+          "source": "hatsuharu",
+          "mode": "notify",
+          "note": "Copilot 自動ロード用の圧縮版（AGENTS.md「例外的に重複を許すファイル」）。SOUL.md が新しくなったら人が見直す"
+        }
+      ]
     },
     {
       "repo": "radiann-kswg/ShauErRider-HTML_CSS",
@@ -36,6 +44,12 @@
           "source": "hatsuharu",
           "mode": "full",
           "replace": [["GitHub Copilot", "AIエージェント"]]
+        },
+        {
+          "path": ".github/instructions/roleplay.instructions.md",
+          "source": "hatsuharu",
+          "mode": "notify",
+          "note": "Copilot 自動ロード用の再掲版。原本が新しくなったら人が見直す"
         }
       ]
     },
@@ -49,6 +63,18 @@
           "source": "nts-57",
           "mode": "character-block",
           "keep": ["## 応答スタイルの固定ルール", "## 口調逸脱時の自己修正"]
+        },
+        {
+          "path": "SOUL.md",
+          "source": "nts-57",
+          "mode": "notify",
+          "note": "57(イズナ)の正本を要約した入口。正本が新しくなったら人が見直す"
+        },
+        {
+          "path": ".github/instructions/roleplay-izuna.instructions.md",
+          "source": "nts-57",
+          "mode": "notify",
+          "note": "Copilot 自動ロード用の圧縮版。正本が新しくなったら人が見直す"
         }
       ]
     },
@@ -76,6 +102,12 @@
           "path": ".roleplay-datas/roleplay-prompt.md",
           "source": "nts-3x11",
           "mode": "character-block"
+        },
+        {
+          "path": ".github/instructions/roleplay-tred.instructions.md",
+          "source": "nts-3x11",
+          "mode": "notify",
+          "note": "Copilot 自動ロード用の圧縮版。正本が新しくなったら人が見直す"
         }
       ]
     },
@@ -168,6 +200,20 @@
           "path": "roleplay.instructions.md",
           "source": "fli-79",
           "mode": "character-block"
+        },
+        { "path": "SOUL.md", "source": "fli-79", "mode": "character-block" }
+      ]
+    },
+    {
+      "repo": "radiann-kswg/100BeautiesLab-CharacterVRMs",
+      "dir": "100BeautiesLab-CharacterVRMs",
+      "base": "master",
+      "targets": [
+        {
+          "path": ".github/instructions/roleplay.instructions.md",
+          "source": "hatsuharu",
+          "mode": "notify",
+          "note": "Copilot 自動ロード用の圧縮版（正典は AGENTS.md）。原本が新しくなったら人が見直す"
         }
       ]
     },
