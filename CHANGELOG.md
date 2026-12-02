@@ -1,5 +1,11 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### Cloudflare 同期の D1 投入に一時エラーのリトライを追加（2026-12-02）
+
+- `pkg/cloudflare/scripts/migrate-common.mjs` の `createD1Runner().d1Execute()` が、`wrangler d1 execute` の失敗時に最大 2 回（5 秒・10 秒待ち）同じ SQL を再実行するようにした。R2 アップロードで使っていた `sleepSync()` を共通モジュールへ移して共用する。
+- 理由: `cf-api-sync.yml` の develop 同期（run 46819137663）が、`--clean` で D1 を全削除した後の投入途中に wrangler の `fetch failed`（一時的な通信断）1 回で落ち、本番 D1 のレコードが欠けた状態で止まった。投入 SQL は `DELETE` / `INSERT OR REPLACE` だけなので再実行しても結果は変わらない。
+- 下流への波及: `pkg/cloudflare/scripts/` の 2 ファイルのみ。関数シグネチャ・D1 スキーマ・Worker・SW の変更なし。
+
 ### `docs/implementation-playbook.md` の `AGENTS.md` 参照から節番号のアンカーを外す（2026-12-01）
 
 - §3.1 の「`AGENTS.md` §9」へのリンク（`#9-入口ファイルとの関係ssot-構成`）を、アンカー無しの `AGENTS.md` へのリンク＋「指示書（正典）を更新する手順」という文言に変えた。
