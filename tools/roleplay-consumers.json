@@ -1,0 +1,199 @@
+{
+  "$comment": "ロールプレイプロンプトの写し（下流リポジトリの SOUL.md 等）と正本の対応表。tools/sync-roleplay-consumers.mjs が読む。docs/roleplay-prompt-generation.md「下流リポジトリの写しの同期」参照。各リポジトリのキャラクターは各リポジトリのもの（扇一春へ寄せない）。",
+  "sources": {
+    "hatsuharu": ".github/_roleplay-datas/roleplay-prompt.md",
+    "yotsuharu": "data/Works_DestinyFoxRecords/RoleplayPrompts/DB_Proxy/roleplay-prompt-3.md",
+    "nts-0": "data/Works_NumberTales/RoleplayPrompts/DB_PrimaryHuman/roleplay-prompt-0.md",
+    "nts-00": "data/Works_NumberTales/RoleplayPrompts/DB_PrimaryHuman/roleplay-prompt-00.md",
+    "nts-5": "data/Works_NumberTales/RoleplayPrompts/DB_Primary/roleplay-prompt-5.md",
+    "nts-57": "data/Works_NumberTales/RoleplayPrompts/DB_Primary/roleplay-prompt-57.md",
+    "nts-100": "data/Works_NumberTales/RoleplayPrompts/DB_SemiPrimary/roleplay-prompt-100.md",
+    "nts-3x11": "data/Works_NumberTales/RoleplayPrompts/DB_SemiPrimary/roleplay-prompt-3x11.md",
+    "fli-79": "data/Works_FLInvestigator78/RoleplayPrompts/DB_PrimaryDealer/Dealer/roleplay-prompt-79.md",
+    "fli-80": "data/Works_FLInvestigator78/RoleplayPrompts/DB_PrimaryDealer/Dealer/roleplay-prompt-80.md"
+  },
+  "consumers": [
+    {
+      "repo": "radiann-kswg/100BeautiesLab_CreationsAI",
+      "dir": "100BeautiesLab_CreationsAI",
+      "base": "master",
+      "targets": [{ "path": "SOUL.md", "source": "hatsuharu", "mode": "full" }]
+    },
+    {
+      "repo": "radiann-kswg/ShauErRider-HTML_CSS",
+      "dir": "ShauErRider-HTML_CSS",
+      "base": "main",
+      "draft": true,
+      "targets": [
+        {
+          "path": "SOUL.md",
+          "source": "hatsuharu",
+          "mode": "full",
+          "replace": [["GitHub Copilot", "AIエージェント"]]
+        },
+        {
+          "path": ".github/_roleplay-datas/roleplay-prompt.md",
+          "source": "hatsuharu",
+          "mode": "full",
+          "replace": [["GitHub Copilot", "AIエージェント"]]
+        }
+      ]
+    },
+    {
+      "repo": "radiann-kswg/100BeautiesLab_GeneratorsAI",
+      "dir": "100BeautiesLab_GeneratorsAI",
+      "base": "develop",
+      "targets": [
+        {
+          "path": ".github/_roleplay-datas/roleplay-prompt.md",
+          "source": "nts-57",
+          "mode": "character-block",
+          "keep": ["## 応答スタイルの固定ルール", "## 口調逸脱時の自己修正"]
+        }
+      ]
+    },
+    {
+      "repo": "radiann-kswg/100BeautiesLab_ShapeChangerAI",
+      "dir": "100BeautiesLab_ShapeChangerAI",
+      "base": "develop",
+      "targets": [
+        {
+          "path": "SOUL.md",
+          "source": "yotsuharu",
+          "mode": "notify",
+          "note": "SOUL.md は四春の原典を要約した独自構成。原典が新しくなったら人が見直す"
+        }
+      ]
+    },
+    {
+      "repo": "radiann-kswg/NumberTales-GeneratorsAI",
+      "dir": "NumberTales-GeneratorsAI",
+      "base": "main",
+      "draft": true,
+      "targets": [
+        { "path": "SOUL.md", "source": "nts-3x11", "mode": "character-block" },
+        {
+          "path": ".roleplay-datas/roleplay-prompt.md",
+          "source": "nts-3x11",
+          "mode": "character-block"
+        }
+      ]
+    },
+    {
+      "repo": "radiann-kswg/NumberTales-HTML_CSS",
+      "dir": "NumberTales-HTML_CSS",
+      "base": "main",
+      "draft": true,
+      "targets": [
+        { "path": "SOUL.md", "source": "nts-0", "mode": "character-block" },
+        {
+          "path": ".github/_roleplay-datas/claude-roleplay-prompt.md",
+          "source": "nts-0",
+          "mode": "character-block"
+        },
+        {
+          "path": ".github/_roleplay-datas/copilot-roleplay-prompt.md",
+          "source": "nts-00",
+          "mode": "character-block"
+        },
+        {
+          "path": ".github/instructions/roleplay.instructions.md",
+          "source": "nts-00",
+          "mode": "notify",
+          "note": "Copilot 自動ロード用の転記版。copilot-roleplay-prompt.md を更新したら人が同期する（AGENTS.md §2.7）"
+        }
+      ]
+    },
+    {
+      "repo": "radiann-kswg/APHRNTs_100",
+      "dir": "APHRNTs_100",
+      "base": "develop",
+      "post": "node scripts/build-muse-soul.mjs",
+      "targets": [
+        { "path": "SOUL.md", "source": "nts-100", "mode": "character-block" },
+        {
+          "path": ".roleplay-datas/roleplay-prompt.md",
+          "source": "nts-100",
+          "mode": "character-block"
+        }
+      ]
+    },
+    {
+      "repo": "radiann-kswg/Plus-Minus-NumberTales",
+      "dir": "Plus-Minus-NumberTales",
+      "base": "develop",
+      "targets": [
+        {
+          "path": "docs/roleplay/roleplay-prompt-5.md",
+          "source": "nts-5",
+          "mode": "character-block"
+        }
+      ]
+    },
+    {
+      "repo": "radiann-kswg/SeventyEight-HTML_CSS",
+      "dir": "SeventyEight-HTML_CSS",
+      "base": "main",
+      "draft": true,
+      "targets": [
+        {
+          "path": "SOUL.md",
+          "source": "fli-80",
+          "mode": "sections",
+          "drop": ["## 「錦野歌嫁」の性格"],
+          "note": "声カード（Voice Card）の表は手で見直す"
+        },
+        {
+          "path": ".github/_roleplay-datas/character-utaka.md",
+          "source": "fli-80",
+          "mode": "sections",
+          "drop": ["## 「錦野歌嫁」の性格"],
+          "note": "声カード（Voice Card）の表は手で見直す"
+        },
+        {
+          "path": ".github/_roleplay-datas/character-mai.md",
+          "source": "fli-79",
+          "mode": "sections",
+          "drop": ["## 「錦野舞」の性格"],
+          "note": "声カード（Voice Card）の表は手で見直す"
+        }
+      ]
+    },
+    {
+      "repo": "radiann-kswg/Tarot-byFateLineDealer",
+      "dir": "Tarot-byFateLineDealer",
+      "base": "develop",
+      "targets": [
+        {
+          "path": "roleplay.instructions.md",
+          "source": "fli-79",
+          "mode": "character-block"
+        }
+      ]
+    },
+    {
+      "repo": "radiann-kswg/NTsLotteryEngine",
+      "dir": "NTsLotteryEngine",
+      "base": "develop",
+      "targets": [
+        { "path": "SOUL.md", "source": "nts-0", "mode": "character-block" }
+      ]
+    },
+    {
+      "repo": "radiann-kswg/NTsMedalGame",
+      "dir": "NTsMedalGame",
+      "base": "develop",
+      "targets": [
+        { "path": "SOUL.md", "source": "nts-0", "mode": "character-block" }
+      ]
+    },
+    {
+      "repo": "radiann-kswg/NTsSphereChaser",
+      "dir": "NTsSphereChaser",
+      "base": "develop",
+      "targets": [
+        { "path": "SOUL.md", "source": "nts-0", "mode": "character-block" }
+      ]
+    }
+  ]
+}
