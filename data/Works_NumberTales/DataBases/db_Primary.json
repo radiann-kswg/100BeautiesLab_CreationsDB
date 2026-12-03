@@ -25899,7 +25899,8 @@
         "corefolders/sphericateDay/art_sphericateDay202209r1A",
         "corefolders/sphericateDay/art_sphericateDay202209r1B",
         "humanoids/2023/art_imgNTS-61-humanoid"
-      ]
+      ],
+      "commissioned_PNGPath": ["NTS-61_skeb-NEO_lapis_-43"]
     },
     "Images_AIOptout": {
       "corefolder_PNGPath": [
