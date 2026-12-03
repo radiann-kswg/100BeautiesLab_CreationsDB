@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 継承した画像の作者クレジットを落とさない・`wrapper-common.js` のキャッシュ対策（2026-12-03）
+
+- `lib/data-common.js` `EnrichmentProcessor.mergeFromLinkedRecord()`: 同じ DB のルート `_DBLink` で `Images` / `VRMs` を参照先から穴埋めしたとき、`<key>_AIGeneration` に加えて `<key>_Credits`（`Images_Credits`）も一緒に引き継ぐ。条件は印と同じで、継承先が空値か `{}` のときだけ、クレジットだけの継承はしない（`$enrich: false` のまま）。理由: 画像を継承すると依頼画像の作者表記と「CC BY-NC 対象外」の注記が落ちていた（PR #102 の Copilot 指摘）。`_enrichment` の出力形状は変えていない。
+- `pages/characters.js`: `lib/wrapper-common.js` の import に `asset-version` と同じクエリ（`?v=2026.12.03.4`）を付け、`pages/characters.html` の `asset-version` を `2026.12.03.4` に上げた（`characters.js` 自体も新しい URL で読み直させるため。Copilot 指摘）。理由: PR #99 で足した `formatImageCredit()` は `wrapper-common.js` にあり、キャッシュに古いモジュールが残るとクレジットと注記が出ない（PR #102 の Copilot 指摘）。`wrapper-common.js` を import しているのは `characters.js` だけなので、二重読み込みにはならない。
+- 下流への波及: あり（`lib/data-common.js` の enrich・`pages/characters.js`）。
+- テスト: `tests/enrich.dblink.jump.merge.test.js`（`Images_Credits` の継承・自前の画像を持つとき）。
+
 ### 台詞の「本文なしの枠」の判定をキー付きの台詞リストに限る（2026-12-03）
 
 - `tools/roleplay/render.mjs` の `isBodylessDialogueItem()` / `isEmptyForBlock()` に、台詞リストのキー項目名（`$display.role: "dialogueKey"`）を渡す引数を足した。要素がそのキー項目に値を持つときだけ「本文の入っていない枠」とみなし、キー項目名が渡されないときは判定しない。`tools/build-roleplay-prompts.mjs` の `buildVars()` が、`keyedDialogueSummary` のコンテナから集めたキー項目名を合成変数 `__dialogueKeyNames` に載せる。理由: `value` キーの有無だけで台詞と判定していたため、`Height_cm: [{ value: null, about_JP: '不詳' }]` のような通常の `{value, about}` 配列も空扱いされ、条件ブロックごと消え `{{#each}}` でも反復されなかった（PR #102 の Copilot 指摘。PR #100 で入った判定）。
