@@ -959,6 +959,39 @@ describe('_DBLink / _Jump merge (in-process)', () => {
     expect(kept[container]).toEqual(own);
     expect(kept[markKey]).toBeUndefined();
   });
+
+  it('同じ DB のルート _DBLink で Images を継承したときは、作者クレジット（Images_Credits）も一緒に引き継ぐ', async () => {
+    const assets = { arts_PNGName: ['skeb1', 'own1'] };
+    const credits = { arts_PNGName: { skeb1: { Artist_JP: '作者', Artist_EN: 'Artist', URL: 'https://example.com/' } } };
+    class SameDbFetcher extends TestDataFetcher {
+      async readDB(workId, dbName) {
+        if (workId === '#Works_MainWork' && dbName === 'Primary') return [{ Id: 'X', Images: assets, Images_Credits: credits }];
+        return [];
+      }
+      async readGlobalType() {
+        return {
+          $DefType: [
+            { hashTag: 'Id', $type: '#String' },
+            { hashTag: 'Images', $type: [{ hashTag: 'arts_PNGName', $type: '#String[]' }] },
+            { hashTag: 'Images_Credits', $type: '#Object|#Null', $enrich: false }
+          ]
+        };
+      }
+      async readWorkType() { return {}; }
+    }
+    const proc = new globalThis.EnrichmentProcessor(new SameDbFetcher(), testConfig);
+    const link = { worksTitle: 'MainWork', dbName: 'Primary', _Search: [{ hashTag: 'Id', key: 'X' }] };
+
+    const [inherited] = await proc.enrichRecords([{ Id: 'BASE', Images: null, _DBLink: link }], '#Works_MainWork', 'Primary');
+    expect(inherited.Images).toEqual(assets);
+    expect(inherited.Images_Credits).toEqual(credits);
+
+    // 画像を自前で持つレコードには、参照先のクレジットを持ち込まない
+    const own = { arts_PNGName: ['own'] };
+    const [kept] = await proc.enrichRecords([{ Id: 'BASE', Images: own, _DBLink: link }], '#Works_MainWork', 'Primary');
+    expect(kept.Images).toEqual(own);
+    expect(kept.Images_Credits).toBeUndefined();
+  });
 });
 
 describe('AnotherRegions_DBLink same-work merge (Works_DestinyFoxRecords / Proxy DB integration)', () => {
