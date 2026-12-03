@@ -948,6 +948,11 @@ describe('_DBLink / _Jump merge (in-process)', () => {
     expect(inherited[container]).toEqual(assets);
     expect(inherited[markKey]).toEqual(mark);
 
+    // 継承先の印が中身の無いオブジェクト（`{}`）でも「印なし」として参照先の印を引き継ぐ
+    const [blankMark] = await proc.enrichRecords([{ Id: 'BASE', [container]: null, [markKey]: {}, _DBLink: link }], '#Works_MainWork', 'Primary');
+    expect(blankMark[container]).toEqual(assets);
+    expect(blankMark[markKey]).toEqual(mark);
+
     // 自前の値を持つレコードは継承しないので、参照先の印も持ち込まない（印だけの継承はしない）
     const own = { [field]: ['own'] };
     const [kept] = await proc.enrichRecords([{ Id: 'BASE', [container]: own, _DBLink: link }], '#Works_MainWork', 'Primary');

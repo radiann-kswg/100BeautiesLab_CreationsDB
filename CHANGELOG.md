@@ -3,11 +3,11 @@
 ### AI 生成物の指定と `_DBCrossLinkPath` の許諾確認を PR #98 のレビュー指摘に合わせて直す（2026-12-03）
 
 - `tools/patch-appearance-detail.mjs`: `_DBCrossLinkPath` の根拠で、参照先として指定した DB（`_Work` を DB 名として読んだ場合を含む）の上位拒否（`Works_Hidden` / `AI_Optout` / `DB_Hidden` / カテゴリ既定）も確認するようにした。理由: 拒否された DB を指定し、`_IsoPath` の親相対パス（`../../DB_Primary/...`）で許可 DB の画像へ戻ると、実体の DB だけを確認して根拠として受理していた（Copilot 指摘）。
-- `lib/data-common.js` `EnrichmentProcessor.mergeFromLinkedRecord()`: 同じ DB のルート `_DBLink` で `Images` / `VRMs` を参照先から穴埋めしたとき、参照先の `Images_AIGeneration` / `VRMs_AIGeneration` も一緒に引き継ぐ。印だけの継承はしない（`$enrich: false` のまま）。理由: 画像を継承しても印が落ち、AI 生成の画像がバッジ無しで表示されていた（Copilot 指摘）。`_enrichment` の出力形状は変えていない。
+- `lib/data-common.js` `EnrichmentProcessor.mergeFromLinkedRecord()`: 同じ DB のルート `_DBLink` で `Images` / `VRMs` を参照先から穴埋めしたとき、参照先の `Images_AIGeneration` / `VRMs_AIGeneration` も一緒に引き継ぐ。印だけの継承はしない（`$enrich: false` のまま）。継承先の印が中身の無いオブジェクト（`{}`）のときも「印なし」とみなして参照先の印を引き継ぐ。理由: 画像を継承しても印が落ち、AI 生成の画像がバッジ無しで表示されていた。`{}` の印も、空値の判定が配列・文字列しか見ていなかったため同じ症状になっていた（どちらも Copilot 指摘）。`_enrichment` の出力形状は変えていない。
 - `pages/characters.js` `isAIGeneratedAssetValue()`: フィールド宣言を受け取り、宣言の無いフィールドはファイル単位の印があっても `false` を返す（`pkg` の `isAIGeneratedAsset()` と同じ規則）。ギャラリーの未宣言キーのフォールバックと VRM カードが対象。未宣言キーでも `_DBCrossLinkPath` の参照先フィールドの宣言は読む（Copilot 指摘）。
 - `pkg/ai-image-policy.mjs` `isAIGeneratedAsset()`: オプション `resolveTargetFields`（参照先 DB の合流済み `<container>.$type` を返す関数）を足し、渡されたときは `_DBCrossLinkPath` の参照先フィールド（`_Field`、省略時は参照元と同名）の `isAIGeneration: true` も見る。参照先は DB だけを指してレコードを特定しないため、参照先レコードのファイル単位の印は辿れない（`docs/schema-meta-processing.md` に記載）。オプションを渡さない呼び出しの結果は変わらない（Copilot 指摘）。
 - 下流への波及: あり（`pkg/ai-image-policy.mjs` の任意オプション・`lib/data-common.js` の enrich・`pages/characters.js` の表示・`tools/patch-appearance-detail.mjs`）。既存データに AI 生成物の指定は無いので、取り込んでも表示は変わらない。
-- テスト: `tests/patch-appearance-detail.test.js`（拒否 DB を `_Work` で指定した参照）、`tests/enrich.dblink.jump.merge.test.js`（`Images` / `VRMs` の印の継承と自前の値を持つとき）、`tests/pages.characters.ui-output.test.js`（未宣言キーの印）、`tests/ai-image-policy.test.js`（`resolveTargetFields`）。
+- テスト: `tests/patch-appearance-detail.test.js`（拒否 DB を `_Work` で指定した参照）、`tests/enrich.dblink.jump.merge.test.js`（`Images` / `VRMs` の印の継承・継承先の印が `{}` のとき・自前の値を持つとき）、`tests/pages.characters.ui-output.test.js`（未宣言キーの印）、`tests/ai-image-policy.test.js`（`resolveTargetFields`）。
 
 ### D1 同期で DB の日本語名を `DB_Label_JP` から読む（2026-12-03）
 
