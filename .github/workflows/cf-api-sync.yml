@@ -66,7 +66,7 @@ jobs:
     # data/** の変更に加え、migration ロジック（scripts/ schema/ worker.js）の変更でも実行する。
     # 例: migrate.mjs が is_private の算出方法を変えた場合、data/** は無変更でも D1 の再投入が必要。
     # 手動実行（workflow_dispatch）では data の変更有無に関わらず強制実行できる。
-    # deploy-worker が実行されない（skipped）ときは待たずに同期する。
+    # deploy-worker が実行されない（skipped）のは手動実行の sync-only だけ。そのときは待たずに同期する。
     if: >-
       !cancelled() && needs.changes.result == 'success' &&
       (needs.deploy-worker.result == 'success' || needs.deploy-worker.result == 'skipped') &&
@@ -112,9 +112,13 @@ jobs:
   deploy-worker:
     name: Worker デプロイ
     needs: changes
+    # push では、D1 を同期する run でも必ずこの commit の Worker をデプロイしてから同期する。
+    # data/** だけの push でも、直前の run の Worker デプロイが失敗・実行中のままだと、
+    # 新しい形式の D1 を旧 Worker が読むことになるため（デプロイは冪等なので重ねて実行してよい）。
     if: >-
       (github.event_name == 'workflow_dispatch' && contains(fromJSON('["both","deploy-only"]'), inputs.target)) ||
-      (github.event_name == 'push' && needs.changes.outputs.worker == 'true')
+      (github.event_name == 'push' &&
+        (needs.changes.outputs.worker == 'true' || needs.changes.outputs.data == 'true' || needs.changes.outputs.migrate == 'true'))
     runs-on: ubuntu-latest
     permissions:
       contents: read

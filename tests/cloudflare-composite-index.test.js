@@ -113,6 +113,11 @@ const mob = (series, num) => ({
 });
 const env = makeEnv([
   mob('74x', '181'), mob('74x', '182'), mob('74y', '181'),
+  // 子の一部が空のレコード（idx_value に Num が無い）と、同じ分類で Num を持つレコード
+  { ...mob('74z', '5'), idx_value: 'LogicSeries:74z', data_json: JSON.stringify({ Logic: { LogicSeries: '74z' }, Name: '74z-none' }) },
+  mob('74z', '5'),
+  // 子の値に `:` を含むもの（トークンではパーセント表記）
+  { ...mob('74q', 'x:y'), idx_value: 'LogicSeries:74q,Num:x%3Ay' },
   // フラット型の文字列インデックスで値に `:` を含むもの
   { work_key: W, db_name: 'PrimaryMobs', idx_key: 'Unit', idx_value: 'a:b:c', is_private: 0, data_json: JSON.stringify({ Unit: 'a:b:c', Name: 'flat' }) },
 ]);
@@ -145,6 +150,21 @@ describe('Worker: 複合インデックスで単件取得', () => {
   it('形式の崩れたトークン・同じ子の重複指定は 400', async () => {
     expect((await get('LogicSeries:74x,:1')).status).toBe(400);
     expect((await get('LogicSeries:74x,Num:181,Num:182')).status).toBe(400);
+  });
+  it('`__proto__` を子キーにしても条件が消えず、重複指定は 400', async () => {
+    expect(Object.keys(parseCompositeIdxToken('__proto__:a'))).toEqual(['__proto__']);
+    expect((await get('LogicSeries:74y,__proto__:a,__proto__:b')).status).toBe(400);
+    expect((await get('LogicSeries:74y,__proto__:a')).status).toBe(404);
+  });
+  it('子の一部が空のレコードが完全一致しても、候補が複数なら 409', async () => {
+    expect((await get('LogicSeries:74z?idxKey=Logic')).status).toBe(409);
+    expect((await (await get('LogicSeries:74z,Num:5')).json()).Name).toBe('74z-5');
+  });
+  it('?idxKey=<root>.<子> の値は `:` を含んでも子の値として扱う', async () => {
+    const res = await get('x%3Ay?idxKey=Logic.Num');
+    expect(res.status).toBe(200);
+    expect((await res.json()).Name).toBe('74q-x:y');
+    expect((await get('LogicSeries:74x?idxKey=Logic.Num')).status).toBe(404);
   });
   it('フラット型の値が `:` を含んでも完全一致で引ける', async () => {
     const res = await get('a%3Ab%3Ac?idxKey=Unit');

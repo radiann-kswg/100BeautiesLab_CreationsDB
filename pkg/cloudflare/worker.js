@@ -417,7 +417,8 @@ function decodeIdxTokenPart(str) {
  * @returns {Record<string,string>|null} 形式が違う・同じ子キーが 2 回あるときは null
  */
 export function parseCompositeIdxToken(token) {
-  const out = {};
+  // プロトタイプを持たないオブジェクトにする（`__proto__` を子キーに使われても条件が消えないように）
+  const out = Object.create(null);
   for (const part of String(token ?? "").split(",")) {
     const pos = part.indexOf(":");
     if (pos <= 0) return null;
@@ -1300,23 +1301,28 @@ async function handleRequest(request, env) {
           if (!isSafeToken(resolvedIdxKey.replace(/\./g, "")))
             return errorResponse(400, "Invalid idxKey");
 
-          // まず従来どおり完全一致で引く（フラット型の文字列インデックスが `:` を含んでも取れるように）
-          let rec = await getRecordFromD1(
-            env, workKey, capitalize(dbNorm), idxValue, resolvedIdxKey
-          );
+          const db = capitalize(dbNorm);
           const dot = resolvedIdxKey.indexOf(".");
-          if (!rec && idxValue.includes(":")) {
-            // 複合インデックス（`Suit:Major,SuitNum:16`）: 指定した子がすべて一致する 1 件
-            const composite = parseCompositeIdxToken(idxValue);
-            if (!composite) return errorResponse(400, "Invalid index token");
-            rec = await getRecordByCompositeFromD1(env, workKey, capitalize(dbNorm), composite);
-          } else if (!rec && dot > 0 && !resolvedIdxKey.slice(dot + 1).includes(".")) {
-            // `?idxKey=Card.Num` のようなネスト型の子 1 つの指定は、複合トークンの部分一致で引き直す
-            // （D1 の idx_key はルート名、idx_value は複合トークンなので完全一致では当たらない）
-            rec = await getRecordByCompositeFromD1(
-              env, workKey, capitalize(dbNorm),
-              { [resolvedIdxKey.slice(dot + 1)]: idxValue }, resolvedIdxKey.slice(0, dot)
-            );
+          const composite = idxValue.includes(":") ? parseCompositeIdxToken(idxValue) : null;
+          let rec = null;
+          if (dot > 0 && !resolvedIdxKey.slice(dot + 1).includes(".")) {
+            // `?idxKey=Card.Num` のようなネスト型の子 1 つの指定。値は子の値としてそのまま扱う（`:` を含んでも
+            // 複合トークンとは解釈しない）。旧形式の D1（idx_key が `Card.Suit` のような子のパス）には完全一致で、
+            // 新形式（idx_key がルート名、idx_value が複合トークン）には部分一致で当てる。
+            rec = await getRecordFromD1(env, workKey, db, idxValue, resolvedIdxKey)
+              ?? await getRecordByCompositeFromD1(
+                env, workKey, db, { [resolvedIdxKey.slice(dot + 1)]: idxValue }, resolvedIdxKey.slice(0, dot)
+              );
+          } else if (composite) {
+            // 複合インデックス（`Suit:Major,SuitNum:16`）: 指定した子がすべて一致する候補を DB 全体で数え、
+            // 1 件に決まるときだけ返す（子の一部が空のレコードの完全一致を優先しない）。
+            // 0 件なら、`:` を含むフラット型の文字列インデックスとして完全一致で引き直す。
+            rec = await getRecordByCompositeFromD1(env, workKey, db, composite)
+              ?? await getRecordFromD1(env, workKey, db, idxValue, resolvedIdxKey);
+          } else {
+            rec = await getRecordFromD1(env, workKey, db, idxValue, resolvedIdxKey);
+            // `:` を含むのに複合トークンとして読めず、完全一致もしない値は形式の誤り
+            if (!rec && idxValue.includes(":")) return errorResponse(400, "Invalid index token");
           }
           if (!rec) return errorResponse(404, "Record not found");
 
