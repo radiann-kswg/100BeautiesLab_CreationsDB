@@ -37103,7 +37103,7 @@
         "Count": 9,
         "Branches": [
           { "Laterality": "#Lat_Upper", "TailCount": 7, "ClusterCount": 1 },
-          { "Laterality": "#Lat_Lower", "TailCount": 3, "ClusterCount": 2 }
+          { "Laterality": "#Lat_Lower", "TailCount": 2, "ClusterCount": 2 }
         ],
         "Note_JP": null,
         "Note_EN": null
