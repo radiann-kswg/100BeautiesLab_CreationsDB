@@ -63,7 +63,10 @@ npm run roleplay:check    # CI: 差分（新規/マージ更新）があれば e
     `$display.wrapper: "keyedDialogueSummary"` を宣言した `$Def_*` から自動収集するため、field 名の分岐は無い。
     本文（`value_JP` / `value_EN` / `value`）が入っていない要素（キー項目だけを先に入れた枠）は反復せず、
     枠しか無いリストは条件ブロック `{{#…}}` でも空とみなす（中身の無い見出しを出さない。
-    `render.mjs` の `isBodylessDialogueItem()` / `isEmptyForBlock()`）。
+    `render.mjs` の `isBodylessDialogueItem()` / `isEmptyForBlock()`）。この判定は**キー付きの台詞リストだけ**に効く:
+    要素が `$display.role: "dialogueKey"` のキー項目（`Topic` / `Action` 等。build が合成変数 `__dialogueKeyNames`
+    に載せる）に値を持つときだけ枠とみなす。`Height_cm: [{ "value": null, "about_JP": "不詳" }]` のような
+    通常の `{value, about}` 配列や、キー項目を持たない `DialogueExamples` の要素は空扱いしない。
 - 合成変数（build が計算）:
   - `@DisplayName` / `@FormalName` / `@FormalNameCompact` … `*Name` 系の複数名（改行区切り）は
     **1 名ずつ鉤括弧で括る形**（`「87(ヤシナ)」または「87(ハナ)」`）で連結。`DisplayName` は改行が
