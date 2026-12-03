@@ -1,5 +1,13 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 依頼イラスト欄（AI 除外）と画像別クレジット表示を追加（2026-12-03）
+
+- `Works_NumberTales` の `Images` に `commissioned_PNGPath`（依頼イラスト（他作家）、`AI_Optout: true`）を追加した。他作家へ依頼して納品された作品を、取り決めで掲載できるものだけ縮小版で載せる欄。CC BY-NC 4.0 の対象外。
+- グローバル `db_type.json` にレコードの `Images_Credits`（`#Object|#Null`、`$enrich: false` / `$display.auto: false`）を追加した。形は 画像フィールド名 → 元の値 → `{ Artist_JP, Artist_EN, URL }`。
+- `lib/wrapper-common.js` の `CharacterValueWrapperRegistry` に built-in helper `formatImageCredit()` を追加し、`pages/characters.js` のギャラリーはその戻り値をキャプションへ連結するだけにした（main code / subscript 分離原則）。キャプションには作家名・作品 URL・「CC BY-NC 対象外」が付く。`pages/characters.html` の asset-version を 2026.12.03.1 に上げた。
+- `db_Primary.json` の 1・6・24・57 に `commissioned_PNGPath` の値とクレジットを入れ、縮小版 11 枚を `Images/DB_Primary/commissioned/` に置いた。61 はクレジットだけ入れてあり、画像本体と `commissioned_PNGPath` の値は配置待ち。`tests/data.commissioned-credits.test.js` が `commissioned_PNGPath` の全値にクレジットがあることを、`tests/pages.characters.image-credits.test.js` がキャプションの表示を確かめる。
+- 下流への波及: `lib/wrapper-common.js` のレジストリへの helper 追加、`pages/characters.js` の表示仕様（クレジットが無ければ従来どおり）と `db_type.json` の宣言追加。下流で取り込むと、`Images_Credits` を持つレコードでだけキャプションが変わる。
+
 ### ナンバーテールズの「数秘についての語り」に Topic を入れ、本文が空の枠をロールプレイプロンプトに出さない（2026-12-03）
 
 - `NumerospecStats.MotifCommentaries` に、`NumerospecStats` を持つ Primary 102 件・SemiPrimary 14 件・PrimaryHuman 2 件（計 118 件）の `Topic` / `TopicValue` を入れた（計 504 項目）。どの `Topic` を持つかは、CheatSheet-of_Numbers（`bf412b0`）の『数秘・占術・文化のいわれ』にその番号の項目があるかで決めた。数秘術・エンジェルナンバー・ヘブライ数字は全番号に付き（ヘブライ数字は 1〜999 のみ）、ゲマトリア・吉凶・伝承・語源・番号のいわれ・語呂・創作作品は項目がある番号だけに付く。ライフパス・ソウルナンバーは番号から決まらないため入れていない。数字（`PlainNumber`）は、番号が数字だけでない 8 件に、User が示した成り立ちだけを入れた。

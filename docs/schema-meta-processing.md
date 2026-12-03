@@ -637,6 +637,26 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 
 サイトの表示と `$palette` による配色抽出は対象外です。CreationsAI は manifest の各画像参照・原データの Images・AIHints・image-index を同じ許可集合で絞り、通常衣装と確認できない designAlt を共通代表画像の fallback にしません。AI API の実装は `addon-ai-tag` で管理し、develop に AIHints のエンドポイントを追加しません。権利上の運用は [第三者運用方針](third-party-policy.md) §3.2 を参照してください。
 
+#### 依頼イラスト欄と画像別クレジット（`commissioned_PNGPath` / `Images_Credits`）
+
+`Works_NumberTales` の `Images` に `commissioned_PNGPath`（`#PNGFilePath[]`、`AI_Optout: true`）を置きます。画像は `Images/DB_<DbName>/commissioned/<値>.png` に置き、値は拡張子なしで書きます。他作家の作品なので CC BY-NC の対象外です（[第三者運用方針](third-party-policy.md) §3.2）。
+
+レコードの `Images_Credits`（`#Object|#Null`、`$enrich: false` / `$display.auto: false`）は、画像フィールド名 → 元の値 → クレジットの形で書きます。
+
+```json
+"Images_Credits": {
+  "commissioned_PNGPath": {
+    "NTS-57_skeb-surume_aburi-12": {
+      "Artist_JP": "するめツナ",
+      "Artist_EN": "@surume_aburi",
+      "URL": "https://skeb.jp/@surume_aburi/works/12"
+    }
+  }
+}
+```
+
+キャラシートのギャラリーは `formatImageCredit()`（`pages/characters.js`）で、値に対応するクレジットと「CC BY-NC 対象外」をキャプションに添えます。値は `Images.<field>` の要素と完全一致で引きます（`Images_AIOptout` と同じ照合規則）。`tests/data.commissioned-credits.test.js` が、`commissioned_PNGPath` の全値にクレジットがあることを確かめます。
+
 `$Def_Faction` で導入した宣言（他の `$Def_*` でも同じ意味で使えます）:
 
 - `$dictRef: { from: "<兄弟の子要素名>", field: "<辞書行のキー>" }`

@@ -243,6 +243,15 @@ export function __resolveImagesRootOverrideForTest(workId) {
 	return resolveImagesRootOverride(workId);
 }
 
+/** 画像別クレジット（`Images_Credits`）とギャラリーのキャプションのテスト用フック */
+export function __formatImageCreditForTest(record, fieldName, rawValue, lang) {
+	return formatImageCredit(record, fieldName, rawValue, lang);
+}
+
+export async function __buildImageGalleryForTest(workId, record, imageFields, dbName = 'Primary', layer = '') {
+	return buildImageGallery(workId, record, imageFields, dbName, layer);
+}
+
 export async function __populateWorksForTest(initialWork) {
 	return populateWorks(initialWork);
 }
@@ -4543,6 +4552,23 @@ async function resolveImageValueToUrl(workId, dbName, field, val, layer = '') {
 }
 
 /**
+ * 画像1枚分の作者クレジット文字列を shared 層の built-in helper から受け取る。
+ *
+ * @description `Images_Credits` の解釈・整形は `lib/wrapper-common.js` の
+ * `CharacterValueWrapperRegistry.formatImageCredit` に集約している。ここは呼び出すだけで、
+ * レジストリが無い環境では空文字（＝従来どおりのキャプション）を返す。
+ * @param {Object} record - キャラクターレコード
+ * @param {string} fieldName - 画像フィールド名
+ * @param {*} rawValue - 画像フィールドの1要素
+ * @param {string} lang - 'jp' | 'en'
+ * @returns {string} クレジット文字列（該当なしは空文字）
+ */
+function formatImageCredit(record, fieldName, rawValue, lang) {
+	const text = getCharacterValueWrapperRegistry()?.formatImageCredit?.(record, fieldName, rawValue, lang);
+	return typeof text === 'string' ? text : '';
+}
+
+/**
  * Enhanced image gallery building with dynamic field resolution
  * Creates gallery items with appropriate URLs based on extracted image fields
  * @param {string} workId - Work ID
@@ -4601,9 +4627,10 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 			const url = await resolveImageValueToUrl(workId, dbName, field, val, layer);
 
 			if (url) {
+				const credit = formatImageCredit(record, field.field, val, lang);
 				const imageItem = {
 					url,
-					caption: fieldLabel + (isArray && values.length > 1 ? ` (${i + 1}/${values.length})` : ''),
+					caption: fieldLabel + (isArray && values.length > 1 ? ` (${i + 1}/${values.length})` : '') + (credit ? ` ${credit}` : ''),
 					type: field.field,
 					alt: `${fieldLabel} - ${record.Name || record.FormalName || 'Character'}`,
 					category: field.category,
