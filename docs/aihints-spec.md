@@ -266,7 +266,7 @@ Cloud Run POST /generate
 
 衣装辞書の `AI_Optout: true` は `AppearanceDetail` の該当衣装と、その衣装を明示した AIHints の文へ適用します。自由文に拒否衣装の記述が混ざる場合は、その文全体を除きます。衣装辞書は `Dictionaries/db_meta.json` の `keyField` / `dictFile` 宣言から読み、サイトの表示用原JSONは変更しません。
 
-AI 生成物（フィールドの `isAIGeneration: true` かレコードの `Images_AIGeneration`。`docs/schema-meta-processing.md`）は公式のデザイン参照に使いません。権利の許可とは別の軸なので、許可表の `paths` からは外さず、別の一覧 `generatedPaths` に載せます。API は `generatedPaths` の画像を AIHints の `reference_images` からだけ外し、`Images` の値はそのまま返します。`generatedPaths` を持たない旧形式の表は空の一覧として扱い、形の壊れた一覧を持つ表は不明な表として扱います。`tools/patch-aihints.mjs` も、AI 生成物を参照画像（設定原画・コアフォルダ画像・年賀絵・デザイン表など）の候補に選びません。
+AI 生成物（フィールドの `isAIGeneration: true` かレコードの `Images_AIGeneration`。`docs/schema-meta-processing.md`）は公式のデザイン参照に使いません。権利の許可とは別の軸なので、許可表の `paths` からは外さず、別の一覧 `generatedPaths` に載せます。API は `generatedPaths` の画像を AIHints の `reference_images` からだけ外し、`Images` の値はそのまま返します。レコードの `Images_AIGeneration` は、返す `Images` に残った値だけへ絞って返します（利用者が AI 生成物を見分けられるように）。`generatedPaths` を持たない旧形式の表は空の一覧として扱い、形の壊れた一覧を持つ表は不明な表として扱います。`tools/patch-aihints.mjs` も、AI 生成物を参照画像（設定原画・コアフォルダ画像・年賀絵・デザイン表など）の候補に選びません。
 
 AI除外レコードは一覧・検索へ出さず、単件は404です。メタ応答では除外画像一覧や画像の例を取り除きます。許可表が未生成・旧形式・更新途中の場合、衣装とレコードの権利も判定できないため records・検索・AIHints は503で閉じます。表は各リクエストでR2から直接読み、API応答も `Cache-Control: no-store` とします。通常のサイトと `develop` の `/api/v1/` は対象外です。
 

@@ -44,6 +44,37 @@ export function filterAIResponse(data, policy, { workKey, dbName, metadata = fal
   const designReference = (value) => permitted(value) && !generated.has(canonicalAIImagePath(value));
   const costumeRows = valid ? policy.costumes[workKey] ?? [] : [];
 
+  /** Images は migration で確定した参照キーだけを残す。 */
+  function filterImages(child, allowed, db) {
+    const images = {};
+    if (allowed && child && typeof child === 'object' && !Array.isArray(child)) {
+      for (const [field, raw] of Object.entries(child)) {
+        const accepted = (entry) => references.has(imageReferenceKey(workKey, db, field, entry));
+        if (Array.isArray(raw)) images[field] = raw.filter(accepted);
+        else if (accepted(raw)) images[field] = raw;
+      }
+    }
+    return images;
+  }
+
+  /**
+   * AI 生成物の印は、返す Images に残った値だけへ絞って渡す。
+   * 子キーが `*_PNGName` なので汎用の除去に任せると印ごと消え、AI 生成物を見分けられなくなる。
+   */
+  function filterGenerationMarks(marks, images, allowed, db) {
+    if (marks === null) return null;
+    const kept = filterImages(images, allowed, db);
+    const output = {};
+    if (!marks || typeof marks !== 'object' || Array.isArray(marks)) return output;
+    for (const [field, values] of Object.entries(marks)) {
+      if (!Array.isArray(values)) continue;
+      const returned = Array.isArray(kept[field]) ? kept[field] : field in kept ? [kept[field]] : [];
+      const listed = values.filter((entry) => typeof entry === 'string' && returned.includes(entry));
+      if (listed.length) output[field] = listed;
+    }
+    return output;
+  }
+
   /** meta の例や除外宣言に残るファイル名も、AI API では配信しない。 */
   function sanitize(value, allowed, db) {
     if (typeof value === 'string') {
@@ -58,16 +89,11 @@ export function filterAIResponse(data, policy, { workKey, dbName, metadata = fal
       if (key === 'Images_AIOptout' || key === 'Images_Appearance' || key === '_DBCrossLinkPath') continue;
       if (metadata && (key === 'AppearanceDetail' || key === 'AIHints')) continue;
       if (key === 'Images') {
-        if (child === null) { output[key] = null; continue; }
-        const images = {};
-        if (allowed && child && typeof child === 'object' && !Array.isArray(child)) {
-          for (const [field, raw] of Object.entries(child)) {
-            const accepted = (entry) => references.has(imageReferenceKey(workKey, db, field, entry));
-            if (Array.isArray(raw)) images[field] = raw.filter(accepted);
-            else if (accepted(raw)) images[field] = raw;
-          }
-        }
-        output[key] = images;
+        output[key] = child === null ? null : filterImages(child, allowed, db);
+        continue;
+      }
+      if (key === 'Images_AIGeneration') {
+        output[key] = filterGenerationMarks(child, value.Images, allowed, db);
         continue;
       }
       // Images 以外の画像型の例は、その参照の許諾根拠が確定していないため除く。

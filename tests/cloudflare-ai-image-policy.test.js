@@ -201,6 +201,17 @@ describe('AI API image policy', () => {
     expect(filterAIResponse(record, policy, { workKey: '#Works_Alpha', dbName: 'Primary' }).AIHints.common.reference_images.main).toBe(ok);
   });
 
+  it('AI 生成物の印は、返す Images に残った値だけを残して渡す', () => {
+    const marked = { ...record, Images_AIGeneration: { concept_PNGName: ['ok'], arts_PNGPath: ['hint-only', 'shared', 'blocked-file'], cardDesign_PNGName: ['card'] } };
+    const filtered = filterAIResponse(marked, policy, { workKey: '#Works_Alpha', dbName: 'Primary' });
+    // 許可された画像の印は残り、除外された画像（共有画像・非公開レコードの参照・個別除外・フィールド除外）の印は値ごと消える
+    expect(filtered.Images.arts_PNGPath).toEqual([]);
+    expect(filtered.Images_AIGeneration).toEqual({ concept_PNGName: ['ok'] });
+    expect(filterAIResponse({ ...record, Images_AIGeneration: null }, policy, { workKey: '#Works_Alpha', dbName: 'Primary' }).Images_AIGeneration).toBeNull();
+    // 壊れた表では画像と一緒に印も残さない
+    expect(filterAIResponse(marked, null, { workKey: '#Works_Alpha', dbName: 'Primary' }).Images_AIGeneration).toEqual({});
+  });
+
   it('AI 生成物の表が無い旧形式は受け付け、壊れた表は不明な表として画像を除く', () => {
     const { generatedPaths: _omit, ...legacy } = policy;
     expect(filterAIResponse(record, legacy, { workKey: '#Works_Alpha', dbName: 'Primary' }).Images.concept_PNGName).toBe('ok');
