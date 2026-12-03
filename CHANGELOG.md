@@ -1,5 +1,13 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 依頼イラスト欄（AI 除外）と画像別クレジット表示を追加（2026-12-03）
+
+- `Works_NumberTales` の `Images` に `commissioned_PNGPath`（依頼イラスト（他作家）、`AI_Optout: true`）を追加した。他作家へ依頼して納品された作品を、取り決めで掲載できるものだけ縮小版で載せる欄。CC BY-NC 4.0 の対象外。
+- グローバル `db_type.json` にレコードの `Images_Credits`（`#Object|#Null`、`$enrich: false` / `$display.auto: false`）を追加した。形は 画像フィールド名 → 元の値 → `{ Artist_JP, Artist_EN, URL }`。
+- `pages/characters.js` に `formatImageCredit()` を追加し、ギャラリーのキャプションへ作家名・作品 URL・「CC BY-NC 対象外」を添えるようにした。`pages/characters.html` の asset-version を 2026.12.03.1 に上げた。
+- `db_Primary.json` の 1・6・24・57・61 にクレジットの受け皿を入れた（画像本体と `commissioned_PNGPath` の値は作者が後から追加する）。`tests/data.commissioned-credits.test.js` が、`commissioned_PNGPath` の全値にクレジットがあることを確かめる。
+- 下流への波及: `pages/characters.js` の表示仕様（クレジットが無ければ従来どおり）と `db_type.json` の宣言追加。下流で取り込むと、`Images_Credits` を持つレコードでだけキャプションが変わる。
+
 ### NumberTales-HTML_CSS の Copilot 自動ロード版も同期の対象にする（2026-12-03）
 
 - `tools/roleplay-consumers.json` の NumberTales-HTML_CSS `.github/instructions/roleplay.instructions.md` を `notify` から `character-block`（正本 `nts-00`）へ変えた。理由: このファイルは圧縮版ではなく `copilot-roleplay-prompt.md` の全文転記で、同リポジトリの正本の冒頭注記と AGENTS.md §2.7 は「正本を更新したら自動ロード版も同期する」と定めている。`notify` のままだと同期 PR が正本だけを更新し、Copilot の読み込み経路によって設定が食い違っていた（NumberTales-HTML_CSS PR #8 の Codex レビュー指摘）。キャラクター設定ブロックの外（frontmatter・注記・命令文・末尾の節）は従来どおり書き換えない。
