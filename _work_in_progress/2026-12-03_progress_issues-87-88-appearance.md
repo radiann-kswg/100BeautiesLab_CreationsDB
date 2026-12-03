@@ -8,7 +8,9 @@ sub3 で作業。権利設定と外見の照合基準は `develop` の `e9be3560
 | --- | --- | --- |
 | NTS-36 | 両形態で本人左の耳の下に短い結び毛束が1房。毛束を共通の髪項目として追加し、`Laterality` を `#Lat_Left` にした。耳の高さは角度の影響を切り分けられなかった。 | [設定画](https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-36.png) · [コアフォルダ](https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/corefolder/36/emstk_corefolderNTS-36-1.png) |
 | NTS-63 | 両形態で本人左の耳の後ろにサーモンピンクのリボンが張り出す。首前の蝶ネクタイとは別の項目にし、`Laterality` を `#Lat_Left` にした。 | [設定画](https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-63.png) · [コアフォルダ](https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/corefolder/63/emstk_corefolderNTS-63-1.png) |
-| NTS-333 | 両形態で首前の灰色のリボン中央に青い丸型ブローチが1個。光輪は輪・丸い点・淡灰色の三角面・黄と橙の三角・上端の短い棒を外見に記載し、意匠の由来は備考へ移した。CLI 検証時に見つかった番号項目の空の画像名は `null` に正規化した。 | [前後の設定画](https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_SemiPrimary/concept/cnsp_imgNTS-333.png) · [コアフォルダ](https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_SemiPrimary/corefolder/333/emstk_corefolderNTS-333-1.png) |
+| NTS-333 | 両形態で首前の灰色のリボン中央に青い丸型ブローチが1個。光輪は輪・丸い点・淡灰色の三角面・黄と橙の三角・上端の短い棒を外見に記載した。CLI 検証時に見つかった番号項目の空の画像名は `null` に正規化した。 | [前後の設定画](https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_SemiPrimary/concept/cnsp_imgNTS-333.png) · [コアフォルダ](https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_SemiPrimary/corefolder/333/emstk_corefolderNTS-333-1.png) |
+
+光輪の意匠の由来はダイアル式通話機と通信マーク。ShapeChangerAI と GeneratorsAI は `AppearanceDetail` の注記も描画・検査用の入力にするため、光輪の `Note_JP` と `Note_EN` は空欄とし、由来はこのログに記録する。首元のリボン、ブローチ、光輪の英語表記3点は作者承認済み。 [下流からの指摘](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/90#issuecomment-7367166569) · [作者の承認](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/90#discussion_r4779895186)
 
 ## 類似項目の点検
 
@@ -30,4 +32,5 @@ sub3 で作業。権利設定と外見の照合基準は `develop` の `e9be3560
 
 - `patch-appearance-detail.mjs` の dry-run で3レコードの根拠画像と型を確認後、外見の差分を適用。データの項目順は1467レコードすべて一致し、`develop` の Vitest は88ファイル1554テストが通過。
 - `addon-ai-tag` 側へ該当する外見修正を取り込み、`patch-aihints.mjs --resync-structural` を対象番号に絞って実行。生成側での画像再現試験は未実施。
+- #90 のレビュー対応後、ShapeChangerAI と GeneratorsAI の外見テキスト整形を人型・コアフォルダの両方で実行。光輪の行から由来の語が消え、三角面と棒の記述、首前のブローチ1個の記述が残ることを確認した。
 - PR #86 の同期ツールは、区切り線の後ろの空白行、複数の区切り線、Setext 見出し、コード内の記号を含むケースを修正し、25テストが通った。Tarot の Python による生成処理はこの環境で未実行。 [PR #86](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/86)
