@@ -657,6 +657,26 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 
 サイト（`pages/characters.js`）は同じ規則を `isAIGeneratedAssetValue()` で持ち（ページは `pkg/` を読み込まないため）、ギャラリーの画像・詳細ヒーローのポスター・3D アバター（`vrmViewerSection`）に「AI生成」/「AI-generated」バッジを付けます。拡大表示の説明文と読み上げ名にも「（AI生成）」を添えます。一覧のサムネイルと、AppearanceDetail・TailsUnit の部位図は対象外です。CreationsAI と GeneratorsAI は、AI 生成物を公式の設定画として参照画像に使いません（[第三者運用方針](third-party-policy.md) §3.2）。
 
+#### 依頼イラスト欄と画像別クレジット（`commissioned_PNGPath` / `Images_Credits`）
+
+`Works_NumberTales` の `Images` に `commissioned_PNGPath`（`#PNGFilePath[]`、`AI_Optout: true`）を置きます。画像は `Images/DB_<DbName>/commissioned/<値>.png` に置き、値は拡張子なしで書きます。他作家の作品なので CC BY-NC の対象外です（[第三者運用方針](third-party-policy.md) §3.2）。
+
+レコードの `Images_Credits`（`#Object|#Null`、`$enrich: false` / `$display.auto: false`）は、画像フィールド名 → 元の値 → クレジットの形で書きます。
+
+```json
+"Images_Credits": {
+  "commissioned_PNGPath": {
+    "NTS-57_skeb-surume_aburi-12": {
+      "Artist_JP": "するめツナ",
+      "Artist_EN": "@surume_aburi",
+      "URL": "https://skeb.jp/@surume_aburi/works/12"
+    }
+  }
+}
+```
+
+キャラシートのギャラリーは `formatImageCredit()`（`pages/characters.js`）で、値に対応するクレジットと「CC BY-NC 対象外」をキャプションに添えます。値は `Images.<field>` の要素と完全一致で引きます（`Images_AIOptout` と同じ照合規則）。`tests/data.commissioned-credits.test.js` が、`commissioned_PNGPath` の全値にクレジットがあることを確かめます。
+
 `$Def_Faction` で導入した宣言（他の `$Def_*` でも同じ意味で使えます）:
 
 - `$dictRef: { from: "<兄弟の子要素名>", field: "<辞書行のキー>" }`

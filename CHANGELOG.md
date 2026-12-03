@@ -6,6 +6,7 @@
 - `lib/data-common.js` `EnrichmentProcessor.mergeFromLinkedRecord()`: 同じ DB のルート `_DBLink` で `Images` / `VRMs` を参照先から穴埋めしたとき、参照先の `Images_AIGeneration` / `VRMs_AIGeneration` も一緒に引き継ぐ。印だけの継承はしない（`$enrich: false` のまま）。継承先の印が中身の無いオブジェクト（`{}`）のときも「印なし」とみなして参照先の印を引き継ぐ。理由: 画像を継承しても印が落ち、AI 生成の画像がバッジ無しで表示されていた。`{}` の印も、空値の判定が配列・文字列しか見ていなかったため同じ症状になっていた（どちらも Copilot 指摘）。`_enrichment` の出力形状は変えていない。
 - `pages/characters.js` `isAIGeneratedAssetValue()`: フィールド宣言を受け取り、宣言の無いフィールドはファイル単位の印があっても `false` を返す（`pkg` の `isAIGeneratedAsset()` と同じ規則）。ギャラリーの未宣言キーのフォールバックと VRM カードが対象。未宣言キーでも `_DBCrossLinkPath` の参照先フィールドの宣言は読む（Copilot 指摘）。
 - `pkg/ai-image-policy.mjs` `isAIGeneratedAsset()`: オプション `resolveTargetFields`（参照先 DB の合流済み `<container>.$type` を返す関数）を足し、渡されたときは `_DBCrossLinkPath` の参照先フィールド（`_Field`、省略時は参照元と同名）の `isAIGeneration: true` も見る。参照先は DB だけを指してレコードを特定しないため、参照先レコードのファイル単位の印は辿れない（`docs/schema-meta-processing.md` に記載）。オプションを渡さない呼び出しの結果は変わらない（Copilot 指摘）。
+- `pages/characters.js` `buildImageGallery()`: PR #99（依頼イラスト欄と画像別クレジット）と合わせ、ギャラリーの画像はクレジット（`formatImageCredit()`）と「AI生成」の印（`isAIGeneratedAssetValue()`）を両方持つ。クレジットは `_DBCrossLinkPath` の展開後も元の値で引く。`data/db_type.json` は `Images_AIOptout` → `Images_AIGeneration` → `Images_Credits` の順に並べた。両 PR が同じ値に上げていた `pages/characters.html` の `asset-version` を `2026.12.03.2` に上げ直した。
 - 下流への波及: あり（`pkg/ai-image-policy.mjs` の任意オプション・`lib/data-common.js` の enrich・`pages/characters.js` の表示・`tools/patch-appearance-detail.mjs`）。既存データに AI 生成物の指定は無いので、取り込んでも表示は変わらない。
 - テスト: `tests/patch-appearance-detail.test.js`（拒否 DB を `_Work` で指定した参照）、`tests/enrich.dblink.jump.merge.test.js`（`Images` / `VRMs` の印の継承・継承先の印が `{}` のとき・自前の値を持つとき）、`tests/pages.characters.ui-output.test.js`（未宣言キーの印）、`tests/ai-image-policy.test.js`（`resolveTargetFields`）。
 
@@ -43,6 +44,14 @@
 - `data/Works_UnauthedLogica/DataBases/db_meta.json` の `#DB_PrimaryMobs.AI_Optout` を `true` から `false` に変えた。理由: 作者（サークル主）の判断で、7274オートマトン（例: 7274IS181:アリス）のメカデザインラフを GeneratorsAI の OpenAI / Gemini パイプラインで生成できるようにするため。`#DB_Primary`（人形兵ゼロイドほか）は `true` のまま。
 - 権利軸の JSON なので develop を正典とし、`addon-ai-tag` へは通常の一方向マージで取り込む。CreationsAI の `ai_training.allowed` は、取り込みと再ビルドの後にレコード単位の判定（`isPrivate`・Progress の `AI_Unready` など）を経て決まる。
 - 下流への波及: データのみ（フレームワークの変更なし）。
+
+### 依頼イラスト欄（AI 除外）と画像別クレジット表示を追加（2026-12-03）
+
+- `Works_NumberTales` の `Images` に `commissioned_PNGPath`（依頼イラスト（他作家）、`AI_Optout: true`）を追加した。他作家へ依頼して納品された作品を、取り決めで掲載できるものだけ縮小版で載せる欄。CC BY-NC 4.0 の対象外。
+- グローバル `db_type.json` にレコードの `Images_Credits`（`#Object|#Null`、`$enrich: false` / `$display.auto: false`）を追加した。形は 画像フィールド名 → 元の値 → `{ Artist_JP, Artist_EN, URL }`。
+- `lib/wrapper-common.js` の `CharacterValueWrapperRegistry` に built-in helper `formatImageCredit()` を追加し、`pages/characters.js` のギャラリーはその戻り値をキャプションへ連結するだけにした（main code / subscript 分離原則）。キャプションには作家名・作品 URL・「CC BY-NC 対象外」が付く。`pages/characters.html` の asset-version を 2026.12.03.1 に上げた。
+- `db_Primary.json` の 1・6・24・57 に `commissioned_PNGPath` の値とクレジットを入れ、縮小版 11 枚を `Images/DB_Primary/commissioned/` に置いた。61 はクレジットだけ入れてあり、画像本体と `commissioned_PNGPath` の値は配置待ち。`tests/data.commissioned-credits.test.js` が `commissioned_PNGPath` の全値にクレジットがあることを、`tests/pages.characters.image-credits.test.js` がキャプションの表示を確かめる。
+- 下流への波及: `lib/wrapper-common.js` のレジストリへの helper 追加、`pages/characters.js` の表示仕様（クレジットが無ければ従来どおり）と `db_type.json` の宣言追加。下流で取り込むと、`Images_Credits` を持つレコードでだけキャプションが変わる。
 
 ### ナンバーテールズの「数秘についての語り」に Topic を入れ、本文が空の枠をロールプレイプロンプトに出さない（2026-12-03）
 

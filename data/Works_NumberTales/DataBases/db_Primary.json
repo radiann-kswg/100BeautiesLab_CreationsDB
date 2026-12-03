@@ -11,7 +11,17 @@
         "1/emstk_corefolderNTS-1-1",
         "1/emstk_corefolderNTS-1-2"
       ],
-      "arts_PNGPath": ["humanoids/2023/art_imgNTS-1-humanoid"]
+      "arts_PNGPath": ["humanoids/2023/art_imgNTS-1-humanoid"],
+      "commissioned_PNGPath": ["NTS-1_skeb-yodare0p0-101"]
+    },
+    "Images_Credits": {
+      "commissioned_PNGPath": {
+        "NTS-1_skeb-yodare0p0-101": {
+          "Artist_JP": "よだれ",
+          "Artist_EN": "@yodare0p0",
+          "URL": "https://skeb.jp/@yodare0p0/works/101"
+        }
+      }
     },
     "FormalName_JP": "ナンバーテールズ1番機",
     "FormalName_EN": "NumberTales #1",
@@ -2351,7 +2361,22 @@
         "6/emstk_corefolderNTS-6-2",
         "6/emstk_corefolderNTS-6-3"
       ],
-      "arts_PNGPath": ["corefolders/sphericateDay/art_sphericateDay202302r1"]
+      "arts_PNGPath": ["corefolders/sphericateDay/art_sphericateDay202302r1"],
+      "commissioned_PNGPath": ["NTS-6_skeb-yodare0p0-50_1", "NTS-6_skeb-yodare0p0-50_2"]
+    },
+    "Images_Credits": {
+      "commissioned_PNGPath": {
+        "NTS-6_skeb-yodare0p0-50_1": {
+          "Artist_JP": "よだれ",
+          "Artist_EN": "@yodare0p0",
+          "URL": "https://skeb.jp/@yodare0p0/works/50"
+        },
+        "NTS-6_skeb-yodare0p0-50_2": {
+          "Artist_JP": "よだれ",
+          "Artist_EN": "@yodare0p0",
+          "URL": "https://skeb.jp/@yodare0p0/works/50"
+        }
+      }
     },
     "FormalName_JP": "ナンバーテールズ6番機",
     "FormalName_EN": "NumberTales #6",
@@ -10181,7 +10206,47 @@
         "corefolders/sphericateDay/art_sphericateDay202302r1",
         "humanoids/2023/art_imgNTS-24-humanoid",
         "corefolders/arts_imgNTS-24-corefolderMakingSample"
-      ]
+      ],
+      "commissioned_PNGPath": ["NTS-24_skeb-minikitty-12_1", "NTS-24_skeb-minikitty-12_2", "NTS-24_skeb-minikitty-12_3", "NTS-24_skeb-minikitty-12_4", "NTS-24_skeb-minikitty-12_5", "NTS-24_skeb-minikitty-12_6", "NTS-24_skeb-minikitty-12_7"]
+    },
+    "Images_Credits": {
+      "commissioned_PNGPath": {
+        "NTS-24_skeb-minikitty-12_1": {
+          "Artist_JP": "みにきち",
+          "Artist_EN": "@minikitty",
+          "URL": "https://skeb.jp/@minikitty/works/12"
+        },
+        "NTS-24_skeb-minikitty-12_2": {
+          "Artist_JP": "みにきち",
+          "Artist_EN": "@minikitty",
+          "URL": "https://skeb.jp/@minikitty/works/12"
+        },
+        "NTS-24_skeb-minikitty-12_3": {
+          "Artist_JP": "みにきち",
+          "Artist_EN": "@minikitty",
+          "URL": "https://skeb.jp/@minikitty/works/12"
+        },
+        "NTS-24_skeb-minikitty-12_4": {
+          "Artist_JP": "みにきち",
+          "Artist_EN": "@minikitty",
+          "URL": "https://skeb.jp/@minikitty/works/12"
+        },
+        "NTS-24_skeb-minikitty-12_5": {
+          "Artist_JP": "みにきち",
+          "Artist_EN": "@minikitty",
+          "URL": "https://skeb.jp/@minikitty/works/12"
+        },
+        "NTS-24_skeb-minikitty-12_6": {
+          "Artist_JP": "みにきち",
+          "Artist_EN": "@minikitty",
+          "URL": "https://skeb.jp/@minikitty/works/12"
+        },
+        "NTS-24_skeb-minikitty-12_7": {
+          "Artist_JP": "みにきち",
+          "Artist_EN": "@minikitty",
+          "URL": "https://skeb.jp/@minikitty/works/12"
+        }
+      }
     },
     "FormalName_JP": "ナンバーテールズ24番機",
     "FormalName_EN": "NumberTales #24",
@@ -24282,7 +24347,17 @@
       "arts_PNGPath": [
         "humanoids/2023/art_imgNTS-57-humanoid",
         "corefolders/sphericateDay/art_sphericateDay202305-imgNTS-57"
-      ]
+      ],
+      "commissioned_PNGPath": ["NTS-57_skeb-surume_aburi-12"]
+    },
+    "Images_Credits": {
+      "commissioned_PNGPath": {
+        "NTS-57_skeb-surume_aburi-12": {
+          "Artist_JP": "するめツナ",
+          "Artist_EN": "@surume_aburi",
+          "URL": "https://skeb.jp/@surume_aburi/works/12"
+        }
+      }
     },
     "FormalName_JP": "ナンバーテールズ57番機",
     "FormalName_EN": "NumberTales #57",
@@ -25832,6 +25907,15 @@
         "61/emstk_corefolderNTS-61-idol2"
       ],
       "designAlt_PNGPath": ["catalog/chr-dsgn-alt_wipNTS-61-idol"]
+    },
+    "Images_Credits": {
+      "commissioned_PNGPath": {
+        "NTS-61_skeb-NEO_lapis_-43": {
+          "Artist_JP": "MUSASHI",
+          "Artist_EN": "MUSASHI (@NEO_lapis_)",
+          "URL": "https://skeb.jp/@NEO_lapis_/works/43"
+        }
+      }
     },
     "FormalName_JP": "ナンバーテールズ61番機",
     "FormalName_EN": "NumberTales #61",
