@@ -1,5 +1,23 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### トレッドと錦野舞の写しで「性格」の節を残す（2026-12-03）
+
+- `tools/roleplay-consumers.json` の NumberTales-GeneratorsAI（`SOUL.md` と `.roleplay-datas/roleplay-prompt.md`）と Tarot-byFateLineDealer（`roleplay.instructions.md`）に `keep: ["## 「X」の性格"]` を足した。理由: 両リポジトリの写しは「最新版に無い節はこのファイルの文面を保つ」と定めていて、NumberTales-GeneratorsAI の AGENTS.md §2.2 は「性格」の節を名指ししている。正本は性格を「概要」と「口調」へ畳み込んで独立節を持たないため、`keep` が無いと同期のたびにこの節が消え、各リポジトリの運用ルールと食い違っていた（NumberTales-GeneratorsAI PR #8 の Codex レビュー指摘）。ほかの写しは従来どおり正本に無い節を消す。
+- `docs/roleplay-prompt-generation.md` の `character-block` の説明に、この 2 リポジトリが `keep` を使う理由を足した。
+- 下流への波及: 本リポジトリ固有の対応表とドキュメントのみ。
+
+### sections モードで写しの区切り線（---）を保つ（2026-12-03）
+
+- `tools/sync-roleplay-consumers.mjs` の `sections` モードが、上書きした節の末尾にあった区切り線（`---` 等）を消していたのを直した。節末尾の区切り線は写しの体裁として扱い、上書きした節は写しの区切り線を保つ。`drop` で消す節の区切り線は直前の節へ移し、写しに無い節を差し込むときは区切り線をその後ろへ送る。正本側の節末尾の区切り線は持ち込まない。理由: 2026-12-03 の同期で、SeventyEight-HTML_CSS の写し 3 つから「口調の例」と「キャラクター設定について」の間の `---` が消えた。
+- `tests/sync-roleplay-consumers.test.js` に区切り線の保持（上書き・削除・差し込み・冪等）のテストを追加した。
+- 下流への波及: 本リポジトリ固有のツールとテストのみ。
+
+### ロールプレイプロンプトの写しの対応表から Tarot の SOUL.md を外す（2026-12-03）
+
+- `tools/roleplay-consumers.json` から Tarot-byFateLineDealer の `SOUL.md` を外した。理由: 2026-12-02 の Tarot 側の更新（f878bca）で `SOUL.md` が `roleplay.instructions.md` を指すだけの案内になり、キャラクター設定ブロックを持たなくなった。対応表に残っていると同期ツールが毎回エラー（写しにキャラクター設定ブロックがありません）を出す。錦野舞の写しは引き続き `roleplay.instructions.md` を `character-block` で同期する。
+- Tarot に `post: python3 procedures/build_skills.py` を足した。理由: Tarot の外部配布用スキル（`plugins/tarot-by-fateline-dealer/` の `nishikino-mai/references/persona.md`）は `roleplay.instructions.md` の写しで、Tarot の AGENTS.md §5 が正本を変えたら再生成することを求めている。再生成しないと Tarot 側の `build_skills.py --check` が落ちる。`docs/roleplay-prompt-generation.md` の `post` の例にも足した。
+- 下流への波及: 本リポジトリ固有の対応表とドキュメントのみ。
+
 ### ロールプレイプロンプトの写しの対応表に零零以外の写しを追加し、浅いクローンの「要確認」誤判定を直す（2026-12-02）
 
 - `tools/roleplay-consumers.json` に、対応表から漏れていた写しを追加した。Tarot-byFateLineDealer の `SOUL.md`（錦野舞。2026-11-30 に `roleplay.instructions.md` と同じ内容で追加されていた）は `character-block` で同期する。GeneratorsAI の `SOUL.md`（57(イズナ)の要約）と、Copilot 自動ロード用の圧縮版（GeneratorsAI の 57、NumberTales-GeneratorsAI のトレッド、CreationsAI・ShauErRider-HTML_CSS・CharacterVRMs の扇一春）は書き換えず `notify` で「要確認」だけ出す。各リポジトリの写しが参照する正本のパスは、すべて develop に実在することを確かめた。

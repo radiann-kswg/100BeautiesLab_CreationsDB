@@ -228,6 +228,153 @@ describe("syncSections", () => {
     const once = syncSections(target, SOURCE, { drop: ["## 「X」の性格"] });
     expect(syncSections(once, SOURCE, { drop: ["## 「X」の性格"] })).toBe(once);
   });
+
+  it("写しの節末尾の区切り線（---）を、上書き・削除・差し込みのあとも同じ境目に保つ", () => {
+    const ruled = md(
+      "# キャラクター正本 — X",
+      "",
+      "## 「X」の概要",
+      "",
+      "- 古い概要",
+      "",
+      "## 「X」の性格",
+      "",
+      "- 古い性格",
+      "",
+      "---",
+      "",
+      "## 「X」のキャラクター設定について",
+      "",
+      "- URL",
+      "",
+    );
+    const source = md(
+      "# あなたが演じる「X」というキャラクターについて",
+      "",
+      "## 「X」の概要",
+      "",
+      "- 新しい概要",
+      "",
+      "## 「X」の口調",
+      "",
+      "- 新しい口調",
+      "",
+      "---",
+      "",
+    );
+    const out = syncSections(ruled, source, { drop: ["## 「X」の性格"] });
+    expect(out).toBe(
+      md(
+        "# キャラクター正本 — X",
+        "",
+        "## 「X」の概要",
+        "",
+        "- 新しい概要",
+        "",
+        "## 「X」の口調",
+        "",
+        "- 新しい口調",
+        "",
+        "---",
+        "",
+        "## 「X」のキャラクター設定について",
+        "",
+        "- URL",
+      ),
+    );
+    expect(syncSections(out, source, { drop: ["## 「X」の性格"] })).toBe(out);
+  });
+
+  it("上書きした節の末尾の区切り線を残し、正本の区切り線は持ち込まない", () => {
+    const ruled = md(
+      "## 「X」の概要",
+      "",
+      "- 古い概要",
+      "",
+      "---",
+      "",
+      "## 「X」のキャラクター設定について",
+      "",
+      "- URL",
+    );
+    const out = syncSections(
+      ruled,
+      SOURCE.replace("- 新しい口調", "- 新しい口調\n\n***"),
+    );
+    expect(out.match(/^---$/gm)).toHaveLength(1);
+    expect(out).not.toMatch(/^\*\*\*$/m);
+    // 差し込んだ節は区切り線の手前（キャラクター設定の側）に入る
+    expect(out.indexOf("- 「新しい例」")).toBeLessThan(out.indexOf("---"));
+    expect(out.indexOf("---")).toBeLessThan(
+      out.indexOf("## 「X」のキャラクター設定について"),
+    );
+  });
+
+  it("空白だけの行や記号間に空白がある区切り線も扱う", () => {
+    const target = md(
+      "## 「X」の概要",
+      "",
+      "- 古い概要",
+      "",
+      "- - -",
+      "  ",
+      "## Links",
+      "URL",
+    );
+    const source = SOURCE.replace("- 新しい概要", "- 新しい概要\n\n***\n \n");
+    const out = syncSections(target, source);
+    expect(out).toContain("- - -\n\n## Links");
+    expect(out).not.toContain("***");
+    expect(syncSections(out, source)).toBe(out);
+  });
+
+  it("削除する節の区切り線を、先頭でも直前の節に区切り線がある場合でも残す", () => {
+    const target = md(
+      "## Drop first",
+      "---",
+      "",
+      "## 「X」の概要",
+      "",
+      "old",
+      "",
+      "***",
+      "",
+      "## Drop later",
+      "___",
+      "",
+      "## Links",
+      "URL",
+    );
+    const options = { drop: ["## Drop first", "## Drop later"] };
+    const out = syncSections(target, SOURCE, options);
+    expect(out.startsWith("---\n\n## 「X」の概要")).toBe(true);
+    expect(out).toContain("***\n\n___\n\n## Links");
+    expect(out).not.toContain("## Drop");
+    expect(syncSections(out, SOURCE, options)).toBe(out);
+  });
+
+  it("Setext 見出しの下線やコード中の記号列を区切り線として移動しない", () => {
+    const source = SOURCE.replace(
+      "- 新しい概要",
+      "- 新しい概要\n\n    value\n    ---",
+    );
+    const target = md(
+      "## 「X」の概要",
+      "old",
+      "",
+      "## Links",
+      "",
+      "Local heading",
+      "---",
+    );
+    expect(syncSections(target, source)).toContain("    value\n    ---");
+    expect(syncSections(target, source)).toContain("Local heading\n---");
+
+    const fenced = md("## Links", "", "```text", "", "***");
+    expect(syncSections(fenced, SOURCE)).toContain(
+      "## Links\n\n```text\n\n***\n\n",
+    );
+  });
 });
 
 describe("planTarget", () => {
