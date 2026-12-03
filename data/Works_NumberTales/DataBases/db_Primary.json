@@ -483,7 +483,14 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": { "hideText": "検証中" },
-      "SafetyLevel": { "hideText": "非公開" }
+      "SafetyLevel": { "hideText": "非公開" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "א׳（アレフ＝牛）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -936,7 +943,13 @@
         "Luck": { "EffectText": "希薄" },
         "Communication": { "EffectText": "絶大" }
       },
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 2, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 2, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ב׳（ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 2, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -1337,7 +1350,14 @@
         "Communication": { "EffectText": "期待" }
       },
       "SpecialPattern": ["Ptn.A(行動補正効果)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ג׳（ギメル＝投げ棒/ラクダ）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -1752,7 +1772,14 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.Rz(実現性向上効果)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ד׳（ダレット＝扉/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -2255,7 +2282,14 @@
         "Communication": { "hideText": "判定不能" }
       },
       "SpecialPattern": ["Ptn.C(状況変化効果)", "Ptn.Ms(自己転化効果)"],
-      "SafetyLevel": { "SafetyLevelText": "無危害" }
+      "SafetyLevel": { "SafetyLevelText": "無危害" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ה׳（ヘー＝窓）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -2642,7 +2676,14 @@
         "Communication": { "EffectText": "絶大" }
       },
       "SpecialPattern": ["Ptn.S(感性向上効果)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ו׳（ヴァヴ＝鉤）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -3061,7 +3102,17 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.Hm(心理安定化効果)"],
-      "SafetyLevel": { "SafetyLevelText": "安全" }
+      "SafetyLevel": { "SafetyLevelText": "安全" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ז׳（ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gogen", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Fiction", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -3478,7 +3529,15 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.M(マネタイズ効果または資産操作能力)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ח׳（ヘット＝中庭/壁）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Goro", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -3911,7 +3970,14 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.Rc(救済効果)"],
-      "SafetyLevel": { "SafetyLevelText": "無危害" }
+      "SafetyLevel": { "SafetyLevelText": "無危害" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ט׳（テット＝車輪）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -4350,7 +4416,14 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": { "hideText": "極秘事項" },
-      "SafetyLevel": { "hideText": "非公開" }
+      "SafetyLevel": { "hideText": "非公開" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 10, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "י׳（ヨッド＝腕/手）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 10, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 10, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -4741,7 +4814,14 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.Es(自己認知効果)"],
-      "SafetyLevel": { "SafetyLevelText": "安全" }
+      "SafetyLevel": { "SafetyLevelText": "安全" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "י״א（ヨッド＝腕/手・アレフ＝牛）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gogen", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -5140,7 +5220,14 @@
         "Luck": { "EffectText": "希薄" },
         "Communication": { "EffectText": "期待" }
       },
-      "SafetyLevel": { "SafetyLevelText": "安全" }
+      "SafetyLevel": { "SafetyLevelText": "安全" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 12, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "י״ב（ヨッド＝腕/手・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 12, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gogen", "TopicValue": 12, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -5569,7 +5656,16 @@
         "Luck": { "EffectText": "期待" },
         "Communication": { "EffectText": "期待" }
       },
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 13, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "י״ג（ヨッド＝腕/手・ギメル＝投げ棒/ラクダ）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gematria", "TopicValue": 13, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 13, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 13, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gogen", "TopicValue": 13, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -6039,7 +6135,14 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.Rz(実現性向上効果)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 14, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "י״ד（ヨッド＝腕/手・ダレット＝扉/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 14, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 14, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -6482,7 +6585,13 @@
         "Communication": { "EffectText": "期待" }
       },
       "SpecialPattern": { "hideText": "極秘事項" },
-      "SafetyLevel": { "SafetyLevelText": "調整中" }
+      "SafetyLevel": { "SafetyLevelText": "調整中" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 15, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ט״ו（テット＝車輪・ヴァヴ＝鉤）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 15, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -6918,7 +7027,14 @@
         "Communication": { "EffectText": "期待" }
       },
       "SpecialPattern": ["Ptn.Ar(能力発揮効果)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 16, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ט״ז（テット＝車輪・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 16, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 16, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -7338,7 +7454,14 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.Av(能力比例作用)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 17, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "י״ז（ヨッド＝腕/手・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 17, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 17, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -7721,7 +7844,15 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.Ec(士気比例作用)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 18, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "י״ח（ヨッド＝腕/手・ヘット＝中庭/壁）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gematria", "TopicValue": 18, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 18, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 18, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -8081,7 +8212,13 @@
         "Communication": { "EffectText": "効果無" }
       },
       "SpecialPattern": ["Ptn.St(状況比例作用)"],
-      "SafetyLevel": { "SafetyLevelText": "無危害" }
+      "SafetyLevel": { "SafetyLevelText": "無危害" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 19, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "י״ט（ヨッド＝腕/手・テット＝車輪）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 19, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -8590,7 +8727,13 @@
         "Communication": { "EffectText": "絶大" }
       },
       "SpecialPattern": ["Ptn.Py(読心効果)"],
-      "SafetyLevel": { "SafetyLevelText": "安全" }
+      "SafetyLevel": { "SafetyLevelText": "安全" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 2, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 20, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "כ׳（カフ＝掌）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 20, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -8953,7 +9096,14 @@
         "Luck": { "EffectText": "期待可能" },
         "Communication": { "EffectText": "期待可能" }
       },
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 21, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "כ״א（カフ＝掌・アレフ＝牛）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 21, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 21, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -9490,7 +9640,13 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.R-(効果保証作用がある傾向)"],
-      "SafetyLevel": { "hideText": "検証中" }
+      "SafetyLevel": { "hideText": "検証中" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 22, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 22, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "כ״ב（カフ＝掌・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 22, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -9950,7 +10106,15 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.Lg(思考向上効果)"],
-      "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" }
+      "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 23, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "כ״ג（カフ＝掌・ギメル＝投げ棒/ラクダ）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 23, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 23, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Goro", "TopicValue": 23, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -10356,7 +10520,14 @@
         "Communication": { "EffectText": "絶大" }
       },
       "SpecialPattern": ["Ptn.Lr(幸福実現効果)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 24, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "כ״ד（カフ＝掌・ダレット＝扉/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 24, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Fiction", "TopicValue": 24, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -10857,7 +11028,13 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.Hm(心理安定化効果)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 25, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "כ״ה（カフ＝掌・ヘー＝窓）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 25, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -11290,7 +11467,14 @@
         "Communication": { "EffectText": "期待" }
       },
       "SpecialPattern": ["Ptn.Mt(母性的作用の傾向)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 26, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "כ״ו（カフ＝掌・ヴァヴ＝鉤）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gematria", "TopicValue": 26, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 26, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -11773,7 +11957,13 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.Kn(知性効果)", "Ptn.Z[Eg](過剰自我に注意)"],
-      "SafetyLevel": { "SafetyLevelText": "注意" }
+      "SafetyLevel": { "SafetyLevelText": "注意" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 27, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "כ״ז（カフ＝掌・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 27, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -12352,7 +12542,13 @@
         "Ptn.Lr-(条件付き幸福実現効果)",
         "Ptn.Z[Fr](欲求不満傾向)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "調整中" }
+      "SafetyLevel": { "SafetyLevelText": "調整中" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 28, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "כ״ח（カフ＝掌・ヘット＝中庭/壁）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 28, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -12756,7 +12952,14 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.Hm(心理安定化効果)", "Ptn.Rc(救済効果)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 29, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "כ״ט（カフ＝掌・テット＝車輪）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 29, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Goro", "TopicValue": 29, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -13169,7 +13372,13 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.Lr-(条件付き幸福実現効果)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 30, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ל׳（ラメッド＝突き棒）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 30, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -13673,7 +13882,13 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.Rz(実現性向上効果)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 31, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ל״א（ラメッド＝突き棒・アレフ＝牛）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 31, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -14135,7 +14350,14 @@
         "Communication": { "EffectText": "過剰" }
       },
       "SpecialPattern": ["Ptn.Py(読心効果)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 32, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ל״ב（ラメッド＝突き棒・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gematria", "TopicValue": 32, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 32, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -14637,7 +14859,14 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.I(高性能知能搭載)"],
-      "SafetyLevel": { "hideText": "非公開" }
+      "SafetyLevel": { "hideText": "非公開" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ל״ג（ラメッド＝突き棒・ギメル＝投げ棒/ラクダ）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -15067,7 +15296,13 @@
         "Ptn.C(状況変化効果)",
         "Ptn.ZZ(逆効能および禁断効果に警戒)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "厳重注意" }
+      "SafetyLevel": { "SafetyLevelText": "厳重注意" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 34, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ל״ד（ラメッド＝突き棒・ダレット＝扉/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 34, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -15512,7 +15747,13 @@
         "Luck": { "EffectText": "絶大" },
         "Communication": { "EffectText": "普通" }
       },
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 35, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ל״ה（ラメッド＝突き棒・ヘー＝窓）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 35, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -16000,7 +16241,13 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.X(転化・転送効果)"],
-      "SafetyLevel": { "SafetyLevelText": "無危害" }
+      "SafetyLevel": { "SafetyLevelText": "無危害" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 36, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ל״ו（ラメッド＝突き棒・ヴァヴ＝鉤）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 36, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -16437,7 +16684,13 @@
         "Communication": { "EffectText": "効果無" }
       },
       "SpecialPattern": ["Ptn.Ar(能力発揮効果)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 37, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ל״ז（ラメッド＝突き棒・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 37, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -16552,7 +16805,13 @@
     "AppearanceDetail": [],
     "NumerospecStats": {
       "NumerospecAbout_JP": "幸運を味方にする\nこの効果は社会的な物にも物質的なものにも大いに影響される",
-      "NumerospecAbout_EN": "Draws luck to one's side\nThis effect is also greatly influenced by social and material factors"
+      "NumerospecAbout_EN": "Draws luck to one's side\nThis effect is also greatly influenced by social and material factors",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 38, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ל״ח（ラメッド＝突き棒・ヘット＝中庭/壁）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 38, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [{ "Num": 44, "RelationLabel": ["wellMatched"] }],
@@ -16993,7 +17252,14 @@
         "Communication": { "EffectText": "効果無" }
       },
       "SpecialPattern": ["Ptn.A(行動補正効果)", "Ptn.Z[At](攻撃的思想に注意)"],
-      "SafetyLevel": { "SafetyLevelText": "恐らく無危害" }
+      "SafetyLevel": { "SafetyLevelText": "恐らく無危害" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 39, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ל״ט（ラメッド＝突き棒・テット＝車輪）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 39, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Goro", "TopicValue": 39, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -17401,7 +17667,14 @@
         "Ptn.Rz-(実現性向上効果がある傾向)",
         "Ptn.Lr-(条件付き幸福実現効果)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "恐らく安全" }
+      "SafetyLevel": { "SafetyLevelText": "恐らく安全" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 40, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "מ׳（メム＝水）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 40, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gogen", "TopicValue": 40, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -17867,7 +18140,13 @@
         "Ptn.Hm(心理安定化効果)",
         "Ptn.C-(状況変化効果がある傾向)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" }
+      "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 41, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "מ״א（メム＝水・アレフ＝牛）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 41, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -18295,7 +18574,16 @@
         "Luck": { "EffectText": "絶大" },
         "Communication": { "EffectText": "普通" }
       },
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 42, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "מ״ב（メム＝水・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 42, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 42, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 42, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Fiction", "TopicValue": 42, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -18713,7 +19001,14 @@
         "Ptn.Lr-(条件付き幸福実現効果)",
         "Ptn.Z[Hd](効果に一定の精神的耐性が必要)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "注意" }
+      "SafetyLevel": { "SafetyLevelText": "注意" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 43, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "מ״ג（メム＝水・ギメル＝投げ棒/ラクダ）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 43, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 43, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -19149,7 +19444,13 @@
         "Ptn.R-(効果保証作用がある傾向)",
         "Ptn.Z[Eg](過剰自我に注意)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "恐らく無危害" }
+      "SafetyLevel": { "SafetyLevelText": "恐らく無危害" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 44, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "מ״ד（メム＝水・ダレット＝扉/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 44, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -19555,7 +19856,14 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.Ec(士気比例作用)"],
-      "SafetyLevel": { "SafetyLevelText": "無危害" }
+      "SafetyLevel": { "SafetyLevelText": "無危害" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 45, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "מ״ה（メム＝水・ヘー＝窓）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gematria", "TopicValue": 45, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 45, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -19961,7 +20269,14 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.Z[Ex](興奮注意)"],
-      "SafetyLevel": { "SafetyLevelText": "注意" }
+      "SafetyLevel": { "SafetyLevelText": "注意" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 46, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "מ״ו（メム＝水・ヴァヴ＝鉤）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 46, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 46, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -20403,7 +20718,13 @@
         "Communication": { "hideText": "検証中" }
       },
       "SpecialPattern": ["Ptn.F(超能力保有)"],
-      "SafetyLevel": { "hideText": "検証中" }
+      "SafetyLevel": { "hideText": "検証中" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 47, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "מ״ז（メム＝水・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 47, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -20795,7 +21116,14 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.Ec(士気比例作用)", "Ptn.Rz(実現性向上効果)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 48, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "מ״ח（メム＝水・ヘット＝中庭/壁）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 48, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 48, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -21239,7 +21567,15 @@
         "Communication": { "EffectText": "効果無" }
       },
       "SpecialPattern": ["Ptn.St(状況比例作用)"],
-      "SafetyLevel": { "SafetyLevelText": "無危害" }
+      "SafetyLevel": { "SafetyLevelText": "無危害" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 49, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "מ״ט（メム＝水・テット＝車輪）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 49, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 49, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Goro", "TopicValue": 49, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -21678,7 +22014,13 @@
         "Ptn.Ms-(自己転化効果がある可能性)",
         "Ptn.Z[Hd](効果に一定の精神的耐性が必要)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "注意" }
+      "SafetyLevel": { "SafetyLevelText": "注意" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 50, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "נ׳（ヌン＝蛇/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 50, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -22034,7 +22376,14 @@
         "Ptn.C-(状況変化効果がある傾向)",
         "Ptn.ZNE(効果の需要性や必然性についてのデータが著しく欠如)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "恐らく無危害" }
+      "SafetyLevel": { "SafetyLevelText": "恐らく無危害" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 51, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "נ״א（ヌン＝蛇/魚・アレフ＝牛）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 51, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 51, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -22495,7 +22844,13 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.Hm(心理安定化効果)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 52, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "נ״ב（ヌン＝蛇/魚・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 52, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -22927,7 +23282,13 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.C(状況変化効果)", "Ptn.Ch(連鎖効果有)"],
-      "SafetyLevel": { "SafetyLevelText": "無危害" }
+      "SafetyLevel": { "SafetyLevelText": "無危害" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 53, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "נ״ג（ヌン＝蛇/魚・ギメル＝投げ棒/ラクダ）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 53, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -23004,7 +23365,12 @@
     "AppearanceDetail": [],
     "NumerospecStats": {
       "NumerospecAbout_JP": "主人に転機を与える\nこの効果は逆境を問わず発動する",
-      "NumerospecAbout_EN": "Grants turning points to the master\nThis effect activates regardless of adversity"
+      "NumerospecAbout_EN": "Grants turning points to the master\nThis effect activates regardless of adversity",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 54, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "נ״ד（ヌン＝蛇/魚・ダレット＝扉/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Commented": [
@@ -23404,7 +23770,13 @@
         "Communication": { "EffectText": "効果無" }
       },
       "SpecialPattern": ["Ptn.C(状況変化効果)"],
-      "SafetyLevel": { "SafetyLevelText": "調整中" }
+      "SafetyLevel": { "SafetyLevelText": "調整中" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 55, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "נ״ה（ヌン＝蛇/魚・ヘー＝窓）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 55, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -23838,7 +24210,12 @@
         "Luck": { "EffectText": "期待" },
         "Communication": { "EffectText": "絶大" }
       },
-      "SafetyLevel": { "SafetyLevelText": "安全" }
+      "SafetyLevel": { "SafetyLevelText": "安全" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 56, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "נ״ו（ヌン＝蛇/魚・ヴァヴ＝鉤）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -24309,7 +24686,13 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.Kn(知性効果)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 57, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "נ״ז（ヌン＝蛇/魚・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 57, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -24716,7 +25099,12 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.Lr(幸福実現効果)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 58, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "נ״ח（ヌン＝蛇/魚・ヘット＝中庭/壁）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -24790,7 +25178,12 @@
     "AppearanceDetail": [],
     "NumerospecStats": {
       "NumerospecAbout_JP": "不測の事態を招く\nこの効果にもメリットがあるらしいが、詳細は不明",
-      "NumerospecAbout_EN": "Invites unforeseen situations\nApparently even this effect has its upsides, but details are unknown"
+      "NumerospecAbout_EN": "Invites unforeseen situations\nApparently even this effect has its upsides, but details are unknown",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 59, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "נ״ט（ヌン＝蛇/魚・テット＝車輪）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Commented": [
@@ -25329,7 +25722,13 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.S(感性向上効果)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 60, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ס׳（サメフ＝柱）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 60, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -25955,7 +26354,12 @@
         "Communication": { "EffectText": "効果無" }
       },
       "SpecialPattern": ["Ptn.S(感性向上効果)", "Ptn.Z[Sp](催眠/洗脳作用注意)"],
-      "SafetyLevel": { "SafetyLevelText": "無危害(奇行有)" }
+      "SafetyLevel": { "SafetyLevelText": "無危害(奇行有)" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 61, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ס״א（サメフ＝柱・アレフ＝牛）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -26339,7 +26743,12 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.Mt(母性的作用の傾向)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 62, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ס״ב（サメフ＝柱・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -26792,7 +27201,12 @@
         "Communication": { "EffectText": "絶大" }
       },
       "SpecialPattern": ["Ptn.Pc(平穏増幅効果)", "Ptn.Mt(母性的作用の傾向)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 63, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ס״ג（サメフ＝柱・ギメル＝投げ棒/ラクダ）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -27191,7 +27605,14 @@
         "Ptn.Z[Ex](興奮注意)",
         "Ptn.ZZ(逆効能および禁断効果に警戒)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "厳重注意" }
+      "SafetyLevel": { "SafetyLevelText": "厳重注意" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 64, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ס״ד（サメフ＝柱・ダレット＝扉/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 64, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 64, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -27557,7 +27978,12 @@
         "Communication": { "EffectText": "期待" }
       },
       "SpecialPattern": ["Ptn.A(行動補正効果)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 65, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ס״ה（サメフ＝柱・ヘー＝窓）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -28012,7 +28438,13 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.S(感性向上効果)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 66, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ס״ו（サメフ＝柱・ヴァヴ＝鉤）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 66, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -28343,7 +28775,12 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.B(バイタリティ強化効果)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 67, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ס״ז（サメフ＝柱・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -28726,7 +29163,12 @@
         "Communication": { "EffectText": "期待可能" }
       },
       "SpecialPattern": ["Ptn.B+(物理的なバイタリティ効果)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 67, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ס״ז（サメフ＝柱・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -29135,7 +29577,12 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.M(マネタイズ効果または資産操作能力)"],
-      "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" }
+      "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 68, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ס״ח（サメフ＝柱・ヘット＝中庭/壁）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -29616,7 +30063,12 @@
         "Communication": { "EffectText": "効果無" }
       },
       "SpecialPattern": ["Ptn.Ms(自己転化効果)"],
-      "SafetyLevel": { "SafetyLevelText": "安全" }
+      "SafetyLevel": { "SafetyLevelText": "安全" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 69, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ס״ט（サメフ＝柱・テット＝車輪）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -30043,7 +30495,13 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.F-(超能力保有の可能性)"],
-      "SafetyLevel": { "SafetyLevelText": "安全" }
+      "SafetyLevel": { "SafetyLevelText": "安全" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 70, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ע׳（アイン＝目）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 70, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -30419,7 +30877,12 @@
         "Ptn.Lg(思考向上効果)",
         "Ptn.Rz-(実現性向上効果がある傾向)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 71, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ע״א（アイン＝目・アレフ＝牛）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -30812,7 +31275,13 @@
         "Communication": { "EffectText": "効果無" }
       },
       "SpecialPattern": ["Ptn.I(高性能知能搭載)"],
-      "SafetyLevel": { "hideText": "検証中" }
+      "SafetyLevel": { "hideText": "検証中" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 72, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ע״ב（アイン＝目・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gematria", "TopicValue": 72, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -31257,7 +31726,12 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.Kn(知性効果)"],
-      "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" }
+      "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 73, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ע״ג（アイン＝目・ギメル＝投げ棒/ラクダ）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -31650,7 +32124,12 @@
         "Communication": { "EffectText": "効果無" }
       },
       "SpecialPattern": ["Ptn.F(超能力保有)"],
-      "SafetyLevel": { "hideText": "検証中" }
+      "SafetyLevel": { "hideText": "検証中" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 74, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ע״ד（アイン＝目・ダレット＝扉/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -32069,7 +32548,12 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.Kn(知性効果)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 75, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ע״ה（アイン＝目・ヘー＝窓）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -32541,7 +33025,13 @@
         "Communication": { "EffectText": "効果無" }
       },
       "SpecialPattern": ["Ptn.Kn(知性効果)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 76, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ע״ו（アイン＝目・ヴァヴ＝鉤）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 76, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -33005,7 +33495,13 @@
         "Ptn.Hm(心理安定化効果)",
         "Ptn.F-(超能力保有の可能性)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 77, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ע״ז（アイン＝目・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 77, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -33423,7 +33919,12 @@
         "Ptn.Rz-(実現性向上効果がある傾向)",
         "Ptn.Z[Hd](効果に一定の精神的耐性が必要)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "恐らく無危害" }
+      "SafetyLevel": { "SafetyLevelText": "恐らく無危害" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 78, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ע״ח（アイン＝目・ヘット＝中庭/壁）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -33916,7 +34417,13 @@
         "Ptn.Z[Hd](効果に一定の精神的耐性が必要)",
         "Ptn.Z[MT](不安またはモラトリアム思想に注意)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "用法により厳重注意" }
+      "SafetyLevel": { "SafetyLevelText": "用法により厳重注意" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 80, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "פ׳（ペー＝口/隅）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 80, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -34344,7 +34851,13 @@
         "Ptn.Ec(士気比例作用)",
         "Ptn.M-(マネタイズ効果または資産操作効果がある傾向)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 81, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "פ״א（ペー＝口/隅・アレフ＝牛）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 81, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -34438,7 +34951,12 @@
     "AppearanceDetail": null,
     "NumerospecStats": {
       "NumerospecAbout_JP": "物乞いを叶える\nただしこの効果は周囲の物品状況に影響されやすい",
-      "NumerospecAbout_EN": "Grants wishes for goods\nHowever, this effect is easily influenced by the surrounding availability of items"
+      "NumerospecAbout_EN": "Grants wishes for goods\nHowever, this effect is easily influenced by the surrounding availability of items",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 82, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "פ״ב（ペー＝口/隅・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Commented": [
@@ -34473,7 +34991,12 @@
     "AppearanceDetail": [],
     "NumerospecStats": {
       "NumerospecAbout_JP": "勝機を恵む\nこの効果は報酬的な効果として作用する",
-      "NumerospecAbout_EN": "Bestows opportunities for victory\nThis effect acts as a reward-type effect"
+      "NumerospecAbout_EN": "Bestows opportunities for victory\nThis effect acts as a reward-type effect",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 83, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "פ״ג（ペー＝口/隅・ギメル＝投げ棒/ラクダ）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Commented": [
@@ -34850,7 +35373,12 @@
         "Ptn.Lg-(思考向上効果がある可能性)",
         "Ptn.Rz(実現性向上効果)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "安全" }
+      "SafetyLevel": { "SafetyLevelText": "安全" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 84, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "פ״ד（ペー＝口/隅・ダレット＝扉/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -35280,7 +35808,12 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.Lr(幸福実現効果)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 85, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "פ״ה（ペー＝口/隅・ヘー＝窓）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -35665,7 +36198,15 @@
         "Communication": { "EffectText": "普通" }
       },
       "SpecialPattern": ["Ptn.M(マネタイズ効果または資産操作能力)"],
-      "SafetyLevel": { "SafetyLevelText": "安全" }
+      "SafetyLevel": { "SafetyLevelText": "安全" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 86, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "פ״ו（ペー＝口/隅・ヴァヴ＝鉤）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gematria", "TopicValue": 86, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 86, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Fiction", "TopicValue": 86, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -36098,7 +36639,12 @@
         "Ptn.M(マネタイズ効果または資産操作能力)",
         "Ptn.Rz-(実現性向上効果がある傾向)"
       ],
-      "SafetyLevel": { "hideText": "検証中" }
+      "SafetyLevel": { "hideText": "検証中" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 87, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "פ״ז（ペー＝口/隅・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -36504,7 +37050,15 @@
         "Ptn.M(マネタイズ効果または資産操作能力)",
         "Ptn.R-(効果保証作用がある傾向)"
       ],
-      "SafetyLevel": { "hideText": "検証中" }
+      "SafetyLevel": { "hideText": "検証中" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 88, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "פ״ח（ペー＝口/隅・ヘット＝中庭/壁）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 88, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 88, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Goro", "TopicValue": 88, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -36950,7 +37504,13 @@
         "Communication": { "EffectText": "希薄" }
       },
       "SpecialPattern": ["Ptn.Rc(救済効果)"],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 89, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "פ״ט（ペー＝口/隅・テット＝車輪）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Goro", "TopicValue": 89, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -37033,7 +37593,13 @@
     "AppearanceDetail": [],
     "NumerospecStats": {
       "NumerospecAbout_JP": "締めくくりや最終手段で本領発揮させる",
-      "NumerospecAbout_EN": "Brings out one's true potential in moments of final conclusion or last resort"
+      "NumerospecAbout_EN": "Brings out one's true potential in moments of final conclusion or last resort",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 90, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "צ׳（ツァディ＝パピルス/釣り針）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 90, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Commented": [{ "Num": 99, "RelationLabel": ["successor_nearly"] }]
@@ -37064,7 +37630,12 @@
     "AppearanceDetail": [],
     "NumerospecStats": {
       "NumerospecAbout_JP": "気持ちを切り替えさせる\nこの効果は物事の節目に最大となる",
-      "NumerospecAbout_EN": "Helps one switch their mindset\nThis effect reaches its peak at key turning points in one's life"
+      "NumerospecAbout_EN": "Helps one switch their mindset\nThis effect reaches its peak at key turning points in one's life",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 91, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "צ״א（ツァディ＝パピルス/釣り針・アレフ＝牛）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Commented": [
@@ -37394,7 +37965,12 @@
         "Communication": { "EffectText": "特殊" }
       },
       "SpecialPattern": ["Ptn.Rc(救済効果)"],
-      "SafetyLevel": { "SafetyLevelText": "保証" }
+      "SafetyLevel": { "SafetyLevelText": "保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 92, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "צ״ב（ツァディ＝パピルス/釣り針・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -37839,7 +38415,12 @@
         "Communication": { "EffectText": "効果無" }
       },
       "SpecialPattern": ["Ptn.Dr-(目標比例作用がある傾向)"],
-      "SafetyLevel": { "SafetyLevelText": "調整中" }
+      "SafetyLevel": { "SafetyLevelText": "調整中" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 93, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "צ״ג（ツァディ＝パピルス/釣り針・ギメル＝投げ棒/ラクダ）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -38257,7 +38838,12 @@
         "Ptn.B(バイタリティ強化効果)",
         "Ptn.Hm(心理安定化効果)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "完全保証" }
+      "SafetyLevel": { "SafetyLevelText": "完全保証" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 94, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "צ״ד（ツァディ＝パピルス/釣り針・ダレット＝扉/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -38674,7 +39260,13 @@
         "Ptn.Rz-(実現性向上効果がある傾向)",
         "Ptn.StZ(状況に反比例するとも思われる作用)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "用法により厳重注意" }
+      "SafetyLevel": { "SafetyLevelText": "用法により厳重注意" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 95, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "צ״ה（ツァディ＝パピルス/釣り針・ヘー＝窓）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 95, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -39122,7 +39714,12 @@
         "Communication": { "EffectText": "逆効果(仕様)" }
       },
       "SpecialPattern": ["Ptn.Ms(自己転化効果)"],
-      "SafetyLevel": { "SafetyLevelText": "無危害(奇行有)" }
+      "SafetyLevel": { "SafetyLevelText": "無危害(奇行有)" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 96, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "צ״ו（ツァディ＝パピルス/釣り針・ヴァヴ＝鉤）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -39558,7 +40155,12 @@
         "Communication": { "EffectText": "特殊" }
       },
       "SpecialPattern": ["Ptn.Rc(救済効果)", "Ptn.S-(感性向上効果の可能性)"],
-      "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" }
+      "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 97, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "צ״ז（ツァディ＝パピルス/釣り針・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -39933,7 +40535,13 @@
         "Ptn.Rz-(実現性向上効果がある傾向)",
         "Ptn.Rc-(救済効果がある傾向)"
       ],
-      "SafetyLevel": { "SafetyLevelText": "保証(稀に奇行有)" }
+      "SafetyLevel": { "SafetyLevelText": "保証(稀に奇行有)" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 98, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "צ״ח（ツァディ＝パピルス/釣り針・ヘット＝中庭/壁）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 98, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -40426,7 +41034,14 @@
         "Communication": { "hideText": "判定不能" }
       },
       "SpecialPattern": { "hideText": "極秘事項" },
-      "SafetyLevel": { "hideText": "公開不能" }
+      "SafetyLevel": { "hideText": "公開不能" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 99, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "צ״ט（ツァディ＝パピルス/釣り針・テット＝車輪）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 99, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 99, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -40791,7 +41406,13 @@
     "NumerospecStats": {
       "NumerospecAbout_JP": "他ナンバーテールズに託す：この効果の詳細は不明",
       "NumerospecAbout_EN": "Entrusts to other NumberTales units — the details of this effect are unknown",
-      "SpecialPattern": ["Ptn.X(転化・転送効果)"]
+      "SpecialPattern": ["Ptn.X(転化・転送効果)"],
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 2, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 2, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ב׳（ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 2, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [
@@ -41116,6 +41737,13 @@
         "Ptn.Z[At](攻撃的思想に注意)",
         "Ptn.Z[Eg](過剰自我に注意)",
         "Ptn.ZZ(逆効能および禁断効果に警戒)"
+      ],
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 10, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "י׳（ヨッド＝腕/手）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 10, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 10, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
     },
     "Relation": {
@@ -41487,7 +42115,14 @@
     "InStory_EN": "After the mass-production model was announced, ze occasionally appears as a proxy for the Norumber siblings (completed after '99(Thukumo)' but before '100(Centa)')",
     "NumerospecStats": {
       "NumerospecAbout_JP": "開発者 零姉弟の人格と同等のものを持つ\nちなみに名前は、零姉弟の本当の苗字「千歳」から由来",
-      "NumerospecAbout_EN": "Holds a personality equivalent to that of the developer siblings (Zera and Hudret)\nIncidentally, zir name derives from the siblings’ true family name, \"Thouser\""
+      "NumerospecAbout_EN": "Holds a personality equivalent to that of the developer siblings (Zera and Hudret)\nIncidentally, zir name derives from the siblings’ true family name, \"Thouser\"",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": null, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": "000", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gogen", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "PlainNumber", "TopicValue": "000（千）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "Relation": {
       "Related": [

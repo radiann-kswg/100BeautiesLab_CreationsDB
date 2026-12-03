@@ -61,6 +61,9 @@ npm run roleplay:check    # CI: 差分（新規/マージ更新）があれば e
     `render.mjs` は schema / 辞書を知らない純関数のままにしている（`lib/basic-renders/keyedDialogue.js` の
     `buildKeyLabel()` を共用し、キャラシート UI と同じラベルになる）。対象コンテナは
     `$display.wrapper: "keyedDialogueSummary"` を宣言した `$Def_*` から自動収集するため、field 名の分岐は無い。
+    本文（`value_JP` / `value_EN` / `value`）が入っていない要素（キー項目だけを先に入れた枠）は反復せず、
+    枠しか無いリストは条件ブロック `{{#…}}` でも空とみなす（中身の無い見出しを出さない。
+    `render.mjs` の `isBodylessDialogueItem()` / `isEmptyForBlock()`）。
 - 合成変数（build が計算）:
   - `@DisplayName` / `@FormalName` / `@FormalNameCompact` … `*Name` 系の複数名（改行区切り）は
     **1 名ずつ鉤括弧で括る形**（`「87(ヤシナ)」または「87(ハナ)」`）で連結。`DisplayName` は改行が

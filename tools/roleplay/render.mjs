@@ -9,6 +9,7 @@
  *   - `{{Path.To.Field}}`            … ドットパス置換（record → vars）。`@Name` は合成変数
  *   - `{{Field | filter}}`           … フィルタ（nospace / oneline / trim）
  *   - `{{#Field}} … {{/Field}}`      … 条件ブロック（非空で出力・空なら除去）
+ *                                    台詞リストは、本文の入っていない枠だけなら空とみなす
  *   - `{{^Field}} … {{/Field}}`      … 反転条件（空で出力）
  *   - `{{#each Path}} … {{/each}}`   … 配列反復（要素を record に、整形済み `@dialogue` を提供）
  *
@@ -16,7 +17,7 @@
  *   CRLF のまま整形すると `finalizeText` の畳み込み（`\n{3,}` 等）が素通りして空行が余分に残るため。
  *
  * @author 100BeautiesLab.
- * @version 1.1.0
+ * @version 1.2.0
  * @dependencies なし（Node.js >= 18・標準機能のみ）
  */
 
@@ -49,6 +50,41 @@ export function isEmpty(v) {
 		return Object.keys(v).length === 0;
 	}
 	return false;
+}
+
+/** 台詞リストの要素で「本文」にあたるキー（`formatDialogueItem()` が読むものと同じ） */
+const DIALOGUE_BODY_KEYS = ['value_JP', 'value_EN', 'value'];
+
+/**
+ * 台詞リストの要素が「本文の入っていない枠」か判定する。
+ *
+ * @description
+ *   `MotifCommentaries` のように、キー項目（`Topic` / `TopicValue` 等）だけを先に入れて、
+ *   本文（`value_JP` / `value_EN` / `value`）を User の手入力待ちにした要素を指す。
+ *   この要素からは `formatDialogueItem()` が空文字を返すため、`{{#each}}` では反復せず、
+ *   条件ブロックでも「この要素しか無いリスト」を空として扱う（中身の無い見出しを出さない）。
+ *   - 本文キーを 1 つも持たない object（台詞リスト以外の値）は対象外にして、ほかの差し込み口の判定を変えない
+ *   - `{ hideText }` は意図的マスクなので枠扱いしない
+ * @param {any} item
+ * @returns {boolean}
+ */
+export function isBodylessDialogueItem(item) {
+	if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
+	if (typeof item.hideText === 'string' && item.hideText.trim()) return false;
+	const bodyKeys = DIALOGUE_BODY_KEYS.filter((key) => Object.prototype.hasOwnProperty.call(item, key));
+	if (!bodyKeys.length) return false;
+	return bodyKeys.every((key) => isEmpty(item[key]));
+}
+
+/**
+ * 条件ブロック（`{{#Field}}` / `{{^Field}}`）用の空判定。
+ * 配列は、要素がすべて空か本文の入っていない枠（`isBodylessDialogueItem()`）なら空とみなす。
+ * @param {any} v
+ * @returns {boolean}
+ */
+export function isEmptyForBlock(v) {
+	if (Array.isArray(v)) return v.every((item) => isEmpty(item) || isBodylessDialogueItem(item));
+	return isEmpty(v);
 }
 
 /**
@@ -236,7 +272,8 @@ function expandEach(tpl, ctx, opts) {
 		// リゾルバへ委譲する（未提供なら従来どおり本文のみ）
 		const resolveKeyLabel = ctx?.vars?.__dialogueKeyLabel;
 		return arr
-			.filter((item) => !isEmpty(item))
+			// 本文の入っていない枠（キー項目だけを先に入れた要素）は反復しない
+			.filter((item) => !isEmpty(item) && !isBodylessDialogueItem(item))
 			.map((item) => {
 				const itemRecord = (item && typeof item === 'object' && !Array.isArray(item)) ? item : { value: item };
 				const keyLabel = (typeof resolveKeyLabel === 'function') ? resolveKeyLabel(item, lang) : '';
@@ -260,9 +297,9 @@ function expandConditionals(tpl, ctx) {
 	do {
 		prev = out;
 		out = out.replace(/\{\{#([\w.@]+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (_m, field, inner) =>
-			isEmpty(resolvePath(ctx, field)) ? '' : inner);
+			isEmptyForBlock(resolvePath(ctx, field)) ? '' : inner);
 		out = out.replace(/\{\{\^([\w.@]+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (_m, field, inner) =>
-			isEmpty(resolvePath(ctx, field)) ? inner : '');
+			isEmptyForBlock(resolvePath(ctx, field)) ? inner : '');
 	} while (out !== prev && ++guard < 30);
 	return out;
 }
