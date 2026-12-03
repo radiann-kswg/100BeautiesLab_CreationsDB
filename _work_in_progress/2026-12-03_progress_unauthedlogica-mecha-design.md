@@ -1,0 +1,41 @@
+# 2026-12-03 アンオースドロジカのメカデザインラフ生成に向けた DB 整備
+
+## 目的
+
+- 7274IS181:アリス（`#DB_PrimaryMobs`）のメカデザインラフを GeneratorsAI の GPT / Gemini パイプラインで生成できるようにする。次の目標は 7274IS182:ルッカ。
+- そのために CreationsDB 側で、AI 利用の許諾・画像参照の読み方・DB の分け方・AI 生成物の表示を整える。
+
+## 作業場所
+
+- クラウドのクローン、ブランチ `claude/project-thread-ckn86d`（PR #98・draft）。
+- User の本体ローカルのコミット 9be8d120（「DB進捗仮追加(アンオースドロジカ)」）を merge 6a9df834 で取り込み済み。User の PC は PR のマージ後に `git pull` するだけでよい。
+
+## 変更点
+
+| コミット | 種別 | 内容 |
+| --- | --- | --- |
+| fb8ff674 | データ | `#DB_PrimaryMobs.AI_Optout` を `false` に（`#DB_Primary` は `true` のまま） |
+| dd457654 | フレームワーク | `_DBCrossLinkPath` の `_IsoPath` 配列と `_Work` だけの DB 指定を読む（client / SW / pkg の 3 か所） |
+| 6a9df834 | merge | User のデータ追加 9be8d120 |
+| （本コミット） | データ | 人間のキャラクターを `#DB_PrimaryHuman` へ分ける |
+
+### `#DB_PrimaryHuman` への分割
+
+- 対象: 零零（`Model.Num: "0"`）・零百（`"00"`）・六花雙葉（`"Q"` / バッジ `Q12`）の 3 件。`db_Primary.json` から `db_PrimaryHuman.json` へ、レコードの文面を変えずに移した（`db_Primary.json` は 98 件に）。
+- カタログ `#DB_PrimaryHuman`: `AI_Optout: true`、ラベル「一次創作(人間)」/「Primary (Human)」、`StoryEra` は `#DB_Primary` と同じ、`_Commons` は `isMobs: false` と `Progress: "notProceeded"` だけ（`RaceType` は各レコードが持つため置かない）。`DB_Summary` / `DB_Summary_EN` は空。
+- 画像: 六花雙葉の漫画 `cmc_UAL_01-003.png` / `-006.png` を `Images/DB_Primary/comics/` から `Images/DB_PrimaryHuman/comics/` へ移した。`#DB_PrimaryMobs` の漫画 3 ページを指す `_DBCrossLinkPath`（`_Work: "PrimaryMobs"`）は同じ作品の DB 名なので、そのまま解決する。
+- 他作品からの参照: 豹変系女子 `db_Primary.json`（零零・六花雙葉）と `db_SemiPrimary.json`（零百）、スターダストVSカレイドスコープ `db_PrimaryKaleidoscope.json`（六花雙葉）の `_DB` を `PrimaryHuman` へ。
+- テスト: `tests/enrich.dblink.jump.merge.test.js`（零零のテストを PrimaryHuman へ、実データの `_Jump` 残り検査を Primary / PrimaryHuman の両方へ）、`tests/enrich.index-alias-dict.test.js`（`notModel` の辞書補完を PrimaryHuman のテストへ分けた）、`tests/data.shape.test.js`（`Belonging` の検査対象へ追加）。
+
+## 検証
+
+- `npm test`: 88 ファイル・1584 件すべて成功。
+- `npm run data:order:check`: 整列が必要なレコード 0 件。
+
+## 未完了・User 判断待ち
+
+- `#DB_PrimaryHuman` の `DB_Summary` / `DB_Summary_EN` の入力と、ラベル「一次創作(人間)」の確認（User）。
+- `isAIGeneration`（画像・VRM フィールドの宣言とレコードの `Images_AIGeneration` / `VRMs_AIGeneration`、サイトの「AI生成」表示）を同じ PR へ積む。
+- マージ後: R2 / D1 の再同期、`addon-ai-tag` への取り込み、CreationsAI の再ビルド。
+- CreationsAI の追従: `scripts/build-dataset.js` の `resolveDbCrossLinkPath` を `parseDbCrossLinkPath` へ寄せる、`IMAGE_FIELDS` に `conceptWip` と `comics` を足す、AI 生成物を参照画像から外す。
+- GeneratorsAI: UnauthedLogica のレコードを読む変更を draft PR にし、dry-run を見せて承認後にアリスを生成する。

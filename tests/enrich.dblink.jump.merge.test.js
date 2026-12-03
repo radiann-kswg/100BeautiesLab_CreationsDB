@@ -816,7 +816,7 @@ describe('_DBLink / _Jump merge (in-process)', () => {
     expect(e.RelationNotes_JP).toContain('アルカナホルダー');
   });
 
-  it('UnauthedLogica/Primary の cross-work AnotherRegions_DBLink は明示 null の CodeName を $alt 経由でも埋めない', async () => {
+  it('UnauthedLogica/PrimaryHuman の cross-work AnotherRegions_DBLink は明示 null の CodeName を $alt 経由でも埋めない', async () => {
     class RealGlobalTypeFetcher extends TestDataFetcher {
       async readGlobalType() { return loadJson('data/db_type.json'); }
     }
@@ -824,13 +824,13 @@ describe('_DBLink / _Jump merge (in-process)', () => {
     const dataFetcher = new RealGlobalTypeFetcher();
     const proc = new globalThis.EnrichmentProcessor(dataFetcher, testConfig);
 
-    const primary = loadJson('data/Works_UnauthedLogica/DataBases/db_Primary.json');
-    const rei = primary.find(r => r?.FormalName_JP === '千歳 玲');
+    const human = loadJson('data/Works_UnauthedLogica/DataBases/db_PrimaryHuman.json');
+    const rei = human.find(r => r?.FormalName_JP === '千歳 玲');
     expect(rei).toBeTruthy();
     expect(rei.CodeName_JP).toBeNull();
     expect(rei.CodeName_EN).toBeNull();
 
-    const out = await proc.enrichRecords([rei], '#Works_UnauthedLogica', 'Primary');
+    const out = await proc.enrichRecords([rei], '#Works_UnauthedLogica', 'PrimaryHuman');
     const e = out[0];
 
     expect(e.CodeName_JP).toBeNull();
@@ -1093,10 +1093,10 @@ describe('_Jump が $enrich: true の *_DBLink の参照先へ連動する', () 
     expect(v?._Jump).toBeTypeOf('object');
   });
 
-  it('実データ: UnauthedLogica/Primary に未解決の _Jump が残らない', async () => {
+  it.each(['Primary', 'PrimaryHuman'])('実データ: UnauthedLogica/%s に未解決の _Jump が残らない', async (dbName) => {
     const proc = new globalThis.EnrichmentProcessor(new GlobalTypeDataFetcher(), testConfig);
-    const records = loadJson('data/Works_UnauthedLogica/DataBases/db_Primary.json');
-    const out = await proc.enrichRecords(records, '#Works_UnauthedLogica', 'Primary');
+    const records = loadJson(`data/Works_UnauthedLogica/DataBases/db_${dbName}.json`);
+    const out = await proc.enrichRecords(records, '#Works_UnauthedLogica', dbName);
 
     const unresolved = [];
     const scan = (v, path) => {

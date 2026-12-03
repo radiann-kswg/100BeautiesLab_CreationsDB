@@ -6,7 +6,7 @@
       { "_Work": "NumberTales", "_DB": "PrimaryHuman", "Num": "0" },
       {
         "_Work": "UnauthedLogica",
-        "_DB": "Primary",
+        "_DB": "PrimaryHuman",
         "Model": { "ModelSeries": "notModel", "Num": "0" }
       }
     ],
@@ -1134,7 +1134,7 @@
     "AnotherRegions_DBLink": [
       {
         "_Work": "UnauthedLogica",
-        "_DB": "Primary",
+        "_DB": "PrimaryHuman",
         "Model": { "ModelSeries": "notModel", "Num": "Q" }
       }
     ],

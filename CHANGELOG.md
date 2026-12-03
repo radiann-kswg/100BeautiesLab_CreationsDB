@@ -1,5 +1,11 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### アンオースドロジカの人間のキャラクターを `#DB_PrimaryHuman` へ分ける（2026-12-03）
+
+- 零零（`Model.Num: "0"`）・零百（`"00"`）・六花雙葉（`"Q"`）を `data/Works_UnauthedLogica/DataBases/db_Primary.json` から新しい `db_PrimaryHuman.json` へ移し、作品別 `db_meta.json` に `#DB_PrimaryHuman`（`AI_Optout: true`・「一次創作(人間)」/「Primary (Human)」）を足した。理由: 作者（サークル主）の判断で、ナンバーテールズと同じく種族が人間のキャラクターを別の DB に分けるため。六花雙葉の漫画 2 枚は `Images/DB_PrimaryHuman/comics/` へ移した。
+- 他作品からの参照（豹変系女子の `db_Primary.json` / `db_SemiPrimary.json`、スターダストVSカレイドスコープの `db_PrimaryKaleidoscope.json`）の `_DB` を `PrimaryHuman` へ変えた。これらのキャラシートの直リンクは `?c=UnauthedLogica/PrimaryHuman/...` になる。
+- 下流への波及: データとテストのみ（フレームワークの変更なし）。R2 / D1 の再同期と `addon-ai-tag` への取り込みが要る。
+
 ### `_DBCrossLinkPath` で `_IsoPath` の配列と `_Work` だけの DB 指定を読めるようにする（2026-12-03）
 
 - typedef `data/db_type.json` の `$Def_DBCrossLinkPath` を変えた。`_IsoPath` を `#PNGFilePath|#PNGFilePath[]` にし、1 つのラッパーで複数の画像を指せるようにした。`_DB` を `#String|#Null` にして `$fallbackFrom: "_Work"` を宣言し、`_DB` を省いて `_Work` だけを書いた参照を「現在作品の DB 名」として読むようにした。`#Works_` / `Works_` で始まる値は作品名なので読み替えず、読み替えた DB が現在作品の `db_meta.json` の `Databases` に無ければ解決しない（作品名の書き間違いを DB として扱わないため）。理由: アンオースドロジカの六花雙葉が、同じ作品の `#DB_PrimaryMobs` の漫画 3 ページを `{ "_Work": "PrimaryMobs", "_IsoPath": [...] }` の形で参照しており、作者がこの書き方を正としたため。新しい typedef キー `$fallbackFrom` は `docs/schema-meta-processing.md` §4.5 に記載。

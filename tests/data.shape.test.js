@@ -100,6 +100,7 @@ describe('database shapes', () => {
       'data/Works_DestinyFoxRecords/DataBases/db_Primary.json',
       'data/Works_NumberTales/DataBases/db_SemiPrimary.json',
       'data/Works_UnauthedLogica/DataBases/db_Primary.json',
+      'data/Works_UnauthedLogica/DataBases/db_PrimaryHuman.json',
     ];
 
     for (const target of targets) {
