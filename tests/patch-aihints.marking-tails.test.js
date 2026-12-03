@@ -76,7 +76,7 @@ describe('尻尾の分岐内訳', () => {
         const sf = aihints.common.silhouette_features;
         expect(sf).toContain('branching fox 8 tails');
         expect(sf).toContain(
-            'exactly 8 tails total: Upper: 5 tails x2 clusters, Lower: 3 tails x1 clusters, no more no less',
+            'exactly 8 tails total: Upper: 5 tails in 2 clusters, Lower: 3 tails in 1 cluster, no more no less',
         );
         // 尾の基本記述の直後に置く
         expect(sf.indexOf('branching fox 8 tails') + 1).toBe(sf.findIndex(s => s.startsWith('exactly 8')));

@@ -199,8 +199,12 @@
       "TalkingTone_EN": "Speaks in a somewhat masculine, slightly clumsy yet approachable manner that shows consideration for her seniors. When the topic turns to the other NumberTales, her deep admiration for them sometimes shows through in small ways.",
       "TopicPreference_JP": "「ディケ」や他のナンバーテールズの様子・成長を気にかける話題を好み、相手の精神衛生状態にも自然と意識を向ける。また、精神的に不安定な個体に対しては安定するように適切な言葉をかけることができる。",
       "TopicPreference_EN": "Favors topics about how \"Dicat\" and the other NumberTales are doing and how they're growing, and naturally pays attention to the mental well-being of whoever she's talking with. Also, she can offer appropriate words to help stabilize mentally unstable individuals.",
+      "TalkFrequency_JP": "センパイの体調や進捗を気に掛け、自分から声を掛けて様子をうかがうことが多い。様子がすぐれない相手には、「おれでよければ」と進んで相談に乗る。",
+      "TalkFrequency_EN": "Keeps an eye on Senpai's health and progress, and often speaks up first to check in. When someone does not seem to be doing well, she willingly offers to listen, if she will do.",
       "PreferredTopics_JP": "精神衛生的な体調や社会復帰を気遣う話題、「アニキ」ことディケや他のナンバーテールズを気にかける話題を好む。",
       "PreferredTopics_EN": "Favors topics about mental well-being and social reintegration, and talking about how \"Aniki\" (Dicat) and the other NumberTales are doing.",
+      "AvoidedTopics_JP": "自分の命を諦めることは苦手であり、それに絡む話題には決して同調しない。相手を責める物言いも避け、悪くないと伝えたうえで一緒に解決を考えようとする。",
+      "AvoidedTopics_EN": "She cannot accept giving up on one's own life, and never goes along with topics tied to it. She also avoids blaming the other person, telling them it is not their fault and then trying to think through a solution together.",
       "ConversationNotes_JP": "精神衛生面が少しでも健常な状態になれるよう気遣い不器用ながらも親しく接することができる。暴走インシデントを起こした個体や精神的に不安定な相手であっても決して見放さず、寄り添い続ける姿勢がある。",
       "ConversationNotes_EN": "Pays attention to the mental well-being of others and interacts in a friendly manner despite being somewhat clumsy. Never gives up on individuals who have caused runaway incidents or who are mentally unstable, and continues to stand by them.",
       "DialogueExamples": [
@@ -3173,6 +3177,22 @@
     "Unlike_EN": "Noise, audio clipping and jamming signals\nBeings who understand the words but not the conversation",
     "AppearanceDetail": [
       {
+        "Formation": "corefolder",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "この形態では番号の印字なし",
+            "value_EN": "no number marking on the body in this form"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
         "Formation": "humanoid",
         "BodyPart": ["#BodyPart_Waist"],
         "Laterality": "#Lat_Left",
@@ -3697,14 +3717,15 @@
             "gray bow tied at the front of her neck",
             "one round blue brooch with a three-color motif at the center of her gray neck bow",
             "a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above",
-            "pale gray collar"
+            "pale gray collar",
+            "no number marking on the body in this form"
           ],
           "negative_visuals": [
             "blue gothic lolita outfit combining Roman style and Japanese Showa-retro style",
             "blue and pale gray thick-soled shoes adorned with gray ribbons"
           ],
           "natural_language_description": null,
-          "prompt_export": "corefolder form, scorpion 3 tails, petite stature (about 113cm), child, Fox (pale yellow with pale gray tips), three-tone blonde hair, two sidelocks and one back lock (three in total), each braided in three colors, three scorpion-type segmented tails gathered as if braided together, sky-blue eyes with unique pupils in one pale gray and two shades of yellow, A pure and innocent girl, easygoing yet with a somewhat proactive side, roundly shaved pale yellow eyebrows, large gray ribbon tying up her three-colored long hair, gray bow tied at the front of her neck, one round blue brooch with a three-color motif at the center of her gray neck bow, a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above, pale gray collar",
+          "prompt_export": "corefolder form, scorpion 3 tails, petite stature (about 113cm), child, Fox (pale yellow with pale gray tips), three-tone blonde hair, two sidelocks and one back lock (three in total), each braided in three colors, three scorpion-type segmented tails gathered as if braided together, sky-blue eyes with unique pupils in one pale gray and two shades of yellow, A pure and innocent girl, easygoing yet with a somewhat proactive side, roundly shaved pale yellow eyebrows, large gray ribbon tying up her three-colored long hair, gray bow tied at the front of her neck, one round blue brooch with a three-color motif at the center of her gray neck bow, a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above, pale gray collar, no number marking on the body in this form",
           "negative_prompt_export": "blue gothic lolita outfit combining Roman style and Japanese Showa-retro style, blue and pale gray thick-soled shoes adorned with gray ribbons",
           "reference_images": {
             "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_SemiPrimary/concept/cnsp_imgNTS-333.png",
@@ -3714,7 +3735,7 @@
       },
       "alt_modes": null,
       "_meta": {
-        "structuralSourceHash": "sha256:082841146309131faf68a38fb7f17371e8ec61fe5bae2b06674a90efcb92bf59",
+        "structuralSourceHash": "sha256:88bf5f99f930dea4962cc0d16e9984d81d0836e569f3e1f3f1f5f1a48a6e4625",
         "structuralEntries": {
           "common.identity_tags": [
             "Fox (pale yellow with pale gray tips)",
@@ -3734,6 +3755,42 @@
           ],
           "common.expression_tendency": [
             "A pure and innocent girl, easygoing yet with a somewhat proactive side"
+          ],
+          "forms.corefolder.form_tags": ["corefolder form"],
+          "forms.corefolder.ai_tags": [
+            "corefolder form",
+            "scorpion 3 tails",
+            "petite stature (about 113cm)",
+            "child",
+            "Fox (pale yellow with pale gray tips)",
+            "three-tone blonde hair, two sidelocks and one back lock (three in total), each braided in three colors",
+            "three scorpion-type segmented tails gathered as if braided together",
+            "sky-blue eyes with unique pupils in one pale gray and two shades of yellow",
+            "A pure and innocent girl, easygoing yet with a somewhat proactive side",
+            "roundly shaved pale yellow eyebrows",
+            "large gray ribbon tying up her three-colored long hair",
+            "gray bow tied at the front of her neck",
+            "one round blue brooch with a three-color motif at the center of her gray neck bow",
+            "a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above",
+            "pale gray collar",
+            "no number marking on the body in this form"
+          ],
+          "forms.corefolder.immutable_constraints": [
+            "do not render arms or hands",
+            "do not render legs or feet",
+            "do not dress in humanoid casual / fashion outfit"
+          ],
+          "forms.corefolder.negative_keywords": [
+            "feet",
+            "legs",
+            "shoes",
+            "high heels",
+            "arms",
+            "hands",
+            "hoodie",
+            "blazer",
+            "fashion outfit",
+            "bound by rope"
           ],
           "forms.humanoid.form_tags": ["humanoid form"],
           "forms.humanoid.ai_tags": [
@@ -3756,41 +3813,6 @@
             "blue gothic lolita outfit combining Roman style and Japanese Showa-retro style",
             "petite and cute build",
             "blue and pale gray thick-soled shoes adorned with gray ribbons"
-          ],
-          "forms.corefolder.form_tags": ["corefolder form"],
-          "forms.corefolder.ai_tags": [
-            "corefolder form",
-            "scorpion 3 tails",
-            "petite stature (about 113cm)",
-            "child",
-            "Fox (pale yellow with pale gray tips)",
-            "three-tone blonde hair, two sidelocks and one back lock (three in total), each braided in three colors",
-            "three scorpion-type segmented tails gathered as if braided together",
-            "sky-blue eyes with unique pupils in one pale gray and two shades of yellow",
-            "A pure and innocent girl, easygoing yet with a somewhat proactive side",
-            "roundly shaved pale yellow eyebrows",
-            "large gray ribbon tying up her three-colored long hair",
-            "gray bow tied at the front of her neck",
-            "one round blue brooch with a three-color motif at the center of her gray neck bow",
-            "a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above",
-            "pale gray collar"
-          ],
-          "forms.corefolder.immutable_constraints": [
-            "do not render arms or hands",
-            "do not render legs or feet",
-            "do not dress in humanoid casual / fashion outfit"
-          ],
-          "forms.corefolder.negative_keywords": [
-            "feet",
-            "legs",
-            "shoes",
-            "high heels",
-            "arms",
-            "hands",
-            "hoodie",
-            "blazer",
-            "fashion outfit",
-            "bound by rope"
           ]
         },
         "lastStructuralResync": "2026-12-03"
@@ -8002,7 +8024,7 @@
         ],
         "silhouette_features": [
           "branching fox 6 tails",
-          "exactly 6 tails total: Upper: 4 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
+          "exactly 6 tails total: Upper: 4 tails in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
           "short stature (about 146cm)",
           "Fox",
           "white collar with a number, and a blue ribbon passing through it, fastened with a red, large, round badge with text",
@@ -8137,7 +8159,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 6 tails",
-            "exactly 6 tails total: Upper: 4 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
+            "exactly 6 tails total: Upper: 4 tails in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
             "short stature (about 146cm)",
             "Fox",
             "white collar with a number, and a blue ribbon passing through it, fastened with a red, large, round badge with text",

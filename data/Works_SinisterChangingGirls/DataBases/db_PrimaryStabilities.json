@@ -103,13 +103,29 @@
           },
           {
             "AttrLabel": "#DesignAttr_Shape",
-            "value_JP": "大きな襟、左右の大きなポケット、左胸の小さな盾形の印",
-            "value_EN": "large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest"
+            "value_JP": "大きな襟、左右の大きなポケット",
+            "value_EN": "large lapels and large pockets on both sides"
           },
           {
             "AttrLabel": "#DesignAttr_Color",
             "value_JP": "灰褐色、襟：白",
             "value_EN": "grayish brown; lapels: white"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "左胸の小さな盾形の印",
+            "value_EN": "a small shield-shaped mark on the left chest"
           }
         ],
         "img_PNGName": null,
@@ -295,10 +311,8 @@
           "long hair in a high ponytail with a braid, orange",
           "braid hanging on the left side",
           "yellow green",
-          "short-sleeved coat, large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest, grayish brown; lapels: white",
-          "shirt and tie, shirt: pale aqua; tie: pink",
-          "shorts and long socks, shorts: mustard yellow; socks: gray",
-          "lace-up boots, brown"
+          "short-sleeved coat, large lapels and large pockets on both sides, grayish brown; lapels: white",
+          "a small shield-shaped mark on the left chest"
         ],
         "silhouette_features": [
           "slightly tall stature (about 167cm)",
@@ -325,7 +339,8 @@
         "beforeChange": {
           "form_tags": ["beforeChange form"],
           "outfit_features": [
-            "short-sleeved coat, large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest, grayish brown; lapels: white",
+            "short-sleeved coat, large lapels and large pockets on both sides, grayish brown; lapels: white",
+            "a small shield-shaped mark on the left chest",
             "shirt and tie, shirt: pale aqua; tie: pink",
             "shorts and long socks, shorts: mustard yellow; socks: gray",
             "lace-up boots, brown"
@@ -346,30 +361,29 @@
             "long hair in a high ponytail with a braid, orange",
             "braid hanging on the left side",
             "yellow green",
-            "short-sleeved coat, large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest, grayish brown; lapels: white",
+            "short-sleeved coat, large lapels and large pockets on both sides, grayish brown; lapels: white",
+            "a small shield-shaped mark on the left chest",
             "shirt and tie, shirt: pale aqua; tie: pink",
             "shorts and long socks, shorts: mustard yellow; socks: gray",
             "lace-up boots, brown"
           ],
           "negative_visuals": [],
           "natural_language_description": null,
-          "prompt_export": "beforeChange form, slightly tall stature (about 167cm), long hair in a high ponytail with a braid, orange, braid hanging on the left side, yellow green, short-sleeved coat, large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest, grayish brown; lapels: white, shirt and tie, shirt: pale aqua; tie: pink, shorts and long socks, shorts: mustard yellow; socks: gray, lace-up boots, brown",
+          "prompt_export": "beforeChange form, slightly tall stature (about 167cm), long hair in a high ponytail with a braid, orange, braid hanging on the left side, yellow green, short-sleeved coat, large lapels and large pockets on both sides, grayish brown; lapels: white, a small shield-shaped mark on the left chest, shirt and tie, shirt: pale aqua; tie: pink, shorts and long socks, shorts: mustard yellow; socks: gray, lace-up boots, brown",
           "negative_prompt_export": "",
           "reference_images": null
         }
       },
       "alt_modes": null,
       "_meta": {
-        "structuralSourceHash": "sha256:896166ebeaaf3d0fbadddb48a22a3b0a7d793ca13afe74797b004fd23079e051",
+        "structuralSourceHash": "sha256:1f9016a407efd5c3b38e3c23f3b76bae6eb7bfc5cedfcfc777991376297f1665",
         "structuralEntries": {
           "common.identity_tags": [
             "long hair in a high ponytail with a braid, orange",
             "braid hanging on the left side",
             "yellow green",
-            "short-sleeved coat, large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest, grayish brown; lapels: white",
-            "shirt and tie, shirt: pale aqua; tie: pink",
-            "shorts and long socks, shorts: mustard yellow; socks: gray",
-            "lace-up boots, brown"
+            "short-sleeved coat, large lapels and large pockets on both sides, grayish brown; lapels: white",
+            "a small shield-shaped mark on the left chest"
           ],
           "common.silhouette_features": [
             "slightly tall stature (about 167cm)",
@@ -384,13 +398,14 @@
             "long hair in a high ponytail with a braid, orange",
             "braid hanging on the left side",
             "yellow green",
-            "short-sleeved coat, large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest, grayish brown; lapels: white",
+            "short-sleeved coat, large lapels and large pockets on both sides, grayish brown; lapels: white",
+            "a small shield-shaped mark on the left chest",
             "shirt and tie, shirt: pale aqua; tie: pink",
             "shorts and long socks, shorts: mustard yellow; socks: gray",
             "lace-up boots, brown"
           ]
         },
-        "lastStructuralResync": "2026-11-19"
+        "lastStructuralResync": "2026-12-03"
       }
     }
   },
@@ -958,13 +973,29 @@
           },
           {
             "AttrLabel": "#DesignAttr_Shape",
-            "value_JP": "大きな襟、左右の大きなポケット、左胸の小さな盾形の印",
-            "value_EN": "large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest"
+            "value_JP": "大きな襟、左右の大きなポケット",
+            "value_EN": "large lapels and large pockets on both sides"
           },
           {
             "AttrLabel": "#DesignAttr_Color",
             "value_JP": "灰褐色、襟：白",
             "value_EN": "grayish brown; lapels: white"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "左胸の小さな盾形の印",
+            "value_EN": "a small shield-shaped mark on the left chest"
           }
         ],
         "img_PNGName": null,
@@ -1150,10 +1181,8 @@
           "long hair in a high ponytail with a braid, ochre",
           "braid hanging on the right side",
           "yellow green",
-          "short-sleeved coat, large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest, grayish brown; lapels: white",
-          "shirt and ribbon, shirt: brown; ribbon: green; collar: white",
-          "shorts and long socks, shorts: mustard yellow; socks: gray",
-          "lace-up boots, brown"
+          "short-sleeved coat, large lapels and large pockets on both sides, grayish brown; lapels: white",
+          "a small shield-shaped mark on the left chest"
         ],
         "silhouette_features": [
           "slightly tall stature (about 167cm)",
@@ -1180,7 +1209,8 @@
         "beforeChange": {
           "form_tags": ["beforeChange form"],
           "outfit_features": [
-            "short-sleeved coat, large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest, grayish brown; lapels: white",
+            "short-sleeved coat, large lapels and large pockets on both sides, grayish brown; lapels: white",
+            "a small shield-shaped mark on the left chest",
             "shirt and ribbon, shirt: brown; ribbon: green; collar: white",
             "shorts and long socks, shorts: mustard yellow; socks: gray",
             "lace-up boots, brown"
@@ -1201,30 +1231,29 @@
             "long hair in a high ponytail with a braid, ochre",
             "braid hanging on the right side",
             "yellow green",
-            "short-sleeved coat, large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest, grayish brown; lapels: white",
+            "short-sleeved coat, large lapels and large pockets on both sides, grayish brown; lapels: white",
+            "a small shield-shaped mark on the left chest",
             "shirt and ribbon, shirt: brown; ribbon: green; collar: white",
             "shorts and long socks, shorts: mustard yellow; socks: gray",
             "lace-up boots, brown"
           ],
           "negative_visuals": [],
           "natural_language_description": null,
-          "prompt_export": "beforeChange form, slightly tall stature (about 167cm), long hair in a high ponytail with a braid, ochre, braid hanging on the right side, yellow green, short-sleeved coat, large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest, grayish brown; lapels: white, shirt and ribbon, shirt: brown; ribbon: green; collar: white, shorts and long socks, shorts: mustard yellow; socks: gray, lace-up boots, brown",
+          "prompt_export": "beforeChange form, slightly tall stature (about 167cm), long hair in a high ponytail with a braid, ochre, braid hanging on the right side, yellow green, short-sleeved coat, large lapels and large pockets on both sides, grayish brown; lapels: white, a small shield-shaped mark on the left chest, shirt and ribbon, shirt: brown; ribbon: green; collar: white, shorts and long socks, shorts: mustard yellow; socks: gray, lace-up boots, brown",
           "negative_prompt_export": "",
           "reference_images": null
         }
       },
       "alt_modes": null,
       "_meta": {
-        "structuralSourceHash": "sha256:8e4e9a2fb5e5bc36f97d9ef11133fce04a0565b83baa1355a04e31b1299b607f",
+        "structuralSourceHash": "sha256:2336f54dcead28bd51c7ab8041f799c2f882f3adfee8b6e774d3ce680dbceda1",
         "structuralEntries": {
           "common.identity_tags": [
             "long hair in a high ponytail with a braid, ochre",
             "braid hanging on the right side",
             "yellow green",
-            "short-sleeved coat, large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest, grayish brown; lapels: white",
-            "shirt and ribbon, shirt: brown; ribbon: green; collar: white",
-            "shorts and long socks, shorts: mustard yellow; socks: gray",
-            "lace-up boots, brown"
+            "short-sleeved coat, large lapels and large pockets on both sides, grayish brown; lapels: white",
+            "a small shield-shaped mark on the left chest"
           ],
           "common.silhouette_features": [
             "slightly tall stature (about 167cm)",
@@ -1239,13 +1268,14 @@
             "long hair in a high ponytail with a braid, ochre",
             "braid hanging on the right side",
             "yellow green",
-            "short-sleeved coat, large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest, grayish brown; lapels: white",
+            "short-sleeved coat, large lapels and large pockets on both sides, grayish brown; lapels: white",
+            "a small shield-shaped mark on the left chest",
             "shirt and ribbon, shirt: brown; ribbon: green; collar: white",
             "shorts and long socks, shorts: mustard yellow; socks: gray",
             "lace-up boots, brown"
           ]
         },
-        "lastStructuralResync": "2026-11-19"
+        "lastStructuralResync": "2026-12-03"
       }
     }
   },
