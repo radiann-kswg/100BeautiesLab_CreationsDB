@@ -1600,7 +1600,8 @@ export function buildTailDescription(tu) {
  * TailsUnit 解析結果から、画像生成 AI 向けの「尾本数の内訳」説明文字列を生成する。
  * `Branches`/`LayoutDirection` の実データがあれば TODO なしで具体的に組み立て、
  * 無ければ本数のみの簡潔な文に留める（`lib/section-renders/tailsUnit.js` の
- * `formatBranch`/`formatLayoutDirection` と同じ "N tails xM clusters" 表記規約を踏襲）。
+ * `formatBranch`/`formatLayoutDirection` と同じ段の並び・方向の書き方を踏襲する。段ごとの本数は
+ * UI の "N tails xM clusters" ではなく "N tails in M clusters" とし、段の合計本数だと分かるようにする）。
  *
  * @param {ReturnType<typeof parseTailsUnit>} tu
  * @returns {string|null}
@@ -1611,7 +1612,11 @@ export function buildTailBundleDescription(tu) {
     const branchTexts = (Array.isArray(tu.branches) ? tu.branches : [])
         .filter(b => b.tailCount != null && b.clusterCount != null)
         .map(b => {
-            const pair = `${b.tailCount} tails x${b.clusterCount} clusters`;
+            // TailCount はその段の合計本数（Count = Σ TailCount）。"3 tails x2 clusters" は
+            // 「3本ずつ2束 = 6本」とも読めて生成 AI が本数を倍にするため、"in" で段の合計と分かる形にする。
+            const tails = b.tailCount === 1 ? 'tail' : 'tails';
+            const clusters = b.clusterCount === 1 ? 'cluster' : 'clusters';
+            const pair = `${b.tailCount} ${tails} in ${b.clusterCount} ${clusters}`;
             return b.lateralityLabel ? `${b.lateralityLabel}: ${pair}` : pair;
         });
 

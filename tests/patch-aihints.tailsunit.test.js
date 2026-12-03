@@ -86,9 +86,9 @@ describe('parseTailsUnit / buildTailDescription / buildTailBundleDescription', (
         const bundle = buildTailBundleDescription(tu);
         expect(bundle).not.toContain('TODO');
         expect(bundle).toContain('8 tails total');
-        expect(bundle).toContain('1 tails x3 clusters');
-        expect(bundle).toContain('3 tails x2 clusters');
-        expect(bundle).toContain('4 tails x1 clusters');
+        expect(bundle).toContain('1 tail in 3 clusters');
+        expect(bundle).toContain('3 tails in 2 clusters');
+        expect(bundle).toContain('4 tails in 1 cluster');
         expect(bundle).toContain('Upper');
         expect(bundle).toContain('Lower');
     });

@@ -7571,7 +7571,7 @@
         ],
         "silhouette_features": [
           "branching fox 2 tails",
-          "exactly 2 tails total: Upper: 1 tails x2 clusters, Lower: 1 tails x1 clusters, no more no less",
+          "exactly 2 tails total: Upper: 1 tail in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
           "short stature (about 148cm)",
           "peach orange hair",
           "bangs covering the left eye",
@@ -7715,7 +7715,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 2 tails",
-            "exactly 2 tails total: Upper: 1 tails x2 clusters, Lower: 1 tails x1 clusters, no more no less",
+            "exactly 2 tails total: Upper: 1 tail in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
             "short stature (about 148cm)",
             "peach orange hair",
             "bangs covering the left eye",
@@ -8220,7 +8220,7 @@
         "identity_tags": ["Fox", "teal light blue hair", "yellow eyes"],
         "silhouette_features": [
           "branching fox 3 tails",
-          "exactly 3 tails total: Upper: 1 tails x2 clusters, Lower: 2 tails x1 clusters, no more no less",
+          "exactly 3 tails total: Upper: 1 tail in 2 clusters, Lower: 2 tails in 1 cluster, no more no less",
           "short stature (about 148cm)",
           "Fox",
           "teal light blue hair",
@@ -8352,7 +8352,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 3 tails",
-            "exactly 3 tails total: Upper: 1 tails x2 clusters, Lower: 2 tails x1 clusters, no more no less",
+            "exactly 3 tails total: Upper: 1 tail in 2 clusters, Lower: 2 tails in 1 cluster, no more no less",
             "short stature (about 148cm)",
             "Fox",
             "teal light blue hair",
@@ -8921,7 +8921,7 @@
         ],
         "silhouette_features": [
           "branching fox 4 tails",
-          "exactly 4 tails total: Upper: 1 tails x2 clusters, Lower: 3 tails x1 clusters, no more no less",
+          "exactly 4 tails total: Upper: 1 tail in 2 clusters, Lower: 3 tails in 1 cluster, no more no less",
           "short stature (about 146cm)",
           "Fox",
           "long blue hair",
@@ -9069,7 +9069,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 4 tails",
-            "exactly 4 tails total: Upper: 1 tails x2 clusters, Lower: 3 tails x1 clusters, no more no less",
+            "exactly 4 tails total: Upper: 1 tail in 2 clusters, Lower: 3 tails in 1 cluster, no more no less",
             "short stature (about 146cm)",
             "Fox",
             "long blue hair",
@@ -9588,7 +9588,7 @@
         ],
         "silhouette_features": [
           "branching fox 5 tails",
-          "exactly 5 tails total: Upper: 1 tails x2 clusters, Lower: 4 tails x1 clusters, no more no less",
+          "exactly 5 tails total: Upper: 1 tail in 2 clusters, Lower: 4 tails in 1 cluster, no more no less",
           "average stature (about 158cm)",
           "Fox",
           "pink hair",
@@ -9733,7 +9733,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 5 tails",
-            "exactly 5 tails total: Upper: 1 tails x2 clusters, Lower: 4 tails x1 clusters, no more no less",
+            "exactly 5 tails total: Upper: 1 tail in 2 clusters, Lower: 4 tails in 1 cluster, no more no less",
             "average stature (about 158cm)",
             "Fox",
             "pink hair",
@@ -10254,7 +10254,7 @@
         ],
         "silhouette_features": [
           "branching fox 6 tails",
-          "exactly 6 tails total: Upper: 1 tails x2 clusters, Lower: 5 tails x1 clusters, no more no less",
+          "exactly 6 tails total: Upper: 1 tail in 2 clusters, Lower: 5 tails in 1 cluster, no more no less",
           "short stature (about 147cm)",
           "Fox (hidden when wearing the hat)",
           "very long magenta ponytail, wavy hair",
@@ -10407,7 +10407,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 6 tails",
-            "exactly 6 tails total: Upper: 1 tails x2 clusters, Lower: 5 tails x1 clusters, no more no less",
+            "exactly 6 tails total: Upper: 1 tail in 2 clusters, Lower: 5 tails in 1 cluster, no more no less",
             "short stature (about 147cm)",
             "Fox (hidden when wearing the hat)",
             "very long magenta ponytail, wavy hair",
@@ -10906,7 +10906,7 @@
         ],
         "silhouette_features": [
           "branching fox 7 tails",
-          "exactly 7 tails total: Upper: 1 tails x2 clusters, Lower: 6 tails x1 clusters, no more no less",
+          "exactly 7 tails total: Upper: 1 tail in 2 clusters, Lower: 6 tails in 1 cluster, no more no less",
           "average stature (about 151cm)",
           "Fox",
           "calm composed look",
@@ -11056,7 +11056,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 7 tails",
-            "exactly 7 tails total: Upper: 1 tails x2 clusters, Lower: 6 tails x1 clusters, no more no less",
+            "exactly 7 tails total: Upper: 1 tail in 2 clusters, Lower: 6 tails in 1 cluster, no more no less",
             "average stature (about 151cm)",
             "Fox",
             "calm composed look",
@@ -11493,7 +11493,7 @@
         ],
         "silhouette_features": [
           "branching fox 8 tails",
-          "exactly 8 tails total: Upper: 1 tails x2 clusters, Lower: 7 tails x1 clusters, no more no less",
+          "exactly 8 tails total: Upper: 1 tail in 2 clusters, Lower: 7 tails in 1 cluster, no more no less",
           "average stature (about 153cm)",
           "Fox",
           "short brown dark red hair, light crimson accent color in bangs",
@@ -11619,7 +11619,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 8 tails",
-            "exactly 8 tails total: Upper: 1 tails x2 clusters, Lower: 7 tails x1 clusters, no more no less",
+            "exactly 8 tails total: Upper: 1 tail in 2 clusters, Lower: 7 tails in 1 cluster, no more no less",
             "average stature (about 153cm)",
             "Fox",
             "short brown dark red hair, light crimson accent color in bangs",
@@ -12040,7 +12040,7 @@
         ],
         "silhouette_features": [
           "branching fox 9 tails",
-          "exactly 9 tails total: Upper: 1 tails x2 clusters, Lower: 8 tails x1 clusters, no more no less",
+          "exactly 9 tails total: Upper: 1 tail in 2 clusters, Lower: 8 tails in 1 cluster, no more no less",
           "average stature (about 157cm)",
           "Fox",
           "short brown red hair, messy hair",
@@ -12171,7 +12171,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 9 tails",
-            "exactly 9 tails total: Upper: 1 tails x2 clusters, Lower: 8 tails x1 clusters, no more no less",
+            "exactly 9 tails total: Upper: 1 tail in 2 clusters, Lower: 8 tails in 1 cluster, no more no less",
             "average stature (about 157cm)",
             "Fox",
             "short brown red hair, messy hair",
@@ -13330,7 +13330,7 @@
         ],
         "silhouette_features": [
           "branching fox 2 tails",
-          "exactly 2 tails total: Upper: 1 tails x2 clusters, Lower: 1 tails x1 clusters, no more no less",
+          "exactly 2 tails total: Upper: 1 tail in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
           "short stature (about 148cm)",
           "Fox",
           "orange hair",
@@ -13462,7 +13462,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 2 tails",
-            "exactly 2 tails total: Upper: 1 tails x2 clusters, Lower: 1 tails x1 clusters, no more no less",
+            "exactly 2 tails total: Upper: 1 tail in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
             "short stature (about 148cm)",
             "Fox",
             "orange hair",
@@ -14799,7 +14799,7 @@
         ],
         "silhouette_features": [
           "branching fox 3 tails",
-          "exactly 3 tails total: Upper: 2 tails x2 clusters, Lower: 1 tails x1 clusters, no more no less",
+          "exactly 3 tails total: Upper: 2 tails in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
           "short stature (about 149cm)",
           "Fox",
           "mint green hair",
@@ -14949,7 +14949,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 3 tails",
-            "exactly 3 tails total: Upper: 2 tails x2 clusters, Lower: 1 tails x1 clusters, no more no less",
+            "exactly 3 tails total: Upper: 2 tails in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
             "short stature (about 149cm)",
             "Fox",
             "mint green hair",
@@ -15433,7 +15433,7 @@
         ],
         "silhouette_features": [
           "branching fox 4 tails",
-          "exactly 4 tails total: Upper: 2 tails x2 clusters, Lower: 2 tails x1 clusters, no more no less",
+          "exactly 4 tails total: Upper: 2 tails in 2 clusters, Lower: 2 tails in 1 cluster, no more no less",
           "average stature (about 158cm)",
           "Fox (with accent color tips)",
           "purple eyes"
@@ -15574,7 +15574,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 4 tails",
-            "exactly 4 tails total: Upper: 2 tails x2 clusters, Lower: 2 tails x1 clusters, no more no less",
+            "exactly 4 tails total: Upper: 2 tails in 2 clusters, Lower: 2 tails in 1 cluster, no more no less",
             "average stature (about 158cm)",
             "Fox (with accent color tips)",
             "purple eyes"
@@ -16171,7 +16171,7 @@
         ],
         "silhouette_features": [
           "branching fox 5 tails",
-          "exactly 5 tails total: Upper: 2 tails x2 clusters, Lower: 3 tails x1 clusters, no more no less",
+          "exactly 5 tails total: Upper: 2 tails in 2 clusters, Lower: 3 tails in 1 cluster, no more no less",
           "average stature (about 156cm)",
           "Fox",
           "steel blue short hair, light gray accent color in the bangs",
@@ -16318,7 +16318,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 5 tails",
-            "exactly 5 tails total: Upper: 2 tails x2 clusters, Lower: 3 tails x1 clusters, no more no less",
+            "exactly 5 tails total: Upper: 2 tails in 2 clusters, Lower: 3 tails in 1 cluster, no more no less",
             "average stature (about 156cm)",
             "Fox",
             "steel blue short hair, light gray accent color in the bangs",
@@ -16814,7 +16814,7 @@
         ],
         "silhouette_features": [
           "branching fox 6 tails",
-          "exactly 6 tails total: Upper: 2 tails x2 clusters, Lower: 4 tails x1 clusters, no more no less",
+          "exactly 6 tails total: Upper: 2 tails in 2 clusters, Lower: 4 tails in 1 cluster, no more no less",
           "average stature (about 153cm)",
           "Fox (with white accent color tips)",
           "long pink hair, white accent color bangs",
@@ -16947,7 +16947,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 6 tails",
-            "exactly 6 tails total: Upper: 2 tails x2 clusters, Lower: 4 tails x1 clusters, no more no less",
+            "exactly 6 tails total: Upper: 2 tails in 2 clusters, Lower: 4 tails in 1 cluster, no more no less",
             "average stature (about 153cm)",
             "Fox (with white accent color tips)",
             "long pink hair, white accent color bangs",
@@ -17504,7 +17504,7 @@
         ],
         "silhouette_features": [
           "branching fox 7 tails",
-          "exactly 7 tails total: Upper: 2 tails x2 clusters, Lower: 5 tails x1 clusters, no more no less",
+          "exactly 7 tails total: Upper: 2 tails in 2 clusters, Lower: 5 tails in 1 cluster, no more no less",
           "slightly tall stature (about 162cm)",
           "short blue hair, side ponytail",
           "erected fox ears",
@@ -17651,7 +17651,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 7 tails",
-            "exactly 7 tails total: Upper: 2 tails x2 clusters, Lower: 5 tails x1 clusters, no more no less",
+            "exactly 7 tails total: Upper: 2 tails in 2 clusters, Lower: 5 tails in 1 cluster, no more no less",
             "slightly tall stature (about 162cm)",
             "short blue hair, side ponytail",
             "erected fox ears",
@@ -18298,7 +18298,7 @@
         ],
         "silhouette_features": [
           "branching fox 8 tails",
-          "exactly 8 tails total: Upper: 2 tails x2 clusters, Lower: 6 tails x1 clusters, no more no less",
+          "exactly 8 tails total: Upper: 2 tails in 2 clusters, Lower: 6 tails in 1 cluster, no more no less",
           "slightly tall stature (about 164cm)",
           "Fox",
           "wavy orange hair",
@@ -18451,7 +18451,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 8 tails",
-            "exactly 8 tails total: Upper: 2 tails x2 clusters, Lower: 6 tails x1 clusters, no more no less",
+            "exactly 8 tails total: Upper: 2 tails in 2 clusters, Lower: 6 tails in 1 cluster, no more no less",
             "slightly tall stature (about 164cm)",
             "Fox",
             "wavy orange hair",
@@ -18940,7 +18940,7 @@
         ],
         "silhouette_features": [
           "branching fox 9 tails",
-          "exactly 9 tails total: Upper: 2 tails x2 clusters, Lower: 7 tails x1 clusters, no more no less",
+          "exactly 9 tails total: Upper: 2 tails in 2 clusters, Lower: 7 tails in 1 cluster, no more no less",
           "average stature (about 150cm)",
           "Fox",
           "blue-lavender intake long hair",
@@ -19082,7 +19082,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 9 tails",
-            "exactly 9 tails total: Upper: 2 tails x2 clusters, Lower: 7 tails x1 clusters, no more no less",
+            "exactly 9 tails total: Upper: 2 tails in 2 clusters, Lower: 7 tails in 1 cluster, no more no less",
             "average stature (about 150cm)",
             "Fox",
             "blue-lavender intake long hair",
@@ -20284,7 +20284,7 @@
         ],
         "silhouette_features": [
           "branching fox 3 tails",
-          "exactly 3 tails total: Upper: 2 tails x1 clusters, Lower: 1 tails x2 clusters, no more no less",
+          "exactly 3 tails total: Upper: 2 tails in 1 cluster, Lower: 1 tail in 2 clusters, no more no less",
           "short stature (about 147cm)",
           "Fox",
           "short blue-cyan hair",
@@ -20437,7 +20437,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 3 tails",
-            "exactly 3 tails total: Upper: 2 tails x1 clusters, Lower: 1 tails x2 clusters, no more no less",
+            "exactly 3 tails total: Upper: 2 tails in 1 cluster, Lower: 1 tail in 2 clusters, no more no less",
             "short stature (about 147cm)",
             "Fox",
             "short blue-cyan hair",
@@ -20970,7 +20970,7 @@
         ],
         "silhouette_features": [
           "branching fox 3 tails",
-          "exactly 3 tails total: Upper: 1 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
+          "exactly 3 tails total: Upper: 1 tail in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
           "short stature (about 149cm)",
           "short mint green hair",
           "Fox",
@@ -21112,7 +21112,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 3 tails",
-            "exactly 3 tails total: Upper: 1 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
+            "exactly 3 tails total: Upper: 1 tail in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
             "short stature (about 149cm)",
             "short mint green hair",
             "Fox",
@@ -22373,7 +22373,7 @@
         ],
         "silhouette_features": [
           "branching fox 4 tails",
-          "exactly 4 tails total: Upper: 3 tails x2 clusters, Lower: 1 tails x1 clusters, no more no less",
+          "exactly 4 tails total: Upper: 3 tails in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
           "short stature (about 143cm)",
           "Fox",
           "short dark navy blue hair",
@@ -22509,7 +22509,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 4 tails",
-            "exactly 4 tails total: Upper: 3 tails x2 clusters, Lower: 1 tails x1 clusters, no more no less",
+            "exactly 4 tails total: Upper: 3 tails in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
             "short stature (about 143cm)",
             "Fox",
             "short dark navy blue hair",
@@ -23035,7 +23035,7 @@
         ],
         "silhouette_features": [
           "branching fox 5 tails",
-          "exactly 5 tails total: Upper: 3 tails x2 clusters, Lower: 2 tails x1 clusters, no more no less",
+          "exactly 5 tails total: Upper: 3 tails in 2 clusters, Lower: 2 tails in 1 cluster, no more no less",
           "petite stature (about 139cm)",
           "Fox",
           "yellow-green eyes",
@@ -23185,7 +23185,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 5 tails",
-            "exactly 5 tails total: Upper: 3 tails x2 clusters, Lower: 2 tails x1 clusters, no more no less",
+            "exactly 5 tails total: Upper: 3 tails in 2 clusters, Lower: 2 tails in 1 cluster, no more no less",
             "petite stature (about 139cm)",
             "Fox",
             "yellow-green eyes",
@@ -23756,7 +23756,7 @@
         ],
         "silhouette_features": [
           "branching fox 6 tails",
-          "exactly 6 tails total: Upper: 3 tails x2 clusters, Lower: 3 tails x1 clusters, no more no less",
+          "exactly 6 tails total: Upper: 3 tails in 2 clusters, Lower: 3 tails in 1 cluster, no more no less",
           "average stature (about 150cm)",
           "Fox (large, fluffy and spread out)",
           "orange short-medium hair",
@@ -23902,7 +23902,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 6 tails",
-            "exactly 6 tails total: Upper: 3 tails x2 clusters, Lower: 3 tails x1 clusters, no more no less",
+            "exactly 6 tails total: Upper: 3 tails in 2 clusters, Lower: 3 tails in 1 cluster, no more no less",
             "average stature (about 150cm)",
             "Fox (large, fluffy and spread out)",
             "orange short-medium hair",
@@ -24427,7 +24427,7 @@
         ],
         "silhouette_features": [
           "branching fox 7 tails",
-          "exactly 7 tails total: Upper: 3 tails x2 clusters, Lower: 4 tails x1 clusters, no more no less",
+          "exactly 7 tails total: Upper: 3 tails in 2 clusters, Lower: 4 tails in 1 cluster, no more no less",
           "average stature (about 157cm)",
           "Fox",
           "short salmon-pink hair",
@@ -24579,7 +24579,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 7 tails",
-            "exactly 7 tails total: Upper: 3 tails x2 clusters, Lower: 4 tails x1 clusters, no more no less",
+            "exactly 7 tails total: Upper: 3 tails in 2 clusters, Lower: 4 tails in 1 cluster, no more no less",
             "average stature (about 157cm)",
             "Fox",
             "short salmon-pink hair",
@@ -25215,7 +25215,7 @@
         "identity_tags": ["Fox", "short amber-blonde hair", "brown eyes"],
         "silhouette_features": [
           "branching fox 9 tails",
-          "exactly 9 tails total: Upper: 3 tails x2 clusters, Lower: 6 tails x1 clusters, no more no less",
+          "exactly 9 tails total: Upper: 3 tails in 2 clusters, Lower: 6 tails in 1 cluster, no more no less",
           "slightly tall stature (about 162cm)",
           "Fox",
           "short amber-blonde hair",
@@ -25358,7 +25358,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 9 tails",
-            "exactly 9 tails total: Upper: 3 tails x2 clusters, Lower: 6 tails x1 clusters, no more no less",
+            "exactly 9 tails total: Upper: 3 tails in 2 clusters, Lower: 6 tails in 1 cluster, no more no less",
             "slightly tall stature (about 162cm)",
             "Fox",
             "short amber-blonde hair",
@@ -26500,7 +26500,7 @@
         ],
         "silhouette_features": [
           "branching fox 4 tails",
-          "exactly 4 tails total: Upper: 3 tails x1 clusters, Lower: 1 tails x2 clusters, no more no less",
+          "exactly 4 tails total: Upper: 3 tails in 1 cluster, Lower: 1 tail in 2 clusters, no more no less",
           "average stature (about 157cm)",
           "Fox",
           "blue-gray eyes with light blue eyelashes",
@@ -26643,7 +26643,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 4 tails",
-            "exactly 4 tails total: Upper: 3 tails x1 clusters, Lower: 1 tails x2 clusters, no more no less",
+            "exactly 4 tails total: Upper: 3 tails in 1 cluster, Lower: 1 tail in 2 clusters, no more no less",
             "average stature (about 157cm)",
             "Fox",
             "blue-gray eyes with light blue eyelashes",
@@ -27167,7 +27167,7 @@
         ],
         "silhouette_features": [
           "branching fox 4 tails",
-          "exactly 4 tails total: Upper: 2 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
+          "exactly 4 tails total: Upper: 2 tails in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
           "average stature (about 157cm)",
           "Fox (with accent color tips)",
           "blue eyes"
@@ -27303,7 +27303,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 4 tails",
-            "exactly 4 tails total: Upper: 2 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
+            "exactly 4 tails total: Upper: 2 tails in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
             "average stature (about 157cm)",
             "Fox (with accent color tips)",
             "blue eyes"
@@ -27785,7 +27785,7 @@
         "identity_tags": ["Fox", "short blue hair", "amber eyes"],
         "silhouette_features": [
           "branching fox 4 tails",
-          "exactly 4 tails total: Upper: 1 tails x1 clusters, Lower: 3 tails x2 clusters, no more no less",
+          "exactly 4 tails total: Upper: 1 tail in 1 cluster, Lower: 3 tails in 2 clusters, no more no less",
           "petite stature (about 134cm)",
           "Fox",
           "short blue hair",
@@ -27920,7 +27920,7 @@
           "common.identity_tags": ["Fox", "short blue hair", "amber eyes"],
           "common.silhouette_features": [
             "branching fox 4 tails",
-            "exactly 4 tails total: Upper: 1 tails x1 clusters, Lower: 3 tails x2 clusters, no more no less",
+            "exactly 4 tails total: Upper: 1 tail in 1 cluster, Lower: 3 tails in 2 clusters, no more no less",
             "petite stature (about 134cm)",
             "Fox",
             "short blue hair",
@@ -29038,7 +29038,7 @@
         "identity_tags": ["Fox", "short black ponytail", "teal eyes"],
         "silhouette_features": [
           "branching fox 5 tails",
-          "exactly 5 tails total: Upper: 4 tails x2 clusters, Lower: 1 tails x1 clusters, no more no less",
+          "exactly 5 tails total: Upper: 4 tails in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
           "average stature (about 154cm)",
           "Fox",
           "short black ponytail",
@@ -29164,7 +29164,7 @@
           "common.identity_tags": ["Fox", "short black ponytail", "teal eyes"],
           "common.silhouette_features": [
             "branching fox 5 tails",
-            "exactly 5 tails total: Upper: 4 tails x2 clusters, Lower: 1 tails x1 clusters, no more no less",
+            "exactly 5 tails total: Upper: 4 tails in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
             "average stature (about 154cm)",
             "Fox",
             "short black ponytail",
@@ -29630,7 +29630,7 @@
         ],
         "silhouette_features": [
           "branching fox 6 tails",
-          "exactly 6 tails total: Upper: 4 tails x2 clusters, Lower: 2 tails x1 clusters, no more no less",
+          "exactly 6 tails total: Upper: 4 tails in 2 clusters, Lower: 2 tails in 1 cluster, no more no less",
           "short stature (about 147cm)",
           "Fox",
           "long blue hair braided into four sections",
@@ -29769,7 +29769,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 6 tails",
-            "exactly 6 tails total: Upper: 4 tails x2 clusters, Lower: 2 tails x1 clusters, no more no less",
+            "exactly 6 tails total: Upper: 4 tails in 2 clusters, Lower: 2 tails in 1 cluster, no more no less",
             "short stature (about 147cm)",
             "Fox",
             "long blue hair braided into four sections",
@@ -30293,7 +30293,7 @@
         ],
         "silhouette_features": [
           "branching fox 7 tails",
-          "exactly 7 tails total: Upper: 4 tails x2 clusters, Lower: 3 tails x1 clusters, no more no less",
+          "exactly 7 tails total: Upper: 4 tails in 2 clusters, Lower: 3 tails in 1 cluster, no more no less",
           "short stature (about 148cm)",
           "Fox",
           "long lavender-gray hair tied at the back",
@@ -30426,7 +30426,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 7 tails",
-            "exactly 7 tails total: Upper: 4 tails x2 clusters, Lower: 3 tails x1 clusters, no more no less",
+            "exactly 7 tails total: Upper: 4 tails in 2 clusters, Lower: 3 tails in 1 cluster, no more no less",
             "short stature (about 148cm)",
             "Fox",
             "long lavender-gray hair tied at the back",
@@ -30880,7 +30880,7 @@
         ],
         "silhouette_features": [
           "branching fox 8 tails",
-          "exactly 8 tails total: Upper: 4 tails x2 clusters, Lower: 4 tails x1 clusters, no more no less",
+          "exactly 8 tails total: Upper: 4 tails in 2 clusters, Lower: 4 tails in 1 cluster, no more no less",
           "slightly tall stature (about 161cm)",
           "Fox",
           "short dark green hair"
@@ -31013,7 +31013,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 8 tails",
-            "exactly 8 tails total: Upper: 4 tails x2 clusters, Lower: 4 tails x1 clusters, no more no less",
+            "exactly 8 tails total: Upper: 4 tails in 2 clusters, Lower: 4 tails in 1 cluster, no more no less",
             "slightly tall stature (about 161cm)",
             "Fox",
             "short dark green hair"
@@ -31537,7 +31537,7 @@
         ],
         "silhouette_features": [
           "branching fox 9 tails",
-          "exactly 9 tails total: Upper: 4 tails x2 clusters, Lower: 5 tails x1 clusters, no more no less",
+          "exactly 9 tails total: Upper: 4 tails in 2 clusters, Lower: 5 tails in 1 cluster, no more no less",
           "short stature (about 148cm)",
           "Fox",
           "medium-length light blue hair",
@@ -31682,7 +31682,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 9 tails",
-            "exactly 9 tails total: Upper: 4 tails x2 clusters, Lower: 5 tails x1 clusters, no more no less",
+            "exactly 9 tails total: Upper: 4 tails in 2 clusters, Lower: 5 tails in 1 cluster, no more no less",
             "short stature (about 148cm)",
             "Fox",
             "medium-length light blue hair",
@@ -32741,7 +32741,7 @@
         ],
         "silhouette_features": [
           "branching fox 5 tails",
-          "exactly 5 tails total: Upper: 4 tails x1 clusters, Lower: 1 tails x2 clusters, no more no less",
+          "exactly 5 tails total: Upper: 4 tails in 1 cluster, Lower: 1 tail in 2 clusters, no more no less",
           "average stature (about 154cm)",
           "Fox",
           "pink short ponytail",
@@ -32874,7 +32874,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 5 tails",
-            "exactly 5 tails total: Upper: 4 tails x1 clusters, Lower: 1 tails x2 clusters, no more no less",
+            "exactly 5 tails total: Upper: 4 tails in 1 cluster, Lower: 1 tail in 2 clusters, no more no less",
             "average stature (about 154cm)",
             "Fox",
             "pink short ponytail",
@@ -33437,7 +33437,7 @@
         ],
         "silhouette_features": [
           "branching fox 5 tails",
-          "exactly 5 tails total: Upper: 3 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
+          "exactly 5 tails total: Upper: 3 tails in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
           "average stature (about 156cm)",
           "Fox",
           "long silver-gray hair tied at the back, light gray accent color in the bangs",
@@ -33579,7 +33579,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 5 tails",
-            "exactly 5 tails total: Upper: 3 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
+            "exactly 5 tails total: Upper: 3 tails in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
             "average stature (about 156cm)",
             "Fox",
             "long silver-gray hair tied at the back, light gray accent color in the bangs",
@@ -34054,7 +34054,7 @@
         ],
         "silhouette_features": [
           "branching fox 5 tails",
-          "exactly 5 tails total: Upper: 2 tails x1 clusters, Lower: 3 tails x2 clusters, no more no less",
+          "exactly 5 tails total: Upper: 2 tails in 1 cluster, Lower: 3 tails in 2 clusters, no more no less",
           "petite stature (about 139cm)",
           "Fox",
           "short yellow-tan hair",
@@ -34202,7 +34202,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 5 tails",
-            "exactly 5 tails total: Upper: 2 tails x1 clusters, Lower: 3 tails x2 clusters, no more no less",
+            "exactly 5 tails total: Upper: 2 tails in 1 cluster, Lower: 3 tails in 2 clusters, no more no less",
             "petite stature (about 139cm)",
             "Fox",
             "short yellow-tan hair",
@@ -35405,7 +35405,7 @@
         ],
         "silhouette_features": [
           "branching fox 6 tails",
-          "exactly 6 tails total: Upper: 5 tails x2 clusters, Lower: 1 tails x1 clusters, no more no less",
+          "exactly 6 tails total: Upper: 5 tails in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
           "short stature (about 142cm)",
           "Fox (with light-colored tips)",
           "short light gray two-tone hair",
@@ -35547,7 +35547,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 6 tails",
-            "exactly 6 tails total: Upper: 5 tails x2 clusters, Lower: 1 tails x1 clusters, no more no less",
+            "exactly 6 tails total: Upper: 5 tails in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
             "short stature (about 142cm)",
             "Fox (with light-colored tips)",
             "short light gray two-tone hair",
@@ -36097,7 +36097,7 @@
         ],
         "silhouette_features": [
           "branching fox 7 tails",
-          "exactly 7 tails total: Upper: 5 tails x2 clusters, Lower: 2 tails x1 clusters, no more no less",
+          "exactly 7 tails total: Upper: 5 tails in 2 clusters, Lower: 2 tails in 1 cluster, no more no less",
           "average stature (about 152cm)",
           "Fox",
           "blonde ponytail",
@@ -36245,7 +36245,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 7 tails",
-            "exactly 7 tails total: Upper: 5 tails x2 clusters, Lower: 2 tails x1 clusters, no more no less",
+            "exactly 7 tails total: Upper: 5 tails in 2 clusters, Lower: 2 tails in 1 cluster, no more no less",
             "average stature (about 152cm)",
             "Fox",
             "blonde ponytail",
@@ -36721,7 +36721,7 @@
         "identity_tags": ["Fox", "long brown hair", "light blue eyes"],
         "silhouette_features": [
           "branching fox 8 tails",
-          "exactly 8 tails total: Upper: 5 tails x2 clusters, Lower: 3 tails x1 clusters, no more no less",
+          "exactly 8 tails total: Upper: 5 tails in 2 clusters, Lower: 3 tails in 1 cluster, no more no less",
           "short stature (about 149cm)",
           "Fox",
           "long brown hair",
@@ -36844,7 +36844,7 @@
           "common.identity_tags": ["Fox", "long brown hair", "light blue eyes"],
           "common.silhouette_features": [
             "branching fox 8 tails",
-            "exactly 8 tails total: Upper: 5 tails x2 clusters, Lower: 3 tails x1 clusters, no more no less",
+            "exactly 8 tails total: Upper: 5 tails in 2 clusters, Lower: 3 tails in 1 cluster, no more no less",
             "short stature (about 149cm)",
             "Fox",
             "long brown hair",
@@ -38410,7 +38410,7 @@
         ],
         "silhouette_features": [
           "branching fox 6 tails",
-          "exactly 6 tails total: Upper: 5 tails x1 clusters, Lower: 1 tails x2 clusters, no more no less",
+          "exactly 6 tails total: Upper: 5 tails in 1 cluster, Lower: 1 tail in 2 clusters, no more no less",
           "short stature (about 143cm)",
           "Fox",
           "light purple eyes",
@@ -38585,7 +38585,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 6 tails",
-            "exactly 6 tails total: Upper: 5 tails x1 clusters, Lower: 1 tails x2 clusters, no more no less",
+            "exactly 6 tails total: Upper: 5 tails in 1 cluster, Lower: 1 tail in 2 clusters, no more no less",
             "short stature (about 143cm)",
             "Fox",
             "light purple eyes",
@@ -39051,7 +39051,7 @@
         ],
         "silhouette_features": [
           "branching fox 6 tails",
-          "exactly 6 tails total: Upper: 4 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
+          "exactly 6 tails total: Upper: 4 tails in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
           "average stature (about 153cm)",
           "Fox (with dark pink accent color tips)",
           "long light pink hair",
@@ -39193,7 +39193,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 6 tails",
-            "exactly 6 tails total: Upper: 4 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
+            "exactly 6 tails total: Upper: 4 tails in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
             "average stature (about 153cm)",
             "Fox (with dark pink accent color tips)",
             "long light pink hair",
@@ -39713,7 +39713,7 @@
         ],
         "silhouette_features": [
           "branching fox 6 tails",
-          "exactly 6 tails total: Upper: 3 tails x1 clusters, Lower: 3 tails x2 clusters, no more no less",
+          "exactly 6 tails total: Upper: 3 tails in 1 cluster, Lower: 3 tails in 2 clusters, no more no less",
           "short stature (about 142cm)",
           "Fox",
           "orange hair",
@@ -39862,7 +39862,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 6 tails",
-            "exactly 6 tails total: Upper: 3 tails x1 clusters, Lower: 3 tails x2 clusters, no more no less",
+            "exactly 6 tails total: Upper: 3 tails in 1 cluster, Lower: 3 tails in 2 clusters, no more no less",
             "short stature (about 142cm)",
             "Fox",
             "orange hair",
@@ -40330,7 +40330,7 @@
         ],
         "silhouette_features": [
           "branching fox 6 tails",
-          "exactly 6 tails total: Upper: 4 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
+          "exactly 6 tails total: Upper: 4 tails in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
           "short stature (about 146cm)",
           "Fox",
           "long magenta hair tied at the back",
@@ -40458,7 +40458,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 6 tails",
-            "exactly 6 tails total: Upper: 4 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
+            "exactly 6 tails total: Upper: 4 tails in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
             "short stature (about 146cm)",
             "Fox",
             "long magenta hair tied at the back",
@@ -40896,7 +40896,7 @@
         ],
         "silhouette_features": [
           "branching fox 6 tails",
-          "exactly 6 tails total: Upper: 1 tails x1 clusters, Lower: 5 tails x2 clusters, no more no less",
+          "exactly 6 tails total: Upper: 1 tail in 1 cluster, Lower: 5 tails in 2 clusters, no more no less",
           "petite stature (about 135cm)",
           "Fox (with light-colored tips)",
           "short light gray two-tone hair",
@@ -41036,7 +41036,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 6 tails",
-            "exactly 6 tails total: Upper: 1 tails x1 clusters, Lower: 5 tails x2 clusters, no more no less",
+            "exactly 6 tails total: Upper: 1 tail in 1 cluster, Lower: 5 tails in 2 clusters, no more no less",
             "petite stature (about 135cm)",
             "Fox (with light-colored tips)",
             "short light gray two-tone hair",
@@ -42553,7 +42553,7 @@
         ],
         "silhouette_features": [
           "branching fox 7 tails",
-          "exactly 7 tails total: Upper: 6 tails x2 clusters, Lower: 1 tails x1 clusters, no more no less",
+          "exactly 7 tails total: Upper: 6 tails in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
           "Fox",
           "navy blue medium-short hair",
           "light blue eyes"
@@ -42683,7 +42683,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 7 tails",
-            "exactly 7 tails total: Upper: 6 tails x2 clusters, Lower: 1 tails x1 clusters, no more no less",
+            "exactly 7 tails total: Upper: 6 tails in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
             "Fox",
             "navy blue medium-short hair",
             "light blue eyes"
@@ -43150,7 +43150,7 @@
         ],
         "silhouette_features": [
           "branching fox 8 tails",
-          "exactly 8 tails total: Upper: 6 tails x2 clusters, Lower: 2 tails x1 clusters, no more no less",
+          "exactly 8 tails total: Upper: 6 tails in 2 clusters, Lower: 2 tails in 1 cluster, no more no less",
           "short stature (about 147cm)",
           "Fox (hanging in a shape overlapping the bandana)",
           "short green hair",
@@ -43289,7 +43289,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 8 tails",
-            "exactly 8 tails total: Upper: 6 tails x2 clusters, Lower: 2 tails x1 clusters, no more no less",
+            "exactly 8 tails total: Upper: 6 tails in 2 clusters, Lower: 2 tails in 1 cluster, no more no less",
             "short stature (about 147cm)",
             "Fox (hanging in a shape overlapping the bandana)",
             "short green hair",
@@ -43862,7 +43862,7 @@
         ],
         "silhouette_features": [
           "branching fox 9 tails",
-          "exactly 9 tails total: Upper: 6 tails x2 clusters, Lower: 3 tails x1 clusters, no more no less",
+          "exactly 9 tails total: Upper: 6 tails in 2 clusters, Lower: 3 tails in 1 cluster, no more no less",
           "average stature (about 156cm)",
           "Fox",
           "light pink cape-like collar",
@@ -44010,7 +44010,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 9 tails",
-            "exactly 9 tails total: Upper: 6 tails x2 clusters, Lower: 3 tails x1 clusters, no more no less",
+            "exactly 9 tails total: Upper: 6 tails in 2 clusters, Lower: 3 tails in 1 cluster, no more no less",
             "average stature (about 156cm)",
             "Fox",
             "light pink cape-like collar",
@@ -45054,7 +45054,7 @@
         ],
         "silhouette_features": [
           "branching fox 7 tails",
-          "exactly 7 tails total: Upper: 6 tails x1 clusters, Lower: 1 tails x2 clusters, no more no less",
+          "exactly 7 tails total: Upper: 6 tails in 1 cluster, Lower: 1 tail in 2 clusters, no more no less",
           "short stature (about 144cm)",
           "Fox",
           "gray-blue eyes",
@@ -45197,7 +45197,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 7 tails",
-            "exactly 7 tails total: Upper: 6 tails x1 clusters, Lower: 1 tails x2 clusters, no more no less",
+            "exactly 7 tails total: Upper: 6 tails in 1 cluster, Lower: 1 tail in 2 clusters, no more no less",
             "short stature (about 144cm)",
             "Fox",
             "gray-blue eyes",
@@ -45672,7 +45672,7 @@
         ],
         "silhouette_features": [
           "branching fox 7 tails",
-          "exactly 7 tails total: Upper: 5 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
+          "exactly 7 tails total: Upper: 5 tails in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
           "slightly tall stature (about 162cm)",
           "Fox (with a subtle diamond-mark accent)",
           "very long pale blue hair",
@@ -45818,7 +45818,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 7 tails",
-            "exactly 7 tails total: Upper: 5 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
+            "exactly 7 tails total: Upper: 5 tails in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
             "slightly tall stature (about 162cm)",
             "Fox (with a subtle diamond-mark accent)",
             "very long pale blue hair",
@@ -46344,7 +46344,7 @@
         ],
         "silhouette_features": [
           "branching fox 7 tails",
-          "exactly 7 tails total: Upper: 4 tails x1 clusters, Lower: 3 tails x2 clusters, no more no less",
+          "exactly 7 tails total: Upper: 4 tails in 1 cluster, Lower: 3 tails in 2 clusters, no more no less",
           "average stature (about 154cm)",
           "Fox",
           "red eyelashes with golden eyes",
@@ -46499,7 +46499,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 7 tails",
-            "exactly 7 tails total: Upper: 4 tails x1 clusters, Lower: 3 tails x2 clusters, no more no less",
+            "exactly 7 tails total: Upper: 4 tails in 1 cluster, Lower: 3 tails in 2 clusters, no more no less",
             "average stature (about 154cm)",
             "Fox",
             "red eyelashes with golden eyes",
@@ -46979,7 +46979,7 @@
         "identity_tags": ["Fox", "long silver-gray hair", "bright blue eyes"],
         "silhouette_features": [
           "branching fox 7 tails",
-          "exactly 7 tails total: Upper: 3 tails x1 clusters, Lower: 4 tails x2 clusters, no more no less",
+          "exactly 7 tails total: Upper: 3 tails in 1 cluster, Lower: 4 tails in 2 clusters, no more no less",
           "short stature (about 148cm)",
           "Fox",
           "long silver-gray hair",
@@ -47124,7 +47124,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 7 tails",
-            "exactly 7 tails total: Upper: 3 tails x1 clusters, Lower: 4 tails x2 clusters, no more no less",
+            "exactly 7 tails total: Upper: 3 tails in 1 cluster, Lower: 4 tails in 2 clusters, no more no less",
             "short stature (about 148cm)",
             "Fox",
             "long silver-gray hair",
@@ -47623,7 +47623,7 @@
         ],
         "silhouette_features": [
           "branching fox 7 tails",
-          "exactly 7 tails total: Upper: 2 tails x1 clusters, Lower: 5 tails x2 clusters, no more no less",
+          "exactly 7 tails total: Upper: 2 tails in 1 cluster, Lower: 5 tails in 2 clusters, no more no less",
           "average stature (about 152cm)",
           "Fox",
           "yellow side-tail hair",
@@ -47772,7 +47772,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 7 tails",
-            "exactly 7 tails total: Upper: 2 tails x1 clusters, Lower: 5 tails x2 clusters, no more no less",
+            "exactly 7 tails total: Upper: 2 tails in 1 cluster, Lower: 5 tails in 2 clusters, no more no less",
             "average stature (about 152cm)",
             "Fox",
             "yellow side-tail hair",
@@ -48312,7 +48312,7 @@
         ],
         "silhouette_features": [
           "branching fox 7 tails",
-          "exactly 7 tails total: Upper: 1 tails x1 clusters, Lower: 6 tails x2 clusters, no more no less",
+          "exactly 7 tails total: Upper: 1 tail in 1 cluster, Lower: 6 tails in 2 clusters, no more no less",
           "short stature (about 144cm)",
           "Fox",
           "navy blue medium-length hair"
@@ -48460,7 +48460,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 7 tails",
-            "exactly 7 tails total: Upper: 1 tails x1 clusters, Lower: 6 tails x2 clusters, no more no less",
+            "exactly 7 tails total: Upper: 1 tail in 1 cluster, Lower: 6 tails in 2 clusters, no more no less",
             "short stature (about 144cm)",
             "Fox",
             "navy blue medium-length hair"
@@ -49623,7 +49623,7 @@
         ],
         "silhouette_features": [
           "branching fox 8 tails",
-          "exactly 8 tails total: Upper: 1 tails x2 clusters, Lower: 7 tails x1 clusters, no more no less",
+          "exactly 8 tails total: Upper: 1 tail in 2 clusters, Lower: 7 tails in 1 cluster, no more no less",
           "average stature (about 157cm)",
           "Fox (multicolored with ear markings and tip color)",
           "very long pink hair",
@@ -49772,7 +49772,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 8 tails",
-            "exactly 8 tails total: Upper: 1 tails x2 clusters, Lower: 7 tails x1 clusters, no more no less",
+            "exactly 8 tails total: Upper: 1 tail in 2 clusters, Lower: 7 tails in 1 cluster, no more no less",
             "average stature (about 157cm)",
             "Fox (multicolored with ear markings and tip color)",
             "very long pink hair",
@@ -50963,7 +50963,7 @@
         ],
         "silhouette_features": [
           "branching fox 8 tails",
-          "exactly 8 tails total: Upper: 7 tails x1 clusters, Lower: 1 tails x2 clusters, no more no less",
+          "exactly 8 tails total: Upper: 7 tails in 1 cluster, Lower: 1 tail in 2 clusters, no more no less",
           "short stature (about 149cm)",
           "Fox",
           "orange-red eyes"
@@ -51101,7 +51101,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 8 tails",
-            "exactly 8 tails total: Upper: 7 tails x1 clusters, Lower: 1 tails x2 clusters, no more no less",
+            "exactly 8 tails total: Upper: 7 tails in 1 cluster, Lower: 1 tail in 2 clusters, no more no less",
             "short stature (about 149cm)",
             "Fox",
             "orange-red eyes"
@@ -51680,7 +51680,7 @@
         ],
         "silhouette_features": [
           "branching fox 8 tails",
-          "exactly 8 tails total: Upper: 4 tails x1 clusters, Lower: 4 tails x2 clusters, no more no less",
+          "exactly 8 tails total: Upper: 4 tails in 1 cluster, Lower: 4 tails in 2 clusters, no more no less",
           "average stature (about 157cm)",
           "Fox",
           "short gray-green hair",
@@ -51827,7 +51827,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 8 tails",
-            "exactly 8 tails total: Upper: 4 tails x1 clusters, Lower: 4 tails x2 clusters, no more no less",
+            "exactly 8 tails total: Upper: 4 tails in 1 cluster, Lower: 4 tails in 2 clusters, no more no less",
             "average stature (about 157cm)",
             "Fox",
             "short gray-green hair",
@@ -52351,7 +52351,7 @@
         ],
         "silhouette_features": [
           "branching fox 8 tails",
-          "exactly 8 tails total: Upper: 3 tails x1 clusters, Lower: 5 tails x2 clusters, no more no less",
+          "exactly 8 tails total: Upper: 3 tails in 1 cluster, Lower: 5 tails in 2 clusters, no more no less",
           "short stature (about 147cm)",
           "Fox",
           "brown ponytail",
@@ -52493,7 +52493,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 8 tails",
-            "exactly 8 tails total: Upper: 3 tails x1 clusters, Lower: 5 tails x2 clusters, no more no less",
+            "exactly 8 tails total: Upper: 3 tails in 1 cluster, Lower: 5 tails in 2 clusters, no more no less",
             "short stature (about 147cm)",
             "Fox",
             "brown ponytail",
@@ -52937,7 +52937,7 @@
         ],
         "silhouette_features": [
           "branching fox 8 tails",
-          "exactly 8 tails total: Upper: 2 tails x1 clusters, Lower: 6 tails x2 clusters, no more no less",
+          "exactly 8 tails total: Upper: 2 tails in 1 cluster, Lower: 6 tails in 2 clusters, no more no less",
           "short stature (about 145cm)",
           "Fox (right ear is hidden by the bandana)",
           "short green hair",
@@ -53077,7 +53077,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 8 tails",
-            "exactly 8 tails total: Upper: 2 tails x1 clusters, Lower: 6 tails x2 clusters, no more no less",
+            "exactly 8 tails total: Upper: 2 tails in 1 cluster, Lower: 6 tails in 2 clusters, no more no less",
             "short stature (about 145cm)",
             "Fox (right ear is hidden by the bandana)",
             "short green hair",
@@ -53594,7 +53594,7 @@
         ],
         "silhouette_features": [
           "branching fox 8 tails",
-          "exactly 8 tails total: Upper: 1 tails x1 clusters, Lower: 7 tails x2 clusters, no more no less",
+          "exactly 8 tails total: Upper: 1 tail in 1 cluster, Lower: 7 tails in 2 clusters, no more no less",
           "average stature (about 156cm)",
           "Fox (multicolored with ear markings and tip color)",
           "very long pink hair",
@@ -53737,7 +53737,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 8 tails",
-            "exactly 8 tails total: Upper: 1 tails x1 clusters, Lower: 7 tails x2 clusters, no more no less",
+            "exactly 8 tails total: Upper: 1 tail in 1 cluster, Lower: 7 tails in 2 clusters, no more no less",
             "average stature (about 156cm)",
             "Fox (multicolored with ear markings and tip color)",
             "very long pink hair",
@@ -54883,7 +54883,7 @@
         "identity_tags": ["Fox", "long magenta hair", "red eyes"],
         "silhouette_features": [
           "branching fox 9 tails",
-          "exactly 9 tails total: Upper: 1 tails x1 clusters, Lower: 8 tails x2 clusters, no more no less",
+          "exactly 9 tails total: Upper: 1 tail in 1 cluster, Lower: 8 tails in 2 clusters, no more no less",
           "average stature (about 158cm)",
           "Fox",
           "long magenta hair",
@@ -55019,7 +55019,7 @@
           "common.identity_tags": ["Fox", "long magenta hair", "red eyes"],
           "common.silhouette_features": [
             "branching fox 9 tails",
-            "exactly 9 tails total: Upper: 1 tails x1 clusters, Lower: 8 tails x2 clusters, no more no less",
+            "exactly 9 tails total: Upper: 1 tail in 1 cluster, Lower: 8 tails in 2 clusters, no more no less",
             "average stature (about 158cm)",
             "Fox",
             "long magenta hair",
@@ -55511,7 +55511,7 @@
         ],
         "silhouette_features": [
           "branching fox 9 tails",
-          "exactly 9 tails total: Upper: 7 tails x1 clusters, Lower: 3 tails x2 clusters, no more no less",
+          "exactly 9 tails total: Upper: 7 tails in 1 cluster, Lower: 3 tails in 2 clusters, no more no less",
           "short stature (about 142cm)",
           "Fox",
           "short pale-blue hair",
@@ -55650,7 +55650,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 9 tails",
-            "exactly 9 tails total: Upper: 7 tails x1 clusters, Lower: 3 tails x2 clusters, no more no less",
+            "exactly 9 tails total: Upper: 7 tails in 1 cluster, Lower: 3 tails in 2 clusters, no more no less",
             "short stature (about 142cm)",
             "Fox",
             "short pale-blue hair",
@@ -56197,7 +56197,7 @@
         ],
         "silhouette_features": [
           "branching fox 9 tails",
-          "exactly 9 tails total: Upper: 6 tails x1 clusters, Lower: 3 tails x2 clusters, no more no less",
+          "exactly 9 tails total: Upper: 6 tails in 1 cluster, Lower: 3 tails in 2 clusters, no more no less",
           "short stature (about 144cm)",
           "Fox",
           "yellow eyes",
@@ -56341,7 +56341,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 9 tails",
-            "exactly 9 tails total: Upper: 6 tails x1 clusters, Lower: 3 tails x2 clusters, no more no less",
+            "exactly 9 tails total: Upper: 6 tails in 1 cluster, Lower: 3 tails in 2 clusters, no more no less",
             "short stature (about 144cm)",
             "Fox",
             "yellow eyes",
@@ -56819,7 +56819,7 @@
         ],
         "silhouette_features": [
           "branching fox 9 tails",
-          "exactly 9 tails total: Upper: 5 tails x1 clusters, Lower: 4 tails x2 clusters, no more no less",
+          "exactly 9 tails total: Upper: 5 tails in 1 cluster, Lower: 4 tails in 2 clusters, no more no less",
           "short stature (about 145cm)",
           "Fox (drooping ears)",
           "medium blue hair",
@@ -56960,7 +56960,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 9 tails",
-            "exactly 9 tails total: Upper: 5 tails x1 clusters, Lower: 4 tails x2 clusters, no more no less",
+            "exactly 9 tails total: Upper: 5 tails in 1 cluster, Lower: 4 tails in 2 clusters, no more no less",
             "short stature (about 145cm)",
             "Fox (drooping ears)",
             "medium blue hair",
@@ -57913,7 +57913,7 @@
         ],
         "silhouette_features": [
           "branching fox 9 tails",
-          "exactly 9 tails total: Upper: 3 tails x1 clusters, Lower: 6 tails x2 clusters, no more no less",
+          "exactly 9 tails total: Upper: 3 tails in 1 cluster, Lower: 6 tails in 2 clusters, no more no less",
           "average stature (about 153cm)",
           "Fox (slightly chipped)",
           "short pink hair with crescent-shaped ahoge (tied back)"
@@ -58057,7 +58057,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 9 tails",
-            "exactly 9 tails total: Upper: 3 tails x1 clusters, Lower: 6 tails x2 clusters, no more no less",
+            "exactly 9 tails total: Upper: 3 tails in 1 cluster, Lower: 6 tails in 2 clusters, no more no less",
             "average stature (about 153cm)",
             "Fox (slightly chipped)",
             "short pink hair with crescent-shaped ahoge (tied back)"
@@ -58559,7 +58559,7 @@
         ],
         "silhouette_features": [
           "branching fox 9 tails",
-          "exactly 9 tails total: Upper: 2 tails x1 clusters, Lower: 7 tails x2 clusters, no more no less",
+          "exactly 9 tails total: Upper: 2 tails in 1 cluster, Lower: 7 tails in 2 clusters, no more no less",
           "short stature (about 141cm)",
           "Fox (drooping ears)",
           "long side braid with very long blue hair",
@@ -58707,7 +58707,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 9 tails",
-            "exactly 9 tails total: Upper: 2 tails x1 clusters, Lower: 7 tails x2 clusters, no more no less",
+            "exactly 9 tails total: Upper: 2 tails in 1 cluster, Lower: 7 tails in 2 clusters, no more no less",
             "short stature (about 141cm)",
             "Fox (drooping ears)",
             "long side braid with very long blue hair",
@@ -59163,7 +59163,7 @@
         ],
         "silhouette_features": [
           "branching fox 9 tails",
-          "exactly 9 tails total: Upper: 1 tails x1 clusters, Lower: 8 tails x2 clusters, no more no less",
+          "exactly 9 tails total: Upper: 1 tail in 1 cluster, Lower: 8 tails in 2 clusters, no more no less",
           "average stature (about 154cm)",
           "Fox",
           "magenta-pink medium hair",
@@ -59297,7 +59297,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 9 tails",
-            "exactly 9 tails total: Upper: 1 tails x1 clusters, Lower: 8 tails x2 clusters, no more no less",
+            "exactly 9 tails total: Upper: 1 tail in 1 cluster, Lower: 8 tails in 2 clusters, no more no less",
             "average stature (about 154cm)",
             "Fox",
             "magenta-pink medium hair",
