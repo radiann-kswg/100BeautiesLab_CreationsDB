@@ -119,7 +119,7 @@
 ## 未完了タスク
 
 - [ ] 解説本文（`value_JP` / `value_EN` / `about_JP` / `about_EN`）の入力（**User**）。入力するとキャラシートとロールプレイプロンプトに自動で載る。
-- [x] コミット・push（`1421285`、PR #100）。CI 上の `npm test` 1564 件・`data:order:check`・`roleplay:check` 通過を確認（2026-12-03）。
+- [x] コミット・push（`1421285`、PR #100）。PR のレビューで `npm test`（vitest 1564 件）・`data:order:check`・`roleplay:check` の通過を Linux のクラウド環境で再確認。Claude・Codex・Copilot のレビューは指摘なし（2026-12-03）。
 - [ ] PR #100 のマージ後、`addon-ai-tag` へ通常のマージ（**User**）。
 - [ ] キャラシートの実機目視（本文を入れたあと）。
 - [ ] 英語ページでは `TopicValue` がそのまま出るため、ヘブライ数字の字義（日本語）が英語ページにも出る（`TopicValue` に言語別の欄が無い）。気になるなら扱いを User が判断。
