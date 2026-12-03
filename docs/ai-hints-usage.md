@@ -471,6 +471,7 @@ Corefolder form: a spherical cushion-like body in {base color}, with the number 
 
 - `{base color}` は `silhouette_notes.body_description` または `attached_items` の英語フレーズから抽出（`"X base coloring"` / `"X fox with"` / `"X palette"` 等を検出）。抽出失敗時は `TODO: fill base color` を埋め込む。
 - `{marking placement}` は `immutable_traits` の番号刻印記述から抽出。数字以外（ローマ数字・漢字・カタカナ・ひらがな等）にも対応。「番号刻印なし」と明示されたレコードは `with no number identifier printed on the body` を出力する。
+- `AppearanceDetail` から組み立てる経路（`--apply-appearancedetail` / `--resync-structural`）では、corefolder の `#Element_NumberMark` 行が `#DesignAttr_Overview` の `value_EN` に `no number marking ...`（例: `no number marking on the body in this form`、日本語は「この形態では番号の印字なし」）を持つと「印字なし」と扱い、同じ `with no number identifier printed on the body` を出力する。行が無いのは「未確認」なので `TODO: marking placement` のまま残す（推測で埋めない）。`--resync-structural` は NLD のうちこの `TODO: marking placement` の句だけを差し替え、ほかの文には触れない。
 - `{accessory phrase}` は `silhouette_notes.attached_items` の先頭 non-TODO エントリから抽出。複数装着具は `;` で繋ぐ。
 - 「coat / dress / bodysuit / pants / shoes」等の humanoid 衣装語は出力しない（`shouldRewriteCorefolderNld()` が混入検知時に強制再生成する）。`outfit` は corefolder 衣装バリアント記述で正当な利用があるため除外語に含めない。
 
