@@ -183,6 +183,7 @@ function imagePath(workDir, db, field, value) {
  * 同じ画像へ向く文字列・旧相対参照・DBCrossLinkPath を同じ実体へ解決する。
  * DBCrossLinkPath の `_IsoPath` が配列なら 1 件ずつ解決するので、戻り値は配列（文字列・単一パスなら 1 件）。
  * `_DB` を省略して `_Work` だけを書いた参照は、`_Work` を同じ作品の DB 名として読む（`parseDbCrossLinkPath`）。
+ * 参照先の DB が作品のカタログ（`db_meta.json` の `Databases`）に無ければ例外にする。
  * @returns {Array<{file: string, denied: boolean}>|null} 画像参照でない値は null
  */
 function resolveImageReferences(repoRoot, schema, db, field, raw, schemaFor) {
@@ -194,6 +195,8 @@ function resolveImageReferences(repoRoot, schema, db, field, raw, schemaFor) {
         if (!parsed || !token(work) || !token(parsed.db) || (link._Field != null && typeof link._Field !== 'string')) throw new Error('画像の横断参照が不正です');
         target = schemaFor(work);
         targetDb = parsed.db;
+        // 参照先の DB はカタログに載っていること（`_Work` を DB 名として読んだ場合も含む）。親相対パスで実在画像を指しても未掲載 DB は根拠にしない
+        if (!object(target.meta?.Databases?.[`#DB_${targetDb}`])) throw new Error(`画像の横断参照先の DB がカタログにありません: ${work}/${targetDb}`);
         targetField = parsed.field || field;
         values = parsed.isoPaths;
         linked = true;

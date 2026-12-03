@@ -82,7 +82,10 @@ export function validateAIGenerationMarks(record, fields, { container = 'Images'
  */
 export function isAIGeneratedAsset(record, fields, fieldName, rawValue, { container = 'Images', mapKey = `${container}_AIGeneration` } = {}) {
   if (!object(record) || !Array.isArray(fields)) return false;
-  if (fields.some(def => def?.hashTag === fieldName && def.isAIGeneration === true)) return true;
+  // 宣言の無いフィールドは、ファイル単位の印があっても false（スキーマ未取得で fields が空のときも含む）
+  const declared = fields.filter(def => def?.hashTag === fieldName);
+  if (!declared.length) return false;
+  if (declared.some(def => def.isAIGeneration === true)) return true;
   const listed = record[mapKey]?.[fieldName];
   return typeof rawValue === 'string' && Array.isArray(listed) && listed.includes(rawValue);
 }

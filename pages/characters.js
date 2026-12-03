@@ -936,10 +936,12 @@ function createGalleryImageItem(imgData) {
 	const aiGenerated = imgData?.aiGenerated === true;
 	const altText = str(imgData?.alt).trim() || (lang === 'en' ? 'Image' : '画像');
 	const captionText = str(imgData?.caption).trim();
+	// 注記は元の文言（altText / captionText）に 1 回だけ付ける。キャプションが無いときに alt と二重にしない
+	const imageAlt = aiGenerated ? appendAIGenerationNote(altText, lang) : altText;
 	const previewLabel = aiGenerated ? appendAIGenerationNote(captionText || altText, lang) : (captionText || altText);
 	const zoomLabel = lang === 'en' ? `${previewLabel} (zoom)` : `${previewLabel} を拡大表示`;
 	const zoomHint = lang === 'en' ? 'Zoom' : '拡大';
-	const lightboxCaption = aiGenerated ? appendAIGenerationNote(captionText || altText, lang) : (captionText || altText);
+	const lightboxCaption = previewLabel;
 
 	return el('div', { class: aiGenerated ? 'image-item image-item--ai-generated' : 'image-item' }, [
 		el('button', {
@@ -949,13 +951,13 @@ function createGalleryImageItem(imgData) {
 			title: previewLabel,
 			onclick: (event) => openImageLightbox({
 				url: imgData?.url,
-				alt: altText,
+				alt: imageAlt,
 				caption: lightboxCaption
 			}, event.currentTarget)
 		}, [
 			el('img', {
 				src: imgData?.url || '',
-				alt: altText,
+				alt: imageAlt,
 				loading: 'lazy',
 				title: previewLabel
 			}),
@@ -6024,12 +6026,17 @@ async function buildDetailImageSection(workId, rec, dbName, imageFields, ctx) {
 		imageFieldCount: imageFields.length
 	});
 
+	// ポスターは「宣言順で最初に解決できた画像」なので、ギャラリーで同じ URL を持つ最初の項目が出どころになる。
+	// その項目が AI 生成物なら、ポスターの代替テキストに注記を付け、「AI生成」バッジも重ねる。
+	const posterSource = poster ? galleryImages.find((imgData) => imgData.url === poster) : null;
+	const posterAlt = `${getRecordPrimaryTitle(rec) || 'Character'} poster`;
+
 	// Create left section with poster and gallery - optimized loading
 	const imageSection = [
 		poster ? el('img', {
 			class: 'poster',
 			src: poster,
-			alt: `${getRecordPrimaryTitle(rec) || 'Character'} poster`,
+			alt: posterSource?.aiGenerated ? appendAIGenerationNote(posterAlt) : posterAlt,
 			loading: 'lazy'
 		}) : el('div', { class: 'poster placeholder' }, [ui().noImage]),
 		galleryImages.length > 0 ? el('div', { class: 'image-gallery' }, [
@@ -6057,9 +6064,6 @@ async function buildDetailImageSection(workId, rec, dbName, imageFields, ctx) {
 		])
 	].filter(Boolean);
 
-	// ポスターは「宣言順で最初に解決できた画像」なので、ギャラリーで同じ URL を持つ最初の項目が出どころになる。
-	// その項目が AI 生成物なら、ポスターにも「AI生成」バッジを重ねる（img.poster 自体は変えない）。
-	const posterSource = poster ? galleryImages.find((imgData) => imgData.url === poster) : null;
 	const posterBadgeEl = posterSource?.aiGenerated ? createAIGenerationBadge('ai-generation-badge--poster') : null;
 
 	return {

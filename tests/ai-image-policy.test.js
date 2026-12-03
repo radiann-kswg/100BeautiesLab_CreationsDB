@@ -99,6 +99,9 @@ describe('画像単位の AI オプトアウト', () => {
     expect(isAIGeneratedAsset(source, genFields, 'corefolder_PNGPath', '61/b')).toBe(true);
     expect(isAIGeneratedAsset(source, genFields, 'corefolder_PNGPath', source.Images.corefolder_PNGPath[2])).toBe(false);
     expect(isAIGeneratedAsset(source, genFields, 'unknown', 'sheet')).toBe(false);
+    // 宣言が取れないとき（fields が空）は、ファイル単位の印があっても AI 生成物とはみなさない
+    expect(isAIGeneratedAsset(source, [], 'corefolder_PNGPath', '61/b')).toBe(false);
+    expect(isAIGeneratedAsset({ Images_AIGeneration: { undeclared_PNGName: ['x'] } }, genFields, 'undeclared_PNGName', 'x')).toBe(false);
     // AI 生成物の印は AI 利用の許否を変えない
     expect(isImageOptedOut(source, genFields, 'corefolder_PNGPath', '61/b')).toBe(false);
     expect(source).toEqual(snapshot);

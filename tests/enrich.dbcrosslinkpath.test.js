@@ -247,8 +247,8 @@ describe('_DBCrossLinkPath resolution (in-process)', () => {
       '/data/Works_XLPMain/Images/DB_SemiPrimary/arts/shared/b.png'
     ]);
     expect(crossLinked.map((img) => img.path)).toEqual([
-      'Images.arts_PNGPath[1]._IsoPath[0]',
-      'Images.arts_PNGPath[1]._IsoPath[2]'
+      'Images.arts_PNGPath[1]._DBCrossLinkPath._IsoPath[0]',
+      'Images.arts_PNGPath[1]._DBCrossLinkPath._IsoPath[2]'
     ]);
   });
 

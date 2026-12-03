@@ -1739,14 +1739,20 @@ describe('pages/characters.js UI output', () => {
 		expect(badge?.textContent).toBe('AI生成');
 		expect(badge?.getAttribute('aria-hidden')).toBe('true');
 		expect(marked[0].querySelector('.image-zoom-trigger')?.getAttribute('aria-label')).toContain('（AI生成）');
+		// 画像の代替テキストにも注記を 1 回だけ付ける
+		const markedAlt = marked[0].querySelector('img')?.getAttribute('alt') ?? '';
+		expect(markedAlt.endsWith('（AI生成）')).toBe(true);
+		expect(markedAlt.split('AI生成')).toHaveLength(2);
 
 		// 印の無い画像と、ポスター（設定画）には付かない
 		const plainItems = [...document.querySelectorAll('.image-grid .image-item')]
 			.filter((item) => !item.querySelector('img')?.getAttribute('src')?.includes('art_sphericateDay202302r1'));
 		expect(plainItems.length).toBeGreaterThan(0);
 		expect(plainItems.some((item) => item.querySelector('.ai-generation-badge'))).toBe(false);
+		expect(plainItems.some((item) => item.querySelector('img')?.getAttribute('alt')?.includes('AI生成'))).toBe(false);
 		expect(document.querySelector('.detail-hero__portrait .ai-generation-badge')).toBeNull();
 		expect(document.querySelector('img.poster')).not.toBeNull();
+		expect(document.querySelector('img.poster')?.getAttribute('alt')).not.toContain('AI生成');
 	});
 
 	it('shows the AI-generation badge on the hero portrait when the poster image is AI-generated', async () => {
@@ -1761,6 +1767,7 @@ describe('pages/characters.js UI output', () => {
 		expect(poster?.getAttribute('src')).toContain('cnsp_imgNTS-4');
 		const badge = portrait?.querySelector('.ai-generation-badge.ai-generation-badge--poster');
 		expect(badge?.textContent).toBe('AI生成');
+		expect(poster?.getAttribute('alt')).toMatch(/poster（AI生成）$/);
 	});
 
 	it('marks every file of an image field declared with isAIGeneration: true', async () => {
