@@ -3552,14 +3552,14 @@
         "Branches": [
           { "Laterality": "#Lat_Lower", "TailCount": 3, "ClusterCount": 3 },
           { "Laterality": null, "TailCount": 2, "ClusterCount": 2 },
-          { "Laterality": "#Lat_Upper", "TailCount": 1, "ClusterCount": 1 }
+          { "Laterality": "#Lat_Upper", "TailCount": 2, "ClusterCount": 1 }
         ],
         "LayoutDirection": {
           "LayoutFrom": "#Lat_Lower",
           "LayoutTo": "#Lat_Upper"
         },
-        "Note_JP": "下から上に向かって、3本が3束(アクセントカラーあり)+2本が2束(アクセントカラーあり)+1本が1束(アクセントカラーなし)",
-        "Note_EN": "From bottom to top: 3 tails x 3 clusters (with accent color) + 2 tails x 2 clusters (with accent color) + 1 tail x 1 cluster (without accent color)"
+        "Note_JP": "下から上に向かって、3本が3束(アクセントカラーあり)+2本が2束(アクセントカラーあり)+2本が1束(アクセントカラーなし)",
+        "Note_EN": "From bottom to top: 3 tails x 3 clusters (with accent color) + 2 tails x 2 clusters (with accent color) + 2 tails x 1 cluster (without accent color)"
       }
     ],
     "ConceptAge": 16,
