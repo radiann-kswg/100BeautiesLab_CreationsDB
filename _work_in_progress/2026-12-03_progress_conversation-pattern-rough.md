@@ -118,3 +118,13 @@
 - `npm run data:order:check`: 整列対象 0
 - `npm test`: 87 files / 1540 tests 成功。`tests/sync-roleplay-consumers.test.js` の読み込みエラーは変わらず（今回の変更とは無関係）
 - `node tools/build-roleplay-prompts.mjs`（plan）: changed=41。プロンプトは未書き出し
+
+## 性別不定の続柄の表記（User 指示・同日）
+
+- 推敲版は `42a56b40`（会話パターン仮入力(ナンバーテールズ) その２）でコミット済み。以下は未コミット。
+- 相手の性別が不定の続柄は、`弟[妹]` の角括弧併記をやめて `弟/妹` にする。EN は `sibling` と `ze/zir` を使う。
+- `db_Primary.json` の 8 箇所を置換: 12・18・19・51 の `Comments`、29 の `Summary_JP`、53 の `Unlike_JP`、51 の `PreferredTopics_JP`、53 の `AvoidedTopics_JP`（後ろ 2 つは今回の CP）。
+- EN 4 箇所を修正: 18（`Sis/Bro, you worry…` → `My younger sibling worries…`）、19（`He's/She's` → `Ze's`）、51・53 の CP（`older sibling`）。主人への呼びかけの `Bro/Sis`（8 ほか）は呼称なので変更していない。
+- `npm run roleplay:write` で 12・18・19・51・53 のプロンプトを更新。
+- ルールを `docs/jp-notation-rules.md` §3-2 と `docs/localization-en-rules.md` §1-1 に追記。
+- 検証: `npm test` 87 files / 1540 tests 成功（`sync-roleplay-consumers.test.js` の読み込みエラーは変わらず）、`data:order:check` 整列対象 0。

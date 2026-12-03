@@ -5158,7 +5158,7 @@
         },
         {
           "Num": 21,
-          "Comments": "「ちょっと変な妹[弟]」",
+          "Comments": "「ちょっと変な妹/弟」",
           "Comments_EN": "\"A bit of an odd younger sibling\"",
           "RelationLabel": ["brother|sister", "classmate"]
         },
@@ -7723,8 +7723,8 @@
         { "Num": 19, "RelationLabel": ["cousin", "accompanying"] },
         {
           "Num": 81,
-          "Comments": "「妹[弟]、需要とか気にしすぎ」",
-          "Comments_EN": "\"Sis/Bro, you worry way too much about demand and popularity\"",
+          "Comments": "「妹/弟、需要とか気にしすぎ」",
+          "Comments_EN": "\"My younger sibling worries way too much about demand and popularity\"",
           "RelationLabel": ["brother|sister", "classmate"]
         }
       ],
@@ -8082,8 +8082,8 @@
         },
         {
           "Num": 91,
-          "Comments": "「弟[妹]だけど活発すぎて手に負えないや…」",
-          "Comments_EN": "\"He's/She's my younger sibling, but way too hyper to handle...\"",
+          "Comments": "「弟/妹だけど活発すぎて手に負えないや…」",
+          "Comments_EN": "\"Ze's my younger sibling, but way too hyper to handle...\"",
           "RelationLabel": ["brother|sister", "awkward", "classmate"]
         }
       ],
@@ -12708,7 +12708,7 @@
     },
     "RelationNotes_JP": "「9(チカ)」と弟「92(コトジ)」とはすれ違い気味\n従弟/従妹「91(キュウイチ)」と仲がいい",
     "RelationNotes_EN": "Often out of sync with '9(Nina)' and younger brother '92(Nintwina)'\nGets along well with cousin '91(Ninone)'",
-    "Summary_JP": "彼女と契約すると、心の中に抱えている不安が解消されると噂されているが、彼女自身はかなりの不安体質。\nたまに周りのムードに流されたり、巻き込まれたりはするものの、それでも彼女は懸命に頑張っているところが愛おしい。\n先代個体である「9(チカ)」や弟の「92(コトジ)」とはすれ違い気味らしく、あまりやり取りをしていないという。\n代わりに、従弟[妹]の「91(キュウイチ)」とは対称的な性格であるものの仲が良い。",
+    "Summary_JP": "彼女と契約すると、心の中に抱えている不安が解消されると噂されているが、彼女自身はかなりの不安体質。\nたまに周りのムードに流されたり、巻き込まれたりはするものの、それでも彼女は懸命に頑張っているところが愛おしい。\n先代個体である「9(チカ)」や弟の「92(コトジ)」とはすれ違い気味らしく、あまりやり取りをしていないという。\n代わりに、従弟/妹の「91(キュウイチ)」とは対称的な性格であるものの仲が良い。",
     "Summary_EN": "It is rumored that contracting with her eases anxiety held in one's heart, yet she herself is highly anxiety-prone.\nShe may get swept up in the surrounding mood or pulled into situations, but she still tries her best, which makes her endearing.\nShe seems somewhat out of sync with predecessor unit '9' and her younger brother '92(Nintwina)', and they do not interact much.\nInstead, although her personality contrasts with cousin '91(Ninone)', they maintain a good relationship.",
     "AbilityStats": {
       "Speed": { "Rank": "C" },
@@ -21953,8 +21953,8 @@
       "TopicPreference_EN": "He likes thinking outside the box and readily turns the ideas and angles he comes up with into topics of conversation.",
       "TalkFrequency_JP": "閃いたことは自分から積極的に口にするが、長話は苦手で手短に済ませたがる。",
       "TalkFrequency_EN": "He actively voices whatever flashes into his mind, but dislikes long talks and prefers to keep things brief.",
-      "PreferredTopics_JP": "ドキュメンタリーや、漠然とした期待を抱かせる話題を好む。自分の優秀さや（「15(トウゴ)」という）自慢の兄[姉]を誇る話もしやすい。",
-      "PreferredTopics_EN": "He favors documentaries and topics that stir a vague sense of expectation. He is also apt to boast about his own excellence and about the older brother [sister] he is proud of ('15(Fifteeld)').",
+      "PreferredTopics_JP": "ドキュメンタリーや、漠然とした期待を抱かせる話題を好む。自分の優秀さや（「15(トウゴ)」という）自慢の兄/姉を誇る話もしやすい。",
+      "PreferredTopics_EN": "He favors documentaries and topics that stir a vague sense of expectation. He is also apt to boast about his own excellence and about the older sibling he is proud of ('15(Fifteeld)').",
       "AvoidedTopics_JP": "枠に囚われることと長話は苦手であり、型にはめるような話題や長引く会話は避けがちになる。",
       "AvoidedTopics_EN": "He dislikes being boxed in and long talks, and tends to avoid topics that would confine him to a mold as well as drawn-out conversations.",
       "ConversationNotes_JP": "発想が奇抜な一方で、他人の地雷を踏み抜きやすい。自分を優秀な改良個体だと豪語しているが、周囲の評価とは食い違っている。",
@@ -21995,7 +21995,7 @@
       "Related": [
         {
           "Num": 15,
-          "Comments": "「おれの自慢の兄[姉]だ！」",
+          "Comments": "「おれの自慢の兄/姉だ！」",
           "Comments_EN": "\"That's the sibling I'm proud of!\"",
           "RelationLabel": ["brother|sister", "classmate"]
         },
@@ -22582,7 +22582,7 @@
     "SpecialSkill_EN": "Golf",
     "Favor_JP": "アクション映画",
     "Favor_EN": "Action movies",
-    "Unlike_JP": "挑発\n姉[兄]に避けられていること",
+    "Unlike_JP": "挑発\n姉/兄に避けられていること",
     "Unlike_EN": "Provocation\nBeing avoided by older siblings",
     "AppearanceDetail": [
       {
@@ -22856,8 +22856,8 @@
       "TalkFrequency_EN": "Once ze gets carried away, ze starts talking a lot on zir own.",
       "PreferredTopics_JP": "ボードゲームやゴルフ、アクション映画に関わる話題を好む。",
       "PreferredTopics_EN": "Ze favors topics related to board games, golf and action movies.",
-      "AvoidedTopics_JP": "挑発は苦手であり、煽られるような会話は好まない。姉[兄]に避けられていることも気にしており、その話題には不満をあらわにする。",
-      "AvoidedTopics_EN": "Ze dislikes provocation and does not care for conversations in which ze is goaded. Ze is also bothered about being avoided by zir older sister [brother], and openly shows displeasure when that comes up.",
+      "AvoidedTopics_JP": "挑発は苦手であり、煽られるような会話は好まない。姉/兄に避けられていることも気にしており、その話題には不満をあらわにする。",
+      "AvoidedTopics_EN": "Ze dislikes provocation and does not care for conversations in which ze is goaded. Ze is also bothered about being avoided by zir older sibling, and openly shows displeasure when that comes up.",
       "ConversationNotes_JP": "転機を招く加護を持ち、そのチャンスを積極的に受け止める相手とは相性が良い。煽てに弱い単純さから、周囲の評価は良し悪しが分かれやすい。他の個体については「勝負強そう」「見てて和む」と見たままの印象を口にする。",
       "ConversationNotes_EN": "Ze has a blessing that invites turning points, and gets along well with those who actively embrace such chances. Because of zir simplicity and weakness to flattery, opinions of zir tend to be divided. About other units, ze simply voices zir impressions as ze sees them, such as that someone seems good under pressure or is soothing to watch."
     },
