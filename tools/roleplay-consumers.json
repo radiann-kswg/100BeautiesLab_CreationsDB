@@ -97,11 +97,17 @@
       "base": "main",
       "draft": true,
       "targets": [
-        { "path": "SOUL.md", "source": "nts-3x11", "mode": "character-block" },
+        {
+          "path": "SOUL.md",
+          "source": "nts-3x11",
+          "mode": "character-block",
+          "keep": ["## 「トレッド」の性格"]
+        },
         {
           "path": ".roleplay-datas/roleplay-prompt.md",
           "source": "nts-3x11",
-          "mode": "character-block"
+          "mode": "character-block",
+          "keep": ["## 「トレッド」の性格"]
         },
         {
           "path": ".github/instructions/roleplay-tred.instructions.md",
@@ -200,7 +206,8 @@
         {
           "path": "roleplay.instructions.md",
           "source": "fli-79",
-          "mode": "character-block"
+          "mode": "character-block",
+          "keep": ["## 「錦野舞」の性格"]
         }
       ]
     },

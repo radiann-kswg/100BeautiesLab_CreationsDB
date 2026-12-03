@@ -80,7 +80,8 @@ function trimBlank(s) {
 }
 
 /** インデント付きコードを除く Markdown の区切り線。 */
-const THEMATIC_BREAK = /^ {0,3}(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$/;
+const THEMATIC_BREAK =
+  /^ {0,3}(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$/;
 const BLANK_LINE = /^[ \t]*$/;
 
 /**
@@ -98,8 +99,13 @@ function splitTrailingRule(raw) {
     const line = lines[ruleStart - 1];
     const previous = lines[ruleStart - 2];
     // 段落に続く連続ハイフンは Setext 見出しの下線と区別する。
-    if (/^ {0,3}-+[ \t]*$/.test(line) && ruleStart > 2
-      && !BLANK_LINE.test(previous) && !THEMATIC_BREAK.test(previous)) break;
+    if (
+      /^ {0,3}-+[ \t]*$/.test(line) &&
+      ruleStart > 2 &&
+      !BLANK_LINE.test(previous) &&
+      !THEMATIC_BREAK.test(previous)
+    )
+      break;
     rules.unshift(line);
     ruleStart--;
     while (ruleStart > 1 && BLANK_LINE.test(lines[ruleStart - 1])) ruleStart--;
@@ -111,11 +117,18 @@ function splitTrailingRule(raw) {
     const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
     if (!marker) continue;
     if (!fence) fence = marker[1];
-    else if (marker[1][0] === fence[0] && marker[1].length >= fence.length
-      && BLANK_LINE.test(marker[2])) fence = null;
+    else if (
+      marker[1][0] === fence[0] &&
+      marker[1].length >= fence.length &&
+      BLANK_LINE.test(marker[2])
+    )
+      fence = null;
   }
   if (fence) return { body: trimBlank(raw), rule: "" };
-  return { body: lines.slice(0, ruleStart).join("\n"), rule: rules.join("\n\n") };
+  return {
+    body: lines.slice(0, ruleStart).join("\n"),
+    rule: rules.join("\n\n"),
+  };
 }
 
 /** 本文の後ろへ区切り線を付け直す */

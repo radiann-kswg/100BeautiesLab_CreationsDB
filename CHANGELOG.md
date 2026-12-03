@@ -1,5 +1,11 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### トレッドと錦野舞の写しで「性格」の節を残す（2026-12-03）
+
+- `tools/roleplay-consumers.json` の NumberTales-GeneratorsAI（`SOUL.md` と `.roleplay-datas/roleplay-prompt.md`）と Tarot-byFateLineDealer（`roleplay.instructions.md`）に `keep: ["## 「X」の性格"]` を足した。理由: 両リポジトリの写しは「最新版に無い節はこのファイルの文面を保つ」と定めていて、NumberTales-GeneratorsAI の AGENTS.md §2.2 は「性格」の節を名指ししている。正本は性格を「概要」と「口調」へ畳み込んで独立節を持たないため、`keep` が無いと同期のたびにこの節が消え、各リポジトリの運用ルールと食い違っていた（NumberTales-GeneratorsAI PR #8 の Codex レビュー指摘）。ほかの写しは従来どおり正本に無い節を消す。
+- `docs/roleplay-prompt-generation.md` の `character-block` の説明に、この 2 リポジトリが `keep` を使う理由を足した。
+- 下流への波及: 本リポジトリ固有の対応表とドキュメントのみ。
+
 ### sections モードで写しの区切り線（---）を保つ（2026-12-03）
 
 - `tools/sync-roleplay-consumers.mjs` の `sections` モードが、上書きした節の末尾にあった区切り線（`---` 等）を消していたのを直した。節末尾の区切り線は写しの体裁として扱い、上書きした節は写しの区切り線を保つ。`drop` で消す節の区切り線は直前の節へ移し、写しに無い節を差し込むときは区切り線をその後ろへ送る。正本側の節末尾の区切り線は持ち込まない。理由: 2026-12-03 の同期で、SeventyEight-HTML_CSS の写し 3 つから「口調の例」と「キャラクター設定について」の間の `---` が消えた。
