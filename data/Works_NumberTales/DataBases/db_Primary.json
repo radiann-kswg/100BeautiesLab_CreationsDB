@@ -23338,9 +23338,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Hair"
-        ],
+        "BodyPart": ["#BodyPart_Hair"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Motif",
         "Attrs": [
@@ -23572,9 +23570,7 @@
           "one short tied lock of orange hair below her left ear"
         ],
         "immutable_traits": null,
-        "expression_tendency": [
-          "gentle caring smile"
-        ],
+        "expression_tendency": ["gentle caring smile"],
         "age_appearance": "teenager",
         "palette_priority": {
           "primary": "#FFD58F",
@@ -23599,12 +23595,8 @@
       },
       "forms": {
         "corefolder": {
-          "form_tags": [
-            "corefolder form"
-          ],
-          "outfit_features": [
-            "bow ribbon at chest"
-          ],
+          "form_tags": ["corefolder form"],
+          "outfit_features": ["bow ribbon at chest"],
           "silhouette_notes": {
             "body_description": [
               "spherical core body with the head as the only protruding part on top",
@@ -23658,9 +23650,7 @@
           }
         },
         "humanoid": {
-          "form_tags": [
-            "humanoid form"
-          ],
+          "form_tags": ["humanoid form"],
           "outfit_features": [
             "bow ribbon at chest",
             "Victorian-lolita dress",
@@ -23705,10 +23695,7 @@
         }
       },
       "alt_modes": null,
-      "concept_contains_forms": [
-        "corefolder",
-        "humanoid"
-      ],
+      "concept_contains_forms": ["corefolder", "humanoid"],
       "_meta": {
         "structuralSourceHash": "sha256:f222418171e13d82446b68acea9c9096a95e16f70038b619a24285dd9f3375a0",
         "structuralEntries": {
@@ -23727,12 +23714,8 @@
             "pink eyes",
             "one short tied lock of orange hair below her left ear"
           ],
-          "common.expression_tendency": [
-            "gentle caring smile"
-          ],
-          "forms.corefolder.form_tags": [
-            "corefolder form"
-          ],
+          "common.expression_tendency": ["gentle caring smile"],
+          "forms.corefolder.form_tags": ["corefolder form"],
           "forms.corefolder.ai_tags": [
             "corefolder form",
             "branching fox 6 tails",
@@ -23763,9 +23746,7 @@
             "fashion outfit",
             "bound by rope"
           ],
-          "forms.humanoid.form_tags": [
-            "humanoid form"
-          ],
+          "forms.humanoid.form_tags": ["humanoid form"],
           "forms.humanoid.ai_tags": [
             "humanoid form",
             "branching fox 6 tails",
@@ -39196,10 +39177,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head",
-          "#BodyPart_Neck"
-        ],
+        "BodyPart": ["#BodyPart_Head", "#BodyPart_Neck"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_CostumeItem",
         "Attrs": [
@@ -39378,9 +39356,7 @@
           "irises with a reddish-purple upper half and a pale yellow-orange lower half"
         ],
         "immutable_traits": null,
-        "expression_tendency": [
-          "gentle, maternal smile"
-        ],
+        "expression_tendency": ["gentle, maternal smile"],
         "age_appearance": "early teenager",
         "palette_priority": {
           "primary": "#FFD998",
@@ -39405,9 +39381,7 @@
       },
       "forms": {
         "corefolder": {
-          "form_tags": [
-            "corefolder form"
-          ],
+          "form_tags": ["corefolder form"],
           "outfit_features": [
             "pink bow tie",
             "salmon-pink ribbon projecting behind her left ear at the back of her neck"
@@ -39465,9 +39439,7 @@
           }
         },
         "humanoid": {
-          "form_tags": [
-            "humanoid form"
-          ],
+          "form_tags": ["humanoid form"],
           "outfit_features": [
             "pink bow tie",
             "victorian lolita dress",
@@ -39513,10 +39485,7 @@
         }
       },
       "alt_modes": null,
-      "concept_contains_forms": [
-        "corefolder",
-        "humanoid"
-      ],
+      "concept_contains_forms": ["corefolder", "humanoid"],
       "_meta": {
         "structuralSourceHash": "sha256:a0cbe82c747ac412c7dead7d90c72061184488d89b4c289fe728e53c8a8ea3e1",
         "structuralEntries": {
@@ -39534,12 +39503,8 @@
             "orange hair",
             "irises with a reddish-purple upper half and a pale yellow-orange lower half"
           ],
-          "common.expression_tendency": [
-            "gentle, maternal smile"
-          ],
-          "forms.corefolder.form_tags": [
-            "corefolder form"
-          ],
+          "common.expression_tendency": ["gentle, maternal smile"],
+          "forms.corefolder.form_tags": ["corefolder form"],
           "forms.corefolder.ai_tags": [
             "corefolder form",
             "branching fox 6 tails",
@@ -39570,9 +39535,7 @@
             "fashion outfit",
             "bound by rope"
           ],
-          "forms.humanoid.form_tags": [
-            "humanoid form"
-          ],
+          "forms.humanoid.form_tags": ["humanoid form"],
           "forms.humanoid.ai_tags": [
             "humanoid form",
             "branching fox 6 tails",
