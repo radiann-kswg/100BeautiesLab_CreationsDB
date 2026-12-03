@@ -11,7 +11,8 @@
         "1/emstk_corefolderNTS-1-1",
         "1/emstk_corefolderNTS-1-2"
       ],
-      "arts_PNGPath": ["humanoids/2023/art_imgNTS-1-humanoid"]
+      "arts_PNGPath": ["humanoids/2023/art_imgNTS-1-humanoid"],
+      "commissioned_PNGPath": ["NTS-1_skeb-yodare0p0-101"]
     },
     "Images_Credits": {
       "commissioned_PNGPath": {
@@ -2326,7 +2327,8 @@
         "6/emstk_corefolderNTS-6-2",
         "6/emstk_corefolderNTS-6-3"
       ],
-      "arts_PNGPath": ["corefolders/sphericateDay/art_sphericateDay202302r1"]
+      "arts_PNGPath": ["corefolders/sphericateDay/art_sphericateDay202302r1"],
+      "commissioned_PNGPath": ["NTS-6_skeb-yodare0p0-50_1", "NTS-6_skeb-yodare0p0-50_2"]
     },
     "Images_Credits": {
       "commissioned_PNGPath": {
@@ -10040,7 +10042,8 @@
         "corefolders/sphericateDay/art_sphericateDay202302r1",
         "humanoids/2023/art_imgNTS-24-humanoid",
         "corefolders/arts_imgNTS-24-corefolderMakingSample"
-      ]
+      ],
+      "commissioned_PNGPath": ["NTS-24_skeb-minikitty-12_1", "NTS-24_skeb-minikitty-12_2", "NTS-24_skeb-minikitty-12_3", "NTS-24_skeb-minikitty-12_4", "NTS-24_skeb-minikitty-12_5", "NTS-24_skeb-minikitty-12_6", "NTS-24_skeb-minikitty-12_7"]
     },
     "Images_Credits": {
       "commissioned_PNGPath": {
@@ -23967,7 +23970,8 @@
       "arts_PNGPath": [
         "humanoids/2023/art_imgNTS-57-humanoid",
         "corefolders/sphericateDay/art_sphericateDay202305-imgNTS-57"
-      ]
+      ],
+      "commissioned_PNGPath": ["NTS-57_skeb-surume_aburi-12"]
     },
     "Images_Credits": {
       "commissioned_PNGPath": {
