@@ -1,5 +1,11 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### NumberTales-HTML_CSS の Copilot 自動ロード版も同期の対象にする（2026-12-03）
+
+- `tools/roleplay-consumers.json` の NumberTales-HTML_CSS `.github/instructions/roleplay.instructions.md` を `notify` から `character-block`（正本 `nts-00`）へ変えた。理由: このファイルは圧縮版ではなく `copilot-roleplay-prompt.md` の全文転記で、同リポジトリの正本の冒頭注記と AGENTS.md §2.7 は「正本を更新したら自動ロード版も同期する」と定めている。`notify` のままだと同期 PR が正本だけを更新し、Copilot の読み込み経路によって設定が食い違っていた（NumberTales-HTML_CSS PR #8 の Codex レビュー指摘）。キャラクター設定ブロックの外（frontmatter・注記・命令文・末尾の節）は従来どおり書き換えない。
+- `docs/roleplay-prompt-generation.md` の `character-block` の説明に、このファイルを `notify` にしない理由を足した。
+- 下流への波及: 本リポジトリ固有の対応表とドキュメントのみ。
+
 ### トレッドと錦野舞の写しで「性格」の節を残す（2026-12-03）
 
 - `tools/roleplay-consumers.json` の NumberTales-GeneratorsAI（`SOUL.md` と `.roleplay-datas/roleplay-prompt.md`）と Tarot-byFateLineDealer（`roleplay.instructions.md`）に `keep: ["## 「X」の性格"]` を足した。理由: 両リポジトリの写しは「最新版に無い節はこのファイルの文面を保つ」と定めていて、NumberTales-GeneratorsAI の AGENTS.md §2.2 は「性格」の節を名指ししている。正本は性格を「概要」と「口調」へ畳み込んで独立節を持たないため、`keep` が無いと同期のたびにこの節が消え、各リポジトリの運用ルールと食い違っていた（NumberTales-GeneratorsAI PR #8 の Codex レビュー指摘）。ほかの写しは従来どおり正本に無い節を消す。

@@ -137,8 +137,7 @@
         {
           "path": ".github/instructions/roleplay.instructions.md",
           "source": "nts-00",
-          "mode": "notify",
-          "note": "Copilot 自動ロード用の転記版。copilot-roleplay-prompt.md を更新したら人が同期する（AGENTS.md §2.7）"
+          "mode": "character-block"
         }
       ]
     },
