@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 台詞の「本文なしの枠」の判定をキー付きの台詞リストに限る（2026-12-03）
+
+- `tools/roleplay/render.mjs` の `isBodylessDialogueItem()` / `isEmptyForBlock()` に、台詞リストのキー項目名（`$display.role: "dialogueKey"`）を渡す引数を足した。要素がそのキー項目に値を持つときだけ「本文の入っていない枠」とみなし、キー項目名が渡されないときは判定しない。`tools/build-roleplay-prompts.mjs` の `buildVars()` が、`keyedDialogueSummary` のコンテナから集めたキー項目名を合成変数 `__dialogueKeyNames` に載せる。理由: `value` キーの有無だけで台詞と判定していたため、`Height_cm: [{ value: null, about_JP: '不詳' }]` のような通常の `{value, about}` 配列も空扱いされ、条件ブロックごと消え `{{#each}}` でも反復されなかった（PR #102 の Copilot 指摘。PR #100 で入った判定）。
+- 生成済みのロールプレイプロンプトは変わらない（`node tools/build-roleplay-prompts.mjs --check` で changed=0）。
+- 下流への波及: あり（`tools/roleplay/` の判定）。`isBodylessDialogueItem()` / `isEmptyForBlock()` を直接呼ぶ場合は、キー項目名を渡さないと枠の判定をしなくなる。
+- テスト: `tests/roleplay-render.test.js`（`Height_cm` の補足が残ること・キー項目名を渡さないとき）。`docs/roleplay-prompt-generation.md` に判定の範囲を書いた。
+
 ### AI 生成物の指定と `_DBCrossLinkPath` の許諾確認を PR #98 のレビュー指摘に合わせて直す（2026-12-03）
 
 - `tools/patch-appearance-detail.mjs`: `_DBCrossLinkPath` の根拠で、参照先として指定した DB（`_Work` を DB 名として読んだ場合を含む）の上位拒否（`Works_Hidden` / `AI_Optout` / `DB_Hidden` / カテゴリ既定）も確認するようにした。理由: 拒否された DB を指定し、`_IsoPath` の親相対パス（`../../DB_Primary/...`）で許可 DB の画像へ戻ると、実体の DB だけを確認して根拠として受理していた（Copilot 指摘）。
