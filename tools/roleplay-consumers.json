@@ -97,11 +97,17 @@
       "base": "main",
       "draft": true,
       "targets": [
-        { "path": "SOUL.md", "source": "nts-3x11", "mode": "character-block" },
+        {
+          "path": "SOUL.md",
+          "source": "nts-3x11",
+          "mode": "character-block",
+          "keep": ["## 「トレッド」の性格"]
+        },
         {
           "path": ".roleplay-datas/roleplay-prompt.md",
           "source": "nts-3x11",
-          "mode": "character-block"
+          "mode": "character-block",
+          "keep": ["## 「トレッド」の性格"]
         },
         {
           "path": ".github/instructions/roleplay-tred.instructions.md",
@@ -131,8 +137,7 @@
         {
           "path": ".github/instructions/roleplay.instructions.md",
           "source": "nts-00",
-          "mode": "notify",
-          "note": "Copilot 自動ロード用の転記版。copilot-roleplay-prompt.md を更新したら人が同期する（AGENTS.md §2.7）"
+          "mode": "character-block"
         }
       ]
     },
@@ -195,13 +200,14 @@
       "repo": "radiann-kswg/Tarot-byFateLineDealer",
       "dir": "Tarot-byFateLineDealer",
       "base": "develop",
+      "post": "python3 procedures/build_skills.py",
       "targets": [
         {
           "path": "roleplay.instructions.md",
           "source": "fli-79",
-          "mode": "character-block"
-        },
-        { "path": "SOUL.md", "source": "fli-79", "mode": "character-block" }
+          "mode": "character-block",
+          "keep": ["## 「錦野舞」の性格"]
+        }
       ]
     },
     {
