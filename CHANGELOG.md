@@ -1,5 +1,16 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### D1 のインデックスをネスト型 `$IndexDef` で複合キーにする（2026-12-03）
+
+- `pkg/cloudflare/scripts/migrate-common.mjs` に `resolveIdxSpec()` / `buildIdxValue()` を足し、`migrate.mjs` が D1 `records` へ入れる `idx_key` / `idx_value` を変えた。ネスト型 `$IndexDef` の DB は `idx_key` をルート名（`Card` / `Logic`）、`idx_value` を `$slot` を除く子を宣言順に並べた複合トークン（`LogicSeries:74x,Num:181`）にする。フラット型（NumberTales 等の `Num`）は変わらない。理由: 子 1 つ（`#IndexListKey`）だけを `idx_value` にしていたため、ネスト型の全 DB で値が重複していた（UnauthedLogica `#DB_PrimaryMobs` 13 件が `74x`、同 `#DB_Primary` 98 件が `AttackerZeroid`、FLInvestigator78 `#DB_Primary` 12 件が `Major` など）。単件取得が別のレコードを返し、`?idxKey=Card.Num` のような子の指定は当たらなかった（PR #102 の Codex レビュー指摘）。
+- 複合トークンの値の `,` / `:` / `%` はパーセント表記（`%2C` / `%3A` / `%25`）にし、移行を止めない（`--clean` の後に止まると D1 が部分的に空になるため）。子が配列なら要素 1 つのときその要素、`{ value }` なら `value` を使い、識別に使えない子は省く。
+- `pkg/cloudflare/worker.js`: `/records/:idx` は `:idx` が複合トークン（`LogicSeries:74x,Num:181`）として読めるとき、指定した子がすべて一致する候補を DB 全体で数え、1 件に決まるときだけ返す（部分一致。複数一致は 409）。0 件なら `:` を含むフラット型の文字列インデックスとして完全一致で引き直す。複合トークンとして読めない値は従来どおり完全一致で、見つからず `:` を含むときは 400（形式の崩れ・同じ子の重複指定）。`?idxKey=<root>.<子>` は値を子の値としてそのまま扱い（`:` を含んでも複合トークンと解釈しない）、完全一致（旧形式の D1）か子 1 つの部分一致で引く。D1 のテーブル定義は変えていない（列の中身だけが変わる）。
+- 反映: `develop` へのマージで `.github/workflows/cf-api-sync.yml` が Worker のデプロイと R2/D1 の再同期を自動で行う。push で D1 を同期する run は、`data/**` だけの変更でも必ずその commit の Worker を先にデプロイし、デプロイの成功を待ってから同期するようにした（D1 が先に変わると旧 Worker がネスト型 DB の単件取得で 404 を返すため。前の run のデプロイが失敗・実行中でも、同期する run が自分でデプロイする。デプロイが失敗したときは同期しない）。新しい Worker は古い D1 に対しても従来の完全一致で動く。
+- Worker は索引の形を R2 の作品別 `db_type.json`（`$IndexDef_<Db>` → `$IndexDef`）で決める。フラット型の DB は `:` を含む値も完全一致だけで引き、ネスト型の DB で `?idxKey=` にルート以外を付けたときはその名前の完全一致だけで引く。ネスト型の DB で D1 に複合トークンの行が無いとき（`addon-ai-tag` の同期が旧形式で書き戻した場合）は、D1 の公開行（`is_private = 0`）の本体を読んで同じ部分一致で引く（R2 は読まないので、D1 の非公開化を迂回しない）。
+- `cf-api-sync.yml`: run 全体に `concurrency`（`cancel-in-progress: false`）を付け、後の push の run が前の run のデプロイと同期の間に割り込まないようにした。push のたびにその commit の Worker をデプロイし、R2/D1 の同期は「最後に成功した push の run」の commit からの差分に `data/**`・`pkg/cloudflare/scripts/**`・`schema/**`・`worker.js` の変更があるときだけ行う（置き換わって走らなかった run の変更も拾う。基点より後に、同期のステップまで進んで成功しなかった run があれば、本番が途中まで書き換わっている可能性があるので差分が無くても同期する（置き換わって未実行のままキャンセルされた run は数えない）。`wrangler.toml` だけの変更では同期せず、AI 許可表を無効化しない）。
+- 下流への波及: あり（`pkg/cloudflare/` の同期スクリプト・Worker の単件取得）。`addon-ai-tag` の同期（`migrate-aihints.mjs` / `build-ai-image-policy.mjs`）は D1 を旧形式で書く。本変更のマージ後に `develop` を `addon-ai-tag` へマージし、両方が同じ形式を書くようにする（それまでは上の D1 本体の照合で複合トークンの単件取得が動く）。
+- テスト: `tests/cloudflare-composite-index.test.js`（トークンの組み立て・実データのネスト型 DB で `idx_value` が一意・Worker の単件取得）。仕様は `docs/api-sw-spec.md` と `pkg/cloudflare/README.md`。
+
 ### 継承した画像の作者クレジットを落とさない・`wrapper-common.js` のキャッシュ対策（2026-12-03）
 
 - `lib/data-common.js` `EnrichmentProcessor.mergeFromLinkedRecord()`: 同じ DB のルート `_DBLink` で `Images` / `VRMs` を参照先から穴埋めしたとき、`<key>_AIGeneration` に加えて `<key>_Credits`（`Images_Credits`）も一緒に引き継ぐ。条件は印と同じで、継承先が空値か `{}` のときだけ、クレジットだけの継承はしない（`$enrich: false` のまま）。理由: 画像を継承すると依頼画像の作者表記と「CC BY-NC 対象外」の注記が落ちていた（PR #102 の Copilot 指摘）。`_enrichment` の出力形状は変えていない。

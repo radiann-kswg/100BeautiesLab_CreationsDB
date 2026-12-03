@@ -42,6 +42,26 @@
 - `works`: 作品メタ（`key`, `title`, `title_en`, `summary`, `is_hidden`, `meta_json`）
 - `dbs`: DB メタ（`work_key`, `db_key`, `db_label`, `db_label_en`, `db_layer`, `is_hidden`）
 - `records`: レコード本体（`work_key`, `db_name`, `idx_key`, `idx_value`, `is_private`, `searchable_text`, `data_json`）
+  - フラット型 `$IndexDef` の DB: `idx_key` は主インデックス（`Num`）、`idx_value` はその値。
+  - ネスト型 `$IndexDef` の DB: `idx_key` はルート名（`Card` / `Logic`）、`idx_value` は `$slot` を除く子を宣言順に
+    `子:値` で並べた複合トークン（`LogicSeries:74x,Num:181`。値が空の子は省く）。子 1 つだけでは一意にならないため
+    （例: UnauthedLogica `#DB_PrimaryMobs` は 13 件が `LogicSeries: "74x"`）。生成は `scripts/migrate-common.mjs` の
+    `resolveIdxSpec()` / `buildIdxValue()`。値の `,` / `:` / `%` は `%2C` / `%3A` / `%25` にする（移行は止めない）。
+    子が配列なら要素 1 つのときその要素、`{ value }` なら `value` を使い、識別に使えない子（複数要素の配列など）は省く。
+  - 単件取得 `/records/:idx`:
+    - `:idx` が複合トークンとして読めるときは、指定した子がすべて一致する候補を DB 全体で数え、1 件に決まるときだけ返す
+      （`/records/Suit:Major,SuitNum:16`。キャラシート直リンクの複合インデックスと同じ書式）。複数一致は 409。
+      子の一部が空のレコードが完全一致しても優先しない。0 件なら `:` を含むフラット型の値として完全一致で引き直し、それもなければ 404。
+      値の区切り文字は `%2C` / `%3A` で書く（URL では `%252C` のように二重に表記する）。
+    - 複合トークンとして読めない値は `idx_key` / `idx_value` の完全一致で引く。見つからず `:` を含むとき（形式の崩れ・同じ子の重複指定）は 400。
+    - `?idxKey=<root>.<子>`（例: `?idxKey=Card.Num`）は値を子の値としてそのまま扱い（`:` を含んでも複合トークンと解釈しない）、
+      完全一致（旧形式の D1）か、その子 1 つの部分一致で引く（一意でなければ 409）。
+    - 索引の形は R2 の作品別 `db_type.json` の `$IndexDef_<Db>`（無ければ `$IndexDef`）で決める。フラット型の DB は
+      `:` を含む値も完全一致だけで引く（複合トークンとして解釈しない）。ネスト型の DB で `?idxKey=` にルート以外の名前を
+      付けたときは、その名前の完全一致だけで引く。typedef を読めない DB は従来の手順（複合 → 完全一致）で引く。
+    - ネスト型の DB で D1 に複合トークンの行が 1 件も無いとき（`addon-ai-tag` の同期が旧形式で書き戻した場合など）は、
+      D1 の公開行（`is_private = 0`）の `data_json` のルートの子を照合して同じ部分一致で引く（複数一致は 409。
+      R2 は読まないので、D1 の非公開化を迂回しない）。
 - `records_fts`: FTS5 仮想テーブル（`records` を content として外部コンテンツ。INSERT/DELETE/UPDATE トリガーで自動同期）
 
 スキーマ定義: `pkg/cloudflare/schema/d1-init.sql`
