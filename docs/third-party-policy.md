@@ -63,6 +63,15 @@ AI 学習・画像生成での参照には、作品・DB・カテゴリ・レコ
 - レコードの `AI_Optout: true` は公開を維持したまま AI 利用を拒否します。制作進捗の `AI_Unready` とテキスト RP 推論の `AI_TextRP_Allowed` とは独立の権利指定です。
 - 権利軸の JSON 指定は `develop` が正典です。画像・衣装・設定の登録時に同じ変更へ含め、`addon-ai-tag` は一方向の取り込みで追従します。
 
+#### AI 生成物の扱い
+
+AI で生成した 2D 画像・3D モデルは、画像・VRM フィールド定義の `isAIGeneration: true`（そのフィールドのファイルすべて）か、レコードの `Images_AIGeneration` / `VRMs_AIGeneration`（ファイル単位）で示します。指定形式は [schema/meta 詳解](schema-meta-processing.md) を参照してください。
+
+- サイトでは該当ファイルに「AI生成」の表示を付けます。
+- AI 学習・画像生成では、AI 生成物を公式のデザイン参照として使いません（CreationsAI と GeneratorsAI の参照画像から外します）。
+- AI 利用の許否（`AI_Optout` 系）とは別の指定です。AI 生成物であることは AI 利用の許可を意味せず、`AI_Optout` は AI 生成物かどうかを示しません。
+- 指定の無いファイルは AI 生成物として扱いません。既存のファイルを推測で AI 生成物と指定しません。
+
 #### 内容面の制限（ガイドラインの違反行為・OK/NG リスト）
 
 二次創作ガイドラインの「違反行為（①〜⑤）」と「OK/NG リスト」は、AI による生成・利用にも同じく適用します。利用側が機械的に読めるよう、`guideline.md`（正本）と `guideline.en.md` から `data/ai_content_policy.json` を生成しています。

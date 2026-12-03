@@ -3,6 +3,37 @@ const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 /**
+ * `<container>_<suffix>` の「フィールド名 → 元の文字列値の配列」マップを、合流済みフィールド定義と元の値に照合する。
+ * 画像の AI 除外（`Images_AIOptout`）と AI 生成物の印（`Images_AIGeneration` / `VRMs_AIGeneration`）が同じ形を使う。
+ * @param {object} record 元レコード
+ * @param {object[]} fields 合流済みのフィールド定義（`<container>.$type`）
+ * @param {string} container 値を持つトップレベルのコンテナ名（`Images` / `VRMs`）
+ * @param {string} mapKey 検証するマップのフィールド名
+ * @throws {Error} 型不正、未宣言フィールド、元の値にない文字列
+ */
+function validateAssetMarks(record, fields, container, mapKey) {
+  const marks = record[mapKey];
+  if (marks == null) return;
+  const fieldNoun = container === 'Images' ? '画像フィールド' : `${container} のフィールド`;
+  const originNoun = container === 'Images' ? '元画像' : `元の ${container}`;
+  if (!object(marks)) throw new Error(`${mapKey} は${fieldNoun}ごとのオブジェクトです`);
+  const declared = new Set(fields.map(field => field.hashTag));
+  const values = record[container];
+  for (const [field, listed] of Object.entries(marks)) {
+    if (!declared.has(field) || !object(values) || !own(values, field)) {
+      throw new Error(`${mapKey}: 未定義の${fieldNoun} ${field}`);
+    }
+    if (!Array.isArray(listed) || !listed.length || listed.some(value => typeof value !== 'string' || !value)) {
+      throw new Error(`${mapKey}.${field}: 空でない文字列配列が必要です`);
+    }
+    const original = Array.isArray(values[field]) ? values[field] : [values[field]];
+    for (const value of listed) {
+      if (!original.includes(value)) throw new Error(`${mapKey}.${field}: ${originNoun}にありません: ${value}`);
+    }
+  }
+}
+
+/**
  * Images_AIOptout のキーと値を、合流済み Images.$type と元の Images に照合する。
  * @param {object} record 元レコード（画像をフィルタする前）
  * @param {object[]} imageFields 合流済みの画像フィールド定義
@@ -15,22 +46,45 @@ export function validateImageOptouts(record, imageFields) {
       throw new Error('AI_Optout は boolean で指定してください');
     }
   }
-  const optouts = record.Images_AIOptout;
-  if (optouts == null) return;
-  if (!object(optouts)) throw new Error('Images_AIOptout は画像フィールドごとのオブジェクトです');
-  const declared = new Set(imageFields.map(field => field.hashTag));
-  for (const [field, excluded] of Object.entries(optouts)) {
-    if (!declared.has(field) || !object(record.Images) || !own(record.Images, field)) {
-      throw new Error(`Images_AIOptout: 未定義の画像フィールド ${field}`);
-    }
-    if (!Array.isArray(excluded) || !excluded.length || excluded.some(value => typeof value !== 'string' || !value)) {
-      throw new Error(`Images_AIOptout.${field}: 空でない文字列配列が必要です`);
-    }
-    const original = Array.isArray(record.Images[field]) ? record.Images[field] : [record.Images[field]];
-    for (const value of excluded) {
-      if (!original.includes(value)) throw new Error(`Images_AIOptout.${field}: 元画像にありません: ${value}`);
+  validateAssetMarks(record, imageFields, 'Images', 'Images_AIOptout');
+}
+
+/**
+ * AI 生成物の印を検証する。フィールド単位はフィールド定義の `isAIGeneration: true`、
+ * ファイル単位はレコードの `<container>_AIGeneration`（例: `Images_AIGeneration` / `VRMs_AIGeneration`）で、
+ * 形は `Images_AIOptout` と同じ「フィールド名 → 元の文字列値の配列」。
+ * AI 利用の許諾（`AI_Optout`）とは別の軸で、許否には使わない。
+ * @param {object} record 元レコード
+ * @param {object[]} fields 合流済みのフィールド定義（`<container>.$type`）
+ * @param {{ container?: string, mapKey?: string }} [options] 既定は `Images` / `Images_AIGeneration`
+ * @throws {Error} 型不正、未宣言フィールド、元の値にない文字列
+ */
+export function validateAIGenerationMarks(record, fields, { container = 'Images', mapKey = `${container}_AIGeneration` } = {}) {
+  if (!object(record) || !Array.isArray(fields)) throw new Error('AI 生成表示の入力が不正です');
+  for (const field of fields) {
+    if (!object(field) || (own(field, 'isAIGeneration') && typeof field.isAIGeneration !== 'boolean')) {
+      throw new Error('isAIGeneration は boolean で指定してください');
     }
   }
+  validateAssetMarks(record, fields, container, mapKey);
+}
+
+/**
+ * 1 つの値が AI 生成物か。フィールド定義の `isAIGeneration: true` か、`<container>_AIGeneration` に元の文字列が載っていれば true。
+ * 宣言の無いフィールドは false（AI 除外と違い、不明なものを AI 生成物とはみなさない）。
+ * `{ _DBCrossLinkPath: ... }` のような文字列以外の値はファイル単位の印に一致しないので、フィールド単位の印だけで判定する。
+ * @param {object} record 元レコード
+ * @param {object[]} fields 合流済みのフィールド定義（`<container>.$type`）
+ * @param {string} fieldName フィールド名
+ * @param {unknown} rawValue `<container>` に格納された未解決の値
+ * @param {{ container?: string, mapKey?: string }} [options] 既定は `Images` / `Images_AIGeneration`
+ * @returns {boolean}
+ */
+export function isAIGeneratedAsset(record, fields, fieldName, rawValue, { container = 'Images', mapKey = `${container}_AIGeneration` } = {}) {
+  if (!object(record) || !Array.isArray(fields)) return false;
+  if (fields.some(def => def?.hashTag === fieldName && def.isAIGeneration === true)) return true;
+  const listed = record[mapKey]?.[fieldName];
+  return typeof rawValue === 'string' && Array.isArray(listed) && listed.includes(rawValue);
 }
 
 /**

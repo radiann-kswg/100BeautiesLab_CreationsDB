@@ -847,19 +847,101 @@ function openImageLightbox(imgData, triggerEl = null) {
 }
 
 /**
+ * 「AI生成」表示の文言を現在の表示言語で返す
+ * @param {string} [lang] - 'jp' | 'en'（省略時は現在のページ言語）
+ * @returns {string}
+ */
+function getAIGenerationLabel(lang = getCurrentPageLanguage()) {
+	return lang === 'en' ? 'AI-generated' : 'AI生成';
+}
+
+/**
+ * キャプションや読み上げ用の文言へ「AI生成」の注記を付ける
+ * @param {string} text - 元の文言
+ * @param {string} [lang] - 'jp' | 'en'
+ * @returns {string}
+ */
+function appendAIGenerationNote(text, lang = getCurrentPageLanguage()) {
+	const base = str(text).trim();
+	const label = getAIGenerationLabel(lang);
+	if (!base) return label;
+	return lang === 'en' ? `${base} (${label})` : `${base}（${label}）`;
+}
+
+/**
+ * AI 生成物の画像・3Dアバターに重ねる「AI生成」バッジを作る
+ * @param {string} [extraClass] - 位置調整用の追加クラス（例: 'ai-generation-badge--poster'）
+ * @param {{ ariaHidden?: boolean }} [options] - 親要素が aria-label で注記を読み上げるときは true
+ * @returns {HTMLElement}
+ */
+function createAIGenerationBadge(extraClass = '', options = {}) {
+	const props = { class: ['ai-generation-badge', extraClass].filter(Boolean).join(' ') };
+	if (options.ariaHidden) props['aria-hidden'] = 'true';
+	return el('span', props, [getAIGenerationLabel()]);
+}
+
+/**
+ * 画像・3Dアバターの1ファイルが AI 生成物かを判定する。
+ * `pkg/ai-image-policy.mjs` の `isAIGeneratedAsset()` と同じ規則で、ページ側は `pkg/` を読まないため複製している。
+ * - フィールド宣言の `isAIGeneration: true` なら、そのフィールドの全ファイル（`_DBCrossLinkPath` 経由も含む）
+ * - レコードの `<container>_AIGeneration[field]` に元の文字列値があれば、そのファイルだけ
+ * - 未宣言・未指定は AI 生成物として扱わない（表示用の印なので、AI 除外と違い拒否側へ倒さない）
+ * @param {Object} record - キャラクターレコード
+ * @param {'Images'|'VRMs'} container - アセットのコンテナ名
+ * @param {string} fieldName - コンテナ内のフィールド名（例: 'concept_PNGName'）
+ * @param {*} rawValue - レコードに書かれた元の値
+ * @param {boolean} [fieldFlag] - フィールド宣言の `isAIGeneration`
+ * @returns {boolean}
+ */
+function isAIGeneratedAssetValue(record, container, fieldName, rawValue, fieldFlag = false) {
+	if (fieldFlag === true) return true;
+	if (typeof rawValue !== 'string') return false;
+	const marks = record?.[`${container}_AIGeneration`];
+	const listed = marks && typeof marks === 'object' ? marks[fieldName] : null;
+	return Array.isArray(listed) && listed.includes(rawValue);
+}
+
+/**
+ * typedef($DefType) からトップレベルのアセットコンテナ（`Images` / `VRMs`）の子要素宣言を取り出す
+ * - work を優先し、無ければ global を見る
+ * @param {'Images'|'VRMs'} container
+ * @param {Object|Array} workTypeDef
+ * @param {Object|Array} [globalTypeDef]
+ * @returns {Array<Object>} 子要素の宣言（見つからなければ空配列）
+ */
+function getAssetContainerFieldDefs(container, workTypeDef, globalTypeDef = {}) {
+	const pickDefArray = (def) => {
+		if (!def) return null;
+		if (Array.isArray(def)) return def;
+		if (Array.isArray(def?.$DefType)) return def.$DefType;
+		if (Array.isArray(def?.typedef?.$DefType)) return def.typedef.$DefType;
+		if (Array.isArray(def?.global)) return def.global;
+		return null;
+	};
+	for (const def of [workTypeDef, globalTypeDef]) {
+		const entry = pickDefArray(def)?.find((item) => item?.hashTag === container && Array.isArray(item.$type));
+		if (entry) return entry.$type.filter((child) => child && typeof child === 'object');
+	}
+	return [];
+}
+
+/**
  * ギャラリー用の拡大ボタン付き画像カードを生成
- * @param {{url?: string, alt?: string, caption?: string}} imgData
+ * @param {{url?: string, alt?: string, caption?: string, aiGenerated?: boolean}} imgData
+ *   `aiGenerated: true` なら「AI生成」バッジを重ね、読み上げ文言と拡大表示のキャプションにも注記する
  * @returns {HTMLElement}
  */
 function createGalleryImageItem(imgData) {
 	const lang = getCurrentPageLanguage();
+	const aiGenerated = imgData?.aiGenerated === true;
 	const altText = str(imgData?.alt).trim() || (lang === 'en' ? 'Image' : '画像');
 	const captionText = str(imgData?.caption).trim();
-	const previewLabel = captionText || altText;
+	const previewLabel = aiGenerated ? appendAIGenerationNote(captionText || altText, lang) : (captionText || altText);
 	const zoomLabel = lang === 'en' ? `${previewLabel} (zoom)` : `${previewLabel} を拡大表示`;
 	const zoomHint = lang === 'en' ? 'Zoom' : '拡大';
+	const lightboxCaption = aiGenerated ? appendAIGenerationNote(captionText || altText, lang) : (captionText || altText);
 
-	return el('div', { class: 'image-item' }, [
+	return el('div', { class: aiGenerated ? 'image-item image-item--ai-generated' : 'image-item' }, [
 		el('button', {
 			type: 'button',
 			class: 'image-zoom-trigger',
@@ -868,7 +950,7 @@ function createGalleryImageItem(imgData) {
 			onclick: (event) => openImageLightbox({
 				url: imgData?.url,
 				alt: altText,
-				caption: captionText || altText
+				caption: lightboxCaption
 			}, event.currentTarget)
 		}, [
 			el('img', {
@@ -877,8 +959,10 @@ function createGalleryImageItem(imgData) {
 				loading: 'lazy',
 				title: previewLabel
 			}),
+			// ボタンの aria-label が注記を読み上げるので、バッジ自体は読み上げ対象から外す
+			aiGenerated ? createAIGenerationBadge('', { ariaHidden: true }) : null,
 			el('span', { class: 'image-zoom-hint', 'aria-hidden': 'true' }, [zoomHint])
-		]),
+		].filter(Boolean)),
 		captionText ? el('div', { class: 'caption' }, [captionText]) : null
 	].filter(Boolean));
 }
@@ -2275,6 +2359,8 @@ function extractImageFields(workTypeDef, globalTypeDef = {}) {
 							priority,
 							// typedef($DefType) の宣言順を保持する push インデックス（画像表示順の正）
 							order: imageFields.length,
+							// フィールド単位の AI 生成物宣言（全ファイルに「AI生成」を表示する）
+							isAIGeneration: child.isAIGeneration === true,
 							source
 						};
 						imageFields.push(fieldSpec);
@@ -4568,20 +4654,22 @@ async function resolveImageValueToUrl(workId, dbName, field, val, layer = '') {
 
 /**
  * 画像フィールドの値（配列 or 単体）を、要素ごとに URL へ展開して 1 本の配列にまとめる。
+ * 各 URL には展開元の値（`rawValue`）を添える。ファイル単位の AI 生成物指定
+ * （`Images_AIGeneration`）が元の文字列値で照合するため。
  * `_DBCrossLinkPath` の配列 `_IsoPath` は複数件へ展開されるため、キャプションの「(i/n)」は
  * 展開後の件数で数える。
  * @param {string} workId @param {string} dbName @param {Object} field @param {Array} values @param {string} layer
- * @returns {Promise<string[]>}
+ * @returns {Promise<Array<{url: string, rawValue: *}>>}
  */
-async function expandImageValuesToUrls(workId, dbName, field, values, layer = '') {
-	const urls = [];
+async function expandImageValuesToEntries(workId, dbName, field, values, layer = '') {
+	const entries = [];
 	for (const val of values) {
 		if (!val) continue;
 		const resolved = await resolveImageValueToUrls(workId, dbName, field, val, layer);
-		if (resolved.length) urls.push(...resolved);
+		if (resolved.length) entries.push(...resolved.map((url) => ({ url, rawValue: val })));
 		else console.log(`❌ Failed to build path for field: ${field?.field}, value:`, val);
 	}
-	return urls;
+	return entries;
 }
 
 /**
@@ -4591,7 +4679,7 @@ async function expandImageValuesToUrls(workId, dbName, field, values, layer = ''
  * @param {Object} record - Character record
  * @param {Array} imageFields - Image field specifications from extractImageFields
  * @param {string} dbName - Database name (e.g., 'Primary', 'Secondary', etc.)
- * @returns {Promise<Array>} Array of {url, caption, type, alt, category} objects
+ * @returns {Promise<Array>} Array of {url, caption, type, alt, category, priority, aiGenerated} objects
  */
 async function buildImageGallery(workId, record, imageFields, dbName = 'Primary', layer = '') {
 	const images = [];
@@ -4637,18 +4725,19 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 			: (field.labelJP || field.labelEN || field.label || field.field);
 
 		// buildImagePath + `_DBCrossLinkPath` 解決。配列 `_IsoPath` は複数件に展開される
-		const urls = await expandImageValuesToUrls(workId, dbName, field, values, layer);
-		const showIndex = urls.length > 1;
+		const entries = await expandImageValuesToEntries(workId, dbName, field, values, layer);
+		const showIndex = entries.length > 1;
 
-		for (let i = 0; i < urls.length; i++) {
-			const url = urls[i];
+		for (let i = 0; i < entries.length; i++) {
+			const { url, rawValue } = entries[i];
 			const imageItem = {
 				url,
-				caption: fieldLabel + (showIndex ? ` (${i + 1}/${urls.length})` : ''),
+				caption: fieldLabel + (showIndex ? ` (${i + 1}/${entries.length})` : ''),
 				type: field.field,
 				alt: `${fieldLabel} - ${record.Name || record.FormalName || 'Character'}`,
 				category: field.category,
-				priority: field.priority
+				priority: field.priority,
+				aiGenerated: isAIGeneratedAssetValue(record, 'Images', field.field, rawValue, field.isAIGeneration === true)
 			};
 
 			images.push(imageItem);
@@ -4674,16 +4763,18 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 				label: key
 			};
 
-			const urls = await expandImageValuesToUrls(workId, dbName, fallbackField, vals, layer);
-			for (let i = 0; i < urls.length; i++) {
-				const url = urls[i];
+			const entries = await expandImageValuesToEntries(workId, dbName, fallbackField, vals, layer);
+			for (let i = 0; i < entries.length; i++) {
+				const { url, rawValue } = entries[i];
 				const imageItem = {
 					url,
-					caption: `${key}${urls.length > 1 ? ` (${i + 1}/${urls.length})` : ''}`,
+					caption: `${key}${entries.length > 1 ? ` (${i + 1}/${entries.length})` : ''}`,
 					type: key,
 					alt: `${key} - ${record.Name || record.FormalName || 'Character'}`,
 					category: 'other',
-					priority: 99
+					priority: 99,
+					// typedef 未宣言のキーはフィールド単位の宣言が無いため、ファイル単位の指定だけを見る
+					aiGenerated: isAIGeneratedAssetValue(record, 'Images', key, rawValue)
 				};
 
 				images.push(imageItem);
@@ -5916,7 +6007,7 @@ async function loadDetailRenderContext(workId, dbName, cached = {}) {
  * @param {string} dbName - DB 名
  * @param {Array} imageFields - `extractImageFields()` の結果
  * @param {Object} ctx - `loadDetailRenderContext()` の戻り値
- * @returns {Promise<{left: HTMLElement, posterEl: HTMLElement|null, galleryEl: HTMLElement|null}>}
+ * @returns {Promise<{left: HTMLElement, posterEl: HTMLElement|null, posterBadgeEl: HTMLElement|null, galleryEl: HTMLElement|null}>}
  */
 async function buildDetailImageSection(workId, rec, dbName, imageFields, ctx) {
 	const { currentLayerName, fieldLabelMap, metaForLookup, globalDefType, workMeta } = ctx;
@@ -5966,10 +6057,16 @@ async function buildDetailImageSection(workId, rec, dbName, imageFields, ctx) {
 		])
 	].filter(Boolean);
 
+	// ポスターは「宣言順で最初に解決できた画像」なので、ギャラリーで同じ URL を持つ最初の項目が出どころになる。
+	// その項目が AI 生成物なら、ポスターにも「AI生成」バッジを重ねる（img.poster 自体は変えない）。
+	const posterSource = poster ? galleryImages.find((imgData) => imgData.url === poster) : null;
+	const posterBadgeEl = posterSource?.aiGenerated ? createAIGenerationBadge('ai-generation-badge--poster') : null;
+
 	return {
 		left: el('div', {}, imageSection),
 		// ヒーロー帯用にポスター/ギャラリーを個別参照（imageSection[0]=poster, [1]=gallery）
 		posterEl: imageSection[0] || null,
+		posterBadgeEl,
 		galleryEl: imageSection[1] || null
 	};
 }
@@ -6055,7 +6152,7 @@ export async function renderDetail(workId, rec) {
 			? cachedImageFields
 			: extractImageFields(workTypeDef, globalTypeDef);
 
-		const { left, posterEl, galleryEl } = await buildDetailImageSection(workId, rec, dbName, imageFields, renderCtx);
+		const { left, posterEl, posterBadgeEl, galleryEl } = await buildDetailImageSection(workId, rec, dbName, imageFields, renderCtx);
 
 		// トップレベルの `$display` / `$alt` を map 化（work 優先）
 		const topLevelDisplayMap = buildTopLevelDisplayMap(workTypeDef, globalTypeDef);
@@ -7559,6 +7656,14 @@ export async function renderDetail(workId, rec) {
 			return `/data/${wdir}/VRMs/${dbDir}/${hint}${rel}${ext}`;
 		};
 
+		// 3Dアバター（VRMs）の AI 生成物判定。vrmViewer.js はフィールド名と元の値だけを渡し、
+		// 宣言（`VRMs.<field>.isAIGeneration`）とレコードの `VRMs_AIGeneration` の照合はここで行う。
+		const vrmFieldDefs = getAssetContainerFieldDefs('VRMs', workTypeDef, globalTypeDef);
+		const isAIGeneratedVrmAsset = (fieldName, rawValue) => {
+			const fieldFlag = vrmFieldDefs.some((def) => def.hashTag === fieldName && def.isAIGeneration === true);
+			return isAIGeneratedAssetValue(rec, 'VRMs', fieldName, rawValue, fieldFlag);
+		};
+
 		/**
 		 * AppearanceDetail.img_PNGName 専用のURL構築ヘルパー。
 		 * - `#Element_*` から `attr/<lowerCamel>` を自動導出する
@@ -7644,6 +7749,8 @@ export async function renderDetail(workId, rec) {
 					buildTailsUnitImageUrl,
 					buildAppearanceDetailImageUrl,
 					buildVrmAssetUrl,
+					isAIGeneratedVrmAsset,
+					createAIGenerationBadge,
 					createGalleryImageItem
 				}
 			});
@@ -7877,7 +7984,7 @@ export async function renderDetail(workId, rec) {
 		].filter(Boolean));
 
 		// ヒーローバナー（縦長ポートレート＋情報）を組み、その下に本文を全幅で配置
-		const heroPortrait = el('div', { class: 'detail-hero__portrait' }, [posterEl].filter(Boolean));
+		const heroPortrait = el('div', { class: 'detail-hero__portrait' }, [posterEl, posterBadgeEl].filter(Boolean));
 		const hero = el('div', { class: 'detail-hero detail-hero__frame' }, [heroPortrait, heroMain]);
 		mount.appendChild(el('div', { class: 'detail' }, [hero, body]));
 

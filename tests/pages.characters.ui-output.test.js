@@ -1704,6 +1704,89 @@ describe('pages/characters.js UI output', () => {
 		expect(section?.querySelector('.tailsunit__reference-image .image-zoom-trigger')).toBeTruthy();
 	});
 
+	/**
+	 * AI 生成物の「AI生成」表示（isAIGeneration / Images_AIGeneration）。
+	 * ファイル単位の印はレコードに書いた生の値と完全一致で照合し、印の無い画像にはバッジを付けない。
+	 */
+	function setNumberTalesPrimaryDetailState(workTypeDefOverride = numberTalesWorkTypeDef) {
+		charactersModule.__setCharactersTestState({
+			globalDefType,
+			charState: {
+				db: 'Primary',
+				workId: '#Works_NumberTales',
+				workTypeDef: workTypeDefOverride,
+				globalTypeDef,
+				workMeta: numberTalesWorkMeta,
+				imageFields: []
+			}
+		});
+	}
+
+	it('marks only the gallery images listed in Images_AIGeneration as AI-generated', async () => {
+		setNumberTalesPrimaryDetailState();
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images_AIGeneration: { arts_PNGPath: ['corefolders/sphericateDay/art_sphericateDay202302r1'] }
+		});
+
+		// 一覧の最初の 6 枚（設定画・カタログ・コアフォルダ 3 枚・arts 1 枚目）のうち、印を付けた arts だけが対象
+		const marked = [...document.querySelectorAll('.image-grid .image-item--ai-generated')];
+		expect(marked).toHaveLength(1);
+		expect(marked[0].querySelector('img')?.getAttribute('src')).toContain('art_sphericateDay202302r1');
+
+		// バッジは拡大ボタンの中に置き、読み上げはボタンの aria-label に任せる
+		const badge = marked[0].querySelector('.image-zoom-trigger .ai-generation-badge');
+		expect(badge?.textContent).toBe('AI生成');
+		expect(badge?.getAttribute('aria-hidden')).toBe('true');
+		expect(marked[0].querySelector('.image-zoom-trigger')?.getAttribute('aria-label')).toContain('（AI生成）');
+
+		// 印の無い画像と、ポスター（設定画）には付かない
+		const plainItems = [...document.querySelectorAll('.image-grid .image-item')]
+			.filter((item) => !item.querySelector('img')?.getAttribute('src')?.includes('art_sphericateDay202302r1'));
+		expect(plainItems.length).toBeGreaterThan(0);
+		expect(plainItems.some((item) => item.querySelector('.ai-generation-badge'))).toBe(false);
+		expect(document.querySelector('.detail-hero__portrait .ai-generation-badge')).toBeNull();
+		expect(document.querySelector('img.poster')).not.toBeNull();
+	});
+
+	it('shows the AI-generation badge on the hero portrait when the poster image is AI-generated', async () => {
+		setNumberTalesPrimaryDetailState();
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images_AIGeneration: { concept_PNGName: ['cnsp_imgNTS-4'] }
+		});
+
+		const portrait = document.querySelector('.detail-hero__portrait');
+		const poster = portrait?.querySelector('img.poster');
+		expect(poster?.getAttribute('src')).toContain('cnsp_imgNTS-4');
+		const badge = portrait?.querySelector('.ai-generation-badge.ai-generation-badge--poster');
+		expect(badge?.textContent).toBe('AI生成');
+	});
+
+	it('marks every file of an image field declared with isAIGeneration: true', async () => {
+		const workTypeDefWithFlag = structuredClone(numberTalesWorkTypeDef);
+		const imagesEntry = workTypeDefWithFlag.$DefType.find((entry) => entry?.hashTag === 'Images');
+		const corefolderDef = imagesEntry.$type.find((child) => child?.hashTag === 'corefolder_PNGPath');
+		corefolderDef.isAIGeneration = true;
+
+		setNumberTalesPrimaryDetailState(workTypeDefWithFlag);
+		await charactersModule.renderDetail('#Works_NumberTales', fourthNumberTalesPrimaryRecord);
+
+		const items = [...document.querySelectorAll('.image-grid .image-item')];
+		const corefolderItems = items.filter((item) => item.querySelector('img')?.getAttribute('src')?.includes('emstk_corefolderNTS-4-'));
+		expect(corefolderItems.length).toBeGreaterThan(0);
+		expect(corefolderItems.every((item) => item.classList.contains('image-item--ai-generated'))).toBe(true);
+		expect(items.filter((item) => item.classList.contains('image-item--ai-generated'))).toHaveLength(corefolderItems.length);
+	});
+
+	it('does not render any AI-generation badge for records without marks', async () => {
+		setNumberTalesPrimaryDetailState();
+		await charactersModule.renderDetail('#Works_NumberTales', fourthNumberTalesPrimaryRecord);
+
+		expect(document.querySelectorAll('.image-grid .image-item').length).toBeGreaterThan(0);
+		expect(document.querySelector('.ai-generation-badge')).toBeNull();
+	});
+
 	it('does not render a TailsUnit reference image block when TailsUnit_PNGName is absent', async () => {
 		charactersModule.__setCharactersTestState({
 			globalDefType,

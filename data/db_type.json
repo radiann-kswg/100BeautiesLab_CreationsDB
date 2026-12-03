@@ -71,6 +71,14 @@
       "$display": { "auto": false }
     },
     {
+      "hashTag": "Images_AIGeneration",
+      "$type": "#Object|#Null",
+      "hashTag_JP": "画像別AI生成物",
+      "hashTag_EN": "AI-generated Images",
+      "$enrich": false,
+      "$display": { "auto": false }
+    },
+    {
       "hashTag": "AI_Optout",
       "$type": "#Boolean",
       "hashTag_JP": "AI利用除外",

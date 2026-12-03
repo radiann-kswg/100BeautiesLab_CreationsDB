@@ -637,6 +637,24 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 
 サイトの表示と `$palette` による配色抽出は対象外です。CreationsAI は manifest の各画像参照・原データの Images・AIHints・image-index を同じ許可集合で絞り、通常衣装と確認できない designAlt を共通代表画像の fallback にしません。AI API の実装は `addon-ai-tag` で管理し、develop に AIHints のエンドポイントを追加しません。権利上の運用は [第三者運用方針](third-party-policy.md) §3.2 を参照してください。
 
+#### AI 生成物の表示（`isAIGeneration` / `*_AIGeneration`）
+
+生成 AI で作った 2D 画像・3D モデルは、AI 除外と同じ「フィールド＋ファイル単位」で宣言します。AI 利用の許否（`AI_Optout`）とは別の軸で、宣言しても AI 向けの許可・拒否は変わりません。
+
+- **フィールド単位**: `Images` / `VRMs` の子フィールド宣言へ `"isAIGeneration": true`（boolean）を付けると、そのフィールドの全ファイルが AI 生成物です。`_DBCrossLinkPath` で別 DB の画像を指す値も含みます。
+- **ファイル単位**: レコードの `Images_AIGeneration` / `VRMs_AIGeneration`（`#Object|#Null`）に、フィールドごとに元の文字列と完全一致する値を列挙します。形は `Images_AIOptout` と同じで、拡張子や大文字小文字を補正しません。`_DBCrossLinkPath` の値はファイル単位では指定できないため、フィールド単位で宣言します。
+- **未指定**: 印の無いファイルは AI 生成物として扱いません。AI 除外と違い、不明な値を安全側（拒否）へ倒す必要が無いためです。既存の画像に印を付けるかどうかは作者が判断し、推測で付けません。
+
+```json
+"Images_AIGeneration": {
+  "conceptWip_PNGPath": ["wip/cnsp-wip_imgUAL-181-gpt"]
+}
+```
+
+`Images_AIGeneration` はグローバル `data/db_type.json`、`VRMs_AIGeneration` は `VRMs` を持つ作品の typedef（現状 `Works_NumberTales`）で宣言し、どちらも `$enrich: false` / `$display.auto: false` です。別レコードへ継承せず、詳細表の項目としても出しません。未宣言フィールド、元の値にない値、文字列配列でない値、非 boolean の `isAIGeneration` は `pkg/ai-image-policy.mjs` の `validateAIGenerationMarks()` で拒否し、判定は `isAIGeneratedAsset()` が返します（`tests/ai-image-policy.test.js` が実データを検証）。
+
+サイト（`pages/characters.js`）は同じ規則を `isAIGeneratedAssetValue()` で持ち（ページは `pkg/` を読み込まないため）、ギャラリーの画像・詳細ヒーローのポスター・3D アバター（`vrmViewerSection`）に「AI生成」/「AI-generated」バッジを付けます。拡大表示の説明文と読み上げ名にも「（AI生成）」を添えます。一覧のサムネイルと、AppearanceDetail・TailsUnit の部位図は対象外です。CreationsAI と GeneratorsAI は、AI 生成物を公式の設定画として参照画像に使いません（[第三者運用方針](third-party-policy.md) §3.2）。
+
 `$Def_Faction` で導入した宣言（他の `$Def_*` でも同じ意味で使えます）:
 
 - `$dictRef: { from: "<兄弟の子要素名>", field: "<辞書行のキー>" }`
