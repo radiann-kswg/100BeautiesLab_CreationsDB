@@ -505,12 +505,13 @@ function idxScalarForMatch(v) {
 }
 
 /**
- * D1 に複合行が無いとき（旧形式の D1 が残っている間）に、R2 の DB 本体から複合インデックスで 1 件を探す。
+ * D1 に複合行が無いとき（旧形式の D1 が残っている間）に、D1 の公開行の本体から複合インデックスで 1 件を探す。
  *
  * @description
  *   `addon-ai-tag` の同期など、旧形式（子 1 つの `idx_key`）で D1 が入れ替わった状態でも、
- *   ネスト型 DB の複合トークンで正しいレコードを返すための退避経路。`_Commons` を適用して非公開を除き、
- *   D1 経路と同じく 1 件に決まるときだけ返す（複数一致は 409）。
+ *   ネスト型 DB の複合トークンで正しいレコードを返すための退避経路。D1 の `is_private = 0` の行だけを読み、
+ *   `data_json` のルート（`Logic` / `Card`）の子を照合する（R2 を読まないので、D1 の非公開化やカタログの
+ *   状態を迂回しない）。D1 経路と同じく 1 件に決まるときだけ返す（複数一致は 409）。
  * @param {object} env
  * @param {string} workKey
  * @param {string} dbName
@@ -519,25 +520,23 @@ function idxScalarForMatch(v) {
  * @returns {Promise<object|null>}
  * @throws {ApiError} 409: 条件に一致するレコードが複数ある
  */
-async function getRecordByCompositeFromR2(env, workKey, dbName, root, conditions) {
-  const workMeta = await getWorkMeta(env, workKey);
-  let records;
-  try {
-    ({ records } = await resolveAndFetchDbFromR2(env, workKey, dbName, workMeta));
-  } catch (err) {
-    if (err instanceof ApiError && err.status === 404) return null;
-    throw err;
-  }
-  const raw = records.filter((rec) => {
-    const merged = applyCommons([rec], workMeta, dbName)[0];
-    if (!isPublicRecord(merged)) return false;
+async function getRecordByCompositeFromD1Body(env, workKey, dbName, root, conditions) {
+  const rows = await d1Query(
+    env,
+    "SELECT data_json FROM records WHERE work_key = ? AND db_name = ? AND is_private = 0",
+    [workKey, dbName],
+  );
+  const hits = [];
+  for (const row of rows) {
+    let rec;
+    try { rec = JSON.parse(row.data_json); } catch { continue; }
     const obj = rec?.[root];
-    return Object.entries(conditions).every(([k, v]) => idxScalarForMatch(obj?.[k]) === v);
-  });
-  if (raw.length > 1) {
+    if (Object.entries(conditions).every(([k, v]) => idxScalarForMatch(obj?.[k]) === v)) hits.push(rec);
+  }
+  if (hits.length > 1) {
     throw new ApiError(409, "Ambiguous index: add more index keys (e.g. Suit:Major,SuitNum:16)");
   }
-  return raw[0] ?? null;
+  return hits[0] ?? null;
 }
 
 /**
@@ -1394,7 +1393,7 @@ async function handleRequest(request, env) {
             if (!rec) {
               const hit = await getRecordByCompositeFromD1(env, workKey, db, conditions, root);
               rec = hit === undefined && spec?.subKeys && spec.root === root
-                ? await getRecordByCompositeFromR2(env, workKey, db, root, conditions)
+                ? await getRecordByCompositeFromD1Body(env, workKey, db, root, conditions)
                 : hit ?? null;
             }
           } else if (spec && !spec.subKeys) {
@@ -1413,8 +1412,8 @@ async function handleRequest(request, env) {
               const root = spec?.subKeys ? spec.root : explicitIdxKey;
               const hit = await getRecordByCompositeFromD1(env, workKey, db, composite, root);
               if (hit === undefined && spec?.subKeys) {
-                // D1 に複合行が無い（旧形式の同期で入れ替わった）ときは R2 の DB 本体から探す
-                rec = await getRecordByCompositeFromR2(env, workKey, db, spec.root, composite);
+                // D1 に複合行が無い（旧形式の同期で入れ替わった）ときは D1 の公開行の本体から探す
+                rec = await getRecordByCompositeFromD1Body(env, workKey, db, spec.root, composite);
               } else if (hit) {
                 rec = hit;
               } else if (!spec) {

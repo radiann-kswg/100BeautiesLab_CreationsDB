@@ -182,20 +182,21 @@ describe('Worker: db_type.json の $IndexDef で索引の形を決める', () =>
     work_key: W, db_name: 'Flat', idx_key: 'Unit', idx_value: v, is_private: 0,
     data_json: JSON.stringify({ Unit: v, Name: `flat-${v}` }),
   });
+  const legacy = (rec, isPrivate = 0) => ({
+    work_key: W, db_name: 'Legacy', idx_key: 'Logic.LogicSeries', idx_value: rec.Logic.LogicSeries, is_private: isPrivate,
+    data_json: JSON.stringify(rec),
+  });
   const typed = makeEnv(
     [
       mob('74x', '181'), mob('74y', '181'),
       flat('a:b'), flat('a:b,c:d'),
-      // 旧形式（子 1 つの idx_key）で入れ替わった D1
-      { work_key: W, db_name: 'Legacy', idx_key: 'Logic.LogicSeries', idx_value: '74x', is_private: 0, data_json: '{}' },
+      // 旧形式（子 1 つの idx_key）で入れ替わった D1。非公開の行は is_private = 1
+      legacy({ Logic: { LogicSeries: '74x', Num: 1 }, Name: 'L1' }),
+      legacy({ Logic: { LogicSeries: '74x', Num: [2] }, Name: 'L2' }),
+      legacy({ Logic: { LogicSeries: '74x', Num: 3 }, Name: 'L3' }, 1),
     ],
     {
       [T]: { $IndexDef: { hashTag: 'Num', $type: '#Number' }, $IndexDef_PrimaryMobs: logicDef, $IndexDef_Legacy: logicDef, $IndexDef_Flat: { hashTag: 'Unit', $type: '#String' } },
-      'data/Works_UnauthedLogica/DataBases/db_Legacy.json': [
-        { Logic: { LogicSeries: '74x', Num: 1 }, Name: 'L1' },
-        { Logic: { LogicSeries: '74x', Num: [2] }, Name: 'L2' },
-        { Logic: { LogicSeries: '74x', Num: 3 }, Name: 'L3', isPrivate: true },
-      ],
     },
   );
   const tget = (db, path) => worker.fetch(new Request(`https://example.invalid/api/v1/UnauthedLogica/${db}/records/${path}`), typed, {});
@@ -211,7 +212,7 @@ describe('Worker: db_type.json の $IndexDef で索引の形を決める', () =>
     expect((await tget('PrimaryMobs', 'LogicSeries:74y?idxKey=Logic')).status).toBe(200);
     expect((await tget('PrimaryMobs', 'LogicSeries:74y')).status).toBe(200);
   });
-  it('D1 に複合行が無い（旧形式）ときは R2 の DB 本体から引く', async () => {
+  it('D1 に複合行が無い（旧形式）ときは D1 の公開行の本体から引く（非公開の行は返さない）', async () => {
     const res = await tget('Legacy', 'LogicSeries:74x,Num:2');
     expect(res.status).toBe(200);
     expect((await res.json()).Name).toBe('L2');
