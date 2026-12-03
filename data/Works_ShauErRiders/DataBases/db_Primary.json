@@ -529,7 +529,7 @@
       {
         "Formation": null,
         "BodyPart": ["#BodyPart_Ear"],
-        "Laterality": "#Lat_Both",
+        "Laterality": "#Lat_Right",
         "DesignElement": "#Element_Ear",
         "Attrs": [
           {
@@ -545,8 +545,35 @@
           },
           {
             "AttrLabel": "#DesignAttr_Overview",
-            "value_JP": "右耳が立ち、左耳が前へ垂れる",
-            "value_EN": "upright right ear and forward-drooping left ear"
+            "value_JP": "右耳が立つ",
+            "value_EN": "upright right ear"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Ear"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Ear",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Ear",
+            "vdict_EarShapeType": "#EarShapeType_Rabbit",
+            "about_JP": "長い耳",
+            "about_EN": "long ears"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "外側は桃色、内側は淡い肌色",
+            "value_EN": "pink outside, pale skin color inside"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "左耳が前へ垂れる",
+            "value_EN": "forward-drooping left ear"
           }
         ],
         "img_PNGName": null,
@@ -1277,13 +1304,24 @@
           },
           {
             "AttrLabel": "#DesignAttr_Overview",
-            "value_JP": "左目にかかる大きな前髪",
-            "value_EN": "large fringe covering the left eye"
-          },
-          {
-            "AttrLabel": "#DesignAttr_Overview",
             "value_JP": "頭頂の跳ねた毛",
             "value_EN": "upward curl on top"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Hair"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "左目にかかる大きな前髪",
+            "value_EN": "large fringe covering the left eye"
           }
         ],
         "img_PNGName": null,
@@ -1858,14 +1896,25 @@
             "value_EN": "long hair spreading down the chest and along both sides of the waist"
           },
           {
-            "AttrLabel": "#DesignAttr_Overview",
-            "value_JP": "左目にかかる大きな前髪",
-            "value_EN": "large fringe covering the left eye"
-          },
-          {
             "AttrLabel": "#DesignAttr_Material",
             "value_JP": "滑らかで柔らかい毛質",
             "value_EN": "smooth, soft hair"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Hair"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "左目にかかる大きな前髪",
+            "value_EN": "large fringe covering the left eye"
           }
         ],
         "img_PNGName": null,

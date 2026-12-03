@@ -7083,7 +7083,18 @@
             "AttrLabel": "#DesignAttr_Overview",
             "value_JP": "青みがかった藍色のショートヘア",
             "value_EN": "short blue indigo hair"
-          },
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Hair"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
           {
             "AttrLabel": "#DesignAttr_Overview",
             "value_JP": "左側の前髪に留めた四角いヘアピン(17の形)",
