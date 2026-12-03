@@ -248,6 +248,8 @@ Windows のワークツリーは `.gitattributes` の `* text=auto` ＋ `core.au
     正本に無い節（旧版の `## 「X」の性格` など）は消える。
     NumberTales-GeneratorsAI（トレッド）と Tarot-byFateLineDealer（錦野舞）は、写し自身の運用ルールが
     「最新版に無い節はこのファイルの文面を保つ」と定めているため、`## 「X」の性格` を `keep` に挙げている。
+    NumberTales-HTML_CSS の Copilot 自動ロード版 `.github/instructions/roleplay.instructions.md` は圧縮版ではなく
+    正本 `copilot-roleplay-prompt.md` の全文転記なので、`notify` ではなくこのモードで同じブロックへ揃える。
   - `sections` … 正本のキャラクター設定ブロック配下の節を、同じ見出しの写しの節へ上書きする。写しに無い節は
     正本の並びで差し込み、`drop` に挙げた節は消す。声カードの表など写し独自の節はそのまま残す
     （SeventyEight-HTML_CSS のように構成が独自の写し向け）。
