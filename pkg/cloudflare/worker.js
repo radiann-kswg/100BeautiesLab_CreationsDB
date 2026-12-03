@@ -446,7 +446,7 @@ export function parseCompositeIdxToken(token) {
  * @param {string} dbName
  * @param {Record<string,string>} conditions - 子キー → 値（文字列で比較）
  * @param {string|null} root - ルート名で絞るとき（`?idxKey=Card.Num` 形式）。null なら絞らない
- * @returns {Promise<object|null>}
+ * @returns {Promise<object|null|undefined>} 一致なしは null、候補の複合行が 1 つも無いときは undefined
  * @throws {ApiError} 409: 条件に一致するレコードが複数ある
  */
 async function getRecordByCompositeFromD1(env, workKey, dbName, conditions, root = null) {
@@ -454,6 +454,8 @@ async function getRecordByCompositeFromD1(env, workKey, dbName, conditions, root
     ? "SELECT idx_value, data_json FROM records WHERE work_key = ? AND db_name = ? AND idx_key = ? AND is_private = 0 AND instr(idx_value, ':') > 0"
     : "SELECT idx_value, data_json FROM records WHERE work_key = ? AND db_name = ? AND is_private = 0 AND instr(idx_value, ':') > 0";
   const rows = await d1Query(env, sql, root ? [workKey, dbName, root] : [workKey, dbName]);
+  // 候補の行が 1 つも無い（旧形式の D1 が残っている等）ときは、null と区別して undefined を返す
+  if (rows.length === 0) return undefined;
   const hits = rows.filter((row) => {
     const stored = parseCompositeIdxToken(row.idx_value);
     return stored && Object.entries(conditions).every(([k, v]) => stored[k] === v);
@@ -462,6 +464,80 @@ async function getRecordByCompositeFromD1(env, workKey, dbName, conditions, root
     throw new ApiError(409, "Ambiguous index: add more index keys (e.g. Suit:Major,SuitNum:16)");
   }
   return hits.length ? JSON.parse(hits[0].data_json) : null;
+}
+
+/**
+ * 作品別 db_type.json から、DB の主インデックスの形（`$IndexDef_<Db>` → `$IndexDef` の順）を読む。
+ *
+ * @description
+ *   migrate の `resolveIdxSpec()`（`scripts/migrate-common.mjs`）と同じ判定。ネスト型（`$type` が配列）は
+ *   `{ root, subKeys }`、フラット型は `{ root, subKeys: null }`。db_type.json を読めないときは null
+ *   （呼び出し側は形を決めつけずに引く）。
+ * @param {object} env
+ * @param {string} workKey
+ * @param {string} dbName - 'PrimaryMobs' 形式
+ * @returns {Promise<{ root: string, subKeys: string[]|null }|null>}
+ */
+async function getIdxSpecFromR2(env, workKey, dbName) {
+  const workDir = await resolveWorkDirWithOverride(env, workKey);
+  const type = await fetchJsonFromR2(env, `/data/${workDir}/DataBases/db_type.json`)
+    ?? await fetchJsonFromR2(env, `/data/${workDir}/db_type.json`);
+  if (!type || typeof type !== "object") return null;
+  const def = type[`$IndexDef_${dbName}`] ?? type.$IndexDef;
+  if (!def) return { root: "Num", subKeys: null };
+  if (!Array.isArray(def.$type)) return { root: typeof def.hashTag === "string" ? def.hashTag : "Num", subKeys: null };
+  const subKeys = def.$type
+    .filter((t) => t && typeof t.hashTag === "string" && !t.$slot)
+    .map((t) => t.hashTag);
+  return { root: def.hashTag ?? "Num", subKeys };
+}
+
+/**
+ * 複合インデックスの子の値を比較用の文字列にする（migrate の `idxScalar()` と同じ規則）。
+ * @param {unknown} v
+ * @returns {string|null}
+ */
+function idxScalarForMatch(v) {
+  if (v == null || v === "") return null;
+  if (Array.isArray(v)) return v.length === 1 ? idxScalarForMatch(v[0]) : null;
+  if (typeof v === "object") return "value" in v ? idxScalarForMatch(v.value) : null;
+  return String(v);
+}
+
+/**
+ * D1 に複合行が無いとき（旧形式の D1 が残っている間）に、R2 の DB 本体から複合インデックスで 1 件を探す。
+ *
+ * @description
+ *   `addon-ai-tag` の同期など、旧形式（子 1 つの `idx_key`）で D1 が入れ替わった状態でも、
+ *   ネスト型 DB の複合トークンで正しいレコードを返すための退避経路。`_Commons` を適用して非公開を除き、
+ *   D1 経路と同じく 1 件に決まるときだけ返す（複数一致は 409）。
+ * @param {object} env
+ * @param {string} workKey
+ * @param {string} dbName
+ * @param {string} root - ネスト型のルート名（`Logic` / `Card`）
+ * @param {Record<string,string>} conditions
+ * @returns {Promise<object|null>}
+ * @throws {ApiError} 409: 条件に一致するレコードが複数ある
+ */
+async function getRecordByCompositeFromR2(env, workKey, dbName, root, conditions) {
+  const workMeta = await getWorkMeta(env, workKey);
+  let records;
+  try {
+    ({ records } = await resolveAndFetchDbFromR2(env, workKey, dbName, workMeta));
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 404) return null;
+    throw err;
+  }
+  const raw = records.filter((rec) => {
+    const merged = applyCommons([rec], workMeta, dbName)[0];
+    if (!isPublicRecord(merged)) return false;
+    const obj = rec?.[root];
+    return Object.entries(conditions).every(([k, v]) => idxScalarForMatch(obj?.[k]) === v);
+  });
+  if (raw.length > 1) {
+    throw new ApiError(409, "Ambiguous index: add more index keys (e.g. Suit:Major,SuitNum:16)");
+  }
+  return raw[0] ?? null;
 }
 
 /**
@@ -1302,27 +1378,54 @@ async function handleRequest(request, env) {
             return errorResponse(400, "Invalid idxKey");
 
           const db = capitalize(dbNorm);
+          const explicitIdxKey = url.searchParams.get("idxKey");
           const dot = resolvedIdxKey.indexOf(".");
-          const composite = idxValue.includes(":") ? parseCompositeIdxToken(idxValue) : null;
+          // 主インデックスの形（ネスト型 / フラット型）は作品別 db_type.json の $IndexDef で決める
+          // （値に `:` を含むフラット型を複合トークンと取り違えないため）。読めないときは null。
+          const spec = await getIdxSpecFromR2(env, workKey, db);
           let rec = null;
           if (dot > 0 && !resolvedIdxKey.slice(dot + 1).includes(".")) {
             // `?idxKey=Card.Num` のようなネスト型の子 1 つの指定。値は子の値としてそのまま扱う（`:` を含んでも
             // 複合トークンとは解釈しない）。旧形式の D1（idx_key が `Card.Suit` のような子のパス）には完全一致で、
             // 新形式（idx_key がルート名、idx_value が複合トークン）には部分一致で当てる。
-            rec = await getRecordFromD1(env, workKey, db, idxValue, resolvedIdxKey)
-              ?? await getRecordByCompositeFromD1(
-                env, workKey, db, { [resolvedIdxKey.slice(dot + 1)]: idxValue }, resolvedIdxKey.slice(0, dot)
-              );
-          } else if (composite) {
-            // 複合インデックス（`Suit:Major,SuitNum:16`）: 指定した子がすべて一致する候補を DB 全体で数え、
-            // 1 件に決まるときだけ返す（子の一部が空のレコードの完全一致を優先しない）。
-            // 0 件なら、`:` を含むフラット型の文字列インデックスとして完全一致で引き直す。
-            rec = await getRecordByCompositeFromD1(env, workKey, db, composite)
-              ?? await getRecordFromD1(env, workKey, db, idxValue, resolvedIdxKey);
-          } else {
+            const root = resolvedIdxKey.slice(0, dot);
+            const conditions = { [resolvedIdxKey.slice(dot + 1)]: idxValue };
             rec = await getRecordFromD1(env, workKey, db, idxValue, resolvedIdxKey);
-            // `:` を含むのに複合トークンとして読めず、完全一致もしない値は形式の誤り
-            if (!rec && idxValue.includes(":")) return errorResponse(400, "Invalid index token");
+            if (!rec) {
+              const hit = await getRecordByCompositeFromD1(env, workKey, db, conditions, root);
+              rec = hit === undefined && spec?.subKeys && spec.root === root
+                ? await getRecordByCompositeFromR2(env, workKey, db, root, conditions)
+                : hit ?? null;
+            }
+          } else if (spec && !spec.subKeys) {
+            // フラット型: 値は `:` を含んでも 1 つの文字列として完全一致で引く
+            rec = await getRecordFromD1(env, workKey, db, idxValue, resolvedIdxKey);
+          } else if (spec?.subKeys && explicitIdxKey && explicitIdxKey !== spec.root) {
+            // ネスト型の DB でルート以外の idxKey を明示したときは、その idx_key の完全一致だけで引く
+            // （`?idxKey=Other` を無視して主インデックスで当てない）
+            rec = await getRecordFromD1(env, workKey, db, idxValue, resolvedIdxKey);
+          } else {
+            // ネスト型（または形が分からない DB）の複合インデックス（`Suit:Major,SuitNum:16`）:
+            // 指定した子がすべて一致する候補を数え、1 件に決まるときだけ返す（子の一部が空のレコードの
+            // 完全一致を優先しない）。idxKey を明示したときはそのルートの行だけを候補にする。
+            const composite = idxValue.includes(":") ? parseCompositeIdxToken(idxValue) : null;
+            if (composite) {
+              const root = spec?.subKeys ? spec.root : explicitIdxKey;
+              const hit = await getRecordByCompositeFromD1(env, workKey, db, composite, root);
+              if (hit === undefined && spec?.subKeys) {
+                // D1 に複合行が無い（旧形式の同期で入れ替わった）ときは R2 の DB 本体から探す
+                rec = await getRecordByCompositeFromR2(env, workKey, db, spec.root, composite);
+              } else if (hit) {
+                rec = hit;
+              } else if (!spec) {
+                // 形が分からない DB では、`:` を含むフラット型の文字列インデックスとして完全一致で引き直す
+                rec = await getRecordFromD1(env, workKey, db, idxValue, resolvedIdxKey);
+              }
+            } else {
+              rec = await getRecordFromD1(env, workKey, db, idxValue, resolvedIdxKey);
+              // `:` を含むのに複合トークンとして読めず、完全一致もしない値は形式の誤り
+              if (!rec && idxValue.includes(":")) return errorResponse(400, "Invalid index token");
+            }
           }
           if (!rec) return errorResponse(404, "Record not found");
 

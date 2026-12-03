@@ -89,7 +89,7 @@ describe('実データ: ネスト型 DB の idx_value は一意', () => {
 });
 
 /** records テーブルだけを持つ偽の D1（SQL は Worker が投げる形だけを解釈する） */
-function makeEnv(rows) {
+function makeEnv(rows, r2 = {}) {
   const run = (sql, args) => {
     if (sql.startsWith('SELECT is_hidden')) return [{ is_hidden: 0 }];
     if (!sql.includes('FROM records')) return [];
@@ -102,7 +102,10 @@ function makeEnv(rows) {
   };
   return {
     DB: { prepare: (sql) => ({ bind: (...args) => ({ first: async () => run(sql, args)[0] ?? null, all: async () => ({ results: run(sql, args) }) }) }) },
-    BUCKET: { head: async () => null, get: async () => null },
+    BUCKET: {
+      head: async (key) => (key in r2 ? {} : null),
+      get: async (key) => (key in r2 ? { json: async () => structuredClone(r2[key]) } : null),
+    },
   };
 }
 
@@ -170,5 +173,50 @@ describe('Worker: 複合インデックスで単件取得', () => {
     const res = await get('a%3Ab%3Ac?idxKey=Unit');
     expect(res.status).toBe(200);
     expect((await res.json()).Name).toBe('flat');
+  });
+});
+
+describe('Worker: db_type.json の $IndexDef で索引の形を決める', () => {
+  const T = 'data/Works_UnauthedLogica/DataBases/db_type.json';
+  const flat = (v) => ({
+    work_key: W, db_name: 'Flat', idx_key: 'Unit', idx_value: v, is_private: 0,
+    data_json: JSON.stringify({ Unit: v, Name: `flat-${v}` }),
+  });
+  const typed = makeEnv(
+    [
+      mob('74x', '181'), mob('74y', '181'),
+      flat('a:b'), flat('a:b,c:d'),
+      // 旧形式（子 1 つの idx_key）で入れ替わった D1
+      { work_key: W, db_name: 'Legacy', idx_key: 'Logic.LogicSeries', idx_value: '74x', is_private: 0, data_json: '{}' },
+    ],
+    {
+      [T]: { $IndexDef: { hashTag: 'Num', $type: '#Number' }, $IndexDef_PrimaryMobs: logicDef, $IndexDef_Legacy: logicDef, $IndexDef_Flat: { hashTag: 'Unit', $type: '#String' } },
+      'data/Works_UnauthedLogica/DataBases/db_Legacy.json': [
+        { Logic: { LogicSeries: '74x', Num: 1 }, Name: 'L1' },
+        { Logic: { LogicSeries: '74x', Num: [2] }, Name: 'L2' },
+        { Logic: { LogicSeries: '74x', Num: 3 }, Name: 'L3', isPrivate: true },
+      ],
+    },
+  );
+  const tget = (db, path) => worker.fetch(new Request(`https://example.invalid/api/v1/UnauthedLogica/${db}/records/${path}`), typed, {});
+
+  it('フラット型は `:` を含む値も完全一致だけで引く（部分一致・409 にしない）', async () => {
+    const res = await tget('Flat', 'a%3Ab?idxKey=Unit');
+    expect(res.status).toBe(200);
+    expect((await res.json()).Name).toBe('flat-a:b');
+    expect((await tget('Flat', 'c%3Ad?idxKey=Unit')).status).toBe(404);
+  });
+  it('ネスト型でルート以外の idxKey を明示したら主インデックスで当てない', async () => {
+    expect((await tget('PrimaryMobs', 'LogicSeries:74y?idxKey=Other')).status).toBe(404);
+    expect((await tget('PrimaryMobs', 'LogicSeries:74y?idxKey=Logic')).status).toBe(200);
+    expect((await tget('PrimaryMobs', 'LogicSeries:74y')).status).toBe(200);
+  });
+  it('D1 に複合行が無い（旧形式）ときは R2 の DB 本体から引く', async () => {
+    const res = await tget('Legacy', 'LogicSeries:74x,Num:2');
+    expect(res.status).toBe(200);
+    expect((await res.json()).Name).toBe('L2');
+    expect((await tget('Legacy', 'LogicSeries:74x')).status).toBe(409);
+    expect((await tget('Legacy', 'LogicSeries:74x,Num:3')).status).toBe(404);
+    expect((await (await tget('Legacy', '1?idxKey=Logic.Num')).json()).Name).toBe('L1');
   });
 });
