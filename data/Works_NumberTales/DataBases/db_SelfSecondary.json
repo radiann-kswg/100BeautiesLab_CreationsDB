@@ -4364,14 +4364,14 @@
         "Branches": [
           { "Laterality": "#Lat_Lower", "TailCount": 3, "ClusterCount": 3 },
           { "Laterality": null, "TailCount": 2, "ClusterCount": 2 },
-          { "Laterality": "#Lat_Upper", "TailCount": 1, "ClusterCount": 2 }
+          { "Laterality": "#Lat_Upper", "TailCount": 2, "ClusterCount": 1 }
         ],
         "LayoutDirection": {
           "LayoutFrom": "#Lat_Lower",
           "LayoutTo": "#Lat_Upper"
         },
-        "Note_JP": "下から上に向かって、3本が3束(アクセントカラーあり)+2本が2束(アクセントカラーあり)+1本が2束(アクセントカラーなし)",
-        "Note_EN": "From bottom to top: 3 tails x 3 clusters (with accent color) + 2 tails x 2 clusters (with accent color) + 1 tail x 2 clusters (without accent color)"
+        "Note_JP": "下から上に向かって、3本が3束(アクセントカラーあり)+2本が2束(アクセントカラーあり)+2本が1束(アクセントカラーなし)",
+        "Note_EN": "From bottom to top: 3 tails x 3 clusters (with accent color) + 2 tails x 2 clusters (with accent color) + 2 tails x 1 cluster (without accent color)"
       }
     ],
     "ConceptAge": 16,
@@ -4512,7 +4512,7 @@
         ],
         "silhouette_features": [
           "branching fox 7 tails",
-          "exactly 7 tails total: from Lower to Upper — Lower: 3 tails in 3 clusters, 2 tails in 2 clusters, Upper: 1 tail in 2 clusters, no more no less",
+          "exactly 7 tails total: from Lower to Upper — Lower: 3 tails in 3 clusters, 2 tails in 2 clusters, Upper: 2 tails in 1 cluster, no more no less",
           "average stature (about 153cm)",
           "blue and yellow eyes",
           "light orange hair"
@@ -4598,7 +4598,7 @@
       },
       "alt_modes": null,
       "_meta": {
-        "structuralSourceHash": "sha256:2fe9ee6b04aec25d2627cda6055c0e1e3bd23cd4ffe15d28c9a83a6389698644",
+        "structuralSourceHash": "sha256:aff7d8005f7559918e5af835fa6cfdad45430d13cd68de5f25809b2c673dbcef",
         "structuralEntries": {
           "common.identity_tags": [
             "blue and yellow eyes",
@@ -4607,7 +4607,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 7 tails",
-            "exactly 7 tails total: from Lower to Upper — Lower: 3 tails in 3 clusters, 2 tails in 2 clusters, Upper: 1 tail in 2 clusters, no more no less",
+            "exactly 7 tails total: from Lower to Upper — Lower: 3 tails in 3 clusters, 2 tails in 2 clusters, Upper: 2 tails in 1 cluster, no more no less",
             "average stature (about 153cm)",
             "blue and yellow eyes",
             "light orange hair"
