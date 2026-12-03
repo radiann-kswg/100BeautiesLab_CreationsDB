@@ -63,12 +63,14 @@ import '../lib/section-renders/specStats.js';
 import '../lib/section-renders/arcanumSpec.js';
 import '../lib/section-renders/relation.js';
 import '../lib/section-renders/dblink.js';
-import '../lib/section-renders/dbcrosslinkpath.js';
+// 下の 2 本は本 PR で公開 API が増えた（resolveDBCrossLinkPathAll / AI 生成バッジの helper）。
+// characters.html の asset-version と同じ値をクエリに付け、古いモジュールのキャッシュと組み合わさらないようにする。
+import '../lib/section-renders/dbcrosslinkpath.js?v=2026.12.03.3';
 import '../lib/section-renders/calling.js';
 import '../lib/section-renders/storyEra.js';
 import '../lib/section-renders/day.js';
 import '../lib/section-renders/tailsUnit.js';
-import '../lib/section-renders/vrmViewer.js';
+import '../lib/section-renders/vrmViewer.js?v=2026.12.03.3';
 
 // Characters page: fetch from /api/v1 and render list/detail
 
@@ -246,6 +248,11 @@ export function __resolveImagesRootOverrideForTest(workId) {
 /** 画像別クレジット（`Images_Credits`）とギャラリーのキャプションのテスト用フック */
 export function __formatImageCreditForTest(record, fieldName, rawValue, lang) {
 	return formatImageCredit(record, fieldName, rawValue, lang);
+}
+
+/** work / global の宣言を合流させた AI 生成物判定（VRMs の「AI生成」表示と同じ経路）のテスト用フック */
+export function __isAIGeneratedAssetForTest(record, container, fieldName, rawValue, workTypeDef, globalTypeDef = {}) {
+	return isAIGeneratedAssetWithTypeDefs(record, container, fieldName, rawValue, workTypeDef, globalTypeDef);
 }
 
 export async function __buildImageGalleryForTest(workId, record, imageFields, dbName = 'Primary', layer = '') {
@@ -916,7 +923,9 @@ function isAIGeneratedAssetValue(record, container, fieldName, rawValue, fieldDe
 
 /**
  * typedef($DefType) からトップレベルのアセットコンテナ（`Images` / `VRMs`）の子要素宣言を取り出す
- * - work を優先し、無ければ global を見る
+ * - work と global の両方を見て、work → global の順に連結して返す（同じフィールドが両方にあれば両方入る）。
+ *   `isAIGeneration` はどちらか一方の宣言にあれば有効なので、片方だけを採ると宣言を落とす
+ *   （`pkg/ai-image-policy.mjs` の `isAIGeneratedAsset` と同じ合流方法）。
  * @param {'Images'|'VRMs'} container
  * @param {Object|Array} workTypeDef
  * @param {Object|Array} [globalTypeDef]
@@ -931,11 +940,38 @@ function getAssetContainerFieldDefs(container, workTypeDef, globalTypeDef = {}) 
 		if (Array.isArray(def?.global)) return def.global;
 		return null;
 	};
+	const merged = [];
 	for (const def of [workTypeDef, globalTypeDef]) {
 		const entry = pickDefArray(def)?.find((item) => item?.hashTag === container && Array.isArray(item.$type));
-		if (entry) return entry.$type.filter((child) => child && typeof child === 'object');
+		if (entry) merged.push(...entry.$type.filter((child) => child && typeof child === 'object'));
 	}
-	return [];
+	return merged;
+}
+
+/**
+ * 同じフィールド名の宣言が複数（work と global）あるとき、AI 生成物の判定に使う 1 つの宣言へまとめる
+ * - どれか 1 つでも `isAIGeneration: true` なら `{ isAIGeneration: true }` を返す
+ * - それ以外は最初の宣言（work 優先）を返し、宣言が無ければ null
+ * @param {Array<Object>} fieldDefs - getAssetContainerFieldDefs() の戻り値
+ * @param {string} fieldName
+ * @returns {Object|null}
+ */
+function pickAssetFieldDecl(fieldDefs, fieldName) {
+	const declared = (Array.isArray(fieldDefs) ? fieldDefs : []).filter((def) => def?.hashTag === fieldName);
+	if (!declared.length) return null;
+	return declared.find((def) => def.isAIGeneration === true) || declared[0];
+}
+
+/**
+ * work / global の typedef を合流させて、アセット（`Images` / `VRMs`）の 1 ファイルが AI 生成物かを判定する
+ * - 宣言の合流は getAssetContainerFieldDefs() + pickAssetFieldDecl()、判定は isAIGeneratedAssetValue()
+ * @param {Object} record @param {'Images'|'VRMs'} container @param {string} fieldName @param {*} rawValue
+ * @param {Object|Array} workTypeDef @param {Object|Array} [globalTypeDef]
+ * @returns {boolean}
+ */
+function isAIGeneratedAssetWithTypeDefs(record, container, fieldName, rawValue, workTypeDef, globalTypeDef = {}) {
+	const fieldDefs = getAssetContainerFieldDefs(container, workTypeDef, globalTypeDef);
+	return isAIGeneratedAssetValue(record, container, fieldName, rawValue, pickAssetFieldDecl(fieldDefs, fieldName));
 }
 
 /**
@@ -2300,6 +2336,8 @@ function buildIndexChipItems(rec, indexDef, metaForLookup = null, globalDefType 
 function extractImageFields(workTypeDef, globalTypeDef = {}) {
 	const imageFields = [];
 	const processedFields = new Set(); // Avoid duplicates
+	// Images コンテナの子要素は hashTag → fieldSpec を覚えておき、重複宣言の isAIGeneration を合流させる
+	const imageContainerSpecs = new Map();
 
 	console.log('🖼️ Enhanced image field extraction:', { workTypeDef, globalTypeDef });
 
@@ -2356,6 +2394,11 @@ function extractImageFields(workTypeDef, globalTypeDef = {}) {
 			if (item.hashTag === 'Images' && Array.isArray(item.$type)) {
 				console.log(`🎯 Found ${item.hashTag} container (${source}):`, item.$type);
 				for (const child of item.$type) {
+					// 同じフィールドが global と work の両方で宣言されているとき、表示仕様は先に見た方を使うが、
+					// isAIGeneration はどちらかにあれば有効にする（宣言の合流は pkg/ai-image-policy.mjs と同じ）
+					if (child?.hashTag && child.isAIGeneration === true && imageContainerSpecs.has(child.hashTag)) {
+						imageContainerSpecs.get(child.hashTag).isAIGeneration = true;
+					}
 					if (child.hashTag && !processedFields.has(child.hashTag)) {
 						const { category, priority } = getImageCategory(child.hashTag, child.$type);
 						const jpLabel = child.hashTag_JP || child.hashtag_JP || '';
@@ -2380,6 +2423,7 @@ function extractImageFields(workTypeDef, globalTypeDef = {}) {
 						};
 						imageFields.push(fieldSpec);
 						processedFields.add(child.hashTag);
+						imageContainerSpecs.set(child.hashTag, fieldSpec);
 						console.log(`✅ Added image field (${source}):`, fieldSpec);
 					}
 				}
@@ -4650,7 +4694,7 @@ async function resolveImageValueToEntries(workId, dbName, field, val, layer = ''
 	const resolver = globalThis.DBCrossLinkPathResolver;
 	if (resolver?.isDBCrossLinkPathWrapper?.(val)) {
 		let targetAIGenerated = false;
-		const urls = await resolver.resolveDBCrossLinkPathAll(val, {
+		const resolveOptions = {
 			currentWorkId: workId,
 			currentDbName: dbName,
 			currentFieldName: field?.field,
@@ -4661,7 +4705,11 @@ async function resolveImageValueToEntries(workId, dbName, field, val, layer = ''
 				if (fieldMeta?.isAIGeneration === true) targetAIGenerated = true;
 				return buildImagePath(resolveWorkDirName(targetWorkId), targetDB, fieldMeta, isoPath, targetLayer, resolveImagesRootOverride(targetWorkId));
 			}
-		});
+		};
+		// 旧版の resolver（`_IsoPath` 配列に未対応）がキャッシュから読まれた場合も、1 件の解決で表示を続ける
+		const urls = typeof resolver.resolveDBCrossLinkPathAll === 'function'
+			? await resolver.resolveDBCrossLinkPathAll(val, resolveOptions)
+			: [await resolver.resolveDBCrossLinkPath?.(val, resolveOptions)];
 		return Array.isArray(urls) ? urls.filter(Boolean).map((url) => ({ url, targetAIGenerated })) : [];
 	}
 	if (typeof val === 'string') {
@@ -7721,12 +7769,9 @@ export async function renderDetail(workId, rec) {
 
 		// 3Dアバター（VRMs）の AI 生成物判定。vrmViewer.js はフィールド名と元の値だけを渡し、
 		// 宣言（`VRMs.<field>.isAIGeneration`）とレコードの `VRMs_AIGeneration` の照合はここで行う。
-		const vrmFieldDefs = getAssetContainerFieldDefs('VRMs', workTypeDef, globalTypeDef);
-		// 宣言の無いフィールドは、`VRMs_AIGeneration` に値があっても AI 生成物として扱わない
-		const isAIGeneratedVrmAsset = (fieldName, rawValue) => {
-			const fieldDecl = vrmFieldDefs.find((def) => def.hashTag === fieldName) || null;
-			return isAIGeneratedAssetValue(rec, 'VRMs', fieldName, rawValue, fieldDecl);
-		};
+		// work と global の宣言は合流させる。宣言の無いフィールドは、`VRMs_AIGeneration` に値があっても AI 生成物として扱わない
+		const isAIGeneratedVrmAsset = (fieldName, rawValue) =>
+			isAIGeneratedAssetWithTypeDefs(rec, 'VRMs', fieldName, rawValue, workTypeDef, globalTypeDef);
 
 		/**
 		 * AppearanceDetail.img_PNGName 専用のURL構築ヘルパー。

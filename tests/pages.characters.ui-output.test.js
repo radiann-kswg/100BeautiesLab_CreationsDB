@@ -1708,14 +1708,14 @@ describe('pages/characters.js UI output', () => {
 	 * AI 生成物の「AI生成」表示（isAIGeneration / Images_AIGeneration）。
 	 * ファイル単位の印はレコードに書いた生の値と完全一致で照合し、印の無い画像にはバッジを付けない。
 	 */
-	function setNumberTalesPrimaryDetailState(workTypeDefOverride = numberTalesWorkTypeDef) {
+	function setNumberTalesPrimaryDetailState(workTypeDefOverride = numberTalesWorkTypeDef, globalTypeDefOverride = globalTypeDef) {
 		charactersModule.__setCharactersTestState({
 			globalDefType,
 			charState: {
 				db: 'Primary',
 				workId: '#Works_NumberTales',
 				workTypeDef: workTypeDefOverride,
-				globalTypeDef,
+				globalTypeDef: globalTypeDefOverride,
 				workMeta: numberTalesWorkMeta,
 				imageFields: []
 			}
@@ -1784,6 +1784,44 @@ describe('pages/characters.js UI output', () => {
 		expect(corefolderItems.length).toBeGreaterThan(0);
 		expect(corefolderItems.every((item) => item.classList.contains('image-item--ai-generated'))).toBe(true);
 		expect(items.filter((item) => item.classList.contains('image-item--ai-generated'))).toHaveLength(corefolderItems.length);
+	});
+
+	it('keeps a work-side isAIGeneration when the same image field is also declared in the global typedef', async () => {
+		// global が先に同じフィールドを（印なしで）宣言しても、work 側の isAIGeneration を落とさない（pkg と同じ合流）
+		const globalWithImages = structuredClone(globalTypeDef);
+		globalWithImages.$DefType.push({ hashTag: 'Images', $type: [{ hashTag: 'corefolder_PNGPath', $type: '#PNGFilePath[]' }] });
+		const workTypeDefWithFlag = structuredClone(numberTalesWorkTypeDef);
+		const imagesEntry = workTypeDefWithFlag.$DefType.find((entry) => entry?.hashTag === 'Images');
+		imagesEntry.$type.find((child) => child?.hashTag === 'corefolder_PNGPath').isAIGeneration = true;
+
+		setNumberTalesPrimaryDetailState(workTypeDefWithFlag, globalWithImages);
+		await charactersModule.renderDetail('#Works_NumberTales', fourthNumberTalesPrimaryRecord);
+
+		const items = [...document.querySelectorAll('.image-grid .image-item')];
+		const corefolderItems = items.filter((item) => item.querySelector('img')?.getAttribute('src')?.includes('emstk_corefolderNTS-4-'));
+		expect(corefolderItems.length).toBeGreaterThan(0);
+		expect(corefolderItems.every((item) => item.classList.contains('image-item--ai-generated'))).toBe(true);
+		expect(items.filter((item) => item.classList.contains('image-item--ai-generated'))).toHaveLength(corefolderItems.length);
+	});
+
+	it('merges work and global VRMs declarations when judging AI-generated 3D avatars', () => {
+		const vrms = (...children) => ({ $DefType: [{ hashTag: 'VRMs', $type: children }] });
+		const record = { VRMs_AIGeneration: { extra_VRMPath: ['16/vrm_extra16'] } };
+		const workDef = vrms({ hashTag: 'corefolder_VRMPath', $type: '#VRMFilePath[]' });
+		const globalDef = vrms(
+			{ hashTag: 'corefolder_VRMPath', $type: '#VRMFilePath[]', isAIGeneration: true },
+			{ hashTag: 'extra_VRMPath', $type: '#VRMFilePath[]' }
+		);
+		const judge = charactersModule.__isAIGeneratedAssetForTest;
+
+		// work に VRMs があっても、global 側のフィールド宣言（isAIGeneration）を無視しない
+		expect(judge({}, 'VRMs', 'corefolder_VRMPath', '16/vrm_corefolder16', workDef, globalDef)).toBe(true);
+		// global だけで宣言したフィールドも、ファイル単位の印で判定する
+		expect(judge(record, 'VRMs', 'extra_VRMPath', '16/vrm_extra16', workDef, globalDef)).toBe(true);
+		expect(judge(record, 'VRMs', 'extra_VRMPath', '16/vrm_other16', workDef, globalDef)).toBe(false);
+		// どちらにも宣言が無ければ、印があっても AI 生成物として扱わない
+		expect(judge(record, 'VRMs', 'extra_VRMPath', '16/vrm_extra16', workDef, {})).toBe(false);
+		expect(judge({}, 'VRMs', 'corefolder_VRMPath', '16/vrm_corefolder16', workDef, {})).toBe(false);
 	});
 
 	it('marks a _DBCrossLinkPath image when the referenced field is declared with isAIGeneration: true', async () => {
