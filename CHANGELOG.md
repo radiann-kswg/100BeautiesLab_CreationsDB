@@ -1,5 +1,11 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### アンオースドロジカのモブ種族 DB の AI オプトアウトを外す（2026-12-03）
+
+- `data/Works_UnauthedLogica/DataBases/db_meta.json` の `#DB_PrimaryMobs.AI_Optout` を `true` から `false` に変えた。理由: 作者（サークル主）の判断で、7274オートマトン（例: 7274IS181:アリス）のメカデザインラフを GeneratorsAI の OpenAI / Gemini パイプラインで生成できるようにするため。`#DB_Primary`（人形兵ゼロイドほか）は `true` のまま。
+- 権利軸の JSON なので develop を正典とし、`addon-ai-tag` へは通常の一方向マージで取り込む。CreationsAI の `ai_training.allowed` は、取り込みと再ビルドの後にレコード単位の判定（`isPrivate`・Progress の `AI_Unready` など）を経て決まる。
+- 下流への波及: データのみ（フレームワークの変更なし）。
+
 ### NumberTales-HTML_CSS の Copilot 自動ロード版も同期の対象にする（2026-12-03）
 
 - `tools/roleplay-consumers.json` の NumberTales-HTML_CSS `.github/instructions/roleplay.instructions.md` を `notify` から `character-block`（正本 `nts-00`）へ変えた。理由: このファイルは圧縮版ではなく `copilot-roleplay-prompt.md` の全文転記で、同リポジトリの正本の冒頭注記と AGENTS.md §2.7 は「正本を更新したら自動ロード版も同期する」と定めている。`notify` のままだと同期 PR が正本だけを更新し、Copilot の読み込み経路によって設定が食い違っていた（NumberTales-HTML_CSS PR #8 の Codex レビュー指摘）。キャラクター設定ブロックの外（frontmatter・注記・命令文・末尾の節）は従来どおり書き換えない。
