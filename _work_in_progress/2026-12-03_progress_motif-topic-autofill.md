@@ -1,6 +1,6 @@
 # 2026-12-03 ナンバーテールズ「数秘についての語り」の Topic 自動投入
 
-- 作業場所: `sub3`（`develop`。起点 `3e1ed14`）。**未コミット**（コミット・push は User）。
+- 作業場所: `sub3`（`develop`。起点 `3e1ed14`）。ブランチ `claude/number-topic` のコミット `1421285` として PR #100 に出した（2026-12-03）。
 - 依頼: User（2026-12-03）「`MotifTopic` の入力がまだだった。今の情報からわかる範囲でキャラクター DB に埋めて」。
   Cowork の NumberTales-GeneratorsAI プロジェクトから実施した。
 - 関連タスク: 残タスク台帳の **T-25**（Issue #13 のモチーフ解説フィールド）。
@@ -119,7 +119,8 @@
 ## 未完了タスク
 
 - [ ] 解説本文（`value_JP` / `value_EN` / `about_JP` / `about_EN`）の入力（**User**）。入力するとキャラシートとロールプレイプロンプトに自動で載る。
-- [ ] `sub3` で `npm test` を流してからコミット・push（**User**）。そのあと `addon-ai-tag` へ通常のマージ。
+- [x] コミット・push（`1421285`、PR #100）。CI 上の `npm test` 1564 件・`data:order:check`・`roleplay:check` 通過を確認（2026-12-03）。
+- [ ] PR #100 のマージ後、`addon-ai-tag` へ通常のマージ（**User**）。
 - [ ] キャラシートの実機目視（本文を入れたあと）。
 - [ ] 英語ページでは `TopicValue` がそのまま出るため、ヘブライ数字の字義（日本語）が英語ページにも出る（`TopicValue` に言語別の欄が無い）。気になるなら扱いを User が判断。
 - [ ] `LifePath` / `Soul` を使うかどうか（**User**）。
