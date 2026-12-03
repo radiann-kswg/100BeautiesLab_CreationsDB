@@ -22,6 +22,8 @@
 | 1d60d0be | データ | 種族辞書 2 件を User の回答に合わせて直す |
 | 188b0996 | データ | 種族辞書 3 件に小型化・軽量化の形態（コアフォルダ形態 / コアモード形態）を足す |
 | 540feb29 | データ | オートマトン 2 件の形態を「直径35cm程度のコアモード形態」で統一する |
+| e537ac55 | フレームワーク | AI 生成物の指定（`isAIGeneration` / `Images_AIGeneration` / `VRMs_AIGeneration`）と「AI生成」表示 |
+| 6f176c57 | データ | ナンバーテールズの typedef に `VRMs_AIGeneration` を宣言 |
 
 ### `#DB_PrimaryHuman` への分割
 
@@ -39,16 +41,25 @@
 - 「カスタムオートマトン＝汎用オートマトンの後継改良存在」の読みは User 確認済み。User の指示で「ヒューマノイド開発の法規制により、業務用代替として製造されている」を足した。
 - User の依頼（2026-12-03 20:15）で、ポータブルヒューマノイドに「体高35〜60cm程度の小型化もしくは軽量化のための形態があり、「ナンバーテールズ」には基底部(コア)を保護するための緩衝材を応用した「コアフォルダ形態」が存在する」を足した。オートマトン 2 件には同じ趣旨をアンオースドロジカでの呼び名「コアモード形態」で足した（ゼロイドのコアモード形態は UAL `db_Primary` の InStory で確認）。緩衝材の記述はナンバーテールズに限った。User の指示（同日 20:19）で、オートマトン 2 件は「小型化もしくは軽量化のための形態として、直径35cm程度のコアモード形態が存在する。」に統一した（35〜60cm の幅はポータブルヒューマノイドだけ）。
 
+### AI 生成物の指定（`isAIGeneration`）
+
+- User の選択（2026-12-03）「フィールド＋ファイル単位」で実装した。フィールド定義の `isAIGeneration: true` はそのフィールドのファイルすべて、レコードの `Images_AIGeneration` / `VRMs_AIGeneration` はファイル単位（`Images_AIOptout` と同じ形）。指定の無いファイルは AI 生成物として扱わない。`AI_Optout` とは別の軸。
+- 表示: ギャラリー（「さらに表示」分を含む）・ポスター・3D アバターに「AI生成」バッジ、拡大表示と代替テキストに「（AI生成）」。一覧のサムネイルと部位図は対象外。
+- CSS は `.cache/sass/build.sh`（dart-sass 1.108.2 + autoprefixer）で生成し、Live Sass Compiler の出力と同じ形になることを HEAD の css / map で確かめてから使った。
+- 既存のファイルには指定を入れていない（どれが AI 生成物かは User に確認する）。
+
 ## 検証
 
-- `npm test`: 88 ファイル・1584 件すべて成功。
+- `npm test`: 88 ファイル・1598 件すべて成功（e537ac55 時点）。
+- `npm run agents:check`: 生成物は正典と一致。
 - `npm run data:order:check`: 整列が必要なレコード 0 件。
 
 ## 未完了・User 判断待ち
 
 - `#DB_PrimaryHuman` の `DB_Summary` / `DB_Summary_EN` の入力と、ラベル「一次創作(人間)」の確認（User）。
-- 種族辞書 3 件の直した文面の最終確認（User）。
-- `isAIGeneration`（画像・VRM フィールドの宣言とレコードの `Images_AIGeneration` / `VRMs_AIGeneration`、サイトの「AI生成」表示）を同じ PR へ積む。
+- 種族辞書 3 件の文面の最終確認（User。形態の説明は 188b0996・540feb29 で反映済み）。
+- どの既存画像・VRM が AI 生成物か（User）。決まったらレコードへ `Images_AIGeneration` / `VRMs_AIGeneration` を入れる。
+- `main` 環境での表示確認（任意）。
 - マージ後: R2 / D1 の再同期、`addon-ai-tag` への取り込み、CreationsAI の再ビルド。
 - CreationsAI の追従: `scripts/build-dataset.js` の `resolveDbCrossLinkPath` を `parseDbCrossLinkPath` へ寄せる、`IMAGE_FIELDS` に `conceptWip` と `comics` を足す、AI 生成物を参照画像から外す。
 - GeneratorsAI: UnauthedLogica のレコードを読む変更を draft PR にし、dry-run を見せて承認後にアリスを生成する。
