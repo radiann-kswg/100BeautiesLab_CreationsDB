@@ -17,7 +17,8 @@
 | fb8ff674 | データ | `#DB_PrimaryMobs.AI_Optout` を `false` に（`#DB_Primary` は `true` のまま） |
 | dd457654 | フレームワーク | `_DBCrossLinkPath` の `_IsoPath` 配列と `_Work` だけの DB 指定を読む（client / SW / pkg の 3 か所） |
 | 6a9df834 | merge | User のデータ追加 9be8d120 |
-| （本コミット） | データ | 人間のキャラクターを `#DB_PrimaryHuman` へ分ける |
+| 1354b1d2 | データ | 人間のキャラクターを `#DB_PrimaryHuman` へ分ける |
+| （本コミット） | データ | 種族辞書 `ref_Race.json` に「ポータブルヒューマノイド」「汎用オートマトン」「カスタムオートマトン」を足す |
 
 ### `#DB_PrimaryHuman` への分割
 
@@ -27,6 +28,12 @@
 - 他作品からの参照: 豹変系女子 `db_Primary.json`（零零・六花雙葉）と `db_SemiPrimary.json`（零百）、スターダストVSカレイドスコープ `db_PrimaryKaleidoscope.json`（六花雙葉）の `_DB` を `PrimaryHuman` へ。
 - テスト: `tests/enrich.dblink.jump.merge.test.js`（零零のテストを PrimaryHuman へ、実データの `_Jump` 残り検査を Primary / PrimaryHuman の両方へ）、`tests/enrich.index-alias-dict.test.js`（`notModel` の辞書補完を PrimaryHuman のテストへ分けた）、`tests/data.shape.test.js`（`Belonging` の検査対象へ追加）。
 
+### 種族辞書（`data/References/ref_Race.json`）への追加
+
+- User の依頼（2026-12-03）で 3 件を末尾に足した。説明文は User の 7274 オートマトンの説明投稿と、既存の記述（`#Works_UnauthedLogica` の `Works_Summary_JP`、`#DB_PrimaryMobs` / `#DB_Primary` の `DB_Summary`、`ai_content_policy.json` の ※4'、`ref_Faction.json` の百花繚乱研究所、`dict_RaceType.json` の `basis`）だけから組んだ。英訳は早見表の対訳（ANOTHER-REGIONs / AttackerZeroids / HundredBeauties Laboratory / Logicheskiy Romantika Industry 等）に合わせた。
+- 「ポータブルヒューマノイド」と「カスタムオートマトン」の両方に、互いが『異空岐路存在(アナザーレギオン)』（パラレル存在）の関係にあることを書いた（User 指定）。
+- 7274 オートマトンの形態・ピン I/O・ロジック番号・武装化は、汎用オートマトン全体ではなく 7274 オートマトンの特徴として書いた。汎用オートマトン全体に当てはまるかは User 確認待ち。
+
 ## 検証
 
 - `npm test`: 88 ファイル・1584 件すべて成功。
@@ -35,6 +42,7 @@
 ## 未完了・User 判断待ち
 
 - `#DB_PrimaryHuman` の `DB_Summary` / `DB_Summary_EN` の入力と、ラベル「一次創作(人間)」の確認（User）。
+- 種族辞書 3 件の文面の確認（User）。特に、7274 オートマトンの特徴を汎用オートマトン全体の特徴として書いてよいか、「カスタムオートマトン＝汎用オートマトンの後継改良存在」という読み（`Works_Summary_JP` からの読み取り）で合っているか。
 - `isAIGeneration`（画像・VRM フィールドの宣言とレコードの `Images_AIGeneration` / `VRMs_AIGeneration`、サイトの「AI生成」表示）を同じ PR へ積む。
 - マージ後: R2 / D1 の再同期、`addon-ai-tag` への取り込み、CreationsAI の再ビルド。
 - CreationsAI の追従: `scripts/build-dataset.js` の `resolveDbCrossLinkPath` を `parseDbCrossLinkPath` へ寄せる、`IMAGE_FIELDS` に `conceptWip` と `comics` を足す、AI 生成物を参照画像から外す。
