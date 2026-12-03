@@ -883,20 +883,22 @@ function createAIGenerationBadge(extraClass = '', options = {}) {
 /**
  * 画像・3Dアバターの1ファイルが AI 生成物かを判定する。
  * `pkg/ai-image-policy.mjs` の `isAIGeneratedAsset()` と同じ規則で、ページ側は `pkg/` を読まないため複製している。
+ * - フィールドの宣言が無ければ、ファイル単位の印があっても false（typedef を取得できなかったときも含む）
  * - フィールド宣言の `isAIGeneration: true` なら、そのフィールドの全ファイル（`_DBCrossLinkPath` 経由も含む）
  * - レコードの `<container>_AIGeneration[field]` に元の文字列値があれば、そのファイルだけ
- * - 未宣言・未指定は AI 生成物として扱わない（表示用の印なので、AI 除外と違い拒否側へ倒さない）
+ * - 未指定は AI 生成物として扱わない（表示用の印なので、AI 除外と違い拒否側へ倒さない）
  * `_DBCrossLinkPath` の参照先フィールドの宣言は、呼び出し側（`buildImageGallery`）が解決結果の
  * `targetAIGenerated` と合わせて判定する。
  * @param {Object} record - キャラクターレコード
  * @param {'Images'|'VRMs'} container - アセットのコンテナ名
  * @param {string} fieldName - コンテナ内のフィールド名（例: 'concept_PNGName'）
  * @param {*} rawValue - レコードに書かれた元の値
- * @param {boolean} [fieldFlag] - フィールド宣言の `isAIGeneration`
+ * @param {{ isAIGeneration?: boolean }|null} fieldDecl - そのフィールドの宣言（未宣言なら null）
  * @returns {boolean}
  */
-function isAIGeneratedAssetValue(record, container, fieldName, rawValue, fieldFlag = false) {
-	if (fieldFlag === true) return true;
+function isAIGeneratedAssetValue(record, container, fieldName, rawValue, fieldDecl) {
+	if (!fieldDecl || typeof fieldDecl !== 'object') return false;
+	if (fieldDecl.isAIGeneration === true) return true;
 	if (typeof rawValue !== 'string') return false;
 	const marks = record?.[`${container}_AIGeneration`];
 	const listed = marks && typeof marks === 'object' ? marks[fieldName] : null;
@@ -4768,7 +4770,7 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 				priority: field.priority,
 				// 参照元フィールドの宣言・ファイル単位の指定に加え、`_DBCrossLinkPath` の参照先フィールドの宣言も見る
 				aiGenerated: targetAIGenerated === true
-					|| isAIGeneratedAssetValue(record, 'Images', field.field, rawValue, field.isAIGeneration === true)
+					|| isAIGeneratedAssetValue(record, 'Images', field.field, rawValue, field)
 			};
 
 			images.push(imageItem);
@@ -4804,9 +4806,9 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 					alt: `${key} - ${record.Name || record.FormalName || 'Character'}`,
 					category: 'other',
 					priority: 99,
-					// typedef 未宣言のキーは参照元にフィールド単位の宣言が無いため、ファイル単位の指定と
+					// typedef 未宣言のキーはファイル単位の指定を読まない（未宣言は false。`pkg` の `isAIGeneratedAsset()` と同じ）。
 					// `_DBCrossLinkPath` の参照先フィールドの宣言だけを見る
-					aiGenerated: targetAIGenerated === true || isAIGeneratedAssetValue(record, 'Images', key, rawValue)
+					aiGenerated: targetAIGenerated === true
 				};
 
 				images.push(imageItem);
@@ -7693,9 +7695,10 @@ export async function renderDetail(workId, rec) {
 		// 3Dアバター（VRMs）の AI 生成物判定。vrmViewer.js はフィールド名と元の値だけを渡し、
 		// 宣言（`VRMs.<field>.isAIGeneration`）とレコードの `VRMs_AIGeneration` の照合はここで行う。
 		const vrmFieldDefs = getAssetContainerFieldDefs('VRMs', workTypeDef, globalTypeDef);
+		// 宣言の無いフィールドは、`VRMs_AIGeneration` に値があっても AI 生成物として扱わない
 		const isAIGeneratedVrmAsset = (fieldName, rawValue) => {
-			const fieldFlag = vrmFieldDefs.some((def) => def.hashTag === fieldName && def.isAIGeneration === true);
-			return isAIGeneratedAssetValue(rec, 'VRMs', fieldName, rawValue, fieldFlag);
+			const fieldDecl = vrmFieldDefs.find((def) => def.hashTag === fieldName) || null;
+			return isAIGeneratedAssetValue(rec, 'VRMs', fieldName, rawValue, fieldDecl);
 		};
 
 		/**

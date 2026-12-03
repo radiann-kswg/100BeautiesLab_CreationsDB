@@ -1821,6 +1821,23 @@ describe('pages/characters.js UI output', () => {
 		expect(items.filter((item) => item.classList.contains('image-item--ai-generated'))).toHaveLength(1);
 	});
 
+	it('does not mark an image under an undeclared key even when Images_AIGeneration lists it', async () => {
+		setNumberTalesPrimaryDetailState();
+		// typedef に宣言の無いキーも一覧に出るが、ファイル単位の印だけでは AI 生成物として扱わない（pkg と同じ規則）。
+		// 一覧は最初の 6 枚だけを描くので、宣言のある画像を外して未宣言のキーだけにする
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images: { extraUndeclared_PNGName: 'extra_undeclaredAIGen' },
+			Images_AIGeneration: { extraUndeclared_PNGName: ['extra_undeclaredAIGen'] }
+		});
+
+		const items = [...document.querySelectorAll('.image-grid .image-item')];
+		const undeclared = items.find((item) => item.querySelector('img')?.getAttribute('src')?.includes('extra_undeclaredAIGen'));
+		expect(undeclared).toBeTruthy();
+		expect(undeclared?.classList.contains('image-item--ai-generated')).toBe(false);
+		expect(document.querySelector('.ai-generation-badge')).toBeNull();
+	});
+
 	it('does not render any AI-generation badge for records without marks', async () => {
 		setNumberTalesPrimaryDetailState();
 		await charactersModule.renderDetail('#Works_NumberTales', fourthNumberTalesPrimaryRecord);

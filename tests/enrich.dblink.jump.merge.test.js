@@ -918,6 +918,42 @@ describe('_DBLink / _Jump merge (in-process)', () => {
     expect(e.Name).toBe('参照先の名前');
     expect(e.Secret).toBe('');
   });
+  it.each([
+    ['Images', { concept_PNGName: ['a', 'b'] }],
+    ['VRMs', { corefolder_VRMPath: ['57/a', '57/b'] }]
+  ])('同じ DB のルート _DBLink で %s を継承したときは、AI 生成物の印も一緒に引き継ぐ', async (container, assets) => {
+    const field = Object.keys(assets)[0];
+    const markKey = `${container}_AIGeneration`;
+    const mark = { [field]: [assets[field][1]] };
+    class SameDbFetcher extends TestDataFetcher {
+      async readDB(workId, dbName) {
+        if (workId === '#Works_MainWork' && dbName === 'Primary') return [{ Id: 'X', [container]: assets, [markKey]: mark }];
+        return [];
+      }
+      async readGlobalType() {
+        return {
+          $DefType: [
+            { hashTag: 'Id', $type: '#String' },
+            { hashTag: container, $type: [{ hashTag: field, $type: '#String[]' }] },
+            { hashTag: markKey, $type: '#Object|#Null', $enrich: false }
+          ]
+        };
+      }
+      async readWorkType() { return {}; }
+    }
+    const proc = new globalThis.EnrichmentProcessor(new SameDbFetcher(), testConfig);
+    const link = { worksTitle: 'MainWork', dbName: 'Primary', _Search: [{ hashTag: 'Id', key: 'X' }] };
+
+    const [inherited] = await proc.enrichRecords([{ Id: 'BASE', [container]: null, _DBLink: link }], '#Works_MainWork', 'Primary');
+    expect(inherited[container]).toEqual(assets);
+    expect(inherited[markKey]).toEqual(mark);
+
+    // 自前の値を持つレコードは継承しないので、参照先の印も持ち込まない（印だけの継承はしない）
+    const own = { [field]: ['own'] };
+    const [kept] = await proc.enrichRecords([{ Id: 'BASE', [container]: own, _DBLink: link }], '#Works_MainWork', 'Primary');
+    expect(kept[container]).toEqual(own);
+    expect(kept[markKey]).toBeUndefined();
+  });
 });
 
 describe('AnotherRegions_DBLink same-work merge (Works_DestinyFoxRecords / Proxy DB integration)', () => {

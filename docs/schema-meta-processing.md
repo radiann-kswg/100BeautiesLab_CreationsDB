@@ -644,6 +644,8 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 - **フィールド単位**: `Images` / `VRMs` の子フィールド宣言へ `"isAIGeneration": true`（boolean）を付けると、そのフィールドの全ファイルが AI 生成物です。`_DBCrossLinkPath` で別 DB の画像を指す値も含みます。逆に、`_DBCrossLinkPath` の参照先フィールド（`_Field`、省略時は参照元と同名）が `isAIGeneration: true` なら、参照元フィールドに宣言が無くてもその画像は AI 生成物として表示します。
 - **ファイル単位**: レコードの `Images_AIGeneration` / `VRMs_AIGeneration`（`#Object|#Null`）に、フィールドごとに元の文字列と完全一致する値を列挙します。形は `Images_AIOptout` と同じで、拡張子や大文字小文字を補正しません。`_DBCrossLinkPath` の値はファイル単位では指定できないため、フィールド単位で宣言します。
 - **未指定**: 印の無いファイルは AI 生成物として扱いません。AI 除外と違い、不明な値を安全側（拒否）へ倒す必要が無いためです。既存の画像に印を付けるかどうかは作者が判断し、推測で付けません。
+- **未宣言のフィールド**: typedef に宣言の無いフィールド（ギャラリーが名前から画像とみなして並べるキーや、宣言の無い `VRMs` のキー）は、ファイル単位の印があっても AI 生成物として扱いません。`_DBCrossLinkPath` の値だけは、参照先フィールドの宣言を読みます。
+- **`_DBCrossLinkPath` の限界**: 参照先は DB だけを指してレコードを特定しないため、参照先レコードのファイル単位の印は辿れません。参照先の画像を AI 生成物として表示したいときは、参照先フィールドへ `isAIGeneration: true` を宣言します。
 
 ```json
 "Images_AIGeneration": {
@@ -651,7 +653,7 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 }
 ```
 
-`Images_AIGeneration` はグローバル `data/db_type.json`、`VRMs_AIGeneration` は `VRMs` を持つ作品の typedef（現状 `Works_NumberTales`）で宣言し、どちらも `$enrich: false` / `$display.auto: false` です。別レコードへ継承せず、詳細表の項目としても出しません。未宣言フィールド、元の値にない値、文字列配列でない値、非 boolean の `isAIGeneration` は `pkg/ai-image-policy.mjs` の `validateAIGenerationMarks()` で拒否し、判定は `isAIGeneratedAsset()` が返します（`tests/ai-image-policy.test.js` が実データを検証）。
+`Images_AIGeneration` はグローバル `data/db_type.json`、`VRMs_AIGeneration` は `VRMs` を持つ作品の typedef（現状 `Works_NumberTales`）で宣言し、どちらも `$enrich: false` / `$display.auto: false` で、詳細表の項目としても出しません。印だけを別レコードから継承することはありませんが、同じ DB のルート `_DBLink` で `Images` / `VRMs` を参照先から穴埋めしたときは、参照先の `Images_AIGeneration` / `VRMs_AIGeneration` も一緒に引き継ぎます（`EnrichmentProcessor.mergeFromLinkedRecord()`。継承した画像の値と印が同じレコードのものなので照合が崩れません）。参照元が自分の `Images` を持つときは、参照先の印を持ち込みません。未宣言フィールド、元の値にない値、文字列配列でない値、非 boolean の `isAIGeneration` は `pkg/ai-image-policy.mjs` の `validateAIGenerationMarks()` で拒否し、判定は `isAIGeneratedAsset()` が返します（`tests/ai-image-policy.test.js` が実データを検証）。`isAIGeneratedAsset()` に `resolveTargetFields`（参照先 DB の合流済み `<container>.$type` を返す関数）を渡すと、`_DBCrossLinkPath` の参照先フィールドの宣言も見ます。
 
 サイト（`pages/characters.js`）は同じ規則を `isAIGeneratedAssetValue()` で持ち（ページは `pkg/` を読み込まないため）、ギャラリーの画像・詳細ヒーローのポスター・3D アバター（`vrmViewerSection`）に「AI生成」/「AI-generated」バッジを付けます。拡大表示の説明文と読み上げ名にも「（AI生成）」を添えます。一覧のサムネイルと、AppearanceDetail・TailsUnit の部位図は対象外です。CreationsAI と GeneratorsAI は、AI 生成物を公式の設定画として参照画像に使いません（[第三者運用方針](third-party-policy.md) §3.2）。
 

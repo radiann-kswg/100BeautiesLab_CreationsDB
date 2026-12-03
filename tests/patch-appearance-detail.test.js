@@ -180,6 +180,14 @@ describe('根拠画像のポリシー', () => {
                 save('data/Works_Demo/DataBases/db_Other.json', [{ Card: { Num: 9 }, Images: { concept_PNGName: 'drawing2' }, Images_AIOptout: { concept_PNGName: ['drawing2'] } }]);
             }],
             [/オプトアウト/, () => { save('data/Works_Demo/DataBases/db_meta.json', { Databases: { '#DB_Primary': {}, '#DB_Other': { AI_Optout: true } } }); }],
+            ...[{ AI_Optout: true }, { DB_Hidden: true }].map(denial => [/オプトアウト/, () => {
+                // 拒否された DB を _Work で指定し、親相対パスで許可 DB の実体へ戻っても、指定した DB の拒否は外れない
+                save('data/Works_Demo/DataBases/db_meta.json', { Databases: { '#DB_Primary': {}, '#DB_Other': denial }, General: { $VarsDef: {} } });
+                const bad = { _DBCrossLinkPath: { _Work: 'Other', _Field: 'concept_PNGName', _IsoPath: ['../../DB_Primary/concept/drawing'] } };
+                records[0].Images.concept_PNGName = bad;
+                save('data/Works_Demo/DataBases/db_Primary.json', records);
+                patches[0].sources[0].value = structuredClone(bad);
+            }]),
             [/カタログにありません/, () => {
                 // 未掲載の DB 名から親相対パスで掲載済み DB の実在画像を指しても、根拠にしない
                 const bad = { _DBCrossLinkPath: { _Work: 'Missing', _Field: 'concept_PNGName', _IsoPath: ['../../DB_Other/concept/drawing'] } };

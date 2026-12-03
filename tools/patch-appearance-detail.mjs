@@ -184,6 +184,7 @@ function imagePath(workDir, db, field, value) {
  * DBCrossLinkPath の `_IsoPath` が配列なら 1 件ずつ解決するので、戻り値は配列（文字列・単一パスなら 1 件）。
  * `_DB` を省略して `_Work` だけを書いた参照は、`_Work` を同じ作品の DB 名として読む（`parseDbCrossLinkPath`）。
  * 参照先の DB が作品のカタログ（`db_meta.json` の `Databases`）に無ければ例外にする。
+ * 指定した DB の上位拒否（`Works_Hidden` / `AI_Optout` / `DB_Hidden` / カテゴリ既定）と、実体の DB の上位拒否の両方を `denied` に反映する。
  * @returns {Array<{file: string, denied: boolean}>|null} 画像参照でない値は null
  */
 function resolveImageReferences(repoRoot, schema, db, field, raw, schemaFor) {
@@ -202,8 +203,10 @@ function resolveImageReferences(repoRoot, schema, db, field, raw, schemaFor) {
         linked = true;
     } else if (typeof raw !== 'string') return null;
     const linkTarget = target, linkField = targetField;
+    // 参照先として指定した DB（`_Work` を DB 名として読んだ場合も含む）の上位拒否も見る。`_IsoPath` の親相対パスで許可 DB の実体へ戻っても、指定した DB の拒否は外れない
+    const targetDbDenied = linked && deniedByParent(linkTarget, targetDb, applyCommons([{}], linkTarget.meta, targetDb)[0]);
     return values.map(value => {
-        const targetDenied = linked && isImageOptedOut({}, linkTarget.imageFields, linkField, value);
+        const targetDenied = linked && (targetDbDenied || isImageOptedOut({}, linkTarget.imageFields, linkField, value));
         const file = imagePath(linkTarget.workDir, targetDb, linkField, value);
         const relative = path.relative(path.join(repoRoot, 'data'), file).split(path.sep);
         const actual = schemaFor(relative[0].slice(6));

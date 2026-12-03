@@ -73,15 +73,26 @@ export function validateAIGenerationMarks(record, fields, { container = 'Images'
  * 1 つの値が AI 生成物か。フィールド定義の `isAIGeneration: true` か、`<container>_AIGeneration` に元の文字列が載っていれば true。
  * 宣言の無いフィールドは false（AI 除外と違い、不明なものを AI 生成物とはみなさない）。
  * `{ _DBCrossLinkPath: ... }` のような文字列以外の値はファイル単位の印に一致しないので、フィールド単位の印だけで判定する。
+ * `resolveTargetFields` を渡すと、`_DBCrossLinkPath` の参照先フィールド（`_Field`、無ければ参照元と同じ名前）の
+ * `isAIGeneration: true` も見る（ページの `targetAIGenerated` と同じ規則）。参照先は DB だけを指しレコードを特定しないので、
+ * 参照先レコードのファイル単位の印は辿れない。
  * @param {object} record 元レコード
  * @param {object[]} fields 合流済みのフィールド定義（`<container>.$type`）
  * @param {string} fieldName フィールド名
  * @param {unknown} rawValue `<container>` に格納された未解決の値
- * @param {{ container?: string, mapKey?: string }} [options] 既定は `Images` / `Images_AIGeneration`
+ * @param {{ container?: string, mapKey?: string, resolveTargetFields?: (link: NonNullable<ReturnType<typeof parseDbCrossLinkPath>>) => (object[]|null|undefined) }} [options]
+ *   既定は `Images` / `Images_AIGeneration`。`resolveTargetFields` は参照先 DB の合流済み `<container>.$type` を返す
  * @returns {boolean}
  */
-export function isAIGeneratedAsset(record, fields, fieldName, rawValue, { container = 'Images', mapKey = `${container}_AIGeneration` } = {}) {
+export function isAIGeneratedAsset(record, fields, fieldName, rawValue, { container = 'Images', mapKey = `${container}_AIGeneration`, resolveTargetFields } = {}) {
   if (!object(record) || !Array.isArray(fields)) return false;
+  // `_DBCrossLinkPath` は参照先フィールドの宣言で判定する。参照元が未宣言でも、参照先の宣言は同じ画像についての指定なので読む
+  if (typeof resolveTargetFields === 'function' && object(rawValue) && own(rawValue, '_DBCrossLinkPath')) {
+    const link = parseDbCrossLinkPath(rawValue._DBCrossLinkPath);
+    const targetFields = link ? resolveTargetFields(link) : null;
+    const targetName = link?.field || fieldName;
+    if (Array.isArray(targetFields) && targetFields.some(def => def?.hashTag === targetName && def.isAIGeneration === true)) return true;
+  }
   // 宣言の無いフィールドは、ファイル単位の印があっても false（スキーマ未取得で fields が空のときも含む）
   const declared = fields.filter(def => def?.hashTag === fieldName);
   if (!declared.length) return false;
