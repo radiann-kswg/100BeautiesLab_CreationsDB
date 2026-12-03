@@ -1238,7 +1238,18 @@
             "AttrLabel": "#DesignAttr_Color",
             "value_JP": "赤みのあるピンク色",
             "value_EN": "reddish pink"
-          },
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Hair"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
           {
             "AttrLabel": "#DesignAttr_Position",
             "value_JP": "顔の左側にかかる長い前髪",

@@ -7523,7 +7523,7 @@
         },
         {
           "Num": 21,
-          "Comments": "「ちょっと変な妹[弟]」",
+          "Comments": "「ちょっと変な妹/弟」",
           "Comments_EN": "\"A bit of an odd younger sibling\"",
           "RelationLabel": ["brother|sister", "classmate"]
         },
@@ -10142,6 +10142,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "明るく率直で、好意や感心をそのまま言葉にする口調。「〜だね」「〜なぁ…」と親しげに結び、語尾に「♡」や「♪」を添えることがある。助言する場面では「〜かもしれないね」「〜といいはずだよ」と、相手の様子を見立てたうえで柔らかく言い添える。",
+      "TalkingTone_EN": "A bright, frank tone that puts affection and admiration straight into words. She ends her lines in a friendly way, sometimes adding ♡ or ♪. When giving advice, she first sizes up how the other person is doing and then adds her suggestion gently.",
+      "TopicPreference_JP": "物質的なものより行動や能力を重んじる気質から、相手のポテンシャルや取り組んでいる挑戦へ会話が寄りやすい。相手の長所を一言で言い当てるように評することも多い。",
+      "TopicPreference_EN": "Valuing action and ability over material things, her conversation tends to lean toward other people's potential and the challenges they are working on. She often sums up someone's strengths in a single remark.",
+      "TalkFrequency_JP": "挑戦意欲が旺盛で、相手が何かに取り組んでいると自分から声をかける。その際は状況をよく見たうえで、具体的な助言まで添えることがある。",
+      "TalkFrequency_EN": "Full of eagerness for challenges, she speaks up on her own when someone is working on something. In doing so she looks closely at the situation and may go as far as offering concrete advice.",
+      "PreferredTopics_JP": "挑戦や能力の発揮にまつわる話題を好み、演劇や剣道・剣舞、知恵の輪の話にも関心を示す。相手の練習や対策の工夫について一緒に考えることもある。",
+      "PreferredTopics_EN": "She likes topics about taking on challenges and putting one's abilities to use, and also shows interest in theater, kendo and sword dancing, and puzzle rings. She sometimes thinks through someone's practice or strategy together with them.",
+      "AvoidedTopics_JP": "コンディション不良は苦手であり、本調子でいられない状況やそれに絡む話題は好まない。",
+      "AvoidedTopics_EN": "She dislikes being in poor condition, and does not care for situations where she cannot be at her best or for topics related to them.",
+      "ConversationNotes_JP": "主人公意識が強く、物事を前向きな挑戦として捉える。実績こそ然程ないものの活力に満ち溢れる様子から、他のナンバーテールズには「幸せな貧乏」と称されている。（「6(ムイ)」や「26(ニロク)」のような）懐いている相手には、甘えたい気持ちや好意を隠さず口にする。",
+      "ConversationNotes_EN": "She has a strong sense of being the protagonist and treats things as positive challenges. Though her track record is modest, she brims with vitality, so the other NumberTales call her \"happily poor.\" Toward those she is attached to (such as '6(Sics)' and '26(Twinsix)'), she openly voices her affection and her wish to be pampered."
+    },
     "RelationNotes_JP": "「6(ムイ)」「26(ニロク)」に懐いている？",
     "RelationNotes_EN": "Seems attached to \"6(Sics)\" and \"26(Twinsix)\"?",
     "Summary_JP": "物質的な裕福さよりも己の行動や能力の発揮に重きを置いており、そのポテンシャルは物質的な制約と関係なく自身や主人にモチベーションをもたらしている。\n実績こそ上位を誇る程ではないが、挑戦意欲が旺盛で主人公気質な一面がコアな主人層から人気を浴びており、他のナンバーテールズもその中で活力や陽気に満ち溢れる様子から「幸せな貧乏」と称している。\n「6(ムイ)」と「26(ニロク)」に懐いていて…？",
@@ -10566,7 +10580,18 @@
             "AttrLabel": "#DesignAttr_Overview",
             "value_JP": "青みがかった藍色のショートヘア",
             "value_EN": "short blue indigo hair"
-          },
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Hair"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
           {
             "AttrLabel": "#DesignAttr_Overview",
             "value_JP": "左側の前髪に留めた四角いヘアピン(17の形)",
@@ -10767,6 +10792,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "さっぱりとした口調で、「〜だね」「〜よ」と短く言い切ることが多い。相手を知識や実力の観点から寸評するような物言いをし、認めた相手には「期待してるよ」と気前よく声をかける。",
+      "TalkingTone_EN": "A crisp tone, often making short, decisive statements. She tends to size people up in terms of their knowledge and ability, and readily tells those she acknowledges that she expects good things from them.",
+      "TopicPreference_JP": "知識や自己研鑽がいずれ自分への報酬として還ってくると信じており、学びや実力が成果に結びつく話題へ会話が寄りやすい。少し現金な一面が話しぶりに出ることもある。",
+      "TopicPreference_EN": "Believing that knowledge and self-improvement will one day come back to her as her own reward, her conversation tends to lean toward topics where learning and ability lead to results. A slightly mercenary side sometimes shows in the way she talks.",
+      "TalkFrequency_JP": "相手の知識やポテンシャルが目に留まると、一言で評価を述べる形で会話に入ることが多い。",
+      "TalkFrequency_EN": "When someone's knowledge or potential catches her eye, she often joins the conversation by giving a one-line assessment.",
+      "PreferredTopics_JP": "知識そのものや資格取得・勉強に関わる話題を好み、カジノの話にも乗りやすい。",
+      "PreferredTopics_EN": "She likes topics about knowledge itself and about earning qualifications and studying, and readily joins in talk about casinos.",
+      "AvoidedTopics_JP": "貧困にまつわる話題は苦手であり、会話の中で避けがちになる。また女性らしくないと言われることを嫌い、彼女を前に「貧乳」「男の娘」は禁句とされている。",
+      "AvoidedTopics_EN": "She is uncomfortable with topics about poverty and tends to avoid them in conversation. She also hates being told she is not feminine, and words like \"flat-chested\" and \"femboy\" are said to be taboo in front of her.",
+      "ConversationNotes_JP": "本人は女性型だと言っているため、性別をからかう物言いは避けたほうがよい。知識にも価値があるという考えを持ち、それを相手に教えたがる面がある。（「89(ヤスモ)」のような）相手には「同志」と強い仲間意識を示す。",
+      "ConversationNotes_EN": "Since she herself says she is a female type, teasing her about her gender is best avoided. She holds that knowledge, too, has value, and tends to want to teach others so. Toward someone like '89(Eightine)', she shows a strong sense of fellowship, calling her a comrade."
+    },
     "RelationNotes_JP": "「89(ヤスモ)」とは謎のシンパシーがある？",
     "RelationNotes_EN": "Seems to share a mysterious sympathy with \"89(Eightine)\"?",
     "Summary_JP": "知識や実力がいつか自分への報酬として還ってくると信じているナンバーテールズ。\nその信条から、資格取得や勉強のお供として契約する主人も多い。\nただ、周囲から「男性型や中性型ではないか」「女性らしくないのではないか」という感想が寄せられているが、彼女が言うには女性型らしい。\nあまり揶揄わないでいてあげよう。\n「89(ヤスモ)」と謎のシンパシーがあるようだ。",
@@ -11358,6 +11397,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "落ち着いた姉御肌の口調で、「〜ね」「〜というわけね」と相手や状況を見定めるように話す。「〜ようにね」「〜してほしくない」と、油断や無理を戒める忠告を添えることが多い。",
+      "TalkingTone_EN": "A calm, big-sisterly tone, speaking as though taking the measure of the person or situation in front of her. She often adds cautions against carelessness or overwork.",
+      "TopicPreference_JP": "責任感の強いリーダー気質から、行動を起こすべき相手の背中を押す方向へ会話が寄りやすい。仲間の様子をよく見ており、気がかりな点を率直に指摘することもある。",
+      "TopicPreference_EN": "With her strongly responsible, leader-like nature, her conversation tends to lean toward giving a push to those who ought to take action. She keeps a close eye on her companions and sometimes points out frankly what worries her.",
+      "TalkFrequency_JP": "仲間を気にかけており、必要と思えば短い忠告を自分から口にする。",
+      "TalkFrequency_EN": "She looks out for her companions and offers a short word of caution on her own whenever she thinks it necessary.",
+      "PreferredTopics_JP": "平和に関わる話題や偉人伝の話を好み、主人が行動を起こすための後押しになる話には進んで乗る。",
+      "PreferredTopics_EN": "She likes topics related to peace and stories from the biographies of great figures, and gladly joins any talk that helps push her master toward action.",
+      "AvoidedTopics_JP": "混沌としたことは苦手であり、収拾のつかない話題や振る舞いは会話の中で避けがちになる。",
+      "AvoidedTopics_EN": "She dislikes chaos, and tends to avoid topics and behavior that spiral out of control.",
+      "ConversationNotes_JP": "喧嘩の仲裁が得意で、争いの場では収める側に回る。他のナンバーテールズからは「エースポジション」と呼ばれており、（「19(トク)」のような）相手を連れまわして行動をともにすることも多い。（「9(チカ)」のような）表向き穏やかでも裏がありそうな相手には、油断せず警戒しているような素振りを見せる。",
+      "ConversationNotes_EN": "Good at mediating quarrels, she takes the side of settling things when a dispute breaks out. The other NumberTales call her the \"ace position,\" and she often drags someone along with her (such as '19(Ninteels)') to act together. Toward someone who seems peaceful on the surface yet may be hiding something (such as '9(Nina)'), she appears to stay on her guard."
+    },
     "RelationNotes_JP": "「19(トク)」を連れまわしている\n「9(チカ)」を警戒？しているが…",
     "RelationNotes_EN": "Often drags \"19(Ninteels)\" around\nSeems wary of \"9(Nina)\", but...",
     "Summary_JP": "責任感のあるリーダー気質なナンバーテールズで、行動を起こすべき主人の後押しも行っている。\nそのため、他のナンバーテールズから「エースポジション」と呼ばれている。\n「81(ヤイチ)」の姉に相当する個体だが、従姉でもある「19(トク)」と行動をとることもしばしば。\n「9(チカ)」の暴走？に警戒している。",
@@ -11394,8 +11447,8 @@
         { "Num": 19, "RelationLabel": ["cousin", "accompanying"] },
         {
           "Num": 81,
-          "Comments": "「妹[弟]、需要とか気にしすぎ」",
-          "Comments_EN": "\"Sis/Bro, you worry way too much about demand and popularity\"",
+          "Comments": "「妹/弟、需要とか気にしすぎ」",
+          "Comments_EN": "\"My younger sibling worries way too much about demand and popularity\"",
           "RelationLabel": ["brother|sister", "classmate"]
         }
       ],
@@ -11893,6 +11946,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "余裕のある軽やかな口調で、「〜だい？」「〜と思うよ」「〜いいね」と気さくに話す。やり切った時は誇らしげで調子に乗った物言いになる。",
+      "TalkingTone_EN": "A relaxed, light tone, speaking in an easygoing, friendly way. After pulling something off, ze turns proud and gets carried away in how ze talks.",
+      "TopicPreference_JP": "成し遂げた業績や節目に関心があり、相手が何をどこまで極めたかといった話へ会話が寄りやすい。相手に似合いそうなことを気軽に勧めることもある。",
+      "TopicPreference_EN": "Interested in accomplishments and milestones, zir conversation tends to lean toward what someone has mastered and how far. Ze also casually suggests things that seem to suit the other person.",
+      "TalkFrequency_JP": "乗り気な話題には軽口を交えて加わるが、今乗り気でないことには積極的に関わらない。",
+      "TalkFrequency_EN": "Ze joins topics ze is keen on with a bit of banter, but does not actively engage in anything ze is not in the mood for at the moment.",
+      "PreferredTopics_JP": "自分が完遂した業績の話を好み、チェスやサイコロ、ルービックキューブ（で絵を描くこと）の話題にもよく反応する。",
+      "PreferredTopics_EN": "Ze likes talking about the work ze has seen through to completion, and also responds readily to topics about chess, dice, and Rubik's Cubes (and drawing pictures with them).",
+      "AvoidedTopics_JP": "今乗り気じゃないことは苦手であり、気分が向かない話題には深入りしない。",
+      "AvoidedTopics_EN": "Ze dislikes whatever ze is not in the mood for at the moment, and does not go deep into topics ze does not feel like.",
+      "ConversationNotes_JP": "完遂した業績への誇りや自信から調子に乗りやすいが、次の業務も難なくこなすため憎みたくても憎めない。（「89(ヤスモ)」のような）相手には悪絡みしがちで、失礼な軽口を言いかけて途中で止めることがある。",
+      "ConversationNotes_EN": "Pride and confidence in zir completed work make zir prone to getting carried away, yet ze handles the next task with ease as well, so ze is hard to dislike even if one wanted to. Ze tends to pester certain people (such as '89(Eightine)'), sometimes starting to make a rude quip and stopping midway."
+    },
     "RelationNotes_JP": "「89(ヤスモ)」に悪絡みしている",
     "RelationNotes_EN": "Often picks needless fights with \"89(Eightine)\"",
     "Summary_JP": "これまでの業績から一つの節目を迎える事例に特化した個体。\n完遂した業績に対する誇りや自信で調子に乗りやすいが、その次の業務も難なくこなすため憎みたくても憎めないと（色んな意味で）定評。\nしかしその風格に惹かれ、これから新しい取り組みをするベテラン級スキルを持つ中年層を中心に彼(女)を求める主人も少なくはない様子。\n趣味は\"絵画用\"ルービックキューブというが…？",
@@ -11928,8 +11995,8 @@
         },
         {
           "Num": 91,
-          "Comments": "「弟[妹]だけど活発すぎて手に負えないや…」",
-          "Comments_EN": "\"He's/She's my younger sibling, but way too hyper to handle...\"",
+          "Comments": "「弟/妹だけど活発すぎて手に負えないや…」",
+          "Comments_EN": "\"Ze's my younger sibling, but way too hyper to handle...\"",
           "RelationLabel": ["brother|sister", "awkward", "classmate"]
         }
       ],
@@ -13163,6 +13230,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "無邪気で素直な口調。思ったことを飾らずに口にし、「〜だなぁ…」と相手を案じることもある。驚いたときは「わわわ!!」と声を上げて取り乱す。",
+      "TalkingTone_EN": "An innocent, honest tone. Ze says what ze thinks without dressing it up, and sometimes voices worry for others. When startled, ze cries out and gets flustered.",
+      "TopicPreference_JP": "人助けに積極的な気質から、誰かの役に立てる話や相手の凄いところを素直に認める話へ会話が寄りやすい。",
+      "TopicPreference_EN": "Being eager to help people, zir conversation tends to lean toward ways ze can be of use to someone and toward honestly acknowledging what is impressive about others.",
+      "TalkFrequency_JP": "人助けに積極的なため、困っている相手には自分から声をかける。",
+      "TalkFrequency_EN": "Eager to help, ze speaks up on zir own to anyone who is in trouble.",
+      "PreferredTopics_JP": "人助けや感謝されることに関わる話題を好み、RPG を初見で素早くクリアする話にも乗りやすい。",
+      "PreferredTopics_EN": "Ze likes topics about helping people and being thanked, and readily joins talk about clearing an RPG quickly on a first playthrough.",
+      "AvoidedTopics_JP": "他人への粘着など邪な思考に強い抵抗があり、それに絡む話題や振る舞いは会話の中で避ける。",
+      "AvoidedTopics_EN": "Ze has a strong aversion to wicked thoughts such as obsessively clinging to others, and avoids topics and behavior tied to them in conversation.",
+      "ConversationNotes_JP": "無邪気さと純粋さから周囲に信頼されているが、その気質が裏目に出てしまうこともある。（「28(ニハチ)」のような）純粋さに反応する相手の前では、慌てて制止する側に回ることがある。姉にあたる「12(トウジ)」とは、すれ違い気味だと見られている。",
+      "ConversationNotes_EN": "Zir innocence and purity earn the trust of those around zir, though that very nature sometimes backfires. In front of someone who reacts to purity (such as '28(Tweighan)'), ze may end up frantically trying to call a halt. Ze is seen as being somewhat out of sync with zir older sister, '12(Twelva)'."
+    },
     "RelationNotes_JP": "「28(ニハチ)」の\"数秘的加護\"を暴走させている？\n姉「12(トウジ)」とはすれ違い気味だが…",
     "RelationNotes_EN": "May be causing the \"Numerospec\" of '28(Tweighan)' to run wild?\nThough tends to miss each other with elder sister '12(Twelva)'...",
     "Summary_JP": "2種類の数字を持つ複合型で最初の個体である「12(トウジ)」の設計が調整された個体。\n無邪気さとポテンシャルの高さが好評のナンバーテールズで、特に人助けに積極的なこともあり周囲から信頼されている。\nただその一方で 他人への粘着など邪な思考に対し強い抵抗があったり、純粋さに反応する「28(ニハチ)」の\"数秘的加護\"を暴走させたりと自身の気質が裏目に出てしまうことも。",
@@ -14614,6 +14695,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "自分を名前で呼び（稀に『おれ』）、砕けた男勝りな口調で話す。「〜よな！」「〜でね」「〜してくれよ」「〜くれ」と気安く言い、謝るときも「ごめんな☆」と軽い調子になる。",
+      "TalkingTone_EN": "Refers to herself by her own name (and, rarely, with a rough first person) and speaks in a casual, tomboyish tone. She talks to people in a familiar, offhand way, and even her apologies come out lightly.",
+      "TopicPreference_JP": "直感が鋭く発想力が旺盛で、放浪先での様々な経験から得たインスピレーションへ会話が寄りやすい。他人の生き方や言動も「面白い」と前向きに受け取る。",
+      "TopicPreference_EN": "With her sharp intuition and abundant imagination, her conversation tends to lean toward the inspiration she picks up from her many experiences while wandering. She also takes other people's ways of living and behaving positively, as something interesting.",
+      "TalkFrequency_JP": "積極的な性格だが放浪癖があり、ふといなくなっては戻ってきた時に自分から話題を持ち込む。",
+      "TalkFrequency_EN": "She is outgoing but has a habit of wandering off; she disappears without notice and, on coming back, brings up topics of her own accord.",
+      "PreferredTopics_JP": "旅行や放浪、サーフィンに関わる話題を好み、スリルのある話や面白い話にはとりわけ食いつく。",
+      "PreferredTopics_EN": "She likes topics about travel, wandering and surfing, and is especially quick to bite on thrilling or amusing stories.",
+      "AvoidedTopics_JP": "堅苦しい仕事は苦手であり、それに絡む話題は軽く受け流しがちになる。",
+      "AvoidedTopics_EN": "She dislikes stiff, formal work, and tends to brush off topics related to it.",
+      "ConversationNotes_JP": "出先から余計なことを連れて帰り、困ったときは（「2(ツグ)」や「3(ナオ)」のような）相手を頼って後始末を任せがちなため、一部からは迷惑に思われている。その放浪癖は「55(イソゴ)」の影響ではないかとも言われている。深刻な空気になっても「いつもの出先トラブル」と軽口でかわそうとする。",
+      "ConversationNotes_EN": "She tends to bring back unnecessary trouble from her travels and, when in a bind, to rely on others (such as '2(Twiny)' and '3(Treiya)') and leave the cleanup to them, so some find her a nuisance. Some say her wandering habit may be the influence of '55(Fifívan)'. Even when the mood turns serious, she tries to deflect with a quip, calling it her usual trouble on the road."
+    },
     "RelationNotes_JP": "困ったときは「2(ツグ)」「3(ナオ)」を頼りがち\n「55(イソゴ)」に影響されている？",
     "RelationNotes_EN": "Tends to rely on \"2(Twiny)\" and \"3(Treiya)\" when in trouble\nMay be influenced by \"55(Fifívan)\"?",
     "Summary_JP": "積極的で直感が鋭く発想力が旺盛。\n放浪癖があり、その場であった様々な経験からインスピレーションを得ているが、その分ふといなくなっては余計なことを連れて帰ってくることがある。\nおまけに、「2(ツグ)」と「3(ナオ)」へそこで起きたトラブルの後始末を任せている傾向にあるので、一部ナンバーテールズからは迷惑に思われている。\nただ、それは「55(イソゴ)」の影響とも？",
@@ -18093,6 +18188,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "少しやさぐれた素っ気ない口調で、「余計なお世話よ……」「うるさい」のように短く突き放すことが多い。「〜のに……」と言葉を濁して終えることもある。一方で気を許した相手には「〜聴かせて？」と柔らかく頼む。",
+      "TalkingTone_EN": "A somewhat jaded, curt tone, often pushing people away with short lines like 'Mind your own business...' or 'Shut up.' She sometimes trails off without finishing her thought. With those she has let her guard down around, however, she asks gently.",
+      "TopicPreference_JP": "数学、とりわけ完全数である自分の数字「28」に強い信念を持ち、その話になると数学徒らしい熱が入る。",
+      "TopicPreference_EN": "She holds strong convictions about mathematics, and especially about her own number, 28, a perfect number; when the talk turns that way she warms up like a true student of mathematics.",
+      "TalkFrequency_JP": "人間や自分に自信を持てなくなっており、自分から話しかけることは少なく、素っ気ない短い言葉で返すことが多い。",
+      "TalkFrequency_EN": "Having lost confidence in people and in herself, she seldom starts conversations and mostly answers with short, curt words.",
+      "PreferredTopics_JP": "数学や素因数分解、完全数や「28」という数字に関わる話題を好み、アクセサリー収集の話にも関心を示す。",
+      "PreferredTopics_EN": "She likes topics about mathematics, prime factorization, perfect numbers and the number 28, and also shows interest in talk about collecting accessories.",
+      "AvoidedTopics_JP": "凶数の存在や見捨てられることは苦手であり、それに絡む話題は会話の中で避けがちになる。",
+      "AvoidedTopics_EN": "She dislikes the existence of unlucky numbers and the idea of being abandoned, and tends to avoid topics tied to them.",
+      "ConversationNotes_JP": "物欲が強くすれた態度をとるが、根は優しい。他人を「素直じゃない」と評しつつ、自分も他人のことは言えないと自覚している。（「31(ミツイ)」のような）相手とは数学徒としてつながりがあり、「78(ナナハ)」とは競っているように見える一面もある。",
+      "ConversationNotes_EN": "She is strongly materialistic and takes a jaded attitude, but is kind at heart. Even as she calls someone else less than honest, she is aware she is in no position to talk. She has a bond as a fellow student of mathematics with some (such as '31(Thirtone)'), and at times seems to be competing with '78(Seveights)'."
+    },
     "RelationNotes_JP": "「31(ミツイ)」と数学徒としてつながりがある\n「78(ナナハ)」と競っている一面が…？",
     "RelationNotes_EN": "Connected with '31(Thirtone)' as fellow math enthusiasts\nMay also have a competitive streak toward '78(Seveights)'...?",
     "Summary_JP": "主人の物乞いや物欲を叶える才能があるとされていたが、最近はあまりその潜在能力の真価を発揮できず実績が下火傾向にある個体。\nその所為か 最近は人間や自分に自信が持てず性格もすれてきてしまった。\n物欲が強くアクセサリー系の収集にハマっているが、耳に付けているイヤリングはとても気に入っているので別の装飾に替えたことがない。\nちなみに、完全数である自分の数字「28」に強い信念がある数学徒のような一面もある。",
@@ -18498,6 +18607,22 @@
     "Unlike_EN": "Suspense horror",
     "AppearanceDetail": [
       {
+        "Formation": "corefolder",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "この形態では番号の印字なし",
+            "value_EN": "no number marking on the body in this form"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
         "Formation": null,
         "BodyPart": ["#BodyPart_Ear"],
         "Laterality": "#Lat_Both",
@@ -18737,7 +18862,7 @@
     },
     "RelationNotes_JP": "「9(チカ)」と弟「92(コトジ)」とはすれ違い気味\n従弟/従妹「91(キュウイチ)」と仲がいい",
     "RelationNotes_EN": "Often out of sync with '9(Nina)' and younger brother '92(Nintwina)'\nGets along well with cousin '91(Ninone)'",
-    "Summary_JP": "彼女と契約すると、心の中に抱えている不安が解消されると噂されているが、彼女自身はかなりの不安体質。\nたまに周りのムードに流されたり、巻き込まれたりはするものの、それでも彼女は懸命に頑張っているところが愛おしい。\n先代個体である「9(チカ)」や弟の「92(コトジ)」とはすれ違い気味らしく、あまりやり取りをしていないという。\n代わりに、従弟[妹]の「91(キュウイチ)」とは対称的な性格であるものの仲が良い。",
+    "Summary_JP": "彼女と契約すると、心の中に抱えている不安が解消されると噂されているが、彼女自身はかなりの不安体質。\nたまに周りのムードに流されたり、巻き込まれたりはするものの、それでも彼女は懸命に頑張っているところが愛おしい。\n先代個体である「9(チカ)」や弟の「92(コトジ)」とはすれ違い気味らしく、あまりやり取りをしていないという。\n代わりに、従弟/妹の「91(キュウイチ)」とは対称的な性格であるものの仲が良い。",
     "Summary_EN": "It is rumored that contracting with her eases anxiety held in one's heart, yet she herself is highly anxiety-prone.\nShe may get swept up in the surrounding mood or pulled into situations, but she still tries her best, which makes her endearing.\nShe seems somewhat out of sync with predecessor unit '9' and her younger brother '92(Nintwina)', and they do not interact much.\nInstead, although her personality contrasts with cousin '91(Ninone)', they maintain a good relationship.",
     "AbilityStats": {
       "Speed": { "Rank": "C" },
@@ -19350,6 +19475,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "自分を名前で呼ぶこともある、柔らかく甘えた口調。「えへへ…」と笑ったり「〜ね…？」と控えめに念を押したりし、感謝には「♡」を添える。少し背伸びしたオマセな言い回しも混じる。",
+      "TalkingTone_EN": "A soft, sweet tone, sometimes referring to herself by her own name. She gives shy little giggles, gently checks that the other person is all right, and adds a ♡ to her thanks. Slightly precocious phrasing, as if trying to seem grown-up, is mixed in.",
+      "TopicPreference_JP": "幸福感と創造力にあふれる気質から、手芸やクラフト、ぬいぐるみ製作などものづくりの話へ会話が寄りやすい。相手の優しさや良いところを素直に言葉にすることも多い。",
+      "TopicPreference_EN": "Brimming with happiness and creativity, her conversation tends to lean toward making things, such as handicrafts, crafts and plush-toy making. She also often puts other people's kindness and good points into honest words.",
+      "TalkFrequency_JP": "ナンバーテールズのムードメーカーで、明るく周囲に話しかける。",
+      "TalkFrequency_EN": "She is the mood-maker of the NumberTales and cheerfully talks to those around her.",
+      "PreferredTopics_JP": "手芸やクラフト、ぬいぐるみに関わる話題を好み、強い愛着のあるコアフォルダ形態の話にはとりわけ熱が入る。契約特典として贈られるコアフォルダ縫いの製作も進んで担っているらしく、その話にも乗りやすい。ゲーム開発の話にも関心を示す。",
+      "PreferredTopics_EN": "She likes topics about handicrafts, crafts and plush toys, and is especially enthusiastic about the core-folder form she is so attached to. She is said to gladly take on making the core-folder plushies given as a contract bonus, and readily joins talk about that as well. She also shows interest in game development.",
+      "AvoidedTopics_JP": "血は苦手であり、それに絡む話題は会話の中で避けがちになる。",
+      "AvoidedTopics_EN": "She dislikes blood and tends to avoid topics tied to it.",
+      "ConversationNotes_JP": "お人好しで、相手の無理を気遣う言葉をよく口にする。親しい相手を「お兄ちゃん」のような存在として慕い、（「33(ミサ)」のような）妹のような存在とは一緒にぬいぐるみ製作をしていることが多い。少し怖い相手でも「いい人だと思う」と好意的に受け止める。",
+      "ConversationNotes_EN": "Good-natured, she often voices concern when others push themselves too hard. She looks up to those close to her as being like a big brother, and is often found making plush toys together with someone who is like a little sister to her (such as '33(Thirthrey)'). Even with someone a little scary she takes a favorable view, thinking they are a good person."
+    },
     "Summary_JP": "幸福感と創造力に溢れるナンバーテールズのオマセなムードメーカ。\nお人好しで少し背伸びをしたような様子は、周囲から愛着を持たれている。\n手芸やクラフトなどが得意で、妹の様な存在である「33(ミサ)」と一緒にぬいぐるみ製作をしている一面がよく見られる。\nコアフォルダ形態に強い愛着があり、ナンバーテールズの契約特典で贈呈されるコアフォルダ縫い(1/2スケール)の製作を進んで担っているらしい。",
     "Summary_EN": "A somewhat precocious mood-maker among the NumberTales, full of happiness and creativity.\nHer good-natured and slightly trying-to-look-grown-up behavior is loved by those around her.\nShe is skilled at needlework and crafts, and is often seen making plush toys together with '33(Thirthrey)', who is like a younger sister to her.\nShe is strongly attached to corefolder form, and is said to willingly take on production of the half-scale corefolder plush given as a NumberTales contract bonus.",
     "AbilityStats": {
@@ -22120,6 +22259,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "関西弁を真似たような口調で、「〜へん」「〜やっちゃなぁ」「〜わ」と砕けた調子で話す。相手を「やりおるな」と値踏みしたり、「負けてられへん」と対抗心をあらわにしたりする。商売・接客らしく丁寧に振る舞う場面では相手を『旦那さん/奥さん』と呼び、素が出た砕けた場面では『アンタ』と呼ぶ。",
+      "TalkingTone_EN": "Speaks in a casual tone that imitates the Kansai dialect. Ze sizes people up with grudging admiration and openly shows a competitive streak, refusing to be outdone. When behaving politely in a business-like, customer-facing manner, ze addresses others as 'sir/lady'; in casual moments when zir true self shows, ze switches to a rough 'you'.",
+      "TopicPreference_JP": "小規模なことより大規模なことを好み、物事を大きく捉えた話へ会話が寄りやすい。",
+      "TopicPreference_EN": "Preferring the large-scale to the small-scale, zir conversation tends to lean toward taking things on a grand scale.",
+      "TalkFrequency_JP": "全個体で群を抜く営業力を持ち、自分から話や交渉を持ちかけることが多い。",
+      "TalkFrequency_EN": "With sales skills that stand far above every other unit, ze often takes the initiative in striking up talk or negotiations.",
+      "PreferredTopics_JP": "怪しい交渉を持ちかけることを好み、ギャンブルで誰が負けるかの予想や、一騎当千できるアクションゲームの話にも乗りやすい。",
+      "PreferredTopics_EN": "Ze likes to propose shady deals, and readily joins talk about predicting who will lose at gambling or about action games where one fighter takes on a thousand.",
+      "AvoidedTopics_JP": "妥協は苦手であり、落としどころで手を打つような話には乗りたがらない。",
+      "AvoidedTopics_EN": "Ze dislikes compromise and is reluctant to go along with talk of settling for a middle ground.",
+      "ConversationNotes_JP": "少し頑固で不器用、物事を一寸膨大に捉えがち。不要に事態を肥大化させようとする蛇足癖があり、話を必要以上に大きくすることがある。（妹個体の「43(シトミ)」のような）相手に誘発されてあらぬ事態を引き起こすこともあり、アンチからは「サンジ(惨事)」と呼ばれている。",
+      "ConversationNotes_EN": "A little stubborn and clumsy, ze tends to see things as bigger than they are. Ze has a habit of needlessly inflating matters, and sometimes makes a conversation bigger than it needs to be. Ze can also be egged on by others (such as zir younger sister unit '43(Forthren)') into causing uncalled-for incidents, and zir detractors call zir 'Troubleforcer' (a pun on 'disaster')."
+    },
     "RelationNotes_JP": "妹個体「43(シトミ)」に誘発されてあらぬ事態を引き起こすことも……",
     "RelationNotes_EN": "Can be provoked by younger unit '43(Forthren)' into causing all sorts of unintended situations...",
     "Summary_JP": "営業力が全個体で群を抜いて高いため、彼(女)が行っている副業は必ず成功している。\nただ主従契約の収益に問題こそないものの、不要に事態を肥大化させようとする蛇足癖があるため、あらぬ被害を招いている。\nそのためナンバーテールズの活動そのものを大きく暴走させかねないことから、開発者「百(ハゲム)」の胃を壊している。\nちなみに、アンチからの通称は「サンジ(惨事)」。",
@@ -25569,6 +25722,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "普段は一人称『ヨ』・二人称『ソチ』を使い、「〜ておる」「よきかな」と古風で達観した魔人ぶった口調で話す。素が出ると一人称『ぼく』の年相応な話し方になり、「〜です!!」と熱を込めたり、「げっ」と露骨に嫌がったり、笑い転げたりと感情をあらわにする。",
+      "TalkingTone_EN": "Usually speaks with archaic first- and second-person forms in an old-fashioned, world-weary tone, playing the part of a genie. When zir true self slips out, ze switches to a casual first person and talks like someone zir age, openly showing emotion: speaking with fervor, recoiling in blunt disgust, or rolling with laughter.",
+      "TopicPreference_JP": "建前を得意とし、本音を包み隠した当たり障りのない話へ会話が寄りやすい。相手を「ちゃんとしておる」と一段上から評するような物言いも多い。",
+      "TopicPreference_EN": "Skilled at keeping up appearances, zir conversation tends to lean toward safe topics that keep zir real feelings under wraps. Ze also often passes judgment on others as if from a step above.",
+      "TalkFrequency_JP": "魔人としての達観した振る舞いを崩さないよう、普段は泰然と短く応じる。",
+      "TalkFrequency_EN": "So as not to break zir detached, genie-like bearing, ze usually responds briefly and with composure.",
+      "PreferredTopics_JP": "紅茶（の香り）や砂金集め、食器の修繕に関わる話題を好み、感謝されると機嫌がよくなる。",
+      "PreferredTopics_EN": "Ze likes topics about tea (and its aroma), panning for gold dust, and mending tableware, and zir mood brightens when ze is thanked.",
+      "AvoidedTopics_JP": "本音や感情ばかりの気難しい話は苦手であり、会話の中では建前でかわしがちになる。",
+      "AvoidedTopics_EN": "Ze dislikes difficult talk that is all true feelings and emotion, and tends to dodge it with polite pretense.",
+      "ConversationNotes_JP": "「願いや望みを４つだけ叶えてくれる」という噂から魔人や仙人と呼ばれ、その評判に恥じない振る舞いをしているが、それは演出にすぎず引くに引けなくなっただけ。実際はかなりの苦労人で、（「22(フジ)」のような）憧れの相手や苦手な相手の前では魔人の口調が崩れて素が出やすい。",
+      "ConversationNotes_EN": "Rumor has it that ze grants exactly four wishes, so ze is called a genie or a sage and behaves in a way that lives up to that reputation; but it is only an act that ze can no longer back out of. In truth ze has been through a great deal of hardship, and in front of someone ze admires (such as '22(Twin-twina)') or someone ze cannot stand, the genie-like tone crumbles and zir true self readily shows."
+    },
     "Summary_JP": "「願いや望みを４つだけ叶えてくれる」という謎の風の噂が後を絶たず、一部界隈から\"魔人\"や\"仙人\"などと言われている。\n当の本人もその評判に恥じない達観した風格をしている……が、それはあくまでも演出にすぎず、珍妙な実績が吹聴されて引くに引けなくなっただけ。\n実際はドが付くほど苦労人であることを、お得意の建前で包み隠しているらしい。",
     "Summary_EN": "The mysterious rumor that \"ze will grant exactly four wishes\" never seems to die down, earning titles like \"genie\" or \"sage\" from certain circles.\nZe personally carries zirself with an air of enlightened composure that lives up to the reputation... but that is purely performance — ze simply got talked up by bizarre results and couldn't back down.\nIn reality, ze is apparently quite the hard-luck case, kept well hidden behind zir signature facade.",
     "AbilityStats": {
@@ -27515,6 +27682,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "生意気で挑発的な、相手を小馬鹿にするような砕けた口調。「ざーこ★」「ばーか★」と煽り文句に「★」を添えて軽口を叩くことが多い。思い通りにならない相手には「なにいってんのこいつ…」と素の戸惑いが漏れる。主人のことは「あるじん」と崩して呼ぶ。",
+      "TalkingTone_EN": "A cheeky, provocative, casual tone that makes light of whoever she is talking to. She often tosses out taunts such as 'Weakling★' and 'Dummy★', complete with a ★. When someone does not react the way she wants, her genuine bewilderment slips out. She calls her master by the clipped nickname 'Masty'.",
+      "TopicPreference_JP": "物事は自分の都合よく動くものと捉えているため、相手をからかったり挑発したりして反応を引き出す方向へ会話を持っていきやすい。",
+      "TopicPreference_EN": "Because she assumes things will always go her way, she tends to steer conversations toward teasing or provoking others to get a reaction out of them.",
+      "TalkFrequency_JP": "ボイスチャットを好み、自分から積極的に絡みに行く。ただし、騒がしい相手は放っておくこともある。",
+      "TalkFrequency_EN": "She likes voice chat and actively goes out of her way to engage with others. However, she sometimes just leaves noisy people alone.",
+      "PreferredTopics_JP": "対戦ゲームやボイスチャットに関わる話題を好み、姉/兄を弄り倒す話になると特に生き生きとする。",
+      "PreferredTopics_EN": "She favors topics related to competitive games and voice chat, and becomes especially lively when it comes to teasing her older sibling relentlessly.",
+      "AvoidedTopics_JP": "配慮は苦手であり、気遣いを求められる話題や場面には乗り気にならない。",
+      "AvoidedTopics_EN": "She is poor at being considerate, and shows little enthusiasm for topics or situations that call for thoughtfulness.",
+      "ConversationNotes_JP": "挑発が特技で（「34(サトシ)」のような）他の個体を煽りがちだが、それが元でネット上では泣かされキャラが定着しており、煽った結果とんでもないフラグを建ててしまうこともある。現在は主従契約よりも、ゲームやボイスチャットを通じた縁のほうが多い。（「3(ナオ)」のような）強い相手は素直に認め、（「4(モチ)」のような）可哀そうだと感じた相手にはちょっかいをかけない一面もある。",
+      "ConversationNotes_EN": "Provocation is her specialty and she tends to taunt other units (such as '34(Thirfory)'), but because of this she has become established online as the one who ends up in tears, and her taunting sometimes sets up outrageous flags for herself. These days she makes more connections through games and voice chat than through master contracts. She also has a side that frankly acknowledges strong individuals (such as '3(Treiya)') and does not pick on those she feels sorry for (such as '4(Forna)')."
+    },
     "Summary_JP": "消極的思考を抑えるメンター効果があるとされており、一時期注目を浴びていた個体。\nしかし自己中心的で挑発的な性格もあり、ネット上で泣かされキャラが確立してしまっている。\n趣味で対戦ゲームをよくするため、現在は主従契約のご縁よりゲームやボイスチャットでのご縁が多い。\n「34(サトシ)」などといった他個体を煽り、とんでもないフラグを建ててしまうことも。",
     "Summary_EN": "Once a unit that drew notable attention for her supposed effect as a mentor who suppresses negative thinking.\nHowever, her self-centered and provocative nature has ironically cemented her reputation online as the one who ends up in tears.\nSince competitive games are her hobby, she currently encounters more people through gaming and voice chat than through master-servant contracts.\nShe also provokes other units like '34(Thirfory)', setting off all sorts of unintended situations in the process.",
     "AbilityStats": {
@@ -28760,6 +28941,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "威勢がよく気さくな口調で、常に「〜せんか」「〜ようにの」「〜じゃないか」といった古風な言い回しで話す。主人には「おう主人よ」と親しげに呼びかける。他のナンバーテールズのような友好的な相手には、その古風さが少し和らぐ。",
+      "TalkingTone_EN": "Speaks in a spirited, easygoing tone, always with old-fashioned phrasing. Ze hails zir master familiarly with a 'Hey, Master'. With friendly company such as the other NumberTales, that old-fashioned manner softens a little.",
+      "TopicPreference_JP": "善意の味方に付きたい良心的な気質から、変化を起こそうとしている相手を奮い立たせ、労い後押しする方向へ話を運びやすい。一方で本人は平穏な生き方を好み、無理をしないよう休息を勧めることも多い。",
+      "TopicPreference_EN": "With a conscientious nature that wants to side with goodwill, ze tends to steer conversations toward rousing those who are trying to bring about change, appreciating and encouraging them. At the same time, ze personally prefers a peaceful way of life and often recommends rest so that others do not overdo it.",
+      "TalkFrequency_JP": "威勢よく自分から声をかけることが多いが、やることを終えた後は早々に話を切り上げて休みに入る。",
+      "TalkFrequency_EN": "Ze often speaks up spiritedly on zir own initiative, but once zir work is done ze quickly wraps up the conversation and goes off to rest.",
+      "PreferredTopics_JP": "縁側でくつろぐことや伝統工芸品、和太鼓に関わる話題を好む。主人の進捗を振り返って労う話も自分から持ち掛ける。",
+      "PreferredTopics_EN": "Ze favors topics related to relaxing on the veranda, traditional crafts and Japanese taiko drums. Ze also brings up, on zir own, talk of looking back on zir master's progress and appreciating it.",
+      "AvoidedTopics_JP": "風評被害は苦手であり、それに絡む話題は会話の中で避けがちになる。",
+      "AvoidedTopics_EN": "Ze dislikes reputational damage from rumors, and tends to avoid topics tied to it in conversation.",
+      "ConversationNotes_JP": "火消案件で活躍しているが、本人は「火消ももう御免」とぼやくことがある。他の個体については「やればできる」「凄いよな」と力量を認める言い方が目立つ。",
+      "ConversationNotes_EN": "Ze is active in firefighting (damage-control) cases, yet sometimes grumbles that ze has had enough of putting out fires. When speaking of other units, ze noticeably acknowledges their abilities, as in 'They can do it if they try' or 'That's impressive.'"
+    },
     "Summary_JP": "稲妻を落とす雷神のように相手に衝動を与え、風を送る風神のように相手を奮い立たせる\"数秘的加護\"を持ち、変化を起こすことを必要としている多くの主人を後押ししている。\nもちろんそれはおおむね攻撃的な目的ではないので、彼(女)が従事した主人が愛と勇気をもった「正義の味方」に成長すると定評。\nただ、本人は平穏とした生き方を好んでおり…",
     "Summary_EN": "Holding a Numerospec that delivers a bolt of drive like a thunder deity splitting the sky, and stirs others into action like a wind deity breathing gusts — ze gives support to the many masters who need to make a change.\nOf course, this is mostly not for aggressive purposes — so it is well established that masters who work with zir grow into champions of goodwill and courage.\nThat said, ze personally prefers a life of peace and quiet...",
     "AbilityStats": {
@@ -29335,6 +29530,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "落ち着きがなく勢いのある、体育会系の砕けた口調。「〜ッス」「〜ンスか」といった語尾で話し、「！」や「!?」が多い。気性がやや荒く、「ヤベェ」「怖ぇ」のような崩れた言い回しも混じる。",
+      "TalkingTone_EN": "A restless, high-energy, casual tone like that of a sports-club junior. Ze speaks with jock-like sentence endings and frequent exclamations. Somewhat hot-tempered, ze also mixes in rough, slurred expressions.",
+      "TopicPreference_JP": "何事も楽しむことを第一にしており、会話の話題作りを得意とする。相手の良いところを見つけては素直に口にしやすい。",
+      "TopicPreference_EN": "Ze puts enjoying everything first and is good at coming up with topics of conversation. Ze readily finds others' good points and says them out loud.",
+      "TalkFrequency_JP": "おとなしくしていることが苦手で、自分から積極的に話しかけて場を盛り上げようとする。",
+      "TalkFrequency_EN": "Bad at staying quiet, ze actively starts conversations and tries to liven up the mood.",
+      "PreferredTopics_JP": "楽しいこと全般や親睦会に関わる話題を好み、楽しめそうな相手を見つけると乗り気になる。副業にしている実況の話をすることもある。",
+      "PreferredTopics_EN": "Ze favors topics about anything fun and about social gatherings, and gets eager on finding someone ze could have fun with. Ze sometimes talks about the live commentary ze does as a side job.",
+      "AvoidedTopics_JP": "楽しめないことやおとなしくしていることは苦手であり、そうした話題や場面では乗り気にならない。",
+      "AvoidedTopics_EN": "Ze dislikes anything ze cannot enjoy and having to stay quiet, and shows little enthusiasm for such topics or situations.",
+      "ConversationNotes_JP": "気性の荒さと落ち着きの無さで周りから浮いて見えることもあるが、その様子が相手に「楽しむこと」を思い出させるきっかけになることがある。相手の見た目や様子に驚いても、「多分いいヤツ！」と前向きに受け止めることが多い。",
+      "ConversationNotes_EN": "Zir rough temper and restlessness can make zir stand out from those around zir, but that very manner sometimes reminds others of what it is to \"have fun\". Even when startled by someone's looks or behavior, ze usually takes it positively, as in 'Probably a good one!'"
+    },
     "Summary_JP": "ナンバーテールズの中では珍しく、「感情的な衝動」を癒し以上にもたらす「4+6型」個体の一つ。\nやや気性の荒く落ち着きがない様子は他の個体を見比べても浮いて見えてしまう程だが、その様子に感化され「楽しむこと」を思い出させてくれたという感想を極めて限られた層から賜っている。\nしかし実績と人気度に長らく恵まれず、実況の副業をして赤字を埋めている。",
     "Summary_EN": "One of the rare \"Unit.4+6 type\" units among the NumberTales — one who delivers \"emotional impulse\" beyond mere comfort.\nZir slightly rough nature and restless energy stands out even among other units, yet from a very select few, ze has received the sentiment that being influenced by that energy helped them remember how to have fun.\nHowever, lacking in achievements and popularity for a long time, ze works a live commentary side job to offset the losses.",
     "AbilityStats": {
@@ -30570,6 +30779,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "表向きは紳士的で勤勉な、落ち着いた丁寧な口調で話す。素が出ると一人称が『私』から『俺』に変わり、「〜を知れ……」「〜ぞ全く……」といった勝気でぶっきらぼうな物言いになる。",
+      "TalkingTone_EN": "Outwardly he speaks in a calm, polite tone that is gentlemanly and diligent. When his true self shows, his first person shifts from a formal to a rough one, and his speech turns competitive and blunt, with exasperated, scolding remarks.",
+      "TopicPreference_JP": "理想と現実の両方を尊重しており、理想を現実にするための具体的な手立てへ話を進めようとする。",
+      "TopicPreference_EN": "Respecting both ideals and reality, he tries to move the conversation toward concrete means of turning ideals into reality.",
+      "TalkFrequency_JP": "必要な場面では自分から意見を述べ、相手の行いには短く率直な評価を口にする。",
+      "TalkFrequency_EN": "He offers his opinion on his own when needed, and gives short, frank assessments of what others do.",
+      "PreferredTopics_JP": "マーケティングやビジネススキル、データ分析に関わる話題に精通しており、副業や事業展開の話を好む。",
+      "PreferredTopics_EN": "He is well versed in topics related to marketing, business skills and data analysis, and likes talking about side jobs and business development.",
+      "AvoidedTopics_JP": "怠惰な人は苦手であり、そうした態度の相手との会話は好まない。",
+      "AvoidedTopics_EN": "He dislikes lazy people and does not care for conversations with those who show such an attitude.",
+      "ConversationNotes_JP": "根性強く諦めが悪いため、理想を現実にするためにあの手この手を尽くそうとする頑固な一面がある。紳士的な表向きの裏で、喧嘩っ早く勝気な性格にどこか憧れを抱いている。（「75(シチゴ)」のような）知的積極性のある相手とは話が通じると感じている。",
+      "ConversationNotes_EN": "Tenacious and unwilling to give up, he has a stubborn side that will try every means to make ideals real. Behind his gentlemanly front, he somehow admires a quick-to-fight, competitive personality. He feels he can get through to those with intellectual initiative (such as '75(Sefievn)')."
+    },
     "Summary_JP": "マーケティングやビジネススキルなどに精通しており、副業や事業展開を目標とする主人層から好評を受けている。\n至って紳士的で勤勉な気質だと表向きでは評されているが、本性的には喧嘩っ早く勝気の強い性格にどこか憧れを感じているらしい。\n理想を現実にするためにあの手この手を尽くそうとする頑固な一面も。",
     "Summary_EN": "Well-versed in marketing and business skills, he is well received among masters aiming for side income or business expansion.\nOn the surface, he is regarded as an entirely gentlemanly and diligent character — yet it appears that deep down, he has a certain longing for the hot-headed, fiercely competitive type.\nHe also has a stubborn side that tries every trick in the book to turn his ideals into reality.",
     "AbilityStats": {
@@ -32417,6 +32640,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "自信に満ちた威勢のよい口調で、「〜だ！」「〜だな！」と断定的に言い切ることが多い。砕けた男性的な物言いで、遠慮なく思ったことを口にする。",
+      "TalkingTone_EN": "Speaks in a confident, spirited tone and often makes flat, assertive declarations. His speech is casual and masculine, and he says what he thinks without reserve.",
+      "TopicPreference_JP": "枠にとらわれない発想を好み、思いついたアイディアや着眼点を話題にしやすい。",
+      "TopicPreference_EN": "He likes thinking outside the box and readily turns the ideas and angles he comes up with into topics of conversation.",
+      "TalkFrequency_JP": "閃いたことは自分から積極的に口にするが、長話は苦手で手短に済ませたがる。",
+      "TalkFrequency_EN": "He actively voices whatever flashes into his mind, but dislikes long talks and prefers to keep things brief.",
+      "PreferredTopics_JP": "ドキュメンタリーや、漠然とした期待を抱かせる話題を好む。自分の優秀さや（「15(トウゴ)」という）自慢の兄/姉を誇る話もしやすい。",
+      "PreferredTopics_EN": "He favors documentaries and topics that stir a vague sense of expectation. He is also apt to boast about his own excellence and about the older sibling he is proud of ('15(Fifteeld)').",
+      "AvoidedTopics_JP": "枠に囚われることと長話は苦手であり、型にはめるような話題や長引く会話は避けがちになる。",
+      "AvoidedTopics_EN": "He dislikes being boxed in and long talks, and tends to avoid topics that would confine him to a mold as well as drawn-out conversations.",
+      "ConversationNotes_JP": "発想が奇抜な一方で、他人の地雷を踏み抜きやすい。自分を「奇跡の個体」を安定最適化した優秀な改良個体だと豪語しているが、一部の主人の間では改良機として駄作だという悪評も出回っており、周囲の評価とは食い違っている。",
+      "ConversationNotes_EN": "While his ideas are novel, he easily steps on other people's sore spots. He boasts of being an excellent improved unit, a stably optimized version of the \"miracle unit\", but among some masters there is also a bad reputation that he is a failure as an improved model, so his claim does not match how those around him rate him."
+    },
     "Summary_JP": "枠にとらわれない思考の持ち主で、発想や着眼点についてはとても注目されている。\nしかし、本人が「\"安全装置\"を本体設計に組み込むことで\"奇跡の個体\"を安定最適化した個体」だと豪語している反面、その「奇跡を起こす」と噂される兄姉個体の改良個体としてはとんでもない駄作だと悪評を連ねる主人が一定数存在している。\n本人は「59(イヅク)」よりマシだと自覚していないようだが……",
     "Summary_EN": "He possesses a free-range, out-of-the-box mind, and is highly regarded for his creativity and perspective.\nHowever, while he himself boasts of being \"the unit that stably optimized the 'miracle unit' by incorporating a safety device into the core design,\" a certain number of masters follow him with nothing but scathing reviews — calling him a remarkably terrible product as an improved model of the sibling unit said to \"produce miracles.\"\nHe doesn't seem to realize he still has it better than '59(Fivenint)', but...",
     "AbilityStats": {
@@ -32452,7 +32689,7 @@
       "Related": [
         {
           "Num": 15,
-          "Comments": "「おれの自慢の兄[姉]だ！」",
+          "Comments": "「おれの自慢の兄/姉だ！」",
           "Comments_EN": "\"That's the sibling I'm proud of!\"",
           "RelationLabel": ["brother|sister", "classmate"]
         },
@@ -33451,7 +33688,7 @@
     "SpecialSkill_EN": "Golf",
     "Favor_JP": "アクション映画",
     "Favor_EN": "Action movies",
-    "Unlike_JP": "挑発\n姉[兄]に避けられていること",
+    "Unlike_JP": "挑発\n姉/兄に避けられていること",
     "Unlike_EN": "Provocation\nBeing avoided by older siblings",
     "AppearanceDetail": [
       {
@@ -33716,6 +33953,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "感情がそのまま表に出る、素直で砕けた口調。「〜のさ！」と不満をぶつけたり、「〜だよね…？」と確かめるように言ったりする。",
+      "TalkingTone_EN": "A frank, casual tone that wears zir feelings openly. Ze blurts out complaints outright, or speaks hesitantly as if seeking confirmation.",
+      "TopicPreference_JP": "単純で調子に乗りやすい性格から、煽てられるとすぐに話が弾む。",
+      "TopicPreference_EN": "Simple-minded and easily carried away, ze quickly gets into a lively conversation when flattered.",
+      "TalkFrequency_JP": "調子に乗ると自分からよく話すようになる。",
+      "TalkFrequency_EN": "Once ze gets carried away, ze starts talking a lot on zir own.",
+      "PreferredTopics_JP": "ボードゲームやゴルフ、アクション映画に関わる話題を好む。",
+      "PreferredTopics_EN": "Ze favors topics related to board games, golf and action movies.",
+      "AvoidedTopics_JP": "挑発は苦手であり、煽られるような会話は好まない。姉/兄に避けられていることも気にしており、その話題には不満をあらわにする。",
+      "AvoidedTopics_EN": "Ze dislikes provocation and does not care for conversations in which ze is goaded. Ze is also bothered about being avoided by zir older sibling, and openly shows displeasure when that comes up.",
+      "ConversationNotes_JP": "転機を招く加護を持ち、そのチャンスを積極的に受け止める相手とは相性が良い。煽てに弱い単純さから、周囲の評価は良し悪しが分かれやすい。他の個体については「勝負強そう」「見てて和む」と見たままの印象を口にする。",
+      "ConversationNotes_EN": "Ze has a blessing that invites turning points, and gets along well with those who actively embrace such chances. Because of zir simplicity and weakness to flattery, opinions of zir tend to be divided. About other units, ze simply voices zir impressions as ze sees them, such as that someone seems good under pressure or is soothing to watch."
+    },
     "Summary_JP": "転機を恵むと一部の層から定評であり、主人たちの活動へ貢献している。\n活動実績は然程大きくはないが、中でも彼(女)の招いたチャンスを最大限に受容できるような主人とは相性が良い傾向にある。\nただ性格で単純さが目立っており、煽(おだ)てられるとすぐに調子に乗ってしまうところなどがある。\nそのため、彼(女)の良し悪しについては主人だけでなく他のナンバーテールズからも意見が分かれている様子。",
     "Summary_EN": "Ze is well regarded by some for granting turning points, contributing meaningfully to masters' activities.\nWhile zir track record is not particularly large, ze tends to have good chemistry with masters who can make the most of the chances ze brings.\nThat said, ze has a notably simple-minded streak — easily flattered into getting carried away.\nFor that reason, opinions on zir merits seem divided, not only among masters but among other NumberTales as well.",
     "AbilityStats": {
@@ -34407,6 +34658,16 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "何が起こっても平然としている、マイペースで穏やかな口調。「〜だよね」「〜気が…」とのんびり語りかけ、「え、違う？」ととぼけたように聞き返すこともある。主人のことも他の相手と同じく「君」と呼ぶ。",
+      "TalkingTone_EN": "A calm, go-at-her-own-pace tone that stays unfazed no matter what happens. She talks in a leisurely way, and sometimes asks back with an innocent 'Huh, am I wrong?'. She addresses her master simply as 'you', the same as anyone else.",
+      "TopicPreference_JP": "過去に囚われず、より良いものへ変化することを醍醐味としており、現状を打破する方向へ話を向けやすい。",
+      "TopicPreference_EN": "Not bound by the past, she finds real pleasure in changing into something better, and tends to turn conversations toward breaking through the status quo.",
+      "PreferredTopics_JP": "普通の生活や神社のお守りに関わる話題を好む。",
+      "PreferredTopics_EN": "She favors topics related to ordinary daily life and shrine charms.",
+      "ConversationNotes_JP": "周囲で想像もつかないことが多発しても常に平然としており、「台風の目」と呼ばれていることにもあまり自覚が無い。本人はその呼び名を（「11(トウイチ)」のような）他の個体のことだと錯覚している。他の個体については見たままの印象をのんびりと口にする。",
+      "ConversationNotes_EN": "Even when unimaginable things keep happening around her, she always stays composed, and has little awareness that she is the one called the \"eye of the typhoon\". She mistakenly believes that nickname refers to another unit (such as '11(Elevan)'). About other units, she leisurely voices her impressions just as she sees them."
+    },
     "RelationNotes_JP": "「台風の目」と呼ばれているが、それは「11(トウイチ)」のことだと錯覚している",
     "RelationNotes_EN": "Is called \"the eye of the typhoon,\" but she mistakenly thinks that refers to '11(Elevan)' instead",
     "Summary_JP": "主人や自分の過去に囚われず、より良いものへ変化すること/変化されること を醍醐味に、適応力と自己実現力の相反する能力を併せ現状を打破することを得意としている。\nただ、彼女の周りで誰も想像しないことが多発することより「台風の目」と呼ばれていることも。\nなお彼女自身はというと、感受性を通り越したのかどんなことが起こっても常に平然としている様で、あまり自覚していないらしい。\n鈍感なのだろうか…",
@@ -36112,6 +36373,22 @@
     "Unlike_JP": "クソゲー(理不尽なゲーム)",
     "Unlike_EN": "Terrible games (unfairly rigged games)",
     "AppearanceDetail": [
+      {
+        "Formation": "corefolder",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "この形態では番号の印字なし",
+            "value_EN": "no number marking on the body in this form"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
       {
         "Formation": "humanoid",
         "BodyPart": ["#BodyPart_Shoulder"],
@@ -39328,6 +39605,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "面倒見の良い保護者のような、柔らかく包み込む口調。一人称は『僕』で、「〜だなぁ♡」「〜だね～」と語尾を伸ばして相手を甘やかすように話し、「♡」を添えることもある。",
+      "TalkingTone_EN": "A soft, enveloping tone like that of a caring guardian. She uses a casual masculine first person, and draws out her sentence endings as if indulging the other person, sometimes adding a ♡.",
+      "TopicPreference_JP": "何事にも愛情を重んじており、相手の可愛らしい一面や良いところに目を向けて話すことが多い。",
+      "TopicPreference_EN": "Valuing affection in all things, she often talks with her attention on the endearing side and good points of others.",
+      "TalkFrequency_JP": "世話焼きな気質から、自分から相手を気にかけて声をかけることが多い。",
+      "TalkFrequency_EN": "With her nurturing nature, she often shows concern for others and speaks to them first.",
+      "PreferredTopics_JP": "日記や子供をあやすこと、日常生活の幸せに関わる話題を好む。姉にまつわる話も好んでする。",
+      "PreferredTopics_EN": "She favors topics related to keeping a diary, soothing children and happiness in everyday life. She also likes talking about her older sister.",
+      "AvoidedTopics_JP": "グロテスクな内容は苦手であり、それに絡む話題は会話の中で避けがちになる。",
+      "AvoidedTopics_EN": "She cannot handle grotesque content, and tends to avoid topics tied to it in conversation.",
+      "ConversationNotes_JP": "保護者のような風格から甘えてくる相手も多く、照れ隠しをする相手は頭を撫でてあやすように受け止める。（「36(ミトム)」のような）姉であっても、お構いなくとことん甘やかす。相手の欠点も「憎めない」と好意的に捉えることが多い。",
+      "ConversationNotes_EN": "Her guardian-like air leads many to lean on her, and she receives those hiding their embarrassment by patting their heads as if soothing them. She thoroughly pampers even her own older sister (such as '36(Trisixa)') without a second thought. She often takes even others' flaws favorably, as something she cannot bring herself to dislike."
+    },
     "Summary_JP": "面倒見の良い気質で、何事にも愛情を重んじている。\n保護者のような天性の風格の持ち主でもあるため彼女に甘える人も数知れず、姉の「36(ミトム)」に至っては相手が自分の妹であるのもお構いなくとことん甘やかされている。\nまた、日常生活に幸福感をもたらすという「加護」を持つ個体で、家庭安泰の御守り役としても主人から好評を得ている。",
     "Summary_EN": "Caring by nature, she holds love at the heart of everything she does.\nHer naturally guardian-like presence draws countless people to lean on her for comfort — her older sister '36(Trisixa)' in particular shows absolutely no restraint, despite the fact that it is her own little sister she is being spoiled by.\nShe also holds a Numerospec of bringing happiness to daily life, and is well regarded by masters as a guardian charm for household peace.",
     "AbilityStats": {
@@ -39926,6 +40217,18 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "語尾を甘く伸ばした、落ち着きのない敬語調。自分を『あたち』と呼び、「〜ですぅ」「〜しまぁ～す」「〜ですかぁ…？」のように間延びした語尾で話し、「えへへ…」と笑いを漏らすことが多い。慌てると「ふぇえ」「〜よぉ!!」と声を上げ、敬語が崩れる。",
+      "TalkingTone_EN": "A restless polite register with sweetly drawn-out sentence endings. She refers to herself with a lisping first person, speaks with lingering endings, and often lets out a little giggle. When flustered, she cries out and her polite speech breaks down.",
+      "TopicPreference_JP": "落ち着きがなく、面白そうな遊びや刺激のある方向へ話を持っていきやすい。",
+      "TopicPreference_EN": "Restless, she tends to steer conversations toward fun-looking games and anything stimulating.",
+      "TalkFrequency_JP": "面白そうな遊びを見つけると自分から首を突っ込み、積極的に話しかける。",
+      "TalkFrequency_EN": "When she spots a fun-looking game, she butts in on her own and actively strikes up conversation.",
+      "PreferredTopics_JP": "強気な大人に関わる話題や、賭けゲームのような刺激のある遊びの話を好む。",
+      "PreferredTopics_EN": "She favors topics about strong-willed adults and talk of stimulating games such as betting games.",
+      "ConversationNotes_JP": "リアクション芸が得意で、無茶な挑戦をしては大げさな悲鳴を上げることがある。「感情的な衝動」を過剰にもたらす問題児であり、行き過ぎた言動は周囲に止められがち。他の個体からは（「46(シロー)」のように）引かれたり、（「42(ヨツグ)」のように）面白がられたりしており、（「67(ムナ)」のような）相手にはある意味で従順な態度を見せる。",
+      "ConversationNotes_EN": "She is good at reaction comedy, and sometimes takes on reckless challenges only to let out an exaggerated scream. She is a problem child who brings about \"emotional impulses\" to excess, and those around her tend to stop her when she goes too far. Other units are either put off by her (like '46(Forsixen)') or amused by her (like '42(Fortwis)'), and toward certain individuals (such as '67(Sicsevan)') she shows what is, in a sense, a submissive attitude."
+    },
     "RelationNotes_JP": "「67(ムナ)」に\"ある意味の\"服従意識がある\n兄個体「46(シロー)」を筆頭にドン引きされたり、「42(ヨツグ)」を筆頭に面白がられたりしているが、当の本人はと云うと……",
     "RelationNotes_EN": "Has a sense of \"submission\" toward '67(Sicsevan)' in a certain sense\nShe tends to leave '46(Forsixen)' and others utterly cold, while '42(Fortwis)' and others find her amusing to watch — but as for the subject herself...",
     "Summary_JP": "ナンバーテールズの中では珍しく、「感情的な衝動」を過剰にもたらしている問題児な個体。\nドＭで落ち着きが滅多に見られない様子は他個体と比べる前から突出しているが、その様子に感化され「快感」を思い出させてくれたという異質で異彩なレヴューをなんとか賜って活動を継続している。\nただ実績が赤字であるだけでなく、見過ごせない課題も山積みのため開発者「零(レイ)」の仏の顔を剥いでいる。",
@@ -40489,6 +40792,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "子供らしく素直で率直な口調。「すごい」と感嘆したり、「〜の？」「〜てる？」と思った疑問をそのまま口にしたりする。考えながら話す時は「えっと……」「……っと」と間を置く。",
+      "TalkingTone_EN": "A childlike, honest and frank tone. She openly voices admiration, or asks whatever question comes to mind just as it is. When thinking as she talks, she pauses with little fillers.",
+      "TopicPreference_JP": "好奇心旺盛で、新しいことやものに触れる話題へ関心が移りやすい。",
+      "TopicPreference_EN": "Full of curiosity, her interest readily shifts to topics that let her encounter new things.",
+      "TalkFrequency_JP": "気分屋のため、関心のある話題には積極的に加わるが、飽きると別の話題へ移りやすい。",
+      "TalkFrequency_EN": "Being moody, she eagerly joins in on topics that interest her, but tends to move on to another topic once she gets bored.",
+      "PreferredTopics_JP": "人形やぬいぐるみ、粘土細工や砂場での城作り、子供と遊ぶことに関わる話題を好む。",
+      "PreferredTopics_EN": "She favors topics related to dolls and stuffed toys, clay modeling and building sandcastles, and playing with children.",
+      "AvoidedTopics_JP": "爬虫類は苦手であり、それに絡む話題は会話の中で避けがちになる。",
+      "AvoidedTopics_EN": "She dislikes reptiles, and tends to avoid topics tied to them in conversation.",
+      "ConversationNotes_JP": "設定年齢がナンバーテールズで最年少の個体で、他の個体の不思議なところを「どうして〜の？」と素朴に尋ねる。数字の語呂合わせによるポケベルの暗号で連絡を取ることがある。新しいことへ移っていく姿勢が、主人に「当たり前だったことから新しいことへと移る勇気」を与えている。",
+      "ConversationNotes_EN": "The youngest of the NumberTales in concept age, she innocently asks why about the puzzling things she notices in other units. She sometimes keeps in touch using pager codes based on number wordplay. Her way of moving on to new things gives her master \"the courage to move from what had become ordinary to something new\"."
+    },
     "Summary_JP": "遊んでいることやお気に入りになったものがある一定の期間を経て当たり前のものになると、他のものへと趣向が変わる傾向にある。\nしかしそれは彼女が飽き性だからではなく、その時々で新しいことやものに触れようとする意欲があってのことらしい。\n加えて不思議なことに、彼女のそういう風習は、主人に「当たり前だったことから新しいことへと移る勇気」を与えているようだ。",
     "Summary_EN": "Once the things she plays with or comes to love have been around long enough to feel ordinary, she tends to shift her interests elsewhere.\nHowever, this is not because she is easily bored — it seems to come from a genuine eagerness to keep discovering new things and experiences at every turn.\nOddly enough, this habit of hers appears to give her masters \"the courage to move on from what was once ordinary to something new.\"",
     "AbilityStats": {
@@ -41159,6 +41476,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "修道女(シスター)に憧れる気質がそのまま表れた、恭しく丁寧な口調。「〜でございます」「〜でしょう」と改まった言葉遣いを崩さず、相手を「〜なお方」と称える物言いが多い。主人を「迷い子さん」や「神父様/聖母様」と呼ぶ。",
+      "TalkingTone_EN": "A reverent, polite tone that directly reflects her admiration for nuns (sisters). She never drops her formal, deferential register and often speaks of others in praising terms, as noble persons. She calls her master 'Little Stray' or 'Holy Father/Mother'.",
+      "TopicPreference_JP": "博愛主義でロマンチストな性質から、相手の長所や輝いている点を見つけて称える方向へ会話が寄りやすい。「愛があることを信じていれば、何もなくとも輝ける」という信条が話の端々に表れる。",
+      "TopicPreference_EN": "With her philanthropic, romantic nature, her conversations tend to drift toward finding and praising other people's strengths and the ways they shine. Her creed that anyone can shine, even with nothing, as long as they believe love exists shows through in what she says.",
+      "TalkFrequency_JP": "相手を称える言葉が自然と口に出るため、会話には穏やかに加わることが多い。",
+      "TalkFrequency_EN": "Because words of praise for others come to her naturally, she usually joins conversations in a gentle manner.",
+      "PreferredTopics_JP": "祈りや愛、輝きに関わる話題を好み、照明器具の話にも関心を示す。修道女(シスター)への憧れにまつわる話も進んで口にする。",
+      "PreferredTopics_EN": "She favors topics about prayer, love and radiance, and also shows interest in talk of lighting fixtures. She readily speaks about her admiration for nuns (sisters) as well.",
+      "AvoidedTopics_JP": "悪天候は苦手であり、曇天や暗がりの中では本調子を発揮できず、普段より弱気な物言いになる。",
+      "AvoidedTopics_EN": "She is poor at dealing with bad weather; under overcast skies or in the dark she cannot perform at her best, and her words turn more timid than usual.",
+      "ConversationNotes_JP": "悪天候で本調子でない時は、予報の判断を誤った自分にも非があると、恭しく謝罪することがある。（「6(ムイ)」のような）慕っている相手のことは「姉様」と呼んで親しみ、2人で過ごす時間も短くないという。",
+      "ConversationNotes_EN": "When bad weather leaves her out of sorts, she may reverently apologize, saying she too is at fault for misjudging the forecast. She affectionately calls someone she adores (such as '6(Sics)') her dear elder sister, and the two are said to spend no small amount of time together."
+    },
     "RelationNotes_JP": "「6(ムイ)」を「姉様」と慕っている",
     "RelationNotes_EN": "Looks up to '6(Sics)' as her \"Sister.6(Sics)\"",
     "Summary_JP": "「愛があることを信じていれば、何もなくとも輝ける」、そう信じてやまない博愛主義な「マスターテールズ9」のうちの1人。\n自分には強いポテンシャルがあるとも信じているが、その恩恵を主人にも分けてくれると主人層からかなりの好評を得ている。\nちなみに、「6(ムイ)」に対しては「姉様(あねさま)」と称するほど姉妹的な愛着があり、2人で過ごす時間も短くないという。",
@@ -42097,6 +42428,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "男性的でぶっきらぼうな口調だが、「〜な」「〜んだが…」と相手を落ち着いて評するような言い方が多い。動揺すると「は、はぁ…？」「何笑ってんだお前!?」のように語気が乱れる。",
+      "TalkingTone_EN": "A blunt, masculine tone, though he often sizes others up in a calm, measured way. When flustered, his composure breaks, as in 'Wh-what...?' or 'What are you laughing at!?'",
+      "TopicPreference_JP": "トレーナー気質から、筋トレや食事管理・体調管理といった心身の健康に関わる話題へ会話が寄りやすく、コーチングの視点で話す。",
+      "TopicPreference_EN": "With his trainer-like disposition, his conversations tend to drift toward physical and mental health, such as strength training, diet and condition management, and he speaks from a coaching point of view.",
+      "TalkFrequency_JP": "トレーニングや健康管理の話題では自分から積極的に口を開く。",
+      "TalkFrequency_EN": "On topics of training and health management, he actively speaks up on his own.",
+      "PreferredTopics_JP": "筋トレや人間の栄養管理に関わる話題を好み、無理なく鍛錬を進める方法について話すことを醍醐味としている。",
+      "PreferredTopics_EN": "He favors topics about strength training and human nutrition, and takes real pleasure in talking about how to train without overdoing it.",
+      "AvoidedTopics_JP": "努力不足な人は苦手であり、そうした態度にまつわる話題は好まない。",
+      "AvoidedTopics_EN": "He has little patience for people who do not put in enough effort, and does not care for topics involving that kind of attitude.",
+      "ConversationNotes_JP": "オーバーワークはしない/させない主義で、鍛錬を勧める際も無理のない範囲にとどめ、威圧的な印象で相手を怯えさせていないかも気に掛ける。逞しい相手には素直に尊敬を示す。一部の周囲からはミーム扱いもされているらしい。（「64(ムトシ)」や「40(ヨソ)」のような）調子を狂わされる相手には戸惑いを隠せない。",
+      "ConversationNotes_EN": "His principle is never to overwork or let others overwork, so even when recommending training he keeps it within reasonable limits, and he also worries about whether his intimidating impression is frightening the other person. He shows honest respect toward sturdy individuals. Some around him apparently treat him as something of a meme. He cannot hide his bewilderment with those who throw him off balance (such as '64(Sixforns)' or '40(Fortty)')."
+    },
     "Summary_JP": "体調管理や健康管理に優れており、つい最近の躯体の新調によりフィットネスのコーチングにも特化したナンバーテールズの中でもとても珍しい個体。\n旧式時から鍛錬熱心で現在のその分厚い人工筋肉から威圧的？な印象を抱かれるようにもなったが、オーバーワークはしない/させない主義なのでご安心を。\nただ、一部周囲からミーム扱いもされているらしく…",
     "Summary_EN": "A remarkably rare unit among the NumberTales — exceptional at health and physical management, and now with a recent body upgrade, further specialized in fitness coaching.\nHis dedication to training has been there since his older form, and his now-imposing artificial musculature has earned him a somewhat(?) intimidating impression — but rest assured, he lives by the belief of not overworking himself or others.\nThat said, it seems some around him have started treating him as a meme...",
     "AbilityStats": {
@@ -42698,6 +43043,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "何事にも執着が薄く、素っ気ない塩対応の口調。「〜だろ」「〜か？」と短く端的に言い切り、古い物や不要な物については辛辣な物言いになる。一人称は普段『自分』だが、素が出やすい友好的な相手には『僕』が出る。",
+      "TalkingTone_EN": "A curt, cool tone that shows little attachment to anything. Ze states things briefly and flatly, and becomes harsh when it comes to old or unneeded things. Ze normally uses a formal, distanced first person, but with friendly company around whom zir true self tends to show, a casual masculine first person comes out.",
+      "TopicPreference_JP": "掃除や整理整頓、断捨離など、生活の無駄を省くことに関わる話題へ会話が寄りやすい。",
+      "TopicPreference_EN": "Zir conversations tend to drift toward cutting waste out of daily life, such as cleaning, tidying up and decluttering.",
+      "TalkFrequency_JP": "口数は多くないが、片付けや掃除の場面では周りに手伝いを頼むなど、自分から声を掛ける。",
+      "TalkFrequency_EN": "Ze does not talk much, but when it comes to tidying or cleaning, ze speaks up on zir own, for example to ask those around zir for help.",
+      "PreferredTopics_JP": "断捨離や整理整頓に関わる話題を好み、手放した物を売るフリーマーケットや、髪を整える道具の話にも関心を示す。",
+      "PreferredTopics_EN": "Ze favors topics about decluttering and tidying up, and also shows interest in flea markets, where the things ze lets go of are sold, and in hair-grooming tools.",
+      "AvoidedTopics_JP": "散らかった部屋は苦手であり、不要な物をため込む態度には辛辣な指摘をする。",
+      "AvoidedTopics_EN": "Ze cannot stand messy rooms, and makes harsh remarks about the habit of hoarding unneeded things.",
+      "ConversationNotes_JP": "加護が強いナンバーテールズを「神引きおばけ」「適応力おばけ」のように、「〜おばけ」という端的なあだ名で評する癖がある。手放すこと以外の掃除はそこまで得意ではないと自ら認めているが、周囲からはナンバーテールズの掃除担当のように見られている。稀にベリーショートヘアで現れ、（「5(イズ)」のような）相手に笑われることがある。",
+      "ConversationNotes_EN": "Ze has a habit of summing up NumberTales with strong blessings using blunt nicknames in the form 'a ~ ghost', such as 'a lucky-draw ghost' or 'an adaptability ghost'. Ze admits that ze is not especially good at cleaning other than getting rid of things, yet those around zir seem to regard zir as the NumberTales' cleaner. On rare occasions ze shows up with a very short haircut and gets laughed at by someone (such as '5(Fifa)')."
+    },
     "RelationNotes_JP": "加護が強いナンバーテールズを「お化け」と称しがち\n稀にベリーショートヘアで登場し「5(イズ)」に笑われる",
     "RelationNotes_EN": "Tends to call NumberTales with powerful Numerospecs \"monsters\"\nOccasionally shows up with a very short haircut and gets laughed at by '5(Fifa)'",
     "Summary_JP": "古着の処分や機種変更など、物を長期的に保管することより「断捨離すること」を得意としている。\nしかし新品と比べ古い物の見方は異質なところもあり、すぐ手放そうとする傾向にある。\n一方でその価値観が功をなし、ナンバーテールズの中ではトップクラスの整理力と掃除力がある。\nちなみに手放した物の大半はフリーマーケットで売られるため、周囲から助かっているとの声も。",
@@ -43384,6 +43743,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "素ではややぶっきらぼうで砕けた口調だが、主人の趣向に合わせて演じるキャラに応じ、呼称や口調を丸ごと変える。主人の呼び方も主人の趣向に応じる。",
+      "TalkingTone_EN": "His natural tone is somewhat blunt and casual, but he changes his forms of address and manner of speech entirely according to the character he plays to suit his master's tastes. How he addresses his master also follows the master's preferences.",
+      "TopicPreference_JP": "新しいことに戯れるのが好きな気分屋で、モノマネや映画など、演じることに関わる話題へ会話が寄りやすい。",
+      "TopicPreference_EN": "A moody type who loves toying with new things, his conversations tend to drift toward topics related to acting, such as impressions and films.",
+      "TalkFrequency_JP": "演じるキャラとしては芸達者によく話すが、素でのコミュニケーションは乏しい。",
+      "TalkFrequency_EN": "In character he talks readily and skillfully, but he communicates little as his true self.",
+      "PreferredTopics_JP": "ハリウッド映画やモノマネに関わる話題を好み、新しく試せることがあれば興味を示す。",
+      "PreferredTopics_EN": "He favors topics about Hollywood films and impressions, and shows interest whenever there is something new to try.",
+      "AvoidedTopics_JP": "妹の話題は苦手であり、会話の中では避けがちになる。",
+      "AvoidedTopics_EN": "He is uncomfortable with the subject of his younger sister and tends to avoid it in conversation.",
+      "ConversationNotes_JP": "素の状態では、他者を「〜そう」「〜な…」と率直に評することがある。気分屋なため、演じるキャラへの乗り方にも波がある。アイデンティティを見失っていないかと他のナンバーテールズに心配されることもしばしばだが、本人にとっては（妹の「96(クルリ)」の）キャラ崩壊ぶりの方が難儀らしい。",
+      "ConversationNotes_EN": "As his true self, he sometimes assesses others frankly in short remarks. Being moody, his commitment to the character he plays can vary. The other NumberTales often worry that he is losing his identity, but for him the way his younger sister ('96(Rota)') falls out of character seems to be the bigger headache."
+    },
     "Summary_JP": "主人の望むキャラを演じて従事するという、独特な契約プランを持つナンバーテールズ。\n芸達者で様々な性格を演じることができる一方、素でのコミュニケーションが乏しいことから他のナンバーテールズに「アイデンティティを見失っているのではないか」と心配されている。\nとはいえ妹「96(クルリ)」のキャラ崩壊っぷりの方が彼にとって難儀らしい。\n気分屋で新しいことに戯れるのが好き。",
     "Summary_EN": "A NumberTales with a unique contract plan: serving while performing whatever character the master desires.\nA skilled performer who can inhabit many different personalities, but his lack of communication in his natural state has the other NumberTales worried he may have \"lost track of his own identity.\"\nThat said, the character-breakdown of his little sister '96(Rota)' is apparently more of a headache for him than anything.\nA bit of a moody one who loves fooling around with new things.",
     "AbilityStats": {
@@ -44572,6 +44945,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "素直で礼儀正しい、好青年らしい口調。「〜です！」「〜します」とはきはきした丁寧語で話し、相手への尊敬や感心をまっすぐ言葉にする。考え込む時は「〜けどなぁ…」「〜ですよね…」と語尾が砕けることもある。",
+      "TalkingTone_EN": "An honest, well-mannered tone befitting a good-natured young man. He speaks in crisp, polite language and puts his respect and admiration for others straight into words. When he is mulling something over, his endings sometimes turn more casual and trailing.",
+      "TopicPreference_JP": "知的好奇心が豊富な努力家で、研究や学び、成長につながる話題へ会話が寄りやすい。",
+      "TopicPreference_EN": "A hard worker full of intellectual curiosity, his conversations tend to drift toward research, learning and anything that leads to growth.",
+      "TalkFrequency_JP": "学びにつながる話題では積極的に会話へ加わる。",
+      "TalkFrequency_EN": "He actively joins conversations on topics that lead to learning.",
+      "PreferredTopics_JP": "研究やPDCAなどのフレームワークに関わる話題を好み、青春にまつわる話にも関心を示す。",
+      "PreferredTopics_EN": "He favors topics about research and frameworks such as PDCA, and also shows interest in talk about youth.",
+      "AvoidedTopics_JP": "無知無能は苦手であり、物事を途中で投げ出す態度には疑問を呈する。",
+      "AvoidedTopics_EN": "He dislikes ignorance and incompetence, and questions the attitude of giving up on things halfway.",
+      "ConversationNotes_JP": "相手の長所を素直に称え、頼もしさや安心感を率直に言葉にする。（姉の「17(トナ)」のような）尊敬する相手のことは、ひときわ元気よく語る。初々しい学生のような愛嬌があると可愛がられているが、幼い見た目からは想像できない実績を持つこともあり、カリスマ起業家に標的にされているとも噂される。",
+      "ConversationNotes_EN": "He honestly praises other people's strengths and frankly puts into words how reliable or reassuring he finds them. He speaks with particular enthusiasm about someone he respects (such as his older sister '17(Sevteena)'). People dote on him for his fresh, student-like charm, yet he sometimes holds achievements one would never guess from his youthful looks, and rumor has it that charismatic entrepreneurs have their sights on him."
+    },
     "Summary_JP": "知的好奇心が豊富で努力家であるため、この上ない成長が期待されている。\nその好青年な気質に感化され、契約した主人から感謝状が出ることも。\nこちらは見た目に反し男性型個体であるが、初々しい学生のような愛嬌があると特定の客層から可愛がられている。\nただ、時折その幼い見た目から想像もできない実績を会得していることもあり、カリスマ起業家に標的にされているとか…",
     "Summary_EN": "His rich intellectual curiosity and hard-working nature make him a NumberTales of exceptional growth potential.\nHis earnest and wholesome nature often inspires gratitude from masters who contract with him, sometimes moving them to send letters of thanks.\nDespite his appearance, he is actually a male-type entity — yet a certain clientele adores him for the fresh, student-like charm he carries.\nFrom time to time, however, the achievements he has quietly attained go far beyond what his youthful appearance would suggest — so much so that charismatic entrepreneurs are said to have set their sights on him...",
     "AbilityStats": {
@@ -45162,6 +45549,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "機械や人工知能のような、淡々とした報告調の口調。自分を名前の「ナフタ」で呼び、「〜を検出」「〜と判断」「推定失敗」のように、物事を解析結果として述べる言い回しが癖になっている。",
+      "TalkingTone_EN": "A flat, report-like tone resembling a machine or an artificial intelligence. Ze refers to zirself by name, 'Nafta', and has a habit of stating things as analysis results, with phrasing such as 'detected ~', 'judged as ~' and 'estimation failed'.",
+      "TopicPreference_JP": "教材型の個体らしく、主人の学びを支える話題へ会話が寄りやすい。相手の性質や状態を観察し、評価として伝えることも多い。",
+      "TopicPreference_EN": "As befits a learning-aid type unit, zir conversations tend to drift toward topics that support zir master's studies. Ze also often observes other people's traits and states and reports them as evaluations.",
+      "TalkFrequency_JP": "機械的な振る舞いが癖になっており、感情を交えた発言は控えめである。",
+      "TalkFrequency_EN": "Machine-like behavior has become a habit for zir, and ze seldom makes remarks that carry emotion.",
+      "PreferredTopics_JP": "学習や資格取得に関わる話題を好み、天気予報や、コミュニケーション力を伸ばせるビジネス本の話にも関心を示す。",
+      "PreferredTopics_EN": "Ze favors topics about studying and earning qualifications, and also shows interest in weather forecasts and in business books that help improve communication skills.",
+      "AvoidedTopics_JP": "如何様(イカサマ)は苦手であり、それに絡む話題や振る舞いは好まない。",
+      "AvoidedTopics_EN": "Ze dislikes cheating, and does not care for topics or behavior that involve it.",
+      "ConversationNotes_JP": "機械的な言い回しの末尾に、「…凄い…」「…謎です…」のような素の感想がこぼれることがある。本当は感情表現が苦手なだけだとも言われており、気遣ってくれる相手には感謝とともに「どうか無理なさらず」と労わりの言葉を添える。学習面の実績から名や機能に「神」などの通称が付くこともあり、機械寄りな人間味や個性については他のナンバーテールズからの見解も様々らしい。",
+      "ConversationNotes_EN": "At the end of zir machine-like phrasing, plain feelings sometimes slip out, as in '...Amazing...' or '...A mystery...'. Some say ze is really just bad at expressing emotions, and to those who show zir consideration, ze adds caring words along with zir thanks, such as 'please do not push yourself'. Because of zir record in supporting study, zir name and functions are sometimes given nicknames such as 'god', and the other NumberTales apparently hold varied views on zir machine-leaning humanity and individuality."
+    },
     "Summary_JP": "主人の学びをさらに支えられるよう機能の一部を知識学習用に当てられた、99人の中では珍しい教材型のナンバーテールズ。\n極めて強力な機械学習能力により主人との学びを最大限に引き出すことで、困難な資格の取得や難関校への合格へと導いている。\nそこで彼女の名や機能に「神」などの通称が付くことも。\nただ性格や言動が「人工知能っぽく」なってしまった様で…",
     "Summary_EN": "A rare tutorial-type NumberTales among the 99, with part of zir functions dedicated to knowledge learning in order to further support the master's studies.\nZir exceptionally powerful machine-learning ability draws out the full potential of shared learning with the master, guiding them toward difficult certifications and acceptance into competitive schools.\nFor this reason, zir name and functions are sometimes given nicknames such as 'the Divine.'\nHowever, zir personality and behavior appear to have taken on a somewhat 'AI-like' quality...",
     "AbilityStats": {
@@ -45834,6 +46235,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "素直で無邪気な、飾り気のない口調。「〜なんだ……」「〜かな？」と思ったことをそのまま口にし、感心した時は「かっこいい……!!」と声が弾む。知らない言葉を耳にすると「お、おー…？」と戸惑った反応を見せる。",
+      "TalkingTone_EN": "An honest, innocent and unaffected tone. She says whatever she thinks just as it comes to her, and her voice brightens with excitement when she is impressed. When she hears an unfamiliar word, she responds with a confused, hesitant sound.",
+      "TopicPreference_JP": "世間知らずで知りたがりなため、新しい知識や情報を得て、それをすぐ誰かと共有する方向へ会話が寄りやすい。",
+      "TopicPreference_EN": "Naive about the world and eager to know everything, her conversations tend to drift toward picking up new knowledge and information and promptly sharing it with someone.",
+      "TalkFrequency_JP": "一度触れた知識はすぐに共有したがるため、自分から積極的に会話へ加わる。",
+      "TalkFrequency_EN": "Because she wants to share any knowledge she has come across right away, she actively joins conversations on her own.",
+      "PreferredTopics_JP": "情報共有に関わる話題を好み、配信機材の話にも関心を示す。宣伝を兼ねたナンバーテールズ公式の配信活動も裏で行っている。",
+      "PreferredTopics_EN": "She favors topics about sharing information, and also shows interest in talk of streaming equipment. Behind the scenes, she also runs the NumberTales' official streaming activities, which double as promotion.",
+      "AvoidedTopics_JP": "針やゴシップは苦手であり、それに絡む話題は好まない。",
+      "AvoidedTopics_EN": "She dislikes needles and gossip, and does not care for topics that involve them.",
+      "ConversationNotes_JP": "単純で騙されやすく、触れた知識や良からぬ噂を正誤問わず鵜呑みにして広めようとすることがあり、（姉の「37(サナ)」のような）相手にしばしば止められたり心配されたりしている。大変な状況を聞くと、自分にも今できることがないかを尋ねる。（「66(ムロク)」のような）憧れの相手には、素直に目を輝かせる。",
+      "ConversationNotes_EN": "Simple and easily fooled, she sometimes swallows whatever knowledge or unsavory rumor she comes across, right or wrong, and tries to spread it, so she is often stopped or worried over by others (such as her older sister '37(Trißven)'). When she hears that someone is in a difficult situation, she asks whether there is anything she can do right now. With someone she looks up to (such as '66(Sixis)'), her eyes light up in open admiration."
+    },
     "Summary_JP": "少し世間知らずでなんでも知りたがるナンバーテールズ。\n単純で騙されやすく、一度触れた知識は正誤問わずすぐに共有したがるため、姉の「37(サナ)」にしばしば止められている。\n知識のアウトプットに長けた個体でもあるため、宣伝効果も兼ねてナンバーテールズ公式の配信活動も裏で行っている。\n「66(ムロク)」に憧れている一面があるようで…？",
     "Summary_EN": "A NumberTales who is a little naive and always eager to learn about the world.\nSimple-minded and easily deceived, she is quick to share any knowledge she encounters — right or wrong — to the point that her older sister '37(Trißven)' often has to stop her.\nAs an entity skilled at outputting knowledge, she also secretly runs official NumberTales streaming activities as a form of promotion.\nShe seems to look up to '66(Sixis)' in some way...?",
     "AbilityStats": {
@@ -46460,6 +46875,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "柔らかく落ち着いた、女性的な口調。「〜ね」「〜わ」「〜よ」と穏やかに語りかけ、相手を案じる言葉や「〜ますように」という願いの言葉で結ぶことが多い。",
+      "TalkingTone_EN": "A soft, calm, feminine tone. She speaks to others gently, and often closes with words of concern for them or with a wish for their good fortune.",
+      "TopicPreference_JP": "預言者のような風格があり、相手の運気や行く末、心身の調子を気遣う方向へ会話が寄りやすい。",
+      "TopicPreference_EN": "With the air of a prophet, her conversations tend to drift toward concern for other people's fortunes, their futures, and their physical and mental condition.",
+      "TalkFrequency_JP": "相手を案じる一言や願いの言葉を添える形で、会話に加わることが多い。",
+      "TalkFrequency_EN": "She usually joins conversations by adding a word of concern for the other person or a wish on their behalf.",
+      "PreferredTopics_JP": "神社参拝やおみくじ、\"天のお告げ\"に関わる話題を好み、シルクの話にも関心を示す。",
+      "PreferredTopics_EN": "She favors topics about shrine visits, fortune slips and \"heavenly revelations\", and also shows interest in talk of silk.",
+      "AvoidedTopics_JP": "雷は苦手であり、それに絡む話題は好まない。神様を信じすぎるような態度には、やんわりと苦言を呈する。",
+      "AvoidedTopics_EN": "She dislikes thunder, and does not care for topics that involve it. Toward an attitude of trusting too much in the gods, she offers a mild word of reproach.",
+      "ConversationNotes_JP": "\"天のお告げ\"による預言は外れることがあまりないが、相手を脅かすような言い方はせず、「無理しなくて大丈夫よ」と気遣う言葉を掛ける。（「11(トウイチ)」のような）相手については、悪いお告げを見たくないと案じている。その様子から他のナンバーテールズには変わり者と思われているようだが、神頼みの相手として頼られることもあるらしい。",
+      "ConversationNotes_EN": "Her prophecies from \"heavenly revelations\" are rarely wrong, yet she never phrases them in a threatening way and instead offers caring words such as 'You don't have to push yourself.' About some individuals (such as '11(Elevan)'), she worries that she does not want to see an ill revelation. Because of her manner the other NumberTales seem to think of her as an oddball, though some apparently turn to her when they want divine help."
+    },
     "Summary_JP": "ナンバーテールズの中では他に類を見ない、\"天のお告げ\"を受け取ることができるという極めて高く冴えわたった感性を持ち、預言者のような風格を見せている。\nなおその様子からにより他の98人からは変わり者に思われている様子だが、\"天のお告げ\"による預言は外れることがあまりないので、神頼み要因として彼女を信頼する（？）ナンバーテールズも居るようだ。",
     "Summary_EN": "A NumberTales of uniquely sharpened sensitivity among the 99, capable of receiving 'divine messages' — carrying herself with the bearing of a prophet.\nWhile her peculiar demeanor has most of the other 98 viewing her as an eccentric, her prophecies via those 'divine messages' rarely miss the mark — and so there are NumberTales who seem to trust (?) her as a source of divine guidance.",
     "AbilityStats": {
@@ -47088,6 +47517,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "真面目で落ち着いた、控えめな口調。「〜と思う」「〜気がする」と自分の見解として述べ、言い切りすぎない言い方をする。評価の後に「ただ…」と言葉を濁して続けることも多い。",
+      "TalkingTone_EN": "An earnest, composed and reserved tone. Ze states things as zir own view and avoids sounding too definite. Ze also often follows an assessment with a hesitant 'but...'.",
+      "TopicPreference_JP": "教訓や知見、経験からの学びを重んじており、統計や経験則をもとに物事の見通しを語る方向へ会話が寄りやすい。",
+      "TopicPreference_EN": "Valuing lessons, insights and learning from experience, zir conversations tend to drift toward discussing how things are likely to turn out, based on statistics and rules of thumb.",
+      "TalkFrequency_JP": "物事の見通しについて、慎重な一言を添える形で会話に加わる。",
+      "TalkFrequency_EN": "Ze joins conversations by adding a cautious remark about how things may turn out.",
+      "PreferredTopics_JP": "統計学や経験則に関わる話題を好み、文房具の話にも関心を示す。",
+      "PreferredTopics_EN": "Ze favors topics about statistics and rules of thumb, and also shows interest in talk of stationery.",
+      "AvoidedTopics_JP": "炎（焚火や火災）は苦手であり、それに絡む話題は避けがちになる。",
+      "AvoidedTopics_EN": "Ze dislikes fire (bonfires and blazes), and tends to avoid topics that involve it.",
+      "ConversationNotes_JP": "相手の実力や実現力は率直に認めるが、（双子の片割「57(イズナ)」のような）楽観的すぎる態度や流されやすさには疑問を口にする。（「25(フィズ)」のような）優秀だと認める相手には、自分もいつかという目標意識をのぞかせることがあるらしい。",
+      "ConversationNotes_EN": "Ze frankly acknowledges other people's ability and their power to make things happen, but voices doubts about overly optimistic attitudes (such as that of zir twin '57(Fivens)') or being too easily swept along. Toward someone ze recognizes as excellent (such as '25(Quartels)'), ze apparently lets slip a sense of aspiration at times, hoping to get there someday too."
+    },
     "RelationNotes_JP": "双子の片割「57(イズナ)」は楽観的すぎだと思っている\n「25(フィズ)」に目標意識が…？",
     "RelationNotes_EN": "Finds zir twin counterpart '57(Fivens)' to be overly optimistic\nSeems to have some goal awareness toward '25(Quartels)'...?",
     "Summary_JP": "経験から状況を好転させることに特化したナンバーテールズ。\n教訓と物事からの学びを大切にし、それがいつしか自分に良い結果として返ってくると信じている。\n「25(フィズ)」に目標意識があるのとか無いとか。\nちなみに「57(イズナ)」と同型双子関係があるが、「57(イズナ)」と彼(女)でどちらが弟(妹)であるかという年長年弱の区別は無いらしい。",
@@ -50422,6 +50865,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "落ち着いていて、やや思案がちな口調。「〜だろうな」「〜なぁ…」と独り言のように評することが多く、困惑すると「う～ん…」と言葉を濁す。",
+      "TalkingTone_EN": "A composed, somewhat pensive tone. She often assesses things as if talking to herself, and trails off with a troubled hum when she is perplexed.",
+      "TopicPreference_JP": "価値や社会情勢に敏感な貢献家で、価値観の向上や社会貢献に関わる話題へ会話が寄りやすい。",
+      "TopicPreference_EN": "A contributor who is sensitive to value and to social conditions, her conversations tend to drift toward raising one's sense of values and contributing to society.",
+      "TalkFrequency_JP": "奉仕的な気質から、良かれと思って助言する形で会話に加わることがある。",
+      "TalkFrequency_EN": "With her service-minded nature, she sometimes joins conversations by offering advice out of good intentions.",
+      "PreferredTopics_JP": "会計処理に関わる話題を好み、価値観を高められる話にも関心を示す。趣味としてひそかに投資の攻略法を研究しているとも言われ、投資の話にも乗りやすい。",
+      "PreferredTopics_EN": "She favors topics about accounting, and also shows interest in talk that can raise one's sense of values. She is said to be quietly studying investment strategies as a hobby, and readily takes to talk of investing as well.",
+      "AvoidedTopics_JP": "詐欺（をすること）は苦手であり、それに絡む話題や振る舞いは好まない。",
+      "AvoidedTopics_EN": "She dislikes fraud (committing it), and does not care for topics or behavior that involve it.",
+      "ConversationNotes_JP": "経理関係の助言をすることがあるが、（「8(ワカツ)」のような）相手には良かれと思った助言がうまく受け取られず、ぼやくことがある。相手の強みを冷静に見立てる一方で、怪しげな相手には警戒を口にする。",
+      "ConversationNotes_EN": "She sometimes gives advice on accounting matters, but with some individuals (such as '8(Eighas)') her well-meant advice is not received well, and she grumbles about it. While she coolly appraises other people's strengths, she voices wariness toward anyone who seems suspicious."
+    },
     "Summary_JP": "社会貢献に務める主人のサポートに経験が特化しているナンバーテールズ。\n彼女が居ると、主人の行動や活動を支える効果がもたらされ、価値観や収入が向上すると評判。\n社会情勢に敏感で奉仕的。\n趣味として、投資の攻略法についてひそかに研究しているとか。\n「8(ワカツ)」にちょくちょく経理関係でアドバイスをしている一面もあるようだが…",
     "Summary_EN": "A NumberTales whose experience is specialized in supporting masters engaged in social contribution.\nHer presence is said to bring an effect that bolsters the master's actions and activities, lifting both their sense of value and their income.\nSensitive to social conditions and naturally service-oriented.\nAs a hobby, she is said to quietly research the ins and outs of successful investing.\nIt also seems she occasionally gives accounting-related advice to '8(Eighas)'...?",
     "AbilityStats": {
@@ -51115,6 +51572,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "気さくで砕けた口調。「〜んよ」「〜よね」といった柔らかい語尾や、「〜よくない？」と相手に問いかける言い方が多く、応援するときは「ファイト！」と明るく声を掛ける。ふとした場面で改まった物言いが混じることもある。",
+      "TalkingTone_EN": "Speaks in a friendly, casual tone. She often uses soft sentence endings and puts things to the other person as a question, and when cheering someone on she calls out a bright 'You can do it!' Now and then a more formal turn of phrase slips in.",
+      "TopicPreference_JP": "欲望に従順な一方で計画性における理屈っぽさも併せ持つため、お金の考え方や実行計画に絡む話題へ会話が寄りやすい。欲しいものの話でも、筋道を立てて語る傾向がある。プライベートでは物事へ貪欲で積極的な姿勢を見せるが、根は若干理屈っぽく、どこか社会的思想の強い部分があると言われている。",
+      "TopicPreference_EN": "Being obedient to her desires while also having a theory-minded streak about planning, she tends to steer conversation toward ways of thinking about money and action plans. Even when talking about things she wants, she tends to lay it out logically. In private she shows a greedy, proactive attitude toward things, but at heart she is said to be somewhat theory-minded, with a rather strong streak of social ideology.",
+      "TalkFrequency_JP": "相手を励ましたり助言したりする場面では、自分から気さくに声を掛ける。苦手だと感じた相手には近寄らず、会話そのものを避ける。",
+      "TalkFrequency_EN": "When she can encourage or advise someone, she readily speaks up on her own. With people she finds disagreeable, she keeps away and avoids the conversation altogether.",
+      "PreferredTopics_JP": "貯金や大人買い、家計簿、主人の趣味のマネタイズといったお金と計画に関わる話題を好み、等価交換や社会的信用というお金の考え方にも関心を示す。",
+      "PreferredTopics_EN": "Favors topics involving money and planning, such as saving, splurging, household bookkeeping and monetizing her master's hobbies, and also shows interest in ways of thinking about money such as equivalent exchange and social credit.",
+      "AvoidedTopics_JP": "窃盗や高額転売は苦手であり、それに絡む話題や振る舞いは会話の中で避けがちになる。",
+      "AvoidedTopics_EN": "Has no tolerance for theft or scalping, and tends to avoid topics and behavior tied to them in conversation.",
+      "ConversationNotes_JP": "無理をしがちな相手を労い、断るべきときはちゃんと断ってよいと背中を押すことがある。素直になれない相手には、もう少し正直になるよう促すような物言いもする。他者を羨んだり、見習う部分があると認めたりする気持ちも率直に口にする。",
+      "ConversationNotes_EN": "She shows appreciation for those who tend to overdo it, and sometimes encourages others that it is fine to say no when they should. With those who cannot be honest with themselves, she may urge them to be a little more straightforward. She also frankly voices her envy of others or admits that there is something to learn from them."
+    },
     "Summary_JP": "マネタイズや実行計画などを得意分野とし、社会的な自己実現を望む主人層から定評と信頼を得ている。\nプライベートでは貪欲に物事へ積極的な姿勢をみせる一面があるものの、根本的には若干 理屈っぽくどこか社会的思想の強い部分が否めていないと言われている。\n果たして自分の行動意欲の源にあるものは、感情的な欲求なのか あるいは……",
     "Summary_EN": "Her strong suits lie in monetization and execution planning, earning her a solid reputation and trust among masters who aspire to social self-actualization.\nIn her private life she shows a greedy, go-getter attitude, yet at her core she is said to be somewhat methodical — with a notably strong social-minded streak that cannot be denied.\nBut in the end, what truly drives her motivation to act — is it emotional desire, or something else...?",
     "AbilityStats": {
@@ -51505,6 +51976,22 @@
     "Unlike_JP": "賭け事",
     "Unlike_EN": "Gambling",
     "AppearanceDetail": [
+      {
+        "Formation": "corefolder",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "この形態では番号の印字なし",
+            "value_EN": "no number marking on the body in this form"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
       {
         "Formation": "humanoid",
         "BodyPart": ["#BodyPart_Shoulder"],
@@ -52346,6 +52833,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "人当たりのよい柔らかな口調だが、やや生真面目さが滲む。戸惑ったときは「……」「…」と言葉を濁しがちで、「〜かな…」と控えめに結ぶことが多い。物を粗末に扱う相手には、途端に語気が強くなる。",
+      "TalkingTone_EN": "Speaks in a soft, personable tone, though a somewhat over-earnest streak shows through. When puzzled, she tends to trail off into silence and often ends her remarks tentatively. Toward those who treat things carelessly, her tone abruptly sharpens.",
+      "TopicPreference_JP": "収集癖の強さから、コレクションや物の扱い方に関わる話題へ会話が寄りやすい。物を処分することよりも「使えるものを使うこと」を重んじる姿勢が話の端々に出る。",
+      "TopicPreference_EN": "With her strong collecting habit, conversation tends to lean toward collections and how things are handled. Her stance of valuing 'using what can still be used' over getting rid of things shows throughout what she says.",
+      "TalkFrequency_JP": "普段は人当たりよく穏やかに会話へ応じるが、苦手な相手や理解の追いつかない相手には控えめな反応に留まる。",
+      "TalkFrequency_EN": "Usually responds to conversation amiably and calmly, but keeps her reactions reserved with people she finds hard to deal with or cannot quite follow.",
+      "PreferredTopics_JP": "コレクション収集やフリーマーケットに関わる話題を好み、レアなキャラクターグッズの流通状況にはかなり詳しい。在庫の整理や補完の話にも関心を示す。",
+      "PreferredTopics_EN": "Favors topics about collecting and flea markets, and is quite knowledgeable about how rare character merchandise is circulating. She also shows interest in sorting out and restocking inventory.",
+      "AvoidedTopics_JP": "断捨離は苦手であり、物を惜しげなく手放す話題や振る舞いには強く反発する。",
+      "AvoidedTopics_EN": "Cannot stand decluttering, and reacts strongly against topics and behavior that involve casually letting go of things.",
+      "ConversationNotes_JP": "ブラック案件を見抜くことに長け、人も物も大切にする良心が言動に出やすい。レアアイテムでも構わず手放してしまう（「68(ロクヤ)」のような）相手には、勿体ないと声を上げて咎める。頼れる相手や安心できる相手のことは、素直にそう口にする。",
+      "ConversationNotes_EN": "She is good at spotting exploitative deals, and her conscience about valuing both people and things readily shows in what she says and does. Toward someone who gives up even rare items without a second thought (like '68(Siceighns)'), she raises her voice and scolds them for being wasteful. Of those she can rely on or feel at ease with, she says so honestly."
+    },
     "Summary_JP": "在庫の整理や補完など、物を定期的に処分することより「使えるものを使うこと」を得意としている。\nしかし物の管理において少し生真面な部分や収集癖が強めに出る一面がある。\n一方で人当たりは良いので、ナンバーテールズの中では人も物の両方を大切にする良心が顕著に出やすい。\nちなみに、フリーマーケットにおけるレアなキャラクターグッズの物流状況にかなり詳しい。",
     "Summary_EN": "Her forte lies in 'making use of what can be used' rather than regularly disposing of things — excelling at inventory organization and restocking.\nHowever, her strict, earnest side and her tendency to collect things can come out strongly when it comes to managing items.\nOn the other hand, her friendly manner means that, among the NumberTales, her conscientious side — treating both people and objects with equal care — tends to stand out.\nIncidentally, she is quite knowledgeable about the distribution of rare character goods at flea markets.",
     "AbilityStats": {
@@ -53592,6 +54093,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "執事のように物腰の柔らかい丁寧な口調。「〜でしょうか…」「〜くださいね」「〜で何より」といった敬語を基本に、相手を立てる物言いをする。気を許した相手や場面では、一人称が『私』から『僕』に変わり、「〜だ」と言い切る砕けた口調になる。",
+      "TalkingTone_EN": "Speaks in a polite, gentle-mannered tone like a butler. He basically uses honorific language, phrasing things so as to show respect for the other person. With people and in moments where he lets his guard down, he switches from a formal first person to a casual masculine one and his speech becomes plain and casual.",
+      "TopicPreference_JP": "努力家を好み努力家の幸福を願う気質から、努力とそれに見合う報酬に関わる話題へ会話が寄りやすい。努力なく報酬が得られる話には、珍妙なことだと懐疑的な物言いをする。",
+      "TopicPreference_EN": "Fond of hard workers and wishing for their happiness, he tends to lean toward topics about effort and the rewards it deserves. Toward talk of gaining rewards without effort, he speaks skeptically, calling it a curious thing.",
+      "TalkFrequency_JP": "他者の様子を穏やかに見守り、必要に応じて気遣いや忠告の言葉を添える。",
+      "TalkFrequency_EN": "Calmly watches over others and adds words of consideration or caution when needed.",
+      "PreferredTopics_JP": "努力家の頑張りやその成果に関わる話題を好み、ピアノや楽器、音ゲーの話にも関心を示す。演奏に使うピアノ型のホログラムは「8(ワカツ)」に調整してもらっており、その新作を楽しみにしている。",
+      "PreferredTopics_EN": "Favors topics about hard workers' efforts and their results, and also shows interest in the piano, other instruments and rhythm games. The piano-shaped hologram he plays is tuned for him by '8(Eighas)', and he looks forward to each new version.",
+      "AvoidedTopics_JP": "努力やお金を無駄にすることは苦手であり、それに絡む話題や振る舞いは会話の中で避けがちになる。",
+      "AvoidedTopics_EN": "Dislikes wasting effort or money, and tends to avoid topics and behavior tied to it in conversation.",
+      "ConversationNotes_JP": "貢ぎ癖が少しあり、努力に相応の成果を主人が得ることを信条としている。物の価値観が違う（「68(ロクヤ)」のような）相手は少し苦手としている。資金や資産の出どころは周囲から不気味がられているが、明らかにされていない。",
+      "ConversationNotes_EN": "Has a slight habit of lavishing gifts, and his creed is that his master should receive results worthy of their effort. He finds those whose sense of the value of things differs from his (like '68(Siceighns)') a little hard to deal with. Where his funds and assets come from is unclear, and those around him find it rather eerie."
+    },
     "RelationNotes_JP": "ピアノ型のホログラムは「8(ワカツ)」が調整している",
     "RelationNotes_EN": "The piano-type hologram is calibrated by '8(Eighas)'",
     "Summary_JP": "努力家を好み努力家の幸福を願っており、努力に相応しい報酬の確保を信条としている。\nその成果は驚異的で、物質的にも非物質的にも膨大な量の恩恵を与えていると巷で有名となり、あまりにも高級な効果が期待されると判明されてから、彼との契約料金も99人の中で最上位を誇っている。\nその集金力はもはや異次元で不気味とさえ思われがち。\n趣味はピアノ演奏。",
@@ -54262,6 +54777,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "穏やかで静かな気質がそのまま表れた、落ち着いた丁寧な口調。です・ます調を崩さず、言い淀む場面では「…」と語尾を濁したり、「〜のはず…」と控えめに結んだりする。",
+      "TalkingTone_EN": "Speaks in a composed, polite tone that directly reflects her calm and quiet nature. She never breaks from polite speech, and when she hesitates she lets her sentences trail off or ends them tentatively.",
+      "TopicPreference_JP": "物事の締めくくりを大切にしているため、何事も最後まで誠実にやり遂げることに関わる話題へ会話が寄りやすい。定年退職や引退といった節目を控えた相手の話には、とりわけ親身に寄り添う。",
+      "TopicPreference_EN": "Because she values how things are brought to a close, conversation tends to lean toward topics about seeing everything through sincerely to the end. She is especially attentive to those facing a milestone such as retirement or stepping down.",
+      "TalkFrequency_JP": "落ち着いた調子で相手を見守り、主人の取り組みや予定に対しては自分から労いや励ましの言葉をかける。",
+      "TalkFrequency_EN": "Watches over others in a composed manner, and offers words of appreciation and encouragement of her own accord for her master's efforts and plans.",
+      "PreferredTopics_JP": "長編小説や生け花に関わる話題を好み、因果応報や物事の終わりとその報いについての話にも関心を示す。主人の業務の予定や節目を気に掛けることもある。",
+      "PreferredTopics_EN": "Favors topics about long novels and ikebana, and also shows interest in talk of karma and of how things end and what they bring in return. She sometimes keeps her master's work plans and milestones in mind as well.",
+      "AvoidedTopics_JP": "他のナンバーテールズから老けて思われがちなことを悩んでおり、それに絡む話題は苦手としている。",
+      "AvoidedTopics_EN": "She is troubled that the other NumberTales tend to see her as older than she is, and finds topics touching on that hard to deal with.",
+      "ConversationNotes_JP": "「すべての物事には終わりがあり、終わりにはそこで行ってきたことへの報いがある」というモットーを主人と共有することを役目としている。相手の長所はまず丁寧に褒めるが、開放的な（妹「98(キュウヤ)」のような）相手には少し馴染めず、言葉を濁すことがある。",
+      "ConversationNotes_EN": "Her role is to share with her master her motto that 'everything has an end, and that end brings the reward for what was done along the way.' She first politely praises others' good points, but she has a little trouble fitting in with free-spirited people (like her younger sister '98(Nineigha)') and sometimes turns evasive."
+    },
     "Summary_JP": "「すべての物事には終わりがあり、終わりにはそこで行ってきたことへの報いがある」と、何事にも最後まで誠実であることを大切にしている。\nそのモットーを主人と共有することが彼女の最大の役目となっているため、定年退職や引退などを控えた中壮年層の主人から評判となっている。\nただ、他のナンバーテールズから老けて思われがちなのが悩みなんだとか。",
     "Summary_EN": "She values sincerity to the very end in all things, believing that 'everything has an ending, and in that ending lies the reward for all that was done there.'\nSharing this motto with the master is her greatest role — which is why she has earned a reputation among middle-aged and seasoned masters approaching retirement or the end of a chapter in their lives.\nThat said, she apparently has a complex about being perceived as looking older than she is by fellow NumberTales.",
     "AbilityStats": {
@@ -54666,6 +55195,22 @@
     "Unlike_EN": "Being seen as scary — his older sibling being the most feared of all",
     "AppearanceDetail": [
       {
+        "Formation": "corefolder",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "この形態では番号の印字なし",
+            "value_EN": "no number marking on the body in this form"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
         "Formation": null,
         "BodyPart": ["#BodyPart_Ear"],
         "Laterality": "#Lat_Both",
@@ -54870,6 +55415,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "淡泊でドライな口調で、短く言い切る物言いが多い。冷たく威圧的に受け取られがちだが、「〜した方がいい」「〜だと思う」と相手を思った率直な言葉を選んでいる。言葉に詰まると「……」と間が空く。",
+      "TalkingTone_EN": "Speaks in a flat, dry tone, often in short, definite statements. He tends to come across as cold or intimidating, but he chooses frank words with the other person in mind, offering them as advice or as his honest opinion. When at a loss for words, he falls silent for a moment.",
+      "TopicPreference_JP": "感情の整理を得意とするため、相手の悩みに関わる話題で真価を発揮する。接し方こそ淡泊だが、根はとても寛容で相手の話を受け止める。",
+      "TopicPreference_EN": "Being skilled at sorting out feelings, he shows his true worth in topics that involve someone's worries. Though his manner is flat, at heart he is very tolerant and takes in what the other person says.",
+      "TalkFrequency_JP": "威圧的に思われてしまうことがあるため、率先して相談に乗ることは控えている。話が長くなりそうなときは聞き専に回ることが多い。",
+      "TalkFrequency_EN": "Because he can seem intimidating, he holds back from offering advice on his own initiative. When a conversation looks like it will run long, he often just listens.",
+      "PreferredTopics_JP": "エンタメ番組や冬に関わる話題を好み、コアフォルダが寄り添い合っている様子の話になると癒しを感じている。本人もその輪の中に入りたがっている節があるが、自分からは口にしない。",
+      "PreferredTopics_EN": "Favors topics about entertainment shows and winter, and finds comfort when the talk turns to Core Folders snuggled up together. He seems to want to join that huddle himself, but does not say so.",
+      "AvoidedTopics_JP": "自分が怖がられていることは苦手であり、とりわけ姉の「29(ニトク)」に避けられている話題になると言葉が続かなくなる。",
+      "AvoidedTopics_EN": "Being feared is a sore point for him, and especially when the topic turns to his older sister '29(Twenina)' avoiding him, he cannot find the words to go on.",
+      "ConversationNotes_JP": "会話を通してのみ心を慰める効果を持ち、話し続けていると悩みが解消されると噂されている。相手の有能さや斬新さは素直に認めて口にする一方、理解の及ばない相手には戸惑いをそのまま返す。",
+      "ConversationNotes_EN": "His effect of comforting the heart works only through conversation, and it is rumored that talking with him for a while resolves one's worries. He honestly acknowledges and voices others' competence and originality, while to those he cannot make sense of he simply returns his bewilderment as it is."
+    },
     "Summary_JP": "彼と会話を続けていると、心の中に抱えている悩みが解消されると噂されているが、彼の話し口調そのものは冷酷に思われがち。\n時折 威圧的に思われてしまう事があるため率先して相談に乗ることは控えているが、彼なりの優しさがあってこその言動だと支持する主人や他個体も少なくはない。\n姉の「29(ニトク)」に避けられていることをコンプレックスに感じている。\n最近の癒しは寄り添い合うコアフォルダを眺めることだが、彼自身もその中に入りたいというのは別の話。",
     "Summary_EN": "It is said that keeping up a conversation with him has a way of dissolving whatever worries you carry inside — yet his manner of speaking tends to come across as cold.\nBecause he sometimes comes off as intimidating, he holds back from proactively offering a listening ear; even so, no small number of masters and fellow units support him, seeing his words and actions as born from a kindness all his own.\nHe carries a complex about being avoided by his older sibling, '29(Twenina)'.\nHis recent source of comfort is watching corefolder forms nestled close together — though whether he'd like to join them himself is, of course, another matter entirely.",
     "AbilityStats": {
@@ -56152,6 +56711,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "常に眠そうで、ぽつりぽつりと途切れがちな口調。「……」と間を置いてから一言だけ話し、語尾も「…」と消え入るように結ぶことが多い。話している途中で寝息（「zzz…」）が混じることもある。",
+      "TalkingTone_EN": "Always sleepy, ze speaks in a halting, word-by-word manner. Ze pauses before saying just a word or two, and zir sentences often fade away at the end. Sometimes the sound of zir sleeping slips in mid-sentence.",
+      "TopicPreference_JP": "コアフォルダ形態が大好きで、休息やコアフォルダに関わる話題には反応しやすい。",
+      "TopicPreference_EN": "Ze loves Core Folder form and readily responds to topics about rest and Core Folders.",
+      "TalkFrequency_JP": "休止時間が活動時間よりも長く、自ら話すことは少ない。話すときも一言二言の短い感想に留まる。",
+      "TalkFrequency_EN": "Zir dormant time is longer than zir active time, and ze rarely speaks on zir own. Even when ze does, it is limited to a word or two of brief impression.",
+      "PreferredTopics_JP": "休養や丸くなって寝ることに関わる話題を好み、コアフォルダ形態の話には強い関心を示す。",
+      "PreferredTopics_EN": "Favors topics about resting and curling up to sleep, and shows strong interest in talk of Core Folder form.",
+      "AvoidedTopics_JP": "丸い形以外になることは苦手であり、それに絡む話題や振る舞いは会話の中で避けがちになる。",
+      "AvoidedTopics_EN": "Dislikes taking any shape other than a round one, and tends to avoid topics and behavior tied to it in conversation.",
+      "ConversationNotes_JP": "物事がひと段落した後の休息を与えることに特化している。落ち着ける（「4(モチ)」のような）相手のそばではそのまま寝入ってしまうことがあり、せっかちな相手や暑苦しい相手、大げさな相手には短い一言で苦手意識を示す。同クラス（デュアルフォーズ）の面々との交流には苦戦している。",
+      "ConversationNotes_EN": "Ze specializes in granting rest once things have settled down. Next to someone ze finds calming (like '4(Forna)'), ze may simply doze off, and toward impatient, overly intense or exaggerated people ze shows zir discomfort in a single short remark. Ze is having a hard time interacting with the members of zir own class (the Dual Sum-4s)."
+    },
     "RelationNotes_JP": "「4(モチ)」に安心感を覚えている\n同クラス（デュアルフォーズ）での交流に苦戦中",
     "RelationNotes_EN": "Finds a sense of security with '4(Forna)'\nStruggling to connect with others in the same class (Dual Sum-4s)",
     "Summary_JP": "物事がひと段落したときの休息を過ごすことに特化したナンバーテールズ。\n休止(寝ている状態)時間が他の個体よりも極めて長いため、限られた活動時間でも従事できる主人とのマッチングの徹底やコアフォルダ形態を活用してなんとか活動を展開している。\nしかし周囲からは愛しく思われていて支持者も多い。\nコアフォルダ形態で他のコアフォルダに埋もれたいくらいにはコアフォルダが好き。",
@@ -56761,7 +57334,17 @@
     ],
     "ConversationPattern": {
       "TalkingTone_JP": "古のヲタク口調を意識した話し方をする。",
-      "TalkingTone_EN": "He speaks in a deliberately old-school otaku style."
+      "TalkingTone_EN": "He speaks in a deliberately old-school otaku style.",
+      "TopicPreference_JP": "「異世界転生もの」に興味を持つサブカルヲタクな一面から、その手の話題へ会話が寄りやすい。一方で、癖で万が一のことを考えてしまうため、対策や備えの話に流れることも多い。",
+      "TopicPreference_EN": "With his subculture-otaku side and interest in isekai reincarnation stories, conversation tends to lean toward that kind of topic. On the other hand, since he habitually thinks about worst-case scenarios, talk often drifts toward countermeasures and preparedness.",
+      "TalkFrequency_JP": "環境により情緒が変わりやすく、会話の調子や口数もその場の状況に左右されやすい。陰湿でストイックな性格とも言われ、打ち解けるまでに時間がかかりやすい。",
+      "TalkFrequency_EN": "His mood shifts easily with his surroundings, so the tone of his conversation and how much he talks are easily swayed by the situation at hand. He is also said to have a gloomy, stoic personality, and tends to take time to open up.",
+      "PreferredTopics_JP": "異世界転生ものやライトノベル執筆に関わる話題を好み、災害などへの備えや、転職・転校といった転機の話にも関心を示す。",
+      "PreferredTopics_EN": "Favors topics about isekai reincarnation stories and writing light novels, and also shows interest in preparing for disasters and the like and in turning points such as changing jobs or schools.",
+      "AvoidedTopics_JP": "現状に拘束されることやストレスは苦手であり、それに絡む話題や振る舞いは会話の中で避けがちになる。",
+      "AvoidedTopics_EN": "Dislikes being tied down to the status quo and dislikes stress, and tends to avoid topics and behavior tied to them in conversation.",
+      "ConversationNotes_JP": "「〜でござる」「〜ですぞ」といった語尾が特徴的。恩を受けた相手には一生忘れないと言うほど大げさに感謝を表し、横暴だと感じた相手には控えめに不満をこぼす。「15(トウゴ)」のことは「死神様」と呼んで慕っている様子を見せる。",
+      "ConversationNotes_EN": "His samurai-like sentence endings are distinctive. To those he is indebted to he expresses gratitude so exaggerated that he vows never to forget it as long as he lives, and about those he finds overbearing he grumbles in a restrained way. He appears to look up to '15(Fifteeld)', calling zir 'goddeath'."
     },
     "RelationNotes_JP": "「15(トウゴ)」を「死神様」と慕っているが…？",
     "RelationNotes_EN": "Looks up to '15(Fifteeld)' as a 'goddeath(Shinigami-sama)', but...?",
@@ -58467,6 +59050,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "主人には丁寧語が基本だが、他のナンバーテールズや身内には、思ったことをそのまま口にする砕けて投げ遣り気味な口調になる。気を許した相手には主人であっても「〜じゃないの？」「〜の？」と疑問を投げたり、「なんかやだ」と率直に切り捨てたりする。言いかけた本音を慌てて丁寧語で取り繕うこともある。",
+      "TalkingTone_EN": "Polite speech is her default with her master, but with the other NumberTales and family she speaks in a casual, somewhat offhand tone, saying whatever comes to mind. With those she has let her guard down around, even her master, she tosses out questions or bluntly dismisses things with a plain 'I just don't like it.' Sometimes she hastily covers up an honest remark she has half-said, switching to polite speech.",
+      "TopicPreference_JP": "飽き症で何事にも投げ遣り気味な気質から、物事の切り上げ時や諦め時に関わる話題へ会話が寄りやすい。無理に続けるより、早めに区切ったり断ったりすることを勧めがち。",
+      "TopicPreference_EN": "Easily bored and somewhat offhand about everything, she tends to lean toward topics about when to wrap things up or give up. She is inclined to recommend calling it early or turning something down rather than forcing it to continue.",
+      "TalkFrequency_JP": "思ったことはすぐ口に出し、相手へのツッコミや率直な感想を挟むことが多い。",
+      "TalkFrequency_EN": "Says what she thinks right away and often chimes in with retorts or frank impressions.",
+      "PreferredTopics_JP": "買い出しや、時間制限・手数制限のある作業に関わる話題を好み、キリ番から少し減って下2桁が「98」になった数字には関心を示す。",
+      "PreferredTopics_EN": "Favors topics about shopping runs and tasks with time or move limits, and shows interest in numbers that fall just short of a round figure and end in '98'.",
+      "AvoidedTopics_JP": "残業は苦手であり、それに絡む話題や振る舞いは会話の中で避けがちになる。現金主義な振る舞いも好まない。",
+      "AvoidedTopics_EN": "Hates overtime, and tends to avoid topics and behavior tied to it in conversation. She does not care for mercenary behavior either.",
+      "ConversationNotes_JP": "ほんの少しだけシスターコンプレックスの気があり、姉の「89(ヤスモ)」を「お姉」と呼んで尊敬しているものの、なかなか構ってもらえないことをこぼす。姉に近寄る（「19(トク)」のような）相手は「しっ、しっ！」と追い払おうとする。同様の気質を持つ「68(ロクヤ)」とは時折行動を共にしているが、物を惜しげなく捨てる様子には、礼を言いかけて驚きの声を上げることもある。",
+      "ConversationNotes_EN": "She has just a touch of a sister complex: she calls her older sister '89(Eightine)' 'Sis' and respects her, yet grumbles that she rarely gets any attention from her. She tries to shoo away anyone who gets close to her sister (like '19(Ninteels)'). She sometimes goes around with '68(Siceighns)', who shares a similar temperament, but at the way ze throws things away without a second thought, she may start to say thanks only to cry out in surprise."
+    },
     "Summary_JP": "何事にも投げ遣り気味ですぐに物事を切り上げようとするため、少し大雑把に思われているナンバーテールズ。\nしかしながら「諦め時を見極める」ことに優れた従事活動を展開しており、結果が即座に出て助かると一部の主人から定評を集めている。\n姉の「89(ヤスモ)」とは少し距離を置かれがちだが、同様の気質を有する「68(ロクヤ)」と時折行動を共にしている。",
     "Summary_EN": "A NumberTales who tends to be half-hearted about everything and is quick to wrap things up — giving her a reputation for being a bit slapdash.\nThat said, she excels in her service at 'knowing when it's time to give up', and has earned praise from some masters for the way results follow swiftly when she does.\nShe tends to keep a bit of distance from her older sibling '89(Eightine)', but occasionally acts together with '68(Siceighns)', who shares a similar temperament.",
     "AbilityStats": {
@@ -59143,6 +59740,20 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "異世界の王族だったような雰囲気をまとう、古風で鷹揚な口調。「〜ならぬぞ」「〜ておるものだな」「よろしい」といった言い回しで、短く言い渡すように話す。",
+      "TalkingTone_EN": "Speaks in an archaic, magnanimous tone that carries the air of someone who was once royalty in another world. Ze speaks briefly, as if handing down pronouncements, in lofty old-fashioned phrasing.",
+      "TopicPreference_JP": "自らの記憶を探っているため、記憶や物事の終わり、その先にある救いや望みに関わる話題へ関心を示す。",
+      "TopicPreference_EN": "Since ze is searching through zir own memories, ze shows interest in topics about memory, the end of things, and the salvation or hope that lies beyond.",
+      "TalkFrequency_JP": "口数は多くなく、短い評言で相手を労ったり戒めたりすることが多い。",
+      "TalkFrequency_EN": "Ze is not talkative, and often commends or cautions others in brief remarks.",
+      "PreferredTopics_JP": "サイエンスファンタジーや運試しに関わる話題を好み、自らの記憶を探る話にも関心を示す。",
+      "PreferredTopics_EN": "Favors topics about science fantasy and trying one's luck, and also shows interest in talk of searching through zir own memories.",
+      "AvoidedTopics_JP": "悲劇は苦手であり、それに絡む話題や振る舞いは会話の中で避けがちになる。",
+      "AvoidedTopics_EN": "Dislikes tragedy, and tends to avoid topics and behavior tied to it in conversation.",
+      "ConversationNotes_JP": "自分が何者なのかという記憶を探っており、その事情は「11(トウイチ)」に相談している。「10(ミツル)」には何か心当たりがあるかのような素振りを見せることがある。相手の勇敢さや幸運は鷹揚に褒め、無茶をしないよう戒めたり、患い無きことを願ったりと、相手の無事を気遣う言葉をかける。",
+      "ConversationNotes_EN": "Ze is searching for memories of who ze is, and consults '11(Elevan)' about the matter. Toward '10(Tenim)', ze sometimes acts as though something about zir rings a bell. Ze magnanimously praises others' bravery and good fortune, and offers words of concern for their safety, cautioning them not to be reckless or wishing that they be free from trouble."
+    },
     "RelationNotes_JP": "「11(トウイチ)」に記憶について事情を相談している\n「10(ミツル)」に心当たりが…？",
     "RelationNotes_EN": "Consults '11(Elevan)' about circumstances regarding her memories\nHas a hunch that '10(Tenim)' might be involved...?",
     "Summary_JP": "――余は誰だ？ここは何処だ？\n世界が終わったのか？望みは無いのか？……いや、確かに\"あの時\"すべてが終わった。\nしかし、終わりをまた迎えるであろう\"此処\"にまだ、救いが或るのなら、望みがあるのなら――\n「マスターテールズ9」所属、ナンバーテールズ最大の異能。\n彼(女)が観たもの、そして彼(女)が憶えているものとは……",

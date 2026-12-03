@@ -103,13 +103,29 @@
           },
           {
             "AttrLabel": "#DesignAttr_Shape",
-            "value_JP": "大きな襟、左右の大きなポケット、左胸の小さな盾形の印",
-            "value_EN": "large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest"
+            "value_JP": "大きな襟、左右の大きなポケット",
+            "value_EN": "large lapels and large pockets on both sides"
           },
           {
             "AttrLabel": "#DesignAttr_Color",
             "value_JP": "灰褐色、襟：白",
             "value_EN": "grayish brown; lapels: white"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "左胸の小さな盾形の印",
+            "value_EN": "a small shield-shaped mark on the left chest"
           }
         ],
         "img_PNGName": null,
@@ -958,13 +974,29 @@
           },
           {
             "AttrLabel": "#DesignAttr_Shape",
-            "value_JP": "大きな襟、左右の大きなポケット、左胸の小さな盾形の印",
-            "value_EN": "large lapels, large pockets on both sides, and a small shield-shaped mark on the left chest"
+            "value_JP": "大きな襟、左右の大きなポケット",
+            "value_EN": "large lapels and large pockets on both sides"
           },
           {
             "AttrLabel": "#DesignAttr_Color",
             "value_JP": "灰褐色、襟：白",
             "value_EN": "grayish brown; lapels: white"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "左胸の小さな盾形の印",
+            "value_EN": "a small shield-shaped mark on the left chest"
           }
         ],
         "img_PNGName": null,

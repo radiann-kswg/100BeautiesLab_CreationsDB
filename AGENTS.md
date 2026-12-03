@@ -231,6 +231,7 @@
 - **画像単位の AI 除外**: typedef の `Images.*.AI_Optout` とレコードの `Images_AIOptout` を変更・利用するときは `docs/schema-meta-processing.md` と `docs/third-party-policy.md` を参照し、`pkg/ai-image-policy.mjs` で検証します。上位拒否・共有画像の拒否を優先し、不明な画像を AI 向けに許可しません。サイト表示・配色抽出とは分離します。
 - **NumberTales の完成絵収録**: 公開時に登場を確認した各キャラクターの `Images` を実ファイルへ紐付けます。`Images_Appearance` は `addon-ai-tag` への取り込み後に自動生成します。AI 向け制作候補は CreationsAI の検証済み許可データで棚卸しします。収録・再集計は `docs/db-update-guidelines.md` §7.1。
 - **作品固有の形態名**: 球体化姿やそれに相当する形態は、各作品での呼び名を使います。「コアフォルダ」はナンバーテールズでの名称です。作品をまたぐ対応例は `docs/db-update-guidelines.md` §7.2 を参照してください。
+- **ロールプレイプロンプトの写し**: 各リポジトリの `SOUL.md` 等はロールプレイプロンプトの写しです。正本の場所を移す・写しを増やすときは `tools/roleplay-consumers.json` を直し、`node tools/sync-roleplay-consumers.mjs --root ..` で差分を確かめます。写しのキャラクターは各リポジトリのもので、扇一春へ寄せません。詳細は `docs/roleplay-prompt-generation.md`「下流リポジトリの写しの同期」。
 
 ## GitHub Pages の軽量化・高速化（恒常対応）
 

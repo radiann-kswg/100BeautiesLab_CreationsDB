@@ -8,6 +8,44 @@
 - NumberTales の Primary / SemiPrimary / SelfSecondary を `--force-resync --apply` で追従した（78 レコード）。尻尾の内訳の追加と 444 の NLD の TODO 解消のほか、2026-11-21 の `identity_tags` 5 件上限など、ハッシュが変わらず未反映だったビルダーの既存仕様もいくつかのレコードに反映された。
 - 下流への波及: `tools/patch-aihints.mjs` は下流で除外済みのツール（`tools/patch-*.mjs`）。新しいテスト `tests/patch-aihints.marking-tails.test.js` もツールと対で除外が必要。AIHints は addon-ai-tag 限定で develop・SW・`lib/` の変更なし。
 
+### NumberTales-HTML_CSS の Copilot 自動ロード版も同期の対象にする（2026-12-03）
+
+- `tools/roleplay-consumers.json` の NumberTales-HTML_CSS `.github/instructions/roleplay.instructions.md` を `notify` から `character-block`（正本 `nts-00`）へ変えた。理由: このファイルは圧縮版ではなく `copilot-roleplay-prompt.md` の全文転記で、同リポジトリの正本の冒頭注記と AGENTS.md §2.7 は「正本を更新したら自動ロード版も同期する」と定めている。`notify` のままだと同期 PR が正本だけを更新し、Copilot の読み込み経路によって設定が食い違っていた（NumberTales-HTML_CSS PR #8 の Codex レビュー指摘）。キャラクター設定ブロックの外（frontmatter・注記・命令文・末尾の節）は従来どおり書き換えない。
+- `docs/roleplay-prompt-generation.md` の `character-block` の説明に、このファイルを `notify` にしない理由を足した。
+- 下流への波及: 本リポジトリ固有の対応表とドキュメントのみ。
+
+### トレッドと錦野舞の写しで「性格」の節を残す（2026-12-03）
+
+- `tools/roleplay-consumers.json` の NumberTales-GeneratorsAI（`SOUL.md` と `.roleplay-datas/roleplay-prompt.md`）と Tarot-byFateLineDealer（`roleplay.instructions.md`）に `keep: ["## 「X」の性格"]` を足した。理由: 両リポジトリの写しは「最新版に無い節はこのファイルの文面を保つ」と定めていて、NumberTales-GeneratorsAI の AGENTS.md §2.2 は「性格」の節を名指ししている。正本は性格を「概要」と「口調」へ畳み込んで独立節を持たないため、`keep` が無いと同期のたびにこの節が消え、各リポジトリの運用ルールと食い違っていた（NumberTales-GeneratorsAI PR #8 の Codex レビュー指摘）。ほかの写しは従来どおり正本に無い節を消す。
+- `docs/roleplay-prompt-generation.md` の `character-block` の説明に、この 2 リポジトリが `keep` を使う理由を足した。
+- 下流への波及: 本リポジトリ固有の対応表とドキュメントのみ。
+
+### sections モードで写しの区切り線（---）を保つ（2026-12-03）
+
+- `tools/sync-roleplay-consumers.mjs` の `sections` モードが、上書きした節の末尾にあった区切り線（`---` 等）を消していたのを直した。節末尾の区切り線は写しの体裁として扱い、上書きした節は写しの区切り線を保つ。`drop` で消す節の区切り線は直前の節へ移し、写しに無い節を差し込むときは区切り線をその後ろへ送る。正本側の節末尾の区切り線は持ち込まない。理由: 2026-12-03 の同期で、SeventyEight-HTML_CSS の写し 3 つから「口調の例」と「キャラクター設定について」の間の `---` が消えた。
+- `tests/sync-roleplay-consumers.test.js` に区切り線の保持（上書き・削除・差し込み・冪等）のテストを追加した。
+- 下流への波及: 本リポジトリ固有のツールとテストのみ。
+
+### ロールプレイプロンプトの写しの対応表から Tarot の SOUL.md を外す（2026-12-03）
+
+- `tools/roleplay-consumers.json` から Tarot-byFateLineDealer の `SOUL.md` を外した。理由: 2026-12-02 の Tarot 側の更新（f878bca）で `SOUL.md` が `roleplay.instructions.md` を指すだけの案内になり、キャラクター設定ブロックを持たなくなった。対応表に残っていると同期ツールが毎回エラー（写しにキャラクター設定ブロックがありません）を出す。錦野舞の写しは引き続き `roleplay.instructions.md` を `character-block` で同期する。
+- Tarot に `post: python3 procedures/build_skills.py` を足した。理由: Tarot の外部配布用スキル（`plugins/tarot-by-fateline-dealer/` の `nishikino-mai/references/persona.md`）は `roleplay.instructions.md` の写しで、Tarot の AGENTS.md §5 が正本を変えたら再生成することを求めている。再生成しないと Tarot 側の `build_skills.py --check` が落ちる。`docs/roleplay-prompt-generation.md` の `post` の例にも足した。
+- 下流への波及: 本リポジトリ固有の対応表とドキュメントのみ。
+
+### ロールプレイプロンプトの写しの対応表に零零以外の写しを追加し、浅いクローンの「要確認」誤判定を直す（2026-12-02）
+
+- `tools/roleplay-consumers.json` に、対応表から漏れていた写しを追加した。Tarot-byFateLineDealer の `SOUL.md`（錦野舞。2026-11-30 に `roleplay.instructions.md` と同じ内容で追加されていた）は `character-block` で同期する。GeneratorsAI の `SOUL.md`（57(イズナ)の要約）と、Copilot 自動ロード用の圧縮版（GeneratorsAI の 57、NumberTales-GeneratorsAI のトレッド、CreationsAI・ShauErRider-HTML_CSS・CharacterVRMs の扇一春）は書き換えず `notify` で「要確認」だけ出す。各リポジトリの写しが参照する正本のパスは、すべて develop に実在することを確かめた。
+- `notify` の最終コミット時刻を、浅いクローンの履歴の切れ目（`.git/shallow`）のコミットから取った場合は「判定できない（`unknown`）」にした。理由: 深さ 1 のクローンではどのファイルも HEAD のコミットが最終更新に見え、正本と写しの比較が HEAD の日付の比較になっていた（定期タスクの実行環境のクローンも深さ 1）。`--check` は `unknown` も終了コード 1 にする。履歴は `git fetch --filter=blob:none --unshallow origin` で取れる。
+- `tests/sync-roleplay-consumers.test.js` に、合成リポジトリで `notify` の一致・要確認・浅いクローンの判定を確かめるテストを追加した。
+- 下流への波及: 本リポジトリ固有のツール・対応表・テストのみ（前項の除外リストの申し送りと同じ 3 ファイル）。SW・`lib/`・`pages/`・スキーマの変更なし。
+
+### 下流リポジトリのロールプレイプロンプトの写しを正本へ合わせるツールを追加（2026-12-02）
+
+- `tools/sync-roleplay-consumers.mjs` と対応表 `tools/roleplay-consumers.json` を追加。各リポジトリの `SOUL.md` などの写しを、キャラクター設定の部分だけ正本へ合わせる（`character-block` / `sections` / `full` / `notify` の 4 方式）。既定は差分の一覧だけで、`--write` で書き込む。ブランチ作成・コミット・PR は行わない。
+- 理由: 写しはすべて手で同期しており、2026-12-02 時点で 13 リポジトリ中 10 リポジトリの写しが正本より古かった。2026-11-28 の `DB_PrimaryHuman` 分離で `DB_Primary/roleplay-prompt-0.md` が無くなったことにも、写し側は追従できていなかった。
+- `tests/sync-roleplay-consumers.test.js` が変換の純関数と対応表の正本パスの実在を検査する。手順は `docs/roleplay-prompt-generation.md`「下流リポジトリの写しの同期」。
+- 下流への波及: このツール・対応表・テストは本リポジトリ固有（下流リポジトリ名と `data/` の正本パスに依存）。JsonCharacterDB-Framework の除外リストへ**3 ファイルを対で**追加する必要がある（未対応）。テストは対応表の正本パスが無いと落ちるため、除外せずに同期すると下流の `npm test` が失敗する。SW・`lib/`・`pages/`・スキーマの変更なし。
+
 ### Cloudflare 同期の D1 投入に一時エラーのリトライを追加（2026-12-02）
 
 - `pkg/cloudflare/scripts/migrate-common.mjs` の `createD1Runner().d1Execute()` が、`wrangler d1 execute` の失敗時に最大 2 回（5 秒・10 秒待ち）同じ SQL を再実行するようにした。R2 アップロードで使っていた `sleepSync()` を共通モジュールへ移して共用する。
