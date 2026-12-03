@@ -349,7 +349,14 @@
     "InStory_EN": "Develops and maintains the NumberTales ROS while pursuing her doctoral research",
     "NumerospecStats": {
       "NumerospecAbout_JP": "IQ200の頭脳を持つ(学士課程以前で記録)\n飛び級のないキャリアだが裏でAIやROSを自作している",
-      "NumerospecAbout_EN": "Possesses an IQ of 200 (recorded prior to undergraduate studies)\nA non-skipped-grade career, yet has been secretly building AIs and ROS systems behind the scenes"
+      "NumerospecAbout_EN": "Possesses an IQ of 200 (recorded prior to undergraduate studies)\nA non-skipped-grade career, yet has been secretly building AIs and ROS systems behind the scenes",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": null, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gogen", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "PlainNumber", "TopicValue": "0（零）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "AIHints": {
       "common": {
@@ -818,7 +825,14 @@
     "InStory_EN": "Designs, manufactures, and maintains the NumberTales hardware while pursuing his doctoral research",
     "NumerospecStats": {
       "NumerospecAbout_JP": "世界トップ10のメカニック実績がある(学士課程で記録)\n姉と同等の頭脳を持つが発達障害を患っている",
-      "NumerospecAbout_EN": "Holds a track record among the world’s top 10 mechanics (recorded during undergraduate studies)\nPossesses intellect equal to his older sister’s, but has a developmental disability"
+      "NumerospecAbout_EN": "Holds a track record among the world’s top 10 mechanics (recorded during undergraduate studies)\nPossesses intellect equal to his older sister’s, but has a developmental disability",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": null, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": "00", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gogen", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "PlainNumber", "TopicValue": "00（百）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "AIHints": {
       "common": {

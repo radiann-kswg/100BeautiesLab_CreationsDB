@@ -724,20 +724,24 @@ typedef 宣言だけだとグローバル宣言の全項目（`Summary_JP` / `Co
 
 サブフィールド（`$Def_DBCrossLinkPath`、`data/db_type.json` で宣言）:
 
-- `_DB`（必須・`#String`）: 参照先DB名。同一DB参照ならこの機構自体が不要なため、意味のあるデフォルト値が存在せず必須にしています
+- `_DB`（`#String|#Null`・`$fallbackFrom: "_Work"`）: 参照先DB名。同一DB参照ならこの機構自体が不要なため、意味のあるデフォルト値は無く、`_DB` か下記の読み替えのどちらかで必ず決まります
 - `_Work`（省略可・`#String|#Null`）: 参照先作品名。省略時は現在Workと同一（同一作品内DB跨ぎ参照）
+  - **`_DB` を省略して `_Work` だけを書いた場合**は、`_Work` の値を「現在Workの DB 名」として読みます（`_DB` の `$fallbackFrom`。2026-12-03 追加）。例: `{ "_Work": "PrimaryMobs", "_IsoPath": ... }` は現在作品の `#DB_PrimaryMobs` を指します
+  - `#Works_` / `Works_` で始まる値は作品名の書式なので読み替えず、解決しません（DB が決まらないため）
+  - 読み替えた DB が現在作品の `db_meta.json`（`Databases`）に無ければ解決しません。作品名の書き間違いを DB として扱わないためです
 - `_Field`（省略可・`#String|#Null`）: 参照先の画像フィールド名（folderHint 解決にのみ使用）。省略時は `_DBCrossLinkPath` が出現しているフィールド自身と同名
-- `_IsoPath`（必須・`#PNGFilePath`）: 参照先フォルダからの相対パス（単一パス固定）
+- `_IsoPath`（必須・`#PNGFilePath|#PNGFilePath[]`）: 参照先フォルダからの相対パス。**配列にすると 1 つのラッパーで複数の画像を指せます**（2026-12-03 追加）。空要素は無視し、1 件も残らなければ解決しません
 
 解決の流れと安全策:
 
 1. `_Field`（またはデフォルト値）が、参照先Workの実効スキーマ（グローバル + 参照先Workの `db_type.json`）で画像型として宣言されている場合のみ解決します。未宣言なら解決しません（安全側フェイルクローズ）
 2. 参照先Workが `Works_Hidden: true`（§5.4）、または参照先DBが参照先Workの `db_meta.json` で `DB_Hidden: true`（§5.3）の場合は解決しません。`_DBCrossLinkPath` はレコードを介さない直接パス参照のため `isPrivate` のようなレコード単位の制御は適用できませんが、Work/DB単位の完全非公開制御だけは同じ強度で尊重します
-3. 連鎖は禁止です。`_IsoPath` は常に単一の文字列であり、対象レコードを介さないため、解決結果が更に `_DBCrossLinkPath` になることは構造上ありません
+3. 連鎖は禁止です。`_IsoPath` は文字列（または文字列の配列）であり、対象レコードを介さないため、解決結果が更に `_DBCrossLinkPath` になることは構造上ありません
 
 出力への反映:
 
 - `_DBCrossLinkPath` の解決結果は `_enrichment.images`（§7）へ**追記のみ**され、`Images.*` の生値（ラッパーオブジェクトそのもの）は書き換えません（`ImageProcessor` の非破壊方針を踏襲）
+- `_IsoPath` が配列のときは 1 パスにつき 1 件を追記し、`path` は `Images.<field>[i]._DBCrossLinkPath._IsoPath[j]` の形で元の配列位置を指します（元レコードをこのパスでたどると該当要素に着きます。空要素を除いても添字は元の位置のまま）。キャラシートのギャラリーも 1 パスにつき 1 枚を並べます
 - `_DBLink` の「別DBからは画像フィールドを埋めない」ルール（本節冒頭の重要ルール、§8 実装上は `allowImages` ゲート）とは無関係の別機構です。`_DBLink` による自動穴埋めが画像を対象外とするルールは変更していません。`_DBCrossLinkPath` は画像パスを明示的に参照するための、意図的な別の opt-in 手段です
 
 ---

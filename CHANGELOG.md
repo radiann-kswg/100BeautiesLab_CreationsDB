@@ -1,5 +1,70 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### AI 生成物の指定と `_DBCrossLinkPath` の許諾確認を PR #98 のレビュー指摘に合わせて直す（2026-12-03）
+
+- `tools/patch-appearance-detail.mjs`: `_DBCrossLinkPath` の根拠で、参照先として指定した DB（`_Work` を DB 名として読んだ場合を含む）の上位拒否（`Works_Hidden` / `AI_Optout` / `DB_Hidden` / カテゴリ既定）も確認するようにした。理由: 拒否された DB を指定し、`_IsoPath` の親相対パス（`../../DB_Primary/...`）で許可 DB の画像へ戻ると、実体の DB だけを確認して根拠として受理していた（Copilot 指摘）。
+- `lib/data-common.js` `EnrichmentProcessor.mergeFromLinkedRecord()`: 同じ DB のルート `_DBLink` で `Images` / `VRMs` を参照先から穴埋めしたとき、参照先の `Images_AIGeneration` / `VRMs_AIGeneration` も一緒に引き継ぐ。印だけの継承はしない（`$enrich: false` のまま）。継承先の印が中身の無いオブジェクト（`{}`）のときも「印なし」とみなして参照先の印を引き継ぐ。理由: 画像を継承しても印が落ち、AI 生成の画像がバッジ無しで表示されていた。`{}` の印も、空値の判定が配列・文字列しか見ていなかったため同じ症状になっていた（どちらも Copilot 指摘）。`_enrichment` の出力形状は変えていない。
+- `pages/characters.js` `isAIGeneratedAssetValue()`: フィールド宣言を受け取り、宣言の無いフィールドはファイル単位の印があっても `false` を返す（`pkg` の `isAIGeneratedAsset()` と同じ規則）。ギャラリーの未宣言キーのフォールバックと VRM カードが対象。未宣言キーでも `_DBCrossLinkPath` の参照先フィールドの宣言は読む（Copilot 指摘）。
+- `pkg/ai-image-policy.mjs` `isAIGeneratedAsset()`: オプション `resolveTargetFields`（参照先 DB の合流済み `<container>.$type` を返す関数）を足し、渡されたときは `_DBCrossLinkPath` の参照先フィールド（`_Field`、省略時は参照元と同名）の `isAIGeneration: true` も見る。参照先は DB だけを指してレコードを特定しないため、参照先レコードのファイル単位の印は辿れない（`docs/schema-meta-processing.md` に記載）。オプションを渡さない呼び出しの結果は変わらない（Copilot 指摘）。
+- `pages/characters.js` `buildImageGallery()`: PR #99（依頼イラスト欄と画像別クレジット）と合わせ、ギャラリーの画像はクレジット（`formatImageCredit()`）と「AI生成」の印（`isAIGeneratedAssetValue()`）を両方持つ。クレジットは `_DBCrossLinkPath` の展開後も元の値で引く。`data/db_type.json` は `Images_AIOptout` → `Images_AIGeneration` → `Images_Credits` の順に並べた。両 PR が同じ値に上げていた `pages/characters.html` の `asset-version` を `2026.12.03.2` に上げ直した。
+- `pages/characters.js` `getAssetContainerFieldDefs()`: `Images` / `VRMs` の子フィールドを、作品 typedef とグローバル typedef の両方から集める（作品側が先）。同じフィールドが両方で宣言されていても、どちらかに `isAIGeneration: true` があれば AI 生成物として扱う（`pickAssetFieldDecl()` / `isAIGeneratedAssetWithTypeDefs()`。ギャラリーの `extractImageFields()` も同じ規則で重複宣言の印を合わせる）。理由: 作品側の宣言だけを見ていたため、グローバル側だけに宣言した VRM や、作品側で印を付けた画像フィールドがグローバル側の印の無い宣言に上書きされ、バッジが出なかった（`pkg` の `isAIGeneratedAsset()` は両方を合流していた。Copilot 指摘）。
+- `pages/characters.js`: 本 PR で公開 API が増えた `lib/section-renders/dbcrosslinkpath.js` と `vrmViewer.js` の import に `asset-version` と同じクエリを付け、`resolveDBCrossLinkPathAll()` が無い古いモジュールでは `resolveDBCrossLinkPath()` の 1 件に戻る。`pages/characters.html` の `asset-version` を `2026.12.03.3` に上げた。理由: キャッシュに古いモジュールが残ると、新しい `characters.js` が存在しない関数を呼んで画像欄ごと落ちる（Copilot 指摘）。
+- 下流への波及: あり（`pkg/ai-image-policy.mjs` の任意オプション・`lib/data-common.js` の enrich・`pages/characters.js` の表示・`tools/patch-appearance-detail.mjs`）。既存データに AI 生成物の指定は無いので、取り込んでも表示は変わらない。
+- テスト: `tests/patch-appearance-detail.test.js`（拒否 DB を `_Work` で指定した参照）、`tests/enrich.dblink.jump.merge.test.js`（`Images` / `VRMs` の印の継承・継承先の印が `{}` のとき・自前の値を持つとき）、`tests/pages.characters.ui-output.test.js`（未宣言キーの印・作品とグローバルの重複宣言・VRM 宣言の合流）、`tests/ai-image-policy.test.js`（`resolveTargetFields`）。
+
+### D1 同期で DB の日本語名を `DB_Label_JP` から読む（2026-12-03）
+
+- `pkg/cloudflare/scripts/migrate.mjs` が D1 の `dbs` へ入れる DB 名を、`DB_Label_JP` を優先し、無ければ旧形式の `DB_Label` を読むようにした。理由: カタログの日本語名は `DB_Label_JP` に書く形式へ移っており、`DB_Label` だけを読むと再同期後の `/api/v1/<work>/dbs` が日本語名の代わりに `#DB_<DbName>` を返していた（PR #98 の Copilot レビュー指摘。`#DB_PrimaryHuman` で表面化）。
+- 下流への波及: あり（`pkg/cloudflare/` の同期スクリプト）。`DB_Label` だけを持つカタログの結果は変わらない。反映には R2 / D1 の再同期が要る。
+
+### AI 生成物の指定（`isAIGeneration` / `Images_AIGeneration` / `VRMs_AIGeneration`）と「AI生成」表示（2026-12-03）
+
+- AI で生成した 2D 画像・3D モデルを示す指定を足した。フィールド定義（`Images.$type[*]` / `VRMs.$type[*]`）の `isAIGeneration: true` はそのフィールドのファイルすべて（`_DBCrossLinkPath` の値を含む）、レコードの `Images_AIGeneration` / `VRMs_AIGeneration` はファイル単位（形は `Images_AIOptout` と同じ「フィールド名 → 元の文字列値の配列」）。指定の無いファイルは AI 生成物として扱わない。理由: 作者（サークル主）の判断で、アンオースドロジカのメカデザインラフなど AI で作った絵・3D を公式の設定画と見分けられるようにし、CreationsAI・GeneratorsAI がそれを公式のデザイン参照に使わないようにするため。`AI_Optout`（権利軸）とは別の軸で、AI 利用の許否には使わない。
+- typedef: グローバル `data/db_type.json` に `Images_AIGeneration`、`data/Works_NumberTales/DataBases/db_type.json` に `VRMs_AIGeneration` を宣言した（どちらも `#Object|#Null`・`$enrich: false`・`$display.auto: false`）。
+- `pkg/ai-image-policy.mjs`: `validateAIGenerationMarks`（型・未宣言フィールド・元の値に無い文字列を拒否）と `isAIGeneratedAsset` を export した。`isAIGeneratedAsset` は、渡した `fields` にそのフィールドの宣言が無ければ、ファイル単位の印があっても `false` を返す（スキーマ未取得で `fields` が空のときも同じ）。`Images_AIOptout` の検証と共通の `validateAssetMarks` に寄せた。`validateImageOptouts` / `isImageOptedOut` の挙動は変えていない。
+- 表示（`pages/characters.js` / `lib/section-renders/vrmViewer.js` / `pages/characters.sass`）: ギャラリーの画像（「さらに表示」で足した分を含む）とポスター画像の左上、3D アバターのカードの起動ボタン側の先頭に「AI生成」バッジを出し、拡大表示のキャプション、ギャラリー画像・拡大画像・ポスター画像の代替テキストに「（AI生成）」を足す（キャプションが無いときも注記は 1 回だけ）。`vrmViewerSection` は helper `isAIGeneratedVrmAsset` / `createAIGenerationBadge` を受け取り、無ければバッジを出さない。`_DBCrossLinkPath` の値は、参照元フィールドの宣言・ファイル単位の印に加えて、参照先フィールドの `isAIGeneration` も見る（参照先の宣言だけでもバッジが付く。PR #98 の Codex レビュー指摘）。一覧のサムネイルと `AppearanceDetail` / `TailsUnit` の部位図は対象外。`pages/characters.html` の `asset-version` を `2026.12.03.1` に上げた。判定はレコードと typedef の読み取りだけで、ネットワーク要求は増えない。
+- ドキュメント: `docs/schema-meta-processing.md`（指定形式と表示）、`docs/third-party-policy.md` §3.2（AI 生成物の扱い）、`docs/wrapper-summary-registry.md`（`vrmViewerSection` の helper）、`AGENTS.md`（運用ルール）。
+- 下流への波及: あり（`data/db_type.json` の typedef・`pkg/ai-image-policy.mjs` の export・`lib/section-renders/vrmViewer.js` の helper 契約・`pages/characters.js` の表示）。既存データに指定は無いので、取り込んでも表示は変わらない。CreationsAI の `scripts/build-dataset.js` は、AI 生成物を参照画像（`preferred_reference_images` など）から外す追従が要る。
+- テスト: `tests/ai-image-policy.test.js`（フィールド単位とファイル単位の合成・VRMs・型の拒否・全作品 DB の指定値の検証）、`tests/section-renders.vrmViewer.test.js`（バッジの位置と helper が無いとき）、`tests/pages.characters.ui-output.test.js`（ギャラリー・ポスター・フィールド単位・`_DBCrossLinkPath` の参照先の宣言・指定なし）。
+
+### アンオースドロジカの人間のキャラクターを `#DB_PrimaryHuman` へ分ける（2026-12-03）
+
+- 零零（`Model.Num: "0"`）・零百（`"00"`）・六花雙葉（`"Q"`）を `data/Works_UnauthedLogica/DataBases/db_Primary.json` から新しい `db_PrimaryHuman.json` へ移し、作品別 `db_meta.json` に `#DB_PrimaryHuman`（`AI_Optout: true`・「一次創作(人間)」/「Primary (Human)」）を足した。理由: 作者（サークル主）の判断で、ナンバーテールズと同じく種族が人間のキャラクターを別の DB に分けるため。六花雙葉の漫画 2 枚は `Images/DB_PrimaryHuman/comics/` へ移した。
+- 他作品からの参照（豹変系女子の `db_Primary.json` / `db_SemiPrimary.json`、スターダストVSカレイドスコープの `db_PrimaryKaleidoscope.json`）の `_DB` を `PrimaryHuman` へ変えた。これらのキャラシートの直リンクは `?c=UnauthedLogica/PrimaryHuman/...` になる。
+- 下流への波及: データとテストのみ（フレームワークの変更なし）。R2 / D1 の再同期と `addon-ai-tag` への取り込みが要る。
+
+### `_DBCrossLinkPath` で `_IsoPath` の配列と `_Work` だけの DB 指定を読めるようにする（2026-12-03）
+
+- typedef `data/db_type.json` の `$Def_DBCrossLinkPath` を変えた。`_IsoPath` を `#PNGFilePath|#PNGFilePath[]` にし、1 つのラッパーで複数の画像を指せるようにした。`_DB` を `#String|#Null` にして `$fallbackFrom: "_Work"` を宣言し、`_DB` を省いて `_Work` だけを書いた参照を「現在作品の DB 名」として読むようにした。`#Works_` / `Works_` で始まる値は作品名なので読み替えず、読み替えた DB が現在作品の `db_meta.json` の `Databases` に無ければ解決しない（作品名の書き間違いを DB として扱わないため）。理由: アンオースドロジカの六花雙葉が、同じ作品の `#DB_PrimaryMobs` の漫画 3 ページを `{ "_Work": "PrimaryMobs", "_IsoPath": [...] }` の形で参照しており、作者がこの書き方を正としたため。新しい typedef キー `$fallbackFrom` は `docs/schema-meta-processing.md` §4.5 に記載。
+- 読み方を 3 か所で同じ規則にした: クライアント `lib/section-renders/dbcrosslinkpath.js`（`extractCrossLinkEntry` の戻り値に `isoPaths` と `dbFromWork` を追加、`resolveDBCrossLinkPathAll` を新設、ctx に `hasTargetDB` を追加）、SW `lib/data-common.js`（`parseDbCrossLinkPathEntry` を新設、`EnrichmentProcessor.hasCrossLinkTargetDB` / `fetchCrossLinkWorkMeta` を追加）、Node `pkg/ai-image-policy.mjs`（`parseDbCrossLinkPath` を export）。`tools/patch-appearance-detail.mjs` は Node の parser を使い、配列の参照は指す画像のすべてが許可され実在するときだけ根拠にする。参照先の DB が作品のカタログに無ければ（`_Work` を DB 名として読んだ場合を含む）、親相対パスで掲載済み DB の画像を指していても拒否する。これまでの tool は `_DB` の無い参照で「画像の横断参照が不正です」を投げていた。
+- `_enrichment.images` の出力形状: `_IsoPath` が配列のとき 1 パスにつき 1 件を追記し、`path` は `Images.<field>[i]._DBCrossLinkPath._IsoPath[j]`（j は元の配列位置。このパスで元のレコードをたどれる）。単一文字列の `_IsoPath` は従来どおり 1 件で `path` も変わらない。`pages/characters.js` のギャラリーは 1 パスにつき 1 枚を並べ、キャプションの `(i/n)` も展開後の枚数で数える。
+- 下流への波及: あり（`data/db_type.json` の typedef・SW の `_enrichment.images` の形状・`lib/section-renders/dbcrosslinkpath.js` の公開 API・`pkg/ai-image-policy.mjs` の export・`pages/characters.js` の表示）。既存データ（単一文字列の `_IsoPath` と `_DB` 指定）の解決結果は変わらないので、取り込みは任意。CreationsAI の `scripts/build-dataset.js` は独自の `resolveDbCrossLinkPath` を持つため、`parseDbCrossLinkPath` へ寄せる追従が要る。
+- テスト: `tests/enrich.dbcrosslinkpath.test.js`（配列・`_Work` の読み替え・カタログ確認・作品名の書式・クライアントと pkg の読み方の一致）、`tests/patch-appearance-detail.test.js`（配列と `_Work` だけの参照の許諾確認）、`tests/data.shape.test.js`（typedef の宣言）。
+
+### アンオースドロジカのモブ種族 DB の AI オプトアウトを外す（2026-12-03）
+
+- `data/Works_UnauthedLogica/DataBases/db_meta.json` の `#DB_PrimaryMobs.AI_Optout` を `true` から `false` に変えた。理由: 作者（サークル主）の判断で、7274オートマトン（例: 7274IS181:アリス）のメカデザインラフを GeneratorsAI の OpenAI / Gemini パイプラインで生成できるようにするため。`#DB_Primary`（人形兵ゼロイドほか）は `true` のまま。
+- 権利軸の JSON なので develop を正典とし、`addon-ai-tag` へは通常の一方向マージで取り込む。CreationsAI の `ai_training.allowed` は、取り込みと再ビルドの後にレコード単位の判定（`isPrivate`・Progress の `AI_Unready` など）を経て決まる。
+- 下流への波及: データのみ（フレームワークの変更なし）。
+
+### 依頼イラスト欄（AI 除外）と画像別クレジット表示を追加（2026-12-03）
+
+- `Works_NumberTales` の `Images` に `commissioned_PNGPath`（依頼イラスト（他作家）、`AI_Optout: true`）を追加した。他作家へ依頼して納品された作品を、取り決めで掲載できるものだけ縮小版で載せる欄。CC BY-NC 4.0 の対象外。
+- グローバル `db_type.json` にレコードの `Images_Credits`（`#Object|#Null`、`$enrich: false` / `$display.auto: false`）を追加した。形は 画像フィールド名 → 元の値 → `{ Artist_JP, Artist_EN, URL }`。
+- `lib/wrapper-common.js` の `CharacterValueWrapperRegistry` に built-in helper `formatImageCredit()` を追加し、`pages/characters.js` のギャラリーはその戻り値をキャプションへ連結するだけにした（main code / subscript 分離原則）。キャプションには作家名・作品 URL・「CC BY-NC 対象外」が付く。`pages/characters.html` の asset-version を 2026.12.03.1 に上げた。
+- `db_Primary.json` の 1・6・24・57・61 に `commissioned_PNGPath` の値とクレジットを入れ、縮小版 12 枚を `Images/DB_Primary/commissioned/` に置いた。61 は納品された 3 枚のうち 1 枚目だけを載せる。`tests/data.commissioned-credits.test.js` が `commissioned_PNGPath` の全値にクレジットがあることを、`tests/pages.characters.image-credits.test.js` がキャプションの表示を確かめる。
+- 下流への波及: `lib/wrapper-common.js` のレジストリへの helper 追加、`pages/characters.js` の表示仕様（クレジットが無ければ従来どおり）と `db_type.json` の宣言追加。下流で取り込むと、`Images_Credits` を持つレコードでだけキャプションが変わる。
+
+### ナンバーテールズの「数秘についての語り」に Topic を入れ、本文が空の枠をロールプレイプロンプトに出さない（2026-12-03）
+
+- `NumerospecStats.MotifCommentaries` に、`NumerospecStats` を持つ Primary 102 件・SemiPrimary 14 件・PrimaryHuman 2 件（計 118 件）の `Topic` / `TopicValue` を入れた（計 504 項目）。どの `Topic` を持つかは、CheatSheet-of_Numbers（`bf412b0`）の『数秘・占術・文化のいわれ』にその番号の項目があるかで決めた。数秘術・エンジェルナンバー・ヘブライ数字は全番号に付き（ヘブライ数字は 1〜999 のみ）、ゲマトリア・吉凶・伝承・語源・番号のいわれ・語呂・創作作品は項目がある番号だけに付く。ライフパス・ソウルナンバーは番号から決まらないため入れていない。数字（`PlainNumber`）は、番号が数字だけでない 8 件に、User が示した成り立ちだけを入れた。
+- `TopicValue` は、数秘術が還元値（11 / 22 / 33 で止める。0 は還元しないので null）、ヘブライ数字がヘブライ数字の表記と各文字の名前・字義（例: `נ״ז（ヌン＝蛇/魚・ザイン＝武器）`）、ほかは番号そのもの。字義は en.wikipedia「Phoenician alphabet」の文字表から取り、別説は「/」で並べた（User 判断）。
+- 番号が数字だけでないレコードは、User が示した意図に合わせた。`3x11` はマスターナンバーとしての 33 で、数秘術の還元値 33 がそのまま当たる。`777.Jackpot` は 777 の分類に、番号のいわれ `777（ジャックポット）` と数字 `㐂` を足した。`222A` は 222 の分類に数字 `2×111`、`222B` は数字 `2が3つ`、`216-cub` は 216 に数字 `6³`、`64-sxp` は 64 に数字 `2⁶, 4³, 8²` を足した（2⁶ に通じる 64 ビットの番号のいわれは元からある）。`000` と PrimaryHuman の `00` は零を 3 桁・2 桁で書いた数として、エンジェルナンバーを `000` / `00` と書き、伝承・語源は 0 のものを使い、数字 `000（千）` / `00（百）` を足した。PrimaryHuman の `0` は数字としての零で、数字 `0（零）` を足した。`67-old` / `2-alt` / `10-alt` は 67 / 2 / 10 として扱った。
+- 解説本文（`value_JP` / `value_EN` / `about_JP` / `about_EN`）は null のまま。User が手入力する。チートシートの本文は CC BY-SA 4.0 で本リポジトリ（CC BY-NC 4.0）と互換しないため、分類と計算値だけを使い本文は転記していない。2026-08-20 の「レコードへの空の器の事前挿入は行わない」は、この User 依頼で上書きした。
+- `tools/roleplay/render.mjs` に `isBodylessDialogueItem()` / `isEmptyForBlock()` を追加した。本文の入っていない台詞の枠は `{{#each}}` で反復せず、枠しか無いリストは条件ブロックでも空とみなす。理由: 枠だけを入れると、ロールプレイプロンプト 100 件に中身の無い「数秘についての語り」の見出しが足されていた。キャラシート UI（`pages/characters.js`）は本文の無い要素を元から出さないので変更なし。
+- `tests/roleplay-render.test.js` に枠の判定と条件ブロックのテストを追加し、`docs/roleplay-prompt-generation.md` に枠の扱いを書いた。
+- 下流への波及: データは `addon-ai-tag` へ通常のマージで流れる。生成済みのロールプレイプロンプトは変わらない。
+
 ### AIHints の構造由来ビルダーに尻尾の分岐内訳と「番号の印字なし」を追加（2026-12-03、addon-ai-tag）
 
 - `tools/patch-aihints.mjs` の `buildAihintsFromAppearanceDetail()`（`--resync-structural` / `--apply-appearancedetail` の経路）が、`TailsUnit[].Branches` に本数と房数があるとき `common.silhouette_features` に `exactly N tails total: Upper: … , Lower: …, no more no less` を足すようにした。雛形経路（`--suggest` / `--upgrade-schema`）は以前から出していたが、再同期の経路だけ "branching fox 8 tails" で止まり、生成画像で房の分け方が崩れていた（GeneratorsAI / ShapeChangerAI の生成記録の振り返り）。

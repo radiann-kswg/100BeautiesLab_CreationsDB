@@ -54,7 +54,7 @@
       { "_Work": "NumberTales", "_DB": "PrimaryHuman", "Num": "00" },
       {
         "_Work": "UnauthedLogica",
-        "_DB": "Primary",
+        "_DB": "PrimaryHuman",
         "Model": { "ModelSeries": "notModel", "Num": "00" }
       }
     ],

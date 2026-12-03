@@ -144,7 +144,7 @@
     "AnotherRegions_DBLink": [
       {
         "_Work": "UnauthedLogica",
-        "_DB": "Primary",
+        "_DB": "PrimaryHuman",
         "Model": { "ModelSeries": "notModel", "Num": "Q" }
       },
       { "_Work": "SinisterChangingGirls", "_DB": "Primary", "Drc": "S" }

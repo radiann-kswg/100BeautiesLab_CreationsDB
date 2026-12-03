@@ -1122,6 +1122,34 @@ h4 {
   pointer-events: none;
 }
 
+.ai-generation-badge {
+  position: absolute;
+  top: var(--spacing-sm);
+  left: var(--spacing-sm);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--accent-2);
+  border-radius: 999px;
+  background: rgba(11, 12, 16, 0.82);
+  color: var(--fg);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: var(--line-height-tight);
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+}
+.ai-generation-badge--poster {
+  top: var(--spacing-md);
+  left: var(--spacing-md);
+}
+.ai-generation-badge--inline {
+  position: static;
+  align-self: flex-start;
+}
+
 /* Enhanced Image Styling */
 .poster {
   width: 100%;

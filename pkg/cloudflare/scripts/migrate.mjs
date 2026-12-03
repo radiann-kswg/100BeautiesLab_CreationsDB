@@ -215,8 +215,10 @@ if (!R2_ONLY) {
     for (const [dbKey, dbInfo] of Object.entries(databases)) {
       const isHidden = dbInfo?.DB_Hidden ? 1 : 0;
       const layer    = dbInfo?.DB_Layer ?? "DataBases";
+      // カタログの日本語名は DB_Label_JP。DB_Label は旧形式の互換として読む
+      const label    = dbInfo?.DB_Label_JP || dbInfo?.DB_Label;
       dbsValues.push(
-        `(${esc(workKey)}, ${esc(dbKey)}, ${esc(dbInfo?.DB_Label)}, ${esc(dbInfo?.DB_Label_EN)}, ${esc(layer)}, ${isHidden})`
+        `(${esc(workKey)}, ${esc(dbKey)}, ${esc(label)}, ${esc(dbInfo?.DB_Label_EN)}, ${esc(layer)}, ${isHidden})`
       );
     }
   }

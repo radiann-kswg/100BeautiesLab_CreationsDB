@@ -329,6 +329,10 @@
     "Progress": "nowCreating",
     "Name_JP": "アリス",
     "Name_EN": "Arith",
+    "Images": {
+      "conceptWip_PNGName": "cnsp_wipUAL-74x181",
+      "comics_PNGPath": ["cmc_UAL_01-001", "cmc_UAL_01-002", "cmc_UAL_01-004"]
+    },
     "FormalName_JP": "7274オートマトン181番機：アリス",
     "FormalName_EN": "7274Series Automaton #181: Arith",
     "CodeName_JP": "72IS181:アリスメティカ(標準型)",
@@ -366,6 +370,9 @@
     "Progress": "nowCreating",
     "Name_JP": "ルッカ",
     "Name_EN": "Looka",
+    "Images": {
+      "comics_PNGPath": ["cmc_UAL_01-002"]
+    },
     "FormalName_JP": "7274オートマトン182番機：ルッカ",
     "FormalName_EN": "7274Series Automaton #182: Looka",
     "CodeName_JP": "72IS181:ルックアヘッドキャリア(標準型)",

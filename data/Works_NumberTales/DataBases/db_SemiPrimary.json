@@ -236,7 +236,14 @@
     "Backgrounds_EN": "A prototype prepared for the release of mass-production models.\nThrough a technical partnership with Raison-d'être Company in SaintPapis, the Unit.10 lineage [Dicat] design was completed.",
     "NumerospecStats": {
       "NumerospecAbout_JP": "ナンバーテールズの暴走と、ナンバーテールズと契約する主人との関係悪化を抑止する",
-      "NumerospecAbout_EN": "Suppresses both runaway incidents among NumberTales and the deterioration of relationships between NumberTales and their contracted masters."
+      "NumerospecAbout_EN": "Suppresses both runaway incidents among NumberTales and the deterioration of relationships between NumberTales and their contracted masters.",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 100, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ק׳（コフ＝猿/針）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 100, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gogen", "TopicValue": 100, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "ThisMasters": [
       {
@@ -767,7 +774,14 @@
     "Backgrounds_EN": "The first high-tier unit for commercial sales. As with the other MasterTriples, it is priced above regular retail models.",
     "NumerospecStats": {
       "NumerospecAbout_JP": "自分のやるべきことを認識させる",
-      "NumerospecAbout_EN": "Makes one recognize what they ought to do"
+      "NumerospecAbout_EN": "Makes one recognize what they ought to do",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 111, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "קי״א（コフ＝猿/針・ヨッド＝腕/手・アレフ＝牛）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 111, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 111, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "ThisMasters": [
       {
@@ -1470,7 +1484,13 @@
     "Backgrounds_EN": "As a multiple of 6, this unit has strong ties to \"6(Sics)\" and \"36(Trisixa).\"",
     "NumerospecStats": {
       "NumerospecAbout_JP": "異なる要素を調律する",
-      "NumerospecAbout_EN": "Tunes different elements"
+      "NumerospecAbout_EN": "Tunes different elements",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 216, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "רט״ז（レーシュ＝頭・テット＝車輪・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "PlainNumber", "TopicValue": "6³", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1617,7 +1637,12 @@
     "Backgrounds_EN": "The extended By.2 type of Unit.1+11 model became the current 222(Doppels), while the extended Unit.2 model as By.3 Type became the current 222(Pelgäns), and both were originally designed as separate units. Due to development circumstances, they were ultimately unified into a single model format. As a result, the developer-original configuration is formally treated as one model consisting of a two-unit pair.",
     "NumerospecStats": {
       "NumerospecAbout_JP": "疎外感を解消し縁を育む",
-      "NumerospecAbout_EN": "Eases alienation and nurtures bonds"
+      "NumerospecAbout_EN": "Eases alienation and nurtures bonds",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 222, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "רכ״ב（レーシュ＝頭・カフ＝掌・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "AIHints": {
       "common": {
@@ -2085,7 +2110,13 @@
     },
     "NumerospecStats": {
       "NumerospecAbout_JP": "疎外感を解消し縁を育む",
-      "NumerospecAbout_EN": "Eases alienation and nurtures bonds"
+      "NumerospecAbout_EN": "Eases alienation and nurtures bonds",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 222, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "רכ״ב（レーシュ＝頭・カフ＝掌・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "PlainNumber", "TopicValue": "2×111", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "AIHints": {
       "common": {
@@ -2651,7 +2682,13 @@
     },
     "NumerospecStats": {
       "NumerospecAbout_JP": "疎外感を解消し縁を育む",
-      "NumerospecAbout_EN": "Eases alienation and nurtures bonds"
+      "NumerospecAbout_EN": "Eases alienation and nurtures bonds",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 222, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "רכ״ב（レーシュ＝頭・カフ＝掌・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "PlainNumber", "TopicValue": "2が3つ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "AIHints": {
       "common": {
@@ -3563,7 +3600,12 @@
     "Backgrounds_EN": "As she was also developed for the purpose of technological diplomacy with the Internation States, her manufacture was outsourced to Athrɶna Industries in the South Internations. However, partway through, Athrɶna Industries announced its withdrawal from the International Humanoid Society for a certain reason, severing diplomatic ties with the Mk.333 manufacturer. Since then, her initial activation and the design of her mass-produced versions such as '333(Thirthenca)' have had no choice but to be carried out in LotusNinea.",
     "NumerospecStats": {
       "NumerospecAbout_JP": "万物と会話（交信・通信）できる",
-      "NumerospecAbout_EN": "Can converse with all things (as communing and communicating)"
+      "NumerospecAbout_EN": "Can converse with all things (as communing and communicating)",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 333, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "של״ג（シン＝歯/太陽・ラメッド＝突き棒・ギメル＝投げ棒/ラクダ）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "AIHints": {
       "common": {
@@ -4399,7 +4441,12 @@
     "Summary_EN": "Although sold as a mass-production model, this unit belongs to the special \"MasterTriple\" class with a three-digit repdigit number and performance that rivals regular two-digit units.\nIn particular, ze — the original developer-exclusive build — possesses a manifesting power that even surpasses 4(Forna) and 44(Folfourn), and, having never once failed, receives extremely high praise for making virtually anything come true in zir dignified presence... except for those times when something \"extremely unlucky and unforeseen\" happens to occur.",
     "NumerospecStats": {
       "NumerospecAbout_JP": "完璧な理論に則り物事を実現する",
-      "NumerospecAbout_EN": "Realizes things in accordance with perfect theory"
+      "NumerospecAbout_EN": "Realizes things in accordance with perfect theory",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 444, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "תמ״ד（タヴ＝印・メム＝水・ダレット＝扉/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "AIHints": {
       "common": {
@@ -5073,7 +5120,15 @@
     "Summary_EN": "Although sold as a mass-production model, this unit belongs to the special \"MasterTriple\" class with a three-digit repdigit number and performance that rivals regular two-digit units.\nIn particular, she — the original developer-exclusive build — possesses grace and sensitivity that stand alongside 6(Sics) and 66(Sixis), and is full of confidence in her own talents.\nYet that bewitching potential can at times drive her toward \"devil-like\" impulses of deadly sin...",
     "NumerospecStats": {
       "NumerospecAbout_JP": "自分の本能を認知し開花させる",
-      "NumerospecAbout_EN": "Helps one recognize and bloom their own instincts"
+      "NumerospecAbout_EN": "Helps one recognize and bloom their own instincts",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 666, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "תרס״ו（タヴ＝印・レーシュ＝頭・サメフ＝柱・ヴァヴ＝鉤）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gematria", "TopicValue": 666, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 666, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 666, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "ThisMasters": [
       {
@@ -5644,7 +5699,13 @@
     "Backgrounds_EN": "Derived from the old form of the kanji for joy (\"㐂\").",
     "NumerospecStats": {
       "NumerospecAbout_JP": "自分に拡張された機能に応じた効果をもたらす",
-      "NumerospecAbout_EN": "Produces effects in accordance with functions expanded for oneself"
+      "NumerospecAbout_EN": "Produces effects in accordance with functions expanded for oneself",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 777, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "תשע״ז（タヴ＝印・シン＝歯/太陽・アイン＝目・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 777, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "AIHints": {
       "common": {
@@ -6132,7 +6193,15 @@
     "Summary_EN": "Although sold as a mass-production model, this unit belongs to the \"MasterTriple\" class with a three-digit repdigit number and performance equal to regular two-digit units, and is especially specialized in functional expandability.\nThe \"VIIx3.R (Lucky Seven-R)\" variant, provided as an expansion sample, equips a slot-game mechanism on the back expansion I/O controller, and is intended not only for entertainment scenes but also for applications such as countermeasures against gambling addiction.\nNaturally, the back expansion unit is detachable, so the soft corefolder-like texture remains intact.",
     "NumerospecStats": {
       "NumerospecAbout_JP": "スロットゲーム拡張アドオンにより運勢を娯楽的に見せる",
-      "NumerospecAbout_EN": "Shows fortune in an entertainment-oriented way via a slot-game expansion addon"
+      "NumerospecAbout_EN": "Shows fortune in an entertainment-oriented way via a slot-game expansion addon",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 777, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "תשע״ז（タヴ＝印・シン＝歯/太陽・アイン＝目・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 777, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": "777（ジャックポット）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "PlainNumber", "TopicValue": "㐂", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "AIHints": {
       "common": {
@@ -6686,7 +6755,14 @@
     "Backgrounds_EN": "The first Final-Renovated Type High-Numbers unit, and a different model type from the mass-production Mk.888, '888(Octachtate)'.\nZir blessing is a product of coincidence — (details omitted)",
     "NumerospecStats": {
       "NumerospecAbout_JP": "富を？？？",
-      "NumerospecAbout_EN": "Manage wealth to ????"
+      "NumerospecAbout_EN": "Manage wealth to ????",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 888, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "תתפ״ח（タヴ＝印・ペー＝口/隅・ヘット＝中庭/壁）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gematria", "TopicValue": 888, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 888, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "ThisMasters": [
       {
@@ -7421,7 +7497,14 @@
     "Backgrounds_EN": "Developed as an intermediate design in preparation for releasing mass-produced commercial units assigned three-digit numbers.",
     "NumerospecStats": {
       "NumerospecAbout_JP": "ありのままを表現させる",
-      "NumerospecAbout_EN": "Encourages expression of one's true self"
+      "NumerospecAbout_EN": "Encourages expression of one's true self",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ל״ג（ラメッド＝突き棒・ギメル＝投げ棒/ラクダ）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "AIHints": {
       "common": {
@@ -8012,7 +8095,15 @@
     "Backgrounds_JP": "「64(ムトシ)」の不祥事を受け、64番機の再設計個体として密かに開発が進められていた個体。\n3桁番号を持つ量産販売型の開発試験機として外注開発しているハイナンバーズ個体：「キャレ型」シリーズ・「キュビザール型」シリーズの基本設計も担っている。",
     "Backgrounds_EN": "Following the misconduct case of '64(Sixforns)', this unit was secretly developed as a redesigned successor for Mk.64.\nAs an outsourced HighNumbers testbed for mass-production sale models with three-digit numbers, it also serves as a core baseline design for both the 'Carré' series and the 'Kubikzahl' series.",
     "NumerospecStats": {
-      "NumerospecAbout_JP": { "hideText": "非公開" }
+      "NumerospecAbout_JP": { "hideText": "非公開" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 64, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "HebrewNumeral", "TopicValue": "ס״ד（サメフ＝柱・ダレット＝扉/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 64, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 64, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "PlainNumber", "TopicValue": "2⁶, 4³, 8²", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "AIHints": {
       "common": {
