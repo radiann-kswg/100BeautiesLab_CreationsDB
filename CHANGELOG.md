@@ -1,5 +1,13 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### `_DBCrossLinkPath` で `_IsoPath` の配列と `_Work` だけの DB 指定を読めるようにする（2026-12-03）
+
+- typedef `data/db_type.json` の `$Def_DBCrossLinkPath` を変えた。`_IsoPath` を `#PNGFilePath|#PNGFilePath[]` にし、1 つのラッパーで複数の画像を指せるようにした。`_DB` を `#String|#Null` にして `$fallbackFrom: "_Work"` を宣言し、`_DB` を省いて `_Work` だけを書いた参照を「現在作品の DB 名」として読むようにした。`#Works_` / `Works_` で始まる値は作品名なので読み替えず、読み替えた DB が現在作品の `db_meta.json` の `Databases` に無ければ解決しない（作品名の書き間違いを DB として扱わないため）。理由: アンオースドロジカの六花雙葉が、同じ作品の `#DB_PrimaryMobs` の漫画 3 ページを `{ "_Work": "PrimaryMobs", "_IsoPath": [...] }` の形で参照しており、作者がこの書き方を正としたため。新しい typedef キー `$fallbackFrom` は `docs/schema-meta-processing.md` §4.5 に記載。
+- 読み方を 3 か所で同じ規則にした: クライアント `lib/section-renders/dbcrosslinkpath.js`（`extractCrossLinkEntry` の戻り値に `isoPaths` と `dbFromWork` を追加、`resolveDBCrossLinkPathAll` を新設、ctx に `hasTargetDB` を追加）、SW `lib/data-common.js`（`parseDbCrossLinkPathEntry` を新設、`EnrichmentProcessor.hasCrossLinkTargetDB` / `fetchCrossLinkWorkMeta` を追加）、Node `pkg/ai-image-policy.mjs`（`parseDbCrossLinkPath` を export）。`tools/patch-appearance-detail.mjs` は Node の parser を使い、配列の参照は指す画像のすべてが許可され実在するときだけ根拠にする。これまでの tool は `_DB` の無い参照で「画像の横断参照が不正です」を投げていた。
+- `_enrichment.images` の出力形状: `_IsoPath` が配列のとき 1 パスにつき 1 件を追記し、`path` は `Images.<field>[i]._IsoPath[j]`（j は元の配列位置）。単一文字列の `_IsoPath` は従来どおり 1 件で `path` も変わらない。`pages/characters.js` のギャラリーは 1 パスにつき 1 枚を並べ、キャプションの `(i/n)` も展開後の枚数で数える。
+- 下流への波及: あり（`data/db_type.json` の typedef・SW の `_enrichment.images` の形状・`lib/section-renders/dbcrosslinkpath.js` の公開 API・`pkg/ai-image-policy.mjs` の export・`pages/characters.js` の表示）。既存データ（単一文字列の `_IsoPath` と `_DB` 指定）の解決結果は変わらないので、取り込みは任意。CreationsAI の `scripts/build-dataset.js` は独自の `resolveDbCrossLinkPath` を持つため、`parseDbCrossLinkPath` へ寄せる追従が要る。
+- テスト: `tests/enrich.dbcrosslinkpath.test.js`（配列・`_Work` の読み替え・カタログ確認・作品名の書式・クライアントと pkg の読み方の一致）、`tests/patch-appearance-detail.test.js`（配列と `_Work` だけの参照の許諾確認）、`tests/data.shape.test.js`（typedef の宣言）。
+
 ### アンオースドロジカのモブ種族 DB の AI オプトアウトを外す（2026-12-03）
 
 - `data/Works_UnauthedLogica/DataBases/db_meta.json` の `#DB_PrimaryMobs.AI_Optout` を `true` から `false` に変えた。理由: 作者（サークル主）の判断で、7274オートマトン（例: 7274IS181:アリス）のメカデザインラフを GeneratorsAI の OpenAI / Gemini パイプラインで生成できるようにするため。`#DB_Primary`（人形兵ゼロイドほか）は `true` のまま。

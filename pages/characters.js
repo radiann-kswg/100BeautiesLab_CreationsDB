@@ -4513,33 +4513,75 @@ async function isCrossLinkTargetHidden(targetWorkId, targetDB) {
 }
 
 /**
- * 画像フィールドの1要素値（文字列 or `_DBCrossLinkPath` wrapper）を実際の画像URLへ解決する。
- * - 文字列: 従来通り buildImagePath（同一DB内の相対パス解決）
+ * `_DBCrossLinkPath` で `_DB` を省略し `_Work` を DB 名として読み替えたとき、
+ * その DB が対象作品のカタログ（作品別 db_meta.json の `Databases`）にあるかを確認する。
+ * @param {string} targetWorkId - '#Works_XXX' 形式
+ * @param {string} targetDB - 読み替えた DB 名
+ * @returns {Promise<boolean>}
+ */
+async function hasCrossLinkTargetDB(targetWorkId, targetDB) {
+	const targetWorkMeta = await fetchWorkMeta(targetWorkId);
+	return !!findDbCatalogEntry(targetWorkMeta, targetDB);
+}
+
+/**
+ * 画像フィールドの1要素値（文字列 or `_DBCrossLinkPath` wrapper）を実際の画像URLの配列へ解決する。
+ * - 文字列: 従来通り buildImagePath（同一DB内の相対パス解決）。結果は 0〜1 件
  * - `_DBCrossLinkPath` wrapper: DBCrossLinkPathResolver でターゲットWork/DBの folderHint を解決し、
- *   ターゲット自身の work/db/folderHint を使って絶対パスを構築する（1ホップのみ）
- * poster解決（resolveImageFromFields）とギャラリー解決（buildImageGallery）の両方から共通利用し、
+ *   ターゲット自身の work/db/folderHint を使って絶対パスを構築する（1ホップのみ）。
+ *   `_IsoPath` が配列なら 1 wrapper から複数件を返す
  * wrapperオブジェクトが誤って buildImagePath に渡り "[object Object].png" になることも防ぐ。
  * @param {string} workId @param {string} dbName @param {Object} field @param {*} val @param {string} layer
- * @returns {Promise<string>} 解決できなければ空文字列
+ * @returns {Promise<string[]>} 解決できなければ空配列
  */
-async function resolveImageValueToUrl(workId, dbName, field, val, layer = '') {
+async function resolveImageValueToUrls(workId, dbName, field, val, layer = '') {
 	const resolver = globalThis.DBCrossLinkPathResolver;
 	if (resolver?.isDBCrossLinkPathWrapper?.(val)) {
-		const url = await resolver.resolveDBCrossLinkPath(val, {
+		const urls = await resolver.resolveDBCrossLinkPathAll(val, {
 			currentWorkId: workId,
 			currentDbName: dbName,
 			currentFieldName: field?.field,
 			resolveTargetImageField: resolveTargetImageFieldMeta,
 			isTargetHidden: isCrossLinkTargetHidden,
+			hasTargetDB: hasCrossLinkTargetDB,
 			buildPath: (targetWorkId, targetDB, fieldMeta, isoPath, targetLayer) =>
 				buildImagePath(resolveWorkDirName(targetWorkId), targetDB, fieldMeta, isoPath, targetLayer, resolveImagesRootOverride(targetWorkId))
 		});
-		return url || '';
+		return Array.isArray(urls) ? urls.filter(Boolean) : [];
 	}
 	if (typeof val === 'string') {
-		return buildImagePath(resolveWorkDirName(workId), dbName, field, val, layer, resolveImagesRootOverride(workId)) || '';
+		const url = buildImagePath(resolveWorkDirName(workId), dbName, field, val, layer, resolveImagesRootOverride(workId));
+		return url ? [url] : [];
 	}
-	return '';
+	return [];
+}
+
+/**
+ * 画像フィールドの1要素値を先頭の画像URLへ解決する（poster 用。resolveImageFromFields から使う）。
+ * @param {string} workId @param {string} dbName @param {Object} field @param {*} val @param {string} layer
+ * @returns {Promise<string>} 解決できなければ空文字列
+ */
+async function resolveImageValueToUrl(workId, dbName, field, val, layer = '') {
+	const urls = await resolveImageValueToUrls(workId, dbName, field, val, layer);
+	return urls[0] || '';
+}
+
+/**
+ * 画像フィールドの値（配列 or 単体）を、要素ごとに URL へ展開して 1 本の配列にまとめる。
+ * `_DBCrossLinkPath` の配列 `_IsoPath` は複数件へ展開されるため、キャプションの「(i/n)」は
+ * 展開後の件数で数える。
+ * @param {string} workId @param {string} dbName @param {Object} field @param {Array} values @param {string} layer
+ * @returns {Promise<string[]>}
+ */
+async function expandImageValuesToUrls(workId, dbName, field, values, layer = '') {
+	const urls = [];
+	for (const val of values) {
+		if (!val) continue;
+		const resolved = await resolveImageValueToUrls(workId, dbName, field, val, layer);
+		if (resolved.length) urls.push(...resolved);
+		else console.log(`❌ Failed to build path for field: ${field?.field}, value:`, val);
+	}
+	return urls;
 }
 
 /**
@@ -4589,32 +4631,28 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 			priority: field.priority
 		});
 
-		for (let i = 0; i < values.length; i++) {
-			const val = values[i];
-			if (!val) continue;
-			const lang = getCurrentPageLanguage();
-			const fieldLabel = (lang === 'en')
-				? (field.labelEN || field.labelJP || field.label || field.field)
-				: (field.labelJP || field.labelEN || field.label || field.field);
+		const lang = getCurrentPageLanguage();
+		const fieldLabel = (lang === 'en')
+			? (field.labelEN || field.labelJP || field.label || field.field)
+			: (field.labelJP || field.labelEN || field.label || field.field);
 
-			// Use the enhanced resolveImageValueToUrl (buildImagePath + `_DBCrossLinkPath` 解決)
-			const url = await resolveImageValueToUrl(workId, dbName, field, val, layer);
+		// buildImagePath + `_DBCrossLinkPath` 解決。配列 `_IsoPath` は複数件に展開される
+		const urls = await expandImageValuesToUrls(workId, dbName, field, values, layer);
+		const showIndex = urls.length > 1;
 
-			if (url) {
-				const imageItem = {
-					url,
-					caption: fieldLabel + (isArray && values.length > 1 ? ` (${i + 1}/${values.length})` : ''),
-					type: field.field,
-					alt: `${fieldLabel} - ${record.Name || record.FormalName || 'Character'}`,
-					category: field.category,
-					priority: field.priority
-				};
+		for (let i = 0; i < urls.length; i++) {
+			const url = urls[i];
+			const imageItem = {
+				url,
+				caption: fieldLabel + (showIndex ? ` (${i + 1}/${urls.length})` : ''),
+				type: field.field,
+				alt: `${fieldLabel} - ${record.Name || record.FormalName || 'Character'}`,
+				category: field.category,
+				priority: field.priority
+			};
 
-				images.push(imageItem);
-				console.log(`✅ Added gallery image: ${field.field} -> ${url}`);
-			} else {
-				console.log(`❌ Failed to build path for field: ${field.field}, value: ${val}`);
-			}
+			images.push(imageItem);
+			console.log(`✅ Added gallery image: ${field.field} -> ${url}`);
 		}
 	}
 
@@ -4628,32 +4666,28 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 		if (keyLower.includes('png') || keyLower.includes('image') || keyLower.includes('photo')) {
 			const vals = Array.isArray(value) ? value : [value];
 
-			for (let i = 0; i < vals.length; i++) {
-				const val = vals[i];
-				if (!val) continue;
+			// Create a fallback field definition
+			const fallbackField = {
+				field: key,
+				category: 'other',
+				priority: 99,
+				label: key
+			};
 
-				// Create a fallback field definition
-				const fallbackField = {
-					field: key,
+			const urls = await expandImageValuesToUrls(workId, dbName, fallbackField, vals, layer);
+			for (let i = 0; i < urls.length; i++) {
+				const url = urls[i];
+				const imageItem = {
+					url,
+					caption: `${key}${urls.length > 1 ? ` (${i + 1}/${urls.length})` : ''}`,
+					type: key,
+					alt: `${key} - ${record.Name || record.FormalName || 'Character'}`,
 					category: 'other',
-					priority: 99,
-					label: key
+					priority: 99
 				};
 
-				const url = await resolveImageValueToUrl(workId, dbName, fallbackField, val, layer);
-				if (url) {
-					const imageItem = {
-						url,
-						caption: `${key}${vals.length > 1 ? ` (${i + 1}/${vals.length})` : ''}`,
-						type: key,
-						alt: `${key} - ${record.Name || record.FormalName || 'Character'}`,
-						category: 'other',
-						priority: 99
-					};
-
-					images.push(imageItem);
-					console.log(`✅ Added fallback gallery image: ${key} -> ${url}`);
-				}
+				images.push(imageItem);
+				console.log(`✅ Added fallback gallery image: ${key} -> ${url}`);
 			}
 		}
 	}

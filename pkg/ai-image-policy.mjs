@@ -47,6 +47,33 @@ export function isImageOptedOut(record, imageFields, fieldName, rawValue) {
     || (record.Images_AIOptout?.[fieldName]?.includes(rawValue) ?? false);
 }
 
+/**
+ * `Images.*` の `{ _DBCrossLinkPath: {...} }` の中身を、Node 側（ツール・CreationsAI）で同じ規則に読むための正規化。
+ * 規則は typedef `data/db_type.json` の `$Def_DBCrossLinkPath` に宣言してあり、ブラウザ/SW 側の
+ * `lib/section-renders/dbcrosslinkpath.js` / `lib/data-common.js` と揃える。
+ * - `_IsoPath` は文字列か文字列配列。空要素を除いて 1 件も残らなければ null。
+ * - `_DB` が無く `_Work` だけがある場合は、`_Work` を同じ作品の DB 名として読む（`work: null`・`dbFromWork: true`）。
+ *   `#Works_` / `Works_` で始まる値は作品名なので null。
+ * 参照先 DB が実在するか・公開されているかは呼出元がカタログで確かめる。
+ * @param {unknown} entry `value._DBCrossLinkPath`
+ * @returns {{ work: string|null, db: string, field: string|null, isoPaths: string[], dbFromWork: boolean }|null}
+ */
+export function parseDbCrossLinkPath(entry) {
+  if (!object(entry)) return null;
+  const rawDB = typeof entry._DB === 'string' ? entry._DB.trim() : '';
+  const rawWork = typeof entry._Work === 'string' ? entry._Work.trim() : '';
+  let db = rawDB, work = rawWork || null, dbFromWork = false;
+  if (!db) {
+    if (!rawWork || /^#?Works_/.test(rawWork)) return null;
+    db = rawWork; work = null; dbFromWork = true;
+  }
+  const isoPaths = (Array.isArray(entry._IsoPath) ? entry._IsoPath : [entry._IsoPath])
+    .filter(value => typeof value === 'string').map(value => value.trim()).filter(Boolean);
+  if (!isoPaths.length) return null;
+  const field = typeof entry._Field === 'string' && entry._Field.trim() ? entry._Field.trim() : null;
+  return { work, db, field, isoPaths, dbFromWork };
+}
+
 /** 公開配信URLも同じ画像キーへ正規化し、未知のオリジン・親参照は許可しない。 */
 export function canonicalAIImagePath(value) {
   if (typeof value !== 'string') return null;

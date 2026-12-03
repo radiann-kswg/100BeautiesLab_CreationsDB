@@ -164,6 +164,33 @@ describe('根拠画像のポリシー', () => {
         patches[0].sources[0].value = structuredClone(link);
         expect(run().results).toHaveLength(1);
     });
+    describe('_IsoPath の配列と _Work だけの DB 指定', () => {
+        const link = { _DBCrossLinkPath: { _Work: 'Other', _Field: 'concept_PNGName', _IsoPath: ['drawing', 'drawing2'] } };
+        beforeEach(() => {
+            records[0].Images.concept_PNGName = structuredClone(link);
+            save('data/Works_Demo/DataBases/db_Primary.json', records);
+            save('data/Works_Demo/Images/DB_Other/concept/drawing.png', 'shared artwork fixture 1');
+            save('data/Works_Demo/Images/DB_Other/concept/drawing2.png', 'shared artwork fixture 2');
+            patches[0].sources[0].value = structuredClone(link);
+        });
+        it('_DB を省略した _Work を同じ作品の DB 名として読み、配列の全画像を検証する', () => expect(run().results).toHaveLength(1));
+        it.each([
+            [/ファイルがありません/, () => { fs.rmSync(path.join(root, 'data/Works_Demo/Images/DB_Other/concept/drawing2.png')); }],
+            [/オプトアウト/, () => {
+                save('data/Works_Demo/DataBases/db_Other.json', [{ Card: { Num: 9 }, Images: { concept_PNGName: 'drawing2' }, Images_AIOptout: { concept_PNGName: ['drawing2'] } }]);
+            }],
+            [/オプトアウト/, () => { save('data/Works_Demo/DataBases/db_meta.json', { Databases: { '#DB_Primary': {}, '#DB_Other': { AI_Optout: true } } }); }],
+            [/横断参照が不正/, () => {
+                const bad = { _DBCrossLinkPath: { _Work: 'Works_Demo', _Field: 'concept_PNGName', _IsoPath: ['drawing'] } };
+                records[0].Images.concept_PNGName = bad;
+                save('data/Works_Demo/DataBases/db_Primary.json', records);
+                patches[0].sources[0].value = structuredClone(bad);
+            }],
+        ])('配列のうち 1 枚でも不許可・不在、または作品名だけの参照なら根拠にできない (%s)', (message, mutate) => {
+            mutate();
+            expect(() => run()).toThrow(message);
+        });
+    });
     it.each([
         () => { delete patches[0].sources[0].permissionNote; },
         () => { patches[0].sources[0].kind = 'manual'; },

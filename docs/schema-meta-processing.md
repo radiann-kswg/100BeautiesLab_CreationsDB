@@ -222,7 +222,7 @@
 - 辞書ファイルの場所は `Dictionaries/db_meta.json` の `#Dict_*` エントリの `dictFile`（`Dictionaries/` からの相対パス）で宣言でき、未宣言なら `dict_<辞書名>.json` です。同じフィールド向けの辞書が複数ある場合はサブフォルダへまとめます（例: `Class` 用 12 本 → `data/Dictionaries/Class/dict_*.json` + `"dictFile": "Class/dict_Mikhail.json"`。2026-11-15）。SW（`readDictionaryBundle`）/ UI（`pages/characters.js`）/ `pkg/` の Node.js・Python・C# クライアントが同じ規則で読みます。
 - runtime 合流時には `#Dict_*` を正としつつ、既存実装の互換用に `#List_*` も同じ内容で補完します。
 - `#PNGFileName` / `#PNGFilePath` 系フィールドは `$subfolder`（2026-07-10 新設）で画像フォルダの相対パスを明示宣言できます（例: `"$subfolder": "attr/tailsUnit"` → `Images/DB_<DbName>/attr/tailsUnit/`）。未指定の場合は従来通り `TypeDefUtils.inferFolderHintFromKey()` がフィールド名の `_PNG` 接頭辞から推測しますが、`$subfolder` を宣言すればそちらが優先されます。同じ親フォルダ配下を参照フィールドごとにサブフォルダで分けたい場合（`attr/tailsUnit`, `attr/earShape` のように）に使います。
-- `#PNGFilePath` / `#PNGFileName` フィールドの値としてDB/Work横断で他の画像フォルダを参照したい場合は、`$Def_DBCrossLinkPath`（2026-07-11 新設、`data/db_type.json` グローバル宣言）を使います。従来の `../../DB_SemiPrimary/...` のような手書き相対パス（ブラウザのURL正規化に依存した非公式な回避策）を廃止し、`{ "_DBCrossLinkPath": { "_DB": "SemiPrimary", "_IsoPath": "..." } }` の形で宣言的に参照します。`_DBLink`（レコード参照機構）とは異なり対象レコードの検索を行わない、パス参照専用の軽量な機構です。詳細は `docs/api-sw-spec.md` §8.3 を参照してください。
+- `#PNGFilePath` / `#PNGFileName` フィールドの値としてDB/Work横断で他の画像フォルダを参照したい場合は、`$Def_DBCrossLinkPath`（2026-07-11 新設、`data/db_type.json` グローバル宣言）を使います。従来の `../../DB_SemiPrimary/...` のような手書き相対パス（ブラウザのURL正規化に依存した非公式な回避策）を廃止し、`{ "_DBCrossLinkPath": { "_DB": "SemiPrimary", "_IsoPath": "..." } }` の形で宣言的に参照します。`_DBLink`（レコード参照機構）とは異なり対象レコードの検索を行わない、パス参照専用の軽量な機構です。`_IsoPath` は配列でも書け（`#PNGFilePath|#PNGFilePath[]`）、`_DB` を省略して `_Work` だけを書くと現在作品の DB 名として読みます（`_DB` の `$fallbackFrom: "_Work"`。`Works_` 始まりの値は読み替えない）。この読み方は typedef の宣言を正とし、クライアント（`lib/section-renders/dbcrosslinkpath.js`）・SW（`lib/data-common.js`）・Node（`pkg/ai-image-policy.mjs` の `parseDbCrossLinkPath`）が同じ規則で実装しています（一致は `tests/enrich.dbcrosslinkpath.test.js` が守る）。詳細は `docs/api-sw-spec.md` §8.3 を参照してください。
 - `#VRMFilePath`（2026-07-12 新設、NumberTales `VRMs.corefolder_VRMPath` で使用）は画像ではなく VRM 3Dモデルを指す型です。値の規約は `#PNGFilePath`（フォルダ/拡張子なしファイル名、例: `"16/vrm_corefolder16"`）と同じですが、`Images/` ではなく `VRMs/DB_<DbName>/<category>/` 配下（例: `VRMs/DB_Primary/corefolder/16/vrm_corefolder16.vrm` + 同名 `.png` サムネイル）を指します。`ImageProcessor`/`TypeDefUtils.looksImageType()`/`_enrichment.images` には一切乗らず、`lib/section-renders/vrmViewer.js`（`$display.sectionWrapper: "vrmViewerSection"`）が `helpers.buildVrmAssetUrl`（`pages/characters.js`）経由で独立に解決・表示します。バイナリ資産の種別ごとに専用の型 + section-renderer + URLヘルパーを用意し、既存の画像パイプラインを流用・分岐で汚さない、という今回確立したパターンです。詳細は `docs/wrapper-summary-registry.md` の `vrmViewerSection` を参照してください。
 
 ### 3.3 `$display`
@@ -647,6 +647,9 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
   - 「生のスカラー値はこの子要素とみなす」後方互換宣言。旧形式 `"Belonging": ["百花繚乱研究所"]` を `{ Faction: "百花繚乱研究所" }` と同じ経路で解釈できる
 - `$display.arrayLayout: "multiline" | "inline"`
   - 配列値を UI でどう連結するか（既定は宣言どおり、`multiline` なら 1 要素 1 行）
+- `$fallbackFrom: "<兄弟の子要素名>"`（`$Def_DBCrossLinkPath._DB` で導入。2026-12-03）
+  - 「この子要素が省略されていたら、兄弟の子要素の値をこの子要素の値として読む」宣言。`$Def_DBCrossLinkPath` では `_DB` を省略した `{ "_Work": "PrimaryMobs" }` を現在作品の DB 名として読む
+  - 読み替えの可否（作品名の書式を除く・カタログにある DB に限る等）は機構側で決め、宣言はどの子要素から読むかだけを示す（`docs/api-sw-spec.md` §8.3）
 
 例（`data/db_meta.json`）:
 

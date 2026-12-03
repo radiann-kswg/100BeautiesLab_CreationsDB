@@ -956,7 +956,8 @@
     "$DefType": [
       {
         "hashTag": "_DB",
-        "$type": "#String",
+        "$type": "#String|#Null",
+        "$fallbackFrom": "_Work",
         "hashTag_JP": "データベース参照先",
         "hashTag_EN": "Target DB Override"
       },
@@ -974,7 +975,7 @@
       },
       {
         "hashTag": "_IsoPath",
-        "$type": "#PNGFilePath",
+        "$type": "#PNGFilePath|#PNGFilePath[]",
         "hashTag_JP": "参照するフォルダからの相対パス",
         "hashTag_EN": "Isolate Path in Target Folder"
       }
