@@ -128,3 +128,56 @@
 - `npm run roleplay:write` で 12・18・19・51・53 のプロンプトを更新。
 - ルールを `docs/jp-notation-rules.md` §3-2 と `docs/localization-en-rules.md` §1-1 に追記。
 - 検証: `npm test` 87 files / 1540 tests 成功（`sync-roleplay-consumers.test.js` の読み込みエラーは変わらず）、`data:order:check` 整列対象 0。
+
+## Summary / RelationNotes / InStory からの追記（User 指示・同日）
+
+- `7f64e3cf`（その３）までコミット済み。以下は未コミット。
+- 最初の根拠資料に `RelationNotes_JP` が入っていなかったため、`Summary_JP` / `Backgrounds_JP` / `InStory_JP` / `RelationNotes_JP` と現在の CP を突き合わせ直した。全文の書き直しではなく、未反映の話の追記とずれの修正だけ。
+- 32 体・76 項目（JP/EN の対で 38 項目ぶん）を更新。変更なし: 17・40・46・48・53・65・86・100。
+- 資料が「？」「…？」「らしい」で終わる話は、断定せず傾向や周囲の見方として書いた。
+- `npm run roleplay:write` でプロンプトも更新。
+
+### 追記した内容（出どころ）
+
+- 16: 「幸せな貧乏」と称されている（InStory）
+- 18: 「エースポジション」の呼び名（Summary）、19 を連れまわす（RelationNotes）。9 への警戒は「素振り」に弱めた
+- 19: 89 への悪絡み（RelationNotes）
+- 21: 姉 12 とすれ違い気味に見られている（RelationNotes）
+- 23: 困ると 2・3 を頼る、放浪癖は 55 の影響とも言われる（RelationNotes）
+- 28: 31 との数学徒としてのつながり、78 と競っている様子（RelationNotes）
+- 30: 契約特典のぬいぐるみ作り（Summary）、「妹のような存在」を 33 と明記
+- 34: 妹個体 43 に誘発される（RelationNotes）、アンチからの「サンジ(惨事)」（Summary）。EN は 'Troubleforcer' (a pun on 'disaster')
+- 43: からかう相手の例に 34、ゲームやボイスチャットでのつながり（Summary）。「姉(兄)」を「姉/兄」に
+- 45: 変革を起こそうとする相手を奮い立たせる（Summary）
+- 51: 「奇跡の個体」の自負と、一部主人からの悪評（Summary / Backgrounds）
+- 55: 「台風の目」は 11 のことだと思い込んでいる（RelationNotes）
+- 63: 姉 36 まで甘やかす（Summary）
+- 64: 46 に引かれ 42 に面白がられる、67 への「ある意味の」服従意識（RelationNotes。控えめな表現）
+- 66: 信条（Summary）、6 と過ごす時間（Summary）
+- 67: 一部からミーム扱い（Summary）。64・40 の文とは切り分けた
+- 68: 「〜おばけ」は加護が強い個体が対象、ベリーショートで 5 に笑われる（RelationNotes）、掃除担当と見られている（InStory）
+- 69: 妹 96 の記述を資料どおりに修正（Summary）
+- 71: 愛嬌で可愛がられる、見た目に反する実績、カリスマ起業家の噂（Summary）
+- 72: 「神」などの通称（Summary）、人間味への見解は様々（InStory）
+- 73: 公式の配信活動（Summary / Backgrounds）、噂を鵜呑みにして姉 37 に止められる（Summary / InStory）
+- 74: 変わり者と思われつつ神頼みで頼られる（Summary）
+- 75: 楽観的すぎる相手の例に双子の片割 57（RelationNotes）。25 への目標意識は弱めた
+- 81: 投資は「ひそかな趣味とも言われる」に書き直し（Summary）
+- 84: 理論派で社会思想が強いと言われている（Summary）
+- 88: ホログラムは 8 が調整（RelationNotes）
+- 89: 退職・引退を控えた相手への寄り添い（Summary。「とりわけ親身に」は読み取り）
+- 92: 姉を 29 と明記、コアフォルダの輪に加わりたい様子（Summary。「自分からは口にしない」は推測）
+- 94: 同クラス（デュアルフォーズ）での交流に苦戦（RelationNotes）
+- 95: 陰湿でストイックと言われる（Summary。「打ち解けるまで時間がかかる」は推測）、15 を「死神様」と慕う様子（RelationNotes）
+- 98: 姉を 89 と明記、68 と行動することがある（Summary）
+- 99: 11 に記憶の相談、10 に心当たりがある素振り（RelationNotes）
+
+### 入れなかった話
+
+- 100: RelationNotes の「10(ミツル) には少し慣れない様子」は、User 記入済みの補足欄に入る話なので未反映。
+- 65: Backgrounds の不審者接触防止機能（らしい）。
+- 43: `Favor_JP` の「姉(兄)」は User 記入の項目なので未変更（CP 側だけ「姉/兄」）。
+
+### 検証
+
+- `npm test`: 87 files / 1540 tests 成功（`sync-roleplay-consumers.test.js` の読み込みエラーは変わらず）、`data:order:check` 整列対象 0、今回の 40 体の EN に日本語なし。
