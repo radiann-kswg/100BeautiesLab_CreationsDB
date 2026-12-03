@@ -23335,6 +23335,24 @@
         "img_PNGName": null,
         "Note_JP": null,
         "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": [
+          "#BodyPart_Hair"
+        ],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "本人の左耳の下で結んだ短い橙色の毛束が1房",
+            "value_EN": "one short tied lock of orange hair below her left ear"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
       }
     ],
     "ColorPalette": [
@@ -39143,6 +39161,25 @@
             "AttrLabel": "#DesignAttr_Overview",
             "value_JP": "淡い橙色とサーモンピンクの編み上げブーツ",
             "value_EN": "pale orange and salmon-pink lace-up boots"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": [
+          "#BodyPart_Head",
+          "#BodyPart_Neck"
+        ],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "本人の左耳の後ろから首の後ろにかけて張り出すサーモンピンクのリボン",
+            "value_EN": "salmon-pink ribbon projecting behind her left ear at the back of her neck"
           }
         ],
         "img_PNGName": null,
