@@ -2309,6 +2309,19 @@
     "Name_JP": "六花 雙葉\nクィーン・トゥエルヴ",
     "Name_JPReading": "ろくばな ふたは\nクィーン・トゥエルヴ",
     "Name_EN": "Dozenne Hexacrys\nQueen.XII",
+    "Images": {
+      "comics_PNGPath": [
+        "cmc_UAL_01-003",
+        "cmc_UAL_01-006",
+        {
+          "_DBCrossLinkPath": {
+            "_Work": "PrimaryMobs",
+            "_Field": "comics_PNGPath",
+            "_IsoPath": ["cmc_UAL_01-001", "cmc_UAL_01-002", "cmc_UAL_01-004"]
+          }
+        }
+      ]
+    },
     "FormalName_JP": null,
     "FormalName_EN": null,
     "CodeName_JP": null,
