@@ -309,6 +309,40 @@ describe("syncSections", () => {
       out.indexOf("## 「X」のキャラクター設定について"),
     );
   });
+
+  it("空白だけの行や記号間に空白がある区切り線も扱う", () => {
+    const target = md("## 「X」の概要", "", "- 古い概要", "", "- - -", "  ", "## Links", "URL");
+    const source = SOURCE.replace("- 新しい概要", "- 新しい概要\n\n***\n \n");
+    const out = syncSections(target, source);
+    expect(out).toContain("- - -\n\n## Links");
+    expect(out).not.toContain("***");
+    expect(syncSections(out, source)).toBe(out);
+  });
+
+  it("削除する節の区切り線を、先頭でも直前の節に区切り線がある場合でも残す", () => {
+    const target = md(
+      "## Drop first", "---", "",
+      "## 「X」の概要", "", "old", "", "***", "",
+      "## Drop later", "___", "",
+      "## Links", "URL",
+    );
+    const options = { drop: ["## Drop first", "## Drop later"] };
+    const out = syncSections(target, SOURCE, options);
+    expect(out.startsWith("---\n\n## 「X」の概要")).toBe(true);
+    expect(out).toContain("***\n\n___\n\n## Links");
+    expect(out).not.toContain("## Drop");
+    expect(syncSections(out, SOURCE, options)).toBe(out);
+  });
+
+  it("Setext 見出しの下線やコード中の記号列を区切り線として移動しない", () => {
+    const source = SOURCE.replace("- 新しい概要", "- 新しい概要\n\n    value\n    ---");
+    const target = md("## 「X」の概要", "old", "", "## Links", "", "Local heading", "---");
+    expect(syncSections(target, source)).toContain("    value\n    ---");
+    expect(syncSections(target, source)).toContain("Local heading\n---");
+
+    const fenced = md("## Links", "", "```text", "", "***");
+    expect(syncSections(fenced, SOURCE)).toContain("## Links\n\n```text\n\n***\n\n");
+  });
 });
 
 describe("planTarget", () => {

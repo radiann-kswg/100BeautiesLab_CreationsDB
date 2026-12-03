@@ -249,6 +249,8 @@ Windows のワークツリーは `.gitattributes` の `* text=auto` ＋ `core.au
   - `sections` … 正本のキャラクター設定ブロック配下の節を、同じ見出しの写しの節へ上書きする。写しに無い節は
     正本の並びで差し込み、`drop` に挙げた節は消す。声カードの表など写し独自の節はそのまま残す
     （SeventyEight-HTML_CSS のように構成が独自の写し向け）。
+    節末尾の区切り線は写しのものを使う。節を削除したときは直前の節（無ければ前文）に移し、
+    区切り線で終わる節を基準に差し込んだときは新しい節の後ろに移す。
   - `full` … ファイル全体を正本で置き換える。`replace` で語句を置き換えられる（例: `GitHub Copilot` → `AIエージェント`）。
   - `notify` … 書き換えない。正本の最終コミットが写しより新しいと「要確認」と表示する（要約版・転記版の写し向け。
     例: GeneratorsAI の `SOUL.md`、各リポジトリの Copilot 自動ロード用の圧縮版 `.github/instructions/roleplay*.instructions.md`）。

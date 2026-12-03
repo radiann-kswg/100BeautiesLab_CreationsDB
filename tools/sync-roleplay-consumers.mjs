@@ -79,8 +79,9 @@ function trimBlank(s) {
   return s.replace(/^\n+/, "").replace(/\n+$/, "");
 }
 
-/** 節の末尾にある区切り線（`---` / `***` / `___`）の並び */
-const TRAILING_RULE = /(?:\n+[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*)+$/;
+/** インデント付きコードを除く Markdown の区切り線。 */
+const THEMATIC_BREAK = /^ {0,3}(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$/;
+const BLANK_LINE = /^[ \t]*$/;
 
 /**
  * 節の本文と、末尾の区切り線を分ける（区切り線は写しの体裁なので持ち回るため）。
@@ -88,21 +89,38 @@ const TRAILING_RULE = /(?:\n+[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*)+$/;
  * @returns {{ body: string, rule: string }} rule は前後の空行を除いた区切り線（無ければ ""）
  */
 function splitTrailingRule(raw) {
-  const t = trimBlank(raw);
-  const m = t.match(TRAILING_RULE);
-  if (!m) return { body: t, rule: "" };
-  return {
-    body: trimBlank(t.slice(0, m.index)),
-    rule: trimBlank(m[0])
-      .split("\n")
-      .filter((l) => l.trim().length > 0)
-      .join("\n\n"),
-  };
+  const lines = trimBlank(raw).split("\n");
+  let end = lines.length;
+  while (end > 1 && BLANK_LINE.test(lines[end - 1])) end--;
+  const rules = [];
+  let ruleStart = end;
+  while (ruleStart > 1 && THEMATIC_BREAK.test(lines[ruleStart - 1])) {
+    const line = lines[ruleStart - 1];
+    const previous = lines[ruleStart - 2];
+    // 段落に続く連続ハイフンは Setext 見出しの下線と区別する。
+    if (/^ {0,3}-+[ \t]*$/.test(line) && ruleStart > 2
+      && !BLANK_LINE.test(previous) && !THEMATIC_BREAK.test(previous)) break;
+    rules.unshift(line);
+    ruleStart--;
+    while (ruleStart > 1 && BLANK_LINE.test(lines[ruleStart - 1])) ruleStart--;
+  }
+  if (!rules.length) return { body: trimBlank(raw), rule: "" };
+  // 閉じていないコードフェンス内にある線は節の区切りに使わない。
+  let fence = null;
+  for (const line of lines.slice(1, ruleStart)) {
+    const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+    if (!marker) continue;
+    if (!fence) fence = marker[1];
+    else if (marker[1][0] === fence[0] && marker[1].length >= fence.length
+      && BLANK_LINE.test(marker[2])) fence = null;
+  }
+  if (fence) return { body: trimBlank(raw), rule: "" };
+  return { body: lines.slice(0, ruleStart).join("\n"), rule: rules.join("\n\n") };
 }
 
 /** 本文の後ろへ区切り線を付け直す */
 function withRule(body, rule) {
-  return rule ? `${body}\n\n${rule}` : body;
+  return [body, rule].filter(Boolean).join("\n\n");
 }
 
 /** 見出し行の比較用キー（末尾空白を除く） */
@@ -226,6 +244,7 @@ export function syncSections(target, source, opt = {}) {
     srcSecs.map((x) => [headKey(x.heading), splitTrailingRule(x.raw).body]),
   );
   const drop = new Set((opt.drop || []).map(headKey));
+  let head = trimBlank(t.lines.slice(0, t.firstHead).join("\n"));
 
   /** @type {Array<{ key: string, text: string, rule: string }>} 写しの節を上書き・削除した列 */
   const out = [];
@@ -234,8 +253,9 @@ export function syncSections(target, source, opt = {}) {
     const own = splitTrailingRule(sec.raw);
     if (drop.has(key)) {
       // 消す節が持っていた区切り線は、直前の節へ移す（後ろの節との境目を保つため）
-      const prev = out[out.length - 1];
-      if (own.rule && prev && !prev.rule) prev.rule = own.rule;
+      const prev = out.at(-1);
+      if (prev) prev.rule = withRule(prev.rule, own.rule);
+      else head = withRule(head, own.rule);
       continue;
     }
     out.push({
@@ -268,12 +288,11 @@ export function syncSections(target, source, opt = {}) {
     if (prev) prev.rule = "";
     out.splice(insert, 0, {
       key,
-      text: splitTrailingRule(srcSecs[i].raw).body,
+      text: srcByKey.get(key),
       rule,
     });
   }
 
-  const head = trimBlank(t.lines.slice(0, t.firstHead).join("\n"));
   return [head, ...out.map((o) => withRule(o.text, o.rule))]
     .filter((x) => x.length > 0)
     .join("\n\n");
