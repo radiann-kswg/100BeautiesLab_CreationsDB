@@ -66,16 +66,24 @@ jobs:
             echo "基点が見つからないので同期する"; echo "sync=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           echo "基点: $base"
-          # 基点より後に成功しなかった run（失敗・キャンセル等。手動実行を含む）があると、その run が本番を
-          # 途中まで書き換えている可能性がある（migrate.mjs は R2 の失敗後も D1 投入を続ける）。
-          # 本番が基点の状態だと確かめられないので、差分が空でも同期する（安全側）。
+          # 基点より後に成功しなかった run（失敗・キャンセル等。手動実行を含む）のうち、同期ジョブが実際に
+          # 本番へ書き込むステップまで進んだものがあると、本番が途中まで書き換わっている可能性がある
+          # （migrate.mjs は R2 の失敗後も D1 投入を続ける）。本番が基点の状態だと確かめられないので、差分が空でも同期する。
+          # 待機中に新しい run に置き換えられた未実行の run（ステップが 1 つも走っていない）は数えない
+          # （数えると wrangler.toml だけの push が続いたときに不要な全同期で AI 許可表が無効化されるため）。
           base_created=$(printf '%s' "$base_run" | jq -r '.created_at')
-          unsettled=$(printf '%s' "$runs" | jq --arg t "$base_created" --argjson me "$GITHUB_RUN_ID" \
-            '[.workflow_runs[] | select(.created_at > $t and .id != $me and .status == "completed"
-              and .conclusion != "success" and .conclusion != "skipped")] | length' 2>/dev/null || echo 1)
-          if [ "$unsettled" != "0" ]; then
-            echo "基点より後に成功しなかった run があるので同期する（${unsettled} 件）"; echo "sync=true" >> "$GITHUB_OUTPUT"; exit 0
-          fi
+          ids=$(printf '%s' "$runs" | jq -r --arg t "$base_created" --argjson me "$GITHUB_RUN_ID" \
+            '.workflow_runs[] | select(.created_at > $t and .id != $me and .status == "completed"
+              and .conclusion != "success" and .conclusion != "skipped") | .id' 2>/dev/null) || ids=unknown
+          for id in $ids; do
+            n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/jobs?per_page=100" --jq \
+              '[.jobs[] | select(.name == "R2/D1 データ同期") | .steps[]?
+                | select((.name == "D1 スキーマ適用" or .name == "R2 + D1 データ同期") and .conclusion != "skipped"
+                  and (.status == "in_progress" or .status == "completed"))] | length' 2>/dev/null || echo unknown)
+            if [ "$n" != "0" ]; then
+              echo "基点より後に同期が途中で終わった run があるので同期する（run ${id}）"; echo "sync=true" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          done
           # data/**、migrate（scripts/ schema/）、worker.js（migrate が applyCommons / isPublicRecord を import し
           # is_private の算出が変わる）の変更で同期する。wrangler.toml だけの変更では同期しない
           # （migrate.mjs が AI 許可表を無効化し、addon-ai-tag の再公開まで AI 本文 API が 503 になるため）。
