@@ -12,6 +12,9 @@ function ready(policy) {
     && Array.isArray(policy.paths) && Array.isArray(policy.references)
     && policy.paths.every((value) => typeof value === 'string' && canonicalAIImagePath(value) === value)
     && policy.references.every((value) => typeof value === 'string')
+    // AI 生成物の表は後から足した項目。旧形式の表に無ければ空とみなし、あれば形を確かめる
+    && (policy.generatedPaths === undefined || (Array.isArray(policy.generatedPaths)
+      && policy.generatedPaths.every((value) => typeof value === 'string' && canonicalAIImagePath(value) === value)))
     && policy.records && typeof policy.records === 'object' && !Array.isArray(policy.records)
     && policy.costumes && typeof policy.costumes === 'object' && !Array.isArray(policy.costumes)
     && Object.values(policy.costumes).every((rows) => Array.isArray(rows)
@@ -36,6 +39,9 @@ export function filterAIResponse(data, policy, { workKey, dbName, metadata = fal
     { indexKey: entry.indexKey, allowed: new Set(entry.allowed) },
   ]));
   const permitted = (value) => paths.has(canonicalAIImagePath(value));
+  // AI 生成物は公式のデザイン参照に使わない。権利の許可（paths）とは別に、reference_images からだけ外す
+  const generated = new Set(valid ? policy.generatedPaths ?? [] : []);
+  const designReference = (value) => permitted(value) && !generated.has(canonicalAIImagePath(value));
   const costumeRows = valid ? policy.costumes[workKey] ?? [] : [];
 
   /** meta の例や除外宣言に残るファイル名も、AI API では配信しない。 */
@@ -67,7 +73,7 @@ export function filterAIResponse(data, policy, { workKey, dbName, metadata = fal
       // Images 以外の画像型の例は、その参照の許諾根拠が確定していないため除く。
       if (/(?:_PNGName|_PNGPath)$/.test(key) || key === 'DB_Image') continue;
       if (key === 'reference_images') {
-        output[key] = filterAIImageReferences({ reference_images: child }, (ref) => allowed && permitted(ref)).reference_images;
+        output[key] = filterAIImageReferences({ reference_images: child }, (ref) => allowed && designReference(ref)).reference_images;
         continue;
       }
       const filtered = sanitize(child, allowed, db);

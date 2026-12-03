@@ -1,5 +1,13 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### AI API と AIHints の参照画像から AI 生成物と複数パスの相互参照の拒否を正しく扱う（2026-12-03）
+
+- `pkg/cloudflare/scripts/build-ai-image-policy.mjs`: `Images.*` の `_DBCrossLinkPath` を `parseDbCrossLinkPath()` で読み、`_Work` だけで同じ作品の DB を指す書き方と `_IsoPath` の配列の全要素を物理画像へ解決する。拒否側のレコードの参照なら全要素を共有画像の拒否に数え、許可側の参照は全要素が許可されたときだけ `references` に載せる。理由: `_DB` と文字列の `_IsoPath` だけを読んでいたため、PR #98 で入った新しい書き方の参照が拒否から漏れ、AI オプトアウトの DB と同席する画像が AI API に残り得た（PR #102 の Copilot レビュー指摘）。
+- 同スクリプト: AI 生成物（`isAIGeneration: true` / `Images_AIGeneration`。`_DBCrossLinkPath` は参照先フィールドの宣言も見る）の物理画像を、許可表の新しい項目 `generatedPaths` に載せる。`pkg/cloudflare/ai-image-policy.js` `filterAIResponse()` は `generatedPaths` の画像を AIHints の `reference_images` からだけ外す。`paths`（権利の許可）と `Images` の値は変えない。`generatedPaths` の無い旧形式の表は空の一覧として受け付け、形の壊れた一覧は不明な表として画像を除く。理由: AI 生成物は公式のデザイン参照に使わない決まり（PR #98）が、AI API の参照画像には効いていなかった（PR #102 の Copilot レビュー指摘）。
+- `tools/patch-aihints.mjs` `resolveImageInfo()`: AI 生成物の印が付いた画像を、AIHints の参照画像（コアフォルダ・arts・設定原画・年賀絵・設定原画の別版・カタログ・デザイン表）の候補に選ばない。年賀絵とデザイン表の配列は、印の無い先頭を代表にする。テストから呼べるよう export した。理由: 同上。
+- 下流への波及: なし（`addon-ai-tag` の AI API と `tools/patch-*.mjs` だけ。いずれも下流で除外済み）。反映には許可表の再生成（`cf-api-sync`）が要る。既存データに AI 生成物の指定は無いので、再生成しても応答は変わらない。
+- テスト: `tests/cloudflare-ai-image-policy.test.js`（`_IsoPath` の配列・`_Work` だけの DB 指定・複数パスの許可・`generatedPaths` の生成と旧形式／壊れた表）、`tests/patch-aihints.ai-generation.test.js`（新規。印の付いた画像の除外と未宣言フィールドの印）。
+
 ### AIHints の参照画像で、AI オプトアウトのキャラが同席する絵を新しい相互参照の書き方でも外す（2026-12-03）
 
 - `tools/patch-aihints.mjs` `collectOptoutImageKeys()`: `Images.*` の `_DBCrossLinkPath` を `parseDbCrossLinkPath()`（`pkg/ai-image-policy.mjs`）で読むようにした。`_Work` だけで同じ作品の DB を指す書き方と、`_IsoPath` の配列の全要素を拾う。理由: `_DB` と文字列の `_IsoPath` だけを読んでいたため、PR #98 で入った新しい書き方の参照が集合から漏れ、AI オプトアウトの DB（例: `#DB_PrimaryHuman` の六花雙葉）と同席する `#DB_PrimaryMobs` の漫画コマ（`cmc_UAL_01-001` / `-002` / `-004`）が、許可された側のキャラの AIHints の参照画像に残り得た（PR #102 の Codex レビュー指摘）。
