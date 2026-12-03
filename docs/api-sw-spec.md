@@ -42,6 +42,16 @@
 - `works`: 作品メタ（`key`, `title`, `title_en`, `summary`, `is_hidden`, `meta_json`）
 - `dbs`: DB メタ（`work_key`, `db_key`, `db_label`, `db_label_en`, `db_layer`, `is_hidden`）
 - `records`: レコード本体（`work_key`, `db_name`, `idx_key`, `idx_value`, `is_private`, `searchable_text`, `data_json`）
+  - フラット型 `$IndexDef` の DB: `idx_key` は主インデックス（`Num`）、`idx_value` はその値。
+  - ネスト型 `$IndexDef` の DB: `idx_key` はルート名（`Card` / `Logic`）、`idx_value` は `$slot` を除く子を宣言順に
+    `子:値` で並べた複合トークン（`LogicSeries:74x,Num:181`。値が空の子は省く）。子 1 つだけでは一意にならないため
+    （例: UnauthedLogica `#DB_PrimaryMobs` は 13 件が `LogicSeries: "74x"`）。生成は `scripts/migrate-common.mjs` の
+    `resolveIdxSpec()` / `buildIdxValue()`。値に `,` / `:` が含まれると移行が止まる。
+  - 単件取得 `/records/:idx`:
+    - `:idx` に `:` を含むときは複合トークンとして扱い、指定した子がすべて一致するレコード（部分一致）を返す
+      （`/records/Suit:Major,SuitNum:16`。キャラシート直リンクの複合インデックスと同じ書式）。複数一致は 409、0 件は 404。
+    - `?idxKey=<root>.<子>`（例: `?idxKey=Card.Num`）は、`idx_key` / `idx_value` の完全一致で見つからなければ、
+      その子 1 つの部分一致で引き直す（一意でなければ 409）。
 - `records_fts`: FTS5 仮想テーブル（`records` を content として外部コンテンツ。INSERT/DELETE/UPDATE トリガーで自動同期）
 
 スキーマ定義: `pkg/cloudflare/schema/d1-init.sql`

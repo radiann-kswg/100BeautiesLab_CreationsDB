@@ -195,6 +195,65 @@ export function resolveIdxKey(indexDef) {
 }
 
 /**
+ * $IndexDef から D1 の `idx_key` と、複合インデックスの子キー一覧を解決する。
+ *
+ * @description
+ *   ネスト型（`$type` が配列）の `$IndexDef` は、子 1 つ（`resolveIdxKey()` が選ぶ `#IndexListKey`）だけでは
+ *   レコードを区別できない（例: UnauthedLogica `#DB_PrimaryMobs` は 13 件が `LogicSeries: "74x"`、
+ *   FLInvestigator78 は 12 件が `Suit: "Major"`）。そこで `idx_key` をルート名（`Logic` / `Card`）にし、
+ *   `idx_value` を子の値を並べた複合トークン（`buildIdxValue()`）にする。
+ *   `$slot` を宣言した子（`Num_Badge` のような派生表示用の値）は他の子から決まるため含めない。
+ *   フラット型は従来どおり `resolveIdxKey()` の値と `subKeys: null` を返す。
+ *
+ * @param {object|undefined} indexDef
+ * @returns {{ idxKey: string, subKeys: string[]|null }}
+ * @example
+ * resolveIdxSpec({ hashTag: 'Logic', $type: [{ hashTag: 'LogicSeries' }, { hashTag: 'Num' }] })
+ * // => { idxKey: 'Logic', subKeys: ['LogicSeries', 'Num'] }
+ */
+export function resolveIdxSpec(indexDef) {
+  const types = indexDef?.$type;
+  if (!Array.isArray(types)) return { idxKey: resolveIdxKey(indexDef), subKeys: null };
+  const subKeys = types
+    .filter((t) => t && typeof t.hashTag === "string" && !t.$slot)
+    .map((t) => t.hashTag);
+  return { idxKey: indexDef.hashTag ?? "Num", subKeys };
+}
+
+/** 複合トークンの区切り文字。値に含まれると往復できない */
+const IDX_TOKEN_RESERVED = /[,:]/;
+
+/**
+ * レコードから D1 の `idx_value` を組み立てる。
+ *
+ * @description
+ *   フラット型は主インデックスの値をそのまま文字列にする（従来どおり）。
+ *   ネスト型は `子キー:値` を `$IndexDef` の宣言順に `,` で連結する（値が空の子は省く）。
+ *   形式はキャラシート直リンクの複合インデックス（`lib/viewer-locator.js` の `Suit:Major,SuitNum:16`）と同じ。
+ *   Worker の単件取得はこのトークンに対して部分一致（指定した子がすべて一致する 1 件）で引く。
+ *
+ * @param {object} rec
+ * @param {{ idxKey: string, subKeys: string[]|null }} spec - `resolveIdxSpec()` の戻り値
+ * @returns {string}
+ * @throws {Error} 子の値に区切り文字（`,` / `:`）が含まれる場合（トークンから値を復元できなくなるため）
+ */
+export function buildIdxValue(rec, spec) {
+  if (!spec.subKeys) return String(getByPath(rec, spec.idxKey) ?? "");
+  const obj = rec?.[spec.idxKey];
+  const parts = [];
+  for (const key of spec.subKeys) {
+    const v = obj?.[key];
+    if (v == null || v === "") continue;
+    const str = String(v);
+    if (IDX_TOKEN_RESERVED.test(str)) {
+      throw new Error(`[migrate] 複合インデックスの値に区切り文字（, :）が含まれています: ${spec.idxKey}.${key}=${str}`);
+    }
+    parts.push(`${key}:${str}`);
+  }
+  return parts.join(",");
+}
+
+/**
  * ドット記法でオブジェクトから値を取得する。
  *
  * @param {object} obj

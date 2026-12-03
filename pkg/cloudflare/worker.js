@@ -14,6 +14,7 @@
  *     GET /api/v1/:work/:db/records                 — レコード一覧 (D1)
  *     GET /api/v1/:work/:db/records/:idx            — レコード 1 件 (D1)
  *     GET /api/v1/:work/:db/records/:idx?idxKey=X   — インデックスキー指定 (D1)
+ *     GET /api/v1/:work/:db/records/Suit:Major,SuitNum:16 — 複合インデックス (D1)
  *     GET /api/v1/:work/:db/search?q=キーワード      — DB 内全文検索 (D1 FTS5)
  *     GET /api/v1/:work/search?q=キーワード          — 作品横断検索 (D1 FTS5)
  *
@@ -396,6 +397,57 @@ async function getRecordFromD1(env, workKey, dbName, idxValue, idxKey = "Num") {
     [workKey, dbName, idxKey, String(idxValue)]
   );
   return row ? JSON.parse(row.data_json) : null;
+}
+
+/**
+ * 複合インデックストークン（`Suit:Major,SuitNum:16`）を条件オブジェクトへ分解する。
+ * 形式は migrate の `buildIdxValue()` とキャラシート直リンクの複合インデックスと同じ。
+ * @param {string} token
+ * @returns {Record<string,string>|null} 形式が違えば null
+ */
+export function parseCompositeIdxToken(token) {
+  const out = {};
+  for (const part of String(token ?? "").split(",")) {
+    const pos = part.indexOf(":");
+    if (pos <= 0) return null;
+    const key = part.slice(0, pos).trim();
+    const value = part.slice(pos + 1).trim();
+    if (!key || !value || value.includes(":") || !isSafeToken(key)) return null;
+    out[key] = value;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+/**
+ * D1 から複合インデックスの条件に一致するレコード 1 件を取得する。
+ *
+ * @description
+ *   ネスト型 `$IndexDef` の DB は、`idx_key` にルート名（`Card` / `Logic`）、`idx_value` に子の値を並べた
+ *   トークン（`LogicSeries:74x,Num:181`）を持つ（`scripts/migrate-common.mjs` の `buildIdxValue()`）。
+ *   指定した子がすべて一致するレコード（部分一致）を探し、1 件に決まるときだけ返す。
+ *   複数一致は `ApiError(409)`（子を足せば一意になる）、0 件は null。
+ *   ネスト型の DB は 1 DB あたり高々百件程度なので、候補は DB 内の複合行を一括で読んで JS 側で絞る。
+ * @param {object} env
+ * @param {string} workKey
+ * @param {string} dbName
+ * @param {Record<string,string>} conditions - 子キー → 値（文字列で比較）
+ * @param {string|null} root - ルート名で絞るとき（`?idxKey=Card.Num` 形式）。null なら絞らない
+ * @returns {Promise<object|null>}
+ * @throws {ApiError} 409: 条件に一致するレコードが複数ある
+ */
+async function getRecordByCompositeFromD1(env, workKey, dbName, conditions, root = null) {
+  const sql = root
+    ? "SELECT idx_value, data_json FROM records WHERE work_key = ? AND db_name = ? AND idx_key = ? AND is_private = 0 AND instr(idx_value, ':') > 0"
+    : "SELECT idx_value, data_json FROM records WHERE work_key = ? AND db_name = ? AND is_private = 0 AND instr(idx_value, ':') > 0";
+  const rows = await d1Query(env, sql, root ? [workKey, dbName, root] : [workKey, dbName]);
+  const hits = rows.filter((row) => {
+    const stored = parseCompositeIdxToken(row.idx_value);
+    return stored && Object.entries(conditions).every(([k, v]) => stored[k] === v);
+  });
+  if (hits.length > 1) {
+    throw new ApiError(409, "Ambiguous index: add more index keys (e.g. Suit:Major,SuitNum:16)");
+  }
+  return hits.length ? JSON.parse(hits[0].data_json) : null;
 }
 
 /**
@@ -1235,9 +1287,26 @@ async function handleRequest(request, env) {
           if (!isSafeToken(resolvedIdxKey.replace(/\./g, "")))
             return errorResponse(400, "Invalid idxKey");
 
-          const rec = await getRecordFromD1(
-            env, workKey, capitalize(dbNorm), idxValue, resolvedIdxKey
-          );
+          let rec;
+          if (idxValue.includes(":")) {
+            // 複合インデックス（`Suit:Major,SuitNum:16`）: 指定した子がすべて一致する 1 件
+            const composite = parseCompositeIdxToken(idxValue);
+            if (!composite) return errorResponse(400, "Invalid index token");
+            rec = await getRecordByCompositeFromD1(env, workKey, capitalize(dbNorm), composite);
+          } else {
+            rec = await getRecordFromD1(
+              env, workKey, capitalize(dbNorm), idxValue, resolvedIdxKey
+            );
+            // `?idxKey=Card.Num` のようなネスト型の子 1 つの指定は、複合トークンの部分一致で引き直す
+            // （D1 の idx_key はルート名、idx_value は複合トークンなので完全一致では当たらない）
+            const dot = resolvedIdxKey.indexOf(".");
+            if (!rec && dot > 0 && !resolvedIdxKey.slice(dot + 1).includes(".")) {
+              rec = await getRecordByCompositeFromD1(
+                env, workKey, capitalize(dbNorm),
+                { [resolvedIdxKey.slice(dot + 1)]: idxValue }, resolvedIdxKey.slice(0, dot)
+              );
+            }
+          }
           if (!rec) return errorResponse(404, "Record not found");
 
           const workMeta = await getWorkMeta(env, workKey);

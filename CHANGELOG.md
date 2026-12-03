@@ -1,5 +1,13 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### D1 のインデックスをネスト型 `$IndexDef` で複合キーにする（2026-12-03）
+
+- `pkg/cloudflare/scripts/migrate-common.mjs` に `resolveIdxSpec()` / `buildIdxValue()` を足し、`migrate.mjs` が D1 `records` へ入れる `idx_key` / `idx_value` を変えた。ネスト型 `$IndexDef` の DB は `idx_key` をルート名（`Card` / `Logic`）、`idx_value` を `$slot` を除く子を宣言順に並べた複合トークン（`LogicSeries:74x,Num:181`）にする。フラット型（NumberTales 等の `Num`）は変わらない。理由: 子 1 つ（`#IndexListKey`）だけを `idx_value` にしていたため、ネスト型の全 DB で値が重複していた（UnauthedLogica `#DB_PrimaryMobs` 13 件が `74x`、同 `#DB_Primary` 98 件が `AttackerZeroid`、FLInvestigator78 `#DB_Primary` 12 件が `Major` など）。単件取得が別のレコードを返し、`?idxKey=Card.Num` のような子の指定は当たらなかった（PR #102 の Codex レビュー指摘）。
+- `pkg/cloudflare/worker.js`: `/records/:idx` の `:idx` に `:` を含むときは複合トークンとして扱い、指定した子がすべて一致する 1 件を返す（部分一致。複数一致は 409、形式の崩れは 400）。`?idxKey=<root>.<子>` は完全一致で見つからなければ子 1 つの部分一致で引き直す。D1 のテーブル定義は変えていない（列の中身だけが変わる）。
+- 反映には `scripts/migrate.mjs --clean` による D1 の再同期と `wrangler deploy` が要る（どちらも User 承認のうえで実施）。Worker だけを先にデプロイしても、古い D1 に対しては従来の完全一致が動く。
+- 下流への波及: あり（`pkg/cloudflare/` の同期スクリプト・Worker の単件取得）。`addon-ai-tag` の AIHints エンドポイントと AI 許可表がネスト型 DB を単件で引く場合は、同じ複合トークンへ揃える必要がある（`addon-ai-tag` 側で対応）。
+- テスト: `tests/cloudflare-composite-index.test.js`（トークンの組み立て・実データのネスト型 DB で `idx_value` が一意・Worker の単件取得）。仕様は `docs/api-sw-spec.md` と `pkg/cloudflare/README.md`。
+
 ### AI 生成物の指定と `_DBCrossLinkPath` の許諾確認を PR #98 のレビュー指摘に合わせて直す（2026-12-03）
 
 - `tools/patch-appearance-detail.mjs`: `_DBCrossLinkPath` の根拠で、参照先として指定した DB（`_Work` を DB 名として読んだ場合を含む）の上位拒否（`Works_Hidden` / `AI_Optout` / `DB_Hidden` / カテゴリ既定）も確認するようにした。理由: 拒否された DB を指定し、`_IsoPath` の親相対パス（`../../DB_Primary/...`）で許可 DB の画像へ戻ると、実体の DB だけを確認して根拠として受理していた（Copilot 指摘）。
