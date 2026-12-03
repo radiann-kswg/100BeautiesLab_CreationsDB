@@ -46,10 +46,13 @@
   - ネスト型 `$IndexDef` の DB: `idx_key` はルート名（`Card` / `Logic`）、`idx_value` は `$slot` を除く子を宣言順に
     `子:値` で並べた複合トークン（`LogicSeries:74x,Num:181`。値が空の子は省く）。子 1 つだけでは一意にならないため
     （例: UnauthedLogica `#DB_PrimaryMobs` は 13 件が `LogicSeries: "74x"`）。生成は `scripts/migrate-common.mjs` の
-    `resolveIdxSpec()` / `buildIdxValue()`。値に `,` / `:` が含まれると移行が止まる。
+    `resolveIdxSpec()` / `buildIdxValue()`。値の `,` / `:` / `%` は `%2C` / `%3A` / `%25` にする（移行は止めない）。
+    子が配列なら要素 1 つのときその要素、`{ value }` なら `value` を使い、識別に使えない子（複数要素の配列など）は省く。
   - 単件取得 `/records/:idx`:
-    - `:idx` に `:` を含むときは複合トークンとして扱い、指定した子がすべて一致するレコード（部分一致）を返す
-      （`/records/Suit:Major,SuitNum:16`。キャラシート直リンクの複合インデックスと同じ書式）。複数一致は 409、0 件は 404。
+    - まず `idx_key` / `idx_value` の完全一致で引く（フラット型の値が `:` を含んでも従来どおり取れる）。
+    - 見つからず `:idx` に `:` を含むときは複合トークンとして扱い、指定した子がすべて一致するレコード（部分一致）を返す
+      （`/records/Suit:Major,SuitNum:16`。キャラシート直リンクの複合インデックスと同じ書式）。複数一致は 409、0 件は 404、
+      形式の崩れ・同じ子の重複指定は 400。値の区切り文字は `%2C` / `%3A` で書く（URL では `%252C` のように二重に表記する）。
     - `?idxKey=<root>.<子>`（例: `?idxKey=Card.Num`）は、`idx_key` / `idx_value` の完全一致で見つからなければ、
       その子 1 つの部分一致で引き直す（一意でなければ 409）。
 - `records_fts`: FTS5 仮想テーブル（`records` を content として外部コンテンツ。INSERT/DELETE/UPDATE トリガーで自動同期）

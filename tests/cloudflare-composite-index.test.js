@@ -46,8 +46,17 @@ describe('resolveIdxSpec / buildIdxValue', () => {
     expect(buildIdxValue({ Logic: { LogicSeries: '74x', Num: 181, Num_Badge: '74x181' } }, spec)).toBe('LogicSeries:74x,Num:181');
     expect(buildIdxValue({ Logic: { LogicSeries: '74x', Num: null } }, spec)).toBe('LogicSeries:74x');
   });
-  it('値に区切り文字があれば止める', () => {
-    expect(() => buildIdxValue({ Logic: { LogicSeries: 'a,b', Num: 1 } }, resolveIdxSpec(logicDef))).toThrow();
+  it('値の区切り文字はパーセント表記にして止めない（Worker で戻せる）', () => {
+    const v = buildIdxValue({ Logic: { LogicSeries: 'a,b:c%', Num: 1 } }, resolveIdxSpec(logicDef));
+    expect(v).toBe('LogicSeries:a%2Cb%3Ac%25,Num:1');
+    expect(parseCompositeIdxToken(v)).toEqual({ LogicSeries: 'a,b:c%', Num: '1' });
+  });
+  it('配列・{ value } の子はスカラーにし、識別に使えない子は省く', () => {
+    const spec = resolveIdxSpec(logicDef);
+    expect(buildIdxValue({ Logic: { LogicSeries: '74x', Num: [181] } }, spec)).toBe('LogicSeries:74x,Num:181');
+    expect(buildIdxValue({ Logic: { LogicSeries: '74x', Num: [{ value: 181, about_JP: 'x' }] } }, spec)).toBe('LogicSeries:74x,Num:181');
+    expect(buildIdxValue({ Logic: { LogicSeries: '74x', Num: [1, 2] } }, spec)).toBe('LogicSeries:74x');
+    expect(buildIdxValue({ Logic: { LogicSeries: '74x', Num: { about_JP: 'x' } } }, spec)).toBe('LogicSeries:74x');
   });
 });
 
@@ -102,7 +111,11 @@ const mob = (series, num) => ({
   work_key: W, db_name: 'PrimaryMobs', idx_key: 'Logic', idx_value: `LogicSeries:${series},Num:${num}`, is_private: 0,
   data_json: JSON.stringify({ Logic: { LogicSeries: series, Num: num }, Name: `${series}-${num}` }),
 });
-const env = makeEnv([mob('74x', '181'), mob('74x', '182'), mob('74y', '181')]);
+const env = makeEnv([
+  mob('74x', '181'), mob('74x', '182'), mob('74y', '181'),
+  // フラット型の文字列インデックスで値に `:` を含むもの
+  { work_key: W, db_name: 'PrimaryMobs', idx_key: 'Unit', idx_value: 'a:b:c', is_private: 0, data_json: JSON.stringify({ Unit: 'a:b:c', Name: 'flat' }) },
+]);
 const get = (path) => worker.fetch(new Request(`https://example.invalid/api/v1/UnauthedLogica/PrimaryMobs/records/${path}`), env, {});
 
 describe('Worker: 複合インデックスで単件取得', () => {
@@ -111,6 +124,7 @@ describe('Worker: 複合インデックスで単件取得', () => {
     expect(parseCompositeIdxToken('74x')).toBeNull();
     expect(parseCompositeIdxToken('a:b:c')).toBeNull();
     expect(parseCompositeIdxToken('Bad-Key:1')).toBeNull();
+    expect(parseCompositeIdxToken('LogicSeries:74x,Num:181,Num:182')).toBeNull();
   });
   it('分類と番号で 1 件に決まる', async () => {
     const res = await get('LogicSeries:74x,Num:182');
@@ -128,7 +142,13 @@ describe('Worker: 複合インデックスで単件取得', () => {
     expect((await get('181?idxKey=Logic.Num')).status).toBe(409);
     expect((await get('181?idxKey=Other.Num')).status).toBe(404);
   });
-  it('形式の崩れたトークンは 400', async () => {
+  it('形式の崩れたトークン・同じ子の重複指定は 400', async () => {
     expect((await get('LogicSeries:74x,:1')).status).toBe(400);
+    expect((await get('LogicSeries:74x,Num:181,Num:182')).status).toBe(400);
+  });
+  it('フラット型の値が `:` を含んでも完全一致で引ける', async () => {
+    const res = await get('a%3Ab%3Ac?idxKey=Unit');
+    expect(res.status).toBe(200);
+    expect((await res.json()).Name).toBe('flat');
   });
 });

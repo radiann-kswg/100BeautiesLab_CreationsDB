@@ -59,13 +59,19 @@ jobs:
   # ──────────────────────────────────────────────────────────────────────────
   sync-r2-d1:
     name: R2/D1 データ同期
-    needs: changes
+    # Worker デプロイと同じ push で走るときは、デプロイの成功を待ってから D1 を入れ替える。
+    # D1 の形式（idx_value の複合トークン等）を変えた変更で D1 が先に変わると、旧 Worker が
+    # 新しい D1 を読めずに 404 を返すため（デプロイが失敗したときも同期しない）。
+    needs: [changes, deploy-worker]
     # data/** の変更に加え、migration ロジック（scripts/ schema/ worker.js）の変更でも実行する。
     # 例: migrate.mjs が is_private の算出方法を変えた場合、data/** は無変更でも D1 の再投入が必要。
     # 手動実行（workflow_dispatch）では data の変更有無に関わらず強制実行できる。
+    # deploy-worker が実行されない（skipped）ときは待たずに同期する。
     if: >-
-      (github.event_name == 'workflow_dispatch' && contains(fromJSON('["both","sync-only"]'), inputs.target)) ||
-      (github.event_name == 'push' && (needs.changes.outputs.data == 'true' || needs.changes.outputs.migrate == 'true'))
+      !cancelled() && needs.changes.result == 'success' &&
+      (needs.deploy-worker.result == 'success' || needs.deploy-worker.result == 'skipped') &&
+      ((github.event_name == 'workflow_dispatch' && contains(fromJSON('["both","sync-only"]'), inputs.target)) ||
+      (github.event_name == 'push' && (needs.changes.outputs.data == 'true' || needs.changes.outputs.migrate == 'true')))
     runs-on: ubuntu-latest
     permissions:
       contents: read

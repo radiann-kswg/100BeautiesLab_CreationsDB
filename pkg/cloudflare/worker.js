@@ -400,10 +400,21 @@ async function getRecordFromD1(env, workKey, dbName, idxValue, idxKey = "Num") {
 }
 
 /**
+ * 複合トークンの値のパーセント表記（`%2C` / `%3A` / `%25`）を戻す。
+ * migrate の `encodeIdxTokenPart()` の逆。それ以外の `%` 列はそのまま残す。
+ * @param {string} str
+ * @returns {string}
+ */
+function decodeIdxTokenPart(str) {
+  return str.replace(/%(2C|3A|25)/gi, (_m, hex) => String.fromCharCode(parseInt(hex, 16)));
+}
+
+/**
  * 複合インデックストークン（`Suit:Major,SuitNum:16`）を条件オブジェクトへ分解する。
  * 形式は migrate の `buildIdxValue()` とキャラシート直リンクの複合インデックスと同じ。
+ * 値の区切り文字は `%2C` / `%3A` で表す（URL では `%252C` のように二重に表記する）。
  * @param {string} token
- * @returns {Record<string,string>|null} 形式が違えば null
+ * @returns {Record<string,string>|null} 形式が違う・同じ子キーが 2 回あるときは null
  */
 export function parseCompositeIdxToken(token) {
   const out = {};
@@ -413,7 +424,9 @@ export function parseCompositeIdxToken(token) {
     const key = part.slice(0, pos).trim();
     const value = part.slice(pos + 1).trim();
     if (!key || !value || value.includes(":") || !isSafeToken(key)) return null;
-    out[key] = value;
+    // 同じ子を 2 回指定すると後の値で前の条件が消え、指定と違うレコードを返してしまう
+    if (Object.hasOwn(out, key)) return null;
+    out[key] = decodeIdxTokenPart(value);
   }
   return Object.keys(out).length ? out : null;
 }
@@ -1287,25 +1300,23 @@ async function handleRequest(request, env) {
           if (!isSafeToken(resolvedIdxKey.replace(/\./g, "")))
             return errorResponse(400, "Invalid idxKey");
 
-          let rec;
-          if (idxValue.includes(":")) {
+          // まず従来どおり完全一致で引く（フラット型の文字列インデックスが `:` を含んでも取れるように）
+          let rec = await getRecordFromD1(
+            env, workKey, capitalize(dbNorm), idxValue, resolvedIdxKey
+          );
+          const dot = resolvedIdxKey.indexOf(".");
+          if (!rec && idxValue.includes(":")) {
             // 複合インデックス（`Suit:Major,SuitNum:16`）: 指定した子がすべて一致する 1 件
             const composite = parseCompositeIdxToken(idxValue);
             if (!composite) return errorResponse(400, "Invalid index token");
             rec = await getRecordByCompositeFromD1(env, workKey, capitalize(dbNorm), composite);
-          } else {
-            rec = await getRecordFromD1(
-              env, workKey, capitalize(dbNorm), idxValue, resolvedIdxKey
-            );
+          } else if (!rec && dot > 0 && !resolvedIdxKey.slice(dot + 1).includes(".")) {
             // `?idxKey=Card.Num` のようなネスト型の子 1 つの指定は、複合トークンの部分一致で引き直す
             // （D1 の idx_key はルート名、idx_value は複合トークンなので完全一致では当たらない）
-            const dot = resolvedIdxKey.indexOf(".");
-            if (!rec && dot > 0 && !resolvedIdxKey.slice(dot + 1).includes(".")) {
-              rec = await getRecordByCompositeFromD1(
-                env, workKey, capitalize(dbNorm),
-                { [resolvedIdxKey.slice(dot + 1)]: idxValue }, resolvedIdxKey.slice(0, dot)
-              );
-            }
+            rec = await getRecordByCompositeFromD1(
+              env, workKey, capitalize(dbNorm),
+              { [resolvedIdxKey.slice(dot + 1)]: idxValue }, resolvedIdxKey.slice(0, dot)
+            );
           }
           if (!rec) return errorResponse(404, "Record not found");
 
