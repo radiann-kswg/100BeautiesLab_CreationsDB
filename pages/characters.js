@@ -243,6 +243,15 @@ export function __resolveImagesRootOverrideForTest(workId) {
 	return resolveImagesRootOverride(workId);
 }
 
+/** 画像別クレジット（`Images_Credits`）とギャラリーのキャプションのテスト用フック */
+export function __formatImageCreditForTest(record, fieldName, rawValue, lang) {
+	return formatImageCredit(record, fieldName, rawValue, lang);
+}
+
+export async function __buildImageGalleryForTest(workId, record, imageFields, dbName = 'Primary', layer = '') {
+	return buildImageGallery(workId, record, imageFields, dbName, layer);
+}
+
 export async function __populateWorksForTest(initialWork) {
 	return populateWorks(initialWork);
 }
