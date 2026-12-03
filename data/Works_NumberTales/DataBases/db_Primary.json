@@ -7083,7 +7083,18 @@
             "AttrLabel": "#DesignAttr_Overview",
             "value_JP": "青みがかった藍色のショートヘア",
             "value_EN": "short blue indigo hair"
-          },
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Hair"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
           {
             "AttrLabel": "#DesignAttr_Overview",
             "value_JP": "左側の前髪に留めた四角いヘアピン(17の形)",
@@ -12466,6 +12477,22 @@
     "Unlike_JP": "サスペンスホラー",
     "Unlike_EN": "Suspense horror",
     "AppearanceDetail": [
+      {
+        "Formation": "corefolder",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "この形態では番号の印字なし",
+            "value_EN": "no number marking on the body in this form"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
       {
         "Formation": null,
         "BodyPart": ["#BodyPart_Ear"],
@@ -24401,6 +24428,22 @@
     "Unlike_EN": "Terrible games (unfairly rigged games)",
     "AppearanceDetail": [
       {
+        "Formation": "corefolder",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "この形態では番号の印字なし",
+            "value_EN": "no number marking on the body in this form"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
         "Formation": "humanoid",
         "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
@@ -34935,6 +34978,22 @@
     "Unlike_EN": "Gambling",
     "AppearanceDetail": [
       {
+        "Formation": "corefolder",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "この形態では番号の印字なし",
+            "value_EN": "no number marking on the body in this form"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
         "Formation": "humanoid",
         "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
@@ -37077,6 +37136,22 @@
     "Unlike_JP": "姉を筆頭に怖がられていること",
     "Unlike_EN": "Being seen as scary — his older sibling being the most feared of all",
     "AppearanceDetail": [
+      {
+        "Formation": "corefolder",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "この形態では番号の印字なし",
+            "value_EN": "no number marking on the body in this form"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
       {
         "Formation": null,
         "BodyPart": ["#BodyPart_Ear"],

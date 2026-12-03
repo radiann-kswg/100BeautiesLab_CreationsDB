@@ -2452,6 +2452,22 @@
     "Unlike_EN": "Noise, audio clipping and jamming signals\nBeings who understand the words but not the conversation",
     "AppearanceDetail": [
       {
+        "Formation": "corefolder",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "この形態では番号の印字なし",
+            "value_EN": "no number marking on the body in this form"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
         "Formation": "humanoid",
         "BodyPart": [
           "#BodyPart_Waist"
