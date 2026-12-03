@@ -23560,17 +23560,21 @@
           "Fox (large, fluffy and spread out)",
           "orange short-medium hair",
           "bow ribbon at chest",
-          "pink eyes"
+          "pink eyes",
+          "one short tied lock of orange hair below her left ear"
         ],
         "silhouette_features": [
           "branching fox 6 tails",
           "average stature (about 150cm)",
           "Fox (large, fluffy and spread out)",
           "orange short-medium hair",
-          "pink eyes"
+          "pink eyes",
+          "one short tied lock of orange hair below her left ear"
         ],
         "immutable_traits": null,
-        "expression_tendency": ["gentle caring smile"],
+        "expression_tendency": [
+          "gentle caring smile"
+        ],
         "age_appearance": "teenager",
         "palette_priority": {
           "primary": "#FFD58F",
@@ -23595,13 +23599,18 @@
       },
       "forms": {
         "corefolder": {
-          "form_tags": ["corefolder form"],
-          "outfit_features": ["bow ribbon at chest"],
+          "form_tags": [
+            "corefolder form"
+          ],
+          "outfit_features": [
+            "bow ribbon at chest"
+          ],
           "silhouette_notes": {
             "body_description": [
               "spherical core body with the head as the only protruding part on top",
               "Fox (large, fluffy and spread out)",
-              "orange short-medium hair"
+              "orange short-medium hair",
+              "one short tied lock of orange hair below her left ear"
             ],
             "attached_items": []
           },
@@ -23632,6 +23641,7 @@
             "gentle caring smile",
             "bow ribbon at chest",
             "pink eyes",
+            "one short tied lock of orange hair below her left ear",
             "Large on the front center of the sphere, below the bow ribbon, dark, Arabic numeral '36'"
           ],
           "negative_visuals": [
@@ -23640,7 +23650,7 @@
             "purple-pink button-front skirt"
           ],
           "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox (large, fluffy and spread out); orange short-medium hair, with the number '36' marking (Large on the front center of the sphere, below the bow ribbon, dark, Arabic numeral '36').",
-          "prompt_export": "corefolder form, branching fox 6 tails, average stature (about 150cm), teenager, Fox (large, fluffy and spread out), orange short-medium hair, gentle caring smile, bow ribbon at chest, pink eyes, Large on the front center of the sphere, below the bow ribbon, dark, Arabic numeral '36'",
+          "prompt_export": "corefolder form, branching fox 6 tails, average stature (about 150cm), teenager, Fox (large, fluffy and spread out), orange short-medium hair, gentle caring smile, bow ribbon at chest, pink eyes, one short tied lock of orange hair below her left ear, Large on the front center of the sphere, below the bow ribbon, dark, Arabic numeral '36'",
           "negative_prompt_export": "Victorian-lolita dress, orange bolero jacket, purple-pink button-front skirt",
           "reference_images": {
             "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-36.png",
@@ -23648,7 +23658,9 @@
           }
         },
         "humanoid": {
-          "form_tags": ["humanoid form"],
+          "form_tags": [
+            "humanoid form"
+          ],
           "outfit_features": [
             "bow ribbon at chest",
             "Victorian-lolita dress",
@@ -23659,7 +23671,8 @@
             "body_description": [
               "Fox (large, fluffy and spread out)",
               "orange short-medium hair",
-              "ruffle and lace details"
+              "ruffle and lace details",
+              "one short tied lock of orange hair below her left ear"
             ],
             "attached_items": []
           },
@@ -23675,6 +23688,7 @@
             "gentle caring smile",
             "bow ribbon at chest",
             "pink eyes",
+            "one short tied lock of orange hair below her left ear",
             "Slightly large on the entire chest area of the base wear, dark, Arabic numeral '36'",
             "Victorian-lolita dress",
             "orange bolero jacket",
@@ -23683,7 +23697,7 @@
           ],
           "negative_visuals": [],
           "natural_language_description": null,
-          "prompt_export": "humanoid form, branching fox 6 tails, average stature (about 150cm), teenager, Fox (large, fluffy and spread out), orange short-medium hair, gentle caring smile, bow ribbon at chest, pink eyes, Slightly large on the entire chest area of the base wear, dark, Arabic numeral '36', Victorian-lolita dress, orange bolero jacket, purple-pink button-front skirt, ruffle and lace details",
+          "prompt_export": "humanoid form, branching fox 6 tails, average stature (about 150cm), teenager, Fox (large, fluffy and spread out), orange short-medium hair, gentle caring smile, bow ribbon at chest, pink eyes, one short tied lock of orange hair below her left ear, Slightly large on the entire chest area of the base wear, dark, Arabic numeral '36', Victorian-lolita dress, orange bolero jacket, purple-pink button-front skirt, ruffle and lace details",
           "negative_prompt_export": "",
           "reference_images": {
             "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-36.png"
@@ -23691,25 +23705,34 @@
         }
       },
       "alt_modes": null,
-      "concept_contains_forms": ["corefolder", "humanoid"],
+      "concept_contains_forms": [
+        "corefolder",
+        "humanoid"
+      ],
       "_meta": {
-        "structuralSourceHash": "sha256:c3c86f84fb8893a325d1f1cb84ce3d74f5222c4e86cecc9209757cb2aab6e9ed",
+        "structuralSourceHash": "sha256:f222418171e13d82446b68acea9c9096a95e16f70038b619a24285dd9f3375a0",
         "structuralEntries": {
           "common.identity_tags": [
             "Fox (large, fluffy and spread out)",
             "orange short-medium hair",
             "bow ribbon at chest",
-            "pink eyes"
+            "pink eyes",
+            "one short tied lock of orange hair below her left ear"
           ],
           "common.silhouette_features": [
             "branching fox 6 tails",
             "average stature (about 150cm)",
             "Fox (large, fluffy and spread out)",
             "orange short-medium hair",
-            "pink eyes"
+            "pink eyes",
+            "one short tied lock of orange hair below her left ear"
           ],
-          "common.expression_tendency": ["gentle caring smile"],
-          "forms.corefolder.form_tags": ["corefolder form"],
+          "common.expression_tendency": [
+            "gentle caring smile"
+          ],
+          "forms.corefolder.form_tags": [
+            "corefolder form"
+          ],
           "forms.corefolder.ai_tags": [
             "corefolder form",
             "branching fox 6 tails",
@@ -23720,6 +23743,7 @@
             "gentle caring smile",
             "bow ribbon at chest",
             "pink eyes",
+            "one short tied lock of orange hair below her left ear",
             "Large on the front center of the sphere, below the bow ribbon, dark, Arabic numeral '36'"
           ],
           "forms.corefolder.immutable_constraints": [
@@ -23739,7 +23763,9 @@
             "fashion outfit",
             "bound by rope"
           ],
-          "forms.humanoid.form_tags": ["humanoid form"],
+          "forms.humanoid.form_tags": [
+            "humanoid form"
+          ],
           "forms.humanoid.ai_tags": [
             "humanoid form",
             "branching fox 6 tails",
@@ -23750,6 +23776,7 @@
             "gentle caring smile",
             "bow ribbon at chest",
             "pink eyes",
+            "one short tied lock of orange hair below her left ear",
             "Slightly large on the entire chest area of the base wear, dark, Arabic numeral '36'",
             "Victorian-lolita dress",
             "orange bolero jacket",
@@ -23757,7 +23784,7 @@
             "ruffle and lace details"
           ]
         },
-        "lastStructuralResync": "2026-11-21"
+        "lastStructuralResync": "2026-12-03"
       }
     }
   },
@@ -39340,7 +39367,8 @@
           "Fox",
           "orange hair",
           "irises with a reddish-purple upper half and a pale yellow-orange lower half",
-          "pink bow tie"
+          "pink bow tie",
+          "salmon-pink ribbon projecting behind her left ear at the back of her neck"
         ],
         "silhouette_features": [
           "branching fox 6 tails",
@@ -39350,7 +39378,9 @@
           "irises with a reddish-purple upper half and a pale yellow-orange lower half"
         ],
         "immutable_traits": null,
-        "expression_tendency": ["gentle, maternal smile"],
+        "expression_tendency": [
+          "gentle, maternal smile"
+        ],
         "age_appearance": "early teenager",
         "palette_priority": {
           "primary": "#FFD998",
@@ -39375,8 +39405,13 @@
       },
       "forms": {
         "corefolder": {
-          "form_tags": ["corefolder form"],
-          "outfit_features": ["pink bow tie"],
+          "form_tags": [
+            "corefolder form"
+          ],
+          "outfit_features": [
+            "pink bow tie",
+            "salmon-pink ribbon projecting behind her left ear at the back of her neck"
+          ],
           "silhouette_notes": {
             "body_description": [
               "spherical core body with the head as the only protruding part on top",
@@ -39413,6 +39448,7 @@
             "irises with a reddish-purple upper half and a pale yellow-orange lower half",
             "pink bow tie",
             "gentle, maternal smile",
+            "salmon-pink ribbon projecting behind her left ear at the back of her neck",
             "Large on the front center of the sphere, below the bow tie, dark, Arabic numeral '63'"
           ],
           "negative_visuals": [
@@ -39421,7 +39457,7 @@
             "brown shoes"
           ],
           "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox; orange hair; orange eyes, with the number '63' marking (Large on the front center of the sphere, below the bow tie, dark, Arabic numeral '63').",
-          "prompt_export": "corefolder form, branching fox 6 tails, short stature (about 142cm), early teenager, Fox, orange hair, irises with a reddish-purple upper half and a pale yellow-orange lower half, pink bow tie, gentle, maternal smile, Large on the front center of the sphere, below the bow tie, dark, Arabic numeral '63'",
+          "prompt_export": "corefolder form, branching fox 6 tails, short stature (about 142cm), early teenager, Fox, orange hair, irises with a reddish-purple upper half and a pale yellow-orange lower half, pink bow tie, gentle, maternal smile, salmon-pink ribbon projecting behind her left ear at the back of her neck, Large on the front center of the sphere, below the bow tie, dark, Arabic numeral '63'",
           "negative_prompt_export": "victorian lolita dress, orange bolero jacket, brown shoes",
           "reference_images": {
             "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-63.png",
@@ -39429,12 +39465,15 @@
           }
         },
         "humanoid": {
-          "form_tags": ["humanoid form"],
+          "form_tags": [
+            "humanoid form"
+          ],
           "outfit_features": [
             "pink bow tie",
             "victorian lolita dress",
             "orange bolero jacket",
-            "brown shoes"
+            "brown shoes",
+            "salmon-pink ribbon projecting behind her left ear at the back of her neck"
           ],
           "silhouette_notes": {
             "body_description": [
@@ -39457,6 +39496,7 @@
             "irises with a reddish-purple upper half and a pale yellow-orange lower half",
             "pink bow tie",
             "gentle, maternal smile",
+            "salmon-pink ribbon projecting behind her left ear at the back of her neck",
             "Center of the belt on the base wear, dark, Arabic numeral '63'",
             "victorian lolita dress",
             "orange bolero jacket",
@@ -39465,7 +39505,7 @@
           ],
           "negative_visuals": [],
           "natural_language_description": null,
-          "prompt_export": "humanoid form, branching fox 6 tails, short stature (about 142cm), early teenager, Fox, orange hair, irises with a reddish-purple upper half and a pale yellow-orange lower half, pink bow tie, gentle, maternal smile, Center of the belt on the base wear, dark, Arabic numeral '63', victorian lolita dress, orange bolero jacket, orange numbered accent belt, pale orange and salmon-pink lace-up boots",
+          "prompt_export": "humanoid form, branching fox 6 tails, short stature (about 142cm), early teenager, Fox, orange hair, irises with a reddish-purple upper half and a pale yellow-orange lower half, pink bow tie, gentle, maternal smile, salmon-pink ribbon projecting behind her left ear at the back of her neck, Center of the belt on the base wear, dark, Arabic numeral '63', victorian lolita dress, orange bolero jacket, orange numbered accent belt, pale orange and salmon-pink lace-up boots",
           "negative_prompt_export": "",
           "reference_images": {
             "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-63.png"
@@ -39473,15 +39513,19 @@
         }
       },
       "alt_modes": null,
-      "concept_contains_forms": ["corefolder", "humanoid"],
+      "concept_contains_forms": [
+        "corefolder",
+        "humanoid"
+      ],
       "_meta": {
-        "structuralSourceHash": "sha256:23e43e15d00862f135ca29084390c055676eb2143a8b83945fe864863e3066cc",
+        "structuralSourceHash": "sha256:a0cbe82c747ac412c7dead7d90c72061184488d89b4c289fe728e53c8a8ea3e1",
         "structuralEntries": {
           "common.identity_tags": [
             "Fox",
             "orange hair",
             "irises with a reddish-purple upper half and a pale yellow-orange lower half",
-            "pink bow tie"
+            "pink bow tie",
+            "salmon-pink ribbon projecting behind her left ear at the back of her neck"
           ],
           "common.silhouette_features": [
             "branching fox 6 tails",
@@ -39490,8 +39534,12 @@
             "orange hair",
             "irises with a reddish-purple upper half and a pale yellow-orange lower half"
           ],
-          "common.expression_tendency": ["gentle, maternal smile"],
-          "forms.corefolder.form_tags": ["corefolder form"],
+          "common.expression_tendency": [
+            "gentle, maternal smile"
+          ],
+          "forms.corefolder.form_tags": [
+            "corefolder form"
+          ],
           "forms.corefolder.ai_tags": [
             "corefolder form",
             "branching fox 6 tails",
@@ -39502,6 +39550,7 @@
             "irises with a reddish-purple upper half and a pale yellow-orange lower half",
             "pink bow tie",
             "gentle, maternal smile",
+            "salmon-pink ribbon projecting behind her left ear at the back of her neck",
             "Large on the front center of the sphere, below the bow tie, dark, Arabic numeral '63'"
           ],
           "forms.corefolder.immutable_constraints": [
@@ -39521,7 +39570,9 @@
             "fashion outfit",
             "bound by rope"
           ],
-          "forms.humanoid.form_tags": ["humanoid form"],
+          "forms.humanoid.form_tags": [
+            "humanoid form"
+          ],
           "forms.humanoid.ai_tags": [
             "humanoid form",
             "branching fox 6 tails",
@@ -39532,6 +39583,7 @@
             "irises with a reddish-purple upper half and a pale yellow-orange lower half",
             "pink bow tie",
             "gentle, maternal smile",
+            "salmon-pink ribbon projecting behind her left ear at the back of her neck",
             "Center of the belt on the base wear, dark, Arabic numeral '63'",
             "victorian lolita dress",
             "orange bolero jacket",
@@ -39539,7 +39591,7 @@
             "pale orange and salmon-pink lace-up boots"
           ]
         },
-        "lastStructuralResync": "2026-11-20"
+        "lastStructuralResync": "2026-12-03"
       }
     }
   },

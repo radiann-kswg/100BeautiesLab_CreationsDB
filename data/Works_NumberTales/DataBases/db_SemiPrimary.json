@@ -3603,10 +3603,12 @@
       },
       "forms": {
         "humanoid": {
-          "form_tags": ["humanoid form"],
+          "form_tags": [
+            "humanoid form"
+          ],
           "outfit_features": [
             "large gray ribbon tying up her three-colored long hair",
-            "gray ribbon with a round blue brooch featuring a three-color motif",
+            "gray bow tied at the front of her neck",
             "pale gray collar",
             "blue gothic lolita outfit combining Roman style and Japanese Showa-retro style",
             "blue and pale gray thick-soled shoes adorned with gray ribbons"
@@ -3621,8 +3623,8 @@
               "petite and cute build"
             ],
             "attached_items": [
-              "two round brooches featuring a three-color motif",
-              "halo in three shades of yellow and two of gray, with a dial telephone and signal-mark motif"
+              "one round blue brooch with a three-color motif at the center of her gray neck bow",
+              "a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above"
             ]
           },
           "immutable_constraints": null,
@@ -3639,9 +3641,9 @@
             "A pure and innocent girl, easygoing yet with a somewhat proactive side",
             "roundly shaved pale yellow eyebrows",
             "large gray ribbon tying up her three-colored long hair",
-            "gray ribbon with a round blue brooch featuring a three-color motif",
-            "two round brooches featuring a three-color motif",
-            "halo in three shades of yellow and two of gray, with a dial telephone and signal-mark motif",
+            "gray bow tied at the front of her neck",
+            "one round blue brooch with a three-color motif at the center of her gray neck bow",
+            "a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above",
             "pale gray collar",
             "fairly large on the left hem of the gothic lolita dress, ochre, Arabic numeral '333'",
             "blue gothic lolita outfit combining Roman style and Japanese Showa-retro style",
@@ -3650,17 +3652,19 @@
           ],
           "negative_visuals": [],
           "natural_language_description": null,
-          "prompt_export": "humanoid form, scorpion 3 tails, petite stature (about 113cm), child, Fox (pale yellow with pale gray tips), three-tone blonde hair, two sidelocks and one back lock (three in total), each braided in three colors, three scorpion-type segmented tails gathered as if braided together, sky-blue eyes with unique pupils in one pale gray and two shades of yellow, A pure and innocent girl, easygoing yet with a somewhat proactive side, roundly shaved pale yellow eyebrows, large gray ribbon tying up her three-colored long hair, gray ribbon with a round blue brooch featuring a three-color motif, two round brooches featuring a three-color motif, halo in three shades of yellow and two of gray, with a dial telephone and signal-mark motif, pale gray collar, fairly large on the left hem of the gothic lolita dress, ochre, Arabic numeral '333', blue gothic lolita outfit combining Roman style and Japanese Showa-retro style, petite and cute build, blue and pale gray thick-soled shoes adorned with gray ribbons",
+          "prompt_export": "humanoid form, scorpion 3 tails, petite stature (about 113cm), child, Fox (pale yellow with pale gray tips), three-tone blonde hair, two sidelocks and one back lock (three in total), each braided in three colors, three scorpion-type segmented tails gathered as if braided together, sky-blue eyes with unique pupils in one pale gray and two shades of yellow, A pure and innocent girl, easygoing yet with a somewhat proactive side, roundly shaved pale yellow eyebrows, large gray ribbon tying up her three-colored long hair, gray bow tied at the front of her neck, one round blue brooch with a three-color motif at the center of her gray neck bow, a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above, pale gray collar, fairly large on the left hem of the gothic lolita dress, ochre, Arabic numeral '333', blue gothic lolita outfit combining Roman style and Japanese Showa-retro style, petite and cute build, blue and pale gray thick-soled shoes adorned with gray ribbons",
           "negative_prompt_export": "",
           "reference_images": {
             "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_SemiPrimary/concept/cnsp_imgNTS-333.png"
           }
         },
         "corefolder": {
-          "form_tags": ["corefolder form"],
+          "form_tags": [
+            "corefolder form"
+          ],
           "outfit_features": [
             "large gray ribbon tying up her three-colored long hair",
-            "gray ribbon with a round blue brooch featuring a three-color motif",
+            "gray bow tied at the front of her neck",
             "pale gray collar"
           ],
           "silhouette_notes": {
@@ -3673,8 +3677,8 @@
               "roundly shaved pale yellow eyebrows"
             ],
             "attached_items": [
-              "two round brooches featuring a three-color motif",
-              "halo in three shades of yellow and two of gray, with a dial telephone and signal-mark motif"
+              "one round blue brooch with a three-color motif at the center of her gray neck bow",
+              "a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above"
             ]
           },
           "immutable_constraints": [
@@ -3706,9 +3710,9 @@
             "A pure and innocent girl, easygoing yet with a somewhat proactive side",
             "roundly shaved pale yellow eyebrows",
             "large gray ribbon tying up her three-colored long hair",
-            "gray ribbon with a round blue brooch featuring a three-color motif",
-            "two round brooches featuring a three-color motif",
-            "halo in three shades of yellow and two of gray, with a dial telephone and signal-mark motif",
+            "gray bow tied at the front of her neck",
+            "one round blue brooch with a three-color motif at the center of her gray neck bow",
+            "a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above",
             "pale gray collar"
           ],
           "negative_visuals": [
@@ -3716,7 +3720,7 @@
             "blue and pale gray thick-soled shoes adorned with gray ribbons"
           ],
           "natural_language_description": null,
-          "prompt_export": "corefolder form, scorpion 3 tails, petite stature (about 113cm), child, Fox (pale yellow with pale gray tips), three-tone blonde hair, two sidelocks and one back lock (three in total), each braided in three colors, three scorpion-type segmented tails gathered as if braided together, sky-blue eyes with unique pupils in one pale gray and two shades of yellow, A pure and innocent girl, easygoing yet with a somewhat proactive side, roundly shaved pale yellow eyebrows, large gray ribbon tying up her three-colored long hair, gray ribbon with a round blue brooch featuring a three-color motif, two round brooches featuring a three-color motif, halo in three shades of yellow and two of gray, with a dial telephone and signal-mark motif, pale gray collar",
+          "prompt_export": "corefolder form, scorpion 3 tails, petite stature (about 113cm), child, Fox (pale yellow with pale gray tips), three-tone blonde hair, two sidelocks and one back lock (three in total), each braided in three colors, three scorpion-type segmented tails gathered as if braided together, sky-blue eyes with unique pupils in one pale gray and two shades of yellow, A pure and innocent girl, easygoing yet with a somewhat proactive side, roundly shaved pale yellow eyebrows, large gray ribbon tying up her three-colored long hair, gray bow tied at the front of her neck, one round blue brooch with a three-color motif at the center of her gray neck bow, a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above, pale gray collar",
           "negative_prompt_export": "blue gothic lolita outfit combining Roman style and Japanese Showa-retro style, blue and pale gray thick-soled shoes adorned with gray ribbons",
           "reference_images": {
             "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_SemiPrimary/concept/cnsp_imgNTS-333.png",
@@ -3726,7 +3730,7 @@
       },
       "alt_modes": null,
       "_meta": {
-        "structuralSourceHash": "sha256:f70fb54ca9d54918bdf07e1c4b65da7d3f36909a8b2a8ff955e27a82f8188f72",
+        "structuralSourceHash": "sha256:aa6260c07e72e2372d009ce8949265de718cdf9945743a1326ea240ec6c4ef81",
         "structuralEntries": {
           "common.identity_tags": [
             "Fox (pale yellow with pale gray tips)",
@@ -3747,7 +3751,9 @@
           "common.expression_tendency": [
             "A pure and innocent girl, easygoing yet with a somewhat proactive side"
           ],
-          "forms.humanoid.form_tags": ["humanoid form"],
+          "forms.humanoid.form_tags": [
+            "humanoid form"
+          ],
           "forms.humanoid.ai_tags": [
             "humanoid form",
             "scorpion 3 tails",
@@ -3760,16 +3766,18 @@
             "A pure and innocent girl, easygoing yet with a somewhat proactive side",
             "roundly shaved pale yellow eyebrows",
             "large gray ribbon tying up her three-colored long hair",
-            "gray ribbon with a round blue brooch featuring a three-color motif",
-            "two round brooches featuring a three-color motif",
-            "halo in three shades of yellow and two of gray, with a dial telephone and signal-mark motif",
+            "gray bow tied at the front of her neck",
+            "one round blue brooch with a three-color motif at the center of her gray neck bow",
+            "a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above",
             "pale gray collar",
             "fairly large on the left hem of the gothic lolita dress, ochre, Arabic numeral '333'",
             "blue gothic lolita outfit combining Roman style and Japanese Showa-retro style",
             "petite and cute build",
             "blue and pale gray thick-soled shoes adorned with gray ribbons"
           ],
-          "forms.corefolder.form_tags": ["corefolder form"],
+          "forms.corefolder.form_tags": [
+            "corefolder form"
+          ],
           "forms.corefolder.ai_tags": [
             "corefolder form",
             "scorpion 3 tails",
@@ -3782,9 +3790,9 @@
             "A pure and innocent girl, easygoing yet with a somewhat proactive side",
             "roundly shaved pale yellow eyebrows",
             "large gray ribbon tying up her three-colored long hair",
-            "gray ribbon with a round blue brooch featuring a three-color motif",
-            "two round brooches featuring a three-color motif",
-            "halo in three shades of yellow and two of gray, with a dial telephone and signal-mark motif",
+            "gray bow tied at the front of her neck",
+            "one round blue brooch with a three-color motif at the center of her gray neck bow",
+            "a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above",
             "pale gray collar"
           ],
           "forms.corefolder.immutable_constraints": [
@@ -3805,7 +3813,7 @@
             "bound by rope"
           ]
         },
-        "lastStructuralResync": "2026-11-21"
+        "lastStructuralResync": "2026-12-03"
       }
     }
   },
