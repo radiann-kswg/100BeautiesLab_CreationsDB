@@ -2449,7 +2449,9 @@
     "AppearanceDetail": [
       {
         "Formation": "humanoid",
-        "BodyPart": ["#BodyPart_Waist"],
+        "BodyPart": [
+          "#BodyPart_Waist"
+        ],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -2469,7 +2471,7 @@
             "value_EN": "Arabic numeral '333'"
           }
         ],
-        "img_PNGName": "",
+        "img_PNGName": null,
         "Note_JP": null,
         "Note_EN": null
       },
@@ -2593,14 +2595,16 @@
       },
       {
         "Formation": null,
-        "BodyPart": ["#BodyPart_Neck"],
+        "BodyPart": [
+          "#BodyPart_Neck"
+        ],
         "Laterality": null,
         "DesignElement": "#Element_CostumeItem",
         "Attrs": [
           {
             "AttrLabel": "#DesignAttr_Overview",
-            "value_JP": "三色模様があしらわれた青く丸いブローチがついた灰色のリボン",
-            "value_EN": "gray ribbon with a round blue brooch featuring a three-color motif"
+            "value_JP": "首の前で結んだ灰色のリボン",
+            "value_EN": "gray bow tied at the front of her neck"
           }
         ],
         "img_PNGName": null,
@@ -2609,14 +2613,16 @@
       },
       {
         "Formation": null,
-        "BodyPart": ["#BodyPart_Neck"],
+        "BodyPart": [
+          "#BodyPart_Neck"
+        ],
         "Laterality": null,
         "DesignElement": "#Element_Emblem",
         "Attrs": [
           {
             "AttrLabel": "#DesignAttr_Overview",
-            "value_JP": "三色模様があしらわれた青く丸いブローチ",
-            "value_EN": "two round brooches featuring a three-color motif"
+            "value_JP": "首前の灰色のリボンの中央に、三色模様の青く丸いブローチが1個",
+            "value_EN": "one round blue brooch with a three-color motif at the center of her gray neck bow"
           }
         ],
         "img_PNGName": "attr_emblemNTS-333-brooch",
@@ -2625,19 +2631,21 @@
       },
       {
         "Formation": null,
-        "BodyPart": ["#BodyPart_Back"],
+        "BodyPart": [
+          "#BodyPart_Back"
+        ],
         "Laterality": null,
         "DesignElement": "#Element_Halo",
         "Attrs": [
           {
             "AttrLabel": "#DesignAttr_Overview",
-            "value_JP": "ダイアル式通話機と通信マークをモチーフにした黄色3色と灰色2色のヘイロー",
-            "value_EN": "halo in three shades of yellow and two of gray, with a dial telephone and signal-mark motif"
+            "value_JP": "淡灰色の輪に黄系3色の丸い点が並ぶヘイロー。内側は淡灰色の三角面と黄・橙の小さな三角、上端には灰色の短い棒が並ぶ",
+            "value_EN": "a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above"
           }
         ],
         "img_PNGName": "attr_haloNTS-333",
-        "Note_JP": null,
-        "Note_EN": null
+        "Note_JP": "ダイアル式通話機と通信マークをモチーフにした幾何学模様",
+        "Note_EN": "Geometric motif inspired by a dial telephone and signal marks"
       },
       {
         "Formation": null,
