@@ -59,12 +59,23 @@ jobs:
           set -u
           # 直前の push の差分だけで決めると、置き換わって走らなかった run の変更を取りこぼすため、
           # 最後に成功した push の run の commit を基点にする。基点が無い・読めないときは同期する（安全側）。
-          base=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/cf-api-sync.yml/runs?branch=develop&event=push&status=success&per_page=1" \
-            --jq '.workflow_runs[0].head_sha // empty' 2>/dev/null || true)
+          runs=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/cf-api-sync.yml/runs?branch=develop&per_page=100" 2>/dev/null || true)
+          base_run=$(printf '%s' "$runs" | jq -c '[.workflow_runs[]? | select(.event == "push" and .conclusion == "success")][0] // empty' 2>/dev/null || true)
+          base=$(printf '%s' "$base_run" | jq -r '.head_sha // empty' 2>/dev/null || true)
           if [ -z "$base" ] || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
             echo "基点が見つからないので同期する"; echo "sync=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           echo "基点: $base"
+          # 基点より後に成功しなかった run（失敗・キャンセル等。手動実行を含む）があると、その run が本番を
+          # 途中まで書き換えている可能性がある（migrate.mjs は R2 の失敗後も D1 投入を続ける）。
+          # 本番が基点の状態だと確かめられないので、差分が空でも同期する（安全側）。
+          base_created=$(printf '%s' "$base_run" | jq -r '.created_at')
+          unsettled=$(printf '%s' "$runs" | jq --arg t "$base_created" --argjson me "$GITHUB_RUN_ID" \
+            '[.workflow_runs[] | select(.created_at > $t and .id != $me and .status == "completed"
+              and .conclusion != "success" and .conclusion != "skipped")] | length' 2>/dev/null || echo 1)
+          if [ "$unsettled" != "0" ]; then
+            echo "基点より後に成功しなかった run があるので同期する（${unsettled} 件）"; echo "sync=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           # data/**、migrate（scripts/ schema/）、worker.js（migrate が applyCommons / isPublicRecord を import し
           # is_private の算出が変わる）の変更で同期する。wrangler.toml だけの変更では同期しない
           # （migrate.mjs が AI 許可表を無効化し、addon-ai-tag の再公開まで AI 本文 API が 503 になるため）。
