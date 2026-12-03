@@ -641,7 +641,7 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 
 生成 AI で作った 2D 画像・3D モデルは、AI 除外と同じ「フィールド＋ファイル単位」で宣言します。AI 利用の許否（`AI_Optout`）とは別の軸で、宣言しても AI 向けの許可・拒否は変わりません。
 
-- **フィールド単位**: `Images` / `VRMs` の子フィールド宣言へ `"isAIGeneration": true`（boolean）を付けると、そのフィールドの全ファイルが AI 生成物です。`_DBCrossLinkPath` で別 DB の画像を指す値も含みます。
+- **フィールド単位**: `Images` / `VRMs` の子フィールド宣言へ `"isAIGeneration": true`（boolean）を付けると、そのフィールドの全ファイルが AI 生成物です。`_DBCrossLinkPath` で別 DB の画像を指す値も含みます。逆に、`_DBCrossLinkPath` の参照先フィールド（`_Field`、省略時は参照元と同名）が `isAIGeneration: true` なら、参照元フィールドに宣言が無くてもその画像は AI 生成物として表示します。
 - **ファイル単位**: レコードの `Images_AIGeneration` / `VRMs_AIGeneration`（`#Object|#Null`）に、フィールドごとに元の文字列と完全一致する値を列挙します。形は `Images_AIOptout` と同じで、拡張子や大文字小文字を補正しません。`_DBCrossLinkPath` の値はファイル単位では指定できないため、フィールド単位で宣言します。
 - **未指定**: 印の無いファイルは AI 生成物として扱いません。AI 除外と違い、不明な値を安全側（拒否）へ倒す必要が無いためです。既存の画像に印を付けるかどうかは作者が判断し、推測で付けません。
 

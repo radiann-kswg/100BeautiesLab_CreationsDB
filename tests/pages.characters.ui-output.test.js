@@ -1786,6 +1786,41 @@ describe('pages/characters.js UI output', () => {
 		expect(items.filter((item) => item.classList.contains('image-item--ai-generated'))).toHaveLength(corefolderItems.length);
 	});
 
+	it('marks a _DBCrossLinkPath image when the referenced field is declared with isAIGeneration: true', async () => {
+		setNumberTalesPrimaryDetailState();
+		// 参照先の作品だけが arts_PNGPath を AI 生成物として宣言する（参照元の NumberTales には宣言が無い）
+		charactersModule.__setCharactersTestState({
+			workTypeDefs: {
+				'#Works_DestinyFoxRecords': {
+					$DefType: [
+						{
+							hashTag: 'Images',
+							$type: [{ hashTag: 'arts_PNGPath', $type: '#PNGFilePath[]', isAIGeneration: true }]
+						}
+					]
+				}
+			}
+		});
+		const crossLink = {
+			_DBCrossLinkPath: { _Work: '#Works_DestinyFoxRecords', _DB: 'Proxy', _Field: 'arts_PNGPath', _IsoPath: 'test/art_crosslinkAIGen' }
+		};
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images: {
+				...fourthNumberTalesPrimaryRecord.Images,
+				arts_PNGPath: [crossLink, ...fourthNumberTalesPrimaryRecord.Images.arts_PNGPath]
+			}
+		});
+
+		const items = [...document.querySelectorAll('.image-grid .image-item')];
+		const crossLinked = items.find((item) => item.querySelector('img')?.getAttribute('src')?.includes('art_crosslinkAIGen'));
+		expect(crossLinked?.querySelector('img')?.getAttribute('src')).toContain('/Works_DestinyFoxRecords/Images/DB_Proxy/');
+		expect(crossLinked?.classList.contains('image-item--ai-generated')).toBe(true);
+		expect(crossLinked?.querySelector('.ai-generation-badge')?.textContent).toBe('AI生成');
+		// 参照元の同じフィールドにある通常の画像には付かない
+		expect(items.filter((item) => item.classList.contains('image-item--ai-generated'))).toHaveLength(1);
+	});
+
 	it('does not render any AI-generation badge for records without marks', async () => {
 		setNumberTalesPrimaryDetailState();
 		await charactersModule.renderDetail('#Works_NumberTales', fourthNumberTalesPrimaryRecord);

@@ -886,6 +886,8 @@ function createAIGenerationBadge(extraClass = '', options = {}) {
  * - フィールド宣言の `isAIGeneration: true` なら、そのフィールドの全ファイル（`_DBCrossLinkPath` 経由も含む）
  * - レコードの `<container>_AIGeneration[field]` に元の文字列値があれば、そのファイルだけ
  * - 未宣言・未指定は AI 生成物として扱わない（表示用の印なので、AI 除外と違い拒否側へ倒さない）
+ * `_DBCrossLinkPath` の参照先フィールドの宣言は、呼び出し側（`buildImageGallery`）が解決結果の
+ * `targetAIGenerated` と合わせて判定する。
  * @param {Object} record - キャラクターレコード
  * @param {'Images'|'VRMs'} container - アセットのコンテナ名
  * @param {string} fieldName - コンテナ内のフィールド名（例: 'concept_PNGName'）
@@ -4567,7 +4569,9 @@ async function getCrossLinkTargetImageFields(workKey) {
  * @param {string} targetWorkId - '#Works_XXX' 形式
  * @param {string} targetDB - 参照先DB名
  * @param {string} targetField - 参照先の画像フィールド名
- * @returns {Promise<{field:string,folderHint:string|null,type:string,category:string,layer:string}|null>}
+ * 参照先フィールドの `isAIGeneration` も返す。参照元フィールドに宣言が無くても、参照先のフィールド単位の
+ * 生成指定をギャラリー・ポスターの「AI生成」表示へ反映するため。
+ * @returns {Promise<{field:string,folderHint:string|null,type:string,category:string,layer:string,isAIGeneration:boolean}|null>}
  */
 async function resolveTargetImageFieldMeta(targetWorkId, targetDB, targetField) {
 	const [fields, targetWorkMeta] = await Promise.all([
@@ -4577,7 +4581,14 @@ async function resolveTargetImageFieldMeta(targetWorkId, targetDB, targetField) 
 	const match = fields.find((f) => f.field === targetField);
 	if (!match) return null;
 	const layer = String(findDbCatalogEntry(targetWorkMeta, targetDB)?.DB_Layer || '').trim();
-	return { field: match.field, folderHint: match.folderHint || null, type: match.type, category: match.category, layer };
+	return {
+		field: match.field,
+		folderHint: match.folderHint || null,
+		type: match.type,
+		category: match.category,
+		layer,
+		isAIGeneration: match.isAIGeneration === true
+	};
 }
 
 /**
@@ -4613,18 +4624,21 @@ async function hasCrossLinkTargetDB(targetWorkId, targetDB) {
 }
 
 /**
- * 画像フィールドの1要素値（文字列 or `_DBCrossLinkPath` wrapper）を実際の画像URLの配列へ解決する。
+ * 画像フィールドの1要素値（文字列 or `_DBCrossLinkPath` wrapper）を、画像URLと参照先の生成指定の組へ解決する。
  * - 文字列: 従来通り buildImagePath（同一DB内の相対パス解決）。結果は 0〜1 件
  * - `_DBCrossLinkPath` wrapper: DBCrossLinkPathResolver でターゲットWork/DBの folderHint を解決し、
  *   ターゲット自身の work/db/folderHint を使って絶対パスを構築する（1ホップのみ）。
  *   `_IsoPath` が配列なら 1 wrapper から複数件を返す
+ * `targetAIGenerated` は wrapper の参照先フィールドが `isAIGeneration: true` のとき true。1 wrapper の
+ * `_IsoPath` は同じフィールドを指すので、全件に同じ値が付く。
  * wrapperオブジェクトが誤って buildImagePath に渡り "[object Object].png" になることも防ぐ。
  * @param {string} workId @param {string} dbName @param {Object} field @param {*} val @param {string} layer
- * @returns {Promise<string[]>} 解決できなければ空配列
+ * @returns {Promise<Array<{url: string, targetAIGenerated: boolean}>>} 解決できなければ空配列
  */
-async function resolveImageValueToUrls(workId, dbName, field, val, layer = '') {
+async function resolveImageValueToEntries(workId, dbName, field, val, layer = '') {
 	const resolver = globalThis.DBCrossLinkPathResolver;
 	if (resolver?.isDBCrossLinkPathWrapper?.(val)) {
+		let targetAIGenerated = false;
 		const urls = await resolver.resolveDBCrossLinkPathAll(val, {
 			currentWorkId: workId,
 			currentDbName: dbName,
@@ -4632,16 +4646,28 @@ async function resolveImageValueToUrls(workId, dbName, field, val, layer = '') {
 			resolveTargetImageField: resolveTargetImageFieldMeta,
 			isTargetHidden: isCrossLinkTargetHidden,
 			hasTargetDB: hasCrossLinkTargetDB,
-			buildPath: (targetWorkId, targetDB, fieldMeta, isoPath, targetLayer) =>
-				buildImagePath(resolveWorkDirName(targetWorkId), targetDB, fieldMeta, isoPath, targetLayer, resolveImagesRootOverride(targetWorkId))
+			buildPath: (targetWorkId, targetDB, fieldMeta, isoPath, targetLayer) => {
+				if (fieldMeta?.isAIGeneration === true) targetAIGenerated = true;
+				return buildImagePath(resolveWorkDirName(targetWorkId), targetDB, fieldMeta, isoPath, targetLayer, resolveImagesRootOverride(targetWorkId));
+			}
 		});
-		return Array.isArray(urls) ? urls.filter(Boolean) : [];
+		return Array.isArray(urls) ? urls.filter(Boolean).map((url) => ({ url, targetAIGenerated })) : [];
 	}
 	if (typeof val === 'string') {
 		const url = buildImagePath(resolveWorkDirName(workId), dbName, field, val, layer, resolveImagesRootOverride(workId));
-		return url ? [url] : [];
+		return url ? [{ url, targetAIGenerated: false }] : [];
 	}
 	return [];
+}
+
+/**
+ * 画像フィールドの1要素値を画像URLの配列へ解決する（`resolveImageValueToEntries` の URL だけを返す）。
+ * @param {string} workId @param {string} dbName @param {Object} field @param {*} val @param {string} layer
+ * @returns {Promise<string[]>} 解決できなければ空配列
+ */
+async function resolveImageValueToUrls(workId, dbName, field, val, layer = '') {
+	const entries = await resolveImageValueToEntries(workId, dbName, field, val, layer);
+	return entries.map((entry) => entry.url);
 }
 
 /**
@@ -4656,19 +4682,20 @@ async function resolveImageValueToUrl(workId, dbName, field, val, layer = '') {
 
 /**
  * 画像フィールドの値（配列 or 単体）を、要素ごとに URL へ展開して 1 本の配列にまとめる。
- * 各 URL には展開元の値（`rawValue`）を添える。ファイル単位の AI 生成物指定
- * （`Images_AIGeneration`）が元の文字列値で照合するため。
+ * 各 URL には展開元の値（`rawValue`）と、`_DBCrossLinkPath` の参照先フィールドの生成指定
+ * （`targetAIGenerated`）を添える。ファイル単位の AI 生成物指定（`Images_AIGeneration`）は
+ * 元の文字列値で照合し、参照先のフィールド単位の指定は解決結果から読むため。
  * `_DBCrossLinkPath` の配列 `_IsoPath` は複数件へ展開されるため、キャプションの「(i/n)」は
  * 展開後の件数で数える。
  * @param {string} workId @param {string} dbName @param {Object} field @param {Array} values @param {string} layer
- * @returns {Promise<Array<{url: string, rawValue: *}>>}
+ * @returns {Promise<Array<{url: string, rawValue: *, targetAIGenerated: boolean}>>}
  */
 async function expandImageValuesToEntries(workId, dbName, field, values, layer = '') {
 	const entries = [];
 	for (const val of values) {
 		if (!val) continue;
-		const resolved = await resolveImageValueToUrls(workId, dbName, field, val, layer);
-		if (resolved.length) entries.push(...resolved.map((url) => ({ url, rawValue: val })));
+		const resolved = await resolveImageValueToEntries(workId, dbName, field, val, layer);
+		if (resolved.length) entries.push(...resolved.map(({ url, targetAIGenerated }) => ({ url, rawValue: val, targetAIGenerated })));
 		else console.log(`❌ Failed to build path for field: ${field?.field}, value:`, val);
 	}
 	return entries;
@@ -4731,7 +4758,7 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 		const showIndex = entries.length > 1;
 
 		for (let i = 0; i < entries.length; i++) {
-			const { url, rawValue } = entries[i];
+			const { url, rawValue, targetAIGenerated } = entries[i];
 			const imageItem = {
 				url,
 				caption: fieldLabel + (showIndex ? ` (${i + 1}/${entries.length})` : ''),
@@ -4739,7 +4766,9 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 				alt: `${fieldLabel} - ${record.Name || record.FormalName || 'Character'}`,
 				category: field.category,
 				priority: field.priority,
-				aiGenerated: isAIGeneratedAssetValue(record, 'Images', field.field, rawValue, field.isAIGeneration === true)
+				// 参照元フィールドの宣言・ファイル単位の指定に加え、`_DBCrossLinkPath` の参照先フィールドの宣言も見る
+				aiGenerated: targetAIGenerated === true
+					|| isAIGeneratedAssetValue(record, 'Images', field.field, rawValue, field.isAIGeneration === true)
 			};
 
 			images.push(imageItem);
@@ -4767,7 +4796,7 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 
 			const entries = await expandImageValuesToEntries(workId, dbName, fallbackField, vals, layer);
 			for (let i = 0; i < entries.length; i++) {
-				const { url, rawValue } = entries[i];
+				const { url, rawValue, targetAIGenerated } = entries[i];
 				const imageItem = {
 					url,
 					caption: `${key}${entries.length > 1 ? ` (${i + 1}/${entries.length})` : ''}`,
@@ -4775,8 +4804,9 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 					alt: `${key} - ${record.Name || record.FormalName || 'Character'}`,
 					category: 'other',
 					priority: 99,
-					// typedef 未宣言のキーはフィールド単位の宣言が無いため、ファイル単位の指定だけを見る
-					aiGenerated: isAIGeneratedAssetValue(record, 'Images', key, rawValue)
+					// typedef 未宣言のキーは参照元にフィールド単位の宣言が無いため、ファイル単位の指定と
+					// `_DBCrossLinkPath` の参照先フィールドの宣言だけを見る
+					aiGenerated: targetAIGenerated === true || isAIGeneratedAssetValue(record, 'Images', key, rawValue)
 				};
 
 				images.push(imageItem);
