@@ -45,7 +45,7 @@ import {
 	resetApiBase,
 	replayRememberedSwInitError
 } from '../lib/page-api-bridge.js?v=2026.11.02.1';
-import '../lib/wrapper-common.js';
+import '../lib/wrapper-common.js?v=2026.12.03.3';
 import '../lib/section-wrapper-common.js';
 import '../lib/basic-renders/calling-common.js';
 import '../lib/basic-renders/type-common.js';

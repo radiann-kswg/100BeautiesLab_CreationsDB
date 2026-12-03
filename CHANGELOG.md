@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 継承した画像の作者クレジットを落とさない・`wrapper-common.js` のキャッシュ対策（2026-12-03）
+
+- `lib/data-common.js` `EnrichmentProcessor.mergeFromLinkedRecord()`: 同じ DB のルート `_DBLink` で `Images` / `VRMs` を参照先から穴埋めしたとき、`<key>_AIGeneration` に加えて `<key>_Credits`（`Images_Credits`）も一緒に引き継ぐ。条件は印と同じで、継承先が空値か `{}` のときだけ、クレジットだけの継承はしない（`$enrich: false` のまま）。理由: 画像を継承すると依頼画像の作者表記と「CC BY-NC 対象外」の注記が落ちていた（PR #102 の Copilot 指摘）。`_enrichment` の出力形状は変えていない。
+- `pages/characters.js`: `lib/wrapper-common.js` の import に `asset-version` と同じクエリ（`?v=2026.12.03.3`）を付けた。理由: PR #99 で足した `formatImageCredit()` は `wrapper-common.js` にあり、キャッシュに古いモジュールが残るとクレジットと注記が出ない（PR #102 の Copilot 指摘）。`wrapper-common.js` を import しているのは `characters.js` だけなので、二重読み込みにはならない。
+- 下流への波及: あり（`lib/data-common.js` の enrich・`pages/characters.js`）。
+- テスト: `tests/enrich.dblink.jump.merge.test.js`（`Images_Credits` の継承・自前の画像を持つとき）。
+
 ### AI 生成物の指定と `_DBCrossLinkPath` の許諾確認を PR #98 のレビュー指摘に合わせて直す（2026-12-03）
 
 - `tools/patch-appearance-detail.mjs`: `_DBCrossLinkPath` の根拠で、参照先として指定した DB（`_Work` を DB 名として読んだ場合を含む）の上位拒否（`Works_Hidden` / `AI_Optout` / `DB_Hidden` / カテゴリ既定）も確認するようにした。理由: 拒否された DB を指定し、`_IsoPath` の親相対パス（`../../DB_Primary/...`）で許可 DB の画像へ戻ると、実体の DB だけを確認して根拠として受理していた（Copilot 指摘）。
