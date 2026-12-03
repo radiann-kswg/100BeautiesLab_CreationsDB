@@ -55171,7 +55171,7 @@
         "Count": 9,
         "Branches": [
           { "Laterality": "#Lat_Upper", "TailCount": 7, "ClusterCount": 1 },
-          { "Laterality": "#Lat_Lower", "TailCount": 3, "ClusterCount": 2 }
+          { "Laterality": "#Lat_Lower", "TailCount": 2, "ClusterCount": 2 }
         ],
         "Note_JP": null,
         "Note_EN": null
@@ -55511,7 +55511,7 @@
         ],
         "silhouette_features": [
           "branching fox 9 tails",
-          "exactly 9 tails total: Upper: 7 tails in 1 cluster, Lower: 3 tails in 2 clusters, no more no less",
+          "exactly 9 tails total: Upper: 7 tails in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
           "short stature (about 142cm)",
           "Fox",
           "short pale-blue hair",
@@ -55640,7 +55640,7 @@
       "alt_modes": null,
       "concept_contains_forms": ["corefolder", "humanoid"],
       "_meta": {
-        "structuralSourceHash": "sha256:34f6460c692616bfe1e30fb33e8218a377326234a2a9b63fb7af699f3fb93f4a",
+        "structuralSourceHash": "sha256:1f23c34245f4c6da9a9c5ec9b1ece774616fd6691cc9ab48fc66b2625db2095a",
         "structuralEntries": {
           "common.identity_tags": [
             "Fox",
@@ -55650,7 +55650,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 9 tails",
-            "exactly 9 tails total: Upper: 7 tails in 1 cluster, Lower: 3 tails in 2 clusters, no more no less",
+            "exactly 9 tails total: Upper: 7 tails in 1 cluster, Lower: 2 tails in 2 clusters, no more no less",
             "short stature (about 142cm)",
             "Fox",
             "short pale-blue hair",
