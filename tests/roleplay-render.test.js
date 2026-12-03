@@ -7,6 +7,8 @@
 import { describe, it, expect } from 'vitest';
 import {
 	isEmpty,
+	isBodylessDialogueItem,
+	isEmptyForBlock,
 	resolvePath,
 	applyFilter,
 	formatDialogueItem,
@@ -29,6 +31,30 @@ describe('isEmpty', () => {
 		expect(isEmpty('x')).toBe(false);
 		expect(isEmpty([1])).toBe(false);
 		expect(isEmpty(0)).toBe(false);
+	});
+});
+
+describe('isBodylessDialogueItem / isEmptyForBlock', () => {
+	const slot = { Topic: 'Angel', TopicValue: 57, value_JP: null, value_EN: null, about_JP: null, about_EN: null };
+	it('キー項目だけで本文が空の要素は「枠」', () => {
+		expect(isBodylessDialogueItem(slot)).toBe(true);
+		expect(isBodylessDialogueItem({ value: '  ' })).toBe(true);
+	});
+	it('本文が片方の言語にだけあっても枠ではない', () => {
+		expect(isBodylessDialogueItem({ ...slot, value_EN: 'Fifty-seven.' })).toBe(false);
+	});
+	it('hideText・本文キーを持たない object・文字列は対象外', () => {
+		expect(isBodylessDialogueItem({ ...slot, hideText: '非公開' })).toBe(false);
+		expect(isBodylessDialogueItem({ Topic: 'Angel', TopicValue: 57 })).toBe(false);
+		expect(isBodylessDialogueItem('またね')).toBe(false);
+		expect(isBodylessDialogueItem(null)).toBe(false);
+	});
+	it('配列は要素がすべて空か枠なら空とみなす', () => {
+		expect(isEmptyForBlock([slot, slot])).toBe(true);
+		expect(isEmptyForBlock([])).toBe(true);
+		expect(isEmptyForBlock([slot, { ...slot, value_JP: '57は…' }])).toBe(false);
+		expect(isEmptyForBlock(['またね'])).toBe(false);
+		expect(isEmptyForBlock('x')).toBe(false);
 	});
 });
 
@@ -172,6 +198,15 @@ describe('renderTemplate', () => {
 		const out = renderTemplate('{{#each ConversationPattern.DialogueExamples}}- 「{{@dialogue}}」\n{{/each}}', ctx);
 		expect(out).toContain('- 「やあ（挨拶）」');
 		expect(out).toContain('- 「またね」');
+	});
+
+	it('本文の入っていない台詞の枠は反復せず、枠しか無いリストは条件ブロックごと除去', () => {
+		const slot = { Topic: 'Angel', TopicValue: 4, value_JP: null, value_EN: null, about_JP: null, about_EN: null };
+		const tpl = '{{#NumerospecStats.MotifCommentaries}}### 語り\n{{#each NumerospecStats.MotifCommentaries}}- {{@dialogue}}\n{{/each}}{{/NumerospecStats.MotifCommentaries}}';
+		const onlySlots = { record: { NumerospecStats: { MotifCommentaries: [slot, slot] } }, vars: { __lang: 'jp' } };
+		expect(renderTemplate(tpl, onlySlots).trim()).toBe('');
+		const mixed = { record: { NumerospecStats: { MotifCommentaries: [slot, { ...slot, value_JP: '4は土台の数。' }] } }, vars: { __lang: 'jp' } };
+		expect(renderTemplate(tpl, mixed).trim()).toBe('### 語り\n- 4は土台の数。');
 	});
 
 	it('フィルタを適用する', () => {

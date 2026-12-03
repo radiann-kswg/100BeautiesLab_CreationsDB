@@ -8,6 +8,16 @@
 - `db_Primary.json` の 1・6・24・57 に `commissioned_PNGPath` の値とクレジットを入れ、縮小版 11 枚を `Images/DB_Primary/commissioned/` に置いた。61 はクレジットだけ入れてあり、画像本体と `commissioned_PNGPath` の値は配置待ち。`tests/data.commissioned-credits.test.js` が `commissioned_PNGPath` の全値にクレジットがあることを、`tests/pages.characters.image-credits.test.js` がキャプションの表示を確かめる。
 - 下流への波及: `lib/wrapper-common.js` のレジストリへの helper 追加、`pages/characters.js` の表示仕様（クレジットが無ければ従来どおり）と `db_type.json` の宣言追加。下流で取り込むと、`Images_Credits` を持つレコードでだけキャプションが変わる。
 
+### ナンバーテールズの「数秘についての語り」に Topic を入れ、本文が空の枠をロールプレイプロンプトに出さない（2026-12-03）
+
+- `NumerospecStats.MotifCommentaries` に、`NumerospecStats` を持つ Primary 102 件・SemiPrimary 14 件・PrimaryHuman 2 件（計 118 件）の `Topic` / `TopicValue` を入れた（計 504 項目）。どの `Topic` を持つかは、CheatSheet-of_Numbers（`bf412b0`）の『数秘・占術・文化のいわれ』にその番号の項目があるかで決めた。数秘術・エンジェルナンバー・ヘブライ数字は全番号に付き（ヘブライ数字は 1〜999 のみ）、ゲマトリア・吉凶・伝承・語源・番号のいわれ・語呂・創作作品は項目がある番号だけに付く。ライフパス・ソウルナンバーは番号から決まらないため入れていない。数字（`PlainNumber`）は、番号が数字だけでない 8 件に、User が示した成り立ちだけを入れた。
+- `TopicValue` は、数秘術が還元値（11 / 22 / 33 で止める。0 は還元しないので null）、ヘブライ数字がヘブライ数字の表記と各文字の名前・字義（例: `נ״ז（ヌン＝蛇/魚・ザイン＝武器）`）、ほかは番号そのもの。字義は en.wikipedia「Phoenician alphabet」の文字表から取り、別説は「/」で並べた（User 判断）。
+- 番号が数字だけでないレコードは、User が示した意図に合わせた。`3x11` はマスターナンバーとしての 33 で、数秘術の還元値 33 がそのまま当たる。`777.Jackpot` は 777 の分類に、番号のいわれ `777（ジャックポット）` と数字 `㐂` を足した。`222A` は 222 の分類に数字 `2×111`、`222B` は数字 `2が3つ`、`216-cub` は 216 に数字 `6³`、`64-sxp` は 64 に数字 `2⁶, 4³, 8²` を足した（2⁶ に通じる 64 ビットの番号のいわれは元からある）。`000` と PrimaryHuman の `00` は零を 3 桁・2 桁で書いた数として、エンジェルナンバーを `000` / `00` と書き、伝承・語源は 0 のものを使い、数字 `000（千）` / `00（百）` を足した。PrimaryHuman の `0` は数字としての零で、数字 `0（零）` を足した。`67-old` / `2-alt` / `10-alt` は 67 / 2 / 10 として扱った。
+- 解説本文（`value_JP` / `value_EN` / `about_JP` / `about_EN`）は null のまま。User が手入力する。チートシートの本文は CC BY-SA 4.0 で本リポジトリ（CC BY-NC 4.0）と互換しないため、分類と計算値だけを使い本文は転記していない。2026-08-20 の「レコードへの空の器の事前挿入は行わない」は、この User 依頼で上書きした。
+- `tools/roleplay/render.mjs` に `isBodylessDialogueItem()` / `isEmptyForBlock()` を追加した。本文の入っていない台詞の枠は `{{#each}}` で反復せず、枠しか無いリストは条件ブロックでも空とみなす。理由: 枠だけを入れると、ロールプレイプロンプト 100 件に中身の無い「数秘についての語り」の見出しが足されていた。キャラシート UI（`pages/characters.js`）は本文の無い要素を元から出さないので変更なし。
+- `tests/roleplay-render.test.js` に枠の判定と条件ブロックのテストを追加し、`docs/roleplay-prompt-generation.md` に枠の扱いを書いた。
+- 下流への波及: データは `addon-ai-tag` へ通常のマージで流れる。生成済みのロールプレイプロンプトは変わらない。
+
 ### NumberTales-HTML_CSS の Copilot 自動ロード版も同期の対象にする（2026-12-03）
 
 - `tools/roleplay-consumers.json` の NumberTales-HTML_CSS `.github/instructions/roleplay.instructions.md` を `notify` から `character-block`（正本 `nts-00`）へ変えた。理由: このファイルは圧縮版ではなく `copilot-roleplay-prompt.md` の全文転記で、同リポジトリの正本の冒頭注記と AGENTS.md §2.7 は「正本を更新したら自動ロード版も同期する」と定めている。`notify` のままだと同期 PR が正本だけを更新し、Copilot の読み込み経路によって設定が食い違っていた（NumberTales-HTML_CSS PR #8 の Codex レビュー指摘）。キャラクター設定ブロックの外（frontmatter・注記・命令文・末尾の節）は従来どおり書き換えない。
