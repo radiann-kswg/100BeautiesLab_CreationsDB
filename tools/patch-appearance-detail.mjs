@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { parseArgs } from 'node:util';
 import { openRecordsFile, findValueEnd, scanArrayElements } from './extract-palette.mjs';
-import { validateImageOptouts, isImageOptedOut } from '../pkg/ai-image-policy.mjs';
+import { validateImageOptouts, isImageOptedOut, parseDbCrossLinkPath } from '../pkg/ai-image-policy.mjs';
 import { applyCommons } from '../pkg/cloudflare/worker.js';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -179,26 +179,41 @@ function imagePath(workDir, db, field, value) {
     return real;
 }
 
-/** 同じ画像へ向く文字列・旧相対参照・DBCrossLinkPath を同じ実体へ解決する。 */
-function resolveImageReference(repoRoot, schema, db, field, raw, schemaFor) {
+/**
+ * 同じ画像へ向く文字列・旧相対参照・DBCrossLinkPath を同じ実体へ解決する。
+ * DBCrossLinkPath の `_IsoPath` が配列なら 1 件ずつ解決するので、戻り値は配列（文字列・単一パスなら 1 件）。
+ * `_DB` を省略して `_Work` だけを書いた参照は、`_Work` を同じ作品の DB 名として読む（`parseDbCrossLinkPath`）。
+ * 参照先の DB が作品のカタログ（`db_meta.json` の `Databases`）に無ければ例外にする。
+ * 指定した DB の上位拒否（`Works_Hidden` / `AI_Optout` / `DB_Hidden` / カテゴリ既定）と、実体の DB の上位拒否の両方を `denied` に反映する。
+ * @returns {Array<{file: string, denied: boolean}>|null} 画像参照でない値は null
+ */
+function resolveImageReferences(repoRoot, schema, db, field, raw, schemaFor) {
     const link = object(raw) ? raw._DBCrossLinkPath : null;
-    let target = schema, targetDb = db, targetField = field, value = raw, targetDenied = false;
+    let target = schema, targetDb = db, targetField = field, values = [raw], linked = false;
     if (object(link)) {
-        const work = link._Work == null ? path.basename(schema.workDir).slice(6) : String(link._Work).replace(/^#?Works_/, '');
-        if (!token(work) || !token(link._DB) || (link._Field != null && typeof link._Field !== 'string')) throw new Error('画像の横断参照が不正です');
+        const parsed = parseDbCrossLinkPath(link);
+        const work = parsed?.work == null ? path.basename(schema.workDir).slice(6) : parsed.work.replace(/^#?Works_/, '');
+        if (!parsed || !token(work) || !token(parsed.db) || (link._Field != null && typeof link._Field !== 'string')) throw new Error('画像の横断参照が不正です');
         target = schemaFor(work);
-        targetDb = link._DB;
-        targetField = link._Field || field;
-        value = link._IsoPath;
-        targetDenied = isImageOptedOut({}, target.imageFields, targetField, value);
+        targetDb = parsed.db;
+        // 参照先の DB はカタログに載っていること（`_Work` を DB 名として読んだ場合も含む）。親相対パスで実在画像を指しても未掲載 DB は根拠にしない
+        if (!object(target.meta?.Databases?.[`#DB_${targetDb}`])) throw new Error(`画像の横断参照先の DB がカタログにありません: ${work}/${targetDb}`);
+        targetField = parsed.field || field;
+        values = parsed.isoPaths;
+        linked = true;
     } else if (typeof raw !== 'string') return null;
-    const file = imagePath(target.workDir, targetDb, targetField, value);
-    const relative = path.relative(path.join(repoRoot, 'data'), file).split(path.sep);
-    const actualWork = relative[0].slice(6);
-    target = schemaFor(actualWork);
-    targetDb = relative[2].replace(/^(?:DB|Ref)_/, '');
-    targetField = target.imageFields.find(def => def.hashTag?.replace(/_PNG(?:Name|Path)$/, '') === relative[3])?.hashTag ?? targetField;
-    return { file, denied: targetDenied || deniedByParent(target, targetDb, applyCommons([{}], target.meta, targetDb)[0]) || isImageOptedOut({}, target.imageFields, targetField, value) };
+    const linkTarget = target, linkField = targetField;
+    // 参照先として指定した DB（`_Work` を DB 名として読んだ場合も含む）の上位拒否も見る。`_IsoPath` の親相対パスで許可 DB の実体へ戻っても、指定した DB の拒否は外れない
+    const targetDbDenied = linked && deniedByParent(linkTarget, targetDb, applyCommons([{}], linkTarget.meta, targetDb)[0]);
+    return values.map(value => {
+        const targetDenied = linked && (targetDbDenied || isImageOptedOut({}, linkTarget.imageFields, linkField, value));
+        const file = imagePath(linkTarget.workDir, targetDb, linkField, value);
+        const relative = path.relative(path.join(repoRoot, 'data'), file).split(path.sep);
+        const actual = schemaFor(relative[0].slice(6));
+        const actualDb = relative[2].replace(/^(?:DB|Ref)_/, '');
+        const actualField = actual.imageFields.find(def => def.hashTag?.replace(/_PNG(?:Name|Path)$/, '') === relative[3])?.hashTag ?? linkField;
+        return { file, denied: targetDenied || deniedByParent(actual, actualDb, applyCommons([{}], actual.meta, actualDb)[0]) || isImageOptedOut({}, actual.imageFields, actualField, value) };
+    });
 }
 
 /** 上位の不許可を画像単位の許可で解除しない。未確定の指定も不許可とする。 */
@@ -241,8 +256,10 @@ function collectDeniedImages(repoRoot) {
                 validateImageOptouts(record, fields);
                 for (const [field, raw] of Object.entries(record.Images ?? {})) for (const value of Array.isArray(raw) ? raw : [raw]) {
                     if (value == null || value === '') continue;
-                    const resolved = resolveImageReference(repoRoot, schema, db, field, value, schemaFor);
-                    if (resolved && (resolved.denied || deniedByParent(schema, db, record) || isImageOptedOut(record, fields, field, value))) denied.add(resolved.file);
+                    const resolved = resolveImageReferences(repoRoot, schema, db, field, value, schemaFor);
+                    if (!resolved) continue;
+                    const deniedHere = deniedByParent(schema, db, record) || isImageOptedOut(record, fields, field, value);
+                    for (const image of resolved) if (image.denied || deniedHere) denied.add(image.file);
                 }
             }
         }
@@ -295,12 +312,15 @@ export function patchAppearanceDetails({ work, patches, apply = false, repoRoot 
             validateImageOptouts(effective, fields);
             const images = effective.Images?.[source.field];
             if (!(Array.isArray(images) ? images : [images]).some(raw => isDeepStrictEqual(raw, source.value))) throw new Error('根拠画像がレコードの Images にありません');
-            const resolved = resolveImageReference(repoRoot, schema, patch.db, source.field, source.value, work => loadSchema(repoRoot, work));
-            if (!resolved) throw new Error('根拠画像の参照を解決できません');
-            const { file } = resolved;
+            const resolved = resolveImageReferences(repoRoot, schema, patch.db, source.field, source.value, work => loadSchema(repoRoot, work));
+            if (!resolved?.length) throw new Error('根拠画像の参照を解決できません');
             deniedImages ??= collectDeniedImages(repoRoot);
-            if (resolved.denied || deniedByParent(schema, patch.db, effective) || isImageOptedOut(effective, fields, source.field, source.value) || deniedImages.has(file)) throw new Error('根拠画像は AI オプトアウトされています');
-            if (!fs.existsSync(file) || !fs.statSync(file).isFile()) throw new Error('根拠画像ファイルがありません');
+            const deniedHere = deniedByParent(schema, patch.db, effective) || isImageOptedOut(effective, fields, source.field, source.value);
+            // 配列 `_IsoPath` の参照は、指す画像のすべてが許可され実在するときだけ根拠にできる
+            for (const { file, denied } of resolved) {
+                if (denied || deniedHere || deniedImages.has(file)) throw new Error('根拠画像は AI オプトアウトされています');
+                if (!fs.existsSync(file) || !fs.statSync(file).isFile()) throw new Error('根拠画像ファイルがありません');
+            }
         }
         database.edits.set(index, patch);
         const changes = patch.after.flatMap((entry, i) => isDeepStrictEqual(before?.[i], entry) ? [] : [{ index: i, before: before?.[i] ?? null, after: entry }]);

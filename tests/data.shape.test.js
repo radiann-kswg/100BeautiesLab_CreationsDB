@@ -100,6 +100,7 @@ describe('database shapes', () => {
       'data/Works_DestinyFoxRecords/DataBases/db_Primary.json',
       'data/Works_NumberTales/DataBases/db_SemiPrimary.json',
       'data/Works_UnauthedLogica/DataBases/db_Primary.json',
+      'data/Works_UnauthedLogica/DataBases/db_PrimaryHuman.json',
     ];
 
     for (const target of targets) {
@@ -173,15 +174,18 @@ describe('database shapes', () => {
     expect(sharedRefsType?.$IndexDef?.hashTag).toBe('Term_JP');
   });
 
-  it('$Def_DBCrossLinkPath declares the expected sentinel fields, with _DB/_IsoPath required', () => {
+  it('$Def_DBCrossLinkPath declares the expected sentinel fields and the reading rules the resolvers implement', () => {
     const dbType = load('data/db_type.json');
     const defEntries = Array.isArray(dbType?.$Def_DBCrossLinkPath?.$DefType) ? dbType.$Def_DBCrossLinkPath.$DefType : [];
     const byTag = Object.fromEntries(defEntries.map((entry) => [entry?.hashTag, entry]));
 
     expect(Object.keys(byTag)).toEqual(['_DB', '_Work', '_Field', '_IsoPath']);
-    // _DB / _IsoPath は自動解決が困難なため必須（#Null を許容しない）
-    expect(byTag._DB?.$type).toBe('#String');
-    expect(byTag._IsoPath?.$type).toBe('#PNGFilePath');
+    // _DB は省略時に _Work を「同じ作品の DB 名」として読む（lib/section-renders/dbcrosslinkpath.js /
+    // lib/data-common.js / pkg/ai-image-policy.mjs の 3 実装がこの宣言に揃っている）
+    expect(byTag._DB?.$type).toBe('#String|#Null');
+    expect(byTag._DB?.$fallbackFrom).toBe('_Work');
+    // _IsoPath は 1 件の文字列か配列（1 wrapper で同じフォルダの複数画像を指せる）
+    expect(byTag._IsoPath?.$type).toBe('#PNGFilePath|#PNGFilePath[]');
     // _Work / _Field は既定値（現在Work / wrapperが出現したフィールド名）があるため省略可
     expect(byTag._Work?.$type).toBe('#String|#Null');
     expect(byTag._Field?.$type).toBe('#String|#Null');

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import { globSync } from 'glob';
-import { validateImageOptouts, isImageOptedOut, canonicalAIImagePath, createImagePermissionIndex, filterAIImageReferences, filterCostumeOptouts } from '../pkg/ai-image-policy.mjs';
+import { validateImageOptouts, isImageOptedOut, validateAIGenerationMarks, isAIGeneratedAsset, canonicalAIImagePath, createImagePermissionIndex, filterAIImageReferences, filterCostumeOptouts } from '../pkg/ai-image-policy.mjs';
 
 const fields = [
   { hashTag: 'concept_PNGName' },
@@ -81,17 +81,94 @@ describe('画像単位の AI オプトアウト', () => {
     expect(() => filterCostumeOptouts(source, [{ Costume: 'stage', AI_Optout: 'false' }])).toThrow();
   });
 
+  it('AI 生成物の印はフィールド単位とファイル単位を合成し、AI 除外とは独立している', () => {
+    const genFields = [
+      { hashTag: 'concept_PNGName' },
+      { hashTag: 'conceptWip_PNGPath', isAIGeneration: true },
+      { hashTag: 'corefolder_PNGPath', isAIGeneration: false },
+    ];
+    const source = {
+      Images: { concept_PNGName: 'sheet', conceptWip_PNGPath: ['wip/a'], corefolder_PNGPath: ['61/a', '61/b', { _DBCrossLinkPath: { _DB: 'Primary', _IsoPath: '61/c' } }] },
+      Images_AIGeneration: { corefolder_PNGPath: ['61/b'] },
+    };
+    const snapshot = structuredClone(source);
+    validateAIGenerationMarks(source, genFields);
+    expect(isAIGeneratedAsset(source, genFields, 'concept_PNGName', 'sheet')).toBe(false);
+    expect(isAIGeneratedAsset(source, genFields, 'conceptWip_PNGPath', 'wip/a')).toBe(true);
+    expect(isAIGeneratedAsset(source, genFields, 'corefolder_PNGPath', '61/a')).toBe(false);
+    expect(isAIGeneratedAsset(source, genFields, 'corefolder_PNGPath', '61/b')).toBe(true);
+    expect(isAIGeneratedAsset(source, genFields, 'corefolder_PNGPath', source.Images.corefolder_PNGPath[2])).toBe(false);
+    expect(isAIGeneratedAsset(source, genFields, 'unknown', 'sheet')).toBe(false);
+    // 宣言が取れないとき（fields が空）は、ファイル単位の印があっても AI 生成物とはみなさない
+    expect(isAIGeneratedAsset(source, [], 'corefolder_PNGPath', '61/b')).toBe(false);
+    expect(isAIGeneratedAsset({ Images_AIGeneration: { undeclared_PNGName: ['x'] } }, genFields, 'undeclared_PNGName', 'x')).toBe(false);
+    // AI 生成物の印は AI 利用の許否を変えない
+    expect(isImageOptedOut(source, genFields, 'corefolder_PNGPath', '61/b')).toBe(false);
+    expect(source).toEqual(snapshot);
+  });
+
+  it('_DBCrossLinkPath は resolveTargetFields で参照先フィールドの宣言を見る', () => {
+    const fields = [{ hashTag: 'arts_PNGPath' }];
+    const link = { _DBCrossLinkPath: { _Work: '#Works_Other', _DB: 'Proxy', _Field: 'concept_PNGName', _IsoPath: 'x/a' } };
+    const sameName = { _DBCrossLinkPath: { _Work: '#Works_Other', _DB: 'Proxy', _IsoPath: 'x/b' } };
+    const source = { Images: { arts_PNGPath: ['own/a', link, sameName] } };
+    const targets = {
+      Proxy: [{ hashTag: 'concept_PNGName', isAIGeneration: true }, { hashTag: 'arts_PNGPath' }],
+    };
+    const seen = [];
+    const resolveTargetFields = parsed => { seen.push(parsed); return targets[parsed.db] ?? null; };
+    // 参照先の `_Field` が AI 生成物の宣言を持てば true。参照元の通常画像と、宣言の無い参照先フィールドは false
+    expect(isAIGeneratedAsset(source, fields, 'arts_PNGPath', link, { resolveTargetFields })).toBe(true);
+    expect(isAIGeneratedAsset(source, fields, 'arts_PNGPath', sameName, { resolveTargetFields })).toBe(false);
+    expect(isAIGeneratedAsset(source, fields, 'arts_PNGPath', 'own/a', { resolveTargetFields })).toBe(false);
+    expect(seen.map(parsed => [parsed.work, parsed.db, parsed.field])).toEqual([['#Works_Other', 'Proxy', 'concept_PNGName'], ['#Works_Other', 'Proxy', null]]);
+    // 参照元が未宣言でも、参照先の宣言は読む（ページの未宣言キーのフォールバックと同じ）
+    expect(isAIGeneratedAsset(source, [], 'arts_PNGPath', link, { resolveTargetFields })).toBe(true);
+    // 参照先を引けない・resolveTargetFields が無いときは参照元の宣言だけで判定する
+    expect(isAIGeneratedAsset(source, fields, 'arts_PNGPath', link, { resolveTargetFields: () => null })).toBe(false);
+    expect(isAIGeneratedAsset(source, fields, 'arts_PNGPath', link)).toBe(false);
+  });
+
+  it('VRMs のファイル単位の印も同じ形で読む', () => {
+    const vrmFields = [{ hashTag: 'corefolder_VRMPath' }];
+    const source = { VRMs: { corefolder_VRMPath: ['57/a', '57/b'] }, VRMs_AIGeneration: { corefolder_VRMPath: ['57/b'] } };
+    const options = { container: 'VRMs' };
+    validateAIGenerationMarks(source, vrmFields, options);
+    expect(isAIGeneratedAsset(source, vrmFields, 'corefolder_VRMPath', '57/a', options)).toBe(false);
+    expect(isAIGeneratedAsset(source, vrmFields, 'corefolder_VRMPath', '57/b', options)).toBe(true);
+    expect(isAIGeneratedAsset(source, vrmFields, 'corefolder_VRMPath', '57/b')).toBe(false);
+    expect(() => validateAIGenerationMarks({ ...source, VRMs_AIGeneration: { corefolder_VRMPath: ['57/c'] } }, vrmFields, options)).toThrow();
+  });
+
+  it.each([
+    { bad: { typo: ['sheet'] } },
+    { bad: { concept_PNGName: ['sheet.png'] } },
+    { bad: { concept_PNGName: 'sheet' } },
+    { bad: { concept_PNGName: [] } },
+    { bad: [] },
+  ])('AI 生成物の印の書き間違い・型不正を拒否する: $bad', ({ bad }) => {
+    expect(() => validateAIGenerationMarks({ ...record, Images_AIGeneration: bad }, fields)).toThrow();
+  });
+
+  it('boolean 以外の isAIGeneration を拒否する', () => {
+    expect(() => validateAIGenerationMarks(record, [{ hashTag: 'concept_PNGName', isAIGeneration: 'true' }])).toThrow();
+  });
+
   // NumberTales の実データ指定の回帰は tests/data.ai-image-policy-numbertales.test.js（下流の同期から除外できるよう分離）
-  it('すべての作品 DB の宣言と指定値が一致する', () => {
+  it('すべての作品 DB の宣言と指定値（AI 除外・AI 生成物の印）が一致する', () => {
     const global = JSON.parse(fs.readFileSync('data/db_type.json', 'utf8'));
     for (const file of globSync('data/Works_*/DataBases/db_*.json')) {
       if (/db_(meta|type|temp)\.json$/.test(file)) continue;
       const work = JSON.parse(fs.readFileSync(file.replace(/db_[^/\\]+\.json$/, 'db_type.json'), 'utf8'));
-      const definitions = [...(global.$DefType ?? []), ...(work.$DefType ?? [])]
-        .filter(def => def.hashTag === 'Images').flatMap(def => Array.isArray(def.$type) ? def.$type : []);
+      const childrenOf = container => [...(global.$DefType ?? []), ...(work.$DefType ?? [])]
+        .filter(def => def.hashTag === container).flatMap(def => Array.isArray(def.$type) ? def.$type : []);
+      const definitions = childrenOf('Images');
+      const vrmDefinitions = childrenOf('VRMs');
       const records = JSON.parse(fs.readFileSync(file, 'utf8'));
       for (const source of records) {
         expect(() => validateImageOptouts(source, definitions), file).not.toThrow();
+        expect(() => validateAIGenerationMarks(source, definitions), file).not.toThrow();
+        expect(() => validateAIGenerationMarks(source, vrmDefinitions, { container: 'VRMs' }), file).not.toThrow();
       }
     }
   });

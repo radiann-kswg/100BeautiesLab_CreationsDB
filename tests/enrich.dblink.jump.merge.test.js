@@ -816,7 +816,7 @@ describe('_DBLink / _Jump merge (in-process)', () => {
     expect(e.RelationNotes_JP).toContain('アルカナホルダー');
   });
 
-  it('UnauthedLogica/Primary の cross-work AnotherRegions_DBLink は明示 null の CodeName を $alt 経由でも埋めない', async () => {
+  it('UnauthedLogica/PrimaryHuman の cross-work AnotherRegions_DBLink は明示 null の CodeName を $alt 経由でも埋めない', async () => {
     class RealGlobalTypeFetcher extends TestDataFetcher {
       async readGlobalType() { return loadJson('data/db_type.json'); }
     }
@@ -824,13 +824,13 @@ describe('_DBLink / _Jump merge (in-process)', () => {
     const dataFetcher = new RealGlobalTypeFetcher();
     const proc = new globalThis.EnrichmentProcessor(dataFetcher, testConfig);
 
-    const primary = loadJson('data/Works_UnauthedLogica/DataBases/db_Primary.json');
-    const rei = primary.find(r => r?.FormalName_JP === '千歳 玲');
+    const human = loadJson('data/Works_UnauthedLogica/DataBases/db_PrimaryHuman.json');
+    const rei = human.find(r => r?.FormalName_JP === '千歳 玲');
     expect(rei).toBeTruthy();
     expect(rei.CodeName_JP).toBeNull();
     expect(rei.CodeName_EN).toBeNull();
 
-    const out = await proc.enrichRecords([rei], '#Works_UnauthedLogica', 'Primary');
+    const out = await proc.enrichRecords([rei], '#Works_UnauthedLogica', 'PrimaryHuman');
     const e = out[0];
 
     expect(e.CodeName_JP).toBeNull();
@@ -917,6 +917,47 @@ describe('_DBLink / _Jump merge (in-process)', () => {
 
     expect(e.Name).toBe('参照先の名前');
     expect(e.Secret).toBe('');
+  });
+  it.each([
+    ['Images', { concept_PNGName: ['a', 'b'] }],
+    ['VRMs', { corefolder_VRMPath: ['57/a', '57/b'] }]
+  ])('同じ DB のルート _DBLink で %s を継承したときは、AI 生成物の印も一緒に引き継ぐ', async (container, assets) => {
+    const field = Object.keys(assets)[0];
+    const markKey = `${container}_AIGeneration`;
+    const mark = { [field]: [assets[field][1]] };
+    class SameDbFetcher extends TestDataFetcher {
+      async readDB(workId, dbName) {
+        if (workId === '#Works_MainWork' && dbName === 'Primary') return [{ Id: 'X', [container]: assets, [markKey]: mark }];
+        return [];
+      }
+      async readGlobalType() {
+        return {
+          $DefType: [
+            { hashTag: 'Id', $type: '#String' },
+            { hashTag: container, $type: [{ hashTag: field, $type: '#String[]' }] },
+            { hashTag: markKey, $type: '#Object|#Null', $enrich: false }
+          ]
+        };
+      }
+      async readWorkType() { return {}; }
+    }
+    const proc = new globalThis.EnrichmentProcessor(new SameDbFetcher(), testConfig);
+    const link = { worksTitle: 'MainWork', dbName: 'Primary', _Search: [{ hashTag: 'Id', key: 'X' }] };
+
+    const [inherited] = await proc.enrichRecords([{ Id: 'BASE', [container]: null, _DBLink: link }], '#Works_MainWork', 'Primary');
+    expect(inherited[container]).toEqual(assets);
+    expect(inherited[markKey]).toEqual(mark);
+
+    // 継承先の印が中身の無いオブジェクト（`{}`）でも「印なし」として参照先の印を引き継ぐ
+    const [blankMark] = await proc.enrichRecords([{ Id: 'BASE', [container]: null, [markKey]: {}, _DBLink: link }], '#Works_MainWork', 'Primary');
+    expect(blankMark[container]).toEqual(assets);
+    expect(blankMark[markKey]).toEqual(mark);
+
+    // 自前の値を持つレコードは継承しないので、参照先の印も持ち込まない（印だけの継承はしない）
+    const own = { [field]: ['own'] };
+    const [kept] = await proc.enrichRecords([{ Id: 'BASE', [container]: own, _DBLink: link }], '#Works_MainWork', 'Primary');
+    expect(kept[container]).toEqual(own);
+    expect(kept[markKey]).toBeUndefined();
   });
 });
 
@@ -1093,10 +1134,10 @@ describe('_Jump が $enrich: true の *_DBLink の参照先へ連動する', () 
     expect(v?._Jump).toBeTypeOf('object');
   });
 
-  it('実データ: UnauthedLogica/Primary に未解決の _Jump が残らない', async () => {
+  it.each(['Primary', 'PrimaryHuman'])('実データ: UnauthedLogica/%s に未解決の _Jump が残らない', async (dbName) => {
     const proc = new globalThis.EnrichmentProcessor(new GlobalTypeDataFetcher(), testConfig);
-    const records = loadJson('data/Works_UnauthedLogica/DataBases/db_Primary.json');
-    const out = await proc.enrichRecords(records, '#Works_UnauthedLogica', 'Primary');
+    const records = loadJson(`data/Works_UnauthedLogica/DataBases/db_${dbName}.json`);
+    const out = await proc.enrichRecords(records, '#Works_UnauthedLogica', dbName);
 
     const unresolved = [];
     const scan = (v, path) => {
