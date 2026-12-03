@@ -5,7 +5,7 @@
 - `Works_NumberTales` の `Images` に `commissioned_PNGPath`（依頼イラスト（他作家）、`AI_Optout: true`）を追加した。他作家へ依頼して納品された作品を、取り決めで掲載できるものだけ縮小版で載せる欄。CC BY-NC 4.0 の対象外。
 - グローバル `db_type.json` にレコードの `Images_Credits`（`#Object|#Null`、`$enrich: false` / `$display.auto: false`）を追加した。形は 画像フィールド名 → 元の値 → `{ Artist_JP, Artist_EN, URL }`。
 - `pages/characters.js` に `formatImageCredit()` を追加し、ギャラリーのキャプションへ作家名・作品 URL・「CC BY-NC 対象外」を添えるようにした。`pages/characters.html` の asset-version を 2026.12.03.1 に上げた。
-- `db_Primary.json` の 1・6・24・57・61 にクレジットの受け皿を入れた（画像本体と `commissioned_PNGPath` の値は作者が後から追加する）。`tests/data.commissioned-credits.test.js` が、`commissioned_PNGPath` の全値にクレジットがあることを確かめる。
+- `db_Primary.json` の 1・6・24・57 に `commissioned_PNGPath` の値とクレジットを入れ、縮小版 11 枚を `Images/DB_Primary/commissioned/` に置いた。61 はクレジットだけ入れてあり、画像本体と `commissioned_PNGPath` の値は配置待ち。`tests/data.commissioned-credits.test.js` が `commissioned_PNGPath` の全値にクレジットがあることを、`tests/pages.characters.image-credits.test.js` がキャプションの表示を確かめる。
 - 下流への波及: `pages/characters.js` の表示仕様（クレジットが無ければ従来どおり）と `db_type.json` の宣言追加。下流で取り込むと、`Images_Credits` を持つレコードでだけキャプションが変わる。
 
 ### NumberTales-HTML_CSS の Copilot 自動ロード版も同期の対象にする（2026-12-03）
