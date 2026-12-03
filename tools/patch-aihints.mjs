@@ -202,6 +202,7 @@ function parseArgs(argv) {
             case '--gen-vision-tasks': opts.genVisionTasks = true; break;
             case '--force-destructive': opts.forceDestructive = true; break;
             case '--resync-structural': opts.resyncStructural = true; break;
+            case '--force-resync': opts.resyncStructural = true; opts.forceResync = true; break;
             case '--apply-colorpalette': opts.applyColorPalette = true; break;
             case '--force-palette': opts.forcePalette = true; break;
             case '--apply-vision-results': opts.applyVisionResults = true; break;
@@ -336,6 +337,8 @@ Options:
                       corefolder を宣言しない作品（ShauErRiders / SinisterChangingGirls）は全配列が
                       構造ソース由来のため、人が書いた内容が無ければ丸ごと作り直す（resync-rebuilt）。
                       人が書いた内容があるレコードは従来どおり構造由来の配列だけを更新する
+  --force-resync        --resync-structural をハッシュ一致でも実行する（ビルダーの出力仕様を変えたときの一括追従用）
+                      出力が前回と変わらないレコードは書き換えない
   --apply-colorpalette  DB の ColorPalette（設定画のカラーチップ由来の構造化フィールド）から
                       common.palette_priority を機械導出する。画像の目視は不要
                       Role=Primary/Secondary/Accent → primary/secondary/accent へ対応付け
@@ -2420,7 +2423,7 @@ export function computeStructuralSourceHash(record) {
  *
  * @param {any} record
  * @param {Record<string, any>} varsDef
- * @returns {{ arrays: Record<string, string[]>, scalars: Record<string, any>, hasSource: boolean }}
+ * @returns {{ arrays: Record<string, string[]>, scalars: Record<string, any>, hasSource: boolean, corefolderMarkingClause: string|null }}
  */
 export function buildStructuralSnapshot(record, varsDef) {
     const built = buildAihintsFromAppearanceDetail(JSON.parse(JSON.stringify(record)), varsDef);
@@ -2451,7 +2454,7 @@ export function buildStructuralSnapshot(record, varsDef) {
         }
     }
 
-    return { arrays, scalars, hasSource: built.hasSource };
+    return { arrays, scalars, hasSource: built.hasSource, corefolderMarkingClause: built.corefolderMarkingClause ?? null };
 }
 
 /**
@@ -2594,7 +2597,14 @@ function resolvePathParent(root, path) {
  * @param {any} aihints  元の AIHints（変更しない）
  * @param {any} record
  * @param {Record<string, any>} varsDef
- * @param {{ today?: string }} [opts]  today: `_meta.lastStructuralResync` に記録する日付
+ * corefolder の NLD に、番号位置が未宣言だったときの `TODO: marking placement` が残っていて、
+ * 今は AppearanceDetail に番号（または「印字なし」）の宣言がある場合は、その句だけを差し替える。
+ * NLD の他の部分（人が手で直した文）には触れない。
+ *
+ * `force: true` は構造ソースのハッシュが前回と同じでも作り直す（ビルダーの出力仕様を変えたときの
+ * 一括追従用。`--force-resync`）。出力が前回と変わらないレコードは書き換えない。
+ *
+ * @param {{ today?: string, force?: boolean }} [opts]  today: `_meta.lastStructuralResync` に記録する日付
  * @returns {{ aihints: any, changed: boolean, warnings: string[], skipped: boolean }}
  */
 export function resyncStructuralAihints(aihints, record, varsDef, opts = {}) {
@@ -2603,7 +2613,7 @@ export function resyncStructuralAihints(aihints, record, varsDef, opts = {}) {
     const hash = computeStructuralSourceHash(record);
 
     const prevMeta = (a._meta && typeof a._meta === 'object') ? a._meta : null;
-    if (prevMeta?.structuralSourceHash === hash) {
+    if (!opts.force && prevMeta?.structuralSourceHash === hash) {
         return { aihints: a, changed: false, warnings, skipped: true }; // 構造ソースに変化なし
     }
 
@@ -2668,10 +2678,29 @@ export function resyncStructuralAihints(aihints, record, varsDef, opts = {}) {
         }
     }
 
+    // ── corefolder NLD の「番号位置 TODO」だけを宣言済みの句へ差し替える
+    const corefolder = a.forms?.corefolder;
+    const clause = snapshot.corefolderMarkingClause;
+    if (corefolder && typeof corefolder.natural_language_description === 'string'
+        && clause && !clause.includes('TODO:')) {
+        const todoRe = /with the number '[^']*' TODO: marking placement for #[^;.,\s]+/;
+        const nld = corefolder.natural_language_description;
+        if (todoRe.test(nld)) {
+            corefolder.natural_language_description = nld.replace(todoRe, clause);
+            changed = true;
+        }
+    }
+
     // ── 導出値（prompt_export / negative_prompt_export）をソース配列から作り直す。
     // ai_tags を差し替えたのに export が古いままだと、生成 AI へ渡る文字列が実データと食い違う。
     for (const form of Object.values(a.forms ?? {})) {
         if (regenerateFormExports(form)) changed = true;
+    }
+
+    // force で回したとき、出力も provenance も前回と同じなら書き換えない（日付だけの差分を作らない）
+    if (opts.force && !changed && prevMeta?.structuralSourceHash === hash
+        && stableStringify(prevMeta?.structuralEntries ?? {}) === stableStringify(newEntries)) {
+        return { aihints: a, changed: false, warnings, skipped: false };
     }
 
     // ── provenance を更新
@@ -3638,6 +3667,41 @@ function buildAttrPhraseEN(attrs, varsDef, warnings, num) {
 }
 
 /**
+ * NumberMark の Overview が「この形態には番号の印字が無い」と宣言しているかを判定する。
+ *
+ * AppearanceDetail に「無い」専用の型は無いため、作者が確認した「印字なし」は
+ * `DesignElement: "#Element_NumberMark"` の行に `#DesignAttr_Overview` の
+ * `value_EN: "no number marking on the body in this form"`（`no number marking` で始まる英文）を
+ * 置いて宣言する。行が無いことは「未確認」であり、「無い」とは扱わない。
+ *
+ * @param {string} phrase  buildAttrPhraseEN の出力
+ * @returns {boolean}
+ */
+export function isNoNumberMarkingPhrase(phrase) {
+    return typeof phrase === 'string' && /^no\s+number\s+(marking|identifier)\b/i.test(phrase.trim());
+}
+
+/**
+ * corefolder NLD の番号句を組み立てる。
+ *
+ * - 位置の宣言がある → `with the number 'N' marking (...)`
+ * - 「印字なし」だけが宣言されている → `with no number identifier printed on the body`
+ *   （`--rewrite-corefolder-nld` の kind='none' と同じ文言）
+ * - どちらも無い → `TODO: marking placement`（作者確認待ち。推測で埋めない）
+ *
+ * @param {number|string} num
+ * @param {string[]} markingPhrases
+ * @returns {string}
+ */
+export function buildCorefolderMarkingClause(num, markingPhrases) {
+    const numStr = String(num);
+    const placed = markingPhrases.filter((p) => !isNoNumberMarkingPhrase(p));
+    if (placed.length > 0) return `with the number '${numStr}' marking (${placed.join('; ')})`;
+    if (markingPhrases.length > 0) return 'with no number identifier printed on the body';
+    return `with the number '${numStr}' TODO: marking placement for #${numStr}`;
+}
+
+/**
  * corefolder.natural_language_description を AppearanceDetail 由来の情報から直接組み立てる。
  * `--rewrite-corefolder-nld` モードの `buildCorefolderNldFromTemplate`（自由文からの正規表現抽出）とは異なり、
  * body_description / marking フレーズを機械的に連結するだけの素直な合成。抽出できない部分は
@@ -3655,9 +3719,7 @@ function buildCorefolderNldFromAppearanceDetail(num, silhouetteNotes, markingPhr
     const bodyPart = bodyLines.length > 0
         ? bodyLines.join('; ')
         : `TODO: base color / body description for #${numStr}`;
-    const markingClause = markingPhrases.length > 0
-        ? `with the number '${numStr}' marking (${markingPhrases.join('; ')})`
-        : `with the number '${numStr}' TODO: marking placement for #${numStr}`;
+    const markingClause = buildCorefolderMarkingClause(num, markingPhrases);
     const accessoryPhrases = silhouetteNotes.attached_items || [];
     const accessoryPart = accessoryPhrases.length > 0 ? `; ${accessoryPhrases[0]}` : '';
     // tests/aihints.schema.test.js の「a spherical cushion-like body in ...」テンプレ検証と揃える
@@ -3676,7 +3738,7 @@ function buildCorefolderNldFromAppearanceDetail(num, silhouetteNotes, markingPhr
  * @param {any} record  パース済みレコード（AppearanceDetail と AIHints を含む）
  * @param {Record<string, any>} varsDef  loadMergedVarsDef() の返り値
  * @param {number|string} [label]  警告ログ用のレコード識別子（`Num` を持たない作品の索引値）
- * @returns {{ aihints: any, hasSource: boolean, formationsTouched: string[], warnings: string[] }}
+ * @returns {{ aihints: any, hasSource: boolean, formationsTouched: string[], warnings: string[], corefolderMarkingClause?: string|null }}
  */
 export function buildAihintsFromAppearanceDetail(record, varsDef, label = record.Num) {
     const num = record.Num;
@@ -3692,6 +3754,11 @@ export function buildAihintsFromAppearanceDetail(record, varsDef, label = record
     const tailGroups = Array.isArray(record.TailsUnit) ? record.TailsUnit : [];
     const tails = tailGroups.map(group => buildTailDescription(parseTailsUnit([group], varsDef)));
     const tailDesc = tails.length && tails.every(desc => !desc.startsWith('TODO:')) ? tails.join(', ') : null;
+    // 分岐の内訳（上下の房ごとの本数）。"branching fox 8 tails" だけでは画像生成 AI が
+    // 房の分け方を取り違えるため、Branches に本数と房数があるグループだけ内訳を添える。
+    const tailBundles = tailGroups
+        .map(group => buildTailBundleDescription(parseTailsUnit([group], varsDef)))
+        .filter(desc => typeof desc === 'string' && / total: /.test(desc));
     const statureDesc = heightBandOf(record.Height_cm);
     const ageBand = (typeof record.ConceptAge === 'number' && Number.isFinite(record.ConceptAge))
         ? ageBandOf(record.ConceptAge)
@@ -3839,6 +3906,7 @@ export function buildAihintsFromAppearanceDetail(record, varsDef, label = record
     const silhouetteFeatures = [];
     const sfSeen = new Set();
     if (tailDesc) pushUnique(silhouetteFeatures, sfSeen, tailDesc);
+    for (const bundle of tailBundles) pushUnique(silhouetteFeatures, sfSeen, bundle);
     if (statureDesc) pushUnique(silhouetteFeatures, sfSeen, statureDesc);
     const expressionTendency = [];
     const exSeen = new Set();
@@ -3894,6 +3962,9 @@ export function buildAihintsFromAppearanceDetail(record, varsDef, label = record
     };
 
     // ── corefolder NLD を AppearanceDetail 由来の情報から直接組み立て ──
+    const corefolderMarkingClause = newForms.corefolder
+        ? buildCorefolderMarkingClause(num, markingPhrasesByForm.get('corefolder') ?? [])
+        : null;
     if (newForms.corefolder) {
         const nld = buildCorefolderNldFromAppearanceDetail(
             num, newForms.corefolder.silhouette_notes, markingPhrasesByForm.get('corefolder') ?? [],
@@ -3906,6 +3977,7 @@ export function buildAihintsFromAppearanceDetail(record, varsDef, label = record
         hasSource: true,
         formationsTouched,
         warnings,
+        corefolderMarkingClause,
     };
 }
 
@@ -4254,7 +4326,7 @@ export function patchFileText(text, opts) {
             }
 
             const { aihints: newAihints, changed, warnings, skipped } =
-                resyncStructuralAihints(record.AIHints, record, varsDef);
+                resyncStructuralAihints(record.AIHints, record, varsDef, { force: !!opts.forceResync });
             for (const w of warnings) console.warn(`[resync-structural] #${num} ${w}`);
             if (skipped) {
                 results.push({ num, status: 'resync-unchanged' });

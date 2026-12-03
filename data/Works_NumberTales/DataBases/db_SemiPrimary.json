@@ -2088,10 +2088,9 @@
         "identity_tags": [
           "Fox (hanging in a shape overlapping the cap)",
           "salmon-red eyes with special pupils",
-          "salmon-red brim with a pale yellow cap",
           "long pale-colored twin-tail hairstyle",
-          "pale-colored collar",
-          "pendant featuring three '2's and a heart motif"
+          "salmon-red brim with a pale yellow cap",
+          "pale-colored collar"
         ],
         "silhouette_features": [
           "short stature (about 147cm)",
@@ -2225,10 +2224,9 @@
           "common.identity_tags": [
             "Fox (hanging in a shape overlapping the cap)",
             "salmon-red eyes with special pupils",
-            "salmon-red brim with a pale yellow cap",
             "long pale-colored twin-tail hairstyle",
-            "pale-colored collar",
-            "pendant featuring three '2's and a heart motif"
+            "salmon-red brim with a pale yellow cap",
+            "pale-colored collar"
           ],
           "common.silhouette_features": [
             "short stature (about 147cm)",
@@ -2286,7 +2284,7 @@
             "bound by rope"
           ]
         },
-        "lastStructuralResync": "2026-11-19"
+        "lastStructuralResync": "2026-12-03"
       }
     }
   },
@@ -2656,10 +2654,9 @@
         "identity_tags": [
           "Fox (hanging in a shape overlapping the cap)",
           "yellow eyes with special pupils",
-          "yellow brim with a pale yellow cap",
           "long pale-colored twin-tail hairstyle",
-          "pale-colored collar",
-          "pendant featuring three '2's and a heart motif"
+          "yellow brim with a pale yellow cap",
+          "pale-colored collar"
         ],
         "silhouette_features": [
           "short stature (about 146cm)",
@@ -2793,10 +2790,9 @@
           "common.identity_tags": [
             "Fox (hanging in a shape overlapping the cap)",
             "yellow eyes with special pupils",
-            "yellow brim with a pale yellow cap",
             "long pale-colored twin-tail hairstyle",
-            "pale-colored collar",
-            "pendant featuring three '2's and a heart motif"
+            "yellow brim with a pale yellow cap",
+            "pale-colored collar"
           ],
           "common.silhouette_features": [
             "short stature (about 146cm)",
@@ -2854,7 +2850,7 @@
             "bound by rope"
           ]
         },
-        "lastStructuralResync": "2026-09-06"
+        "lastStructuralResync": "2026-12-03"
       }
     }
   },
@@ -4515,7 +4511,7 @@
             "light blue leggings",
             "ochre boots"
           ],
-          "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox; dark cyan eyes with dark yellow special pupils; light blue cheek pattern accent; cyan blue short hair, with the number '444' TODO: marking placement for #444; halo consisting of three squares/diamonds.",
+          "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox; dark cyan eyes with dark yellow special pupils; light blue cheek pattern accent; cyan blue short hair, with the number '444' marking (around the fastening area on the left hem of the cape, dark yellow, Arabic numeral '444'); halo consisting of three squares/diamonds.",
           "prompt_export": "corefolder form, fox 4 tails, slightly tall stature (about 163cm), Fox, dark cyan eyes with dark yellow special pupils, stands majestically (normal state), occasionally becomes overly defensive to protect pride (when something unexpected happens), light blue cheek pattern accent, halo consisting of three squares/diamonds, cyan blue short hair, around the fastening area on the left hem of the cape, dark yellow, Arabic numeral '444', slightly classical ochre cape, fastener with the same motif as the halo, long back hem like a cape",
           "negative_prompt_export": "slightly classical ochre basewear, fastener with the same motif as the halo, long back hem like a cape, thin and light dark cyan outerwear, light blue leggings, ochre boots",
           "reference_images": {
@@ -4595,7 +4591,7 @@
             "ochre boots"
           ]
         },
-        "lastStructuralResync": "2026-11-19"
+        "lastStructuralResync": "2026-12-03"
       }
     }
   },
@@ -7410,14 +7406,9 @@
         "identity_tags": [
           "Fox (pink heart-shaped pattern on the tip)",
           "pale golden hair with a large ponytail at the back of the head (appears to be two-tone upon closer inspection), tied with a ribbon in three colors, each face having a different color",
-          "earrings in blue, purple, and magenta on the left ear",
-          "earrings in yellow, orange, and magenta on the right ear",
           "three scorpion-type segmented tails (freely movable like arms)",
           "vivid eyes with magenta pupils and cyan-blue irises",
-          "purple ribbon with two round brooches featuring a three-color motif",
-          "two round brooches featuring a three-color motif",
-          "halo featuring heart shapes, a three-color motif, and six bands",
-          "bright pink cape with a white collar"
+          "earrings in blue, purple, and magenta on the left ear"
         ],
         "silhouette_features": [
           "scorpion 3 tails",
@@ -7581,14 +7572,9 @@
           "common.identity_tags": [
             "Fox (pink heart-shaped pattern on the tip)",
             "pale golden hair with a large ponytail at the back of the head (appears to be two-tone upon closer inspection), tied with a ribbon in three colors, each face having a different color",
-            "earrings in blue, purple, and magenta on the left ear",
-            "earrings in yellow, orange, and magenta on the right ear",
             "three scorpion-type segmented tails (freely movable like arms)",
             "vivid eyes with magenta pupils and cyan-blue irises",
-            "purple ribbon with two round brooches featuring a three-color motif",
-            "two round brooches featuring a three-color motif",
-            "halo featuring heart shapes, a three-color motif, and six bands",
-            "bright pink cape with a white collar"
+            "earrings in blue, purple, and magenta on the left ear"
           ],
           "common.silhouette_features": [
             "scorpion 3 tails",
@@ -7663,7 +7649,7 @@
             "bound by rope"
           ]
         },
-        "lastStructuralResync": "2026-11-19"
+        "lastStructuralResync": "2026-12-03"
       }
     }
   },
@@ -8016,12 +8002,12 @@
         ],
         "silhouette_features": [
           "branching fox 6 tails",
+          "exactly 6 tails total: Upper: 4 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
           "short stature (about 146cm)",
           "Fox",
           "white collar with a number, and a blue ribbon passing through it, fastened with a red, large, round badge with text",
           "long magenta hair in a ponytail at the back of the head",
-          "violet eyes with unique pupils",
-          "exactly 6 tails total: Upper: 4 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less"
+          "violet eyes with unique pupils"
         ],
         "immutable_traits": [
           "number '64-sxp' marking: on the left collar, near the edge of the fabric, small, dark, Arabic numeral '64'",
@@ -8151,6 +8137,7 @@
           ],
           "common.silhouette_features": [
             "branching fox 6 tails",
+            "exactly 6 tails total: Upper: 4 tails x1 clusters, Lower: 2 tails x2 clusters, no more no less",
             "short stature (about 146cm)",
             "Fox",
             "white collar with a number, and a blue ribbon passing through it, fastened with a red, large, round badge with text",
@@ -8209,7 +8196,7 @@
             "bound by rope"
           ]
         },
-        "lastStructuralResync": "2026-09-06"
+        "lastStructuralResync": "2026-12-03"
       }
     }
   },

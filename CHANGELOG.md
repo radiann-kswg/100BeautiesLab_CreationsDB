@@ -1,5 +1,13 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### AIHints の構造由来ビルダーに尻尾の分岐内訳と「番号の印字なし」を追加（2026-12-03、addon-ai-tag）
+
+- `tools/patch-aihints.mjs` の `buildAihintsFromAppearanceDetail()`（`--resync-structural` / `--apply-appearancedetail` の経路）が、`TailsUnit[].Branches` に本数と房数があるとき `common.silhouette_features` に `exactly N tails total: Upper: … , Lower: …, no more no less` を足すようにした。雛形経路（`--suggest` / `--upgrade-schema`）は以前から出していたが、再同期の経路だけ "branching fox 8 tails" で止まり、生成画像で房の分け方が崩れていた（GeneratorsAI / ShapeChangerAI の生成記録の振り返り）。
+- corefolder の `#Element_NumberMark` 行に `#DesignAttr_Overview` の `value_EN: "no number marking ..."` を置くと「この形態では番号の印字なし」と扱い、NLD に `with no number identifier printed on the body` を出す（`isNoNumberMarkingPhrase()` / `buildCorefolderMarkingClause()`）。行が無いのは未確認なので従来どおり `TODO: marking placement` を残す。`--resync-structural` は NLD のうちその TODO の句だけを宣言済みの句へ差し替える（NLD のほかの文には触れない）。
+- `--force-resync` を追加。構造ソースのハッシュが前回と同じでも再同期する（ビルダーの出力仕様を変えたときの一括追従用）。出力が前回と変わらないレコードは書き換えない。
+- NumberTales の Primary / SemiPrimary / SelfSecondary を `--force-resync --apply` で追従した（78 レコード）。尻尾の内訳の追加と 444 の NLD の TODO 解消のほか、2026-11-21 の `identity_tags` 5 件上限など、ハッシュが変わらず未反映だったビルダーの既存仕様もいくつかのレコードに反映された。
+- 下流への波及: `tools/patch-aihints.mjs` は下流で除外済みのツール（`tools/patch-*.mjs`）。新しいテスト `tests/patch-aihints.marking-tails.test.js` もツールと対で除外が必要。AIHints は addon-ai-tag 限定で develop・SW・`lib/` の変更なし。
+
 ### Cloudflare 同期の D1 投入に一時エラーのリトライを追加（2026-12-02）
 
 - `pkg/cloudflare/scripts/migrate-common.mjs` の `createD1Runner().d1Execute()` が、`wrangler d1 execute` の失敗時に最大 2 回（5 秒・10 秒待ち）同じ SQL を再実行するようにした。R2 アップロードで使っていた `sleepSync()` を共通モジュールへ移して共用する。
