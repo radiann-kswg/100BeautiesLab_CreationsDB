@@ -102,6 +102,17 @@ describe('formatImageCredit', () => {
 	});
 });
 
+describe('shared 層の built-in helper', () => {
+	it('整形本体は lib/wrapper-common.js のレジストリにあり、pages 側は委譲するだけ', () => {
+		const registry = globalThis.CharacterValueWrapperRegistry;
+		expect(typeof registry?.formatImageCredit).toBe('function');
+		for (const [raw, lang] of [['credited', 'jp'], ['credited', 'en'], ['jp-only', 'en'], ['uncredited', 'jp']]) {
+			expect(mod.__formatImageCreditForTest(record, FIELD, raw, lang))
+				.toBe(registry.formatImageCredit(record, FIELD, raw, lang));
+		}
+	});
+});
+
 describe('buildImageGallery のキャプション', () => {
 	const imageFields = [{ field: FIELD, type: '#PNGFileName[]', labelJP: '依頼イラスト', labelEN: 'Commissioned', category: 'commissioned', order: 0 }];
 

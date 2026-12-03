@@ -4552,31 +4552,20 @@ async function resolveImageValueToUrl(workId, dbName, field, val, layer = '') {
 }
 
 /**
- * レコードの `Images_Credits` から画像1枚分の作者クレジット文字列を組み立てる。
+ * 画像1枚分の作者クレジット文字列を shared 層の built-in helper から受け取る。
  *
- * @description 他作家に依頼した納品イラスト等、CC BY-NC 4.0 の対象外となる画像の作者表示に使う。
- * `Images_Credits` は `{ "<画像フィールド名>": { "<画像の生値>": { Artist_JP, Artist_EN, URL } } }` の形。
- * 生値は `Images.<field>` の要素と完全一致で引く（`Images_AIOptout` と同じ照合規則）。
- * 該当が無ければ空文字を返し、キャプションは従来どおりになる。
+ * @description `Images_Credits` の解釈・整形は `lib/wrapper-common.js` の
+ * `CharacterValueWrapperRegistry.formatImageCredit` に集約している。ここは呼び出すだけで、
+ * レジストリが無い環境では空文字（＝従来どおりのキャプション）を返す。
  * @param {Object} record - キャラクターレコード
- * @param {string} fieldName - 画像フィールド名（例: `commissioned_PNGPath`）
- * @param {*} rawValue - 画像フィールドの1要素（文字列以外はクレジット対象外）
+ * @param {string} fieldName - 画像フィールド名
+ * @param {*} rawValue - 画像フィールドの1要素
  * @param {string} lang - 'jp' | 'en'
- * @returns {string} 例: 「絵: みにきち（https://skeb.jp/@minikitty/works/12）」
+ * @returns {string} クレジット文字列（該当なしは空文字）
  */
 function formatImageCredit(record, fieldName, rawValue, lang) {
-	if (typeof rawValue !== 'string') return '';
-	const credits = record && typeof record.Images_Credits === 'object' ? record.Images_Credits : null;
-	const byField = credits && typeof credits[fieldName] === 'object' ? credits[fieldName] : null;
-	const entry = byField && typeof byField[rawValue] === 'object' ? byField[rawValue] : null;
-	if (!entry) return '';
-	const isEn = lang === 'en';
-	const artist = str(isEn ? (entry.Artist_EN || entry.Artist_JP) : (entry.Artist_JP || entry.Artist_EN)).trim();
-	if (!artist) return '';
-	const url = str(entry.URL).trim();
-	const label = isEn ? 'Art: ' : '絵: ';
-	const notice = isEn ? ' / not covered by CC BY-NC' : '／CC BY-NC 対象外';
-	return `${label}${artist}${url ? (isEn ? ` (${url})` : `（${url}）`) : ''}${notice}`;
+	const text = getCharacterValueWrapperRegistry()?.formatImageCredit?.(record, fieldName, rawValue, lang);
+	return typeof text === 'string' ? text : '';
 }
 
 /**

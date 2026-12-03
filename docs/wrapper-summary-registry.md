@@ -47,6 +47,10 @@
 - `baseAreaSummary` — `$Def_BaseArea`（`FromArea` 等の地域フィールド）を「地域（補足）」の 1 行へ整形（`lib/basic-renders/baseArea.js`）。2026-07-29 に `pages/characters.js` の `$Def_BaseArea` ハードコード分岐を置き換えたもの。旧分岐は補足を `about_JP` から読んでいたが、typedef 宣言どおり `BaseAreaAbout_JP` / `_EN` を読む（旧キーも後方互換で拾う）
 - `keyedDialogueSummary` — 「キー項目 ＋ 和英の台詞本文 ＋ 補足」を持つ配列要素を `キー：台詞（補足）` の 1 行へ整形（`lib/basic-renders/keyedDialogue.js`）。`ConversationPattern.TouchReactions`（`$Def_TouchReaction[]`）と `*specStats.MotifCommentaries`（`$Def_MotifCommentary[]`）が対象。どの子要素がキーかは `$display.role: "dialogueKey"` / `"dialogueKeyValue"` だけで決まり、field 名依存の分岐を持たない。キー項目を持たない要素（従来の `ConversationPattern.DialogueExamples`）は接頭辞なしで本文だけを返すため、既存フィールドの表示は変わらない
 
+wrapper として登録しない built-in helper:
+
+- `formatImageCredit(record, fieldName, rawValue, lang)` — レコードの `Images_Credits`（画像フィールド名 → 画像の元の値 → `{ Artist_JP, Artist_EN, URL }`）から画像 1 枚分の作者クレジットを「絵: 作者（URL）／CC BY-NC 対象外」（EN は `Art: Artist (URL) / not covered by CC BY-NC`）へ整形する。表示言語の作者名が無ければもう一方へフォールバックし、該当が無ければ空文字。`pages/characters.js` のギャラリーは戻り値をキャプションへ連結するだけ（`CharacterValueWrapperRegistry.formatImageCredit`）
+
 `factionSummary` / `baseAreaSummary` の整形本体は共通部品 `lib/basic-renders/def-object-common.js`（`globalThis.DefObjectRenderer`）にあります。「`$type` が `#DictIndex` / `#ListIndex` の子要素は辞書ラベルへ解決し、キー末尾が `_JP` / `_EN` の子要素は補足として併記する」という汎用ルールだけを持つ純関数群で、新しい `$Def_*` の wrapper を足すときはここへ委譲する薄い IIFE を 1 本増やせば済みます。補足の繋ぎ方は `style` オプションで切り替えます（単体表示は `paren` = `ラベル（補足）`、他の wrapper の括弧内へ入れ子にする場合は `inline` = `ラベル／補足`）。
 
 現時点の built-in section renderer:
