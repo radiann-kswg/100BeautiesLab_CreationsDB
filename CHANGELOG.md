@@ -1,5 +1,11 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### AIHints の参照画像で、AI オプトアウトのキャラが同席する絵を新しい相互参照の書き方でも外す（2026-12-03）
+
+- `tools/patch-aihints.mjs` `collectOptoutImageKeys()`: `Images.*` の `_DBCrossLinkPath` を `parseDbCrossLinkPath()`（`pkg/ai-image-policy.mjs`）で読むようにした。`_Work` だけで同じ作品の DB を指す書き方と、`_IsoPath` の配列の全要素を拾う。理由: `_DB` と文字列の `_IsoPath` だけを読んでいたため、PR #98 で入った新しい書き方の参照が集合から漏れ、AI オプトアウトの DB（例: `#DB_PrimaryHuman` の六花雙葉）と同席する `#DB_PrimaryMobs` の漫画コマ（`cmc_UAL_01-001` / `-002` / `-004`）が、許可された側のキャラの AIHints の参照画像に残り得た（PR #102 の Codex レビュー指摘）。
+- 下流への波及: なし（`tools/patch-*.mjs` は下流で除外済み）。
+- テスト: `tests/patch-aihints.optout-images.test.js`（`_Work` だけの DB 指定と `_IsoPath` の配列）。
+
 ### AI 生成物の指定と `_DBCrossLinkPath` の許諾確認を PR #98 のレビュー指摘に合わせて直す（2026-12-03）
 
 - `tools/patch-appearance-detail.mjs`: `_DBCrossLinkPath` の根拠で、参照先として指定した DB（`_Work` を DB 名として読んだ場合を含む）の上位拒否（`Works_Hidden` / `AI_Optout` / `DB_Hidden` / カテゴリ既定）も確認するようにした。理由: 拒否された DB を指定し、`_IsoPath` の親相対パス（`../../DB_Primary/...`）で許可 DB の画像へ戻ると、実体の DB だけを確認して根拠として受理していた（Copilot 指摘）。

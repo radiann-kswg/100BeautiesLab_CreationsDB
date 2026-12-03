@@ -47,6 +47,8 @@ function makeDataRoot() {
     write('db_UnprocessedSecondary.json', [{ Num: 1, Images: { corefolder_PNGPath: ['1/x'] } }]);
     write('db_Hidden.json', [{ Images: { arts_PNGPath: [
         { _DBCrossLinkPath: { _DB: 'SelfSecondary', _IsoPath: 'shared/hidden' } },
+        // `_Work` だけで同じ作品の DB を指し、`_IsoPath` を配列で書く参照
+        { _DBCrossLinkPath: { _Work: 'SelfSecondary', _Field: 'comics_PNGPath', _IsoPath: ['cmc/a', 'cmc/b'] } },
     ] } }]);
     return root;
 }
@@ -68,5 +70,10 @@ describe('collectOptoutImageKeys', () => {
 
     it('AI_Optout が false でも、非公開 DB が参照する共有画像を除外する', () => {
         expect(keys.has(imageRefKey('NT', 'SelfSecondary', 'arts', 'shared/hidden'))).toBe(true);
+    });
+
+    it('`_Work` だけの DB 指定と `_IsoPath` の配列も、参照先の全画像を除外する', () => {
+        expect(keys.has(imageRefKey('NT', 'SelfSecondary', 'comics', 'cmc/a'))).toBe(true);
+        expect(keys.has(imageRefKey('NT', 'SelfSecondary', 'comics', 'cmc/b'))).toBe(true);
     });
 });

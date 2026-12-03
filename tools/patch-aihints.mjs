@@ -44,6 +44,7 @@ import { resolveIdxKey } from '../pkg/cloudflare/scripts/migrate-common.mjs';
 import {
     collectEnrichLinkFields, collectDeclaredTopLevelKeys, enrichRecordFromLinks,
 } from './build-roleplay-prompts.mjs';
+import { parseDbCrossLinkPath } from '../pkg/ai-image-policy.mjs';
 
 // ────────────────────────────────────────────────────────────────────────────
 // 定数 / パス解決
@@ -499,11 +500,15 @@ export function collectOptoutImageKeys(dataRoot = path.join(REPO_ROOT, 'data')) 
                 if (!dbDenied && findSecondaryDef(rec, secDefs)?.AI_Optout !== true) continue;
                 for (const [field, value] of Object.entries(rec?.Images ?? {})) {
                     for (const v of [].concat(value)) {
-                        const x = v?._DBCrossLinkPath;
-                        const [w, d, f, rel] = x
-                            ? [x._Work?.replace(/^Works_/, '') || work, x._DB, x._Field || field, x._IsoPath]
-                            : [work, db, field, v];
-                        if (typeof rel === 'string' && rel && d) keys.add(imageRefKey(w, d, folderOf(f), rel));
+                        if (v?._DBCrossLinkPath) {
+                            // `_IsoPath` の配列と、`_Work` だけで同じ作品の DB を指す書き方も読む（parseDbCrossLinkPath）
+                            const x = parseDbCrossLinkPath(v._DBCrossLinkPath);
+                            if (!x) continue;
+                            const w = x.work?.replace(/^#?Works_/, '') || work;
+                            for (const rel of x.isoPaths) keys.add(imageRefKey(w, x.db, folderOf(x.field || field), rel));
+                        } else if (typeof v === 'string' && v) {
+                            keys.add(imageRefKey(work, db, folderOf(field), v));
+                        }
                     }
                 }
             }
