@@ -3194,9 +3194,7 @@
       },
       {
         "Formation": "humanoid",
-        "BodyPart": [
-          "#BodyPart_Waist"
-        ],
+        "BodyPart": ["#BodyPart_Waist"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -3340,9 +3338,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Neck"
-        ],
+        "BodyPart": ["#BodyPart_Neck"],
         "Laterality": null,
         "DesignElement": "#Element_CostumeItem",
         "Attrs": [
@@ -3358,9 +3354,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Neck"
-        ],
+        "BodyPart": ["#BodyPart_Neck"],
         "Laterality": null,
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3376,9 +3370,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Back"
-        ],
+        "BodyPart": ["#BodyPart_Back"],
         "Laterality": null,
         "DesignElement": "#Element_Halo",
         "Attrs": [
@@ -3725,14 +3717,15 @@
             "gray bow tied at the front of her neck",
             "one round blue brooch with a three-color motif at the center of her gray neck bow",
             "a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above",
-            "pale gray collar"
+            "pale gray collar",
+            "no number marking on the body in this form"
           ],
           "negative_visuals": [
             "blue gothic lolita outfit combining Roman style and Japanese Showa-retro style",
             "blue and pale gray thick-soled shoes adorned with gray ribbons"
           ],
           "natural_language_description": null,
-          "prompt_export": "corefolder form, scorpion 3 tails, petite stature (about 113cm), child, Fox (pale yellow with pale gray tips), three-tone blonde hair, two sidelocks and one back lock (three in total), each braided in three colors, three scorpion-type segmented tails gathered as if braided together, sky-blue eyes with unique pupils in one pale gray and two shades of yellow, A pure and innocent girl, easygoing yet with a somewhat proactive side, roundly shaved pale yellow eyebrows, large gray ribbon tying up her three-colored long hair, gray bow tied at the front of her neck, one round blue brooch with a three-color motif at the center of her gray neck bow, a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above, pale gray collar",
+          "prompt_export": "corefolder form, scorpion 3 tails, petite stature (about 113cm), child, Fox (pale yellow with pale gray tips), three-tone blonde hair, two sidelocks and one back lock (three in total), each braided in three colors, three scorpion-type segmented tails gathered as if braided together, sky-blue eyes with unique pupils in one pale gray and two shades of yellow, A pure and innocent girl, easygoing yet with a somewhat proactive side, roundly shaved pale yellow eyebrows, large gray ribbon tying up her three-colored long hair, gray bow tied at the front of her neck, one round blue brooch with a three-color motif at the center of her gray neck bow, a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above, pale gray collar, no number marking on the body in this form",
           "negative_prompt_export": "blue gothic lolita outfit combining Roman style and Japanese Showa-retro style, blue and pale gray thick-soled shoes adorned with gray ribbons",
           "reference_images": {
             "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_SemiPrimary/concept/cnsp_imgNTS-333.png",
@@ -3742,7 +3735,7 @@
       },
       "alt_modes": null,
       "_meta": {
-        "structuralSourceHash": "sha256:082841146309131faf68a38fb7f17371e8ec61fe5bae2b06674a90efcb92bf59",
+        "structuralSourceHash": "sha256:88bf5f99f930dea4962cc0d16e9984d81d0836e569f3e1f3f1f5f1a48a6e4625",
         "structuralEntries": {
           "common.identity_tags": [
             "Fox (pale yellow with pale gray tips)",
@@ -3762,6 +3755,42 @@
           ],
           "common.expression_tendency": [
             "A pure and innocent girl, easygoing yet with a somewhat proactive side"
+          ],
+          "forms.corefolder.form_tags": ["corefolder form"],
+          "forms.corefolder.ai_tags": [
+            "corefolder form",
+            "scorpion 3 tails",
+            "petite stature (about 113cm)",
+            "child",
+            "Fox (pale yellow with pale gray tips)",
+            "three-tone blonde hair, two sidelocks and one back lock (three in total), each braided in three colors",
+            "three scorpion-type segmented tails gathered as if braided together",
+            "sky-blue eyes with unique pupils in one pale gray and two shades of yellow",
+            "A pure and innocent girl, easygoing yet with a somewhat proactive side",
+            "roundly shaved pale yellow eyebrows",
+            "large gray ribbon tying up her three-colored long hair",
+            "gray bow tied at the front of her neck",
+            "one round blue brooch with a three-color motif at the center of her gray neck bow",
+            "a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above",
+            "pale gray collar",
+            "no number marking on the body in this form"
+          ],
+          "forms.corefolder.immutable_constraints": [
+            "do not render arms or hands",
+            "do not render legs or feet",
+            "do not dress in humanoid casual / fashion outfit"
+          ],
+          "forms.corefolder.negative_keywords": [
+            "feet",
+            "legs",
+            "shoes",
+            "high heels",
+            "arms",
+            "hands",
+            "hoodie",
+            "blazer",
+            "fashion outfit",
+            "bound by rope"
           ],
           "forms.humanoid.form_tags": ["humanoid form"],
           "forms.humanoid.ai_tags": [
@@ -3784,41 +3813,6 @@
             "blue gothic lolita outfit combining Roman style and Japanese Showa-retro style",
             "petite and cute build",
             "blue and pale gray thick-soled shoes adorned with gray ribbons"
-          ],
-          "forms.corefolder.form_tags": ["corefolder form"],
-          "forms.corefolder.ai_tags": [
-            "corefolder form",
-            "scorpion 3 tails",
-            "petite stature (about 113cm)",
-            "child",
-            "Fox (pale yellow with pale gray tips)",
-            "three-tone blonde hair, two sidelocks and one back lock (three in total), each braided in three colors",
-            "three scorpion-type segmented tails gathered as if braided together",
-            "sky-blue eyes with unique pupils in one pale gray and two shades of yellow",
-            "A pure and innocent girl, easygoing yet with a somewhat proactive side",
-            "roundly shaved pale yellow eyebrows",
-            "large gray ribbon tying up her three-colored long hair",
-            "gray bow tied at the front of her neck",
-            "one round blue brooch with a three-color motif at the center of her gray neck bow",
-            "a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above",
-            "pale gray collar"
-          ],
-          "forms.corefolder.immutable_constraints": [
-            "do not render arms or hands",
-            "do not render legs or feet",
-            "do not dress in humanoid casual / fashion outfit"
-          ],
-          "forms.corefolder.negative_keywords": [
-            "feet",
-            "legs",
-            "shoes",
-            "high heels",
-            "arms",
-            "hands",
-            "hoodie",
-            "blazer",
-            "fashion outfit",
-            "bound by rope"
           ]
         },
         "lastStructuralResync": "2026-12-03"

@@ -1506,18 +1506,16 @@
     "AIHints": {
       "common": {
         "identity_tags": [
-          "short hair with outward-flicking ends, reddish pink, long bangs over the left side of the face",
+          "short hair with outward-flicking ends, reddish pink",
+          "long bangs over the left side of the face",
           "orange",
           "reddish purple",
-          "long cape, dark reddish purple, horizontal clasp at the neck",
-          "short-sleeved top, black; buttons: pink; sleeve cuffs: pale orange, two rows of chest buttons and crossed cord-like decorations at the center",
-          "short bottoms, orange",
-          "legwear and lace-up boots, legwear: dark reddish purple; boots: black; boot panels and sole edging: pink",
-          "wearable cushion, large sphere with vertical seams on the surface, black, covering the body below the neck"
+          "long cape, dark reddish purple, horizontal clasp at the neck"
         ],
         "silhouette_features": [
           "short stature (about 145cm)",
-          "short hair with outward-flicking ends, reddish pink, long bangs over the left side of the face",
+          "short hair with outward-flicking ends, reddish pink",
+          "long bangs over the left side of the face",
           "orange",
           "reddish purple"
         ],
@@ -1548,7 +1546,8 @@
           ],
           "silhouette_notes": {
             "body_description": [
-              "short hair with outward-flicking ends, reddish pink, long bangs over the left side of the face",
+              "short hair with outward-flicking ends, reddish pink",
+              "long bangs over the left side of the face",
               "orange",
               "reddish purple"
             ],
@@ -1559,7 +1558,8 @@
           "ai_tags": [
             "beforeChange form",
             "short stature (about 145cm)",
-            "short hair with outward-flicking ends, reddish pink, long bangs over the left side of the face",
+            "short hair with outward-flicking ends, reddish pink",
+            "long bangs over the left side of the face",
             "orange",
             "reddish purple",
             "long cape, dark reddish purple, horizontal clasp at the neck",
@@ -1577,21 +1577,19 @@
       },
       "alt_modes": null,
       "_meta": {
-        "structuralSourceHash": "sha256:7bfa42956c25c4b619109d04f87c216b55d64832b5cffa842176fe2f8f7c1f34",
+        "structuralSourceHash": "sha256:9fdfe7d1b19284e32c02ef1bb0afc381183ffe48c7e6a818a64555285a15bb74",
         "structuralEntries": {
           "common.identity_tags": [
-            "short hair with outward-flicking ends, reddish pink, long bangs over the left side of the face",
+            "short hair with outward-flicking ends, reddish pink",
+            "long bangs over the left side of the face",
             "orange",
             "reddish purple",
-            "long cape, dark reddish purple, horizontal clasp at the neck",
-            "short-sleeved top, black; buttons: pink; sleeve cuffs: pale orange, two rows of chest buttons and crossed cord-like decorations at the center",
-            "short bottoms, orange",
-            "legwear and lace-up boots, legwear: dark reddish purple; boots: black; boot panels and sole edging: pink",
-            "wearable cushion, large sphere with vertical seams on the surface, black, covering the body below the neck"
+            "long cape, dark reddish purple, horizontal clasp at the neck"
           ],
           "common.silhouette_features": [
             "short stature (about 145cm)",
-            "short hair with outward-flicking ends, reddish pink, long bangs over the left side of the face",
+            "short hair with outward-flicking ends, reddish pink",
+            "long bangs over the left side of the face",
             "orange",
             "reddish purple"
           ],
@@ -1599,7 +1597,8 @@
           "forms.beforeChange.ai_tags": [
             "beforeChange form",
             "short stature (about 145cm)",
-            "short hair with outward-flicking ends, reddish pink, long bangs over the left side of the face",
+            "short hair with outward-flicking ends, reddish pink",
+            "long bangs over the left side of the face",
             "orange",
             "reddish purple",
             "long cape, dark reddish purple, horizontal clasp at the neck",
@@ -1609,7 +1608,7 @@
             "wearable cushion, large sphere with vertical seams on the surface, black, covering the body below the neck"
           ]
         },
-        "lastStructuralResync": "2026-11-20"
+        "lastStructuralResync": "2026-12-03"
       }
     }
   },

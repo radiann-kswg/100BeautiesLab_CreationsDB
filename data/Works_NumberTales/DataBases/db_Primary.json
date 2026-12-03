@@ -10898,11 +10898,11 @@
     "AIHints": {
       "common": {
         "identity_tags": [
-          "short blue indigo hair, square hairpin shaped like 17 on the left side of the bangs",
           "Fox",
           "calm composed look",
           "androgynous",
-          "bluish gray eyes"
+          "bluish gray eyes",
+          "short blue indigo hair"
         ],
         "silhouette_features": [
           "branching fox 7 tails",
@@ -10965,7 +10965,8 @@
             "average stature (about 151cm)",
             "young adult",
             "the shape of the hairpin on the left side of the bangs, white, Arabic numeral '17' (square motif design)",
-            "short blue indigo hair, square hairpin shaped like 17 on the left side of the bangs",
+            "short blue indigo hair",
+            "square hairpin shaped like 17 on the left side of the bangs",
             "Fox",
             "calm composed look",
             "androgynous",
@@ -11020,7 +11021,8 @@
             "average stature (about 151cm)",
             "young adult",
             "the shape of the hairpin on the left side of the bangs, white, Arabic numeral '17' (square motif design)",
-            "short blue indigo hair, square hairpin shaped like 17 on the left side of the bangs",
+            "short blue indigo hair",
+            "square hairpin shaped like 17 on the left side of the bangs",
             "Fox",
             "calm composed look",
             "androgynous",
@@ -11043,14 +11045,14 @@
       "alt_modes": null,
       "concept_contains_forms": ["corefolder", "humanoid"],
       "_meta": {
-        "structuralSourceHash": "sha256:53346dd5883def57817efdede39d1ba225c2ce86242f79dd5a74f8cb187196fe",
+        "structuralSourceHash": "sha256:ec51088ed777c172db2435cbea20bddfe39ef831ccc153d0273b6e68c45ae387",
         "structuralEntries": {
           "common.identity_tags": [
-            "short blue indigo hair, square hairpin shaped like 17 on the left side of the bangs",
             "Fox",
             "calm composed look",
             "androgynous",
-            "bluish gray eyes"
+            "bluish gray eyes",
+            "short blue indigo hair"
           ],
           "common.silhouette_features": [
             "branching fox 7 tails",
@@ -11071,7 +11073,8 @@
             "average stature (about 151cm)",
             "young adult",
             "the shape of the hairpin on the left side of the bangs, white, Arabic numeral '17' (square motif design)",
-            "short blue indigo hair, square hairpin shaped like 17 on the left side of the bangs",
+            "short blue indigo hair",
+            "square hairpin shaped like 17 on the left side of the bangs",
             "Fox",
             "calm composed look",
             "androgynous",
@@ -11088,7 +11091,8 @@
             "average stature (about 151cm)",
             "young adult",
             "the shape of the hairpin on the left side of the bangs, white, Arabic numeral '17' (square motif design)",
-            "short blue indigo hair, square hairpin shaped like 17 on the left side of the bangs",
+            "short blue indigo hair",
+            "square hairpin shaped like 17 on the left side of the bangs",
             "Fox",
             "calm composed look",
             "androgynous",
@@ -19043,14 +19047,15 @@
             "blue-lavender intake long hair",
             "anxious expression",
             "purple bow ribbon at neck",
-            "grayish eyes"
+            "grayish eyes",
+            "no number marking on the body in this form"
           ],
           "negative_visuals": [
             "lavender cape",
             "light brown long skirt with white hem"
           ],
-          "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox; blue-lavender intake long hair, with the number '29' TODO: marking placement for #29.",
-          "prompt_export": "corefolder form, branching fox 9 tails, average stature (about 150cm), teenager, Fox, blue-lavender intake long hair, anxious expression, purple bow ribbon at neck, grayish eyes",
+          "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox; blue-lavender intake long hair, with no number identifier printed on the body.",
+          "prompt_export": "corefolder form, branching fox 9 tails, average stature (about 150cm), teenager, Fox, blue-lavender intake long hair, anxious expression, purple bow ribbon at neck, grayish eyes, no number marking on the body in this form",
           "negative_prompt_export": "lavender cape, light brown long skirt with white hem",
           "reference_images": {
             "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-29.png",
@@ -19067,7 +19072,7 @@
       "alt_modes": null,
       "concept_contains_forms": ["corefolder", "humanoid"],
       "_meta": {
-        "structuralSourceHash": "sha256:5494bc254dafb82f7b1ed654faf2b1505c92b36b085f17cd1a8a2ab9ea39642c",
+        "structuralSourceHash": "sha256:8ec4c800f8d348cf4cbf75def872ef25b5658ca8f4886ac4c022184e6d86c0d1",
         "structuralEntries": {
           "common.identity_tags": [
             "Fox",
@@ -19084,21 +19089,6 @@
             "grayish eyes"
           ],
           "common.expression_tendency": ["anxious expression"],
-          "forms.humanoid.form_tags": ["humanoid form"],
-          "forms.humanoid.ai_tags": [
-            "humanoid form",
-            "branching fox 9 tails",
-            "average stature (about 150cm)",
-            "teenager",
-            "Fox",
-            "blue-lavender intake long hair",
-            "anxious expression",
-            "purple bow ribbon at neck",
-            "grayish eyes",
-            "lavender cape",
-            "light brown long skirt with white hem",
-            "medium-large bust"
-          ],
           "forms.corefolder.form_tags": ["corefolder form"],
           "forms.corefolder.ai_tags": [
             "corefolder form",
@@ -19109,7 +19099,8 @@
             "blue-lavender intake long hair",
             "anxious expression",
             "purple bow ribbon at neck",
-            "grayish eyes"
+            "grayish eyes",
+            "no number marking on the body in this form"
           ],
           "forms.corefolder.immutable_constraints": [
             "do not render arms or hands",
@@ -19127,6 +19118,21 @@
             "blazer",
             "fashion outfit",
             "bound by rope"
+          ],
+          "forms.humanoid.form_tags": ["humanoid form"],
+          "forms.humanoid.ai_tags": [
+            "humanoid form",
+            "branching fox 9 tails",
+            "average stature (about 150cm)",
+            "teenager",
+            "Fox",
+            "blue-lavender intake long hair",
+            "anxious expression",
+            "purple bow ribbon at neck",
+            "grayish eyes",
+            "lavender cape",
+            "light brown long skirt with white hem",
+            "medium-large bust"
           ]
         },
         "lastStructuralResync": "2026-12-03"
@@ -36814,14 +36820,15 @@
             "teenager",
             "Fox",
             "long brown hair",
-            "light blue eyes"
+            "light blue eyes",
+            "no number marking on the body in this form"
           ],
           "negative_visuals": [
             "light blue long casual dress (often disheveled)",
             "blue shoes"
           ],
-          "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox; long brown hair; light blue eyes, with the number '58' TODO: marking placement for #58.",
-          "prompt_export": "corefolder form, branching fox 8 tails, short stature (about 149cm), teenager, Fox, long brown hair, light blue eyes",
+          "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox; long brown hair; light blue eyes, with no number identifier printed on the body.",
+          "prompt_export": "corefolder form, branching fox 8 tails, short stature (about 149cm), teenager, Fox, long brown hair, light blue eyes, no number marking on the body in this form",
           "negative_prompt_export": "light blue long casual dress (often disheveled), blue shoes",
           "reference_images": {
             "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-58.png",
@@ -36832,7 +36839,7 @@
       "alt_modes": null,
       "concept_contains_forms": ["corefolder", "humanoid"],
       "_meta": {
-        "structuralSourceHash": "sha256:a1c25d33e9345560a78be8657072151dd20daa75a81db1e8e326a9154ea944b8",
+        "structuralSourceHash": "sha256:9b40cfac6b7619b53bdae97fb5c55a94dc2cdb23a05d2a87000eb78027fc19c2",
         "structuralEntries": {
           "common.identity_tags": ["Fox", "long brown hair", "light blue eyes"],
           "common.silhouette_features": [
@@ -36843,19 +36850,6 @@
             "long brown hair",
             "light blue eyes"
           ],
-          "forms.humanoid.form_tags": ["humanoid form"],
-          "forms.humanoid.ai_tags": [
-            "humanoid form",
-            "branching fox 8 tails",
-            "short stature (about 149cm)",
-            "teenager",
-            "Fox",
-            "long brown hair",
-            "light blue eyes",
-            "On the light-blue part of the left shoulder of the casual dress (hidden in the disheveled part, normally not visible), teal, Arabic numeral '58'",
-            "light blue long casual dress (often disheveled)",
-            "blue shoes"
-          ],
           "forms.corefolder.form_tags": ["corefolder form"],
           "forms.corefolder.ai_tags": [
             "corefolder form",
@@ -36864,7 +36858,8 @@
             "teenager",
             "Fox",
             "long brown hair",
-            "light blue eyes"
+            "light blue eyes",
+            "no number marking on the body in this form"
           ],
           "forms.corefolder.immutable_constraints": [
             "do not render arms or hands",
@@ -36882,6 +36877,19 @@
             "blazer",
             "fashion outfit",
             "bound by rope"
+          ],
+          "forms.humanoid.form_tags": ["humanoid form"],
+          "forms.humanoid.ai_tags": [
+            "humanoid form",
+            "branching fox 8 tails",
+            "short stature (about 149cm)",
+            "teenager",
+            "Fox",
+            "long brown hair",
+            "light blue eyes",
+            "On the light-blue part of the left shoulder of the casual dress (hidden in the disheveled part, normally not visible), teal, Arabic numeral '58'",
+            "light blue long casual dress (often disheveled)",
+            "blue shoes"
           ]
         },
         "lastStructuralResync": "2026-12-03"
@@ -52452,14 +52460,15 @@
             "Fox",
             "brown ponytail",
             "cyan eyes",
-            "cyan teardrop pendant necklace"
+            "cyan teardrop pendant necklace",
+            "no number marking on the body in this form"
           ],
           "negative_visuals": [
             "cyan short pants",
             "white knee-high socks, brown ankle boots"
           ],
-          "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox; brown ponytail; cyan eyes, with the number '85' TODO: marking placement for #85.",
-          "prompt_export": "corefolder form, branching fox 8 tails, short stature (about 147cm), teenager, Fox, brown ponytail, cyan eyes, cyan teardrop pendant necklace",
+          "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox; brown ponytail; cyan eyes, with no number identifier printed on the body.",
+          "prompt_export": "corefolder form, branching fox 8 tails, short stature (about 147cm), teenager, Fox, brown ponytail, cyan eyes, cyan teardrop pendant necklace, no number marking on the body in this form",
           "negative_prompt_export": "cyan short pants, white knee-high socks, brown ankle boots",
           "reference_images": {
             "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-85.png",
@@ -52474,7 +52483,7 @@
       "alt_modes": null,
       "concept_contains_forms": ["corefolder", "humanoid"],
       "_meta": {
-        "structuralSourceHash": "sha256:f22dc9147705aa7828819306bb6cd169c4065e6e29f5210b6c90189384a1e36d",
+        "structuralSourceHash": "sha256:6b898c06232649217052e1587231e8b9b8aa384a2d6bafe1a6687de3d46fec68",
         "structuralEntries": {
           "common.identity_tags": [
             "Fox",
@@ -52490,21 +52499,6 @@
             "brown ponytail",
             "cyan eyes"
           ],
-          "forms.humanoid.form_tags": ["humanoid form"],
-          "forms.humanoid.ai_tags": [
-            "humanoid form",
-            "branching fox 8 tails",
-            "short stature (about 147cm)",
-            "teenager",
-            "Fox",
-            "brown ponytail",
-            "cyan eyes",
-            "cyan teardrop pendant necklace",
-            "On the left shoulder cyan-blue part, visible only when the off-shoulder is properly cut, dark color, Arabic numeral '85'",
-            "cyan short pants",
-            "white knee-high socks, brown ankle boots",
-            "cyan blue off-shoulder neckline"
-          ],
           "forms.corefolder.form_tags": ["corefolder form"],
           "forms.corefolder.ai_tags": [
             "corefolder form",
@@ -52514,7 +52508,8 @@
             "Fox",
             "brown ponytail",
             "cyan eyes",
-            "cyan teardrop pendant necklace"
+            "cyan teardrop pendant necklace",
+            "no number marking on the body in this form"
           ],
           "forms.corefolder.immutable_constraints": [
             "do not render arms or hands",
@@ -52532,6 +52527,21 @@
             "blazer",
             "fashion outfit",
             "bound by rope"
+          ],
+          "forms.humanoid.form_tags": ["humanoid form"],
+          "forms.humanoid.ai_tags": [
+            "humanoid form",
+            "branching fox 8 tails",
+            "short stature (about 147cm)",
+            "teenager",
+            "Fox",
+            "brown ponytail",
+            "cyan eyes",
+            "cyan teardrop pendant necklace",
+            "On the left shoulder cyan-blue part, visible only when the off-shoulder is properly cut, dark color, Arabic numeral '85'",
+            "cyan short pants",
+            "white knee-high socks, brown ankle boots",
+            "cyan blue off-shoulder neckline"
           ]
         },
         "lastStructuralResync": "2026-12-03"
@@ -55610,15 +55620,16 @@
             "Fox",
             "short pale-blue hair",
             "lavender-gray eyes",
-            "loose lavender necktie"
+            "loose lavender necktie",
+            "no number marking on the body in this form"
           ],
           "negative_visuals": [
             "pale blue open short-sleeve blouse",
             "beige shorts, white tights",
             "pale blue-gray ankle boots"
           ],
-          "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox; short pale-blue hair; lavender-gray eyes, with the number '92' TODO: marking placement for #92.",
-          "prompt_export": "corefolder form, branching fox 9 tails, short stature (about 142cm), early teenager, Fox, short pale-blue hair, lavender-gray eyes, loose lavender necktie",
+          "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox; short pale-blue hair; lavender-gray eyes, with no number identifier printed on the body.",
+          "prompt_export": "corefolder form, branching fox 9 tails, short stature (about 142cm), early teenager, Fox, short pale-blue hair, lavender-gray eyes, loose lavender necktie, no number marking on the body in this form",
           "negative_prompt_export": "pale blue open short-sleeve blouse, beige shorts, white tights, pale blue-gray ankle boots",
           "reference_images": {
             "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-92.png",
@@ -55629,7 +55640,7 @@
       "alt_modes": null,
       "concept_contains_forms": ["corefolder", "humanoid"],
       "_meta": {
-        "structuralSourceHash": "sha256:dc5877718a8f3762690d7ec5b55db68f9bec558117c65be4eafb1bf24e8ad6bc",
+        "structuralSourceHash": "sha256:34f6460c692616bfe1e30fb33e8218a377326234a2a9b63fb7af699f3fb93f4a",
         "structuralEntries": {
           "common.identity_tags": [
             "Fox",
@@ -55645,21 +55656,6 @@
             "short pale-blue hair",
             "lavender-gray eyes"
           ],
-          "forms.humanoid.form_tags": ["humanoid form"],
-          "forms.humanoid.ai_tags": [
-            "humanoid form",
-            "branching fox 9 tails",
-            "short stature (about 142cm)",
-            "early teenager",
-            "Fox",
-            "short pale-blue hair",
-            "lavender-gray eyes",
-            "loose lavender necktie",
-            "pale blue open short-sleeve blouse",
-            "cream-beige inner tank-top",
-            "beige shorts, white tights",
-            "pale blue-gray ankle boots"
-          ],
           "forms.corefolder.form_tags": ["corefolder form"],
           "forms.corefolder.ai_tags": [
             "corefolder form",
@@ -55669,7 +55665,8 @@
             "Fox",
             "short pale-blue hair",
             "lavender-gray eyes",
-            "loose lavender necktie"
+            "loose lavender necktie",
+            "no number marking on the body in this form"
           ],
           "forms.corefolder.immutable_constraints": [
             "do not render arms or hands",
@@ -55687,6 +55684,21 @@
             "blazer",
             "fashion outfit",
             "bound by rope"
+          ],
+          "forms.humanoid.form_tags": ["humanoid form"],
+          "forms.humanoid.ai_tags": [
+            "humanoid form",
+            "branching fox 9 tails",
+            "short stature (about 142cm)",
+            "early teenager",
+            "Fox",
+            "short pale-blue hair",
+            "lavender-gray eyes",
+            "loose lavender necktie",
+            "pale blue open short-sleeve blouse",
+            "cream-beige inner tank-top",
+            "beige shorts, white tights",
+            "pale blue-gray ankle boots"
           ]
         },
         "lastStructuralResync": "2026-12-03"
