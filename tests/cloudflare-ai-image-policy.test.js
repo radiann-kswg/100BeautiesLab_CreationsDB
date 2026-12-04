@@ -145,6 +145,83 @@ describe('AI API image policy', () => {
     json('data/Works_Beta/DataBases/db_Primary.json', [{ Num: 3, AI_Optout: false, Images: { arts_PNGPath: [{ _DBCrossLinkPath: { _Work: 'Alpha', _DB: 'Primary', _Field: 'arts_PNGPath', _IsoPath: 'shared' } }] } }]);
   });
 
+  it('_IsoPath 配列と _Work だけの DB 指定でも、拒否側の参照から共有画像を外す', () => {
+    const initial = [record, { Num: 2, isPrivate: true, AIHints: { reference_images: { main: hintOnly } } }];
+    const beta = [{ Num: 3, AI_Optout: false, Images: { arts_PNGPath: [{ _DBCrossLinkPath: { _Work: 'Alpha', _DB: 'Primary', _Field: 'arts_PNGPath', _IsoPath: 'shared' } }] } }];
+    try {
+      // 拒否 DB の参照が、配列の 2 要素目で許可済みの画像を指す
+      json('data/Works_Beta/DataBases/db_Primary.json', [{ Num: 3, Images: { arts_PNGPath: [{ _DBCrossLinkPath: { _Work: 'Alpha', _DB: 'Primary', _Field: 'concept_PNGName', _IsoPath: ['shared', 'ok'] } }] } }]);
+      expect(buildAIImagePolicy(root).paths).not.toContain(ok);
+      json('data/Works_Beta/DataBases/db_Primary.json', beta);
+      // 同じ作品の非公開レコードが `_Work` だけで DB を指す
+      json('data/Works_Alpha/DataBases/db_Primary.json', [...initial, { Num: 5, isPrivate: true, Images: { arts_PNGPath: [{ _DBCrossLinkPath: { _Work: 'Primary', _Field: 'concept_PNGName', _IsoPath: 'ok' } }] } }]);
+      expect(buildAIImagePolicy(root).paths).not.toContain(ok);
+    } finally {
+      json('data/Works_Beta/DataBases/db_Primary.json', beta);
+      json('data/Works_Alpha/DataBases/db_Primary.json', initial);
+    }
+    expect(buildAIImagePolicy(root).paths).toContain(ok);
+  });
+
+  it('複数パスの cross-link 参照は、全パスが許可されたときだけ API に通す', () => {
+    const initial = [record, { Num: 2, isPrivate: true, AIHints: { reference_images: { main: hintOnly } } }];
+    const single = { _DBCrossLinkPath: { _Work: 'Primary', _Field: 'concept_PNGName', _IsoPath: ['ok'] } };
+    const mixed = { _DBCrossLinkPath: { _Work: 'Primary', _Field: 'concept_PNGName', _IsoPath: ['ok', 'blocked-file'] } };
+    const references = new Map();
+    let built;
+    try {
+      json('data/Works_Alpha/DataBases/db_Primary.json', [...initial, { Num: 6, Images: { arts_PNGPath: [single, mixed] } }]);
+      built = buildAIImagePolicy(root, { permittedReferencePaths: references });
+    } finally {
+      json('data/Works_Alpha/DataBases/db_Primary.json', initial);
+    }
+    const keyOf = (raw) => JSON.stringify(['#Works_Alpha', 'Primary', 'arts_PNGPath', raw]);
+    expect(built.references).toContain(keyOf(single));
+    expect(built.references).not.toContain(keyOf(mixed));
+    expect(references.get(keyOf(single))).toBe(ok);
+  });
+
+  it('AI 生成物は権利の許可表とは別の表に載せ、reference_images からだけ外す', () => {
+    const initial = [record, { Num: 2, isPrivate: true, AIHints: { reference_images: { main: hintOnly } } }];
+    let built;
+    try {
+      json('data/Works_Alpha/DataBases/db_Primary.json', [{ ...record, Images_AIGeneration: { concept_PNGName: ['ok'] } }, initial[1]]);
+      built = buildAIImagePolicy(root);
+    } finally {
+      json('data/Works_Alpha/DataBases/db_Primary.json', initial);
+    }
+    expect(built.generatedPaths).toEqual([ok]);
+    // AI 生成物かどうかは権利の可否と別の軸。許可表からは外さない
+    expect(built.paths).toEqual([ok]);
+    const filtered = filterAIResponse(record, built, { workKey: '#Works_Alpha', dbName: 'Primary' });
+    expect(filtered.Images.concept_PNGName).toBe('ok');
+    expect(filtered.AIHints.common.reference_images).toEqual({ extra: [] });
+    // 印の無い元の表では従来どおり参照に残る
+    expect(policy.generatedPaths).toEqual([]);
+    expect(filterAIResponse(record, policy, { workKey: '#Works_Alpha', dbName: 'Primary' }).AIHints.common.reference_images.main).toBe(ok);
+  });
+
+  it('AI 生成物の印は、返す Images に残った値だけを残して渡す', () => {
+    const marked = { ...record, Images_AIGeneration: { concept_PNGName: ['ok'], arts_PNGPath: ['hint-only', 'shared', 'blocked-file'], cardDesign_PNGName: ['card'] } };
+    const filtered = filterAIResponse(marked, policy, { workKey: '#Works_Alpha', dbName: 'Primary' });
+    // 許可された画像の印は残り、除外された画像（共有画像・非公開レコードの参照・個別除外・フィールド除外）の印は値ごと消える
+    expect(filtered.Images.arts_PNGPath).toEqual([]);
+    expect(filtered.Images_AIGeneration).toEqual({ concept_PNGName: ['ok'] });
+    expect(filterAIResponse({ ...record, Images_AIGeneration: null }, policy, { workKey: '#Works_Alpha', dbName: 'Primary' }).Images_AIGeneration).toBeNull();
+    // 壊れた表では画像と一緒に印も残さない
+    expect(filterAIResponse(marked, null, { workKey: '#Works_Alpha', dbName: 'Primary' }).Images_AIGeneration).toEqual({});
+  });
+
+  it('AI 生成物の表が無い旧形式は受け付け、壊れた表は不明な表として画像を除く', () => {
+    const { generatedPaths: _omit, ...legacy } = policy;
+    expect(filterAIResponse(record, legacy, { workKey: '#Works_Alpha', dbName: 'Primary' }).Images.concept_PNGName).toBe('ok');
+    for (const broken of [{ ...policy, generatedPaths: ['../x.png'] }, { ...policy, generatedPaths: 'x' }]) {
+      const filtered = filterAIResponse(record, broken, { workKey: '#Works_Alpha', dbName: 'Primary' });
+      expect(filtered.Images).toEqual({});
+      expect(filtered.AIHints.common.reference_images).toEqual({ extra: [] });
+    }
+  });
+
   it('dictFileで宣言したサブフォルダの衣装辞書も読む', () => {
     json('data/Works_Alpha/Dictionaries/db_meta.json', { Dictionaries: { '#Dict_Outfits': { keyField: 'Costume', dictFile: 'Costume/dict_Outfits.json' } } });
     json('data/Works_Alpha/Dictionaries/Costume/dict_Outfits.json', [{ Costume: 'private', AI_Optout: true }]);

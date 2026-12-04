@@ -12,12 +12,59 @@ function ready(policy) {
     && Array.isArray(policy.paths) && Array.isArray(policy.references)
     && policy.paths.every((value) => typeof value === 'string' && canonicalAIImagePath(value) === value)
     && policy.references.every((value) => typeof value === 'string')
+    // AI 生成物の表は後から足した項目。旧形式の表に無ければ空とみなし、あれば形を確かめる
+    && (policy.generatedPaths === undefined || (Array.isArray(policy.generatedPaths)
+      && policy.generatedPaths.every((value) => typeof value === 'string' && canonicalAIImagePath(value) === value)))
     && policy.records && typeof policy.records === 'object' && !Array.isArray(policy.records)
     && policy.costumes && typeof policy.costumes === 'object' && !Array.isArray(policy.costumes)
     && Object.values(policy.costumes).every((rows) => Array.isArray(rows)
       && rows.every((row) => typeof row?.Costume === 'string' && row.AI_Optout === true))
     && Object.values(policy.records).every((entry) => typeof entry?.indexKey === 'string'
-      && Array.isArray(entry.allowed) && entry.allowed.every((value) => typeof value === 'string'));
+      && Array.isArray(entry.allowed) && entry.allowed.every((value) => typeof value === 'string')
+      // 複合インデックスの子キーは後から足した項目。旧形式の表に無ければ従来のドット記法で引く
+      && (entry.subKeys == null || (Array.isArray(entry.subKeys) && entry.subKeys.length > 0
+        && entry.subKeys.every((key) => typeof key === 'string' && key !== ''))));
+}
+
+/**
+ * 複合インデックスの子の値を文字列にする（`scripts/migrate-common.mjs` の `idxScalar()` と同じ規則）。
+ * Worker に `node:` を使う移行スクリプトを取り込めないため、同じ規則をここにも置く（一致はテストで確かめる）。
+ * @param {unknown} v
+ * @returns {string|null} 識別に使えない値（空・複数要素の配列・`value` の無いオブジェクト）は null
+ */
+function idxScalar(v) {
+  if (v == null || v === '') return null;
+  if (Array.isArray(v)) return v.length === 1 ? idxScalar(v[0]) : null;
+  if (typeof v === 'object') return 'value' in v ? idxScalar(v.value) : null;
+  return String(v);
+}
+
+/**
+ * レコード本体から許可表の照合に使うインデックスを作る。
+ *
+ * @description
+ *   ネスト型 `$IndexDef` の DB（`subKeys` を持つ表）は、D1 の `idx_value` と同じ複合トークン
+ *   （`LogicSeries:74x,Num:181`。`scripts/migrate-common.mjs` の `buildIdxValue()`）を組み立てる。
+ *   子 1 つ（`Logic.LogicSeries` の `74x`）では同じ分類の別レコードと区別できず、許可を取り違えるため。
+ *   `subKeys` の無い旧形式の表とフラット型は、従来どおり `indexKey` のドット記法で引く。
+ * @param {object} value - レコード本体
+ * @param {{indexKey: string, subKeys: string[]|null}|undefined} definition
+ * @returns {string|null}
+ */
+export function aiRecordIndex(value, definition) {
+  if (!definition) return null;
+  if (!Array.isArray(definition.subKeys)) {
+    const index = definition.indexKey.split('.').reduce((current, key) => current?.[key], value);
+    return index == null ? null : String(index);
+  }
+  const root = value?.[definition.indexKey];
+  const parts = [];
+  for (const key of definition.subKeys) {
+    const str = idxScalar(root?.[key]);
+    if (str == null) continue;
+    parts.push(`${key}:${str.replace(/[%,:]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)}`);
+  }
+  return parts.length ? parts.join(',') : null;
 }
 
 /**
@@ -33,10 +80,44 @@ export function filterAIResponse(data, policy, { workKey, dbName, metadata = fal
   const references = new Set(valid ? policy.references : []);
   const blocked = new Set(valid ? policy.blockedValues : []);
   const contexts = new Map(Object.entries(valid ? policy.records : {}).map(([key, entry]) => [key,
-    { indexKey: entry.indexKey, allowed: new Set(entry.allowed) },
+    { indexKey: entry.indexKey, subKeys: entry.subKeys ?? null, allowed: new Set(entry.allowed) },
   ]));
   const permitted = (value) => paths.has(canonicalAIImagePath(value));
+  // AI 生成物は公式のデザイン参照に使わない。権利の許可（paths）とは別に、reference_images からだけ外す
+  const generated = new Set(valid ? policy.generatedPaths ?? [] : []);
+  const designReference = (value) => permitted(value) && !generated.has(canonicalAIImagePath(value));
   const costumeRows = valid ? policy.costumes[workKey] ?? [] : [];
+
+  /** Images は migration で確定した参照キーだけを残す。 */
+  function filterImages(child, allowed, db) {
+    const images = {};
+    if (allowed && child && typeof child === 'object' && !Array.isArray(child)) {
+      for (const [field, raw] of Object.entries(child)) {
+        const accepted = (entry) => references.has(imageReferenceKey(workKey, db, field, entry));
+        if (Array.isArray(raw)) images[field] = raw.filter(accepted);
+        else if (accepted(raw)) images[field] = raw;
+      }
+    }
+    return images;
+  }
+
+  /**
+   * AI 生成物の印は、返す Images に残った値だけへ絞って渡す。
+   * 子キーが `*_PNGName` なので汎用の除去に任せると印ごと消え、AI 生成物を見分けられなくなる。
+   */
+  function filterGenerationMarks(marks, images, allowed, db) {
+    if (marks === null) return null;
+    const kept = filterImages(images, allowed, db);
+    const output = {};
+    if (!marks || typeof marks !== 'object' || Array.isArray(marks)) return output;
+    for (const [field, values] of Object.entries(marks)) {
+      if (!Array.isArray(values)) continue;
+      const returned = Array.isArray(kept[field]) ? kept[field] : field in kept ? [kept[field]] : [];
+      const listed = values.filter((entry) => typeof entry === 'string' && returned.includes(entry));
+      if (listed.length) output[field] = listed;
+    }
+    return output;
+  }
 
   /** meta の例や除外宣言に残るファイル名も、AI API では配信しない。 */
   function sanitize(value, allowed, db) {
@@ -52,22 +133,17 @@ export function filterAIResponse(data, policy, { workKey, dbName, metadata = fal
       if (key === 'Images_AIOptout' || key === 'Images_Appearance' || key === '_DBCrossLinkPath') continue;
       if (metadata && (key === 'AppearanceDetail' || key === 'AIHints')) continue;
       if (key === 'Images') {
-        if (child === null) { output[key] = null; continue; }
-        const images = {};
-        if (allowed && child && typeof child === 'object' && !Array.isArray(child)) {
-          for (const [field, raw] of Object.entries(child)) {
-            const accepted = (entry) => references.has(imageReferenceKey(workKey, db, field, entry));
-            if (Array.isArray(raw)) images[field] = raw.filter(accepted);
-            else if (accepted(raw)) images[field] = raw;
-          }
-        }
-        output[key] = images;
+        output[key] = child === null ? null : filterImages(child, allowed, db);
+        continue;
+      }
+      if (key === 'Images_AIGeneration') {
+        output[key] = filterGenerationMarks(child, value.Images, allowed, db);
         continue;
       }
       // Images 以外の画像型の例は、その参照の許諾根拠が確定していないため除く。
       if (/(?:_PNGName|_PNGPath)$/.test(key) || key === 'DB_Image') continue;
       if (key === 'reference_images') {
-        output[key] = filterAIImageReferences({ reference_images: child }, (ref) => allowed && permitted(ref)).reference_images;
+        output[key] = filterAIImageReferences({ reference_images: child }, (ref) => allowed && designReference(ref)).reference_images;
         continue;
       }
       const filtered = sanitize(child, allowed, db);
@@ -78,9 +154,10 @@ export function filterAIResponse(data, policy, { workKey, dbName, metadata = fal
 
   function record(value, db) {
     const definition = contexts.get(`${workKey}/${db}`);
-    const index = value?.idx_value ?? definition?.indexKey?.split('.').reduce((current, key) => current?.[key], value);
+    // AIHints の行は D1 の idx_value（移行時に同じ規則で組み立て済み）、レコード本体は表の形に従って組み立てる
+    const index = value?.idx_value ?? aiRecordIndex(value, definition);
     const allowed = !metadata && value?.AI_Optout !== true && value?.isPrivate !== true
-      && index != null && definition?.allowed.has(String(index));
+      && index != null && index !== '' && definition?.allowed.has(String(index));
     if (!metadata && valid && !allowed) return undefined;
     const scoped = hints ? filterCostumeOptouts({ AIHints: value }, costumeRows).AIHints
       : filterCostumeOptouts(value, costumeRows);

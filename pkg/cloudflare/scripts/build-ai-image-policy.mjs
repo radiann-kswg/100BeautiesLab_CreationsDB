@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { applyCommons, isPublicRecord } from '../worker.js';
 import { findSecondaryDef } from '../../../tools/patch-aihints.mjs';
-import { canonicalAIImagePath, createImagePermissionIndex, filterAIImageReferences, filterCostumeOptouts, isImageOptedOut, validateImageOptouts } from '../../ai-image-policy.mjs';
+import { canonicalAIImagePath, createImagePermissionIndex, filterAIImageReferences, filterCostumeOptouts, isAIGeneratedAsset, isImageOptedOut, parseDbCrossLinkPath, validateImageOptouts } from '../../ai-image-policy.mjs';
 import { AI_IMAGE_POLICY_KEY, imageReferenceKey } from '../ai-image-policy.js';
-import { findJsonFiles, resolveIdxKey, resolveDbBasePath, CONVENTIONAL_FILES, getByPath, parseCommonArgs, WRANGLER_CMD, WRANGLER_BASE_ARGS, SPAWN_OPTS_BASE } from './migrate-common.mjs';
+import { findJsonFiles, resolveIdxSpec, buildIdxValue, resolveDbBasePath, CONVENTIONAL_FILES, parseCommonArgs, WRANGLER_CMD, WRANGLER_BASE_ARGS, SPAWN_OPTS_BASE } from './migrate-common.mjs';
 
 const markerPath = (repoRoot) => join(repoRoot, '.cache/migrate/ai-image-policy-sync.json');
 
@@ -112,7 +112,8 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
     const metaKey = registered?.metaKey ?? `#${prefix === 'ref' ? 'Ref' : prefix === 'trans' ? 'Loc' : 'DB'}_${db}`;
     const source = {
       key: work?.key ?? '#' + dir, dir, db, work, metaKey, dbEntry: registered?.dbEntry ?? workMeta.Databases[metaKey], workMeta, rows,
-      indexKey: resolveIdxKey(layerType?.[`$IndexDef_${db}`] ?? layerType?.$IndexDef ?? workType?.[`$IndexDef_${db}`] ?? workType?.$IndexDef),
+      // D1 の idx_key / idx_value と同じ形（ネスト型は分類と番号を並べた複合トークン）で許可を記録する
+      idxSpec: resolveIdxSpec(layerType?.[`$IndexDef_${db}`] ?? layerType?.$IndexDef ?? workType?.[`$IndexDef_${db}`] ?? workType?.$IndexDef),
       fields: [...fieldsOf(files.get('db_type.json')), ...fieldsOf(workType), ...fieldsOf(layerType)],
     };
     const costumeRows = costumeRowsFor(dir);
@@ -125,16 +126,12 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
   const permission = createImagePermissionIndex();
   const candidates = [];
   const blockedValues = new Set();
+  // AI 生成物の物理パス。権利（paths）とは別の軸で、AI API の `reference_images`（デザイン参照）からだけ外す
+  const generated = new Set();
   const records = {};
 
-  /** 型とカタログに従って物理画像パスを作る。未知origin・親参照は共有関数で拒否する。 */
+  /** 型とカタログに従って文字列の画像値から物理画像パスを作る。未知origin・親参照は共有関数で拒否する。 */
   function imagePath(raw, context, field) {
-    const cross = raw?._DBCrossLinkPath;
-    if (cross) {
-      const work = cross._Work ? `#Works_${String(cross._Work).replace(/^#?Works_/, '')}` : context.key;
-      const target = contexts.get(`${work}/${cross._DB}`);
-      return target ? imagePath(cross._IsoPath, target, cross._Field || field) : null;
-    }
     if (typeof raw !== 'string' || !raw) return null;
     const absolute = canonicalAIImagePath(raw.replace(/^\//, ''));
     if (absolute) return imageRoots.some((root) => absolute.startsWith(root)) ? absolute : null;
@@ -152,27 +149,50 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
     return imageRoots.some((root) => resolved.startsWith(root)) ? canonicalAIImagePath(resolved) : null;
   }
 
+  /**
+   * 画像値を物理パスの配列にする。`_DBCrossLinkPath` は共有の正規化（`_IsoPath` 配列・`_Work` だけの DB 指定）で読み、
+   * 全要素を参照先 DB の文脈で解決する。解決できない要素は null のまま返し、呼出元で参照全体を不許可にする。
+   */
+  function imagePaths(raw, context, field) {
+    if (!raw?._DBCrossLinkPath) return [imagePath(raw, context, field)];
+    const link = parseDbCrossLinkPath(raw._DBCrossLinkPath);
+    if (!link) return [null];
+    const target = linkTarget(link, context);
+    return link.isoPaths.map((iso) => (target ? imagePath(iso, target, link.field || field) : null));
+  }
+
+  /** `_DBCrossLinkPath` の参照先 DB の文脈。`_Work` が無ければ参照元と同じ作品。 */
+  function linkTarget(link, context) {
+    const work = link.work ? `#Works_${link.work.replace(/^#?Works_/, '')}` : context.key;
+    return contexts.get(`${work}/${link.db}`);
+  }
+
   for (const context of sources) {
-    const { key, db, dbEntry, work, workMeta, indexKey, fields } = context;
-    const entry = records[`${key}/${db}`] ??= { indexKey, allowed: [], denied: [] };
+    const { key, db, dbEntry, work, workMeta, idxSpec, fields } = context;
+    const entry = records[`${key}/${db}`] ??= { indexKey: idxSpec.idxKey, subKeys: idxSpec.subKeys, allowed: [], denied: [] };
     const rows = applyCommons(context.rows, { ...workMeta, Databases: { ...workMeta.Databases, [`#DB_${db}`]: dbEntry } }, db);
     for (const record of rows) {
       validateImageOptouts(record, fields);
       const secondary = findSecondaryDef(record, dbEntry?._Secondaries ?? dbEntry?.Secondaries);
       const flags = [work?.info.Works_Hidden, dbEntry?.DB_Hidden, dbEntry?.AI_Optout, secondary?.AI_Optout, record.AI_Optout];
       const allowed = Boolean(work && dbEntry) && isPublicRecord(record) && flags.every((flag) => flag === undefined || flag === false);
-      const index = getByPath(record, indexKey);
-      if (index != null) entry[allowed ? 'allowed' : 'denied'].push(String(index));
+      const index = buildIdxValue(record, idxSpec);
+      if (index !== '') entry[allowed ? 'allowed' : 'denied'].push(index);
       if (!allowed) filterAIImageReferences(record.AIHints, (ref) => { permission.add(ref, false); return false; });
       for (const [field, value] of Object.entries(record.Images ?? {})) {
         for (const raw of Array.isArray(value) ? value : [value]) {
-          const path = imagePath(raw, context, field);
+          const paths = imagePaths(raw, context, field);
+          const resolved = paths.filter(Boolean);
           const permitted = allowed && !isImageOptedOut(record, fields, field, raw);
-          if (path) {
-            // cross-link単独ではtarget側の許可を立証しない。拒否はどちらからでも効かせる。
+          // cross-link単独ではtarget側の許可を立証しない。拒否はどちらからでも、全 `_IsoPath` へ効かせる。
+          for (const path of resolved) {
             if (!raw?._DBCrossLinkPath || !permitted) permission.add(path, permitted && existsSync(join(repoRoot, path)));
-            candidates.push({ path, key: imageReferenceKey(key, db, field, raw), raw });
-          } else if (typeof raw === 'string') blockedValues.add(raw);
+          }
+          if (isAIGeneratedAsset(record, fields, field, raw, { resolveTargetFields: (link) => linkTarget(link, context)?.fields })) {
+            for (const path of resolved) generated.add(path);
+          }
+          if (resolved.length && resolved.length === paths.length) candidates.push({ paths: resolved, key: imageReferenceKey(key, db, field, raw), raw });
+          else if (typeof raw === 'string') blockedValues.add(raw);
         }
       }
     }
@@ -183,13 +203,18 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
   }
   const references = [];
   for (const candidate of candidates) {
-    if (permission.has(candidate.path)) {
+    // 1 つの参照値は API でまとめて返るため、複数パスの cross-link は全パスが許可されたときだけ通す。
+    if (candidate.paths.every((path) => permission.has(path))) {
       references.push(candidate.key);
-      permittedReferencePaths?.set(candidate.key, candidate.path);
+      // 呼出元（Images_Appearance 生成）は 1 値 1 画像を前提にするので、複数パスの値は渡さない。
+      if (candidate.paths.length === 1) permittedReferencePaths?.set(candidate.key, candidate.paths[0]);
     }
     else if (typeof candidate.raw === 'string') blockedValues.add(candidate.raw);
   }
-  return { version: 1, complete: true, paths: permission.paths().sort(), references: [...new Set(references)], records, costumes, blockedValues: [...blockedValues] };
+  return {
+    version: 1, complete: true, paths: permission.paths().sort(), references: [...new Set(references)], records, costumes,
+    blockedValues: [...blockedValues], generatedPaths: [...generated].sort(),
+  };
 }
 
 /** full同期とAIHints同期が同一ソースで完了したことを確認して公開用の表を返す。 */

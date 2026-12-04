@@ -33,8 +33,8 @@ import {
   invalidateAIImagePolicy,
   readJson,
   esc,
-  resolveIdxKey,
-  getByPath,
+  resolveIdxSpec,
+  buildIdxValue,
   CONVENTIONAL_FILES,
   stripDbPrefix,
   capitalize,
@@ -102,7 +102,7 @@ for (const workKey of Object.keys(creationWorks)) {
   const databases     = workMeta?.Databases ?? {};
 
   const workType      = readWorkBase(workDir, "db_type.json") ?? {};
-  const defaultIdxKey = resolveIdxKey(workType.$IndexDef);
+  const defaultIdxSpec = resolveIdxSpec(workType.$IndexDef);
 
   for (const [dbKey, dbInfo] of Object.entries(databases)) {
     if (dbInfo?.DB_Hidden) continue;
@@ -142,27 +142,29 @@ for (const workKey of Object.keys(creationWorks)) {
     }
     if (!records) continue;
 
-    // 注意: resolveIdxKey() は indexDef が無くても既定値 "Num" を返すため、
-    // dbSpecificType が無いのに resolveIdxKey(undefined) を呼ぶと常に "Num" が真値として
-    // 確定してしまい defaultIdxKey へ絶対フォールバックしない（ネスト型 $IndexDef を持つ
+    // 注意: resolveIdxSpec() は indexDef が無くても既定値 "Num" を返すため、
+    // dbSpecificType が無いのに resolveIdxSpec(undefined) を呼ぶと常に "Num" が真値として
+    // 確定してしまい defaultIdxSpec へ絶対フォールバックしない（ネスト型 $IndexDef を持つ
     // 作品の idx_key が誤って "Num" になり、idx_value が取れず AIHints が丸ごと
     // 投入されない）。migrate.mjs 側で修正済みの形に揃える。
+    // ネスト型は records テーブル・AI 画像許可表と同じ複合トークン（`LogicSeries:74x,Num:181`）で投入する
+    // （子 1 つの値では同じ分類の別レコードと区別できず、単件取得と許可の照合を取り違えるため）。
     const dbSpecificType = workType[`$IndexDef_${dbNorm}`];
-    const idxKey = dbSpecificType ? resolveIdxKey(dbSpecificType) : defaultIdxKey;
+    const idxSpec = dbSpecificType ? resolveIdxSpec(dbSpecificType) : defaultIdxSpec;
 
     const hintsValues = [];
     for (const rec of records) {
       const hints = rec?.AIHints;
       if (!hints) continue;  // AIHints がないレコードはスキップ
 
-      const idxValue = getByPath(rec, idxKey);
-      if (!idxValue) continue;
+      const idxValue = buildIdxValue(rec, idxSpec);
+      if (idxValue === "") continue;
 
       // 利用可能な形態名をカンマ区切りで列挙
       const forms = hints.forms ? Object.keys(hints.forms).join(",") : null;
 
       hintsValues.push(
-        `(${esc(workKey)}, ${esc(dbNorm)}, ${esc(idxKey)}, ${esc(String(idxValue))}, ${esc(forms)}, ${esc(JSON.stringify(hints.common ?? null))}, ${esc(JSON.stringify(hints.forms ?? null))}, ${esc(JSON.stringify(hints))})`
+        `(${esc(workKey)}, ${esc(dbNorm)}, ${esc(idxSpec.idxKey)}, ${esc(idxValue)}, ${esc(forms)}, ${esc(JSON.stringify(hints.common ?? null))}, ${esc(JSON.stringify(hints.forms ?? null))}, ${esc(JSON.stringify(hints))})`
       );
     }
 

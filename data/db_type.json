@@ -79,6 +79,22 @@
       "$display": { "auto": false }
     },
     {
+      "hashTag": "Images_AIGeneration",
+      "$type": "#Object|#Null",
+      "hashTag_JP": "画像別AI生成物",
+      "hashTag_EN": "AI-generated Images",
+      "$enrich": false,
+      "$display": { "auto": false }
+    },
+    {
+      "hashTag": "Images_Credits",
+      "$type": "#Object|#Null",
+      "hashTag_JP": "画像別クレジット",
+      "hashTag_EN": "Image Credits",
+      "$enrich": false,
+      "$display": { "auto": false }
+    },
+    {
       "hashTag": "AI_Optout",
       "$type": "#Boolean",
       "hashTag_JP": "AI利用除外",
@@ -982,7 +998,8 @@
     "$DefType": [
       {
         "hashTag": "_DB",
-        "$type": "#String",
+        "$type": "#String|#Null",
+        "$fallbackFrom": "_Work",
         "hashTag_JP": "データベース参照先",
         "hashTag_EN": "Target DB Override"
       },
@@ -1000,7 +1017,7 @@
       },
       {
         "hashTag": "_IsoPath",
-        "$type": "#PNGFilePath",
+        "$type": "#PNGFilePath|#PNGFilePath[]",
         "hashTag_JP": "参照するフォルダからの相対パス",
         "hashTag_EN": "Isolate Path in Target Folder"
       }

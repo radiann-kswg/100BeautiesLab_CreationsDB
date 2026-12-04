@@ -66,6 +66,13 @@
           "$palette": { "source": "illustration" },
           "hashTag_JP": "イラスト作品",
           "hashTag_EN": "Illustration Works"
+        },
+        {
+          "hashTag": "commissioned_PNGPath",
+          "$type": "#PNGFilePath[]",
+          "AI_Optout": true,
+          "hashTag_JP": "依頼イラスト（他作家）",
+          "hashTag_EN": "Commissioned Artwork (by other artists)"
         }
       ],
       "$display": { "section": "images", "tagSpace": "internal" },
@@ -90,6 +97,14 @@
       "hashTag_JP": "3Dアバター",
       "hashTag_EN": "3D Avatars",
       "searchable": false
+    },
+    {
+      "hashTag": "VRMs_AIGeneration",
+      "$type": "#Object|#Null",
+      "hashTag_JP": "3Dアバター別AI生成物",
+      "hashTag_EN": "AI-generated 3D Avatars",
+      "$enrich": false,
+      "$display": { "auto": false }
     },
     {
       "hashTag": "SameModels_DBLink",

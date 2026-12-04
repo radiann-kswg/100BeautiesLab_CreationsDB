@@ -1075,6 +1075,37 @@ h4
 	box-shadow: var(--shadow-sm)
 	pointer-events: none
 
+// AI 生成物バッジ（pages/characters.js の createAIGenerationBadge。isAIGeneration / *_AIGeneration が出どころ）
+// ギャラリーとポスターでは画像の左上に重ね、拡大ヒント（右下）と重ならないようにする
+.ai-generation-badge
+	position: absolute
+	top: var(--spacing-sm)
+	left: var(--spacing-sm)
+	z-index: 1
+	display: inline-flex
+	align-items: center
+	padding: 2px 8px
+	border: 1px solid var(--accent-2)
+	border-radius: 999px
+	background: rgba(11, 12, 16, 0.82)
+	color: var(--fg)
+	font-size: var(--font-size-xs)
+	font-weight: 700
+	letter-spacing: 0.04em
+	line-height: var(--line-height-tight)
+	box-shadow: var(--shadow-sm)
+	pointer-events: none
+
+	// 詳細ヒーローの額装枠（角丸 12px）に合わせて少し内側へ
+	&--poster
+		top: var(--spacing-md)
+		left: var(--spacing-md)
+
+	// 3D アバター: 本文カラム（flex column）の先頭に流れで置く（ポスター画像は 404 で外れることがあるため）
+	&--inline
+		position: static
+		align-self: flex-start
+
 /* Enhanced Image Styling
 
 .poster
