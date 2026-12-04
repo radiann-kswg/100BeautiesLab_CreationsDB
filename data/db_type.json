@@ -87,6 +87,14 @@
       "$display": { "auto": false }
     },
     {
+      "hashTag": "Images_WIP",
+      "$type": "#Object|#Null",
+      "hashTag_JP": "画像別進捗",
+      "hashTag_EN": "WIP Images",
+      "$enrich": false,
+      "$display": { "auto": false }
+    },
+    {
       "hashTag": "Images_Credits",
       "$type": "#Object|#Null",
       "hashTag_JP": "画像別クレジット",

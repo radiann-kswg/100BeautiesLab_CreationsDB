@@ -1884,6 +1884,85 @@ describe('pages/characters.js UI output', () => {
 		expect(document.querySelector('.ai-generation-badge')).toBeNull();
 	});
 
+	/**
+	 * 進捗絵（WIP）の「進捗」表示（isWIP / Images_WIP）。AI 生成物の印とは別の軸で、両方付いた画像は注記を並べる。
+	 */
+	it('marks only the gallery images listed in Images_WIP as work in progress', async () => {
+		setNumberTalesPrimaryDetailState();
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images_WIP: { arts_PNGPath: ['corefolders/sphericateDay/art_sphericateDay202302r1'] }
+		});
+
+		const marked = [...document.querySelectorAll('.image-grid .image-item--wip')];
+		expect(marked).toHaveLength(1);
+		expect(marked[0].querySelector('img')?.getAttribute('src')).toContain('art_sphericateDay202302r1');
+		const badge = marked[0].querySelector('.image-zoom-trigger .wip-badge');
+		expect(badge?.textContent).toBe('進捗');
+		expect(badge?.getAttribute('aria-hidden')).toBe('true');
+		expect(marked[0].querySelector('img')?.getAttribute('alt')?.endsWith('（進捗）')).toBe(true);
+		// WIP の印は AI 生成物の印にならない
+		expect(document.querySelector('.ai-generation-badge')).toBeNull();
+		expect(document.querySelector('.detail-hero__portrait .wip-badge')).toBeNull();
+	});
+
+	it('shows the WIP badge on the hero portrait when the poster image is a work in progress', async () => {
+		setNumberTalesPrimaryDetailState();
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images_WIP: { concept_PNGName: ['cnsp_imgNTS-4'] }
+		});
+
+		const portrait = document.querySelector('.detail-hero__portrait');
+		const badge = portrait?.querySelector('.wip-badge.wip-badge--poster');
+		expect(badge?.textContent).toBe('進捗');
+		expect(portrait?.querySelector('img.poster')?.getAttribute('alt')).toMatch(/poster（進捗）$/);
+	});
+
+	it('marks every file of an image field declared with isWIP: true', async () => {
+		const workTypeDefWithFlag = structuredClone(numberTalesWorkTypeDef);
+		const imagesEntry = workTypeDefWithFlag.$DefType.find((entry) => entry?.hashTag === 'Images');
+		imagesEntry.$type.find((child) => child?.hashTag === 'corefolder_PNGPath').isWIP = true;
+
+		setNumberTalesPrimaryDetailState(workTypeDefWithFlag);
+		await charactersModule.renderDetail('#Works_NumberTales', fourthNumberTalesPrimaryRecord);
+
+		const items = [...document.querySelectorAll('.image-grid .image-item')];
+		const corefolderItems = items.filter((item) => item.querySelector('img')?.getAttribute('src')?.includes('emstk_corefolderNTS-4-'));
+		expect(corefolderItems.length).toBeGreaterThan(0);
+		expect(corefolderItems.every((item) => item.classList.contains('image-item--wip'))).toBe(true);
+		expect(items.filter((item) => item.classList.contains('image-item--wip'))).toHaveLength(corefolderItems.length);
+		expect(items.some((item) => item.classList.contains('image-item--ai-generated'))).toBe(false);
+	});
+
+	it('shows both notes when an image is marked as AI-generated and work in progress', async () => {
+		setNumberTalesPrimaryDetailState();
+		const art = 'corefolders/sphericateDay/art_sphericateDay202302r1';
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images_AIGeneration: { arts_PNGPath: [art] },
+			Images_WIP: { arts_PNGPath: [art] }
+		});
+
+		const item = document.querySelector('.image-grid .image-item--ai-generated.image-item--wip');
+		expect(item).toBeTruthy();
+		expect(item?.querySelector('.ai-generation-badge')?.textContent).toBe('AI生成');
+		expect(item?.querySelector('.wip-badge')?.textContent).toBe('進捗');
+		expect(item?.querySelector('img')?.getAttribute('alt')?.endsWith('（AI生成・進捗）')).toBe(true);
+	});
+
+	it('does not mark an image under an undeclared key even when Images_WIP lists it', async () => {
+		setNumberTalesPrimaryDetailState();
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images: { extraUndeclared_PNGName: 'extra_undeclaredWIP' },
+			Images_WIP: { extraUndeclared_PNGName: ['extra_undeclaredWIP'] }
+		});
+
+		expect(document.querySelector('.image-grid .image-item img')?.getAttribute('src')).toContain('extra_undeclaredWIP');
+		expect(document.querySelector('.wip-badge')).toBeNull();
+	});
+
 	it('does not render a TailsUnit reference image block when TailsUnit_PNGName is absent', async () => {
 		charactersModule.__setCharactersTestState({
 			globalDefType,

@@ -541,23 +541,39 @@ describe('TailsUnit schema', () => {
     }
   });
 
-  it('NT db_Primary.json VRMs.corefolder_VRMPath references existing .vrm/.png files', () => {
+  it.each([
+    { category: 'corefolder', nums: [4, 16, 20, 22, 25, 93], wip: false },
+    { category: 'corefolderWip', nums: [5, 6, 23, 49, 57, 58, 75, 85], wip: true },
+  ])('NT db_Primary.json validates $category VRMs and their thumbnails', ({ category, nums, wip }) => {
+    const fieldName = `${category}_VRMPath`;
+    const { $DefType } = load('data/Works_NumberTales/DataBases/db_type.json');
+    const vrms = $DefType.find((field) => field.hashTag === 'VRMs');
+    const field = vrms.$type.find((entry) => entry.hashTag === fieldName);
+    expect(field?.$type).toBe('#VRMFilePath[]');
+    expect(field?.isWIP ?? false).toBe(wip);
+    expect(field?.isAIGeneration ?? false).toBe(wip);
+    if (wip) expect(field?.AI_Optout).toBeNull();
+
     const records = load('data/Works_NumberTales/DataBases/db_Primary.json');
-    const expected = new Map([
-      [4, 'vrm_NTS-4-corefolder'],
-      [16, 'vrm_NTS-16-corefolder'],
-      [20, 'vrm_NTS-20-corefolder'],
-      [25, 'vrm_NTS-25-corefolder'],
-    ]);
+    const suffix = wip ? '-wip' : '';
+    for (const num of nums) {
+      const record = records.find(({ Num }) => Num === num);
+      expect(record?.VRMs?.[fieldName], `Num:${num}`).toContain(`${num}/vrm_NTS-${num}-corefolder${suffix}`);
+    }
 
-    for (const [num, fileName] of expected) {
-      const rec = records.find((r) => r.Num === num);
-      // 値は「フォルダ/拡張子なしファイル名」規約（corefolder_PNGPath と同じ）
-      expect(rec?.VRMs?.corefolder_VRMPath, `Num:${num}`).toEqual([`${num}/${fileName}`]);
-
-      const baseDir = join(repoRoot, 'data/Works_NumberTales/VRMs/DB_Primary/corefolder', String(num));
-      expect(existsSync(join(baseDir, `${fileName}.vrm`)), `${fileName}.vrm`).toBe(true);
-      expect(existsSync(join(baseDir, `${fileName}.png`)), `${fileName}.png`).toBe(true);
+    const baseDir = join(repoRoot, 'data/Works_NumberTales/VRMs/DB_Primary', category);
+    for (const { Num, VRMs } of records.filter((record) => Object.hasOwn(record.VRMs ?? {}, fieldName))) {
+      const paths = VRMs[fieldName];
+      expect(paths, `Num:${Num}`).toBeInstanceOf(Array);
+      expect(paths.length, `Num:${Num}`).toBeGreaterThan(0);
+      for (const path of paths) {
+        // 値にはフォルダと拡張子なしのファイル名を指定する。
+        expect(path).toMatch(/^[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+$/);
+        for (const ext of ['.vrm', '.png']) {
+          const assetPath = join(baseDir, `${path}${ext}`);
+          expect(existsSync(assetPath), assetPath).toBe(true);
+        }
+      }
     }
   });
 

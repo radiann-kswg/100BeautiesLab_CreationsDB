@@ -3185,6 +3185,7 @@
         "value_EN": "Cinqlair/Squad.Blans (Team.78 the Special Investigators SlashSwords Branch Cinque-r)"
       }
     ],
+    "VRMs": { "corefolderWip_VRMPath": ["5/vrm_NTS-5-corefolder-wip"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -3825,6 +3826,7 @@
         }
       ]
     },
+    "VRMs": { "corefolderWip_VRMPath": ["6/vrm_NTS-6-corefolder-wip"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -14977,6 +14979,7 @@
         }
       ]
     },
+    "VRMs": { "corefolderWip_VRMPath": ["23/vrm_NTS-23-corefolder-wip"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -31929,6 +31932,7 @@
         }
       }
     ],
+    "VRMs": { "corefolderWip_VRMPath": ["49/vrm_NTS-49-corefolder-wip"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -36545,6 +36549,7 @@
         }
       ]
     },
+    "VRMs": { "corefolderWip_VRMPath": ["57/vrm_NTS-57-corefolder-wip"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -37179,6 +37184,7 @@
         }
       ]
     },
+    "VRMs": { "corefolderWip_VRMPath": ["58/vrm_NTS-58-corefolder-wip"] },
     "AIHints": {
       "common": {
         "identity_tags": ["Fox", "long brown hair", "light blue eyes"],
@@ -48182,6 +48188,7 @@
         }
       ]
     },
+    "VRMs": { "corefolderWip_VRMPath": ["75/vrm_NTS-75-corefolder-wip"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -52954,6 +52961,7 @@
         "value_EN": "Leiche.Elizabeth / Rachel (Team.78 the Special Investigators PentacleObjects Branch Queen)"
       }
     ],
+    "VRMs": { "corefolderWip_VRMPath": ["85/vrm_NTS-85-corefolder-wip"] },
     "RelationTo_PrimaryHuman": {
       "Related": [
         {

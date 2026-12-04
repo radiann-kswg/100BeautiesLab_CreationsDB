@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import { globSync } from 'glob';
-import { validateImageOptouts, isImageOptedOut, validateAIGenerationMarks, isAIGeneratedAsset, canonicalAIImagePath, createImagePermissionIndex, filterAIImageReferences, filterCostumeOptouts } from '../pkg/ai-image-policy.mjs';
+import { validateImageOptouts, isImageOptedOut, resolveAssetAIOptout, validateAIGenerationMarks, isAIGeneratedAsset, validateWIPMarks, isWIPAsset, canonicalAIImagePath, createImagePermissionIndex, filterAIImageReferences, filterCostumeOptouts } from '../pkg/ai-image-policy.mjs';
 
 const fields = [
   { hashTag: 'concept_PNGName' },
@@ -40,9 +40,41 @@ describe('画像単位の AI オプトアウト', () => {
     expect(() => validateImageOptouts({ ...record, Images_AIOptout: bad }, fields)).toThrow();
   });
 
-  it('boolean 以外の権利フラグを拒否する', () => {
+  it('アセットの宣言では非推奨の null を受け付け、レコードの指定は boolean を要求する', () => {
     expect(() => validateImageOptouts({ ...record, AI_Optout: 'false' }, fields)).toThrow();
-    expect(() => validateImageOptouts(record, [{ hashTag: 'x', AI_Optout: null }])).toThrow();
+    expect(() => validateImageOptouts({ ...record, AI_Optout: null }, fields)).toThrow();
+    expect(() => validateImageOptouts(record, [...fields, { hashTag: 'x', AI_Optout: 'null' }])).toThrow();
+    expect(() => validateImageOptouts(record, [...fields, { hashTag: 'x', AI_Optout: null }])).not.toThrow();
+  });
+
+  it('非推奨の宣言・進捗・AI生成を null とし、明示的な除外を優先する', () => {
+    const advisoryFields = [...fields, { hashTag: 'rough_PNGPath', AI_Optout: null }];
+    const source = {
+      ...record,
+      Images_AIGeneration: { corefolder_PNGPath: ['61/b'] },
+      Images_WIP: { concept_PNGName: ['sheet'] },
+    };
+    expect(resolveAssetAIOptout(source, advisoryFields, 'rough_PNGPath', 'draft')).toBeNull();
+    expect(resolveAssetAIOptout(source, advisoryFields, 'concept_PNGName', 'sheet')).toBeNull();
+    expect(resolveAssetAIOptout(source, advisoryFields, 'corefolder_PNGPath', '61/a')).toBe(false);
+    expect(resolveAssetAIOptout(source, advisoryFields, 'corefolder_PNGPath', '61/b')).toBe(true);
+    expect(resolveAssetAIOptout({ ...source, Images_AIOptout: {} }, advisoryFields, 'corefolder_PNGPath', '61/b')).toBeNull();
+    expect(isImageOptedOut(source, advisoryFields, 'concept_PNGName', 'sheet')).toBe(false);
+    expect(resolveAssetAIOptout({ ...source, AI_Optout: true }, advisoryFields, 'concept_PNGName', 'sheet')).toBe(true);
+  });
+
+  it('参照先フィールドと VRM の進捗・AI生成も非推奨として扱う', () => {
+    const field = { hashTag: 'corefolder_PNGPath', AI_Optout: false };
+    const link = { _DBCrossLinkPath: { _DB: 'Primary', _Field: 'rough_PNGPath', _IsoPath: '61/draft' } };
+    const target = { hashTag: 'rough_PNGPath', isWIP: true };
+    expect(resolveAssetAIOptout({}, [field], field.hashTag, link, { resolveTargetFields: () => [target] })).toBeNull();
+    expect(resolveAssetAIOptout({}, [field], field.hashTag, link, {
+      resolveTargetFields: () => [{ ...target, AI_Optout: true }],
+    })).toBe(true);
+
+    const vrm = { hashTag: 'corefolderWip_VRMPath' };
+    expect(resolveAssetAIOptout({}, [{ ...vrm, isAIGeneration: true }], vrm.hashTag, '5/asset', { container: 'VRMs' })).toBeNull();
+    expect(resolveAssetAIOptout({ VRMs_WIP: { [vrm.hashTag]: ['5/asset'] } }, [vrm], vrm.hashTag, '5/asset', { container: 'VRMs' })).toBeNull();
   });
 
   it('上位の不許可・連名画像の除外を読み取り順にかかわらず優先する', () => {
@@ -107,6 +139,37 @@ describe('画像単位の AI オプトアウト', () => {
     expect(source).toEqual(snapshot);
   });
 
+  it('進捗画像（WIP）の印は AI 生成物の印と独立に、同じ規則で読む', () => {
+    const fields = [
+      { hashTag: 'mechaWip_PNGPath', isAIGeneration: true, isWIP: true },
+      { hashTag: 'concept_PNGName' },
+      { hashTag: 'corefolder_PNGPath', isWIP: false },
+    ];
+    const source = {
+      Images: { mechaWip_PNGPath: ['m/a'], concept_PNGName: 'sheet', corefolder_PNGPath: ['61/a', '61/b'] },
+      Images_WIP: { corefolder_PNGPath: ['61/b'] },
+    };
+    validateWIPMarks(source, fields);
+    expect(isWIPAsset(source, fields, 'mechaWip_PNGPath', 'm/a')).toBe(true);
+    expect(isWIPAsset(source, fields, 'concept_PNGName', 'sheet')).toBe(false);
+    expect(isWIPAsset(source, fields, 'corefolder_PNGPath', '61/a')).toBe(false);
+    expect(isWIPAsset(source, fields, 'corefolder_PNGPath', '61/b')).toBe(true);
+    // 進捗の印は AI 生成物の判定に影響しない（逆も同じ）
+    expect(isAIGeneratedAsset(source, fields, 'corefolder_PNGPath', '61/b')).toBe(false);
+    expect(isWIPAsset({ ...source, Images_WIP: undefined, Images_AIGeneration: { corefolder_PNGPath: ['61/a'] } }, fields, 'corefolder_PNGPath', '61/a')).toBe(false);
+    // VRMs と _DBCrossLinkPath も同じ形
+    const vrm = { VRMs: { corefolder_VRMPath: ['57/a'] }, VRMs_WIP: { corefolder_VRMPath: ['57/a'] } };
+    const vrmFields = [{ hashTag: 'corefolder_VRMPath' }];
+    validateWIPMarks(vrm, vrmFields, { container: 'VRMs' });
+    expect(isWIPAsset(vrm, vrmFields, 'corefolder_VRMPath', '57/a', { container: 'VRMs' })).toBe(true);
+    const link = { _DBCrossLinkPath: { _DB: 'Proxy', _Field: 'concept_PNGName', _IsoPath: 'x/a' } };
+    const resolveTargetFields = () => [{ hashTag: 'concept_PNGName', isWIP: true }];
+    expect(isWIPAsset({ Images: { arts_PNGPath: [link] } }, [], 'arts_PNGPath', link, { resolveTargetFields })).toBe(true);
+    // 書き間違い・型不正は拒否する
+    expect(() => validateWIPMarks({ ...source, Images_WIP: { corefolder_PNGPath: ['61/c'] } }, fields)).toThrow();
+    expect(() => validateWIPMarks(source, [{ hashTag: 'corefolder_PNGPath', isWIP: 'true' }])).toThrow();
+  });
+
   it('_DBCrossLinkPath は resolveTargetFields で参照先フィールドの宣言を見る', () => {
     const fields = [{ hashTag: 'arts_PNGPath' }];
     const link = { _DBCrossLinkPath: { _Work: '#Works_Other', _DB: 'Proxy', _Field: 'concept_PNGName', _IsoPath: 'x/a' } };
@@ -155,7 +218,7 @@ describe('画像単位の AI オプトアウト', () => {
   });
 
   // NumberTales の実データ指定の回帰は tests/data.ai-image-policy-numbertales.test.js（下流の同期から除外できるよう分離）
-  it('すべての作品 DB の宣言と指定値（AI 除外・AI 生成物の印）が一致する', () => {
+  it('すべての作品 DB の宣言と指定値（AI 除外・AI 生成物の印・進捗の印）が一致する', () => {
     const global = JSON.parse(fs.readFileSync('data/db_type.json', 'utf8'));
     for (const file of globSync('data/Works_*/DataBases/db_*.json')) {
       if (/db_(meta|type|temp)\.json$/.test(file)) continue;
@@ -169,6 +232,8 @@ describe('画像単位の AI オプトアウト', () => {
         expect(() => validateImageOptouts(source, definitions), file).not.toThrow();
         expect(() => validateAIGenerationMarks(source, definitions), file).not.toThrow();
         expect(() => validateAIGenerationMarks(source, vrmDefinitions, { container: 'VRMs' }), file).not.toThrow();
+        expect(() => validateWIPMarks(source, definitions), file).not.toThrow();
+        expect(() => validateWIPMarks(source, vrmDefinitions, { container: 'VRMs' }), file).not.toThrow();
       }
     }
   });

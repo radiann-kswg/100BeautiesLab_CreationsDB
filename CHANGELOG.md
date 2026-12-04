@@ -25,6 +25,30 @@
 - 下流への波及: なし（`tools/patch-*.mjs` は下流で除外済み）。
 - テスト: `tests/patch-aihints.optout-images.test.js`（`_Work` だけの DB 指定と `_IsoPath` の配列）。
 
+### AI 生成・進捗素材を公式デザイン参照の自動選定で非推奨にする（2026-12-04）
+
+- 画像と VRM の `AI_Optout: null` を非推奨として扱う。AI 生成か進捗の印が付いた素材も同じ判定とし、利用除外を優先する。許可済みの非推奨素材は AI 向け API に残し、公式デザイン参照の自動選定から外す。
+- `corefolderWip_VRMPath` と `mechaWip_PNGPath` に `AI_Optout: null` を宣言した。下流へ持ち出す場合は `pkg/ai-image-policy.mjs` の `resolveAssetAIOptout()` で判定できる。
+
+### ナンバーテールズの制作途中のコアフォルダ VRM を登録（2026-12-04）
+
+- NumberTales の `VRMs.corefolderWip_VRMPath`（`#VRMFilePath[]`）に、Primary DB の #5・#6・#23・#49・#57・#58・#75・#85 のモデルと同名の PNG サムネイルを登録した。型定義の `isWIP: true` と `isAIGeneration: true` により、キャラシートの「3Dアバター」に両方のバッジが表示される。
+- 登録先は `VRMs/DB_Primary/corefolderWip/`。型・フラグ・DB レコード・ファイルの対応は `tests/data.shape.test.js` で検証する。
+
+### 進捗画像の印（`isWIP` / `Images_WIP` / `VRMs_WIP`）を足す（2026-12-04）
+
+- `pkg/ai-image-policy.mjs` に `validateWIPMarks()` / `isWIPAsset()` を足した。形は `isAIGeneration` と同じで、フィールド定義の `isWIP: true`（そのフィールドのファイルすべて）か、レコードの `Images_WIP` / `VRMs_WIP`（ファイル単位、元の文字列と完全一致）で示す。共通部分は `validateFlagMarks()` / `isFlaggedAsset()` にまとめた。
+- `data/db_type.json` に `Images_WIP`、`Works_NumberTales` の typedef に `VRMs_WIP` を足した（`$enrich: false` / `$display.auto: false`）。`lib/data-common.js` `mergeFromLinkedRecord()` は、同じ DB のルート `_DBLink` で `Images` / `VRMs` を継承したとき `<key>_WIP` も一緒に引き継ぐ。
+- `pages/characters.js` / `lib/section-renders/vrmViewer.js`: ギャラリー・ポスター・3D アバターに「進捗」/「WIP」バッジ（`.wip-badge`）を付け、AI 生成バッジがあればその後ろに置く。代替テキストの注記は「（AI生成・進捗）」とまとめる。`pages/characters.sass` にバッジの見た目を足し、`asset-version` を `2026.12.04.1` に上げた。
+- 下流への波及: あり（`db_type.json` の宣言・`pkg/ai-image-policy.mjs`・`lib/data-common.js` の enrich・`pages/characters.js` の表示）。印の無い画像の表示は変わらない。
+- テスト: `tests/ai-image-policy.test.js`・`tests/pages.characters.ui-output.test.js`・`tests/section-renders.vrmViewer.test.js`・`tests/enrich.dblink.jump.merge.test.js`。仕様は `docs/schema-meta-processing.md`。
+- データ: UnauthedLogica の `mechaWip_PNGPath` に `isWIP: true` を足した（AI 生成かつ進捗として表示する）。
+
+### アンオースドロジカのオートマトンにメカデザイン検討画像の欄を足す（2026-12-04）
+
+- `data/Works_UnauthedLogica/DataBases/db_type.json` の `Images` に `mechaWip_PNGPath`（`#PNGFilePath[]`、`isAIGeneration: true`、表示名「メカデザイン検討(WIP・AI生成)」）を足した。画像は `Images/DB_<DbName>/mechaWip/<値>.png` に置く。理由: UnauthedLogica-GeneratorsAI のメカデザイン工程（第一〜第三工程）の出力を、AI 生成物かつ進捗絵として仮に収録するため。フィールド単位の宣言なので、この欄の画像はすべてサイトで「AI生成」と表示され、CreationsAI・GeneratorsAI は公式の設定画として参照しない。
+- 下流への波及: あり（UnauthedLogica の typedef に画像欄が 1 つ増える）。既存レコードの値は変えていない。
+
 ### 台詞リストに評価（`TopicRank` / `dialogueRank`）を足す（2026-12-04）
 
 - `data/db_meta.json` の `$Def_MotifCommentary` に子要素 `TopicRank`（`$EnumDef_Rank,$EnumLink|#Null`、`$display.role: "dialogueRank"`）を足した。`lib/basic-renders/keyedDialogue.js` は、この役割の子要素を見出しの後ろへ `ライフパス3［S］`（英語は `Life Path 3 [S]`）の形で付け、`hideText`（`#List_hideText` のコード）でマスクした評価は辞書ラベル（`判定不能` / `Unjudgeble`）で出す。本文が空でも評価があれば見出しだけの行を出す。理由: アンオースドロジカの人形兵ゼロイドへ、数字の吉凶を流派別・総合の SABC で載せるため（数値は `$EnumDef_Rank` の値で持ち、本文は User が書く）。
