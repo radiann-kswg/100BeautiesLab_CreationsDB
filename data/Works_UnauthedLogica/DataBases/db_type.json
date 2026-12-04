@@ -95,6 +95,14 @@
           "hashTag_EN": "Concept Art (WIP)"
         },
         {
+          "hashTag": "mechaWip_PNGPath",
+          "$type": "#PNGFilePath[]",
+          "isAIGeneration": true,
+          "isWIP": true,
+          "hashTag_JP": "メカデザイン検討(WIP・AI生成)",
+          "hashTag_EN": "Mecha Design Study (WIP, AI-generated)"
+        },
+        {
           "hashTag": "conceptAlt_PNGName",
           "$type": "#PNGFileName[]",
           "$palette": { "source": "swatch" },

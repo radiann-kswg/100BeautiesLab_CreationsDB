@@ -151,6 +151,30 @@ describe('vrmViewerSection', () => {
     expect(plainBody?.children?.some((c) => String(c?.props?.class || '').includes('ai-generation-badge'))).toBe(false);
   });
 
+  it('puts a WIP badge after the AI badge and joins both notes in the poster alt', () => {
+    const createAIGenerationBadge = (extraClass) => el('span', { class: `ai-generation-badge ${extraClass}` }, ['AI生成']);
+    const createWIPBadge = (extraClass) => el('span', { class: `wip-badge ${extraClass}` }, ['進捗']);
+    const [bothCard, wipCard] = renderVrmCards(['16/vrm_both', '16/vrm_wip'], {
+      isAIGeneratedVrmAsset: (_f, v) => v === '16/vrm_both',
+      isWIPVrmAsset: () => true,
+      createAIGenerationBadge,
+      createWIPBadge
+    });
+
+    expect(bothCard?.props?.class).toBe('model-viewer model-viewer--ai-generated model-viewer--wip');
+    const bothBody = bothCard?.children?.find((c) => c?.props?.class === 'model-viewer__body');
+    expect(bothBody?.children?.[0]?.props?.class).toBe('ai-generation-badge ai-generation-badge--inline');
+    expect(bothBody?.children?.[1]?.props?.class).toBe('wip-badge wip-badge--inline');
+    const bothPoster = bothCard?.children
+      ?.find((c) => c?.props?.class === 'model-viewer__media')
+      ?.children?.find((c) => c?.props?.class === 'model-viewer__poster');
+    expect(bothPoster?.props?.alt).toContain('（AI生成・進捗）');
+
+    expect(wipCard?.props?.class).toBe('model-viewer model-viewer--wip');
+    const wipBody = wipCard?.children?.find((c) => c?.props?.class === 'model-viewer__body');
+    expect(wipBody?.children?.[0]?.props?.class).toBe('wip-badge wip-badge--inline');
+  });
+
   it('does not show a badge when the badge helper is missing', () => {
     const [card] = renderVrmCards(['16/vrm_corefolder16'], { isAIGeneratedVrmAsset: () => true });
     expect(card?.props?.class).toBe('model-viewer');

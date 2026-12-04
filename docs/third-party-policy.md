@@ -65,7 +65,7 @@ AI 学習・画像生成での参照には、作品・DB・カテゴリ・レコ
 
 #### AI 生成物の扱い
 
-AI で生成した 2D 画像・3D モデルは、画像・VRM フィールド定義の `isAIGeneration: true`（そのフィールドのファイルすべて）か、レコードの `Images_AIGeneration` / `VRMs_AIGeneration`（ファイル単位）で示します。指定形式は [schema/meta 詳解](schema-meta-processing.md) を参照してください。
+AI で生成した 2D 画像・3D モデルは、画像・VRM フィールド定義の `isAIGeneration: true`（そのフィールドのファイルすべて）か、レコードの `Images_AIGeneration` / `VRMs_AIGeneration`（ファイル単位）で示します。制作途中の進捗画像は、同じ形の `isWIP: true` / `Images_WIP` / `VRMs_WIP` で示します（表示だけの印で、AI 利用の許否は変えません）。指定形式は [schema/meta 詳解](schema-meta-processing.md) を参照してください。
 
 - サイトでは該当ファイルに「AI生成」の表示を付けます。
 - AI 学習・画像生成では、AI 生成物を公式のデザイン参照として使いません（CreationsAI と GeneratorsAI の参照画像から外します）。
