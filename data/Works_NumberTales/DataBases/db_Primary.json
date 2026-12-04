@@ -2345,7 +2345,8 @@
         "value_JP": "五剣(いつつるぎ)/スクアッド・ブラン（78特殊探偵団 風の刀剣支部 五番札(シンカー)）",
         "value_EN": "Cinqlair/Squad.Blans (Team.78 the Special Investigators SlashSwords Branch Cinque-r)"
       }
-    ]
+    ],
+    "VRMs": { "corefolderWip_VRMPath": ["5/vrm_NTS-5-corefolder-wip"] }
   },
   {
     "Num": 6,
@@ -2749,7 +2750,8 @@
           "Comments_EN": "\"She's the sort who says, 'Do as you like,' even knowing it may be reckless\""
         }
       ]
-    }
+    },
+    "VRMs": { "corefolderWip_VRMPath": ["6/vrm_NTS-6-corefolder-wip"] }
   },
   {
     "Num": 7,
@@ -10188,7 +10190,8 @@
           "RelationLabel": ["cousin_nearly"]
         }
       ]
-    }
+    },
+    "VRMs": { "corefolderWip_VRMPath": ["23/vrm_NTS-23-corefolder-wip"] }
   },
   {
     "Num": 24,
@@ -21693,7 +21696,8 @@
           "Lunar": "Udzuki"
         }
       }
-    ]
+    ],
+    "VRMs": { "corefolderWip_VRMPath": ["49/vrm_NTS-49-corefolder-wip"] }
   },
   {
     "Num": 50,
@@ -24815,7 +24819,8 @@
           "RelationLabel": ["classmate"]
         }
       ]
-    }
+    },
+    "VRMs": { "corefolderWip_VRMPath": ["57/vrm_NTS-57-corefolder-wip"] }
   },
   {
     "Num": 58,
@@ -25226,7 +25231,8 @@
           "Comments_EN": "\"I can't help wanting to lean on zir.\""
         }
       ]
-    }
+    },
+    "VRMs": { "corefolderWip_VRMPath": ["58/vrm_NTS-58-corefolder-wip"] }
   },
   {
     "Num": 59,
@@ -32686,7 +32692,8 @@
           "RelationLabel": ["classmate"]
         }
       ]
-    }
+    },
+    "VRMs": { "corefolderWip_VRMPath": ["75/vrm_NTS-75-corefolder-wip"] }
   },
   {
     "Num": 76,
@@ -35947,6 +35954,7 @@
         "value_EN": "Leiche.Elizabeth / Rachel (Team.78 the Special Investigators PentacleObjects Branch Queen)"
       }
     ],
+    "VRMs": { "corefolderWip_VRMPath": ["85/vrm_NTS-85-corefolder-wip"] },
     "RelationTo_PrimaryHuman": {
       "Related": [
         {

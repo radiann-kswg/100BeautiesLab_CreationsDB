@@ -97,6 +97,7 @@
         {
           "hashTag": "mechaWip_PNGPath",
           "$type": "#PNGFilePath[]",
+          "AI_Optout": null,
           "isAIGeneration": true,
           "isWIP": true,
           "hashTag_JP": "メカデザイン検討(WIP・AI生成)",

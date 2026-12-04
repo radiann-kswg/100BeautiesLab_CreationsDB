@@ -1,8 +1,18 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### AI 生成・進捗素材を公式デザイン参照の自動選定で非推奨にする（2026-12-04）
+
+- 画像と VRM の `AI_Optout: null` を非推奨として扱う。AI 生成か進捗の印が付いた素材も同じ判定とし、利用除外を優先する。許可済みの非推奨素材は AI 向け API に残し、公式デザイン参照の自動選定から外す。
+- `corefolderWip_VRMPath` と `mechaWip_PNGPath` に `AI_Optout: null` を宣言した。下流へ持ち出す場合は `pkg/ai-image-policy.mjs` の `resolveAssetAIOptout()` で判定できる。
+
+### ナンバーテールズの制作途中のコアフォルダ VRM を登録（2026-12-04）
+
+- NumberTales の `VRMs.corefolderWip_VRMPath`（`#VRMFilePath[]`）に、Primary DB の #5・#6・#23・#49・#57・#58・#75・#85 のモデルと同名の PNG サムネイルを登録した。型定義の `isWIP: true` と `isAIGeneration: true` により、キャラシートの「3Dアバター」に両方のバッジが表示される。
+- 登録先は `VRMs/DB_Primary/corefolderWip/`。型・フラグ・DB レコード・ファイルの対応は `tests/data.shape.test.js` で検証する。
+
 ### 進捗画像の印（`isWIP` / `Images_WIP` / `VRMs_WIP`）を足す（2026-12-04）
 
-- `pkg/ai-image-policy.mjs` に `validateWIPMarks()` / `isWIPAsset()` を足した。形は `isAIGeneration` と同じで、フィールド定義の `isWIP: true`（そのフィールドのファイルすべて）か、レコードの `Images_WIP` / `VRMs_WIP`（ファイル単位、元の文字列と完全一致）で示す。共通部分は `validateFlagMarks()` / `isFlaggedAsset()` にまとめた。理由: 進捗絵を AI 生成かどうかとは別に示すため（UnauthedLogica のメカデザイン検討画像のように、AI 生成かつ進捗の画像がある）。表示だけの軸で、AI 利用の許否は変えない。
+- `pkg/ai-image-policy.mjs` に `validateWIPMarks()` / `isWIPAsset()` を足した。形は `isAIGeneration` と同じで、フィールド定義の `isWIP: true`（そのフィールドのファイルすべて）か、レコードの `Images_WIP` / `VRMs_WIP`（ファイル単位、元の文字列と完全一致）で示す。共通部分は `validateFlagMarks()` / `isFlaggedAsset()` にまとめた。
 - `data/db_type.json` に `Images_WIP`、`Works_NumberTales` の typedef に `VRMs_WIP` を足した（`$enrich: false` / `$display.auto: false`）。`lib/data-common.js` `mergeFromLinkedRecord()` は、同じ DB のルート `_DBLink` で `Images` / `VRMs` を継承したとき `<key>_WIP` も一緒に引き継ぐ。
 - `pages/characters.js` / `lib/section-renders/vrmViewer.js`: ギャラリー・ポスター・3D アバターに「進捗」/「WIP」バッジ（`.wip-badge`）を付け、AI 生成バッジがあればその後ろに置く。代替テキストの注記は「（AI生成・進捗）」とまとめる。`pages/characters.sass` にバッジの見た目を足し、`asset-version` を `2026.12.04.1` に上げた。
 - 下流への波及: あり（`db_type.json` の宣言・`pkg/ai-image-policy.mjs`・`lib/data-common.js` の enrich・`pages/characters.js` の表示）。印の無い画像の表示は変わらない。

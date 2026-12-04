@@ -223,7 +223,8 @@
 - runtime 合流時には `#Dict_*` を正としつつ、既存実装の互換用に `#List_*` も同じ内容で補完します。
 - `#PNGFileName` / `#PNGFilePath` 系フィールドは `$subfolder`（2026-07-10 新設）で画像フォルダの相対パスを明示宣言できます（例: `"$subfolder": "attr/tailsUnit"` → `Images/DB_<DbName>/attr/tailsUnit/`）。未指定の場合は従来通り `TypeDefUtils.inferFolderHintFromKey()` がフィールド名の `_PNG` 接頭辞から推測しますが、`$subfolder` を宣言すればそちらが優先されます。同じ親フォルダ配下を参照フィールドごとにサブフォルダで分けたい場合（`attr/tailsUnit`, `attr/earShape` のように）に使います。
 - `#PNGFilePath` / `#PNGFileName` フィールドの値としてDB/Work横断で他の画像フォルダを参照したい場合は、`$Def_DBCrossLinkPath`（2026-07-11 新設、`data/db_type.json` グローバル宣言）を使います。従来の `../../DB_SemiPrimary/...` のような手書き相対パス（ブラウザのURL正規化に依存した非公式な回避策）を廃止し、`{ "_DBCrossLinkPath": { "_DB": "SemiPrimary", "_IsoPath": "..." } }` の形で宣言的に参照します。`_DBLink`（レコード参照機構）とは異なり対象レコードの検索を行わない、パス参照専用の軽量な機構です。`_IsoPath` は配列でも書け（`#PNGFilePath|#PNGFilePath[]`）、`_DB` を省略して `_Work` だけを書くと現在作品の DB 名として読みます（`_DB` の `$fallbackFrom: "_Work"`。`Works_` 始まりの値は読み替えない）。この読み方は typedef の宣言を正とし、クライアント（`lib/section-renders/dbcrosslinkpath.js`）・SW（`lib/data-common.js`）・Node（`pkg/ai-image-policy.mjs` の `parseDbCrossLinkPath`）が同じ規則で実装しています（一致は `tests/enrich.dbcrosslinkpath.test.js` が守る）。詳細は `docs/api-sw-spec.md` §8.3 を参照してください。
-- `#VRMFilePath`（2026-07-12 新設、NumberTales `VRMs.corefolder_VRMPath` で使用）は画像ではなく VRM 3Dモデルを指す型です。値の規約は `#PNGFilePath`（フォルダ/拡張子なしファイル名、例: `"16/vrm_corefolder16"`）と同じですが、`Images/` ではなく `VRMs/DB_<DbName>/<category>/` 配下（例: `VRMs/DB_Primary/corefolder/16/vrm_corefolder16.vrm` + 同名 `.png` サムネイル）を指します。`ImageProcessor`/`TypeDefUtils.looksImageType()`/`_enrichment.images` には一切乗らず、`lib/section-renders/vrmViewer.js`（`$display.sectionWrapper: "vrmViewerSection"`）が `helpers.buildVrmAssetUrl`（`pages/characters.js`）経由で独立に解決・表示します。バイナリ資産の種別ごとに専用の型 + section-renderer + URLヘルパーを用意し、既存の画像パイプラインを流用・分岐で汚さない、という今回確立したパターンです。詳細は `docs/wrapper-summary-registry.md` の `vrmViewerSection` を参照してください。
+- `#VRMFilePath` は VRM 3D モデルを指す型です。値の形式は `#PNGFilePath` と同じで、`VRMs.<category>_VRMPath` には `VRMs/DB_<DbName>/<category>/` からの相対パスを拡張子なしで指定します。同じ場所に `.vrm` 本体と同名の `.png` サムネイルを置きます。`lib/section-renders/vrmViewer.js`（`$display.sectionWrapper: "vrmViewerSection"`）がフィールド名からカテゴリを取り出し、`helpers.buildVrmAssetUrl`（`pages/characters.js`）でパスを解決します。`ImageProcessor` / `TypeDefUtils.looksImageType()` / `_enrichment.images` を経由せず、専用型・セクションレンダラー・URL ヘルパーで表示します。詳細は `docs/wrapper-summary-registry.md` の `vrmViewerSection` を参照してください。
+  - NumberTales では `corefolder_VRMPath` が `corefolder/`、`corefolderWip_VRMPath` が `corefolderWip/` を参照します。たとえば Primary DB の `corefolderWip_VRMPath` に `"5/vrm_NTS-5-corefolder-wip"` を入れると、`VRMs/DB_Primary/corefolderWip/5/` の本体とサムネイルを参照します。制作途中のカテゴリには `isWIP: true`、`isAIGeneration: true`、`AI_Optout: null` を宣言しています。
 
 ### 3.3 `$display`
 
@@ -620,7 +621,9 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 
 #### 画像フィールド・ファイルの AI 除外（Issue #62）
 
-画像の文字列/配列形式は維持します。`Images` の子フィールド宣言へ `AI_Optout: true` を付けると全値を除外し、レコードの `Images_AIOptout`（`#Object|#Null`）ではフィールドごとに元の文字列と完全一致する値を列挙します。拡張子や大文字小文字を補正しません。
+`Images` と `VRMs` の子フィールドで `AI_Optout` に `true`（除外）、`null`（非推奨）、`false` または省略（通常）を指定できます。進捗か AI 生成の印がある素材の判定は `null` となり、除外の指定があれば `true` を優先します。許可済みの非推奨素材は AI 向け API で返し、公式デザイン参照の自動選定から外します。
+
+画像の文字列/配列形式は維持します。レコードの `Images_AIOptout`（`#Object|#Null`）では、除外する値をフィールドごとに元の文字列と完全一致する形で列挙します。拡張子や大文字小文字を補正しません。
 
 ```json
 "Images_AIOptout": {
@@ -629,7 +632,7 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 }
 ```
 
-`Images_AIOptout` は `$enrich: false` / `$display.auto: false` です。別レコードの画像指定と切り離して継承・表示しません。未宣言フィールド、元の Images にない値、文字列配列でない値、非 boolean の AI_Optout は `pkg/ai-image-policy.mjs` の検証で拒否します。
+`Images_AIOptout` は `$enrich: false` / `$display.auto: false` です。別レコードの画像指定と切り離して継承・表示しません。`pkg/ai-image-policy.mjs` は、未宣言フィールド、元の Images にない値、文字列配列でない値、不正な `AI_Optout` を拒否します。
 
 上位（作品/DB/カテゴリ/レコード）の不許可・typedef・個別ファイルのどれかが拒否すれば除外します。false は上位の拒否を解除しません。実ファイルへ解決したあと、別レコード・別フィールド・`_DBCrossLinkPath` からの参照も同じ画像として合流し、一つでも拒否があれば全体で除外します。未解決の画像は AI 向け許可集合へ入れません。
 
@@ -639,7 +642,7 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 
 #### AI 生成物の表示（`isAIGeneration` / `*_AIGeneration`）
 
-生成 AI で作った 2D 画像・3D モデルは、AI 除外と同じ「フィールド＋ファイル単位」で宣言します。AI 利用の許否（`AI_Optout`）とは別の軸で、宣言しても AI 向けの許可・拒否は変わりません。
+生成 AI で作った 2D 画像・3D モデルは、フィールド単位またはファイル単位で宣言します。その素材は公式デザイン参照の自動選定で非推奨になります。
 
 - **フィールド単位**: `Images` / `VRMs` の子フィールド宣言へ `"isAIGeneration": true`（boolean）を付けると、そのフィールドの全ファイルが AI 生成物です。`_DBCrossLinkPath` で別 DB の画像を指す値も含みます。逆に、`_DBCrossLinkPath` の参照先フィールド（`_Field`、省略時は参照元と同名）が `isAIGeneration: true` なら、参照元フィールドに宣言が無くてもその画像は AI 生成物として表示します。
 - **ファイル単位**: レコードの `Images_AIGeneration` / `VRMs_AIGeneration`（`#Object|#Null`）に、フィールドごとに元の文字列と完全一致する値を列挙します。形は `Images_AIOptout` と同じで、拡張子や大文字小文字を補正しません。`_DBCrossLinkPath` の値はファイル単位では指定できないため、フィールド単位で宣言します。
@@ -659,7 +662,7 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 
 #### 進捗画像の表示（`isWIP` / `*_WIP`）
 
-制作途中の画像・3D モデル（進捗絵）は、AI 生成物と同じ形で宣言します。表示だけの軸で、AI 利用の許否（`AI_Optout`）にも AI 生成物の扱い（`isAIGeneration`）にも影響しません。
+制作途中の画像・3D モデル（進捗絵）は、AI 生成物と同じ形で宣言します。進捗の印だけでも、公式デザイン参照の自動選定で非推奨になります。
 
 - **フィールド単位**: `Images` / `VRMs` の子フィールド宣言へ `"isWIP": true`（boolean）を付けると、そのフィールドの全ファイルが進捗画像です。`_DBCrossLinkPath` の参照先フィールドの宣言も読みます。
 - **ファイル単位**: レコードの `Images_WIP` / `VRMs_WIP`（`#Object|#Null`）に、フィールドごとに元の文字列と完全一致する値を列挙します。

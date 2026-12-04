@@ -87,6 +87,15 @@
           "$type": "#VRMFilePath[]",
           "hashTag_JP": "コアフォルダ3Dアバター",
           "hashTag_EN": "corefolder 3D Avatar"
+        },
+        {
+          "hashTag": "corefolderWip_VRMPath",
+          "$type": "#VRMFilePath[]",
+          "AI_Optout": null,
+          "isAIGeneration": true,
+          "isWIP": true,
+          "hashTag_JP": "コアフォルダ3Dアバター（制作途中）",
+          "hashTag_EN": "corefolder 3D Avatar (WIP)"
         }
       ],
       "$display": {
