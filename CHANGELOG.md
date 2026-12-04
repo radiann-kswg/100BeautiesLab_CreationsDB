@@ -1,5 +1,9 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### AI API に非推奨の素材を残し、自動選定の公式参照から除く（2026-12-04）
+
+- 許可表の `discouragedPaths` で `reference_images` を絞り、`patch-aihints.mjs` の候補選定にも共通の 3 値判定を使う。許可済みの `Images` と `VRMs` は API に残し、進捗・AI 生成の印は配信できる値に絞る。
+
 ### AI API の許可表と AIHints もネスト型 `$IndexDef` を複合キーで扱う（2026-12-04）
 
 - `pkg/cloudflare/scripts/build-ai-image-policy.mjs`: 許可表の `records[<work>/<db>]` を、D1 `records` と同じ `resolveIdxSpec()` / `buildIdxValue()`（`migrate-common.mjs`）で作る。ネスト型の DB は `indexKey` をルート名（`Logic` / `Card` / `BeastType`）、新しい項目 `subKeys` を子の並び（`["LogicSeries", "Num"]`）にし、`allowed` / `denied` に複合トークン（`LogicSeries:74x,Num:181`）を載せる。フラット型は `subKeys: null` で値は変わらない。理由: 子 1 つ（`Logic.LogicSeries` の `74x`）で許可を記録していたため、同じ分類の別レコードの許可・拒否を取り違え得た（PR #102 の Copilot レビュー指摘「分類と番号を含む一意なインデックスを移行・単件取得・許可表で共通に扱ってください」）。

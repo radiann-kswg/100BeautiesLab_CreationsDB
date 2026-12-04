@@ -110,6 +110,7 @@ function main() {
   const forms = new Set(read(path.join(workDir, 'Dictionaries', dictionary.dictFile ?? 'dict_Formation.json')).map(row => row.Formation));
   const references = new Map();
   const policy = buildAIImagePolicy(root, { permittedReferencePaths: references });
+  const discouraged = new Set(policy.discouragedPaths);
   const reviewed = read(path.join(root, 'tools/numbertales-reviewed-arts.json'));
   const digests = new Map();
   const unready = loadAiUnreadyProgressValues('NumberTales');
@@ -133,6 +134,7 @@ function main() {
           const image = references.get(imageReferenceKey(work, db, field, raw));
           if (!image) continue;
           permitted.push(raw);
+          if (discouraged.has(image)) continue;
           const badge = row.Num_Badge ?? row.Num;
           const review = reviewed[image];
           if (review && !digests.has(image)) {

@@ -276,7 +276,9 @@ Cloud Run POST /generate
 
 衣装辞書の `AI_Optout: true` は `AppearanceDetail` の該当衣装と、その衣装を明示した AIHints の文へ適用します。自由文に拒否衣装の記述が混ざる場合は、その文全体を除きます。衣装辞書は `Dictionaries/db_meta.json` の `keyField` / `dictFile` 宣言から読み、サイトの表示用原JSONは変更しません。
 
-AI 生成物（フィールドの `isAIGeneration: true` かレコードの `Images_AIGeneration`。`docs/schema-meta-processing.md`）は公式のデザイン参照に使いません。権利の許可とは別の軸なので、許可表の `paths` からは外さず、別の一覧 `generatedPaths` に載せます。API は `generatedPaths` の画像を AIHints の `reference_images` からだけ外し、`Images` の値はそのまま返します。レコードの `Images_AIGeneration` は、返す `Images` に残った値だけへ絞って返します（利用者が AI 生成物を見分けられるように）。`generatedPaths` を持たない旧形式の表は空の一覧として扱い、形の壊れた一覧を持つ表は不明な表として扱います。`tools/patch-aihints.mjs` も、AI 生成物を参照画像（設定原画・コアフォルダ画像・年賀絵・デザイン表など）の候補に選びません。
+AI 生成・進捗の印がある素材と `AI_Optout: null` の素材は、公式デザイン参照の自動選定で非推奨です。許可済みの画像は `Images` に残り、非推奨の実パスを記録した `discouragedPaths` と旧形式の `generatedPaths` を使って、AIHints の `reference_images` から外します。`tools/patch-aihints.mjs` の参照画像選定にも同じ判定を使います。
+
+API は実ファイルと利用許諾を確認した `VRMs` の参照を `vrmReferences` で照合します。画像・VRM の AI 生成と進捗の印は、API の応答に残るアセットに絞って返します。許可表に追加項目がない場合は空の一覧として扱います。詳しい指定方法は [schema/meta 詳解](schema-meta-processing.md) を参照してください。
 
 許可表の `records[<work>/<db>]` は `{ indexKey, subKeys, allowed, denied }` です（2026-12-04）。ネスト型 `$IndexDef` の DB は `indexKey` がルート名、`subKeys` が子の並びで、`allowed` / `denied` は D1 の `idx_value` と同じ複合トークンです。API はレコード本体から同じトークンを組み立てて照合し（`aiRecordIndex()`）、AIHints の行は `idx_value` で照合します。フラット型は `subKeys: null` で従来の値のままです。`subKeys` を持たない旧形式の表は `indexKey` のドット記法で照合し、形の壊れた `subKeys` を持つ表は不明な表として扱います。
 

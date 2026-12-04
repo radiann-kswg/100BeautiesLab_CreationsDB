@@ -181,24 +181,58 @@ describe('AI API image policy', () => {
     expect(references.get(keyOf(single))).toBe(ok);
   });
 
-  it('AI 生成物は権利の許可表とは別の表に載せ、reference_images からだけ外す', () => {
+  it.each(['Images_AIGeneration', 'Images_WIP'])('%s の非推奨素材は配信し、公式参照から外す', (mark) => {
     const initial = [record, { Num: 2, isPrivate: true, AIHints: { reference_images: { main: hintOnly } } }];
+    const marked = { ...record, [mark]: { concept_PNGName: ['ok'] } };
     let built;
     try {
-      json('data/Works_Alpha/DataBases/db_Primary.json', [{ ...record, Images_AIGeneration: { concept_PNGName: ['ok'] } }, initial[1]]);
+      json('data/Works_Alpha/DataBases/db_Primary.json', [marked, initial[1]]);
       built = buildAIImagePolicy(root);
     } finally {
       json('data/Works_Alpha/DataBases/db_Primary.json', initial);
     }
-    expect(built.generatedPaths).toEqual([ok]);
-    // AI 生成物かどうかは権利の可否と別の軸。許可表からは外さない
+    expect(built.discouragedPaths).toEqual([ok]);
     expect(built.paths).toEqual([ok]);
-    const filtered = filterAIResponse(record, built, { workKey: '#Works_Alpha', dbName: 'Primary' });
+    const filtered = filterAIResponse(marked, built, { workKey: '#Works_Alpha', dbName: 'Primary' });
     expect(filtered.Images.concept_PNGName).toBe('ok');
+    expect(filtered[mark]).toEqual({ concept_PNGName: ['ok'] });
     expect(filtered.AIHints.common.reference_images).toEqual({ extra: [] });
     // 印の無い元の表では従来どおり参照に残る
     expect(policy.generatedPaths).toEqual([]);
     expect(filterAIResponse(record, policy, { workKey: '#Works_Alpha', dbName: 'Primary' }).AIHints.common.reference_images.main).toBe(ok);
+  });
+
+  it('AI_Optout が null の画像と VRM を配信し、画像の公式参照と除外指定の VRM を外す', () => {
+    const vrmEntry = { hashTag: 'draft_VRMPath', $type: '#VRMFilePath[]', AI_Optout: null };
+    const advisoryDefinition = structuredClone(definition);
+    advisoryDefinition.$DefType[0].$type[0].AI_Optout = null;
+    advisoryDefinition.$DefType.push({ hashTag: 'VRMs', $type: [
+      vrmEntry, { ...vrmEntry, hashTag: 'private_VRMPath', AI_Optout: true },
+    ] });
+    const marked = { ...record, VRMs: { draft_VRMPath: ['1/vrm'], private_VRMPath: ['1/vrm'] },
+      VRMs_WIP: { draft_VRMPath: ['1/vrm'], private_VRMPath: ['1/vrm'] } };
+    for (const folder of ['draft', 'private']) {
+      const file = join(root, 'data/Works_Alpha/VRMs/DB_Primary', folder, '1/vrm.vrm');
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, 'fixture');
+    }
+    let built;
+    const typeFile = 'data/Works_Alpha/DataBases/db_type.json';
+    const recordsFile = 'data/Works_Alpha/DataBases/db_Primary.json';
+    const initial = JSON.parse(readFileSync(join(root, recordsFile), 'utf8'));
+    try {
+      json(typeFile, advisoryDefinition);
+      json(recordsFile, [marked, initial[1]]);
+      built = buildAIImagePolicy(root);
+    } finally {
+      json(typeFile, definition);
+      json(recordsFile, initial);
+    }
+    const filtered = filterAIResponse(marked, built, { workKey: '#Works_Alpha', dbName: 'Primary' });
+    expect(filtered.Images.concept_PNGName).toBe('ok');
+    expect(filtered.AIHints.common.reference_images).toEqual({ extra: [] });
+    expect(filtered.VRMs).toEqual({ draft_VRMPath: ['1/vrm'], private_VRMPath: [] });
+    expect(filtered.VRMs_WIP).toEqual({ draft_VRMPath: ['1/vrm'] });
   });
 
   it('AI 生成物の印は、返す Images に残った値だけを残して渡す', () => {

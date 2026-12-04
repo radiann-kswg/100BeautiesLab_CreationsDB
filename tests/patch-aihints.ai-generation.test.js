@@ -21,9 +21,9 @@ describe('resolveImageInfo の AI 生成物の除外', () => {
         expect(info.corefolderImages.map((image) => image.label)).toEqual(['emstk_corefolderNTS-1-1', 'emstk_corefolderNTS-1-2']);
     });
 
-    it('ファイル単位の印が付いた設定原画とコアフォルダ画像を外し、残りの画像を代表にする', () => {
+    it.each(['Images_AIGeneration', 'Images_WIP'])('%s の印が付いた素材を外し、残りの画像を代表にする', (mark) => {
         const marked = structuredClone(original);
-        marked.Images_AIGeneration = {
+      marked[mark] = {
             concept_PNGName: [original.Images.concept_PNGName],
             corefolder_PNGPath: [original.Images.corefolder_PNGPath[0]],
         };
@@ -32,7 +32,7 @@ describe('resolveImageInfo の AI 生成物の除外', () => {
         expect(info.corefolderImages.map((image) => image.label)).toEqual(['emstk_corefolderNTS-1-2']);
         expect(info.corefolderUrl).toMatch(/emstk_corefolderNTS-1-2\.png$/);
         // 原本のレコードは書き換えない
-        expect(original.Images_AIGeneration).toBeUndefined();
+      expect(original[mark]).toBeUndefined();
     });
 
     it('宣言の無いフィールド名への印では外さない（印の書き間違いで参照を落とさない）', () => {

@@ -44,7 +44,7 @@ import { resolveIdxKey } from '../pkg/cloudflare/scripts/migrate-common.mjs';
 import {
     collectEnrichLinkFields, collectDeclaredTopLevelKeys, enrichRecordFromLinks,
 } from './build-roleplay-prompts.mjs';
-import { isAIGeneratedAsset, parseDbCrossLinkPath } from '../pkg/ai-image-policy.mjs';
+import { resolveAssetAIOptout, parseDbCrossLinkPath } from '../pkg/ai-image-policy.mjs';
 
 // ────────────────────────────────────────────────────────────────────────────
 // 定数 / パス解決
@@ -99,7 +99,7 @@ const imageFieldsCache = new Map();
 
 /**
  * 作品の画像フィールド定義（グローバル `data/db_type.json` と作品 `db_type.json` の `Images.$type` を合流したもの）を返す。
- * AI 生成物の印（`isAIGeneration` / `Images_AIGeneration`）の判定に使う。
+ * 公式デザイン参照の候補かを判定するときに使う。
  * @param {string} work
  * @returns {object[]}
  */
@@ -547,8 +547,7 @@ let optoutImageKeys = null;
  *
  * `AI_Optout` のキャラが同席する画像（collectOptoutImageKeys()）は返さない。
  * `--force-ai-optout` でも外さない（バイパスは対象 DB 自身の可否に限る。同席キャラの権利は別）。
- * AI 生成物の印（フィールドの `isAIGeneration: true` かレコードの `Images_AIGeneration`）が付いた画像も返さない。
- * AI 生成物は公式のデザイン参照に使わないため（権利軸の `AI_Optout` とは別の判定）。
+ * 公式デザイン参照の候補には、アセットの AI 利用判定が通常となる画像を使う。
  * @param {any} record  パース済みレコード
  * @param {string} work
  * @param {string} db
@@ -571,9 +570,9 @@ export function resolveImageInfo(record, work, db) {
     optoutImageKeys ??= collectOptoutImageKeys();
     const isOptout = (folder, rel) => optoutImageKeys.has(imageRefKey(work, db, folder, rel));
     const imageFields = loadImageFields(work);
-    const isGenerated = (field, raw) => isAIGeneratedAsset(record, imageFields, field, raw);
-    /** 配列の値から、AI 生成物を除いた先頭を返す（年賀絵・デザイン表の代表を選ぶとき）。 */
-    const firstMade = (field, values) => values.find((raw) => !isGenerated(field, raw));
+    const skipDesignReference = (field, raw) => resolveAssetAIOptout(record, imageFields, field, raw) !== false;
+    /** 年賀絵・デザイン表の配列から、公式デザイン参照に使える先頭の値を返す。 */
+    const firstDesignReference = (field, values) => values.find((raw) => !skipDesignReference(field, raw));
 
     /**
      * サブディレクトリ下の実ファイルを検証して公開 URL を返すヘルパー。
@@ -592,7 +591,7 @@ export function resolveImageInfo(record, work, db) {
     // ── corefolder: 全 corefolder_PNGPath を収集し先頭を corefolderUrl に ──
     const corePaths = Array.isArray(imgs.corefolder_PNGPath) ? imgs.corefolder_PNGPath : [];
     for (let k = 0; k < corePaths.length; k++) {
-        if (isGenerated('corefolder_PNGPath', corePaths[k])) continue;
+        if (skipDesignReference('corefolder_PNGPath', corePaths[k])) continue;
         const rel = String(corePaths[k]);
         const url = urlIfExists('corefolder', rel);
         if (!url) continue;
@@ -607,7 +606,7 @@ export function resolveImageInfo(record, work, db) {
     // ── arts_PNGPath: humanoids/ → humanoidImages、corefolders/ → corefolderArtImages ───
     const artsPaths = Array.isArray(imgs.arts_PNGPath) ? imgs.arts_PNGPath : [];
     for (const raw of artsPaths) {
-        if (isGenerated('arts_PNGPath', raw)) continue;
+        if (skipDesignReference('arts_PNGPath', raw)) continue;
         const rel = String(raw);
         if (isOptout('arts', rel)) continue;
         if (rel.startsWith('humanoids/')) {
@@ -647,33 +646,33 @@ export function resolveImageInfo(record, work, db) {
 
     // ── common: 形態共通リソース（1枚に全形態が描かれる素体画像）──────
     // concept (単一 PNG 名)
-    if (typeof imgs.concept_PNGName === 'string' && imgs.concept_PNGName && !isGenerated('concept_PNGName', imgs.concept_PNGName)) {
+    if (typeof imgs.concept_PNGName === 'string' && imgs.concept_PNGName && !skipDesignReference('concept_PNGName', imgs.concept_PNGName)) {
         out.common.concept = urlIfExists('concept', imgs.concept_PNGName);
     }
     // shortcut: 設定原画が無いレコードの代表参照は年賀絵原画（newYear_PNGPath）の先頭に固定
     //   （獣爾騎兵向け・2026-11-19 User 判断）。別のフィールドを代表参照にしたい作品が出たら typedef 宣言へ寄せる。
-    //   AI 生成物は代表に選ばず、その次の年賀絵を使う。
-    const newYear = Array.isArray(imgs.newYear_PNGPath) ? firstMade('newYear_PNGPath', imgs.newYear_PNGPath) : undefined;
+    //   公式デザイン参照に使える最初の年賀絵を選ぶ。
+    const newYear = Array.isArray(imgs.newYear_PNGPath) ? firstDesignReference('newYear_PNGPath', imgs.newYear_PNGPath) : undefined;
     if (!out.common.concept && newYear !== undefined) {
         out.common.main = urlIfExists('newYear', String(newYear));
     }
     // conceptAlt (複数 PNG 名) → concept_variants[]
     const conceptAlt = Array.isArray(imgs.conceptAlt_PNGName) ? imgs.conceptAlt_PNGName : [];
     for (const name of conceptAlt) {
-        if (typeof name !== 'string' || !name || isGenerated('conceptAlt_PNGName', name)) continue;
+        if (typeof name !== 'string' || !name || skipDesignReference('conceptAlt_PNGName', name)) continue;
         const url = urlIfExists('conceptAlt', name);
         if (url) out.common.concept_variants.push(url);
     }
     // catalog (chr-dsgn_catalog<N>)
-    if (typeof imgs.catalog_PNGName === 'string' && imgs.catalog_PNGName && !isGenerated('catalog_PNGName', imgs.catalog_PNGName)) {
+    if (typeof imgs.catalog_PNGName === 'string' && imgs.catalog_PNGName && !skipDesignReference('catalog_PNGName', imgs.catalog_PNGName)) {
         out.common.catalog = urlIfExists('catalog', imgs.catalog_PNGName);
     }
-    // designAlt (単一 / 複数どちらも許容。複数なら AI 生成物を除いた先頭を design_sheet に採用)
+    // designAlt (単一 / 複数どちらも許容。複数なら参照に使える先頭を design_sheet に採用)
     const designAltRaw = imgs.designAlt_PNGName;
     if (typeof designAltRaw === 'string' && designAltRaw) {
-        if (!isGenerated('designAlt_PNGName', designAltRaw)) out.common.design_sheet = urlIfExists('designAlt', designAltRaw);
+        if (!skipDesignReference('designAlt_PNGName', designAltRaw)) out.common.design_sheet = urlIfExists('designAlt', designAltRaw);
     } else if (Array.isArray(designAltRaw) && designAltRaw.length > 0) {
-        const first = firstMade('designAlt_PNGName', designAltRaw);
+        const first = firstDesignReference('designAlt_PNGName', designAltRaw);
         if (first !== undefined) out.common.design_sheet = urlIfExists('designAlt', String(first));
     }
 

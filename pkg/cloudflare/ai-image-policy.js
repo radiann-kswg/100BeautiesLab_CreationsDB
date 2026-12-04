@@ -6,15 +6,21 @@ export const AI_IMAGE_POLICY_KEY = 'policy/ai-image-policy.json';
 /** migration で確定した参照キー。生値を含め、別フィールドの許可を流用しない。 */
 export const imageReferenceKey = (work, db, field, value) => JSON.stringify([work, db, field, value]);
 
+/** 許可表のパス一覧は、既知の形式の物理パスだけを受け付ける。 */
+function validPathList(list) {
+  return Array.isArray(list) && list.every((value) => typeof value === 'string' && canonicalAIImagePath(value) === value);
+}
+
 /** 壊れた表や旧形式を許可側へ倒さない。 */
 function ready(policy) {
   return policy?.version === 1 && policy.complete === true
-    && Array.isArray(policy.paths) && Array.isArray(policy.references)
-    && policy.paths.every((value) => typeof value === 'string' && canonicalAIImagePath(value) === value)
+    && validPathList(policy.paths) && Array.isArray(policy.references)
     && policy.references.every((value) => typeof value === 'string')
-    // AI 生成物の表は後から足した項目。旧形式の表に無ければ空とみなし、あれば形を確かめる
-    && (policy.generatedPaths === undefined || (Array.isArray(policy.generatedPaths)
-      && policy.generatedPaths.every((value) => typeof value === 'string' && canonicalAIImagePath(value) === value)))
+    // 旧形式で追加項目が無ければ空の一覧を使う
+    && (policy.generatedPaths === undefined || validPathList(policy.generatedPaths))
+    && (policy.discouragedPaths === undefined || validPathList(policy.discouragedPaths))
+    && (policy.vrmReferences === undefined || (Array.isArray(policy.vrmReferences)
+      && policy.vrmReferences.every((value) => typeof value === 'string')))
     && policy.records && typeof policy.records === 'object' && !Array.isArray(policy.records)
     && policy.costumes && typeof policy.costumes === 'object' && !Array.isArray(policy.costumes)
     && Object.values(policy.costumes).every((rows) => Array.isArray(rows)
@@ -78,36 +84,35 @@ export function filterAIResponse(data, policy, { workKey, dbName, metadata = fal
   const valid = ready(policy);
   const paths = new Set(valid ? policy.paths : []);
   const references = new Set(valid ? policy.references : []);
+  const vrmReferences = new Set(valid ? policy.vrmReferences ?? [] : []);
   const blocked = new Set(valid ? policy.blockedValues : []);
   const contexts = new Map(Object.entries(valid ? policy.records : {}).map(([key, entry]) => [key,
     { indexKey: entry.indexKey, subKeys: entry.subKeys ?? null, allowed: new Set(entry.allowed) },
   ]));
   const permitted = (value) => paths.has(canonicalAIImagePath(value));
-  // AI 生成物は公式のデザイン参照に使わない。権利の許可（paths）とは別に、reference_images からだけ外す
-  const generated = new Set(valid ? policy.generatedPaths ?? [] : []);
-  const designReference = (value) => permitted(value) && !generated.has(canonicalAIImagePath(value));
+  // 旧形式の AI 生成物の一覧も、公式デザイン参照の非推奨として扱う
+  const discouraged = new Set(valid ? [...(policy.generatedPaths ?? []), ...(policy.discouragedPaths ?? [])] : []);
+  const designReference = (value) => permitted(value) && !discouraged.has(canonicalAIImagePath(value));
   const costumeRows = valid ? policy.costumes[workKey] ?? [] : [];
 
-  /** Images は migration で確定した参照キーだけを残す。 */
-  function filterImages(child, allowed, db) {
-    const images = {};
+  /** Images と VRMs は migration で確定した参照キーだけを残す。 */
+  function filterAssets(child, allowed, db, keys) {
+    const assets = {};
     if (allowed && child && typeof child === 'object' && !Array.isArray(child)) {
       for (const [field, raw] of Object.entries(child)) {
-        const accepted = (entry) => references.has(imageReferenceKey(workKey, db, field, entry));
-        if (Array.isArray(raw)) images[field] = raw.filter(accepted);
-        else if (accepted(raw)) images[field] = raw;
+        const accepted = (entry) => keys.has(imageReferenceKey(workKey, db, field, entry));
+        if (Array.isArray(raw)) assets[field] = raw.filter(accepted);
+        else if (accepted(raw)) assets[field] = raw;
       }
     }
-    return images;
+    return assets;
   }
 
   /**
-   * AI 生成物の印は、返す Images に残った値だけへ絞って渡す。
-   * 子キーが `*_PNGName` なので汎用の除去に任せると印ごと消え、AI 生成物を見分けられなくなる。
+   * AI 生成・進捗の印は、返すコンテナに残った値だけへ絞って渡す。
    */
-  function filterGenerationMarks(marks, images, allowed, db) {
+  function filterMarks(marks, kept) {
     if (marks === null) return null;
-    const kept = filterImages(images, allowed, db);
     const output = {};
     if (!marks || typeof marks !== 'object' || Array.isArray(marks)) return output;
     for (const [field, values] of Object.entries(marks)) {
@@ -132,16 +137,18 @@ export function filterAIResponse(data, policy, { workKey, dbName, metadata = fal
     for (const [key, child] of Object.entries(value)) {
       if (key === 'Images_AIOptout' || key === 'Images_Appearance' || key === '_DBCrossLinkPath') continue;
       if (metadata && (key === 'AppearanceDetail' || key === 'AIHints')) continue;
-      if (key === 'Images') {
-        output[key] = child === null ? null : filterImages(child, allowed, db);
+      if (key === 'Images' || key === 'VRMs') {
+        output[key] = child === null ? null : filterAssets(child, allowed, db, key === 'Images' ? references : vrmReferences);
         continue;
       }
-      if (key === 'Images_AIGeneration') {
-        output[key] = filterGenerationMarks(child, value.Images, allowed, db);
+      const marks = /^(Images|VRMs)_(?:AIGeneration|WIP)$/.exec(key);
+      if (marks) {
+        const container = marks[1];
+        output[key] = filterMarks(child, filterAssets(value[container], allowed, db, container === 'Images' ? references : vrmReferences));
         continue;
       }
       // Images 以外の画像型の例は、その参照の許諾根拠が確定していないため除く。
-      if (/(?:_PNGName|_PNGPath)$/.test(key) || key === 'DB_Image') continue;
+      if (/(?:_PNGName|_PNGPath|_VRMPath)$/.test(key) || key === 'DB_Image') continue;
       if (key === 'reference_images') {
         output[key] = filterAIImageReferences({ reference_images: child }, (ref) => allowed && designReference(ref)).reference_images;
         continue;

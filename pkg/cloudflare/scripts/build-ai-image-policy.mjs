@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { applyCommons, isPublicRecord } from '../worker.js';
 import { findSecondaryDef } from '../../../tools/patch-aihints.mjs';
-import { canonicalAIImagePath, createImagePermissionIndex, filterAIImageReferences, filterCostumeOptouts, isAIGeneratedAsset, isImageOptedOut, parseDbCrossLinkPath, validateImageOptouts } from '../../ai-image-policy.mjs';
+import { canonicalAIImagePath, createImagePermissionIndex, filterAIImageReferences, filterCostumeOptouts, isAIGeneratedAsset, parseDbCrossLinkPath, resolveAssetAIOptout, validateAssetOptouts } from '../../ai-image-policy.mjs';
 import { AI_IMAGE_POLICY_KEY, imageReferenceKey } from '../ai-image-policy.js';
 import { findJsonFiles, resolveIdxSpec, buildIdxValue, resolveDbBasePath, CONVENTIONAL_FILES, parseCommonArgs, WRANGLER_CMD, WRANGLER_BASE_ARGS, SPAWN_OPTS_BASE } from './migrate-common.mjs';
 
@@ -68,7 +68,7 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
     }
     return { ...base, Databases: databases };
   }
-  const fieldsOf = (type) => type?.$DefType?.filter((entry) => entry?.hashTag === 'Images').flatMap((entry) => Array.isArray(entry.$type) ? entry.$type : []) ?? [];
+  const fieldsOf = (type, container) => type?.$DefType?.filter((entry) => entry?.hashTag === container).flatMap((entry) => Array.isArray(entry.$type) ? entry.$type : []) ?? [];
   const registeredFiles = new Map();
   for (const dir of byDir.keys()) {
     for (const [metaKey, dbEntry] of Object.entries(workMetaFor(dir).Databases)) {
@@ -110,11 +110,13 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
     const layerType = files.get(`${dirname(file).replace(/\\/g, '/')}/db_type.json`);
     const prefix = file.match(/(?:^|\/)(db|ref|trans)_/)?.[1];
     const metaKey = registered?.metaKey ?? `#${prefix === 'ref' ? 'Ref' : prefix === 'trans' ? 'Loc' : 'DB'}_${db}`;
+    const types = [files.get('db_type.json'), workType, layerType];
     const source = {
       key: work?.key ?? '#' + dir, dir, db, work, metaKey, dbEntry: registered?.dbEntry ?? workMeta.Databases[metaKey], workMeta, rows,
       // D1 の idx_key / idx_value と同じ形（ネスト型は分類と番号を並べた複合トークン）で許可を記録する
       idxSpec: resolveIdxSpec(layerType?.[`$IndexDef_${db}`] ?? layerType?.$IndexDef ?? workType?.[`$IndexDef_${db}`] ?? workType?.$IndexDef),
-      fields: [...fieldsOf(files.get('db_type.json')), ...fieldsOf(workType), ...fieldsOf(layerType)],
+      fields: types.flatMap((type) => fieldsOf(type, 'Images')),
+      vrmFields: types.flatMap((type) => fieldsOf(type, 'VRMs')),
     };
     const costumeRows = costumeRowsFor(dir);
     if (!Array.isArray(costumeRows)) throw new Error(`Costume辞書が配列ではありません: ${dir}`);
@@ -124,10 +126,13 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
     contexts.set(`${source.key}/${db}`, source);
   }
   const permission = createImagePermissionIndex();
+  const vrmPermission = createImagePermissionIndex();
   const candidates = [];
+  const vrmCandidates = [];
   const blockedValues = new Set();
   // AI 生成物の物理パス。権利（paths）とは別の軸で、AI API の `reference_images`（デザイン参照）からだけ外す
   const generated = new Set();
+  const discouraged = new Set();
   const records = {};
 
   /** 型とカタログに従って文字列の画像値から物理画像パスを作る。未知origin・親参照は共有関数で拒否する。 */
@@ -168,11 +173,11 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
   }
 
   for (const context of sources) {
-    const { key, db, dbEntry, work, workMeta, idxSpec, fields } = context;
+    const { key, db, dbEntry, work, workMeta, idxSpec, fields, vrmFields } = context;
     const entry = records[`${key}/${db}`] ??= { indexKey: idxSpec.idxKey, subKeys: idxSpec.subKeys, allowed: [], denied: [] };
     const rows = applyCommons(context.rows, { ...workMeta, Databases: { ...workMeta.Databases, [`#DB_${db}`]: dbEntry } }, db);
     for (const record of rows) {
-      validateImageOptouts(record, fields);
+      validateAssetOptouts(record, fields);
       const secondary = findSecondaryDef(record, dbEntry?._Secondaries ?? dbEntry?.Secondaries);
       const flags = [work?.info.Works_Hidden, dbEntry?.DB_Hidden, dbEntry?.AI_Optout, secondary?.AI_Optout, record.AI_Optout];
       const allowed = Boolean(work && dbEntry) && isPublicRecord(record) && flags.every((flag) => flag === undefined || flag === false);
@@ -183,16 +188,33 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
         for (const raw of Array.isArray(value) ? value : [value]) {
           const paths = imagePaths(raw, context, field);
           const resolved = paths.filter(Boolean);
-          const permitted = allowed && !isImageOptedOut(record, fields, field, raw);
+          const options = { resolveTargetFields: (link) => linkTarget(link, context)?.fields };
+          const optout = resolveAssetAIOptout(record, fields, field, raw, options);
+          const permitted = allowed && optout !== true;
           // cross-link単独ではtarget側の許可を立証しない。拒否はどちらからでも、全 `_IsoPath` へ効かせる。
           for (const path of resolved) {
             if (!raw?._DBCrossLinkPath || !permitted) permission.add(path, permitted && existsSync(join(repoRoot, path)));
           }
-          if (isAIGeneratedAsset(record, fields, field, raw, { resolveTargetFields: (link) => linkTarget(link, context)?.fields })) {
+          if (optout === null) for (const path of resolved) discouraged.add(path);
+          if (isAIGeneratedAsset(record, fields, field, raw, options)) {
             for (const path of resolved) generated.add(path);
           }
           if (resolved.length && resolved.length === paths.length) candidates.push({ paths: resolved, key: imageReferenceKey(key, db, field, raw), raw });
           else if (typeof raw === 'string') blockedValues.add(raw);
+        }
+      }
+      if (record.VRMs) validateAssetOptouts(record, vrmFields, { container: 'VRMs' });
+      for (const [field, value] of Object.entries(record.VRMs ?? {})) {
+        const category = /^([A-Za-z0-9_-]+)_VRMPath$/.exec(field)?.[1];
+        if (!category) continue;
+        for (const raw of Array.isArray(value) ? value : [value]) {
+          if (typeof raw !== 'string') continue;
+          const relativeModel = raw.replace(/\.(vrm|png)$/i, '');
+          if (!/^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+$/.test(relativeModel)) continue;
+          const path = `data/${context.dir}/VRMs/DB_${db}/${category}/${relativeModel}.vrm`;
+          const optout = resolveAssetAIOptout(record, vrmFields, field, raw, { container: 'VRMs' });
+          vrmPermission.add(path, allowed && optout !== true && existsSync(join(repoRoot, path)));
+          vrmCandidates.push({ path, key: imageReferenceKey(key, db, field, raw) });
         }
       }
     }
@@ -213,7 +235,8 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
   }
   return {
     version: 1, complete: true, paths: permission.paths().sort(), references: [...new Set(references)], records, costumes,
-    blockedValues: [...blockedValues], generatedPaths: [...generated].sort(),
+    blockedValues: [...blockedValues], generatedPaths: [...generated].sort(), discouragedPaths: [...discouraged].sort(),
+    vrmReferences: [...new Set(vrmCandidates.filter(({ path }) => vrmPermission.has(path)).map(({ key }) => key))],
   };
 }
 
