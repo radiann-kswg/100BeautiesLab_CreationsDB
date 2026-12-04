@@ -176,3 +176,59 @@ describe('keyedDialogue: MotifCommentaries（$Def_MotifCommentary）', () => {
 		expect(format({ Topic: 'LifePath', TopicValue: 3 }, MOTIF_TYPE, 'jp')).toBe('');
 	});
 });
+
+describe('keyedDialogue: 評価（TopicRank / role dialogueRank）', () => {
+	it('$Def_MotifCommentary に評価の子要素が宣言されている', () => {
+		const def = globalMeta.General.$VarsDef.$Def_MotifCommentary.$DefType;
+		const rank = def.find((e) => e?.$display?.role === 'dialogueRank');
+		expect(rank?.hashTag).toBe('TopicRank');
+		expect(rank?.$type).toContain('$EnumDef_Rank');
+	});
+
+	it('本文が空でも評価があればキー［評価］の行を出す', () => {
+		const item = { Topic: 'LifePath', TopicValue: 3, TopicRank: { Rank: 'S' } };
+		expect(format(item, MOTIF_TYPE, 'jp')).toBe('ライフパス3［S］');
+		expect(format(item, MOTIF_TYPE, 'en')).toBe('Life Path 3 [S]');
+	});
+
+	it('本文と補足があれば評価付きの見出しへ連結する', () => {
+		const item = {
+			Topic: 'LifePath',
+			TopicValue: 3,
+			TopicRank: { Rank: 'A' },
+			value_JP: '本文',
+			about_JP: '補足'
+		};
+		expect(format(item, MOTIF_TYPE, 'jp')).toBe('ライフパス3［A］：本文（補足）');
+	});
+
+	it('hideText でマスクした評価は辞書ラベルで出す', () => {
+		const item = { Topic: 'LifePath', TopicValue: 3, TopicRank: { Rank: { hideText: '判定不能' } } };
+		expect(format(item, MOTIF_TYPE, 'jp')).toBe('ライフパス3［判定不能］');
+		expect(format(item, MOTIF_TYPE, 'en')).toBe('Life Path 3 [Unjudgeble]');
+	});
+
+	// 実画面の fallbackFormat は formatValueForDisplay 経由で同じ wrapper を呼び直し、見出しを返す
+	it('mix（和英併記）で本文なしの評価は見出しを二重に付けない', () => {
+		const item = { Topic: 'LifePath', TopicValue: 3, TopicRank: { Rank: 'S' } };
+		const reentrant = (it2) => K.formatKeyedDialogueItem(it2, {
+			pageLang: 'jp',
+			schemaType: MOTIF_TYPE,
+			workMeta: metaForLookup,
+			globalDefType: globalType,
+			fallbackFormat: () => ''
+		});
+		const text = K.formatKeyedDialogueItem(item, {
+			pageLang: 'mix',
+			schemaType: MOTIF_TYPE,
+			workMeta: metaForLookup,
+			globalDefType: globalType,
+			fallbackFormat: reentrant
+		});
+		expect(text).toBe('ライフパス3［S］');
+	});
+
+	it('評価も本文も無ければ行を作らない', () => {
+		expect(format({ Topic: 'LifePath', TopicValue: 3, TopicRank: null }, MOTIF_TYPE, 'jp')).toBe('');
+	});
+});

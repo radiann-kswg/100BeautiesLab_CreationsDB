@@ -251,6 +251,8 @@
      - 2026-12-03: `MotifCommentaries` の `Topic` / `TopicValue` を 118 件へ機械的に入れた（本文は null のまま）。
        詳細は [2026-12-03_progress_motif-topic-autofill.md](./2026-12-03_progress_motif-topic-autofill.md)
      - 2026-12-04 の User 依頼で Angel の解説118件を入力し、HebrewNumeral 115件の語釈を `value` に移した。[作業ログ](./2026-12-04_progress_numbertales-angel-hebrew.md)
+     - 2026-12-04: アンオースドロジカの人形兵ゼロイド 97 体に数字の吉凶（流派別＋総合 Tier、`TopicRank`）を入れた。
+       詳細は [2026-12-04_progress_ul-motif-topic.md](./2026-12-04_progress_ul-motif-topic.md)
   2. Issue #13 へ確定した命名・形式をコメントして Bot 側とフィールド名を揃える（Issue は OPEN 継続）
   3. `*specAbout` の `*specStats` 集約は **T-34** へ分離
 - **制約**: 内容文（`value_JP` / `about_JP`）と辞書語彙の拡張は User 監修・手動入力。
@@ -372,6 +374,7 @@
 | ログ | 主題 | 関連タスク | 状態 |
 | --- | --- | --- | --- |
 | [2026-07-25_remaining-task.md](./2026-07-25_remaining-task.md) | **本ファイル**（残タスクの起点） | — | 🟢 現行 |
+| [2026-12-04_progress_ul-motif-topic.md](./2026-12-04_progress_ul-motif-topic.md) | 人形兵ゼロイドの「数字についての語り」（`MotifCommentaries`）に数字の吉凶（`TopicRank`）を入れる | T-25 | 🟡 目視確認・英訳確認待ち |
 | [2026-12-03_progress_motif-topic-autofill.md](./2026-12-03_progress_motif-topic-autofill.md) | ナンバーテールズの「数秘についての語り」（`MotifCommentaries`）の `Topic` / `TopicValue` 自動投入と、本文が空の枠をロールプレイプロンプトに出さないガード（`sub3` で実施） | **T-25** | 🟡 PR #100 でレビュー中。解説本文は User 入力待ち |
 | [2026-11-30_progress_claude-codex-handoff.md](./2026-11-30_progress_claude-codex-handoff.md) | Claude の作業履歴と Codex への引き継ぎ | — | 正典・入口を更新。11/30 時点の関連する残件を記録 |
 | [2026-11-30_progress_ai-content-policy.md](./2026-11-30_progress_ai-content-policy.md) | ガイドラインの違反行為・OK/NG リストを AI 向けに機械可読化（`data/ai_content_policy.json`） | — | 🟡 両ブランチへ push・CreationsAI PR #8 取り込み・データセット生成まで確認。フォークの除外リスト判断は残り |
