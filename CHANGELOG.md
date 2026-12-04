@@ -1,5 +1,10 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### アンオースドロジカのオートマトンにメカデザイン検討画像の欄を足す（2026-12-04）
+
+- `data/Works_UnauthedLogica/DataBases/db_type.json` の `Images` に `mechaWip_PNGPath`（`#PNGFilePath[]`、`isAIGeneration: true`、表示名「メカデザイン検討(WIP・AI生成)」）を足した。画像は `Images/DB_<DbName>/mechaWip/<値>.png` に置く。理由: UnauthedLogica-GeneratorsAI のメカデザイン工程（第一〜第三工程）の出力を、AI 生成物かつ進捗絵として仮に収録するため。フィールド単位の宣言なので、この欄の画像はすべてサイトで「AI生成」と表示され、CreationsAI・GeneratorsAI は公式の設定画として参照しない。
+- 下流への波及: あり（UnauthedLogica の typedef に画像欄が 1 つ増える）。既存レコードの値は変えていない。
+
 ### 台詞リストに評価（`TopicRank` / `dialogueRank`）を足す（2026-12-04）
 
 - `data/db_meta.json` の `$Def_MotifCommentary` に子要素 `TopicRank`（`$EnumDef_Rank,$EnumLink|#Null`、`$display.role: "dialogueRank"`）を足した。`lib/basic-renders/keyedDialogue.js` は、この役割の子要素を見出しの後ろへ `ライフパス3［S］`（英語は `Life Path 3 [S]`）の形で付け、`hideText`（`#List_hideText` のコード）でマスクした評価は辞書ラベル（`判定不能` / `Unjudgeble`）で出す。本文が空でも評価があれば見出しだけの行を出す。理由: アンオースドロジカの人形兵ゼロイドへ、数字の吉凶を流派別・総合の SABC で載せるため（数値は `$EnumDef_Rank` の値で持ち、本文は User が書く）。
