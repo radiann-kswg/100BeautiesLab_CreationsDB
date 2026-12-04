@@ -1,5 +1,14 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 進捗画像の印（`isWIP` / `Images_WIP` / `VRMs_WIP`）を足す（2026-12-04）
+
+- `pkg/ai-image-policy.mjs` に `validateWIPMarks()` / `isWIPAsset()` を足した。形は `isAIGeneration` と同じで、フィールド定義の `isWIP: true`（そのフィールドのファイルすべて）か、レコードの `Images_WIP` / `VRMs_WIP`（ファイル単位、元の文字列と完全一致）で示す。共通部分は `validateFlagMarks()` / `isFlaggedAsset()` にまとめた。理由: 進捗絵を AI 生成かどうかとは別に示すため（UnauthedLogica のメカデザイン検討画像のように、AI 生成かつ進捗の画像がある）。表示だけの軸で、AI 利用の許否は変えない。
+- `data/db_type.json` に `Images_WIP`、`Works_NumberTales` の typedef に `VRMs_WIP` を足した（`$enrich: false` / `$display.auto: false`）。`lib/data-common.js` `mergeFromLinkedRecord()` は、同じ DB のルート `_DBLink` で `Images` / `VRMs` を継承したとき `<key>_WIP` も一緒に引き継ぐ。
+- `pages/characters.js` / `lib/section-renders/vrmViewer.js`: ギャラリー・ポスター・3D アバターに「進捗」/「WIP」バッジ（`.wip-badge`）を付け、AI 生成バッジがあればその後ろに置く。代替テキストの注記は「（AI生成・進捗）」とまとめる。`pages/characters.sass` にバッジの見た目を足し、`asset-version` を `2026.12.04.1` に上げた。
+- 下流への波及: あり（`db_type.json` の宣言・`pkg/ai-image-policy.mjs`・`lib/data-common.js` の enrich・`pages/characters.js` の表示）。印の無い画像の表示は変わらない。
+- テスト: `tests/ai-image-policy.test.js`・`tests/pages.characters.ui-output.test.js`・`tests/section-renders.vrmViewer.test.js`・`tests/enrich.dblink.jump.merge.test.js`。仕様は `docs/schema-meta-processing.md`。
+- データ: UnauthedLogica の `mechaWip_PNGPath` に `isWIP: true` を足した（AI 生成かつ進捗として表示する）。
+
 ### アンオースドロジカのオートマトンにメカデザイン検討画像の欄を足す（2026-12-04）
 
 - `data/Works_UnauthedLogica/DataBases/db_type.json` の `Images` に `mechaWip_PNGPath`（`#PNGFilePath[]`、`isAIGeneration: true`、表示名「メカデザイン検討(WIP・AI生成)」）を足した。画像は `Images/DB_<DbName>/mechaWip/<値>.png` に置く。理由: UnauthedLogica-GeneratorsAI のメカデザイン工程（第一〜第三工程）の出力を、AI 生成物かつ進捗絵として仮に収録するため。フィールド単位の宣言なので、この欄の画像はすべてサイトで「AI生成」と表示され、CreationsAI・GeneratorsAI は公式の設定画として参照しない。

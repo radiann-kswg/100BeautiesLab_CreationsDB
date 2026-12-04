@@ -919,11 +919,13 @@ describe('_DBLink / _Jump merge (in-process)', () => {
     expect(e.Secret).toBe('');
   });
   it.each([
-    ['Images', { concept_PNGName: ['a', 'b'] }],
-    ['VRMs', { corefolder_VRMPath: ['57/a', '57/b'] }]
-  ])('同じ DB のルート _DBLink で %s を継承したときは、AI 生成物の印も一緒に引き継ぐ', async (container, assets) => {
+    ['Images', '_AIGeneration', { concept_PNGName: ['a', 'b'] }],
+    ['VRMs', '_AIGeneration', { corefolder_VRMPath: ['57/a', '57/b'] }],
+    ['Images', '_WIP', { concept_PNGName: ['a', 'b'] }],
+    ['VRMs', '_WIP', { corefolder_VRMPath: ['57/a', '57/b'] }]
+  ])('同じ DB のルート _DBLink で %s を継承したときは、印（%s）も一緒に引き継ぐ', async (container, suffix, assets) => {
     const field = Object.keys(assets)[0];
-    const markKey = `${container}_AIGeneration`;
+    const markKey = `${container}${suffix}`;
     const mark = { [field]: [assets[field][1]] };
     class SameDbFetcher extends TestDataFetcher {
       async readDB(workId, dbName) {

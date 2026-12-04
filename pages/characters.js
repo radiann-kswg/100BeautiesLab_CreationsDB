@@ -255,6 +255,11 @@ export function __isAIGeneratedAssetForTest(record, container, fieldName, rawVal
 	return isAIGeneratedAssetWithTypeDefs(record, container, fieldName, rawValue, workTypeDef, globalTypeDef);
 }
 
+/** work / global の宣言を合流させた進捗画像（WIP）判定のテスト用フック */
+export function __isWIPAssetForTest(record, container, fieldName, rawValue, workTypeDef, globalTypeDef = {}) {
+	return isWIPAssetWithTypeDefs(record, container, fieldName, rawValue, workTypeDef, globalTypeDef);
+}
+
 export async function __buildImageGalleryForTest(workId, record, imageFields, dbName = 'Primary', layer = '') {
 	return buildImageGallery(workId, record, imageFields, dbName, layer);
 }
@@ -872,16 +877,40 @@ function getAIGenerationLabel(lang = getCurrentPageLanguage()) {
 }
 
 /**
+ * 「進捗」（制作途中の画像・モデル）表示の文言を現在の表示言語で返す
+ * @param {string} [lang] - 'jp' | 'en'（省略時は現在のページ言語）
+ * @returns {string}
+ */
+function getWIPLabel(lang = getCurrentPageLanguage()) {
+	return lang === 'en' ? 'WIP' : '進捗';
+}
+
+/**
+ * キャプションや読み上げ用の文言へ「AI生成」「進捗」の注記を付ける
+ * @param {string} text - 元の文言
+ * @param {{ aiGenerated?: boolean, wip?: boolean }} flags - 付ける注記
+ * @param {string} [lang] - 'jp' | 'en'
+ * @returns {string} 注記が無ければ元の文言
+ */
+function appendAssetNotes(text, flags = {}, lang = getCurrentPageLanguage()) {
+	const base = str(text).trim();
+	const labels = [];
+	if (flags.aiGenerated === true) labels.push(getAIGenerationLabel(lang));
+	if (flags.wip === true) labels.push(getWIPLabel(lang));
+	if (!labels.length) return base;
+	const note = labels.join(lang === 'en' ? ', ' : '・');
+	if (!base) return note;
+	return lang === 'en' ? `${base} (${note})` : `${base}（${note}）`;
+}
+
+/**
  * キャプションや読み上げ用の文言へ「AI生成」の注記を付ける
  * @param {string} text - 元の文言
  * @param {string} [lang] - 'jp' | 'en'
  * @returns {string}
  */
 function appendAIGenerationNote(text, lang = getCurrentPageLanguage()) {
-	const base = str(text).trim();
-	const label = getAIGenerationLabel(lang);
-	if (!base) return label;
-	return lang === 'en' ? `${base} (${label})` : `${base}（${label}）`;
+	return appendAssetNotes(text, { aiGenerated: true }, lang);
 }
 
 /**
@@ -894,6 +923,19 @@ function createAIGenerationBadge(extraClass = '', options = {}) {
 	const props = { class: ['ai-generation-badge', extraClass].filter(Boolean).join(' ') };
 	if (options.ariaHidden) props['aria-hidden'] = 'true';
 	return el('span', props, [getAIGenerationLabel()]);
+}
+
+/**
+ * 進捗画像（制作途中の画像・3Dアバター）に重ねる「進捗」バッジを作る
+ * - 「AI生成」バッジと同時に出るときは、sass の `.ai-generation-badge + .wip-badge` で下にずらす
+ * @param {string} [extraClass] - 位置調整用の追加クラス（例: 'wip-badge--poster'）
+ * @param {{ ariaHidden?: boolean }} [options] - 親要素が aria-label で注記を読み上げるときは true
+ * @returns {HTMLElement}
+ */
+function createWIPBadge(extraClass = '', options = {}) {
+	const props = { class: ['wip-badge', extraClass].filter(Boolean).join(' ') };
+	if (options.ariaHidden) props['aria-hidden'] = 'true';
+	return el('span', props, [getWIPLabel()]);
 }
 
 /**
@@ -913,10 +955,34 @@ function createAIGenerationBadge(extraClass = '', options = {}) {
  * @returns {boolean}
  */
 function isAIGeneratedAssetValue(record, container, fieldName, rawValue, fieldDecl) {
+	return isFlaggedAssetValue(record, container, fieldName, rawValue, fieldDecl, 'isAIGeneration', '_AIGeneration');
+}
+
+/**
+ * 画像・3Dアバターの1ファイルが進捗画像（制作途中）かを判定する
+ * - 規則は isAIGeneratedAssetValue() と同じで、宣言は `isWIP`、ファイル単位の印は `<container>_WIP`
+ *   （`pkg/ai-image-policy.mjs` の `isWIPAsset()` と同じ）。表示用の印で、AI 利用の可否には関係しない
+ * @param {Object} record @param {'Images'|'VRMs'} container @param {string} fieldName @param {*} rawValue
+ * @param {{ isWIP?: boolean }|null} fieldDecl
+ * @returns {boolean}
+ */
+function isWIPAssetValue(record, container, fieldName, rawValue, fieldDecl) {
+	return isFlaggedAssetValue(record, container, fieldName, rawValue, fieldDecl, 'isWIP', '_WIP');
+}
+
+/**
+ * isAIGeneratedAssetValue() / isWIPAssetValue() の共通部分
+ * @param {Object} record @param {'Images'|'VRMs'} container @param {string} fieldName @param {*} rawValue
+ * @param {Object|null} fieldDecl - そのフィールドの宣言（未宣言なら null）
+ * @param {'isAIGeneration'|'isWIP'} flag - フィールド宣言の真偽値キー
+ * @param {'_AIGeneration'|'_WIP'} suffix - レコードのファイル単位の印のキー接尾辞
+ * @returns {boolean}
+ */
+function isFlaggedAssetValue(record, container, fieldName, rawValue, fieldDecl, flag, suffix) {
 	if (!fieldDecl || typeof fieldDecl !== 'object') return false;
-	if (fieldDecl.isAIGeneration === true) return true;
+	if (fieldDecl[flag] === true) return true;
 	if (typeof rawValue !== 'string') return false;
-	const marks = record?.[`${container}_AIGeneration`];
+	const marks = record?.[`${container}${suffix}`];
 	const listed = marks && typeof marks === 'object' ? marks[fieldName] : null;
 	return Array.isArray(listed) && listed.includes(rawValue);
 }
@@ -949,9 +1015,9 @@ function getAssetContainerFieldDefs(container, workTypeDef, globalTypeDef = {}) 
 }
 
 /**
- * 同じフィールド名の宣言が複数（work と global）あるとき、AI 生成物の判定に使う 1 つの宣言へまとめる
- * - どれか 1 つでも `isAIGeneration: true` なら `{ isAIGeneration: true }` を返す
- * - それ以外は最初の宣言（work 優先）を返し、宣言が無ければ null
+ * 同じフィールド名の宣言が複数（work と global）あるとき、AI 生成物・進捗画像の判定に使う 1 つの宣言へまとめる
+ * - 最初の宣言（work 優先）を元に、`isAIGeneration` / `isWIP` はどれか 1 つでも true なら true にする
+ * - 宣言が無ければ null
  * @param {Array<Object>} fieldDefs - getAssetContainerFieldDefs() の戻り値
  * @param {string} fieldName
  * @returns {Object|null}
@@ -959,7 +1025,11 @@ function getAssetContainerFieldDefs(container, workTypeDef, globalTypeDef = {}) 
 function pickAssetFieldDecl(fieldDefs, fieldName) {
 	const declared = (Array.isArray(fieldDefs) ? fieldDefs : []).filter((def) => def?.hashTag === fieldName);
 	if (!declared.length) return null;
-	return declared.find((def) => def.isAIGeneration === true) || declared[0];
+	return {
+		...declared[0],
+		isAIGeneration: declared.some((def) => def.isAIGeneration === true),
+		isWIP: declared.some((def) => def.isWIP === true)
+	};
 }
 
 /**
@@ -975,24 +1045,39 @@ function isAIGeneratedAssetWithTypeDefs(record, container, fieldName, rawValue, 
 }
 
 /**
+ * work / global の typedef を合流させて、アセット（`Images` / `VRMs`）の 1 ファイルが進捗画像かを判定する
+ * @param {Object} record @param {'Images'|'VRMs'} container @param {string} fieldName @param {*} rawValue
+ * @param {Object|Array} workTypeDef @param {Object|Array} [globalTypeDef]
+ * @returns {boolean}
+ */
+function isWIPAssetWithTypeDefs(record, container, fieldName, rawValue, workTypeDef, globalTypeDef = {}) {
+	const fieldDefs = getAssetContainerFieldDefs(container, workTypeDef, globalTypeDef);
+	return isWIPAssetValue(record, container, fieldName, rawValue, pickAssetFieldDecl(fieldDefs, fieldName));
+}
+
+/**
  * ギャラリー用の拡大ボタン付き画像カードを生成
- * @param {{url?: string, alt?: string, caption?: string, aiGenerated?: boolean}} imgData
- *   `aiGenerated: true` なら「AI生成」バッジを重ね、読み上げ文言と拡大表示のキャプションにも注記する
+ * @param {{url?: string, alt?: string, caption?: string, aiGenerated?: boolean, wip?: boolean}} imgData
+ *   `aiGenerated: true` なら「AI生成」、`wip: true` なら「進捗」のバッジを重ね、
+ *   読み上げ文言と拡大表示のキャプションにも注記する
  * @returns {HTMLElement}
  */
 function createGalleryImageItem(imgData) {
 	const lang = getCurrentPageLanguage();
 	const aiGenerated = imgData?.aiGenerated === true;
+	const wip = imgData?.wip === true;
+	const notes = { aiGenerated, wip };
 	const altText = str(imgData?.alt).trim() || (lang === 'en' ? 'Image' : '画像');
 	const captionText = str(imgData?.caption).trim();
 	// 注記は元の文言（altText / captionText）に 1 回だけ付ける。キャプションが無いときに alt と二重にしない
-	const imageAlt = aiGenerated ? appendAIGenerationNote(altText, lang) : altText;
-	const previewLabel = aiGenerated ? appendAIGenerationNote(captionText || altText, lang) : (captionText || altText);
+	const imageAlt = appendAssetNotes(altText, notes, lang);
+	const previewLabel = appendAssetNotes(captionText || altText, notes, lang);
 	const zoomLabel = lang === 'en' ? `${previewLabel} (zoom)` : `${previewLabel} を拡大表示`;
 	const zoomHint = lang === 'en' ? 'Zoom' : '拡大';
 	const lightboxCaption = previewLabel;
 
-	return el('div', { class: aiGenerated ? 'image-item image-item--ai-generated' : 'image-item' }, [
+	const itemClass = ['image-item', aiGenerated ? 'image-item--ai-generated' : '', wip ? 'image-item--wip' : ''].filter(Boolean).join(' ');
+	return el('div', { class: itemClass }, [
 		el('button', {
 			type: 'button',
 			class: 'image-zoom-trigger',
@@ -1012,6 +1097,7 @@ function createGalleryImageItem(imgData) {
 			}),
 			// ボタンの aria-label が注記を読み上げるので、バッジ自体は読み上げ対象から外す
 			aiGenerated ? createAIGenerationBadge('', { ariaHidden: true }) : null,
+			wip ? createWIPBadge('', { ariaHidden: true }) : null,
 			el('span', { class: 'image-zoom-hint', 'aria-hidden': 'true' }, [zoomHint])
 		].filter(Boolean)),
 		captionText ? el('div', { class: 'caption' }, [captionText]) : null
@@ -2395,9 +2481,11 @@ function extractImageFields(workTypeDef, globalTypeDef = {}) {
 				console.log(`🎯 Found ${item.hashTag} container (${source}):`, item.$type);
 				for (const child of item.$type) {
 					// 同じフィールドが global と work の両方で宣言されているとき、表示仕様は先に見た方を使うが、
-					// isAIGeneration はどちらかにあれば有効にする（宣言の合流は pkg/ai-image-policy.mjs と同じ）
-					if (child?.hashTag && child.isAIGeneration === true && imageContainerSpecs.has(child.hashTag)) {
-						imageContainerSpecs.get(child.hashTag).isAIGeneration = true;
+					// isAIGeneration / isWIP はどちらかにあれば有効にする（宣言の合流は pkg/ai-image-policy.mjs と同じ）
+					if (child?.hashTag && imageContainerSpecs.has(child.hashTag)) {
+						const known = imageContainerSpecs.get(child.hashTag);
+						if (child.isAIGeneration === true) known.isAIGeneration = true;
+						if (child.isWIP === true) known.isWIP = true;
 					}
 					if (child.hashTag && !processedFields.has(child.hashTag)) {
 						const { category, priority } = getImageCategory(child.hashTag, child.$type);
@@ -2419,6 +2507,8 @@ function extractImageFields(workTypeDef, globalTypeDef = {}) {
 							order: imageFields.length,
 							// フィールド単位の AI 生成物宣言（全ファイルに「AI生成」を表示する）
 							isAIGeneration: child.isAIGeneration === true,
+							// フィールド単位の進捗画像宣言（全ファイルに「進捗」を表示する）
+							isWIP: child.isWIP === true,
 							source
 						};
 						imageFields.push(fieldSpec);
@@ -4642,7 +4732,8 @@ async function resolveTargetImageFieldMeta(targetWorkId, targetDB, targetField) 
 		type: match.type,
 		category: match.category,
 		layer,
-		isAIGeneration: match.isAIGeneration === true
+		isAIGeneration: match.isAIGeneration === true,
+		isWIP: match.isWIP === true
 	};
 }
 
@@ -4688,12 +4779,14 @@ async function hasCrossLinkTargetDB(targetWorkId, targetDB) {
  * `_IsoPath` は同じフィールドを指すので、全件に同じ値が付く。
  * wrapperオブジェクトが誤って buildImagePath に渡り "[object Object].png" になることも防ぐ。
  * @param {string} workId @param {string} dbName @param {Object} field @param {*} val @param {string} layer
- * @returns {Promise<Array<{url: string, targetAIGenerated: boolean}>>} 解決できなければ空配列
+ * `targetWIP` も同様に、参照先フィールドが `isWIP: true` のとき true。
+ * @returns {Promise<Array<{url: string, targetAIGenerated: boolean, targetWIP: boolean}>>} 解決できなければ空配列
  */
 async function resolveImageValueToEntries(workId, dbName, field, val, layer = '') {
 	const resolver = globalThis.DBCrossLinkPathResolver;
 	if (resolver?.isDBCrossLinkPathWrapper?.(val)) {
 		let targetAIGenerated = false;
+		let targetWIP = false;
 		const resolveOptions = {
 			currentWorkId: workId,
 			currentDbName: dbName,
@@ -4703,6 +4796,7 @@ async function resolveImageValueToEntries(workId, dbName, field, val, layer = ''
 			hasTargetDB: hasCrossLinkTargetDB,
 			buildPath: (targetWorkId, targetDB, fieldMeta, isoPath, targetLayer) => {
 				if (fieldMeta?.isAIGeneration === true) targetAIGenerated = true;
+				if (fieldMeta?.isWIP === true) targetWIP = true;
 				return buildImagePath(resolveWorkDirName(targetWorkId), targetDB, fieldMeta, isoPath, targetLayer, resolveImagesRootOverride(targetWorkId));
 			}
 		};
@@ -4710,11 +4804,11 @@ async function resolveImageValueToEntries(workId, dbName, field, val, layer = ''
 		const urls = typeof resolver.resolveDBCrossLinkPathAll === 'function'
 			? await resolver.resolveDBCrossLinkPathAll(val, resolveOptions)
 			: [await resolver.resolveDBCrossLinkPath?.(val, resolveOptions)];
-		return Array.isArray(urls) ? urls.filter(Boolean).map((url) => ({ url, targetAIGenerated })) : [];
+		return Array.isArray(urls) ? urls.filter(Boolean).map((url) => ({ url, targetAIGenerated, targetWIP })) : [];
 	}
 	if (typeof val === 'string') {
 		const url = buildImagePath(resolveWorkDirName(workId), dbName, field, val, layer, resolveImagesRootOverride(workId));
-		return url ? [{ url, targetAIGenerated: false }] : [];
+		return url ? [{ url, targetAIGenerated: false, targetWIP: false }] : [];
 	}
 	return [];
 }
@@ -4742,19 +4836,19 @@ async function resolveImageValueToUrl(workId, dbName, field, val, layer = '') {
 /**
  * 画像フィールドの値（配列 or 単体）を、要素ごとに URL へ展開して 1 本の配列にまとめる。
  * 各 URL には展開元の値（`rawValue`）と、`_DBCrossLinkPath` の参照先フィールドの生成指定
- * （`targetAIGenerated`）を添える。ファイル単位の AI 生成物指定（`Images_AIGeneration`）は
+ * （`targetAIGenerated` / `targetWIP`）を添える。ファイル単位の AI 生成物指定（`Images_AIGeneration`）は
  * 元の文字列値で照合し、参照先のフィールド単位の指定は解決結果から読むため。
  * `_DBCrossLinkPath` の配列 `_IsoPath` は複数件へ展開されるため、キャプションの「(i/n)」は
  * 展開後の件数で数える。
  * @param {string} workId @param {string} dbName @param {Object} field @param {Array} values @param {string} layer
- * @returns {Promise<Array<{url: string, rawValue: *, targetAIGenerated: boolean}>>}
+ * @returns {Promise<Array<{url: string, rawValue: *, targetAIGenerated: boolean, targetWIP: boolean}>>}
  */
 async function expandImageValuesToEntries(workId, dbName, field, values, layer = '') {
 	const entries = [];
 	for (const val of values) {
 		if (!val) continue;
 		const resolved = await resolveImageValueToEntries(workId, dbName, field, val, layer);
-		if (resolved.length) entries.push(...resolved.map(({ url, targetAIGenerated }) => ({ url, rawValue: val, targetAIGenerated })));
+		if (resolved.length) entries.push(...resolved.map(({ url, targetAIGenerated, targetWIP }) => ({ url, rawValue: val, targetAIGenerated, targetWIP })));
 		else console.log(`❌ Failed to build path for field: ${field?.field}, value:`, val);
 	}
 	return entries;
@@ -4784,7 +4878,7 @@ function formatImageCredit(record, fieldName, rawValue, lang) {
  * @param {Object} record - Character record
  * @param {Array} imageFields - Image field specifications from extractImageFields
  * @param {string} dbName - Database name (e.g., 'Primary', 'Secondary', etc.)
- * @returns {Promise<Array>} Array of {url, caption, type, alt, category, priority, aiGenerated} objects
+ * @returns {Promise<Array>} Array of {url, caption, type, alt, category, priority, aiGenerated, wip} objects
  */
 async function buildImageGallery(workId, record, imageFields, dbName = 'Primary', layer = '') {
 	const images = [];
@@ -4834,7 +4928,7 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 		const showIndex = entries.length > 1;
 
 		for (let i = 0; i < entries.length; i++) {
-			const { url, rawValue, targetAIGenerated } = entries[i];
+			const { url, rawValue, targetAIGenerated, targetWIP } = entries[i];
 			const credit = formatImageCredit(record, field.field, rawValue, lang);
 			const imageItem = {
 				url,
@@ -4845,7 +4939,10 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 				priority: field.priority,
 				// 参照元フィールドの宣言・ファイル単位の指定に加え、`_DBCrossLinkPath` の参照先フィールドの宣言も見る
 				aiGenerated: targetAIGenerated === true
-					|| isAIGeneratedAssetValue(record, 'Images', field.field, rawValue, field)
+					|| isAIGeneratedAssetValue(record, 'Images', field.field, rawValue, field),
+				// 進捗画像も同じ経路で判定する（表示用の印。AI 利用の可否には関係しない）
+				wip: targetWIP === true
+					|| isWIPAssetValue(record, 'Images', field.field, rawValue, field)
 			};
 
 			images.push(imageItem);
@@ -4873,7 +4970,7 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 
 			const entries = await expandImageValuesToEntries(workId, dbName, fallbackField, vals, layer);
 			for (let i = 0; i < entries.length; i++) {
-				const { url, rawValue, targetAIGenerated } = entries[i];
+				const { url, rawValue, targetAIGenerated, targetWIP } = entries[i];
 				const imageItem = {
 					url,
 					caption: `${key}${entries.length > 1 ? ` (${i + 1}/${entries.length})` : ''}`,
@@ -4883,7 +4980,8 @@ async function buildImageGallery(workId, record, imageFields, dbName = 'Primary'
 					priority: 99,
 					// typedef 未宣言のキーはファイル単位の指定を読まない（未宣言は false。`pkg` の `isAIGeneratedAsset()` と同じ）。
 					// `_DBCrossLinkPath` の参照先フィールドの宣言だけを見る
-					aiGenerated: targetAIGenerated === true
+					aiGenerated: targetAIGenerated === true,
+					wip: targetWIP === true
 				};
 
 				images.push(imageItem);
@@ -6116,7 +6214,7 @@ async function loadDetailRenderContext(workId, dbName, cached = {}) {
  * @param {string} dbName - DB 名
  * @param {Array} imageFields - `extractImageFields()` の結果
  * @param {Object} ctx - `loadDetailRenderContext()` の戻り値
- * @returns {Promise<{left: HTMLElement, posterEl: HTMLElement|null, posterBadgeEl: HTMLElement|null, galleryEl: HTMLElement|null}>}
+ * @returns {Promise<{left: HTMLElement, posterEl: HTMLElement|null, posterBadgeEl: HTMLElement|null, posterWipBadgeEl: HTMLElement|null, galleryEl: HTMLElement|null}>}
  */
 async function buildDetailImageSection(workId, rec, dbName, imageFields, ctx) {
 	const { currentLayerName, fieldLabelMap, metaForLookup, globalDefType, workMeta } = ctx;
@@ -6134,7 +6232,7 @@ async function buildDetailImageSection(workId, rec, dbName, imageFields, ctx) {
 	});
 
 	// ポスターは「宣言順で最初に解決できた画像」なので、ギャラリーで同じ URL を持つ最初の項目が出どころになる。
-	// その項目が AI 生成物なら、ポスターの代替テキストに注記を付け、「AI生成」バッジも重ねる。
+	// その項目が AI 生成物・進捗画像なら、ポスターの代替テキストに注記を付け、「AI生成」「進捗」バッジも重ねる。
 	const posterSource = poster ? galleryImages.find((imgData) => imgData.url === poster) : null;
 	const posterAlt = `${getRecordPrimaryTitle(rec) || 'Character'} poster`;
 
@@ -6143,7 +6241,7 @@ async function buildDetailImageSection(workId, rec, dbName, imageFields, ctx) {
 		poster ? el('img', {
 			class: 'poster',
 			src: poster,
-			alt: posterSource?.aiGenerated ? appendAIGenerationNote(posterAlt) : posterAlt,
+			alt: appendAssetNotes(posterAlt, { aiGenerated: posterSource?.aiGenerated === true, wip: posterSource?.wip === true }),
 			loading: 'lazy'
 		}) : el('div', { class: 'poster placeholder' }, [ui().noImage]),
 		galleryImages.length > 0 ? el('div', { class: 'image-gallery' }, [
@@ -6172,12 +6270,14 @@ async function buildDetailImageSection(workId, rec, dbName, imageFields, ctx) {
 	].filter(Boolean);
 
 	const posterBadgeEl = posterSource?.aiGenerated ? createAIGenerationBadge('ai-generation-badge--poster') : null;
+	const posterWipBadgeEl = posterSource?.wip ? createWIPBadge('wip-badge--poster') : null;
 
 	return {
 		left: el('div', {}, imageSection),
 		// ヒーロー帯用にポスター/ギャラリーを個別参照（imageSection[0]=poster, [1]=gallery）
 		posterEl: imageSection[0] || null,
 		posterBadgeEl,
+		posterWipBadgeEl,
 		galleryEl: imageSection[1] || null
 	};
 }
@@ -6263,7 +6363,7 @@ export async function renderDetail(workId, rec) {
 			? cachedImageFields
 			: extractImageFields(workTypeDef, globalTypeDef);
 
-		const { left, posterEl, posterBadgeEl, galleryEl } = await buildDetailImageSection(workId, rec, dbName, imageFields, renderCtx);
+		const { left, posterEl, posterBadgeEl, posterWipBadgeEl, galleryEl } = await buildDetailImageSection(workId, rec, dbName, imageFields, renderCtx);
 
 		// トップレベルの `$display` / `$alt` を map 化（work 優先）
 		const topLevelDisplayMap = buildTopLevelDisplayMap(workTypeDef, globalTypeDef);
@@ -7772,6 +7872,9 @@ export async function renderDetail(workId, rec) {
 		// work と global の宣言は合流させる。宣言の無いフィールドは、`VRMs_AIGeneration` に値があっても AI 生成物として扱わない
 		const isAIGeneratedVrmAsset = (fieldName, rawValue) =>
 			isAIGeneratedAssetWithTypeDefs(rec, 'VRMs', fieldName, rawValue, workTypeDef, globalTypeDef);
+		// 進捗（WIP）判定も同じ規則で、宣言の `isWIP` とレコードの `VRMs_WIP` を照合する
+		const isWIPVrmAsset = (fieldName, rawValue) =>
+			isWIPAssetWithTypeDefs(rec, 'VRMs', fieldName, rawValue, workTypeDef, globalTypeDef);
 
 		/**
 		 * AppearanceDetail.img_PNGName 専用のURL構築ヘルパー。
@@ -7859,7 +7962,9 @@ export async function renderDetail(workId, rec) {
 					buildAppearanceDetailImageUrl,
 					buildVrmAssetUrl,
 					isAIGeneratedVrmAsset,
+					isWIPVrmAsset,
 					createAIGenerationBadge,
+					createWIPBadge,
 					createGalleryImageItem
 				}
 			});
@@ -8093,7 +8198,7 @@ export async function renderDetail(workId, rec) {
 		].filter(Boolean));
 
 		// ヒーローバナー（縦長ポートレート＋情報）を組み、その下に本文を全幅で配置
-		const heroPortrait = el('div', { class: 'detail-hero__portrait' }, [posterEl, posterBadgeEl].filter(Boolean));
+		const heroPortrait = el('div', { class: 'detail-hero__portrait' }, [posterEl, posterBadgeEl, posterWipBadgeEl].filter(Boolean));
 		const hero = el('div', { class: 'detail-hero detail-hero__frame' }, [heroPortrait, heroMain]);
 		mount.appendChild(el('div', { class: 'detail' }, [hero, body]));
 

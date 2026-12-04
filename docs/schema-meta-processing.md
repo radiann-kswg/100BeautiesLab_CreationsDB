@@ -657,6 +657,22 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 
 サイト（`pages/characters.js`）は同じ規則を `isAIGeneratedAssetValue()` で持ち（ページは `pkg/` を読み込まないため）、ギャラリーの画像・詳細ヒーローのポスター・3D アバター（`vrmViewerSection`）に「AI生成」/「AI-generated」バッジを付けます。拡大表示の説明文と読み上げ名にも「（AI生成）」を添えます。一覧のサムネイルと、AppearanceDetail・TailsUnit の部位図は対象外です。CreationsAI と GeneratorsAI は、AI 生成物を公式の設定画として参照画像に使いません（[第三者運用方針](third-party-policy.md) §3.2）。
 
+#### 進捗画像の表示（`isWIP` / `*_WIP`）
+
+制作途中の画像・3D モデル（進捗絵）は、AI 生成物と同じ形で宣言します。表示だけの軸で、AI 利用の許否（`AI_Optout`）にも AI 生成物の扱い（`isAIGeneration`）にも影響しません。
+
+- **フィールド単位**: `Images` / `VRMs` の子フィールド宣言へ `"isWIP": true`（boolean）を付けると、そのフィールドの全ファイルが進捗画像です。`_DBCrossLinkPath` の参照先フィールドの宣言も読みます。
+- **ファイル単位**: レコードの `Images_WIP` / `VRMs_WIP`（`#Object|#Null`）に、フィールドごとに元の文字列と完全一致する値を列挙します。
+- 未指定・未宣言のフィールド・`_DBCrossLinkPath` の限界・同じ DB のルート `_DBLink` での印の継承は、上の `isAIGeneration` / `*_AIGeneration` と同じです。検証は `pkg/ai-image-policy.mjs` の `validateWIPMarks()`、判定は `isWIPAsset()` です（`isAIGeneration` と共通の `validateFlagMarks()` / `isFlaggedAsset()` を使う）。
+
+```json
+"Images_WIP": {
+  "concept_PNGPath": ["wip/cnsp_imgNTS-57-draft"]
+}
+```
+
+`Images_WIP` はグローバル `data/db_type.json`、`VRMs_WIP` は `Works_NumberTales` の typedef で宣言し、どちらも `$enrich: false` / `$display.auto: false` です。サイトは `isWIPAssetValue()` で判定し、ギャラリー・詳細ヒーローのポスター・3D アバターに「進捗」/「WIP」バッジ（`.wip-badge`）を付けます。AI 生成物でもあるときは「AI生成」バッジの後ろに並べ、説明文の注記は「（AI生成・進捗）」/「(AI-generated, WIP)」とまとめます。既存の画像に推測で印を付けません。
+
 #### 依頼イラスト欄と画像別クレジット（`commissioned_PNGPath` / `Images_Credits`）
 
 `Works_NumberTales` の `Images` に `commissioned_PNGPath`（`#PNGFilePath[]`、`AI_Optout: true`）を置きます。画像は `Images/DB_<DbName>/commissioned/<値>.png` に置き、値は拡張子なしで書きます。他作家の作品なので CC BY-NC の対象外です（[第三者運用方針](third-party-policy.md) §3.2）。
