@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 台詞リストに評価（`TopicRank` / `dialogueRank`）を足す（2026-12-04）
+
+- `data/db_meta.json` の `$Def_MotifCommentary` に子要素 `TopicRank`（`$EnumDef_Rank,$EnumLink|#Null`、`$display.role: "dialogueRank"`）を足した。`lib/basic-renders/keyedDialogue.js` は、この役割の子要素を見出しの後ろへ `ライフパス3［S］`（英語は `Life Path 3 [S]`）の形で付け、`hideText`（`#List_hideText` のコード）でマスクした評価は辞書ラベル（`判定不能` / `Unjudgeble`）で出す。本文が空でも評価があれば見出しだけの行を出す。理由: アンオースドロジカの人形兵ゼロイドへ、数字の吉凶を流派別・総合の SABC で載せるため（数値は `$EnumDef_Rank` の値で持ち、本文は User が書く）。
+- ロールプレイプロンプトでは、本文の無い評価だけの要素は従来どおり省く（`isBodylessDialogueItem()`）。生成済みのプロンプトは変わらない。
+- 下流への波及: あり（`db_meta.json` の `$Def_MotifCommentary` の仕様・`lib/basic-renders/keyedDialogue.js` の整形）。`dialogueRank` を宣言しない台詞リストの表示は変わらない。
+- テスト: `tests/keyedDialogue.render.test.js`（評価の見出し・本文との連結・hideText・評価も本文も無いとき）。仕様は `docs/wrapper-summary-registry.md` と `docs/schema-meta-processing.md`。
+
 ### D1 のインデックスをネスト型 `$IndexDef` で複合キーにする（2026-12-03）
 
 - `pkg/cloudflare/scripts/migrate-common.mjs` に `resolveIdxSpec()` / `buildIdxValue()` を足し、`migrate.mjs` が D1 `records` へ入れる `idx_key` / `idx_value` を変えた。ネスト型 `$IndexDef` の DB は `idx_key` をルート名（`Card` / `Logic`）、`idx_value` を `$slot` を除く子を宣言順に並べた複合トークン（`LogicSeries:74x,Num:181`）にする。フラット型（NumberTales 等の `Num`）は変わらない。理由: 子 1 つ（`#IndexListKey`）だけを `idx_value` にしていたため、ネスト型の全 DB で値が重複していた（UnauthedLogica `#DB_PrimaryMobs` 13 件が `74x`、同 `#DB_Primary` 98 件が `AttackerZeroid`、FLInvestigator78 `#DB_Primary` 12 件が `Major` など）。単件取得が別のレコードを返し、`?idxKey=Card.Num` のような子の指定は当たらなかった（PR #102 の Codex レビュー指摘）。

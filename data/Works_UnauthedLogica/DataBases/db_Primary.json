@@ -17,7 +17,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 3, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 3, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 3, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -38,7 +43,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 4, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 4, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 4, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -59,7 +69,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 5, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 5, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 5, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -80,7 +95,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 6, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 6, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 6, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -101,7 +121,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 7, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 7, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 7, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -124,7 +149,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 8, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 8, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 8, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -145,7 +175,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 9, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 9, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 9, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -175,7 +210,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 10, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 10, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 10, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 10, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -198,7 +239,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 11, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 11, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 11, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 11, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 11, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -224,7 +272,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 12, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 12, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 12, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 12, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 12, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -245,7 +300,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 13, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 13, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 13, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 13, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 13, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -268,7 +330,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 14, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 14, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 14, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 14, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 14, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -291,7 +360,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 15, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 15, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 15, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 15, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -314,7 +389,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 16, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 16, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 16, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 16, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 16, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -337,7 +419,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 17, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 17, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 17, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 17, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 17, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -358,7 +447,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 18, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 18, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 18, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 18, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 18, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -379,7 +475,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 19, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 19, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 19, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 19, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 19, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -400,7 +503,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 20, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 20, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 20, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 20, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -421,7 +530,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 21, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 21, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 21, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 21, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 21, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -447,7 +563,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 22, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 22, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 22, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 22, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 22, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -470,7 +593,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 23, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 23, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 23, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 23, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 23, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -493,7 +623,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 24, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 24, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 24, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 24, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 24, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -514,7 +651,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 25, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 25, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 25, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 25, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -535,7 +678,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 26, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 26, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 26, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 26, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 26, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -561,7 +711,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 27, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 27, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 27, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 27, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 27, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -582,7 +739,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 28, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 28, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 28, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 28, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 28, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -608,7 +772,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 29, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 29, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 29, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 29, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 29, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -629,7 +800,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 30, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 30, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 30, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 30, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -650,7 +827,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 31, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 31, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 31, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 31, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 31, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -671,7 +855,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 32, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 32, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 32, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 32, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 32, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -694,7 +885,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 33, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 33, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 33, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 33, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 33, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -717,7 +915,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 34, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 34, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 34, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 34, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 34, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -738,7 +943,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 35, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 35, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 35, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 35, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -759,7 +970,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 36, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 36, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 36, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 36, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 36, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -780,7 +998,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 37, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 37, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 37, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 37, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 37, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -801,7 +1026,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 38, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 38, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 38, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 38, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 38, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -822,7 +1054,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 39, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 39, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 39, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 39, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 39, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -845,7 +1084,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 40, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 40, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 40, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 40, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -868,7 +1113,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 41, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 41, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 41, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 41, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 41, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -891,7 +1143,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 42, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 42, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 42, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 42, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 42, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -912,7 +1171,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 43, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 43, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 43, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 43, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 43, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -938,7 +1204,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 44, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 44, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 44, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 44, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 44, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -961,7 +1234,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 45, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 45, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 45, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 45, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -984,7 +1263,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 46, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 46, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 46, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 46, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 46, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1007,7 +1293,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 47, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 47, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 47, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 47, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 47, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1028,7 +1321,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 48, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 48, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 48, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 48, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 48, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1049,7 +1349,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 49, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 49, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 49, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 49, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 49, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1072,7 +1379,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 50, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 50, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 50, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 50, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1095,7 +1408,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 51, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 51, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 51, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 51, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1116,7 +1435,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 52, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 52, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 52, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 52, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1137,7 +1462,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 53, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 53, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 53, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1161,7 +1491,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 54, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 54, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 54, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1182,7 +1517,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 55, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 55, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 55, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1203,7 +1543,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 56, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 56, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 56, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1224,7 +1569,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 57, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 57, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 57, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1245,7 +1595,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 58, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 58, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 58, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1266,7 +1621,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 59, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 59, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 59, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1287,7 +1647,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 60, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 60, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 60, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1322,7 +1687,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 61, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 61, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 61, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 61, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1354,7 +1725,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 62, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 62, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 62, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 62, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1375,7 +1752,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 63, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 63, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 63, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 63, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1401,7 +1784,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 64, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 64, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 64, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 64, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1422,7 +1811,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 65, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 65, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 65, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1443,7 +1837,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 66, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 66, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 66, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 66, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1464,7 +1864,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 67, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 67, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 67, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 67, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1487,7 +1893,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 68, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 68, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 68, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 68, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1510,7 +1922,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 69, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 69, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 69, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 69, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1531,7 +1949,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 70, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 70, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 70, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1552,7 +1975,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 71, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 71, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 71, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 71, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1575,7 +2004,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 72, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 72, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 72, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 72, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1596,7 +2031,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 73, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 73, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 73, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 73, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1619,7 +2060,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 74, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 74, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 74, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 74, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1640,7 +2087,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 75, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 75, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 75, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1663,7 +2115,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 76, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 76, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 76, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 76, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1686,7 +2144,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 77, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 77, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 77, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 77, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1716,7 +2180,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 78, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 78, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 78, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 78, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1755,7 +2225,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 80, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 80, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 80, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1776,7 +2251,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 81, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 81, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 81, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1797,7 +2277,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 2, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 82, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 82, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1818,7 +2303,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 3, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 83, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 83, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1839,7 +2329,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 4, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 84, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 84, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1860,7 +2355,11 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 5, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 85, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1881,7 +2380,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 6, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 86, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 86, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1909,7 +2413,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 7, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 87, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 87, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1932,7 +2441,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 8, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 88, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 88, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1956,7 +2470,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 9, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 89, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 89, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1977,7 +2496,11 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 10, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 90, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1998,7 +2521,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 11, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 91, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 91, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -2024,7 +2552,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 12, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 92, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 92, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -2047,7 +2580,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 13, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 93, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 93, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -2070,7 +2608,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 14, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 94, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 94, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -2096,7 +2639,11 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 15, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 95, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -2119,7 +2666,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 16, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 96, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 96, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -2142,7 +2694,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 17, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 97, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 97, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -2163,7 +2720,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 18, "TopicRank": { "Rank": "S" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 98, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 98, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -2187,7 +2749,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 19, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Hasshin", "TopicValue": 99, "TopicRank": { "Rank": "B" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 99, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -2236,7 +2803,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 10, "TopicRank": { "Rank": "D" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Suiigaku", "TopicValue": 10, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Cheiro", "TopicValue": 10, "TopicRank": { "Rank": "A" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "KikkyoTier", "TopicValue": 10, "TopicRank": { "Rank": "C" }, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   }
 ]

@@ -85,6 +85,33 @@
   "General": {
     "$VarsDef": {
       "$Def_LogicspecStats": {},
+      "#List_MotifTopic": [
+        {
+          "MotifTopic": "SeimeiHandan",
+          "MotifTopic_JP": "姓名判断（81数理）",
+          "MotifTopic_EN": "Name Stroke Divination (81 Numbers)"
+        },
+        {
+          "MotifTopic": "Suiigaku",
+          "MotifTopic_JP": "数意学",
+          "MotifTopic_EN": "Shiuma's Numerology"
+        },
+        {
+          "MotifTopic": "Hasshin",
+          "MotifTopic_JP": "八星数字",
+          "MotifTopic_EN": "Eight Star Numbers"
+        },
+        {
+          "MotifTopic": "Cheiro",
+          "MotifTopic_JP": "ケイロー数秘術",
+          "MotifTopic_EN": "Cheiro's Numerology"
+        },
+        {
+          "MotifTopic": "KikkyoTier",
+          "MotifTopic_JP": "吉凶Tier（総合）",
+          "MotifTopic_EN": "Overall Luck Tier"
+        }
+      ],
       "$EnumLink_ExistingRarity": {
         "#Rarity0": {
           "Rarity": "UR",

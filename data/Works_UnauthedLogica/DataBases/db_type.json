@@ -154,6 +154,12 @@
           "$type": "#Summary|#Null",
           "isForMobs": null,
           "hashTag_EN": "About Logicspec"
+        },
+        {
+          "hashTag": "MotifCommentaries",
+          "$type": "$Def_MotifCommentary[]|#Null",
+          "hashTag_JP": "数字についての語り",
+          "hashTag_EN": "Number Commentaries"
         }
       ],
       "isForMobs": null,
