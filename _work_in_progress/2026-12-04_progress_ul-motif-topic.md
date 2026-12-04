@@ -40,3 +40,13 @@
 - 実機（キャラシート）での目視確認。
 - `hashTag_EN`「Number Commentaries」と辞書の英語ラベルは仮訳（User 確認待ち）。
 - アンオースドロジカ DB は `AI_Optout: true` のため、この表を AI 生成の素材にしない。
+
+## 追記（2026-12-04）数字の解説と補足を入力
+
+User の追依頼を受け、`main` の `develop`（起点 `0291925ad`）で [数字別吉凶Tier表](../data/Works_UnauthedLogica/References/_DesignNotes/number-tier.md) を [人形兵ゼロイドのDB](../data/Works_UnauthedLogica/DataBases/db_Primary.json) の `value_JP` / `value_EN` と `about_JP` / `about_EN` に反映した。
+
+- 97体の既存379項目を補完し、79番機に資料掲載の4項目を追加した。対象は合計98体・383項目。`10-alt` は10番機と同じ評価を使用した。
+- `value` に流派別の判定や総合評価、`about` に各判定の根拠、流派別の象意、総合評価の内訳や文化的な補足を収録した。82〜99番機の姓名判断は80を引く換算を明記した。
+- 姓名系のみの22件は既存の「判定不能」表示を維持した。英訳は資料と作品別の辞書ラベルに沿った下書き。
+- `npm test` は178ファイル・3,211件が通過し、`npm run data:order:check` で整列対象は0件だった。全383項目の資料照合と既存データの差分を確認し、日英の表示処理で本文・補足・辞書ラベルを確認した。
+- キャラシートの実機目視と英訳の最終確認は引き続き未実施。

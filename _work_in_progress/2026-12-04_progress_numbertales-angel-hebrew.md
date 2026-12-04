@@ -19,3 +19,12 @@
 - `roleplay:plan -- --work=NumberTales` では、配布用プロンプト100件に「数秘についての語り」の追加差分が出た。今回の反映範囲はDB。
 
 前回の入力記録は [2026-12-03 の作業ログ](./2026-12-03_progress_motif-topic-autofill.md) を参照。
+
+## 追記（2026-12-04）西洋数秘の解説と補足
+
+`main` の `develop`（起点 `07f382c4`）で [西洋数秘のいわれ](../data/Works_NumberTales/References/_DesignNotes/western-numerology.md) を参照し、`Numerology` の `value_JP` / `value_EN` と `about_JP` / `about_EN` を入力した。
+
+- [Primary](../data/Works_NumberTales/DataBases/db_Primary.json) は既存102件と79番の新規1件。[SemiPrimary](../data/Works_NumberTales/DataBases/db_SemiPrimary.json) 14件と [PrimaryHuman](../data/Works_NumberTales/DataBases/db_PrimaryHuman.json) 2件を合わせて119件。
+- 本文に還元値の象意を入れ、資料に記述がある場合はマスター数・カルマ数・パワーナンバーやケイローの複合数の読みを添えた。補足に桁和の途中経過と出典を記録した。0・00・000は桁表記を明示し、セファリアルのゼロの解釈を使用した。英訳は資料に基づく下書き。
+- `npm test` は178ファイル・3,211件が通過し、`npm run data:order:check` は整列対象0件。更新箇所を除いたDBが編集前と一致することと、119件の本文と補足が日英の表示処理に渡ることを確認した。
+- 配布用プロンプトの生成プレビューでは更新差分100件、エラー0件。キャラシートの実機目視と英訳の最終確認は未実施。

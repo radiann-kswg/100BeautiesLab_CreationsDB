@@ -495,7 +495,7 @@
       "SpecialPattern": { "hideText": "検証中" },
       "SafetyLevel": { "hideText": "非公開" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": "独立、創始、率先して道を開く。", "value_EN": "Independence, initiative, and the drive to lead the way.", "about_JP": "基本数1。Decoz「Single Digit Numbers」。アグリッパ『隠秘哲学三書』第II巻第4章の象徴は万物の出発点としての一、太陽", "about_EN": "Base number 1. Decoz (Single Digit Numbers). Agrippa’s Three Books of Occult Philosophy, Book II, chapter 4 associates it with unity as the starting point of all things and the Sun" },
         { "Topic": "Angel", "TopicValue": 1, "value_JP": "望む未来に目を向け、その実現に向けて一歩踏み出すこと。", "value_EN": "Focusing on the future one wants and taking a first step toward it.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/1/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/1/" },
         { "Topic": "HebrewNumeral", "TopicValue": "א׳", "value": "アレフ＝牛", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -955,7 +955,7 @@
       },
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 2, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 2, "value_JP": "協調、仲介、細やかな感受性。", "value_EN": "Cooperation, mediation, and sensitivity to subtle cues.", "about_JP": "基本数2。Decoz「Single Digit Numbers」。アグリッパ『隠秘哲学三書』第II巻第5章の象徴は二者の結びつきと分離、婚姻", "about_EN": "Base number 2. Decoz (Single Digit Numbers). Agrippa’s Three Books of Occult Philosophy, Book II, chapter 5 associates it with the joining and separation of two things, including marriage" },
         { "Topic": "Angel", "TopicValue": 2, "value_JP": "自分の内側で感じていることを信じ、それを判断の拠り所にすること。", "value_EN": "Trusting one's inner feelings and using them to guide decisions.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/2/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/2/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ב׳", "value": "ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 2, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -1362,7 +1362,7 @@
       "SpecialPattern": ["Ptn.A(行動補正効果)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。", "value_EN": "Creativity and self-expression through words or the arts.", "about_JP": "基本数3。Decoz「Single Digit Numbers」。アグリッパ『隠秘哲学三書』第II巻第6章の象徴は始め・中・終わり、三位一体、三頭のケルベロス", "about_EN": "Base number 3. Decoz (Single Digit Numbers). Agrippa’s Three Books of Occult Philosophy, Book II, chapter 6 associates it with beginning, middle, and end, the Trinity, and the three-headed Cerberus" },
         { "Topic": "Angel", "TopicValue": 3, "value_JP": "取り組みが広がる時期を迎え、その流れに安心して身を任せること。", "value_EN": "Relaxing into a period when one's efforts begin to reach further.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/3/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/3/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ג׳", "value": "ギメル＝投げ棒/ラクダ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -1784,7 +1784,7 @@
       "SpecialPattern": ["Ptn.Rz(実現性向上効果)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": "秩序、継続、実務を支える堅実さ。", "value_EN": "Order, persistence, and the steadiness that sustains practical work.", "about_JP": "基本数4。Decoz「Single Digit Numbers」。アグリッパ『隠秘哲学三書』第II巻第7章の象徴は方形の基盤、四元素、四季", "about_EN": "Base number 4. Decoz (Single Digit Numbers). Agrippa’s Three Books of Occult Philosophy, Book II, chapter 7 associates it with the square as a foundation, the four elements, and the four seasons" },
         { "Topic": "Angel", "TopicValue": 4, "value_JP": "思いが形になっていく時期に、穏やかで前向きな心を保つこと。", "value_EN": "Staying calm and hopeful as one's thoughts take shape.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/4/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/4/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ד׳", "value": "ダレット＝扉/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -2294,7 +2294,7 @@
       "SpecialPattern": ["Ptn.C(状況変化効果)", "Ptn.Ms(自己転化効果)"],
       "SafetyLevel": { "SafetyLevelText": "無危害" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": "自由、変化への適応、冒険。", "value_EN": "Freedom, adaptability to change, and a taste for adventure.", "about_JP": "基本数5。Decoz「Single Digit Numbers」。アグリッパ『隠秘哲学三書』第II巻第8章の象徴は五感、五本の指。伝イアンブリコス『数の神学』「五」では、2と3の和を婚姻に重ねる", "about_EN": "Base number 5. Decoz (Single Digit Numbers). Agrippa’s Three Books of Occult Philosophy, Book II, chapter 8 associates it with the five senses and the five fingers. In the chapter on five in The Theology of Arithmetic, attributed to Iamblichus, marriage is linked with the sum of 2 and 3" },
         { "Topic": "Angel", "TopicValue": 5, "value_JP": "好転につながる転機に、何を変えたいのかを言葉にすること。", "value_EN": "Voicing what one wants to change at a turning point that offers room for improvement.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/5/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/5/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ה׳", "value": "ヘー＝窓", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -2703,7 +2703,7 @@
       "SpecialPattern": ["Ptn.S(感性向上効果)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": "世話、保護、身近な人への責任。", "value_EN": "Care, protection, and responsibility to those close to us.", "about_JP": "基本数6。Decoz「Single Digit Numbers」。アグリッパ『隠秘哲学三書』第II巻第9章の象徴は完全数、創造の六日、立方体の六面", "about_EN": "Base number 6. Decoz (Single Digit Numbers). Agrippa’s Three Books of Occult Philosophy, Book II, chapter 9 associates it with a perfect number, the six days of Creation, and the six faces of a cube" },
         { "Topic": "Angel", "TopicValue": 6, "value_JP": "自分の中にすでにある豊かさや魅力に気づき、感謝すること。", "value_EN": "Recognizing and appreciating the gifts and strengths one already has.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/6/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/6/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ו׳", "value": "ヴァヴ＝鉤", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -3129,7 +3129,7 @@
       "SpecialPattern": ["Ptn.Hm(心理安定化効果)"],
       "SafetyLevel": { "SafetyLevelText": "安全" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": "内省、分析、真理や精神的なものの探究。", "value_EN": "Introspection, analysis, and the search for truth or spiritual understanding.", "about_JP": "基本数7。Decoz「Single Digit Numbers」。アグリッパ『隠秘哲学三書』第II巻第10章の象徴は魂の3と身体の4を合わせる数", "about_EN": "Base number 7. Decoz (Single Digit Numbers). Agrippa’s Three Books of Occult Philosophy, Book II, chapter 10 associates it with the soul represented by 3 joined with the body represented by 4" },
         { "Topic": "Angel", "TopicValue": 7, "value_JP": "これまでの経験から霊的に成長し、予想を超える展開にも心を開くこと。", "value_EN": "Growing spiritually through past experience and staying open to unexpected outcomes.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/7/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/7/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ז׳", "value": "ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -3556,7 +3556,7 @@
       "SpecialPattern": ["Ptn.M(マネタイズ効果または資産操作能力)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": "力、実行、物質面と精神面の均衡。", "value_EN": "Power, execution, and balance between material and spiritual concerns.", "about_JP": "基本数8。Decoz「Single Digit Numbers」。アグリッパ『隠秘哲学三書』第II巻第11章の象徴は等分できることに結び付く正義", "about_EN": "Base number 8. Decoz (Single Digit Numbers). Agrippa’s Three Books of Occult Philosophy, Book II, chapter 11 associates it with justice through its ability to be divided into equal parts" },
         { "Topic": "Angel", "TopicValue": 8, "value_JP": "必要なものが巡ってくる時期に、訪れた豊かさを受け取ること。", "value_EN": "Welcoming abundance as what one needs comes into reach.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/8/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/8/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ח׳", "value": "ヘット＝中庭/壁", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -3997,7 +3997,7 @@
       "SpecialPattern": ["Ptn.Rc(救済効果)"],
       "SafetyLevel": { "SafetyLevelText": "無危害" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook.", "about_JP": "基本数9。Decoz「Single Digit Numbers」。アグリッパ『隠秘哲学三書』第II巻第12章の象徴は九柱のムーサ、九つの天球", "about_EN": "Base number 9. Decoz (Single Digit Numbers). Agrippa’s Three Books of Occult Philosophy, Book II, chapter 12 associates it with the nine Muses and the nine celestial spheres" },
         { "Topic": "Angel", "TopicValue": 9, "value_JP": "役目を終えたものを手放し、人生の目的を次の段階へ進める準備。", "value_EN": "Letting go of what has served its purpose and preparing for the next stage of one's calling.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/9/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/9/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ט׳", "value": "テット＝車輪", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -4443,7 +4443,7 @@
       "SpecialPattern": { "hideText": "極秘事項" },
       "SafetyLevel": { "hideText": "非公開" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": "独立、創始、率先して道を開く。ケイローは複合数10を「運命の輪。浮沈と計画の実現」と読む。", "value_EN": "Independence, initiative, and the drive to lead the way. Cheiro associates the compound number 10 with the Wheel of Fortune, reversals of fortune, and plans coming to fruition.", "about_JP": "10 → 1 + 0 → 1。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章。アリストテレス『形而上学』第I巻第5章によれば、ピュタゴラス派は10を完全とみなした。『形成の書』1:1–2ではセフィロトが10ある", "about_EN": "10 → 1 + 0 → 1. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII. In Metaphysics I.5, Aristotle reports that the Pythagoreans regarded 10 as a perfect number. Sefer Yetzirah 1:1–2 lists ten sefirot" },
         { "Topic": "Angel", "TopicValue": 10, "value_JP": "直感やひらめきを導きの手掛かりと捉え、具体的な行動につなげること。", "value_EN": "Treating intuition and inspiration as guidance and putting them into practice.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/10-14/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/10-14/" },
         { "Topic": "HebrewNumeral", "TopicValue": "י׳", "value": "ヨッド＝腕/手", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 10, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -4841,7 +4841,7 @@
       "SpecialPattern": ["Ptn.Es(自己認知効果)"],
       "SafetyLevel": { "SafetyLevelText": "安全" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": "マスター数11/2。直観と感受性。1の意志の強さが、2の繊細さを伴って現れる。ケイローは複合数11を「握りこぶし、口を封じられた獅子。隠れた危険」と読む。", "value_EN": "Master number 11/2. Intuition and sensitivity. The strength of will of 1 comes through with the subtle sensitivity of 2. Cheiro associates the compound number 11 with a clenched fist and a muzzled lion, suggesting hidden dangers.", "about_JP": "11（マスター数。一桁まで進めると2）。Decoz「Master Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章。アグリッパ『隠秘哲学三書』第II巻第14章では、十戒の10を越え、完全とされる12に届かない数", "about_EN": "11 (master number, or 2 when reduced to one digit). Decoz (Master Numbers). Cheiro’s Book of Numbers, chapter XIII. In Book II, chapter 14 of Three Books of Occult Philosophy, Agrippa describes 11 as exceeding the ten commandments and falling short of the perfection of 12" },
         { "Topic": "Angel", "TopicValue": 11, "value_JP": "考えが形になりやすい時期に、何度も浮かぶ着想に早めに着手すること。", "value_EN": "Acting promptly on a recurring idea while thoughts readily take shape.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/11/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/11/" },
         { "Topic": "HebrewNumeral", "TopicValue": "י״א", "value": "ヨッド＝腕/手・アレフ＝牛", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -5247,7 +5247,7 @@
       },
       "SafetyLevel": { "SafetyLevelText": "安全" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。ケイローは複合数12を「犠牲。他者の企てに巻き込まれる」と読む。", "value_EN": "Creativity and self-expression through words or the arts. Cheiro associates the compound number 12 with sacrifice and becoming caught up in the schemes of others.", "about_JP": "12 → 1 + 2 → 3。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "12 → 1 + 2 → 3. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 12, "value_JP": "内なる願いを信じ、自分の使命に向けて動き出す時期。", "value_EN": "A time to trust one's deepest aspirations and begin acting on one's calling.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/10-14/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/10-14/" },
         { "Topic": "HebrewNumeral", "TopicValue": "י״ב", "value": "ヨッド＝腕/手・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 12, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -5683,7 +5683,7 @@
       },
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": "秩序、継続、実務を支える堅実さ。カルマ数13/4。着実な積み重ね。近道を求める傾向に対して、集中と継続が課題。ケイローは複合数13を「大鎌を持つ骸骨。変革と、力を誤用する危うさ」と読む。", "value_EN": "Order, persistence, and the steadiness that sustains practical work. Karmic debt number 13/4. Steady progress through sustained effort. The challenge is to maintain focus and persistence when shortcuts are tempting. Cheiro associates the compound number 13 with a skeleton carrying a scythe, suggesting change and the danger of misusing power.", "about_JP": "13 → 1 + 3 → 4。Decoz「Single Digit Numbers」・「Karmic Debt 13」。ケイロー『Cheiro’s Book of Numbers』第XIII章。ケイローは同書第XVIII章で、骸骨の図を古い秩序の変革として読む", "about_EN": "13 → 1 + 3 → 4. Decoz (Single Digit Numbers, Karmic Debt 13). Cheiro’s Book of Numbers, chapter XIII. In chapter XVIII, Cheiro interprets the skeleton as a change to the old order" },
         { "Topic": "Angel", "TopicValue": 13, "value_JP": "周囲にも益をもたらす使命に着手し、助けを受けながら取り組みを広げること。", "value_EN": "Beginning work that benefits others and growing it with support.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/10-14/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/10-14/" },
         { "Topic": "HebrewNumeral", "TopicValue": "י״ג", "value": "ヨッド＝腕/手・ギメル＝投げ棒/ラクダ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gematria", "TopicValue": 13, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -6162,7 +6162,7 @@
       "SpecialPattern": ["Ptn.Rz(実現性向上効果)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": "自由、変化への適応、冒険。カルマ数14/5。自由の扱い。変化に適応しながら、節度と継続性を保つ。ケイローは複合数14を「移動や変化。好機に伴う危険」と読む。", "value_EN": "Freedom, adaptability to change, and a taste for adventure. Karmic debt number 14/5. How to handle freedom. The challenge is to keep moderation and consistency while adapting to change. Cheiro associates the compound number 14 with movement and change, with dangers that accompany an opportunity.", "about_JP": "14 → 1 + 4 → 5。Decoz「Single Digit Numbers」・「Karmic Debt 14」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "14 → 1 + 4 → 5. Decoz (Single Digit Numbers, Karmic Debt 14). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 14, "value_JP": "行動の成果が予想より早く形になる時期を、前向きな気持ちで迎えること。", "value_EN": "Staying hopeful as the results of one's actions take shape sooner than expected.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/10-14/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/10-14/" },
         { "Topic": "HebrewNumeral", "TopicValue": "י״ד", "value": "ヨッド＝腕/手・ダレット＝扉/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 14, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -6612,7 +6612,7 @@
       "SpecialPattern": { "hideText": "極秘事項" },
       "SafetyLevel": { "SafetyLevelText": "調整中" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": "世話、保護、身近な人への責任。ケイローは複合数15を「弁舌、音楽や芸術、人を引きつける力」と読む。", "value_EN": "Care, protection, and responsibility to those close to us. Cheiro associates the compound number 15 with eloquence, music and the arts, and the ability to attract others.", "about_JP": "15 → 1 + 5 → 6。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "15 → 1 + 5 → 6. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 15, "value_JP": "直感を頼りに行動し、良い結果につながる変化を受け入れること。", "value_EN": "Acting on intuition and welcoming a change that can lead to better outcomes.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/15-19/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/15-19/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ט״ו", "value": "テット＝車輪・ヴァヴ＝鉤", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 15, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -7054,7 +7054,7 @@
       "SpecialPattern": ["Ptn.Ar(能力発揮効果)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": "内省、分析、真理や精神的なものの探究。カルマ数16/7。崩壊からの再生。自負や思い込みが崩れたあと、謙虚さと内省を学ぶ。ケイローは複合数16を「雷に打たれた塔。計画の崩壊への警告」と読む。", "value_EN": "Introspection, analysis, and the search for truth or spiritual understanding. Karmic debt number 16/7. Renewal after collapse. Humility and introspection follow the loss of pride or prior assumptions. Cheiro associates the compound number 16 with a tower struck by lightning, warning of plans falling apart.", "about_JP": "16 → 1 + 6 → 7。Decoz「Single Digit Numbers」・「Karmic Debt 16」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "16 → 1 + 6 → 7. Decoz (Single Digit Numbers, Karmic Debt 16). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 16, "value_JP": "心地よさや楽しさを感じる活動を選び、自分の持ち味を輝かせること。", "value_EN": "Choosing activities that bring ease and joy and let one's individuality shine.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/15-19/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/15-19/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ט״ז", "value": "テット＝車輪・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 16, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -7481,7 +7481,7 @@
       "SpecialPattern": ["Ptn.Av(能力比例作用)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": "力、実行、物質面と精神面の均衡。ケイローは複合数17を「金星の八芒星。試練を越え、名を残す」と読む。", "value_EN": "Power, execution, and balance between material and spiritual concerns. Cheiro associates the compound number 17 with the eight-pointed star of Venus, suggesting a lasting name earned through trials.", "about_JP": "17 → 1 + 7 → 8。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "17 → 1 + 7 → 8. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 17, "value_JP": "行動や思索で得た霊的な学びを、周りの人のためにも生かすこと。", "value_EN": "Using the spiritual insight gained through action and reflection to benefit others.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/15-19/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/15-19/" },
         { "Topic": "HebrewNumeral", "TopicValue": "י״ז", "value": "ヨッド＝腕/手・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 17, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -7871,7 +7871,7 @@
       "SpecialPattern": ["Ptn.Ec(士気比例作用)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。ケイローは複合数18を「血の滴る月。物質的な欲と精神の対立」と読む。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook. Cheiro associates the compound number 18 with a moon dripping blood, suggesting conflict between material desire and spiritual concerns.", "about_JP": "18 → 1 + 8 → 9。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "18 → 1 + 8 → 9. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 18, "value_JP": "前向きな行いが早く実を結び、豊かさとして返ってくる時期。", "value_EN": "A time when constructive actions quickly bear fruit as abundance.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/15-19/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/15-19/" },
         { "Topic": "HebrewNumeral", "TopicValue": "י״ח", "value": "ヨッド＝腕/手・ヘット＝中庭/壁", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gematria", "TopicValue": 18, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -8239,7 +8239,7 @@
       "SpecialPattern": ["Ptn.St(状況比例作用)"],
       "SafetyLevel": { "SafetyLevelText": "無危害" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": "独立、創始、率先して道を開く。カルマ数19/1。自立と力の使い方。他者からの助けも受け取ることが課題。ケイローは複合数19を「太陽。成功や名誉」と読む。", "value_EN": "Independence, initiative, and the drive to lead the way. Karmic debt number 19/1. Independence and the use of power. The challenge includes learning to accept help from others. Cheiro associates the compound number 19 with the Sun, suggesting success and honor.", "about_JP": "19 → 1 + 9 → 10 → 1 + 0 → 1。Decoz「Single Digit Numbers」・「Karmic Debt 19」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "19 → 1 + 9 → 10 → 1 + 0 → 1. Decoz (Single Digit Numbers, Karmic Debt 19). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 19, "value_JP": "成果が認められた経験を自信に変え、新たな挑戦に備えること。", "value_EN": "Taking confidence from recognized achievements and preparing for a new undertaking.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/15-19/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/15-19/" },
         { "Topic": "HebrewNumeral", "TopicValue": "י״ט", "value": "ヨッド＝腕/手・テット＝車輪", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 19, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -8754,7 +8754,7 @@
       "SpecialPattern": ["Ptn.Py(読心効果)"],
       "SafetyLevel": { "SafetyLevelText": "安全" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 2, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 2, "value_JP": "協調、仲介、細やかな感受性。ケイローは複合数20を「ラッパを吹く天使。新たな目的への目覚め」と読む。", "value_EN": "Cooperation, mediation, and sensitivity to subtle cues. Cheiro associates the compound number 20 with an angel blowing a trumpet, suggesting awakening to a new purpose.", "about_JP": "20 → 2 + 0 → 2。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "20 → 2 + 0 → 2. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 20, "value_JP": "先が見えない時期にも、創造主とのつながりを感じながら内なる声を頼りにすること。", "value_EN": "Relying on one's inner voice as a connection with the Creator, even when the path ahead is unclear.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/20-24/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/20-24/" },
         { "Topic": "HebrewNumeral", "TopicValue": "כ׳", "value": "カフ＝掌", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 20, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -9123,7 +9123,7 @@
       },
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。ケイローは複合数21を「宇宙、賢者の冠。長い試練を経た勝利」と読む。", "value_EN": "Creativity and self-expression through words or the arts. Cheiro associates the compound number 21 with the universe and the crown of the wise, suggesting victory after prolonged trials.", "about_JP": "21 → 2 + 1 → 3。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "21 → 2 + 1 → 3. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 21, "value_JP": "内なる声に沿って起こした行動が、周囲にも良い影響をもたらすこと。", "value_EN": "Actions guided by one's inner voice bringing benefits to others.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/20-24/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/20-24/" },
         { "Topic": "HebrewNumeral", "TopicValue": "כ״א", "value": "カフ＝掌・アレフ＝牛", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 21, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -9667,7 +9667,7 @@
       "SpecialPattern": ["Ptn.R-(効果保証作用がある傾向)"],
       "SafetyLevel": { "hideText": "検証中" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 22, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 22, "value_JP": "マスター数22/4。構想の実現。2の協調や直観を、4の計画性や実務で形にする。ケイローは複合数22を「背に荷を負った人と襲いかかる虎。思い込みや他人の影響による誤判断」と読む。", "value_EN": "Master number 22/4. Bringing a vision to life. The cooperation and intuition of 2 take shape through the planning and practical work of 4. Cheiro associates the compound number 22 with a person carrying a load and a tiger about to attack, warning of errors caused by assumptions or others’ influence.", "about_JP": "22（マスター数。一桁まで進めると4）。Decoz「Master Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章。『形成の書』1:1–2とアグリッパ『隠秘哲学三書』第II巻第15章では、22がヘブライ文字と結び付く", "about_EN": "22 (master number, or 4 when reduced to one digit). Decoz (Master Numbers). Cheiro’s Book of Numbers, chapter XIII. Sefer Yetzirah 1:1–2 and Agrippa’s Three Books of Occult Philosophy, Book II, chapter 15 link 22 with the Hebrew letters" },
         { "Topic": "Angel", "TopicValue": 22, "value_JP": "心で感じたことを信頼し、それが機会として形になるまでゆったり待つこと。", "value_EN": "Trusting what feels right and waiting patiently for it to take shape as an opportunity.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/22/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/22/" },
         { "Topic": "HebrewNumeral", "TopicValue": "כ״ב", "value": "カフ＝掌・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 22, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -10133,7 +10133,7 @@
       "SpecialPattern": ["Ptn.Lg(思考向上効果)"],
       "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": "自由、変化への適応、冒険。ケイローは複合数23を「獅子の王星。引き立てや後ろ盾」と読む。", "value_EN": "Freedom, adaptability to change, and a taste for adventure. Cheiro associates the compound number 23 with the Royal Star of the Lion, suggesting patronage and support.", "about_JP": "23 → 2 + 3 → 5。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "23 → 2 + 3 → 5. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 23, "value_JP": "直感が冴える時期に、得た気づきを言葉や創作で表すこと。", "value_EN": "Expressing new insights in words or creative work while intuition is sharp.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/20-24/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/20-24/" },
         { "Topic": "HebrewNumeral", "TopicValue": "כ״ג", "value": "カフ＝掌・ギメル＝投げ棒/ラクダ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 23, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -10587,7 +10587,7 @@
       "SpecialPattern": ["Ptn.Lr(幸福実現効果)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": "世話、保護、身近な人への責任。ケイローは複合数24を「人とのつながり、愛情や援助による実り」と読む。", "value_EN": "Care, protection, and responsibility to those close to us. Cheiro associates the compound number 24 with relationships and rewards that come from affection or help.", "about_JP": "24 → 2 + 4 → 6。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "24 → 2 + 4 → 6. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 24, "value_JP": "願いが形になり始める時期に、支えを感じながら希望を保つこと。", "value_EN": "Holding on to hope and trusting in support as a wish starts to take shape.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/20-24/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/20-24/" },
         { "Topic": "HebrewNumeral", "TopicValue": "כ״ד", "value": "カフ＝掌・ダレット＝扉/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 24, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -11095,7 +11095,7 @@
       "SpecialPattern": ["Ptn.Hm(心理安定化効果)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": "内省、分析、真理や精神的なものの探究。25/7には外へ向かう傾向もあると読む。ケイローは複合数25を「観察と経験によって得る強さ」と読む。", "value_EN": "Introspection, analysis, and the search for truth or spiritual understanding. The reading for 25/7 also emphasizes an outward orientation. Cheiro associates the compound number 25 with strength gained through observation and experience.", "about_JP": "25 → 2 + 5 → 7。Decoz「Single Digit Numbers」・「Double-digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "25 → 2 + 5 → 7. Decoz (Single Digit Numbers, Double-digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 25, "value_JP": "内なる声を尊重してきたことが、人生の前向きな転機につながること。", "value_EN": "A positive turning point brought about by listening to one's inner voice.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/25-29/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/25-29/" },
         { "Topic": "HebrewNumeral", "TopicValue": "כ״ה", "value": "カフ＝掌・ヘー＝窓", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 25, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -11534,7 +11534,7 @@
       "SpecialPattern": ["Ptn.Mt(母性的作用の傾向)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": "力、実行、物質面と精神面の均衡。ケイローは複合数26を「誤った助言や提携が招く損失への警告」と読む。", "value_EN": "Power, execution, and balance between material and spiritual concerns. Cheiro associates the compound number 26 with a warning about losses caused by bad advice or partnerships.", "about_JP": "26 → 2 + 6 → 8。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "26 → 2 + 6 → 8. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 26, "value_JP": "育まれた愛情と調和を分かち合い、助けを必要とする人に手を差し伸べること。", "value_EN": "Sharing a growing sense of love and harmony by helping those in need.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/25-29/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/25-29/" },
         { "Topic": "HebrewNumeral", "TopicValue": "כ״ו", "value": "カフ＝掌・ヴァヴ＝鉤", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gematria", "TopicValue": 26, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -12024,7 +12024,7 @@
       "SpecialPattern": ["Ptn.Kn(知性効果)", "Ptn.Z[Eg](過剰自我に注意)"],
       "SafetyLevel": { "SafetyLevelText": "注意" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。ケイローは複合数27を「自らの着想を実行し、成果を得る」と読む。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook. Cheiro associates the compound number 27 with putting one’s ideas into practice and seeing results.", "about_JP": "27 → 2 + 7 → 9。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "27 → 2 + 7 → 9. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 27, "value_JP": "自分の奥から来る感覚を頼りに選んだ道を、確信を持って進むこと。", "value_EN": "Continuing confidently along a path chosen through inner guidance.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/25-29/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/25-29/" },
         { "Topic": "HebrewNumeral", "TopicValue": "כ״ז", "value": "カフ＝掌・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 27, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -12609,7 +12609,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "調整中" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": "独立、創始、率先して道を開く。ケイローは複合数28を「大きな可能性と、それを失って再出発する危うさ」と読む。", "value_EN": "Independence, initiative, and the drive to lead the way. Cheiro associates the compound number 28 with great potential and the risk of losing it and starting over.", "about_JP": "28 → 2 + 8 → 10 → 1 + 0 → 1。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "28 → 2 + 8 → 10 → 1 + 0 → 1. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 28, "value_JP": "使命を続けるために必要な資源や豊かさが巡ってくること。", "value_EN": "Resources and abundance arriving to sustain work on one's calling.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/25-29/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/25-29/" },
         { "Topic": "HebrewNumeral", "TopicValue": "כ״ח", "value": "カフ＝掌・ヘット＝中庭/壁", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 28, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -13019,7 +13019,7 @@
       "SpecialPattern": ["Ptn.Hm(心理安定化効果)", "Ptn.Rc(救済効果)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": "マスター数11/2。直観と感受性。1の意志の強さが、2の繊細さを伴って現れる。ケイローは複合数29を「裏切りや予想外の試練への警告」と読む。", "value_EN": "Master number 11/2. Intuition and sensitivity. The strength of will of 1 comes through with the subtle sensitivity of 2. Cheiro associates the compound number 29 with a warning of betrayal and unexpected trials.", "about_JP": "29 → 2 + 9 → 11（マスター数。一桁まで進めると2）。Decoz「Master Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "29 → 2 + 9 → 11 (master number, or 2 when reduced to one digit). Decoz (Master Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 29, "value_JP": "安心できる支えの中で、これまで向き合いづらかった感情をいたわること。", "value_EN": "Revisiting difficult feelings with compassion while drawing on a sense of support.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/25-29/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/25-29/" },
         { "Topic": "HebrewNumeral", "TopicValue": "כ״ט", "value": "カフ＝掌・テット＝車輪", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 29, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -13439,7 +13439,7 @@
       "SpecialPattern": ["Ptn.Lr-(条件付き幸福実現効果)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。ケイローは複合数30を「思索や内省。物質面の結果は本人の関心次第」と読む。", "value_EN": "Creativity and self-expression through words or the arts. Cheiro associates the compound number 30 with reflection and introspection, with material outcomes depending on one’s interests.", "about_JP": "30 → 3 + 0 → 3。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "30 → 3 + 0 → 3. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 30, "value_JP": "受け取った助けを、自分と周りの幸せにつながる使命に生かすこと。", "value_EN": "Using the support one receives to pursue work that contributes to everyone's well-being.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/30-34/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/30-34/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ל׳", "value": "ラメッド＝突き棒", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 30, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -13949,7 +13949,7 @@
       "SpecialPattern": ["Ptn.Rz(実現性向上効果)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": "秩序、継続、実務を支える堅実さ。ケイローは複合数31を「自足と孤立。世俗的な成功からは離れる」と読む。", "value_EN": "Order, persistence, and the steadiness that sustains practical work. Cheiro associates the compound number 31 with self-sufficiency and isolation, with little concern for worldly success.", "about_JP": "31 → 3 + 1 → 4。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "31 → 3 + 1 → 4. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 31, "value_JP": "活動が広がる中で、愛情と勇気を支えに行動を続けること。", "value_EN": "Continuing to act with love and courage as one's work reaches further.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/30-34/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/30-34/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ל״א", "value": "ラメッド＝突き棒・アレフ＝牛", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 31, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -14417,7 +14417,7 @@
       "SpecialPattern": ["Ptn.Py(読心効果)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": "自由、変化への適応、冒険。ケイローは複合数32を「人々の結集。自分の判断を保つことが条件」と読む。", "value_EN": "Freedom, adaptability to change, and a taste for adventure. Cheiro associates the compound number 32 with bringing people together while keeping one’s own judgment.", "about_JP": "32 → 3 + 2 → 5。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章。『形成の書』1:1–2とアグリッパ『隠秘哲学三書』第II巻第15章では、32が知恵の道の数として挙がる", "about_EN": "32 → 3 + 2 → 5. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII. Sefer Yetzirah 1:1–2 and Agrippa’s Three Books of Occult Philosophy, Book II, chapter 15 associate 32 with the paths of wisdom" },
         { "Topic": "Angel", "TopicValue": 32, "value_JP": "取り組みが広がる流れの中で、心を開いて直感に耳を傾け続けること。", "value_EN": "Staying open and attentive to intuition as one's efforts gather momentum.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/30-34/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/30-34/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ל״ב", "value": "ラメッド＝突き棒・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gematria", "TopicValue": 32, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -14926,7 +14926,7 @@
       "SpecialPattern": ["Ptn.I(高性能知能搭載)"],
       "SafetyLevel": { "hideText": "非公開" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 33, "value_JP": "マスター数33/6。教え導くこと。3の表現力と6の世話・責任を、人を支える方向に用いる。ケイローは複合数33を「人とのつながり、愛情や援助による実り」と読む。", "value_EN": "Master number 33/6. Teaching and guiding others. The expressiveness of 3 and the care and responsibility of 6 help support others. Cheiro associates the compound number 33 with relationships and rewards that come from affection or help.", "about_JP": "33（マスター数。一桁まで進めると6）。Decoz「Master Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（24と同じ読み）", "about_EN": "33 (master number, or 6 when reduced to one digit). Decoz (Master Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 24)" },
         { "Topic": "Angel", "TopicValue": 33, "value_JP": "活動を広げながら、使命に役立つ知恵や支援を求めること。", "value_EN": "Seeking knowledge and support for one's calling as the work expands.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/30-34/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/30-34/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ל״ג", "value": "ラメッド＝突き棒・ギメル＝投げ棒/ラクダ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -15363,7 +15363,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "厳重注意" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": "内省、分析、真理や精神的なものの探究。34/7では創造性が強く表れると読む。ケイローは複合数34を「観察と経験によって得る強さ」と読む。", "value_EN": "Introspection, analysis, and the search for truth or spiritual understanding. The reading for 34/7 emphasizes creativity. Cheiro associates the compound number 34 with strength gained through observation and experience.", "about_JP": "34 → 3 + 4 → 7。Decoz「Single Digit Numbers」・「Double-digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（25と同じ読み）", "about_EN": "34 → 3 + 4 → 7. Decoz (Single Digit Numbers, Double-digit Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 25)" },
         { "Topic": "Angel", "TopicValue": 34, "value_JP": "取り組みが急速に広がる中で、内なる導きを頼りに方向を定めること。", "value_EN": "Using inner guidance to steer work that is expanding rapidly.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/30-34/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/30-34/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ל״ד", "value": "ラメッド＝突き棒・ダレット＝扉/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 34, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -15814,7 +15814,7 @@
       },
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": "力、実行、物質面と精神面の均衡。ケイローは複合数35を「誤った助言や提携が招く損失への警告」と読む。", "value_EN": "Power, execution, and balance between material and spiritual concerns. Cheiro associates the compound number 35 with a warning about losses caused by bad advice or partnerships.", "about_JP": "35 → 3 + 5 → 8。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（26と同じ読み）", "about_EN": "35 → 3 + 5 → 8. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 26)" },
         { "Topic": "Angel", "TopicValue": 35, "value_JP": "自分の役に立たなくなったものを手放し、前向きな転機を迎えること。", "value_EN": "Releasing what no longer serves one's needs and welcoming a positive turning point.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/35-39/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/35-39/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ל״ה", "value": "ラメッド＝突き棒・ヘー＝窓", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 35, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -16308,7 +16308,7 @@
       "SpecialPattern": ["Ptn.X(転化・転送効果)"],
       "SafetyLevel": { "SafetyLevelText": "無危害" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。ケイローは複合数36を「自らの着想を実行し、成果を得る」と読む。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook. Cheiro associates the compound number 36 with putting one’s ideas into practice and seeing results.", "about_JP": "36 → 3 + 6 → 9。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（27と同じ読み）", "about_EN": "36 → 3 + 6 → 9. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 27)" },
         { "Topic": "Angel", "TopicValue": 36, "value_JP": "ひらめきや心に浮かぶイメージを表現し、周囲にも気づきを届けること。", "value_EN": "Expressing inner images and insights in ways that inspire others.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/35-39/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/35-39/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ל״ו", "value": "ラメッド＝突き棒・ヴァヴ＝鉤", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 36, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -16751,7 +16751,7 @@
       "SpecialPattern": ["Ptn.Ar(能力発揮効果)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": "独立、創始、率先して道を開く。ケイローは複合数37を「友情、愛情、良い協力関係」と読む。", "value_EN": "Independence, initiative, and the drive to lead the way. Cheiro associates the compound number 37 with friendship, affection, and productive partnerships.", "about_JP": "37 → 3 + 7 → 10 → 1 + 0 → 1。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "37 → 3 + 7 → 10 → 1 + 0 → 1. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 37, "value_JP": "活動の範囲が広がるとき、積み重ねた学びを判断の手掛かりにすること。", "value_EN": "Letting past learning guide decisions as one's work broadens.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/35-39/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/35-39/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ל״ז", "value": "ラメッド＝突き棒・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 37, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -16872,7 +16872,7 @@
       "NumerospecAbout_JP": "幸運を味方にする\nこの効果は社会的な物にも物質的なものにも大いに影響される",
       "NumerospecAbout_EN": "Draws luck to one's side\nThis effect is also greatly influenced by social and material factors",
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": "マスター数11/2。直観と感受性。1の意志の強さが、2の繊細さを伴って現れる。ケイローは複合数38を「裏切りや予想外の試練への警告」と読む。", "value_EN": "Master number 11/2. Intuition and sensitivity. The strength of will of 1 comes through with the subtle sensitivity of 2. Cheiro associates the compound number 38 with a warning of betrayal and unexpected trials.", "about_JP": "38 → 3 + 8 → 11（マスター数。一桁まで進めると2）。Decoz「Master Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（29と同じ読み）", "about_EN": "38 → 3 + 8 → 11 (master number, or 2 when reduced to one digit). Decoz (Master Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 29)" },
         { "Topic": "Angel", "TopicValue": 38, "value_JP": "使命に沿った取り組みが広がるにつれて、必要なものが揃い始めること。", "value_EN": "Finding what one needs as work aligned with one's calling expands.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/35-39/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/35-39/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ל״ח", "value": "ラメッド＝突き棒・ヘット＝中庭/壁", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 38, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -17319,7 +17319,7 @@
       "SpecialPattern": ["Ptn.A(行動補正効果)", "Ptn.Z[At](攻撃的思想に注意)"],
       "SafetyLevel": { "SafetyLevelText": "恐らく無危害" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。ケイローは複合数39を「思索や内省。物質面の結果は本人の関心次第」と読む。", "value_EN": "Creativity and self-expression through words or the arts. Cheiro associates the compound number 39 with reflection and introspection, with material outcomes depending on one’s interests.", "about_JP": "39 → 3 + 9 → 12 → 1 + 2 → 3。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（30と同じ読み）", "about_EN": "39 → 3 + 9 → 12 → 1 + 2 → 3. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 30)" },
         { "Topic": "Angel", "TopicValue": 39, "value_JP": "身軽に活動を広げられるよう、役目を終えた物や考えを整理すること。", "value_EN": "Clearing out belongings and ideas that have served their purpose to make room for growth.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/35-39/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/35-39/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ל״ט", "value": "ラメッド＝突き棒・テット＝車輪", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 39, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -17734,7 +17734,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "恐らく安全" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": "秩序、継続、実務を支える堅実さ。ケイローは複合数40を「自足と孤立。世俗的な成功からは離れる」と読む。", "value_EN": "Order, persistence, and the steadiness that sustains practical work. Cheiro associates the compound number 40 with self-sufficiency and isolation, with little concern for worldly success.", "about_JP": "40 → 4 + 0 → 4。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（31と同じ読み）", "about_EN": "40 → 4 + 0 → 4. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 31)" },
         { "Topic": "Angel", "TopicValue": 40, "value_JP": "願いが現実へ近づくなか、愛情と感謝に意識を向けること。", "value_EN": "Paying attention to love and gratitude as a wish comes closer to being realized.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/40-44/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/40-44/" },
         { "Topic": "HebrewNumeral", "TopicValue": "מ׳", "value": "メム＝水", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 40, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -18207,7 +18207,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": "自由、変化への適応、冒険。ケイローは複合数41を「人々の結集。自分の判断を保つことが条件」と読む。", "value_EN": "Freedom, adaptability to change, and a taste for adventure. Cheiro associates the compound number 41 with bringing people together while keeping one’s own judgment.", "about_JP": "41 → 4 + 1 → 5。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（32と同じ読み）", "about_EN": "41 → 4 + 1 → 5. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 32)" },
         { "Topic": "Angel", "TopicValue": 41, "value_JP": "思い描いたことが形になる時期に、感謝や瞑想を通じて前向きな心を保つこと。", "value_EN": "Using gratitude or meditation to stay hopeful as ideas take shape.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/40-44/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/40-44/" },
         { "Topic": "HebrewNumeral", "TopicValue": "מ״א", "value": "メム＝水・アレフ＝牛", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 41, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -18641,7 +18641,7 @@
       },
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": "世話、保護、身近な人への責任。ケイローは複合数42を「人とのつながり、愛情や援助による実り」と読む。", "value_EN": "Care, protection, and responsibility to those close to us. Cheiro associates the compound number 42 with relationships and rewards that come from affection or help.", "about_JP": "42 → 4 + 2 → 6。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（24と同じ読み）", "about_EN": "42 → 4 + 2 → 6. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 24)" },
         { "Topic": "Angel", "TopicValue": 42, "value_JP": "願いが形になる過程で、不安を緩め、自分の内側で感じることを頼りにすること。", "value_EN": "Easing one's worries and following inner guidance as a wish takes shape.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/40-44/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/40-44/" },
         { "Topic": "HebrewNumeral", "TopicValue": "מ״ב", "value": "メム＝水・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 42, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -19068,7 +19068,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "注意" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": "内省、分析、真理や精神的なものの探究。ケイローは複合数43を「変乱、争い、挫折」と読む。", "value_EN": "Introspection, analysis, and the search for truth or spiritual understanding. Cheiro associates the compound number 43 with upheaval, conflict, and setbacks.", "about_JP": "43 → 4 + 3 → 7。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "43 → 4 + 3 → 7. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 43, "value_JP": "考えや願いが勢いを増して形になるとき、意識を望む方向へ向けること。", "value_EN": "Keeping attention on the desired direction as thoughts and wishes quickly take shape.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/40-44/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/40-44/" },
         { "Topic": "HebrewNumeral", "TopicValue": "מ״ג", "value": "メム＝水・ギメル＝投げ棒/ラクダ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 43, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -19511,7 +19511,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "恐らく無危害" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": "力、実行、物質面と精神面の均衡。パワーナンバー44では、二つ並ぶ4の性質が強調されると読む。ケイローは複合数44を「誤った助言や提携が招く損失への警告」と読む。", "value_EN": "Power, execution, and balance between material and spiritual concerns. Power number 44 is read as reinforcing the qualities of its repeated digit 4. Cheiro associates the compound number 44 with a warning about losses caused by bad advice or partnerships.", "about_JP": "44 → 4 + 4 → 8。Decoz「Single Digit Numbers」・「Power Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（26と同じ読み）。ジャヴェインとバンカー『Numerology and the Divine Triangle』第I部第2章では44もマスター数に数える", "about_EN": "44 → 4 + 4 → 8. Decoz (Single Digit Numbers, Power Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 26). Javane and Bunker count 44 as a master number in Numerology and the Divine Triangle, Part I, chapter 2" },
         { "Topic": "Angel", "TopicValue": 44, "value_JP": "支えを受け、また周りを支えながら、自分の願いが形になる過程を楽しむこと。", "value_EN": "Enjoying the process of realizing a wish while both receiving and offering support.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/40-44/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/40-44/" },
         { "Topic": "HebrewNumeral", "TopicValue": "מ״ד", "value": "メム＝水・ダレット＝扉/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 44, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -19923,7 +19923,7 @@
       "SpecialPattern": ["Ptn.Ec(士気比例作用)"],
       "SafetyLevel": { "SafetyLevelText": "無危害" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。ケイローは複合数45を「自らの着想を実行し、成果を得る」と読む。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook. Cheiro associates the compound number 45 with putting one’s ideas into practice and seeing results.", "about_JP": "45 → 4 + 5 → 9。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（27と同じ読み）", "about_EN": "45 → 4 + 5 → 9. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 27)" },
         { "Topic": "Angel", "TopicValue": 45, "value_JP": "必要だと感じている変化を、周囲への思いやりと勇気をもって起こすこと。", "value_EN": "Making a change one knows is needed with courage and consideration for others.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/45-49/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/45-49/" },
         { "Topic": "HebrewNumeral", "TopicValue": "מ״ה", "value": "メム＝水・ヘー＝窓", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gematria", "TopicValue": 45, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -20336,7 +20336,7 @@
       "SpecialPattern": ["Ptn.Z[Ex](興奮注意)"],
       "SafetyLevel": { "SafetyLevelText": "注意" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": "独立、創始、率先して道を開く。ケイローは複合数46を「友情、愛情、良い協力関係」と読む。", "value_EN": "Independence, initiative, and the drive to lead the way. Cheiro associates the compound number 46 with friendship, affection, and productive partnerships.", "about_JP": "46 → 4 + 6 → 10 → 1 + 0 → 1。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（37と同じ読み）", "about_EN": "46 → 4 + 6 → 10 → 1 + 0 → 1. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 37)" },
         { "Topic": "Angel", "TopicValue": 46, "value_JP": "待ち望んだことが実現した喜びを味わい、その喜びを周囲にも分けること。", "value_EN": "Enjoying a long-awaited outcome and sharing that joy with others.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/45-49/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/45-49/" },
         { "Topic": "HebrewNumeral", "TopicValue": "מ״ו", "value": "メム＝水・ヴァヴ＝鉤", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 46, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -20785,7 +20785,7 @@
       "SpecialPattern": ["Ptn.F(超能力保有)"],
       "SafetyLevel": { "hideText": "検証中" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": "マスター数11/2。直観と感受性。1の意志の強さが、2の繊細さを伴って現れる。ケイローは複合数47を「裏切りや予想外の試練への警告」と読む。", "value_EN": "Master number 11/2. Intuition and sensitivity. The strength of will of 1 comes through with the subtle sensitivity of 2. Cheiro associates the compound number 47 with a warning of betrayal and unexpected trials.", "about_JP": "47 → 4 + 7 → 11（マスター数。一桁まで進めると2）。Decoz「Master Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（29と同じ読み）", "about_EN": "47 → 4 + 7 → 11 (master number, or 2 when reduced to one digit). Decoz (Master Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 29)" },
         { "Topic": "Angel", "TopicValue": 47, "value_JP": "これまでの判断を信頼し、直感を手掛かりに今の道を進むこと。", "value_EN": "Trusting the choices already made and letting intuition guide the way forward.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/45-49/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/45-49/" },
         { "Topic": "HebrewNumeral", "TopicValue": "מ״ז", "value": "メム＝水・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 47, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -21183,7 +21183,7 @@
       "SpecialPattern": ["Ptn.Ec(士気比例作用)", "Ptn.Rz(実現性向上効果)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。ケイローは複合数48を「思索や内省。物質面の結果は本人の関心次第」と読む。", "value_EN": "Creativity and self-expression through words or the arts. Cheiro associates the compound number 48 with reflection and introspection, with material outcomes depending on one’s interests.", "about_JP": "48 → 4 + 8 → 12 → 1 + 2 → 3。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（30と同じ読み）", "about_EN": "48 → 4 + 8 → 12 → 1 + 2 → 3. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 30)" },
         { "Topic": "Angel", "TopicValue": 48, "value_JP": "暮らしに訪れた豊かさを、自分から他の人へも巡らせること。", "value_EN": "Passing on some of the abundance that comes into one's life.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/45-49/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/45-49/" },
         { "Topic": "HebrewNumeral", "TopicValue": "מ״ח", "value": "メム＝水・ヘット＝中庭/壁", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 48, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -21634,7 +21634,7 @@
       "SpecialPattern": ["Ptn.St(状況比例作用)"],
       "SafetyLevel": { "SafetyLevelText": "無危害" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": "秩序、継続、実務を支える堅実さ。カルマ数13/4。着実な積み重ね。近道を求める傾向に対して、集中と継続が課題。ケイローは複合数49を「自足と孤立。世俗的な成功からは離れる」と読む。", "value_EN": "Order, persistence, and the steadiness that sustains practical work. Karmic debt number 13/4. Steady progress through sustained effort. The challenge is to maintain focus and persistence when shortcuts are tempting. Cheiro associates the compound number 49 with self-sufficiency and isolation, with little concern for worldly success.", "about_JP": "49 → 4 + 9 → 13 → 1 + 3 → 4。Decoz「Single Digit Numbers」・「Karmic Debt 13」。ケイロー『Cheiro’s Book of Numbers』第XIII章（31と同じ読み）", "about_EN": "49 → 4 + 9 → 13 → 1 + 3 → 4. Decoz (Single Digit Numbers, Karmic Debt 13). Cheiro’s Book of Numbers, chapter XIII (same reading as 31)" },
         { "Topic": "Angel", "TopicValue": 49, "value_JP": "一区切りを迎える前に、使命に関わるやり残しに取り組むこと。", "value_EN": "Attending to unfinished work related to one's calling before a cycle closes.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/45-49/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/45-49/" },
         { "Topic": "HebrewNumeral", "TopicValue": "מ״ט", "value": "メム＝水・テット＝車輪", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 49, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -22081,7 +22081,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "注意" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": "自由、変化への適応、冒険。ケイローは複合数50を「人々の結集。自分の判断を保つことが条件」と読む。", "value_EN": "Freedom, adaptability to change, and a taste for adventure. Cheiro associates the compound number 50 with bringing people together while keeping one’s own judgment.", "about_JP": "50 → 5 + 0 → 5。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（32と同じ読み）", "about_EN": "50 → 5 + 0 → 5. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 32)" },
         { "Topic": "Angel", "TopicValue": 50, "value_JP": "支えがあると信じ、暮らしが良い方向へ変わる過程を楽しむこと。", "value_EN": "Trusting in support and taking pleasure in changes that improve daily life.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/50-54/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/50-54/" },
         { "Topic": "HebrewNumeral", "TopicValue": "נ׳", "value": "ヌン＝蛇/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 50, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -22443,7 +22443,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "恐らく無危害" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": "世話、保護、身近な人への責任。ケイローは複合数51を「戦士。急な躍進と敵対の危険」と読む。", "value_EN": "Care, protection, and responsibility to those close to us. Cheiro associates the compound number 51 with a warrior, suggesting rapid advancement and the risk of opposition.", "about_JP": "51 → 5 + 1 → 6。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章", "about_EN": "51 → 5 + 1 → 6. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII" },
         { "Topic": "Angel", "TopicValue": 51, "value_JP": "新しい発想を転機につなげるために、気持ちや考えを整えること。", "value_EN": "Clearing one's mind and settling one's emotions so a fresh idea can lead to change.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/50-54/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/50-54/" },
         { "Topic": "HebrewNumeral", "TopicValue": "נ״א", "value": "ヌン＝蛇/魚・アレフ＝牛", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 51, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -22911,7 +22911,7 @@
       "SpecialPattern": ["Ptn.Hm(心理安定化効果)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": "内省、分析、真理や精神的なものの探究。ケイローは複合数52を「変乱、争い、挫折」と読む。", "value_EN": "Introspection, analysis, and the search for truth or spiritual understanding. Cheiro associates the compound number 52 with upheaval, conflict, and setbacks.", "about_JP": "52 → 5 + 2 → 7。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（43と同じ読み）", "about_EN": "52 → 5 + 2 → 7. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 43)" },
         { "Topic": "Angel", "TopicValue": 52, "value_JP": "いま進んでいる変化が良い結果につながると信じて受け止めること。", "value_EN": "Accepting a change already underway with confidence that it can lead to a good outcome.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/50-54/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/50-54/" },
         { "Topic": "HebrewNumeral", "TopicValue": "נ״ב", "value": "ヌン＝蛇/魚・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 52, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -23349,7 +23349,7 @@
       "SpecialPattern": ["Ptn.C(状況変化効果)", "Ptn.Ch(連鎖効果有)"],
       "SafetyLevel": { "SafetyLevelText": "無危害" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": "力、実行、物質面と精神面の均衡。", "value_EN": "Power, execution, and balance between material and spiritual concerns.", "about_JP": "53 → 5 + 3 → 8。Decoz「Single Digit Numbers」", "about_EN": "53 → 5 + 3 → 8. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 53, "value_JP": "新しい発想や機会を受け入れ、活動が広がる方向を見定めること。", "value_EN": "Welcoming new ideas and opportunities and clarifying where one's work can grow.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/50-54/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/50-54/" },
         { "Topic": "HebrewNumeral", "TopicValue": "נ״ג", "value": "ヌン＝蛇/魚・ギメル＝投げ棒/ラクダ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 53, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -23432,7 +23432,7 @@
       "NumerospecAbout_JP": "主人に転機を与える\nこの効果は逆境を問わず発動する",
       "NumerospecAbout_EN": "Grants turning points to the master\nThis effect activates regardless of adversity",
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook.", "about_JP": "54 → 5 + 4 → 9。Decoz「Single Digit Numbers」", "about_EN": "54 → 5 + 4 → 9. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 54, "value_JP": "現実が急速に変わる中で、直感を頼りに望みへ向かう流れに乗ること。", "value_EN": "Following intuition as circumstances change rapidly in the direction of one's wishes.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/50-54/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/50-54/" },
         { "Topic": "HebrewNumeral", "TopicValue": "נ״ד", "value": "ヌン＝蛇/魚・ダレット＝扉/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -23837,7 +23837,7 @@
       "SpecialPattern": ["Ptn.C(状況変化効果)"],
       "SafetyLevel": { "SafetyLevelText": "調整中" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": "独立、創始、率先して道を開く。パワーナンバー55では、二つ並ぶ5の性質が強調されると読む。", "value_EN": "Independence, initiative, and the drive to lead the way. Power number 55 is read as reinforcing the qualities of its repeated digit 5.", "about_JP": "55 → 5 + 5 → 10 → 1 + 0 → 1。Decoz「Single Digit Numbers」・「Power Numbers」", "about_EN": "55 → 5 + 5 → 10 → 1 + 0 → 1. Decoz (Single Digit Numbers, Power Numbers)" },
         { "Topic": "Angel", "TopicValue": 55, "value_JP": "大きな転機に自分の軸を保ちつつ、慣れ親しんだものを見直して新しいものを取り入れること。", "value_EN": "Staying grounded through a major transition while making room for new ways of doing things.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/55-59/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/55-59/" },
         { "Topic": "HebrewNumeral", "TopicValue": "נ״ה", "value": "ヌン＝蛇/魚・ヘー＝窓", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Meisu", "TopicValue": 55, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -24277,7 +24277,7 @@
       },
       "SafetyLevel": { "SafetyLevelText": "安全" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": "マスター数11/2。直観と感受性。1の意志の強さが、2の繊細さを伴って現れる。", "value_EN": "Master number 11/2. Intuition and sensitivity. The strength of will of 1 comes through with the subtle sensitivity of 2.", "about_JP": "56 → 5 + 6 → 11（マスター数。一桁まで進めると2）。Decoz「Master Numbers」", "about_EN": "56 → 5 + 6 → 11 (master number, or 2 when reduced to one digit). Decoz (Master Numbers)" },
         { "Topic": "Angel", "TopicValue": 56, "value_JP": "仕事や人間関係の変化に目を向け、自分らしさを発揮できる方へ進むこと。", "value_EN": "Noticing changes in work and relationships and moving toward where one can be more fully oneself.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/55-59/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/55-59/" },
         { "Topic": "HebrewNumeral", "TopicValue": "נ״ו", "value": "ヌン＝蛇/魚・ヴァヴ＝鉤", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -24763,7 +24763,7 @@
       "SpecialPattern": ["Ptn.Kn(知性効果)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。", "value_EN": "Creativity and self-expression through words or the arts.", "about_JP": "57 → 5 + 7 → 12 → 1 + 2 → 3。Decoz「Single Digit Numbers」", "about_EN": "57 → 5 + 7 → 12 → 1 + 2 → 3. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 57, "value_JP": "目の前の変化を、自分の進む道を見つけ直し、成長する機会と捉えること。", "value_EN": "Seeing a current change as a chance to rediscover one's path and grow.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/55-59/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/55-59/" },
         { "Topic": "HebrewNumeral", "TopicValue": "נ״ז", "value": "ヌン＝蛇/魚・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Meisu", "TopicValue": 57, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -25176,7 +25176,7 @@
       "SpecialPattern": ["Ptn.Lr(幸福実現効果)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": "秩序、継続、実務を支える堅実さ。カルマ数13/4。着実な積み重ね。近道を求める傾向に対して、集中と継続が課題。", "value_EN": "Order, persistence, and the steadiness that sustains practical work. Karmic debt number 13/4. Steady progress through sustained effort. The challenge is to maintain focus and persistence when shortcuts are tempting.", "about_JP": "58 → 5 + 8 → 13 → 1 + 3 → 4。Decoz「Single Digit Numbers」・「Karmic Debt 13」", "about_EN": "58 → 5 + 8 → 13 → 1 + 3 → 4. Decoz (Single Digit Numbers, Karmic Debt 13)" },
         { "Topic": "Angel", "TopicValue": 58, "value_JP": "収入や仕事の立場など、物質面で訪れる機会に気づき、受け取る準備をすること。", "value_EN": "Being alert and ready for material opportunities such as changes in income or position.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/55-59/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/55-59/" },
         { "Topic": "HebrewNumeral", "TopicValue": "נ״ח", "value": "ヌン＝蛇/魚・ヘット＝中庭/壁", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -25255,7 +25255,7 @@
       "NumerospecAbout_JP": "不測の事態を招く\nこの効果にもメリットがあるらしいが、詳細は不明",
       "NumerospecAbout_EN": "Invites unforeseen situations\nApparently even this effect has its upsides, but details are unknown",
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": "自由、変化への適応、冒険。カルマ数14/5。自由の扱い。変化に適応しながら、節度と継続性を保つ。", "value_EN": "Freedom, adaptability to change, and a taste for adventure. Karmic debt number 14/5. How to handle freedom. The challenge is to keep moderation and consistency while adapting to change.", "about_JP": "59 → 5 + 9 → 14 → 1 + 4 → 5。Decoz「Single Digit Numbers」・「Karmic Debt 14」", "about_EN": "59 → 5 + 9 → 14 → 1 + 4 → 5. Decoz (Single Digit Numbers, Karmic Debt 14)" },
         { "Topic": "Angel", "TopicValue": 59, "value_JP": "大きな変化を伴う終わりと始まりの間で、自分の内側の声を拠り所にすること。", "value_EN": "Relying on one's inner voice during an intense transition between an ending and a new beginning.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/55-59/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/55-59/" },
         { "Topic": "HebrewNumeral", "TopicValue": "נ״ט", "value": "ヌン＝蛇/魚・テット＝車輪", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -25799,7 +25799,7 @@
       "SpecialPattern": ["Ptn.S(感性向上効果)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": "世話、保護、身近な人への責任。", "value_EN": "Care, protection, and responsibility to those close to us.", "about_JP": "60 → 6 + 0 → 6。Decoz「Single Digit Numbers」", "about_EN": "60 → 6 + 0 → 6. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 60, "value_JP": "今の自分に備わった力を信じ、自分らしいあり方で使命に取り組むこと。", "value_EN": "Trusting the gifts one already has and pursuing one's calling in an authentic way.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/60-64/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/60-64/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ס׳", "value": "サメフ＝柱", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 60, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -26441,7 +26441,7 @@
       "SpecialPattern": ["Ptn.S(感性向上効果)", "Ptn.Z[Sp](催眠/洗脳作用注意)"],
       "SafetyLevel": { "SafetyLevelText": "無危害(奇行有)" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": "内省、分析、真理や精神的なものの探究。", "value_EN": "Introspection, analysis, and the search for truth or spiritual understanding.", "about_JP": "61 → 6 + 1 → 7。Decoz「Single Digit Numbers」", "about_EN": "61 → 6 + 1 → 7. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 61, "value_JP": "ありのままの自分を受け入れ、周りにも良い影響を与える持ち味を磨くこと。", "value_EN": "Accepting oneself as one is and developing the qualities that benefit others.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/60-64/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/60-64/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ס״א", "value": "サメフ＝柱・アレフ＝牛", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -26830,7 +26830,7 @@
       "SpecialPattern": ["Ptn.Mt(母性的作用の傾向)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": "力、実行、物質面と精神面の均衡。", "value_EN": "Power, execution, and balance between material and spiritual concerns.", "about_JP": "62 → 6 + 2 → 8。Decoz「Single Digit Numbers」", "about_EN": "62 → 6 + 2 → 8. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 62, "value_JP": "感受性が高まるときに、浮かんだ発想や感覚を人生の目的への手掛かりとして扱うこと。", "value_EN": "Treating thoughts and feelings that arise during heightened sensitivity as clues to one's purpose.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/60-64/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/60-64/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ס״ב", "value": "サメフ＝柱・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -27288,7 +27288,7 @@
       "SpecialPattern": ["Ptn.Pc(平穏増幅効果)", "Ptn.Mt(母性的作用の傾向)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook.", "about_JP": "63 → 6 + 3 → 9。Decoz「Single Digit Numbers」", "about_EN": "63 → 6 + 3 → 9. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 63, "value_JP": "周りの幸せを願って行動し、自分に向けられた愛情も受け取ること。", "value_EN": "Acting for the well-being of others and welcoming the love they offer in return.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/60-64/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/60-64/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ס״ג", "value": "サメフ＝柱・ギメル＝投げ棒/ラクダ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -27692,7 +27692,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "厳重注意" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": "独立、創始、率先して道を開く。", "value_EN": "Independence, initiative, and the drive to lead the way.", "about_JP": "64 → 6 + 4 → 10 → 1 + 0 → 1。Decoz「Single Digit Numbers」", "about_EN": "64 → 6 + 4 → 10 → 1 + 0 → 1. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 64, "value_JP": "心が弾むことに意識を向け、自分らしく過ごせる環境を育てること。", "value_EN": "Paying attention to what excites one and cultivating conditions that make it easier to be oneself.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/60-64/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/60-64/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ס״ד", "value": "サメフ＝柱・ダレット＝扉/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 64, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -28065,7 +28065,7 @@
       "SpecialPattern": ["Ptn.A(行動補正効果)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": "マスター数11/2。直観と感受性。1の意志の強さが、2の繊細さを伴って現れる。", "value_EN": "Master number 11/2. Intuition and sensitivity. The strength of will of 1 comes through with the subtle sensitivity of 2.", "about_JP": "65 → 6 + 5 → 11（マスター数。一桁まで進めると2）。Decoz「Master Numbers」", "about_EN": "65 → 6 + 5 → 11 (master number, or 2 when reduced to one digit). Decoz (Master Numbers)" },
         { "Topic": "Angel", "TopicValue": 65, "value_JP": "成長に伴って心地よさの基準を問い直し、自分に合わなくなったものを手放すこと。", "value_EN": "Reassessing what feels right as one grows and letting go of what no longer fits.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/65-69/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/65-69/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ס״ה", "value": "サメフ＝柱・ヘー＝窓", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -28525,7 +28525,7 @@
       "SpecialPattern": ["Ptn.S(感性向上効果)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。パワーナンバー66では、二つ並ぶ6の性質が強調されると読む。", "value_EN": "Creativity and self-expression through words or the arts. Power number 66 is read as reinforcing the qualities of its repeated digit 6.", "about_JP": "66 → 6 + 6 → 12 → 1 + 2 → 3。Decoz「Single Digit Numbers」・「Power Numbers」", "about_EN": "66 → 6 + 6 → 12 → 1 + 2 → 3. Decoz (Single Digit Numbers, Power Numbers)" },
         { "Topic": "Angel", "TopicValue": 66, "value_JP": "今の自分にすでに備わっている魅力や力を認め、自信を持つこと。", "value_EN": "Recognizing the strengths and qualities one already has and taking confidence in them.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/65-69/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/65-69/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ס״ו", "value": "サメフ＝柱・ヴァヴ＝鉤", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Meisu", "TopicValue": 66, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -28862,7 +28862,7 @@
       "SpecialPattern": ["Ptn.B(バイタリティ強化効果)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": "秩序、継続、実務を支える堅実さ。カルマ数13/4。着実な積み重ね。近道を求める傾向に対して、集中と継続が課題。", "value_EN": "Order, persistence, and the steadiness that sustains practical work. Karmic debt number 13/4. Steady progress through sustained effort. The challenge is to maintain focus and persistence when shortcuts are tempting.", "about_JP": "67 → 6 + 7 → 13 → 1 + 3 → 4。Decoz「Single Digit Numbers」・「Karmic Debt 13」", "about_EN": "67 → 6 + 7 → 13 → 1 + 3 → 4. Decoz (Single Digit Numbers, Karmic Debt 13)" },
         { "Topic": "Angel", "TopicValue": 67, "value_JP": "心身と魂のつながりを大切にし、これまでの自分をいたわり続けること。", "value_EN": "Continuing to care for oneself and valuing the connection among mind, body, and spirit.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/65-69/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/65-69/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ס״ז", "value": "サメフ＝柱・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -29250,7 +29250,7 @@
       "SpecialPattern": ["Ptn.B+(物理的なバイタリティ効果)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": "秩序、継続、実務を支える堅実さ。カルマ数13/4。着実な積み重ね。近道を求める傾向に対して、集中と継続が課題。", "value_EN": "Order, persistence, and the steadiness that sustains practical work. Karmic debt number 13/4. Steady progress through sustained effort. The challenge is to maintain focus and persistence when shortcuts are tempting.", "about_JP": "67 → 6 + 7 → 13 → 1 + 3 → 4。Decoz「Single Digit Numbers」・「Karmic Debt 13」", "about_EN": "67 → 6 + 7 → 13 → 1 + 3 → 4. Decoz (Single Digit Numbers, Karmic Debt 13)" },
         { "Topic": "Angel", "TopicValue": 67, "value_JP": "心身と魂のつながりを大切にし、これまでの自分をいたわり続けること。", "value_EN": "Continuing to care for oneself and valuing the connection among mind, body, and spirit.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/65-69/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/65-69/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ס״ז", "value": "サメフ＝柱・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -29664,7 +29664,7 @@
       "SpecialPattern": ["Ptn.M(マネタイズ効果または資産操作能力)"],
       "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": "自由、変化への適応、冒険。カルマ数14/5。自由の扱い。変化に適応しながら、節度と継続性を保つ。", "value_EN": "Freedom, adaptability to change, and a taste for adventure. Karmic debt number 14/5. How to handle freedom. The challenge is to keep moderation and consistency while adapting to change.", "about_JP": "68 → 6 + 8 → 14 → 1 + 4 → 5。Decoz「Single Digit Numbers」・「Karmic Debt 14」", "about_EN": "68 → 6 + 8 → 14 → 1 + 4 → 5. Decoz (Single Digit Numbers, Karmic Debt 14)" },
         { "Topic": "Angel", "TopicValue": 68, "value_JP": "自分らしさから生まれた心の豊かさや物質的な恵みを、心身を養い周りを励ますことに生かすこと。", "value_EN": "Using the inner and material abundance that comes from being oneself to care for mind and body and inspire others.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/65-69/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/65-69/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ס״ח", "value": "サメフ＝柱・ヘット＝中庭/壁", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -30150,7 +30150,7 @@
       "SpecialPattern": ["Ptn.Ms(自己転化効果)"],
       "SafetyLevel": { "SafetyLevelText": "安全" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": "世話、保護、身近な人への責任。", "value_EN": "Care, protection, and responsibility to those close to us.", "about_JP": "69 → 6 + 9 → 15 → 1 + 5 → 6。Decoz「Single Digit Numbers」", "about_EN": "69 → 6 + 9 → 15 → 1 + 5 → 6. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 69, "value_JP": "古い肩書きや自己像をいったん脇に置き、今の自分に合う捉え方を探すこと。", "value_EN": "Setting aside former roles and self-images to find a way of seeing oneself that fits the present.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/65-69/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/65-69/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ס״ט", "value": "サメフ＝柱・テット＝車輪", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -30582,7 +30582,7 @@
       "SpecialPattern": ["Ptn.F-(超能力保有の可能性)"],
       "SafetyLevel": { "SafetyLevelText": "安全" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": "内省、分析、真理や精神的なものの探究。", "value_EN": "Introspection, analysis, and the search for truth or spiritual understanding.", "about_JP": "70 → 7 + 0 → 7。Decoz「Single Digit Numbers」", "about_EN": "70 → 7 + 0 → 7. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 70, "value_JP": "霊的な感覚が澄んでいる時期に、判断や着想を導く直感を信じること。", "value_EN": "Trusting the intuition that guides decisions and ideas during a period of spiritual clarity.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/70-74/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/70-74/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ע׳", "value": "アイン＝目", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 70, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -30964,7 +30964,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": "力、実行、物質面と精神面の均衡。", "value_EN": "Power, execution, and balance between material and spiritual concerns.", "about_JP": "71 → 7 + 1 → 8。Decoz「Single Digit Numbers」", "about_EN": "71 → 7 + 1 → 8. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 71, "value_JP": "これまでの学びが実を結び、さらに新しい学びへとつながること。", "value_EN": "Seeing earlier learning bear fruit and lead to something new to explore.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/70-74/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/70-74/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ע״א", "value": "アイン＝目・アレフ＝牛", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -31362,7 +31362,7 @@
       "SpecialPattern": ["Ptn.I(高性能知能搭載)"],
       "SafetyLevel": { "hideText": "検証中" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook.", "about_JP": "72 → 7 + 2 → 9。Decoz「Single Digit Numbers」", "about_EN": "72 → 7 + 2 → 9. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 72, "value_JP": "積み重ねた学びが今の選択に生きていると信じ、その歩みを続けること。", "value_EN": "Continuing along the current path with confidence that past learning informs today's choices.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/70-74/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/70-74/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ע״ב", "value": "アイン＝目・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gematria", "TopicValue": 72, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -31813,7 +31813,7 @@
       "SpecialPattern": ["Ptn.Kn(知性効果)"],
       "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": "独立、創始、率先して道を開く。", "value_EN": "Independence, initiative, and the drive to lead the way.", "about_JP": "73 → 7 + 3 → 10 → 1 + 0 → 1。Decoz「Single Digit Numbers」", "about_EN": "73 → 7 + 3 → 10 → 1 + 0 → 1. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 73, "value_JP": "身につけた知識や経験を、それを求める人が受け取りやすい形で分かち合うこと。", "value_EN": "Sharing what one has learned in a form that others seeking it can readily use.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/70-74/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/70-74/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ע״ג", "value": "アイン＝目・ギメル＝投げ棒/ラクダ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -32211,7 +32211,7 @@
       "SpecialPattern": ["Ptn.F(超能力保有)"],
       "SafetyLevel": { "hideText": "検証中" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": "マスター数11/2。直観と感受性。1の意志の強さが、2の繊細さを伴って現れる。", "value_EN": "Master number 11/2. Intuition and sensitivity. The strength of will of 1 comes through with the subtle sensitivity of 2.", "about_JP": "74 → 7 + 4 → 11（マスター数。一桁まで進めると2）。Decoz「Master Numbers」", "about_EN": "74 → 7 + 4 → 11 (master number, or 2 when reduced to one digit). Decoz (Master Numbers)" },
         { "Topic": "Angel", "TopicValue": 74, "value_JP": "身近な出来事に表れる兆しに心を開き、直感を頼りに受け止めること。", "value_EN": "Staying open to signs in ordinary life and using intuition to understand them.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/70-74/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/70-74/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ע״ד", "value": "アイン＝目・ダレット＝扉/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -32635,7 +32635,7 @@
       "SpecialPattern": ["Ptn.Kn(知性効果)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。", "value_EN": "Creativity and self-expression through words or the arts.", "about_JP": "75 → 7 + 5 → 12 → 1 + 2 → 3。Decoz「Single Digit Numbers」", "about_EN": "75 → 7 + 5 → 12 → 1 + 2 → 3. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 75, "value_JP": "積み重ねた学びを生かした判断が、人生の良い変化につながること。", "value_EN": "A positive change in life resulting from decisions informed by earlier learning.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/75-79/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/75-79/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ע״ה", "value": "アイン＝目・ヘー＝窓", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -33112,7 +33112,7 @@
       "SpecialPattern": ["Ptn.Kn(知性効果)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": "秩序、継続、実務を支える堅実さ。カルマ数13/4。着実な積み重ね。近道を求める傾向に対して、集中と継続が課題。", "value_EN": "Order, persistence, and the steadiness that sustains practical work. Karmic debt number 13/4. Steady progress through sustained effort. The challenge is to maintain focus and persistence when shortcuts are tempting.", "about_JP": "76 → 7 + 6 → 13 → 1 + 3 → 4。Decoz「Single Digit Numbers」・「Karmic Debt 13」", "about_EN": "76 → 7 + 6 → 13 → 1 + 3 → 4. Decoz (Single Digit Numbers, Karmic Debt 13)" },
         { "Topic": "Angel", "TopicValue": 76, "value_JP": "学ぶ中で自分の個性が磨かれ、その学びをさらに深めること。", "value_EN": "Deepening the learning that has already helped one's individuality come through.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/75-79/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/75-79/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ע״ו", "value": "アイン＝目・ヴァヴ＝鉤", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Meisu", "TopicValue": 76, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -33582,7 +33582,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": "自由、変化への適応、冒険。カルマ数14/5。自由の扱い。変化に適応しながら、節度と継続性を保つ。パワーナンバー77では、二つ並ぶ7の性質が強調されると読む。", "value_EN": "Freedom, adaptability to change, and a taste for adventure. Karmic debt number 14/5. How to handle freedom. The challenge is to keep moderation and consistency while adapting to change. Power number 77 is read as reinforcing the qualities of its repeated digit 7.", "about_JP": "77 → 7 + 7 → 14 → 1 + 4 → 5。Decoz「Single Digit Numbers」・「Karmic Debt 14」・「Power Numbers」", "about_EN": "77 → 7 + 7 → 14 → 1 + 4 → 5. Decoz (Single Digit Numbers, Karmic Debt 14, Power Numbers)" },
         { "Topic": "Angel", "TopicValue": 77, "value_JP": "学びを重ねて得た霊的な成長を信じ、自分の軸を保って今の道を進むこと。", "value_EN": "Trusting the spiritual growth gained through learning and staying grounded on one's current path.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/75-79/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/75-79/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ע״ז", "value": "アイン＝目・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 77, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -34006,7 +34006,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "恐らく無危害" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": "世話、保護、身近な人への責任。", "value_EN": "Care, protection, and responsibility to those close to us.", "about_JP": "78 → 7 + 8 → 15 → 1 + 5 → 6。Decoz「Single Digit Numbers」", "about_EN": "78 → 7 + 8 → 15 → 1 + 5 → 6. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 78, "value_JP": "続けてきた行いが豊かさにつながる時期に、引き続き直感に耳を傾けること。", "value_EN": "Staying attentive to intuition as sustained effort begins to yield abundance.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/75-79/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/75-79/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ע״ח", "value": "アイン＝目・ヘット＝中庭/壁", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -34088,6 +34088,11 @@
     "AppearanceDetail": [],
     "InStory_JP": "宗教勧誘者のように疑われがち",
     "InStory_EN": "Often mistaken for a religious recruiter and met with suspicion",
+    "NumerospecStats": {
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": "内省、分析、真理や精神的なものの探究。カルマ数16/7。崩壊からの再生。自負や思い込みが崩れたあと、謙虚さと内省を学ぶ。", "value_EN": "Introspection, analysis, and the search for truth or spiritual understanding. Karmic debt number 16/7. Renewal after collapse. Humility and introspection follow the loss of pride or prior assumptions.", "about_JP": "79 → 7 + 9 → 16 → 1 + 6 → 7。Decoz「Single Digit Numbers」・「Karmic Debt 16」", "about_EN": "79 → 7 + 9 → 16 → 1 + 6 → 7. Decoz (Single Digit Numbers, Karmic Debt 16)" }
+      ]
+    },
     "Relation": { "Commented": [{ "Num": 7, "RelationLabel": ["pioneer"] }] }
   },
   {
@@ -34504,7 +34509,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "用法により厳重注意" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": "力、実行、物質面と精神面の均衡。", "value_EN": "Power, execution, and balance between material and spiritual concerns.", "about_JP": "80 → 8 + 0 → 8。Decoz「Single Digit Numbers」", "about_EN": "80 → 8 + 0 → 8. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 80, "value_JP": "執着を緩めることで、本当に必要なものが届く余地をつくること。", "value_EN": "Loosening one's attachments to make room for what is truly needed.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/80-84/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/80-84/" },
         { "Topic": "HebrewNumeral", "TopicValue": "פ׳", "value": "ペー＝口/隅", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 80, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -34938,7 +34943,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook.", "about_JP": "81 → 8 + 1 → 9。Decoz「Single Digit Numbers」", "about_EN": "81 → 8 + 1 → 9. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 81, "value_JP": "自分の使命が必要とされる時期に、自分の喜びと社会の益につながる行動を起こすこと。", "value_EN": "Acting on one's calling when it is needed, bringing joy to oneself and contributing to society.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/80-84/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/80-84/" },
         { "Topic": "HebrewNumeral", "TopicValue": "פ״א", "value": "ペー＝口/隅・アレフ＝牛", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 81, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -35038,7 +35043,7 @@
       "NumerospecAbout_JP": "物乞いを叶える\nただしこの効果は周囲の物品状況に影響されやすい",
       "NumerospecAbout_EN": "Grants wishes for goods\nHowever, this effect is easily influenced by the surrounding availability of items",
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": "独立、創始、率先して道を開く。", "value_EN": "Independence, initiative, and the drive to lead the way.", "about_JP": "82 → 8 + 2 → 10 → 1 + 0 → 1。Decoz「Single Digit Numbers」", "about_EN": "82 → 8 + 2 → 10 → 1 + 0 → 1. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 82, "value_JP": "巡ってきた資源を受け取り、自分の持ち味を生かすことや使命のために使うこと。", "value_EN": "Welcoming available resources and using them to express one's gifts and pursue one's calling.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/80-84/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/80-84/" },
         { "Topic": "HebrewNumeral", "TopicValue": "פ״ב", "value": "ペー＝口/隅・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -35078,7 +35083,7 @@
       "NumerospecAbout_JP": "勝機を恵む\nこの効果は報酬的な効果として作用する",
       "NumerospecAbout_EN": "Bestows opportunities for victory\nThis effect acts as a reward-type effect",
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": "マスター数11/2。直観と感受性。1の意志の強さが、2の繊細さを伴って現れる。", "value_EN": "Master number 11/2. Intuition and sensitivity. The strength of will of 1 comes through with the subtle sensitivity of 2.", "about_JP": "83 → 8 + 3 → 11（マスター数。一桁まで進めると2）。Decoz「Master Numbers」", "about_EN": "83 → 8 + 3 → 11 (master number, or 2 when reduced to one digit). Decoz (Master Numbers)" },
         { "Topic": "Angel", "TopicValue": 83, "value_JP": "物質的な恵みや充足感、新しい機会を受け取り、自分と使命のために役立てること。", "value_EN": "Welcoming material gains, fulfillment, or new opportunities and putting them to use for oneself and one's calling.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/80-84/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/80-84/" },
         { "Topic": "HebrewNumeral", "TopicValue": "פ״ג", "value": "ペー＝口/隅・ギメル＝投げ棒/ラクダ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -35460,7 +35465,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "安全" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。", "value_EN": "Creativity and self-expression through words or the arts.", "about_JP": "84 → 8 + 4 → 12 → 1 + 2 → 3。Decoz「Single Digit Numbers」", "about_EN": "84 → 8 + 4 → 12 → 1 + 2 → 3. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 84, "value_JP": "思いやりを持って重ねた選択が実を結ぶとき、その成果を感謝して味わうこと。", "value_EN": "Appreciating the results that emerge from a series of considerate choices.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/80-84/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/80-84/" },
         { "Topic": "HebrewNumeral", "TopicValue": "פ״ד", "value": "ペー＝口/隅・ダレット＝扉/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -35895,7 +35900,7 @@
       "SpecialPattern": ["Ptn.Lr(幸福実現効果)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": "秩序、継続、実務を支える堅実さ。カルマ数13/4。着実な積み重ね。近道を求める傾向に対して、集中と継続が課題。", "value_EN": "Order, persistence, and the steadiness that sustains practical work. Karmic debt number 13/4. Steady progress through sustained effort. The challenge is to maintain focus and persistence when shortcuts are tempting.", "about_JP": "85 → 8 + 5 → 13 → 1 + 3 → 4。Decoz「Single Digit Numbers」・「Karmic Debt 13」", "about_EN": "85 → 8 + 5 → 13 → 1 + 3 → 4. Decoz (Single Digit Numbers, Karmic Debt 13)" },
         { "Topic": "Angel", "TopicValue": 85, "value_JP": "手にした物質的な恵みを人生の目的に生かし、自分の変化につなげること。", "value_EN": "Using material gains in service of one's purpose and allowing them to support personal growth.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/85-89/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/85-89/" },
         { "Topic": "HebrewNumeral", "TopicValue": "פ״ה", "value": "ペー＝口/隅・ヘー＝窓", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -36285,7 +36290,7 @@
       "SpecialPattern": ["Ptn.M(マネタイズ効果または資産操作能力)"],
       "SafetyLevel": { "SafetyLevelText": "安全" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": "自由、変化への適応、冒険。カルマ数14/5。自由の扱い。変化に適応しながら、節度と継続性を保つ。", "value_EN": "Freedom, adaptability to change, and a taste for adventure. Karmic debt number 14/5. How to handle freedom. The challenge is to keep moderation and consistency while adapting to change.", "about_JP": "86 → 8 + 6 → 14 → 1 + 4 → 5。Decoz「Single Digit Numbers」・「Karmic Debt 14」", "about_EN": "86 → 8 + 6 → 14 → 1 + 4 → 5. Decoz (Single Digit Numbers, Karmic Debt 14)" },
         { "Topic": "Angel", "TopicValue": 86, "value_JP": "前向きな行いから思いがけず得た恵みを、才能を伸ばすきっかけにすること。", "value_EN": "Using unexpected gains from good deeds as an opportunity to develop one's talents.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/85-89/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/85-89/" },
         { "Topic": "HebrewNumeral", "TopicValue": "פ״ו", "value": "ペー＝口/隅・ヴァヴ＝鉤", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gematria", "TopicValue": 86, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -36726,7 +36731,7 @@
       ],
       "SafetyLevel": { "hideText": "検証中" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": "世話、保護、身近な人への責任。", "value_EN": "Care, protection, and responsibility to those close to us.", "about_JP": "87 → 8 + 7 → 15 → 1 + 5 → 6。Decoz「Single Digit Numbers」", "about_EN": "87 → 8 + 7 → 15 → 1 + 5 → 6. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 87, "value_JP": "豊かさを受け取れると信じて心を開き、得たものを使命に役立てること。", "value_EN": "Staying open to abundance and putting what arrives toward one's calling.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/85-89/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/85-89/" },
         { "Topic": "HebrewNumeral", "TopicValue": "פ״ז", "value": "ペー＝口/隅・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -37137,7 +37142,7 @@
       ],
       "SafetyLevel": { "hideText": "検証中" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": "内省、分析、真理や精神的なものの探究。カルマ数16/7。崩壊からの再生。自負や思い込みが崩れたあと、謙虚さと内省を学ぶ。パワーナンバー88では、8の実行力に16の再生と7の内省が重なる。", "value_EN": "Introspection, analysis, and the search for truth or spiritual understanding. Karmic debt number 16/7. Renewal after collapse. Humility and introspection follow the loss of pride or prior assumptions. Power number 88 combines the drive of 8, the renewal of 16, and the introspection of 7.", "about_JP": "88 → 8 + 8 → 16 → 1 + 6 → 7。Decoz「Single Digit Numbers」・「Karmic Debt 16」・「Power Numbers」", "about_EN": "88 → 8 + 8 → 16 → 1 + 6 → 7. Decoz (Single Digit Numbers, Karmic Debt 16, Power Numbers)" },
         { "Topic": "Angel", "TopicValue": 88, "value_JP": "これまでの考えや行動が、資金、機会、充足感などの形で報われること。", "value_EN": "Seeing past thoughts and actions yield rewards such as resources, opportunities, or fulfillment.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/85-89/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/85-89/" },
         { "Topic": "HebrewNumeral", "TopicValue": "פ״ח", "value": "ペー＝口/隅・ヘット＝中庭/壁", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 88, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -37591,7 +37596,7 @@
       "SpecialPattern": ["Ptn.Rc(救済効果)"],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": "力、実行、物質面と精神面の均衡。", "value_EN": "Power, execution, and balance between material and spiritual concerns.", "about_JP": "89 → 8 + 9 → 17 → 1 + 7 → 8。Decoz「Single Digit Numbers」", "about_EN": "89 → 8 + 9 → 17 → 1 + 7 → 8. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 89, "value_JP": "活動が一区切りを迎えるとき、成果を受け取り、自分や周囲のために生かすこと。", "value_EN": "Receiving the rewards of one's work at the close of a cycle and using them for oneself and others.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/85-89/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/85-89/" },
         { "Topic": "HebrewNumeral", "TopicValue": "פ״ט", "value": "ペー＝口/隅・テット＝車輪", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Goro", "TopicValue": 89, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -37680,7 +37685,7 @@
       "NumerospecAbout_JP": "締めくくりや最終手段で本領発揮させる",
       "NumerospecAbout_EN": "Brings out one's true potential in moments of final conclusion or last resort",
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook.", "about_JP": "90 → 9 + 0 → 9。Decoz「Single Digit Numbers」", "about_EN": "90 → 9 + 0 → 9. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 90, "value_JP": "これまでの取り組みに区切りをつけ、仲間と次の使命へ踏み出すこと。", "value_EN": "Bringing past work to a close and stepping into the next calling with others.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/90-94/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/90-94/" },
         { "Topic": "HebrewNumeral", "TopicValue": "צ׳", "value": "ツァディ＝パピルス/釣り針", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 90, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -37717,7 +37722,7 @@
       "NumerospecAbout_JP": "気持ちを切り替えさせる\nこの効果は物事の節目に最大となる",
       "NumerospecAbout_EN": "Helps one switch their mindset\nThis effect reaches its peak at key turning points in one's life",
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": "独立、創始、率先して道を開く。", "value_EN": "Independence, initiative, and the drive to lead the way.", "about_JP": "91 → 9 + 1 → 10 → 1 + 0 → 1。Decoz「Single Digit Numbers」", "about_EN": "91 → 9 + 1 → 10 → 1 + 0 → 1. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 91, "value_JP": "一区切りを迎え、これまでの学びに感謝して新しい出発に生かすこと。", "value_EN": "Appreciating what a closing chapter has taught and bringing those lessons into a new start.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/90-94/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/90-94/" },
         { "Topic": "HebrewNumeral", "TopicValue": "צ״א", "value": "ツァディ＝パピルス/釣り針・アレフ＝牛", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -38052,7 +38057,7 @@
       "SpecialPattern": ["Ptn.Rc(救済効果)"],
       "SafetyLevel": { "SafetyLevelText": "保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 11, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 11, "value_JP": "マスター数11/2。直観と感受性。1の意志の強さが、2の繊細さを伴って現れる。", "value_EN": "Master number 11/2. Intuition and sensitivity. The strength of will of 1 comes through with the subtle sensitivity of 2.", "about_JP": "92 → 9 + 2 → 11（マスター数。一桁まで進めると2）。Decoz「Master Numbers」", "about_EN": "92 → 9 + 2 → 11 (master number, or 2 when reduced to one digit). Decoz (Master Numbers)" },
         { "Topic": "Angel", "TopicValue": 92, "value_JP": "一区切りに合わせて気持ちを整理し、瞑想や書き出しで心の重荷を下ろすこと。", "value_EN": "Using reflection, meditation, or writing to release an emotional burden as a cycle closes.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/90-94/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/90-94/" },
         { "Topic": "HebrewNumeral", "TopicValue": "צ״ב", "value": "ツァディ＝パピルス/釣り針・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -38502,7 +38507,7 @@
       "SpecialPattern": ["Ptn.Dr-(目標比例作用がある傾向)"],
       "SafetyLevel": { "SafetyLevelText": "調整中" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。", "value_EN": "Creativity and self-expression through words or the arts.", "about_JP": "93 → 9 + 3 → 12 → 1 + 2 → 3。Decoz「Single Digit Numbers」", "about_EN": "93 → 9 + 3 → 12 → 1 + 2 → 3. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 93, "value_JP": "夢の一つが実現に近づき、その達成がさらに大きな目標への出発点になること。", "value_EN": "A dream nearing fulfillment and becoming a starting point for a larger goal.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/90-94/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/90-94/" },
         { "Topic": "HebrewNumeral", "TopicValue": "צ״ג", "value": "ツァディ＝パピルス/釣り針・ギメル＝投げ棒/ラクダ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -38925,7 +38930,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "完全保証" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 4, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 4, "value_JP": "秩序、継続、実務を支える堅実さ。カルマ数13/4。着実な積み重ね。近道を求める傾向に対して、集中と継続が課題。", "value_EN": "Order, persistence, and the steadiness that sustains practical work. Karmic debt number 13/4. Steady progress through sustained effort. The challenge is to maintain focus and persistence when shortcuts are tempting.", "about_JP": "94 → 9 + 4 → 13 → 1 + 3 → 4。Decoz「Single Digit Numbers」・「Karmic Debt 13」", "about_EN": "94 → 9 + 4 → 13 → 1 + 3 → 4. Decoz (Single Digit Numbers, Karmic Debt 13)" },
         { "Topic": "Angel", "TopicValue": 94, "value_JP": "ひとつの段階を終えた自分の成長を認め、次に向けてゆっくり休むこと。", "value_EN": "Acknowledging one's growth at the end of a chapter and resting before the next.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/90-94/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/90-94/" },
         { "Topic": "HebrewNumeral", "TopicValue": "צ״ד", "value": "ツァディ＝パピルス/釣り針・ダレット＝扉/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -39347,7 +39352,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "用法により厳重注意" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 5, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 5, "value_JP": "自由、変化への適応、冒険。カルマ数14/5。自由の扱い。変化に適応しながら、節度と継続性を保つ。", "value_EN": "Freedom, adaptability to change, and a taste for adventure. Karmic debt number 14/5. How to handle freedom. The challenge is to keep moderation and consistency while adapting to change.", "about_JP": "95 → 9 + 5 → 14 → 1 + 4 → 5。Decoz「Single Digit Numbers」・「Karmic Debt 14」", "about_EN": "95 → 9 + 5 → 14 → 1 + 4 → 5. Decoz (Single Digit Numbers, Karmic Debt 14)" },
         { "Topic": "Angel", "TopicValue": 95, "value_JP": "生活が切り替わる時期に、今は必要ない物や気持ちの重荷を手放すこと。", "value_EN": "Letting go of possessions and emotional burdens that are no longer needed during a transition.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/95-99/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/95-99/" },
         { "Topic": "HebrewNumeral", "TopicValue": "צ״ה", "value": "ツァディ＝パピルス/釣り針・ヘー＝窓", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Meisu", "TopicValue": 95, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -39801,7 +39806,7 @@
       "SpecialPattern": ["Ptn.Ms(自己転化効果)"],
       "SafetyLevel": { "SafetyLevelText": "無危害(奇行有)" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": "世話、保護、身近な人への責任。", "value_EN": "Care, protection, and responsibility to those close to us.", "about_JP": "96 → 9 + 6 → 15 → 1 + 5 → 6。Decoz「Single Digit Numbers」", "about_EN": "96 → 9 + 6 → 15 → 1 + 5 → 6. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 96, "value_JP": "自分を縛る思い込みを外し、心が向く新しいことを試してみる時期。", "value_EN": "A time to set aside limiting assumptions and try something new that genuinely appeals.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/95-99/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/95-99/" },
         { "Topic": "HebrewNumeral", "TopicValue": "צ״ו", "value": "ツァディ＝パピルス/釣り針・ヴァヴ＝鉤", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -40242,7 +40247,7 @@
       "SpecialPattern": ["Ptn.Rc(救済効果)", "Ptn.S-(感性向上効果の可能性)"],
       "SafetyLevel": { "SafetyLevelText": "安全(奇行有)" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 7, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 7, "value_JP": "内省、分析、真理や精神的なものの探究。カルマ数16/7。崩壊からの再生。自負や思い込みが崩れたあと、謙虚さと内省を学ぶ。", "value_EN": "Introspection, analysis, and the search for truth or spiritual understanding. Karmic debt number 16/7. Renewal after collapse. Humility and introspection follow the loss of pride or prior assumptions.", "about_JP": "97 → 9 + 7 → 16 → 1 + 6 → 7。Decoz「Single Digit Numbers」・「Karmic Debt 16」", "about_EN": "97 → 9 + 7 → 16 → 1 + 6 → 7. Decoz (Single Digit Numbers, Karmic Debt 16)" },
         { "Topic": "Angel", "TopicValue": 97, "value_JP": "霊的な探求から得た力を、支えに感謝しながら人生の使命に生かすこと。", "value_EN": "Applying the strength gained through spiritual inquiry to one's calling, with gratitude for the support received.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/95-99/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/95-99/" },
         { "Topic": "HebrewNumeral", "TopicValue": "צ״ז", "value": "ツァディ＝パピルス/釣り針・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -40622,7 +40627,7 @@
       ],
       "SafetyLevel": { "SafetyLevelText": "保証(稀に奇行有)" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 8, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 8, "value_JP": "力、実行、物質面と精神面の均衡。", "value_EN": "Power, execution, and balance between material and spiritual concerns.", "about_JP": "98 → 9 + 8 → 17 → 1 + 7 → 8。Decoz「Single Digit Numbers」", "about_EN": "98 → 9 + 8 → 17 → 1 + 7 → 8. Decoz (Single Digit Numbers)" },
         { "Topic": "Angel", "TopicValue": 98, "value_JP": "大きな役目を終え、物や心の重荷を整理して次の段階を身軽に迎えること。", "value_EN": "Completing a major undertaking and clearing physical or emotional burdens before the next chapter.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/95-99/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/95-99/" },
         { "Topic": "HebrewNumeral", "TopicValue": "צ״ח", "value": "ツァディ＝パピルス/釣り針・ヘット＝中庭/壁", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Meisu", "TopicValue": 98, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -41121,7 +41126,7 @@
       "SpecialPattern": { "hideText": "極秘事項" },
       "SafetyLevel": { "hideText": "公開不能" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。パワーナンバー99では、二つ並ぶ9の性質が強調されると読む。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook. Power number 99 is read as reinforcing the qualities of its repeated digit 9.", "about_JP": "99 → 9 + 9 → 18 → 1 + 8 → 9。Decoz「Single Digit Numbers」・「Power Numbers」", "about_EN": "99 → 9 + 9 → 18 → 1 + 8 → 9. Decoz (Single Digit Numbers, Power Numbers)" },
         { "Topic": "Angel", "TopicValue": 99, "value_JP": "人生の一区切りで不要になったものを手放し、次の段階に備えること。", "value_EN": "Letting go of what is no longer needed at the close of a life cycle and preparing for the next stage.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/95-99/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/95-99/" },
         { "Topic": "HebrewNumeral", "TopicValue": "צ״ט", "value": "ツァディ＝パピルス/釣り針・テット＝車輪", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 99, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -41493,7 +41498,7 @@
       "NumerospecAbout_EN": "Entrusts to other NumberTales units — the details of this effect are unknown",
       "SpecialPattern": ["Ptn.X(転化・転送効果)"],
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 2, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 2, "value_JP": "協調、仲介、細やかな感受性。", "value_EN": "Cooperation, mediation, and sensitivity to subtle cues.", "about_JP": "基本数2。Decoz「Single Digit Numbers」。アグリッパ『隠秘哲学三書』第II巻第5章の象徴は二者の結びつきと分離、婚姻", "about_EN": "Base number 2. Decoz (Single Digit Numbers). Agrippa’s Three Books of Occult Philosophy, Book II, chapter 5 associates it with the joining and separation of two things, including marriage" },
         { "Topic": "Angel", "TopicValue": 2, "value_JP": "自分の内側で感じていることを信じ、それを判断の拠り所にすること。", "value_EN": "Trusting one's inner feelings and using them to guide decisions.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/2/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/2/" },
         { "Topic": "HebrewNumeral", "TopicValue": "ב׳", "value": "ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 2, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -41824,7 +41829,7 @@
         "Ptn.ZZ(逆効能および禁断効果に警戒)"
       ],
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": "独立、創始、率先して道を開く。ケイローは複合数10を「運命の輪。浮沈と計画の実現」と読む。", "value_EN": "Independence, initiative, and the drive to lead the way. Cheiro associates the compound number 10 with the Wheel of Fortune, reversals of fortune, and plans coming to fruition.", "about_JP": "10 → 1 + 0 → 1。Decoz「Single Digit Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章。アリストテレス『形而上学』第I巻第5章によれば、ピュタゴラス派は10を完全とみなした。『形成の書』1:1–2ではセフィロトが10ある", "about_EN": "10 → 1 + 0 → 1. Decoz (Single Digit Numbers). Cheiro’s Book of Numbers, chapter XIII. In Metaphysics I.5, Aristotle reports that the Pythagoreans regarded 10 as a perfect number. Sefer Yetzirah 1:1–2 lists ten sefirot" },
         { "Topic": "Angel", "TopicValue": 10, "value_JP": "直感やひらめきを導きの手掛かりと捉え、具体的な行動につなげること。", "value_EN": "Treating intuition and inspiration as guidance and putting them into practice.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/10-14/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/10-14/" },
         { "Topic": "HebrewNumeral", "TopicValue": "י׳", "value": "ヨッド＝腕/手", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 10, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
@@ -42202,7 +42207,7 @@
       "NumerospecAbout_JP": "開発者 零姉弟の人格と同等のものを持つ\nちなみに名前は、零姉弟の本当の苗字「千歳」から由来",
       "NumerospecAbout_EN": "Holds a personality equivalent to that of the developer siblings (Zera and Hudret)\nIncidentally, zir name derives from the siblings’ true family name, \"Thouser\"",
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": null, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": null, "value_JP": "セファリアルは0の円に、無限と、輪郭が示す限界の両面を読んだ。", "value_EN": "Sepharial read infinity in the circle of zero and limitation in its outline.", "about_JP": "表記は000。0は還元値の設定なし。出典はセファリアル『The Kabala of Numbers』第I章、pp. 5–6", "about_EN": "Written as 000. Zero has no assigned reduction. Sepharial, The Kabala of Numbers, chapter I, pp. 5–6" },
         { "Topic": "Angel", "TopicValue": "000", "value_JP": "自分の軸を保ちながら、内なる声と重なる導きを感謝して受け取ること。", "value_EN": "Staying grounded and gratefully receiving guidance that resonates with one's inner voice.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-0/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-0/" },
         { "Topic": "Folklore", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gogen", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
