@@ -1150,6 +1150,34 @@ h4 {
   align-self: flex-start;
 }
 
+.wip-badge {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px dashed var(--accent);
+  border-radius: 999px;
+  background: rgba(11, 12, 16, 0.82);
+  color: var(--fg);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: var(--line-height-tight);
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+}
+.wip-badge--poster {
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+}
+.wip-badge--inline {
+  position: static;
+  align-self: flex-start;
+}
+
 /* Enhanced Image Styling */
 .poster {
   width: 100%;
