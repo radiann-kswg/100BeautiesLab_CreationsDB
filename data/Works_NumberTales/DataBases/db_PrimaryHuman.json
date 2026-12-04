@@ -351,8 +351,8 @@
       "NumerospecAbout_JP": "IQ200の頭脳を持つ(学士課程以前で記録)\n飛び級のないキャリアだが裏でAIやROSを自作している",
       "NumerospecAbout_EN": "Possesses an IQ of 200 (recorded prior to undergraduate studies)\nA non-skipped-grade career, yet has been secretly building AIs and ROS systems behind the scenes",
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": null, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": null, "value_JP": "セファリアルは0の円に、無限と、輪郭が示す限界の両面を読んだ。", "value_EN": "Sepharial read infinity in the circle of zero and limitation in its outline.", "about_JP": "表記は0。0は還元値の設定なし。出典はセファリアル『The Kabala of Numbers』第I章、pp. 5–6", "about_EN": "Written as 0. Zero has no assigned reduction. Sepharial, The Kabala of Numbers, chapter I, pp. 5–6" },
+        { "Topic": "Angel", "TopicValue": 0, "value_JP": "瞑想や祈りを通じ、自分と宇宙のつながりを思い起こすこと。", "value_EN": "Meditation or prayer as a way to remember one's connection to the universe.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/zero/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/zero/" },
         { "Topic": "Folklore", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gogen", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "PlainNumber", "TopicValue": "0（零）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -827,8 +827,8 @@
       "NumerospecAbout_JP": "世界トップ10のメカニック実績がある(学士課程で記録)\n姉と同等の頭脳を持つが発達障害を患っている",
       "NumerospecAbout_EN": "Holds a track record among the world’s top 10 mechanics (recorded during undergraduate studies)\nPossesses intellect equal to his older sister’s, but has a developmental disability",
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": null, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": "00", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Numerology", "TopicValue": null, "value_JP": "セファリアルは0の円に、無限と、輪郭が示す限界の両面を読んだ。", "value_EN": "Sepharial read infinity in the circle of zero and limitation in its outline.", "about_JP": "表記は00。0は還元値の設定なし。出典はセファリアル『The Kabala of Numbers』第I章、pp. 5–6", "about_EN": "Written as 00. Zero has no assigned reduction. Sepharial, The Kabala of Numbers, chapter I, pp. 5–6" },
+        { "Topic": "Angel", "TopicValue": "00", "value_JP": "すべてとつながっているという感覚から得た気づきを、進む方向の手掛かりにすること。", "value_EN": "Taking insight from a sense of connection with everything and letting it guide the way forward.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-0/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-0/" },
         { "Topic": "Folklore", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gogen", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "PlainNumber", "TopicValue": "00（百）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }

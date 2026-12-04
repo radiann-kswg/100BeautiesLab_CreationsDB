@@ -617,6 +617,13 @@
             "$display": { "role": "dialogueKeyValue" }
           },
           {
+            "hashTag": "TopicRank",
+            "$type": "$EnumDef_Rank,$EnumLink|#Null",
+            "hashTag_JP": "評価",
+            "hashTag_EN": "Rating",
+            "$display": { "role": "dialogueRank" }
+          },
+          {
             "hashTag": "value_JP",
             "$type": "#Dialogue|#Summary|#Null",
             "hashTag_JP": "解説(和)"

@@ -55,8 +55,8 @@
       "AI_Optout": true,
       "DB_Label_JP": "一次創作(人間)",
       "DB_Label_EN": "Primary (Human)",
-      "DB_Summary": "",
-      "DB_Summary_EN": "",
+      "DB_Summary": "「アンオースドロジカ」登場キャラのうち、公式一次創作作品に登場する開発者や使役者などの人物。",
+      "DB_Summary_EN": "Among characters appearing in 'Unauthed Logica', those who appear in official primary works as developers, masters, and other human figures.",
       "StoryEra": {
         "FromEra": [
           { "EraGen": 7, "YearInEra": 28 },
@@ -85,6 +85,33 @@
   "General": {
     "$VarsDef": {
       "$Def_LogicspecStats": {},
+      "#List_MotifTopic": [
+        {
+          "MotifTopic": "SeimeiHandan",
+          "MotifTopic_JP": "姓名判断（81数理）",
+          "MotifTopic_EN": "Name Stroke Divination (81 Numbers)"
+        },
+        {
+          "MotifTopic": "Suiigaku",
+          "MotifTopic_JP": "数意学",
+          "MotifTopic_EN": "Shiuma's Numerology"
+        },
+        {
+          "MotifTopic": "Hasshin",
+          "MotifTopic_JP": "八星数字",
+          "MotifTopic_EN": "Eight Star Numbers"
+        },
+        {
+          "MotifTopic": "Cheiro",
+          "MotifTopic_JP": "ケイロー数秘術",
+          "MotifTopic_EN": "Cheiro's Numerology"
+        },
+        {
+          "MotifTopic": "KikkyoTier",
+          "MotifTopic_JP": "吉凶Tier（総合）",
+          "MotifTopic_EN": "Overall Luck Tier"
+        }
+      ],
       "$EnumLink_ExistingRarity": {
         "#Rarity0": {
           "Rarity": "UR",

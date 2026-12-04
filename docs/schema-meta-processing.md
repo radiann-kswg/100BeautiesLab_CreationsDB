@@ -237,7 +237,7 @@
   - 単位表示
 - `role`
   - wrapper formatter が子要素を意味単位で読むための役割名
-  - 例: `factionCode`（辞書コードを持つ主要素）/ `dialogueKey`（台詞リストのキー項目。`$dict` で辞書名を宣言）/ `dialogueKeyValue`（キーへ連結する数値・識別子。`ライフパス` ＋ `3` → `ライフパス3`）
+  - 例: `factionCode`（辞書コードを持つ主要素）/ `dialogueKey`（台詞リストのキー項目。`$dict` で辞書名を宣言）/ `dialogueKeyValue`（キーへ連結する数値・識別子。`ライフパス` ＋ `3` → `ライフパス3`） / `dialogueRank`（キーの後ろへ付ける評価。`ライフパス3［S］`）
 - `auto:false`
   - 自動表示から除外
 - `aliasOf`
