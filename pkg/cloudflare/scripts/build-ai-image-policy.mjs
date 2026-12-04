@@ -8,7 +8,7 @@ import { applyCommons, isPublicRecord } from '../worker.js';
 import { findSecondaryDef } from '../../../tools/patch-aihints.mjs';
 import { canonicalAIImagePath, createImagePermissionIndex, filterAIImageReferences, filterCostumeOptouts, isAIGeneratedAsset, isImageOptedOut, parseDbCrossLinkPath, validateImageOptouts } from '../../ai-image-policy.mjs';
 import { AI_IMAGE_POLICY_KEY, imageReferenceKey } from '../ai-image-policy.js';
-import { findJsonFiles, resolveIdxKey, resolveDbBasePath, CONVENTIONAL_FILES, getByPath, parseCommonArgs, WRANGLER_CMD, WRANGLER_BASE_ARGS, SPAWN_OPTS_BASE } from './migrate-common.mjs';
+import { findJsonFiles, resolveIdxSpec, buildIdxValue, resolveDbBasePath, CONVENTIONAL_FILES, parseCommonArgs, WRANGLER_CMD, WRANGLER_BASE_ARGS, SPAWN_OPTS_BASE } from './migrate-common.mjs';
 
 const markerPath = (repoRoot) => join(repoRoot, '.cache/migrate/ai-image-policy-sync.json');
 
@@ -112,7 +112,8 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
     const metaKey = registered?.metaKey ?? `#${prefix === 'ref' ? 'Ref' : prefix === 'trans' ? 'Loc' : 'DB'}_${db}`;
     const source = {
       key: work?.key ?? '#' + dir, dir, db, work, metaKey, dbEntry: registered?.dbEntry ?? workMeta.Databases[metaKey], workMeta, rows,
-      indexKey: resolveIdxKey(layerType?.[`$IndexDef_${db}`] ?? layerType?.$IndexDef ?? workType?.[`$IndexDef_${db}`] ?? workType?.$IndexDef),
+      // D1 の idx_key / idx_value と同じ形（ネスト型は分類と番号を並べた複合トークン）で許可を記録する
+      idxSpec: resolveIdxSpec(layerType?.[`$IndexDef_${db}`] ?? layerType?.$IndexDef ?? workType?.[`$IndexDef_${db}`] ?? workType?.$IndexDef),
       fields: [...fieldsOf(files.get('db_type.json')), ...fieldsOf(workType), ...fieldsOf(layerType)],
     };
     const costumeRows = costumeRowsFor(dir);
@@ -167,16 +168,16 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
   }
 
   for (const context of sources) {
-    const { key, db, dbEntry, work, workMeta, indexKey, fields } = context;
-    const entry = records[`${key}/${db}`] ??= { indexKey, allowed: [], denied: [] };
+    const { key, db, dbEntry, work, workMeta, idxSpec, fields } = context;
+    const entry = records[`${key}/${db}`] ??= { indexKey: idxSpec.idxKey, subKeys: idxSpec.subKeys, allowed: [], denied: [] };
     const rows = applyCommons(context.rows, { ...workMeta, Databases: { ...workMeta.Databases, [`#DB_${db}`]: dbEntry } }, db);
     for (const record of rows) {
       validateImageOptouts(record, fields);
       const secondary = findSecondaryDef(record, dbEntry?._Secondaries ?? dbEntry?.Secondaries);
       const flags = [work?.info.Works_Hidden, dbEntry?.DB_Hidden, dbEntry?.AI_Optout, secondary?.AI_Optout, record.AI_Optout];
       const allowed = Boolean(work && dbEntry) && isPublicRecord(record) && flags.every((flag) => flag === undefined || flag === false);
-      const index = getByPath(record, indexKey);
-      if (index != null) entry[allowed ? 'allowed' : 'denied'].push(String(index));
+      const index = buildIdxValue(record, idxSpec);
+      if (index !== '') entry[allowed ? 'allowed' : 'denied'].push(index);
       if (!allowed) filterAIImageReferences(record.AIHints, (ref) => { permission.add(ref, false); return false; });
       for (const [field, value] of Object.entries(record.Images ?? {})) {
         for (const raw of Array.isArray(value) ? value : [value]) {

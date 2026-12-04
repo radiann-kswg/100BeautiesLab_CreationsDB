@@ -51,11 +51,16 @@
 > | 作品 | `forms` のキー | `idx_key`（`idx_value` の例） |
 > |------|----------------|-------------------------------|
 > | ナンバーテールズ | `corefolder` / `humanoid` | `Num`（`57`） |
-> | 獣爾騎兵 | `normal` / `beasted` | `BeastType.Beast`（`Mouse`） |
+> | 獣爾騎兵 | `normal` / `beasted` | `BeastType`（`Beast:Mouse`） |
 > | 豹変系女子 | `beforeChange` / `afterChanged` | `Drc`（`E`） |
 >
 > 形態キーの正は各作品の `db_type.json` の `$VersDef.$Def_AIHintsForms`、索引キーの正は `$IndexDef` です
 > （`docs/ai-hints-usage.md` §2.1 / §9.12）。`aihints.forms` カラムと `?form=<form>` はこのキーをそのまま使います。
+>
+> ネスト型 `$IndexDef`（獣爾騎兵の `BeastType`、アンオースドロジカの `Logic` など）は、D1 `records` と同じく
+> `idx_key` をルート名、`idx_value` を `$slot` を除く子を宣言順に並べた複合トークン（`LogicSeries:74x,Num:181`）にします
+> （2026-12-04。`pkg/cloudflare/scripts/migrate-common.mjs` の `buildIdxValue()`。値の `,` / `:` / `%` は `%2C` / `%3A` / `%25`）。
+> 子 1 つの値では同じ分類の行が重複するためです。フラット型（`Num` / `Drc`）は値そのままです。
 
 ---
 
@@ -160,8 +165,13 @@ GET /api/ai/:work/:db/aihints/:idx
 
 | パラメータ | 説明 |
 |----------|------|
-| `:idx` | インデックス値（例: `1`, `15`） |
+| `:idx` | インデックス値（例: `1`, `15`）。ネスト型の DB は複合トークン（例: `LogicSeries:74x,Num:181`） |
 | `?form=<form>` | 任意。指定した形態の `forms_json` のみを `form_data` キーで付加して返す |
+
+`:idx` は `idx_value` の完全一致で引きます。当たらず `:idx` が複合トークンとして読め、DB がネスト型
+（R2 の `$IndexDef` に子がある、または読めない）のときは、指定した子がすべて一致する行を探します
+（`Num:181` だけでも 1 件に決まれば返す）。複数一致は 409（子を足して絞る）、0 件は 404 です。
+フラット型の DB は値に `:` を含んでも完全一致だけで引きます。records の単件取得（`docs/api-sw-spec.md`）と同じ規則です。
 
 レスポンス例（`?form=humanoid`）:
 
@@ -267,6 +277,8 @@ Cloud Run POST /generate
 衣装辞書の `AI_Optout: true` は `AppearanceDetail` の該当衣装と、その衣装を明示した AIHints の文へ適用します。自由文に拒否衣装の記述が混ざる場合は、その文全体を除きます。衣装辞書は `Dictionaries/db_meta.json` の `keyField` / `dictFile` 宣言から読み、サイトの表示用原JSONは変更しません。
 
 AI 生成物（フィールドの `isAIGeneration: true` かレコードの `Images_AIGeneration`。`docs/schema-meta-processing.md`）は公式のデザイン参照に使いません。権利の許可とは別の軸なので、許可表の `paths` からは外さず、別の一覧 `generatedPaths` に載せます。API は `generatedPaths` の画像を AIHints の `reference_images` からだけ外し、`Images` の値はそのまま返します。レコードの `Images_AIGeneration` は、返す `Images` に残った値だけへ絞って返します（利用者が AI 生成物を見分けられるように）。`generatedPaths` を持たない旧形式の表は空の一覧として扱い、形の壊れた一覧を持つ表は不明な表として扱います。`tools/patch-aihints.mjs` も、AI 生成物を参照画像（設定原画・コアフォルダ画像・年賀絵・デザイン表など）の候補に選びません。
+
+許可表の `records[<work>/<db>]` は `{ indexKey, subKeys, allowed, denied }` です（2026-12-04）。ネスト型 `$IndexDef` の DB は `indexKey` がルート名、`subKeys` が子の並びで、`allowed` / `denied` は D1 の `idx_value` と同じ複合トークンです。API はレコード本体から同じトークンを組み立てて照合し（`aiRecordIndex()`）、AIHints の行は `idx_value` で照合します。フラット型は `subKeys: null` で従来の値のままです。`subKeys` を持たない旧形式の表は `indexKey` のドット記法で照合し、形の壊れた `subKeys` を持つ表は不明な表として扱います。
 
 AI除外レコードは一覧・検索へ出さず、単件は404です。メタ応答では除外画像一覧や画像の例を取り除きます。許可表が未生成・旧形式・更新途中の場合、衣装とレコードの権利も判定できないため records・検索・AIHints は503で閉じます。表は各リクエストでR2から直接読み、API応答も `Cache-Control: no-store` とします。通常のサイトと `develop` の `/api/v1/` は対象外です。
 

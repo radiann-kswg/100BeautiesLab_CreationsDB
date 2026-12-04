@@ -1,5 +1,15 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### AI API の許可表と AIHints もネスト型 `$IndexDef` を複合キーで扱う（2026-12-04）
+
+- `pkg/cloudflare/scripts/build-ai-image-policy.mjs`: 許可表の `records[<work>/<db>]` を、D1 `records` と同じ `resolveIdxSpec()` / `buildIdxValue()`（`migrate-common.mjs`）で作る。ネスト型の DB は `indexKey` をルート名（`Logic` / `Card` / `BeastType`）、新しい項目 `subKeys` を子の並び（`["LogicSeries", "Num"]`）にし、`allowed` / `denied` に複合トークン（`LogicSeries:74x,Num:181`）を載せる。フラット型は `subKeys: null` で値は変わらない。理由: 子 1 つ（`Logic.LogicSeries` の `74x`）で許可を記録していたため、同じ分類の別レコードの許可・拒否を取り違え得た（PR #102 の Copilot レビュー指摘「分類と番号を含む一意なインデックスを移行・単件取得・許可表で共通に扱ってください」）。
+- `pkg/cloudflare/scripts/migrate-aihints.mjs`: D1 `aihints` の `idx_key` / `idx_value` も同じ規則で入れる（ネスト型は複合トークン。値が空のレコードは投入しない）。理由: 同上。子 1 つの値では `(work_key, db_name, idx_key, idx_value)` の一意索引で同じ分類の行が衝突していた。
+- `pkg/cloudflare/ai-image-policy.js`: `aiRecordIndex()` を足し、`filterAIResponse()` がレコード本体を表の形に合わせて照合する（`subKeys` があれば複合トークン、無ければ従来のドット記法）。AIHints の行は D1 の `idx_value` をそのまま使う。`subKeys` の無い旧形式の表は従来どおり受け付け、形の壊れた `subKeys`（空配列・文字列以外）を持つ表は不明な表として 503 で閉じる。`idxScalar()` は Worker に `node:` の移行スクリプトを取り込めないため同じ規則を写しており、一致はテストで確かめる。
+- `pkg/cloudflare/worker.js` `getAihintFromD1()`: `/api/ai/:work/:db/aihints/:idx` は `idx_value` の完全一致で引き、当たらず `:idx` が複合トークンとして読めるときは、ネスト型の DB（R2 の `$IndexDef` に子がある、または読めない）に限り、指定した子がすべて一致する 1 件を引く（`Num:181` だけでも可。複数一致は 409）。フラット型の DB は完全一致だけ。records の単件取得（2026-12-03 の項）と同じ規則。
+- `tests/cloudflare-composite-index.test.js`: `develop` から取り込んだテストを `addon-ai-tag` でも通るようにした。API のプレフィックス（`/api/v1` / `/api/ai`）を実行時に判定し、AI API が要る許可表を `Name` で全件許可する形で用意する（`tests/cloudflare-search-errors.test.js` と同じやり方）。`develop` の Worker でもそのまま通る。
+- 下流への波及: なし（`ai-image-policy.js` / `build-ai-image-policy.mjs` / `migrate-aihints.mjs` と AI API は `addon-ai-tag` だけ）。反映には `cf-api-sync` による D1 `aihints` と許可表の再生成が要る。再生成までは旧形式の表（`subKeys` 無し）のまま従来どおり動く。ネスト型の作品（獣爾騎兵など）で AIHints を分類の値だけ（`Mouse`）で引いていた利用者は、`Beast:Mouse` の形で引く。
+- テスト: `tests/cloudflare-ai-composite-index.test.js`（新規。`aiRecordIndex()` と `buildIdxValue()` の一致・許可表の `subKeys` と複合トークン・旧形式の表・AI API の records / aihints の単件取得と 409・フラット型の完全一致）。仕様は `docs/aihints-spec.md`。
+
 ### AI API と AIHints の参照画像から AI 生成物と複数パスの相互参照の拒否を正しく扱う（2026-12-03）
 
 - `pkg/cloudflare/scripts/build-ai-image-policy.mjs`: `Images.*` の `_DBCrossLinkPath` を `parseDbCrossLinkPath()` で読み、`_Work` だけで同じ作品の DB を指す書き方と `_IsoPath` の配列の全要素を物理画像へ解決する。拒否側のレコードの参照なら全要素を共有画像の拒否に数え、許可側の参照は全要素が許可されたときだけ `references` に載せる。理由: `_DB` と文字列の `_IsoPath` だけを読んでいたため、PR #98 で入った新しい書き方の参照が拒否から漏れ、AI オプトアウトの DB と同席する画像が AI API に残り得た（PR #102 の Copilot レビュー指摘）。
@@ -14,6 +24,31 @@
 - `tools/patch-aihints.mjs` `collectOptoutImageKeys()`: `Images.*` の `_DBCrossLinkPath` を `parseDbCrossLinkPath()`（`pkg/ai-image-policy.mjs`）で読むようにした。`_Work` だけで同じ作品の DB を指す書き方と、`_IsoPath` の配列の全要素を拾う。理由: `_DB` と文字列の `_IsoPath` だけを読んでいたため、PR #98 で入った新しい書き方の参照が集合から漏れ、AI オプトアウトの DB（例: `#DB_PrimaryHuman` の六花雙葉）と同席する `#DB_PrimaryMobs` の漫画コマ（`cmc_UAL_01-001` / `-002` / `-004`）が、許可された側のキャラの AIHints の参照画像に残り得た（PR #102 の Codex レビュー指摘）。
 - 下流への波及: なし（`tools/patch-*.mjs` は下流で除外済み）。
 - テスト: `tests/patch-aihints.optout-images.test.js`（`_Work` だけの DB 指定と `_IsoPath` の配列）。
+
+### D1 のインデックスをネスト型 `$IndexDef` で複合キーにする（2026-12-03）
+
+- `pkg/cloudflare/scripts/migrate-common.mjs` に `resolveIdxSpec()` / `buildIdxValue()` を足し、`migrate.mjs` が D1 `records` へ入れる `idx_key` / `idx_value` を変えた。ネスト型 `$IndexDef` の DB は `idx_key` をルート名（`Card` / `Logic`）、`idx_value` を `$slot` を除く子を宣言順に並べた複合トークン（`LogicSeries:74x,Num:181`）にする。フラット型（NumberTales 等の `Num`）は変わらない。理由: 子 1 つ（`#IndexListKey`）だけを `idx_value` にしていたため、ネスト型の全 DB で値が重複していた（UnauthedLogica `#DB_PrimaryMobs` 13 件が `74x`、同 `#DB_Primary` 98 件が `AttackerZeroid`、FLInvestigator78 `#DB_Primary` 12 件が `Major` など）。単件取得が別のレコードを返し、`?idxKey=Card.Num` のような子の指定は当たらなかった（PR #102 の Codex レビュー指摘）。
+- 複合トークンの値の `,` / `:` / `%` はパーセント表記（`%2C` / `%3A` / `%25`）にし、移行を止めない（`--clean` の後に止まると D1 が部分的に空になるため）。子が配列なら要素 1 つのときその要素、`{ value }` なら `value` を使い、識別に使えない子は省く。
+- `pkg/cloudflare/worker.js`: `/records/:idx` は `:idx` が複合トークン（`LogicSeries:74x,Num:181`）として読めるとき、指定した子がすべて一致する候補を DB 全体で数え、1 件に決まるときだけ返す（部分一致。複数一致は 409）。0 件なら `:` を含むフラット型の文字列インデックスとして完全一致で引き直す。複合トークンとして読めない値は従来どおり完全一致で、見つからず `:` を含むときは 400（形式の崩れ・同じ子の重複指定）。`?idxKey=<root>.<子>` は値を子の値としてそのまま扱い（`:` を含んでも複合トークンと解釈しない）、完全一致（旧形式の D1）か子 1 つの部分一致で引く。D1 のテーブル定義は変えていない（列の中身だけが変わる）。
+- 反映: `develop` へのマージで `.github/workflows/cf-api-sync.yml` が Worker のデプロイと R2/D1 の再同期を自動で行う。push で D1 を同期する run は、`data/**` だけの変更でも必ずその commit の Worker を先にデプロイし、デプロイの成功を待ってから同期するようにした（D1 が先に変わると旧 Worker がネスト型 DB の単件取得で 404 を返すため。前の run のデプロイが失敗・実行中でも、同期する run が自分でデプロイする。デプロイが失敗したときは同期しない）。新しい Worker は古い D1 に対しても従来の完全一致で動く。
+- Worker は索引の形を R2 の作品別 `db_type.json`（`$IndexDef_<Db>` → `$IndexDef`）で決める。フラット型の DB は `:` を含む値も完全一致だけで引き、ネスト型の DB で `?idxKey=` にルート以外を付けたときはその名前の完全一致だけで引く。ネスト型の DB で D1 に複合トークンの行が無いとき（`addon-ai-tag` の同期が旧形式で書き戻した場合）は、D1 の公開行（`is_private = 0`）の本体を読んで同じ部分一致で引く（R2 は読まないので、D1 の非公開化を迂回しない）。
+- `cf-api-sync.yml`: run 全体に `concurrency`（`cancel-in-progress: false`）を付け、後の push の run が前の run のデプロイと同期の間に割り込まないようにした。push のたびにその commit の Worker をデプロイし、R2/D1 の同期は「最後に成功した push の run」の commit からの差分に `data/**`・`pkg/cloudflare/scripts/**`・`schema/**`・`worker.js` の変更があるときだけ行う（置き換わって走らなかった run の変更も拾う。基点より後に、同期のステップまで進んで成功しなかった run があれば、本番が途中まで書き換わっている可能性があるので差分が無くても同期する（置き換わって未実行のままキャンセルされた run は数えない）。`wrangler.toml` だけの変更では同期せず、AI 許可表を無効化しない）。
+- 下流への波及: あり（`pkg/cloudflare/` の同期スクリプト・Worker の単件取得）。`addon-ai-tag` の同期（`migrate-aihints.mjs` / `build-ai-image-policy.mjs`）は D1 を旧形式で書く。本変更のマージ後に `develop` を `addon-ai-tag` へマージし、両方が同じ形式を書くようにする（それまでは上の D1 本体の照合で複合トークンの単件取得が動く）。
+- テスト: `tests/cloudflare-composite-index.test.js`（トークンの組み立て・実データのネスト型 DB で `idx_value` が一意・Worker の単件取得）。仕様は `docs/api-sw-spec.md` と `pkg/cloudflare/README.md`。
+
+### 継承した画像の作者クレジットを落とさない・`wrapper-common.js` のキャッシュ対策（2026-12-03）
+
+- `lib/data-common.js` `EnrichmentProcessor.mergeFromLinkedRecord()`: 同じ DB のルート `_DBLink` で `Images` / `VRMs` を参照先から穴埋めしたとき、`<key>_AIGeneration` に加えて `<key>_Credits`（`Images_Credits`）も一緒に引き継ぐ。条件は印と同じで、継承先が空値か `{}` のときだけ、クレジットだけの継承はしない（`$enrich: false` のまま）。理由: 画像を継承すると依頼画像の作者表記と「CC BY-NC 対象外」の注記が落ちていた（PR #102 の Copilot 指摘）。`_enrichment` の出力形状は変えていない。
+- `pages/characters.js`: `lib/wrapper-common.js` の import に `asset-version` と同じクエリ（`?v=2026.12.03.4`）を付け、`pages/characters.html` の `asset-version` を `2026.12.03.4` に上げた（`characters.js` 自体も新しい URL で読み直させるため。Copilot 指摘）。理由: PR #99 で足した `formatImageCredit()` は `wrapper-common.js` にあり、キャッシュに古いモジュールが残るとクレジットと注記が出ない（PR #102 の Copilot 指摘）。`wrapper-common.js` を import しているのは `characters.js` だけなので、二重読み込みにはならない。
+- 下流への波及: あり（`lib/data-common.js` の enrich・`pages/characters.js`）。
+- テスト: `tests/enrich.dblink.jump.merge.test.js`（`Images_Credits` の継承・自前の画像を持つとき）。
+
+### 台詞の「本文なしの枠」の判定をキー付きの台詞リストに限る（2026-12-03）
+
+- `tools/roleplay/render.mjs` の `isBodylessDialogueItem()` / `isEmptyForBlock()` に、台詞リストのキー項目名（`$display.role: "dialogueKey"`）を渡す引数を足した。要素がそのキー項目に値を持つときだけ「本文の入っていない枠」とみなし、キー項目名が渡されないときは判定しない。`tools/build-roleplay-prompts.mjs` の `buildVars()` が、`keyedDialogueSummary` のコンテナから集めたキー項目名を合成変数 `__dialogueKeyNames` に載せる。理由: `value` キーの有無だけで台詞と判定していたため、`Height_cm: [{ value: null, about_JP: '不詳' }]` のような通常の `{value, about}` 配列も空扱いされ、条件ブロックごと消え `{{#each}}` でも反復されなかった（PR #102 の Copilot 指摘。PR #100 で入った判定）。
+- 生成済みのロールプレイプロンプトは変わらない（`node tools/build-roleplay-prompts.mjs --check` で changed=0）。
+- 下流への波及: あり（`tools/roleplay/` の判定）。`isBodylessDialogueItem()` / `isEmptyForBlock()` を直接呼ぶ場合は、キー項目名を渡さないと枠の判定をしなくなる。
+- テスト: `tests/roleplay-render.test.js`（`Height_cm` の補足が残ること・キー項目名を渡さないとき）。`docs/roleplay-prompt-generation.md` に判定の範囲を書いた。
 
 ### AI 生成物の指定と `_DBCrossLinkPath` の許諾確認を PR #98 のレビュー指摘に合わせて直す（2026-12-03）
 
