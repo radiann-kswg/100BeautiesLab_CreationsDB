@@ -250,6 +250,7 @@
   1. 実データの入力（`value_JP` / `about_JP`。**User 手動**）→ 入力後にローカル実機目視
      - 2026-12-03: `MotifCommentaries` の `Topic` / `TopicValue` を 118 件へ機械的に入れた（本文は null のまま）。
        詳細は [2026-12-03_progress_motif-topic-autofill.md](./2026-12-03_progress_motif-topic-autofill.md)
+     - 2026-12-04 の User 依頼で Angel の解説118件を入力し、HebrewNumeral 115件の語釈を `value` に移した。[作業ログ](./2026-12-04_progress_numbertales-angel-hebrew.md)
   2. Issue #13 へ確定した命名・形式をコメントして Bot 側とフィールド名を揃える（Issue は OPEN 継続）
   3. `*specAbout` の `*specStats` 集約は **T-34** へ分離
 - **制約**: 内容文（`value_JP` / `about_JP`）と辞書語彙の拡張は User 監修・手動入力。

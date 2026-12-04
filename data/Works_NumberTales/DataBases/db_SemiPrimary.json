@@ -239,8 +239,8 @@
       "NumerospecAbout_EN": "Suppresses both runaway incidents among NumberTales and the deterioration of relationships between NumberTales and their contracted masters.",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 100, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "HebrewNumeral", "TopicValue": "ק׳（コフ＝猿/針）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 100, "value_JP": "愛と光を自ら体現し、ほかの存在と協力して使命に取り組むこと。", "value_EN": "Embodying love and light and working with others to fulfill one's calling.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/100-104/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/100-104/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "ק׳", "value": "コフ＝猿/針", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 100, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gogen", "TopicValue": 100, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -777,8 +777,8 @@
       "NumerospecAbout_EN": "Makes one recognize what they ought to do",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 111, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "HebrewNumeral", "TopicValue": "קי״א（コフ＝猿/針・ヨッド＝腕/手・アレフ＝牛）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 111, "value_JP": "望む変化に意識を絞り、不安を預けて速やかに行動すること。", "value_EN": "Focusing on the change one wants, setting fears aside, and acting promptly.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-1/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-1/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "קי״א", "value": "コフ＝猿/針・ヨッド＝腕/手・アレフ＝牛", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 111, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 111, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -1277,8 +1277,8 @@
       "NumerospecAbout_EN": "Tunes different elements",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 216, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "HebrewNumeral", "TopicValue": "רט״ז（レーシュ＝頭・テット＝車輪・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 216, "value_JP": "内なる声に沿って動いてきたことで個性が深まり、その姿が他の人の気づきにつながること。", "value_EN": "Becoming more fully oneself through inner guidance and helping others find insight by example.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/215-219/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/215-219/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "רט״ז", "value": "レーシュ＝頭・テット＝車輪・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "PlainNumber", "TopicValue": "6³", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
     }
@@ -1430,8 +1430,8 @@
       "NumerospecAbout_EN": "Eases alienation and nurtures bonds",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 222, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "HebrewNumeral", "TopicValue": "רכ״ב（レーシュ＝頭・カフ＝掌・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+        { "Topic": "Angel", "TopicValue": 222, "value_JP": "心配を緩め、関わる人たちにも良い形で物事が進むと信じること。", "value_EN": "Letting go of worries and trusting that things can work out well for everyone involved.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-2/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-2/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "רכ״ב", "value": "レーシュ＝頭・カフ＝掌・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
     }
   },
@@ -1804,8 +1804,8 @@
       "NumerospecAbout_EN": "Eases alienation and nurtures bonds",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 222, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "HebrewNumeral", "TopicValue": "רכ״ב（レーシュ＝頭・カフ＝掌・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 222, "value_JP": "心配を緩め、関わる人たちにも良い形で物事が進むと信じること。", "value_EN": "Letting go of worries and trusting that things can work out well for everyone involved.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-2/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-2/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "רכ״ב", "value": "レーシュ＝頭・カフ＝掌・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "PlainNumber", "TopicValue": "2×111", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
     }
@@ -2164,8 +2164,8 @@
       "NumerospecAbout_EN": "Eases alienation and nurtures bonds",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 222, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "HebrewNumeral", "TopicValue": "רכ״ב（レーシュ＝頭・カフ＝掌・ベート＝家）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 222, "value_JP": "心配を緩め、関わる人たちにも良い形で物事が進むと信じること。", "value_EN": "Letting go of worries and trusting that things can work out well for everyone involved.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-2/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-2/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "רכ״ב", "value": "レーシュ＝頭・カフ＝掌・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "PlainNumber", "TopicValue": "2が3つ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
     }
@@ -2886,8 +2886,8 @@
       "NumerospecAbout_EN": "Can converse with all things (as communing and communicating)",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 333, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "HebrewNumeral", "TopicValue": "של״ג（シン＝歯/太陽・ラメッド＝突き棒・ギメル＝投げ棒/ラクダ）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+        { "Topic": "Angel", "TopicValue": 333, "value_JP": "取り組んでいる使命が広がる中で、必要な知識が得られると信じて行動を続けること。", "value_EN": "Continuing to act as one's calling grows, trusting that the knowledge needed will arrive in time.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-3/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-3/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "של״ג", "value": "シン＝歯/太陽・ラメッド＝突き棒・ギメル＝投げ棒/ラクダ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
     }
   },
@@ -3474,8 +3474,8 @@
       "NumerospecAbout_EN": "Realizes things in accordance with perfect theory",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 444, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "HebrewNumeral", "TopicValue": "תמ״ד（タヴ＝印・メム＝水・ダレット＝扉/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+        { "Topic": "Angel", "TopicValue": 444, "value_JP": "宇宙とのつながりに安心を見いだし、待ち望んだことが形になるのを迎えること。", "value_EN": "Finding reassurance in one's connection to the universe as something long awaited takes shape.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-4/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-4/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "תמ״ד", "value": "タヴ＝印・メム＝水・ダレット＝扉/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
     }
   },
@@ -3938,8 +3938,8 @@
       "NumerospecAbout_EN": "Helps one recognize and bloom their own instincts",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": 9, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 666, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "HebrewNumeral", "TopicValue": "תרס״ו（タヴ＝印・レーシュ＝頭・サメフ＝柱・ヴァヴ＝鉤）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 666, "value_JP": "自分の軸を保つ中で、内にある輝きがはっきりし、周囲にも届いていく時期。", "value_EN": "A time to stay grounded as one's inner light becomes more apparent and reaches others.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-6/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-6/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "תרס״ו", "value": "タヴ＝印・レーシュ＝頭・サメフ＝柱・ヴァヴ＝鉤", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gematria", "TopicValue": 666, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 666, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 666, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -4289,8 +4289,8 @@
       "NumerospecAbout_EN": "Produces effects in accordance with functions expanded for oneself",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 777, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "HebrewNumeral", "TopicValue": "תשע״ז（タヴ＝印・シン＝歯/太陽・アイン＝目・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 777, "value_JP": "これまでの学びを生かした選択が霊的な成長につながり、周りにも良い影響を及ぼすこと。", "value_EN": "Choices informed by earlier learning leading to spiritual growth that benefits others as well.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-7/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-7/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "תשע״ז", "value": "タヴ＝印・シン＝歯/太陽・アイン＝目・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 777, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
     }
@@ -4580,8 +4580,8 @@
       "NumerospecAbout_EN": "Shows fortune in an entertainment-oriented way via a slot-game expansion addon",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": 3, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 777, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "HebrewNumeral", "TopicValue": "תשע״ז（タヴ＝印・シン＝歯/太陽・アイン＝目・ザイン＝武器）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 777, "value_JP": "これまでの学びを生かした選択が霊的な成長につながり、周りにも良い影響を及ぼすこと。", "value_EN": "Choices informed by earlier learning leading to spiritual growth that benefits others as well.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-7/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-7/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "תשע״ז", "value": "タヴ＝印・シン＝歯/太陽・アイン＝目・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 777, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Meisu", "TopicValue": "777（ジャックポット）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "PlainNumber", "TopicValue": "㐂", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -4936,8 +4936,8 @@
       "NumerospecAbout_EN": "Manage wealth to ????",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": 6, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 888, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "HebrewNumeral", "TopicValue": "תתפ״ח（タヴ＝印・ペー＝口/隅・ヘット＝中庭/壁）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 888, "value_JP": "足りなさにとらわれず、今の目的に必要なものが良い時機に得られると信じること。", "value_EN": "Trusting that what one needs for the present purpose will come in time and easing concerns about scarcity.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-8/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-8/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "תתפ״ח", "value": "タヴ＝印・ペー＝口/隅・ヘット＝中庭/壁", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gematria", "TopicValue": 888, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 888, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -5471,8 +5471,8 @@
       "NumerospecAbout_EN": "Encourages expression of one's true self",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "HebrewNumeral", "TopicValue": "ל״ג（ラメッド＝突き棒・ギメル＝投げ棒/ラクダ）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 33, "value_JP": "活動を広げながら、使命に役立つ知恵や支援を求めること。", "value_EN": "Seeking knowledge and support for one's calling as the work expands.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/30-34/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/30-34/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "ל״ג", "value": "ラメッド＝突き棒・ギメル＝投げ棒/ラクダ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Kikkyo", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
       ]
@@ -5818,8 +5818,8 @@
       "NumerospecAbout_JP": { "hideText": "非公開" },
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": 1, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 64, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "HebrewNumeral", "TopicValue": "ס״ד（サメフ＝柱・ダレット＝扉/魚）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 64, "value_JP": "心が弾むことに意識を向け、自分らしく過ごせる環境を育てること。", "value_EN": "Paying attention to what excites one and cultivating conditions that make it easier to be oneself.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/60-64/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/60-64/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "ס״ד", "value": "サメフ＝柱・ダレット＝扉/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Folklore", "TopicValue": 64, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Meisu", "TopicValue": 64, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "PlainNumber", "TopicValue": "2⁶, 4³, 8²", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }

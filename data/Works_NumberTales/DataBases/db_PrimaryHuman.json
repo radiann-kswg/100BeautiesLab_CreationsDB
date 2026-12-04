@@ -345,7 +345,7 @@
       "NumerospecAbout_EN": "Possesses an IQ of 200 (recorded prior to undergraduate studies)\nA non-skipped-grade career, yet has been secretly building AIs and ROS systems behind the scenes",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": null, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": 0, "value_JP": "瞑想や祈りを通じ、自分と宇宙のつながりを思い起こすこと。", "value_EN": "Meditation or prayer as a way to remember one's connection to the universe.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/zero/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/zero/" },
         { "Topic": "Folklore", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gogen", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "PlainNumber", "TopicValue": "0（零）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
@@ -697,7 +697,7 @@
       "NumerospecAbout_EN": "Holds a track record among the world’s top 10 mechanics (recorded during undergraduate studies)\nPossesses intellect equal to his older sister’s, but has a developmental disability",
       "MotifCommentaries": [
         { "Topic": "Numerology", "TopicValue": null, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Angel", "TopicValue": "00", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Angel", "TopicValue": "00", "value_JP": "すべてとつながっているという感覚から得た気づきを、進む方向の手掛かりにすること。", "value_EN": "Taking insight from a sense of connection with everything and letting it guide the way forward.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-0/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-0/" },
         { "Topic": "Folklore", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "Gogen", "TopicValue": 0, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
         { "Topic": "PlainNumber", "TopicValue": "00（百）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
