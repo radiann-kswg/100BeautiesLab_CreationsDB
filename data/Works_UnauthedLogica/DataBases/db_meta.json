@@ -55,8 +55,8 @@
       "AI_Optout": true,
       "DB_Label_JP": "一次創作(人間)",
       "DB_Label_EN": "Primary (Human)",
-      "DB_Summary": "",
-      "DB_Summary_EN": "",
+      "DB_Summary": "「アンオースドロジカ」登場キャラのうち、公式一次創作作品に登場する開発者や使役者などの人物。",
+      "DB_Summary_EN": "Among characters appearing in 'Unauthed Logica', those who appear in official primary works as developers, masters, and other human figures.",
       "StoryEra": {
         "FromEra": [
           { "EraGen": 7, "YearInEra": 28 },
