@@ -35,20 +35,26 @@ function validateAssetMarks(record, fields, container, mapKey) {
 }
 
 /**
- * Images_AIOptout のキーと値を、合流済み Images.$type と元の Images に照合する。
- * @param {object} record 元レコード（画像をフィルタする前）
- * @param {object[]} imageFields 合流済みの画像フィールド定義
+ * アセットの AI 利用指定を検証する。レコードの権利指定は boolean、子フィールドの非推奨は null。
+ * @param {object} record 元レコード
+ * @param {object[]} fields 合流済みのフィールド定義
+ * @param {{ container?: 'Images'|'VRMs' }} [options] 既定は `Images`
  * @throws {Error} 型不正、未宣言フィールド、元画像にない除外値
  */
-export function validateImageOptouts(record, imageFields) {
-  if (!object(record) || !Array.isArray(imageFields)) throw new Error('画像ポリシーの入力が不正です');
-  for (const target of [record, ...imageFields]) {
-    if (!object(target) || (own(target, 'AI_Optout') && typeof target.AI_Optout !== 'boolean')) {
-      throw new Error('AI_Optout は boolean で指定してください');
+export function validateAssetOptouts(record, fields, { container = 'Images' } = {}) {
+  if (!object(record) || !Array.isArray(fields)) throw new Error('画像ポリシーの入力が不正です');
+  if (own(record, 'AI_Optout') && typeof record.AI_Optout !== 'boolean') {
+    throw new Error('レコードの AI_Optout は boolean で指定してください');
+  }
+  for (const field of fields) {
+    if (!object(field) || (own(field, 'AI_Optout') && field.AI_Optout !== null && typeof field.AI_Optout !== 'boolean')) {
+      throw new Error('アセットフィールドの AI_Optout は boolean または null で指定してください');
     }
   }
-  validateAssetMarks(record, imageFields, 'Images', 'Images_AIOptout');
+  if (container === 'Images') validateAssetMarks(record, fields, 'Images', 'Images_AIOptout');
 }
+
+export { validateAssetOptouts as validateImageOptouts };
 
 /**
  * 表示用の印（AI 生成物・進捗画像）の宣言と指定値を検証する共通処理。
@@ -95,7 +101,7 @@ function isFlaggedAsset(record, fields, fieldName, rawValue, flag, mapKey, resol
  * AI 生成物の印を検証する。フィールド単位はフィールド定義の `isAIGeneration: true`、
  * ファイル単位はレコードの `<container>_AIGeneration`（例: `Images_AIGeneration` / `VRMs_AIGeneration`）で、
  * 形は `Images_AIOptout` と同じ「フィールド名 → 元の文字列値の配列」。
- * AI 利用の許諾（`AI_Optout`）とは別の軸で、許否には使わない。
+ * 公式デザイン参照の自動選定では非推奨として扱う。
  * @param {object} record 元レコード
  * @param {object[]} fields 合流済みのフィールド定義（`<container>.$type`）
  * @param {{ container?: string, mapKey?: string }} [options] 既定は `Images` / `Images_AIGeneration`
@@ -126,7 +132,7 @@ export function isAIGeneratedAsset(record, fields, fieldName, rawValue, { contai
 
 /**
  * 進捗画像（WIP）の印を検証する。フィールド単位は `isWIP: true`、ファイル単位はレコードの `<container>_WIP`
- * （例: `Images_WIP` / `VRMs_WIP`）。形と規則は AI 生成物の印と同じで、AI 利用の許諾・AI 生成の有無とは独立した表示用の軸。
+ * （例: `Images_WIP` / `VRMs_WIP`）。形と規則は AI 生成物の印と同じで、公式デザイン参照の自動選定では非推奨として扱う。
  * @param {object} record 元レコード
  * @param {object[]} fields 合流済みのフィールド定義（`<container>.$type`）
  * @param {{ container?: string, mapKey?: string }} [options] 既定は `Images` / `Images_WIP`
@@ -150,17 +156,33 @@ export function isWIPAsset(record, fields, fieldName, rawValue, { container = 'I
 }
 
 /**
- * validateImageOptouts 後に呼ぶ。上位の不許可や共有画像の deny は呼出元で合成する。
+ * アセットの AI 利用指定を解決する。上位の不許可や共有ファイルの拒否は呼出元で合成する。
  * @param {object} record 元レコード
- * @param {object[]} imageFields 合流済み Images.$type
- * @param {string} fieldName 画像フィールド名
- * @param {unknown} rawValue Images に格納された未解決の値
- * @returns {boolean} AI 利用から除外するか。不明なフィールドも除外する。
+ * @param {object[]} fields 合流済みのフィールド定義
+ * @param {string} fieldName アセットのフィールド名
+ * @param {unknown} rawValue コンテナに格納された未解決の値
+ * @param {{ container?: 'Images'|'VRMs', resolveTargetFields?: (link: NonNullable<ReturnType<typeof parseDbCrossLinkPath>>) => (object[]|null|undefined) }} [options]
+ * @returns {boolean|null} true は除外、null は非推奨、false は通常。除外を優先する。
  */
+export function resolveAssetAIOptout(record, fields, fieldName, rawValue, { container = 'Images', resolveTargetFields } = {}) {
+  const declared = fields.filter(def => def.hashTag === fieldName);
+  if (!declared.length || record.AI_Optout === true
+    || (container === 'Images' && record.Images_AIOptout?.[fieldName]?.includes(rawValue))) return true;
+
+  const link = rawValue?._DBCrossLinkPath && parseDbCrossLinkPath(rawValue._DBCrossLinkPath);
+  const targetFields = link ? resolveTargetFields?.(link) ?? [] : [];
+  const target = targetFields.filter(def => def.hashTag === (link.field || fieldName));
+  const definitions = [...declared, ...target];
+  if (definitions.some(def => def.AI_Optout === true)) return true;
+  if (definitions.some(def => def.AI_Optout === null || def.isAIGeneration === true || def.isWIP === true)
+    || isAIGeneratedAsset(record, declared, fieldName, rawValue, { container })
+    || isWIPAsset(record, declared, fieldName, rawValue, { container })) return null;
+  return false;
+}
+
+/** 画像を AI 利用から除外するか。非推奨だけの画像は利用許諾を維持する。 */
 export function isImageOptedOut(record, imageFields, fieldName, rawValue) {
-  const fields = imageFields.filter(def => def.hashTag === fieldName);
-  return !fields.length || record.AI_Optout === true || fields.some(field => field.AI_Optout === true)
-    || (record.Images_AIOptout?.[fieldName]?.includes(rawValue) ?? false);
+  return resolveAssetAIOptout(record, imageFields, fieldName, rawValue) === true;
 }
 
 /**

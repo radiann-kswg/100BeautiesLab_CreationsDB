@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import { globSync } from 'glob';
-import { validateImageOptouts, isImageOptedOut, validateAIGenerationMarks, isAIGeneratedAsset, validateWIPMarks, isWIPAsset, canonicalAIImagePath, createImagePermissionIndex, filterAIImageReferences, filterCostumeOptouts } from '../pkg/ai-image-policy.mjs';
+import { validateImageOptouts, isImageOptedOut, resolveAssetAIOptout, validateAIGenerationMarks, isAIGeneratedAsset, validateWIPMarks, isWIPAsset, canonicalAIImagePath, createImagePermissionIndex, filterAIImageReferences, filterCostumeOptouts } from '../pkg/ai-image-policy.mjs';
 
 const fields = [
   { hashTag: 'concept_PNGName' },
@@ -40,9 +40,41 @@ describe('画像単位の AI オプトアウト', () => {
     expect(() => validateImageOptouts({ ...record, Images_AIOptout: bad }, fields)).toThrow();
   });
 
-  it('boolean 以外の権利フラグを拒否する', () => {
+  it('アセットの宣言では非推奨の null を受け付け、レコードの指定は boolean を要求する', () => {
     expect(() => validateImageOptouts({ ...record, AI_Optout: 'false' }, fields)).toThrow();
-    expect(() => validateImageOptouts(record, [{ hashTag: 'x', AI_Optout: null }])).toThrow();
+    expect(() => validateImageOptouts({ ...record, AI_Optout: null }, fields)).toThrow();
+    expect(() => validateImageOptouts(record, [...fields, { hashTag: 'x', AI_Optout: 'null' }])).toThrow();
+    expect(() => validateImageOptouts(record, [...fields, { hashTag: 'x', AI_Optout: null }])).not.toThrow();
+  });
+
+  it('非推奨の宣言・進捗・AI生成を null とし、明示的な除外を優先する', () => {
+    const advisoryFields = [...fields, { hashTag: 'rough_PNGPath', AI_Optout: null }];
+    const source = {
+      ...record,
+      Images_AIGeneration: { corefolder_PNGPath: ['61/b'] },
+      Images_WIP: { concept_PNGName: ['sheet'] },
+    };
+    expect(resolveAssetAIOptout(source, advisoryFields, 'rough_PNGPath', 'draft')).toBeNull();
+    expect(resolveAssetAIOptout(source, advisoryFields, 'concept_PNGName', 'sheet')).toBeNull();
+    expect(resolveAssetAIOptout(source, advisoryFields, 'corefolder_PNGPath', '61/a')).toBe(false);
+    expect(resolveAssetAIOptout(source, advisoryFields, 'corefolder_PNGPath', '61/b')).toBe(true);
+    expect(resolveAssetAIOptout({ ...source, Images_AIOptout: {} }, advisoryFields, 'corefolder_PNGPath', '61/b')).toBeNull();
+    expect(isImageOptedOut(source, advisoryFields, 'concept_PNGName', 'sheet')).toBe(false);
+    expect(resolveAssetAIOptout({ ...source, AI_Optout: true }, advisoryFields, 'concept_PNGName', 'sheet')).toBe(true);
+  });
+
+  it('参照先フィールドと VRM の進捗・AI生成も非推奨として扱う', () => {
+    const field = { hashTag: 'corefolder_PNGPath', AI_Optout: false };
+    const link = { _DBCrossLinkPath: { _DB: 'Primary', _Field: 'rough_PNGPath', _IsoPath: '61/draft' } };
+    const target = { hashTag: 'rough_PNGPath', isWIP: true };
+    expect(resolveAssetAIOptout({}, [field], field.hashTag, link, { resolveTargetFields: () => [target] })).toBeNull();
+    expect(resolveAssetAIOptout({}, [field], field.hashTag, link, {
+      resolveTargetFields: () => [{ ...target, AI_Optout: true }],
+    })).toBe(true);
+
+    const vrm = { hashTag: 'corefolderWip_VRMPath' };
+    expect(resolveAssetAIOptout({}, [{ ...vrm, isAIGeneration: true }], vrm.hashTag, '5/asset', { container: 'VRMs' })).toBeNull();
+    expect(resolveAssetAIOptout({ VRMs_WIP: { [vrm.hashTag]: ['5/asset'] } }, [vrm], vrm.hashTag, '5/asset', { container: 'VRMs' })).toBeNull();
   });
 
   it('上位の不許可・連名画像の除外を読み取り順にかかわらず優先する', () => {
