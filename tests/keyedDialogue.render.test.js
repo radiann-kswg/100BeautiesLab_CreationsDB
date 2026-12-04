@@ -208,6 +208,26 @@ describe('keyedDialogue: 評価（TopicRank / role dialogueRank）', () => {
 		expect(format(item, MOTIF_TYPE, 'en')).toBe('Life Path 3 [Unjudgeble]');
 	});
 
+	// 実画面の fallbackFormat は formatValueForDisplay 経由で同じ wrapper を呼び直し、見出しを返す
+	it('mix（和英併記）で本文なしの評価は見出しを二重に付けない', () => {
+		const item = { Topic: 'LifePath', TopicValue: 3, TopicRank: { Rank: 'S' } };
+		const reentrant = (it2) => K.formatKeyedDialogueItem(it2, {
+			pageLang: 'jp',
+			schemaType: MOTIF_TYPE,
+			workMeta: metaForLookup,
+			globalDefType: globalType,
+			fallbackFormat: () => ''
+		});
+		const text = K.formatKeyedDialogueItem(item, {
+			pageLang: 'mix',
+			schemaType: MOTIF_TYPE,
+			workMeta: metaForLookup,
+			globalDefType: globalType,
+			fallbackFormat: reentrant
+		});
+		expect(text).toBe('ライフパス3［S］');
+	});
+
 	it('評価も本文も無ければ行を作らない', () => {
 		expect(format({ Topic: 'LifePath', TopicValue: 3, TopicRank: null }, MOTIF_TYPE, 'jp')).toBe('');
 	});
