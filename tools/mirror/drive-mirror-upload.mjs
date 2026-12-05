@@ -41,8 +41,11 @@ else {
   const back = Buffer.from(await (await api(t, `https://www.googleapis.com/drive/v3/files/${latest.id}?alt=media&supportsAllDrives=true`)).arrayBuffer());
   if (sha(back) === sha(local)) console.log('VERIFY OK'); else { console.log('VERIFY FAIL'); process.exit(1); }
 }
+let pruneFailed = 0;
 if (prune) for (const f of files.slice(1)) {
   const r = await api(t, `https://www.googleapis.com/drive/v3/files/${f.id}?supportsAllDrives=true`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ trashed: true }) });
+  if (!r.ok) pruneFailed++;
   console.log(`PRUNED ${f.id} ${r.ok ? 'ok' : 'failed ' + r.status}`);
 }
+if (pruneFailed) { console.log(`DONE-WITH-ERRORS prune-failed=${pruneFailed}`); process.exit(1); }
 console.log('DONE');
