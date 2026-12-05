@@ -208,6 +208,7 @@
 - **DB 表示名の正**: DB セレクトや作品概要の DB 見出しは、作品別 `db_meta.json` の `Databases.#DB_<DbName>.DB_Label` / `DB_Label_EN` を優先し、未定義時のみ SW の既定ラベル補完に依存します。
 - **`DB_Hidden` によるDB完全非公開**: `db_meta.json` の `Databases.#DB_<DbName>` に `"DB_Hidden": true` を置くと、そのDB全体が SW の DB リストと直接アクセスの両方から 404 で遮断されます。`isPrivate`（レコード単位）と異なり DB 単位で作用します。メタ欠損時はチェックをスキップします（`docs/api-sw-spec.md` §5.3）。
 - **DB 単位の AI 除外**: カタログの `DB_Hidden` と `AI_Optout` のどちらかが `true` なら、その DB 全体を AI 利用から除外します。両方が `false` または未指定の場合も、作品・カテゴリ・レコード・画像などの除外指定を適用します。
+- **`AI_Optout` の三値**: 作品・DB・カテゴリ・画像/VRM フィールドの `AI_Optout` は `true`（除外）/ `null`（非推奨。AI 利用可・公式デザイン参照の自動選定から外す）/ `false`（通常）を取り、Strong Kleene の or（`@radiann-kswg/trit-logic` の `or`）で合成します。レコードの `AI_Optout` は boolean のみです。下流の判定で `=== true` だけを除外にすると null は許可側、`!== false` を除外にすると null は除外側に倒れるので、null を非推奨として読む経路をそろえます。trit-logic は devDependency のため `pkg/` からは import せず、判定が or の畳み込みと一致することをテストで確かめます（`docs/schema-meta-processing.md`）。
 - **`Works_Hidden` による作品完全非公開**: `data/db_meta.json` の `CreationWorks.#Works_<WorkName>` に `"Works_Hidden": true` を置くと、その作品全体が SW の作品一覧・配下DB・検索の全エンドポイントから 404 で遮断されます。グローバルメタ欠損時はチェックをスキップします（`docs/api-sw-spec.md` §5.4）。
 - **横断運用の参照先**: 実装判断の横断ルールは `docs/implementation-playbook.md` を先に確認し、必要な差分だけ追加します。
 - **wrapper / section renderer の第一候補**: 複合 summary は `pages/characters.js` や `lib/sw-common.js` に field 名依存の if を足す前に、`lib/wrapper-common.js` と schema の `$display.wrapper` / `$display.role` で吸収できないかを確認します。`subFields` の standalone 描画も同様に、`lib/section-wrapper-common.js` と `$display.sectionWrapper` で吸収できないかを確認します。

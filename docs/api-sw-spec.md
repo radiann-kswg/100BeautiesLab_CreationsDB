@@ -357,7 +357,7 @@ UI と enrich/search は、可能な限りこの `db_type.json($DefType)` に追
 
 `db_meta.json` の `Databases.#DB_<DbName>` に `"DB_Hidden": true` を設定すると、そのDB全体がAPIから非公開になります。
 
-DB 単位の AI 利用は `DB_Hidden` と `AI_Optout` のどちらかが `true` なら除外します。JSON 原本のアクセス権はリポジトリと静的配信先の設定で管理します。
+DB 単位の AI 利用は `DB_Hidden` と `AI_Optout` のどちらかが `true` なら除外します。`AI_Optout: null` は非推奨で、AI 利用は許可したまま公式デザイン参照の自動選定から外します（合成規則は [schema/meta 詳解](schema-meta-processing.md) の画像の AI 除外）。JSON 原本のアクセス権はリポジトリと静的配信先の設定で管理します。
 
 挙動:
 

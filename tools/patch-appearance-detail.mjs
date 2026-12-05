@@ -216,13 +216,17 @@ function resolveImageReferences(repoRoot, schema, db, field, raw, schemaFor) {
     });
 }
 
-/** 上位の不許可を画像単位の許可で解除しない。未確定の指定も不許可とする。 */
+/**
+ * 上位の不許可を画像単位の許可で解除しない。未確定の指定も不許可とする。
+ * 作品・DB・カテゴリの `AI_Optout: null` は非推奨（利用可）なので不許可にしない。レコードの `AI_Optout` は boolean だけを許す。
+ */
 function deniedByParent(schema, db, record) {
     const work = schema.globalMeta.CreationWorks?.[`#Works_${path.basename(schema.workDir).slice(6)}`];
     const entry = schema.meta.Databases?.[`#DB_${db}`];
     if (!work || !entry) return true;
     const denied = value => value !== undefined && value !== false;
-    if (denied(work.Works_Hidden) || denied(work.AI_Optout) || denied(entry.DB_Hidden) || denied(entry.AI_Optout) || denied(record.isPrivate) || denied(record.AI_Optout)) return true;
+    const deniedOptout = value => value !== null && denied(value);
+    if (denied(work.Works_Hidden) || deniedOptout(work.AI_Optout) || denied(entry.DB_Hidden) || deniedOptout(entry.AI_Optout) || denied(record.isPrivate) || denied(record.AI_Optout)) return true;
     const effective = { ...entry._Commons, ...record };
     const categories = entry._Secondaries ?? [];
     const selected = categories.filter(category => {
@@ -230,7 +234,7 @@ function deniedByParent(schema, db, record) {
         return constraints.length && constraints.every(([key, value]) => isDeepStrictEqual(effective[key], value));
     });
     return (selected.length ? selected : categories.filter(category => Object.entries(category).every(([key, value]) => !key.startsWith('sec_') || value == null)))
-        .some(category => denied(category.AI_Optout));
+        .some(category => deniedOptout(category.AI_Optout));
 }
 
 /** 連名画像は、どの参照レコードからの不許可でも拒否する。 */

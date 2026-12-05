@@ -51,7 +51,7 @@ AI 学習やデータセット化を目的とした利用（例: スクレイピ
 
 #### 画像ごとの AI 利用除外
 
-DB 単位では、カタログの `DB_Hidden` と `AI_Optout` のどちらかが `true` なら、その DB 全体を AI 利用から除外します。非公開 DB は `AI_Optout` が未指定または `false` でも対象です。公開 DB に `AI_Optout: true` を設定した場合は、通常の閲覧を維持して AI 利用を除外します。
+DB 単位では、カタログの `DB_Hidden` と `AI_Optout` のどちらかが `true` なら、その DB 全体を AI 利用から除外します。非公開 DB は `AI_Optout` が未指定または `false` でも対象です。公開 DB に `AI_Optout: true` を設定した場合は、通常の閲覧を維持して AI 利用を除外します。作品・DB・二次創作カテゴリの `AI_Optout: null` は非推奨です。配下の素材は AI 利用を許可したまま、公式デザイン参照の自動選定から外します。
 
 AI 学習・画像生成での参照には、作品・DB・カテゴリ・レコードの指定に加え、画像フィールド定義の `AI_Optout` とレコードの `Images_AIOptout` を適用します。指定形式は [schema/meta 詳解](schema-meta-processing.md) を参照してください。
 

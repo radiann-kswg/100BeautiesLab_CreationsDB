@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import { globSync } from 'glob';
+import { or } from '@radiann-kswg/trit-logic';
 import { validateImageOptouts, isImageOptedOut, resolveAssetAIOptout, validateAIGenerationMarks, isAIGeneratedAsset, validateWIPMarks, isWIPAsset, canonicalAIImagePath, createImagePermissionIndex, filterAIImageReferences, filterCostumeOptouts } from '../pkg/ai-image-policy.mjs';
 
 const fields = [
@@ -61,6 +62,29 @@ describe('画像単位の AI オプトアウト', () => {
     expect(resolveAssetAIOptout({ ...source, Images_AIOptout: {} }, advisoryFields, 'corefolder_PNGPath', '61/b')).toBeNull();
     expect(isImageOptedOut(source, advisoryFields, 'concept_PNGName', 'sheet')).toBe(false);
     expect(resolveAssetAIOptout({ ...source, AI_Optout: true }, advisoryFields, 'concept_PNGName', 'sheet')).toBe(true);
+  });
+
+  it('全組み合わせで trit-logic の or を層ごとに畳み込んだ結果と一致する', () => {
+    // 層: レコードの AI_Optout / Images_AIOptout / フィールドの AI_Optout / 進捗 / AI 生成。省略は false として畳み込む
+    for (const recordOptout of [true, false, undefined]) {
+      for (const listed of [true, false]) {
+        for (const fieldOptout of [true, null, false, undefined]) {
+          for (const wip of [true, false]) {
+            for (const generated of [true, false]) {
+              const def = { hashTag: 'concept_PNGName', ...(fieldOptout !== undefined && { AI_Optout: fieldOptout }), ...(wip && { isWIP: true }) };
+              const source = {
+                Images: { concept_PNGName: 'sheet' },
+                ...(recordOptout !== undefined && { AI_Optout: recordOptout }),
+                ...(listed && { Images_AIOptout: { concept_PNGName: ['sheet'] } }),
+                ...(generated && { Images_AIGeneration: { concept_PNGName: ['sheet'] } }),
+              };
+              const expected = [recordOptout ?? false, listed, fieldOptout === undefined ? false : fieldOptout, wip ? null : false, generated ? null : false].reduce(or, false);
+              expect(resolveAssetAIOptout(source, [def], 'concept_PNGName', 'sheet'), JSON.stringify({ recordOptout, listed, fieldOptout, wip, generated })).toBe(expected);
+            }
+          }
+        }
+      }
+    }
   });
 
   it('参照先フィールドと VRM の進捗・AI生成も非推奨として扱う', () => {
@@ -234,6 +258,21 @@ describe('画像単位の AI オプトアウト', () => {
         expect(() => validateAIGenerationMarks(source, vrmDefinitions, { container: 'VRMs' }), file).not.toThrow();
         expect(() => validateWIPMarks(source, definitions), file).not.toThrow();
         expect(() => validateWIPMarks(source, vrmDefinitions, { container: 'VRMs' }), file).not.toThrow();
+      }
+    }
+  });
+
+  it('作品・DB・カテゴリの AI_Optout は true / null / false のどれか（null は非推奨）', () => {
+    const trit = [true, null, false];
+    const works = JSON.parse(fs.readFileSync('data/db_meta.json', 'utf8')).CreationWorks ?? {};
+    for (const [key, work] of Object.entries(works)) {
+      if (Object.hasOwn(work, 'AI_Optout')) expect(trit, key).toContain(work.AI_Optout);
+    }
+    for (const file of globSync('data/Works_*/**/db_meta.json')) {
+      for (const [key, entry] of Object.entries(JSON.parse(fs.readFileSync(file, 'utf8')).Databases ?? {})) {
+        for (const target of [entry, ...(entry._Secondaries ?? [])]) {
+          if (Object.hasOwn(target, 'AI_Optout')) expect(trit, `${file} ${key}`).toContain(target.AI_Optout);
+        }
       }
     }
   });

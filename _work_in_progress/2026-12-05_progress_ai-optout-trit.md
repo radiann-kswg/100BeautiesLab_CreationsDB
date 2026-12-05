@@ -1,7 +1,8 @@
 # 2026-12-05 AI_Optout の三値化（null＝非推奨を DB・カテゴリへ広げる）計画
 
-> 状態: **計画のみ（実装前・User 確認待ち）**。作業場所は `main`（DB 更新と addon-ai-tag マージの担当環境）。
-> User の未コミット入力（10 ファイル。下記「データ」）は User のもので、この計画の作業では触らない・ステージしない。
+> 状態: **develop 側の実装・コミット済み（`d5df93ad`・`54226c76`）・未 push**（2026-12-05）。作業場所は `main` の `develop`。
+> User 決定（2026-12-05）: 案 A で進める。運命線探偵・UL Primary は `AI_Optout: null`（非推奨）前提で開く（学習を避けたい画像フィールドは `AI_Optout: true` 済み）。
+> 分担（User 指示）: このスレッドは develop 側。addon-ai-tag と CreationsAI への反映・進捗ログの棚卸は sub1 環境の別スレッドで行う。
 
 ## 目的
 
@@ -73,11 +74,35 @@ User の入力で `true` → `null` にした DB は、除外から「非推奨�
 - `migrate-aihints.mjs` / `patch-aihints.mjs` のガードは `=== true` のままでよい（案 A の定義と一致）。
 - Worker の再デプロイと R2/D1 同期は User の承認後（外部サービスへの書き込み）。
 
-## User 確認事項
+## User 確認事項（回答済み）
 
-1. 運命線探偵（Primary・PrimaryDealer で計 12 件）と UL Primary を AI 向けに開いてよいか。
-2. NT `corefolder_VRMPath`（完成版 VRM）: 理由は「生成モデルに入れると過学習の傾向が見えたので予防的に null」。AI 生成物ではないので `isAIGeneration` は付けない案。ベースメッシュを Tripo Studio で作った VRM を AI 生成物として表示したい場合は、別途 User が指定する。
-3. CreationsAI の出力に足す非推奨の印の名前・場所（案: `ai_training.discouraged`）。
+1. 運命線探偵・UL Primary を開く → **開く**（null＝非推奨前提）。
+2. NT `corefolder_VRMPath` → `isAIGeneration` を付けず、予防の `AI_Optout: null` だけ。AI 生成の VRM は既存の `corefolderWip_VRMPath`（`isAIGeneration: true` / `isWIP: true`）と、ファイル単位の `VRMs_AIGeneration`（宣言済み・使用レコードなし）で分けて扱う。
+3. CreationsAI の非推奨の印 → 下書きでは `ai_training.discouraged: true`（未確定。sub1 側で最終判断）。
+
+## develop 側で実施したこと（2026-12-05・`main`）
+
+- データ: User がコミット済み（`d5df93ad` 「AIオプトアウト設定整備」。この計画ファイルも同梱）。
+- `tools/patch-appearance-detail.mjs`: 作品・DB・カテゴリの `AI_Optout: null` を不許可にしない。レコードの null は従来どおり停止。
+- `pkg/ai-image-policy.mjs`: 判定は変えず、`resolveAssetAIOptout` の注釈に三値と合成規則を追記。trit-logic は import しない。
+- テスト: `tests/ai-image-policy.test.js` に「trit-logic の or 畳み込みと全 96 通りで一致」「作品・DB・カテゴリの `AI_Optout` が三値のどれか」、`tests/patch-appearance-detail.test.js` に null の扱いを追加。
+- docs / AGENTS.md（`npm run agents:build` 済み）/ CHANGELOG（下流への申し送りを記載）。
+- `npm test`: 92 files / 1713 tests 成功。
+- User がコミット済み（`54226c76`）。develop への push は User が行う。
+
+## sub1（addon-ai-tag・CreationsAI 担当）への申し送り
+
+**流す順番を守ること。** CreationsAI の `sync-dataset.yml` は毎朝 6:00 JST に addon-ai-tag の最新を自動で取り込む。CreationsAI の修正より先に null を含む develop を addon-ai-tag へマージすると、画像の事前検証（`getImageRecordPolicy` の「AI_Optout は boolean が必要です」）で毎朝のビルドが止まる。
+
+1. **CreationsAI を先に**（master へ PR）。下書きをローカルブランチ `claude/project-thread-8n90to`（`63b5349`、未 push・未テスト）に置いてある。
+   - 済: `scripts/lib/policy.js`（作品・DB・カテゴリの null を許可＋`discouraged: true`、カテゴリは Kleene or で合成、レコードは boolean のまま）、`scripts/build-dataset.js`（`resolveAssetAIOptout` で非推奨の実画像を集め、`isDiscouraged()` で `preferred_reference_images` から外す）。
+   - 残: `buildDerivedAiHints`（build-dataset.js 581 行付近）にも非推奨を除いた images を渡す／`validate-dataset.js` に「代表参照へ非推奨画像が入っていない」検査／`scripts/lib/policy.test.js` と `image-policy.test.js`（DB null の fixture）／`aiTrainingPolicySummary`（policy.json の説明文）／AGENTS.md の「`AI_Optout` は宣言時 boolean 必須」と「UnauthedLogica は Works_Hidden」（現データでは Works_Hidden なし）の記述更新。
+2. **addon-ai-tag**（develop をマージ）
+   - `pkg/cloudflare/scripts/build-ai-image-policy.mjs`: 現在は `flags.every(flag => flag === undefined || flag === false)` で DB・カテゴリの null を拒否している。`AI_Optout` の null は許可にして、そのレコードの画像を `discouraged` へ入れる（`Works_Hidden` / `DB_Hidden` / `isPrivate` は従来どおり）。
+   - `migrate-aihints.mjs` / `tools/patch-aihints.mjs` のガードは `=== true` のままで案 A と一致。
+   - Worker 再デプロイ・R2/D1 同期は User の承認後。
+3. 運命線探偵 78 の `#DB_UnprocessedDealer`・NT の `#DB_UnprocessedSecondary` は `DB_Hidden: true` のため、null でも除外のまま。
 
 ## 未完了タスク
-- 上記すべて（計画段階）。
+- develop の push（User）と、この進捗ログ追記分のコミット。
+- 上記「sub1 への申し送り」の 1〜2。
