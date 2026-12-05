@@ -84,12 +84,14 @@ AI で生成した 2D 画像・3D モデルは、画像・VRM フィールド定
 
 二次創作ガイドラインの「違反行為（①〜⑤）」と「OK/NG リスト」は、AI による生成・利用にも同じく適用します。利用側が機械的に読めるよう、`guideline.md`（正本）と `guideline.en.md` から `data/ai_content_policy.json` を生成しています。
 
-- `Violations` は全作品共通の禁止です。
+- `Violations` は全作品共通の禁止です。`Text_JP` / `Text_EN` は見出し、`Detail_JP` / `Detail_EN` はその説明と比較例です。前文は `ViolationIntro` に出力します。
 - `Items[].Levels` は表の 4 段階（`OK` / `Tolerated` / `PermitRequired` / `NG`）の転記で、AI での扱いは `Levels[*].AI_Content` が示します。`NG` は禁止、`PermitRequired` は許可を得た場合に限ります。
-- 段階が `null` のセルは、注釈だけで条件が決まる項目です。`Raw` の ※ を `Notes` で引いて判断し、判断できないときは許可として扱いません。
+- `Items[].Detail_JP` / `Detail_EN` は行の適用範囲と比較例です。ガイドライン末尾に日本語は `## 表の項目の適用範囲`、英語は `## Scope of Permissions List Items` を置き、`###` 見出しには各言語の表の項目名をそのまま使います。説明は日英で対にし、割り当てのない行は `null` です。
+- `Items[].Raw_JP` / `Raw_EN` に両言語のセル原文を残します。`Items[].NoteRefs` は `Levels` と同じ列順で、各セルの注釈番号の配列を持ちます。`Groups[].NoteRefs` は列見出しの注釈、`Notes[].NoteRefs` は注釈から別の注釈への参照です。番号は `Notes[].Ref` で引きます。
+- 段階が `null` のセルは、注釈だけで条件が決まる項目です。注釈を参照して判断し、判断できないときは許可として扱いません。
 - 作品がどの列に属するかは `Works` で引きます。載っていない作品は「その他」列に従います。
 - これは内容面の制限だけの宣言です。AI 利用そのものの可否は、上の `AI_Optout` 系で決まります。
-- 手で編集しません。ガイドラインを更新したら `npm run content-policy:write` で再生成します（`tests/ai-content-policy.sync.test.js` が再生成忘れを検出します）。日英で段階が食い違うセルは厳しい側（`OK` < `Tolerated` < 注釈のみ < `PermitRequired` < `NG`）を採り、ツールが差異を表示します。
+- ガイドラインを更新したら `npm run content-policy:write` で再生成します（`tests/ai-content-policy.sync.test.js` が再生成忘れを検出します）。日英で段階が食い違うセルは厳しい側（`OK` < `Tolerated` < 注釈のみ < `PermitRequired` < `NG`）を採り、同じ段階なら日本語版を採ります。`Raw` とセルの `NoteRefs` は採用側にそろえ、段階や注釈参照の差はツールが表示します。
 
 ### 3.3 再配布（非推奨）
 
