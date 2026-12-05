@@ -650,6 +650,8 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 
 `Images_AIOptout` は `$enrich: false` / `$display.auto: false` です。別レコードの画像指定と切り離して継承・表示しません。`pkg/ai-image-policy.mjs` は、未宣言フィールド、元の Images にない値、文字列配列でない値、不正な `AI_Optout` を拒否します。
 
+作品（`CreationWorks.#Works_*`）・DB（`Databases.#DB_*`）・カテゴリ（`_Secondaries[*]`）の `AI_Optout` も `true` / `null` / `false` を取ります。`null` は非推奨で、その層の配下を AI 利用可のまま公式デザイン参照の自動選定から外します。レコードの `AI_Optout` は boolean だけです。層の合成は Strong Kleene の or（`@radiann-kswg/trit-logic` の `or` と同じ真理値表）で、`true`（除外）＞ `null`（非推奨）＞ `false`（通常）の順に強い値が残ります。`Works_Hidden` / `DB_Hidden` / `isPrivate` の `true` は除外として合成します。
+
 上位（作品/DB/カテゴリ/レコード）の不許可・typedef・個別ファイルのどれかが拒否すれば除外します。false は上位の拒否を解除しません。実ファイルへ解決したあと、別レコード・別フィールド・`_DBCrossLinkPath` からの参照も同じ画像として合流し、一つでも拒否があれば全体で除外します。未解決の画像は AI 向け許可集合へ入れません。
 
 衣装辞書の行の `AI_Optout: true` は、その `Costume` を持つ AppearanceDetail と当該衣装を記述する AIHints を除外します。レコードの `AI_Optout: true`（`#Boolean`、任意）は公開を維持した AI 利用除外で、`$enrich: false` により他の人物へ持ち込みません。既存の DB/カテゴリ44指定は許否を変えず develop へ移管しました。これら権利 JSON と typedef は develop を正典とし、AIHints 本文・API・`AI_Unready`・`AI_TextRP_Allowed` は従来の addon 側の責務を維持します。

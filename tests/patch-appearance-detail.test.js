@@ -153,6 +153,13 @@ describe('根拠画像のポリシー', () => {
             save('data/Works_Demo/DataBases/db_Primary.json', records);
             expect(() => run()).toThrow(/オプトアウト/);
         });
+    it('DB・カテゴリの AI_Optout: null（非推奨）は根拠画像を除外しないが、レコードの null は不正として除外する', () => {
+        save('data/Works_Demo/DataBases/db_meta.json', { Databases: { '#DB_Primary': { AI_Optout: null, _Secondaries: [{ AI_Optout: null }] } } });
+        expect(run().results).toHaveLength(1);
+        records[0].AI_Optout = null;
+        save('data/Works_Demo/DataBases/db_Primary.json', records);
+        expect(() => run()).toThrow(/boolean/);
+    });
     it('DBカタログに載っていない作業用JSONをレコードとして走査しない', () => {
         save('data/Works_Demo/DataBases/db_temp.json', { temporary: true });
         expect(run().results).toHaveLength(1);

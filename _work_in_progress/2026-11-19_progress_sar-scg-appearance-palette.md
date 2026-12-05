@@ -53,7 +53,7 @@ User が青をアクセント色①、白をアクセント色②、灰・黄土
 
 ### 再検証・残事項
 
-- 追加のコードレビューと最小限の整理は [SAR / SCG レビュー記録](./2026-11-19_progress_sar-scg-review.md) に記録。上書き名の修正・共有関数への一本化後、79ファイル・1,442テストが成功したよ。
+- 追加のコードレビューで上書き名を修正し、共有関数へ一本化したよ。実施後は79ファイル・1,442テストが成功したよ。[退避前の SAR / SCG レビュー記録](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/5c5d3103daa75e04cd5075f6b654e820bc97543f/_work_in_progress/2026-11-19_progress_sar-scg-review.md)
 - 対象外フィールドとレコード数の維持、Regioministrators の復元、共通色の読取を確認済み。
 - 耳・尾vdict参照の整合1件、N/USEの実enrich2件、SAR/SCGの詳細画面描画2件の回帰テストを追加。
 - 共通7色への整理と衣装の補足を含む最終変更後の `npm.cmd test`: 79ファイル・1,439テスト成功。`npm.cmd run data:order:check` と `git diff --check` も成功。

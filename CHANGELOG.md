@@ -1,5 +1,13 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 作品・DB・カテゴリの `AI_Optout: null` を非推奨として定義（2026-12-05）
+
+- 作品・DB・二次創作カテゴリの `AI_Optout` に `null`（非推奨）を追加した。配下の素材は AI 利用を許可したまま、公式デザイン参照の自動選定から外す。画像/VRM フィールドの `null` と同じ意味で、層の合成は Strong Kleene の or（除外 `true` ＞ 非推奨 `null` ＞ 通常 `false`）。レコードの `AI_Optout` は従来どおり boolean のみ。
+- `tools/patch-appearance-detail.mjs` は、作品・DB・カテゴリの `null` を不許可として扱わなくなった（レコードの `null` は不正として停止する）。
+- `tests/ai-image-policy.test.js` に、`resolveAssetAIOptout` が trit-logic の `or` の畳み込みと全組み合わせで一致することと、作品・DB・カテゴリの `AI_Optout` が三値のどれかであることの検査を足した。
+- データ: 運命線探偵 78 の Primary / PrimaryDealer / MinorArcana / MinorsDealer / UnprocessedDealer、アンオースドロジカの Primary / PrimaryMobs、豹変系女子の SemiPrimary / Regioministrators、ナンバーテールズの UnprocessedSecondary を `null` にし、各作品の画像フィールドへ `AI_Optout` を宣言した。`true` から `null` にした DB は、Progress が `AI_Unready` でないレコードから AI 向けに出る（運命線探偵 78 は Primary 10 件・PrimaryDealer 2 件）。
+- **下流への波及（要取り込み）**: DB・カテゴリの `null` の読み方が下流でそろっていない。CreationsAI の画像の事前検証（`getImageRecordPolicy`）は `null` で停止し、テキスト側（`getAITrainingPolicy`）は許可として読む。addon-ai-tag の Worker 許可表（`build-ai-image-policy.mjs`）は除外として読む。`null` を非推奨（許可＋代表参照から除外）として読むよう、addon-ai-tag と CreationsAI を先にそろえてから、このデータを addon-ai-tag へ流すこと。計画と影響範囲は [進捗ログ](./_work_in_progress/2026-12-05_progress_ai-optout-trit.md)。
+
 ### AI API に非推奨の素材を残し、自動選定の公式参照から除く（2026-12-04）
 
 - 許可表の `discouragedPaths` で `reference_images` を絞り、`patch-aihints.mjs` の候補選定にも共通の 3 値判定を使う。許可済みの `Images` と `VRMs` は API に残し、進捗・AI 生成の印は配信できる値に絞る。

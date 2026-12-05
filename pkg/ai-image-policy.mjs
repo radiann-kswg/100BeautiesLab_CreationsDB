@@ -157,6 +157,8 @@ export function isWIPAsset(record, fields, fieldName, rawValue, { container = 'I
 
 /**
  * アセットの AI 利用指定を解決する。上位の不許可や共有ファイルの拒否は呼出元で合成する。
+ * 判定は Strong Kleene の or を層ごとに畳み込んだ結果と同じ（除外 true ＞ 非推奨 null ＞ 通常 false）。
+ * 作品・DB・カテゴリの `AI_Optout`（true / null / false）も呼出元で同じ or により合成する。null は非推奨で、利用は許可する。
  * @param {object} record 元レコード
  * @param {object[]} fields 合流済みのフィールド定義
  * @param {string} fieldName アセットのフィールド名
