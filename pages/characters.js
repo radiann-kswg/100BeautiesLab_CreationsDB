@@ -37,6 +37,7 @@ import {
 } from '../lib/viewer-locator.js';
 import { buildBadge, createDictCellLookup, getWorksCode } from '../lib/graph/graph-badge.js';
 import { resolveIndexDef, extractIndexPairs } from '../lib/graph/graph-model.js';
+import { scrambleText } from './lab-motion.js?v=2026.12.05.1';
 import {
 	api,
 	fetchJSON,
@@ -1093,7 +1094,16 @@ function createGalleryImageItem(imgData) {
 				src: imgData?.url || '',
 				alt: imageAlt,
 				loading: 'lazy',
-				title: previewLabel
+				title: previewLabel,
+				onerror: (event) => {
+					const trigger = event.currentTarget.parentElement;
+					const wasFocused = trigger === document.activeElement;
+					const unavailable = el('div', {
+						class: 'image-unavailable', tabindex: -1, role: 'img', 'aria-label': `${imageAlt} / ${ui().noImage}`
+					}, [ui().noImage]);
+					trigger.replaceWith(unavailable);
+					if (wasFocused) unavailable.focus({ preventScroll: true });
+				}
 			}),
 			// ボタンの aria-label が注記を読み上げるので、バッジ自体は読み上げ対象から外す
 			aiGenerated ? createAIGenerationBadge('', { ariaHidden: true }) : null,
@@ -5137,7 +5147,6 @@ function getUiCopyByLanguage(lang) {
 			openRelations: 'Open relations map',
 			noImage: 'No image',
 			gallery: 'Gallery',
-			noGalleryImages: 'No image data',
 			moreImages: 'Show {n} more images',
 			basicInfo: 'Basic Info',
 			profile: 'Profile',
@@ -5176,7 +5185,6 @@ function getUiCopyByLanguage(lang) {
 		openRelations: '相関図を開く',
 		noImage: '画像なし',
 		gallery: '画像ギャラリー',
-		noGalleryImages: '画像データがありません',
 		moreImages: 'さらに {n} 枚の画像を表示',
 		basicInfo: '基本情報',
 		profile: 'プロフィール/テキスト',
@@ -5215,6 +5223,7 @@ function applyStaticTextLanguage() {
 	setText('#label-debug', copy.debug);
 	setText('#label-meta-work', copy.metaWork);
 	setText('#label-meta-db', copy.metaDb);
+	setText('#label-meta-overview', lang === 'en' ? 'Work and database information' : '作品・DB情報');
 	setText('#label-list-title', copy.listTitle);
 	setText('#list-empty', copy.listEmpty);
 	setText('#btn-back', copy.back);
@@ -5268,6 +5277,17 @@ function resolveDbCoverImageUrl(workId, dbEntry) {
 }
 
 async function renderSelectionMeta(workKey, dbKey) {
+	const tabs = $('#db-tabs');
+	for (const tab of tabs?.children || []) {
+		tab.setAttribute('aria-pressed', String(tab.dataset.db === dbKey));
+	}
+	const selectedTab = tabs?.querySelector('[aria-pressed="true"]');
+	if (selectedTab) {
+		// 横に収まりきらない端末でも、直リンク先の DB を見失わないようにする。
+		const left = selectedTab.offsetLeft - 7;
+		const right = selectedTab.offsetLeft + selectedTab.offsetWidth + 7;
+		tabs.scrollLeft = Math.min(left, Math.max(tabs.scrollLeft, right - tabs.clientWidth));
+	}
 	const root = $('#meta-overview');
 	if (!root) return;
 
@@ -5683,32 +5703,6 @@ function resolveImageStatically(workId, rec, dbName, layer = '') {
 }
 
 /**
- * Load more images in gallery (performance optimization)
- * @param {string} workId - Work identifier
- * @param {Object} rec - Character record
- * @param {Array} imageFields - Image field definitions
- * @param {string} dbName - Database name
- * @param {Object} fieldLabelMap - Field label mapping
- * @param {Object} workMeta - Work metadata
- * @param {Object} globalDefType - Global type definitions
- */
-async function loadMoreImages(workId, rec, imageFields, dbName, fieldLabelMap, workMeta, globalDefType, layer = '') {
-	const galleryImages = await buildImageGallery(workId, rec, imageFields, dbName, layer);
-	const imageGrid = document.querySelector('.image-grid');
-	const moreButton = document.querySelector('.image-more');
-
-	if (imageGrid && moreButton) {
-		// Remove the "more" button
-		moreButton.remove();
-
-		// Add remaining images
-		galleryImages.slice(6).forEach(imgData => {
-			imageGrid.appendChild(createGalleryImageItem(imgData));
-		});
-	}
-}
-
-/**
  * Convert value to string safely
  * @param {*} v - Any value
  * @returns {string} String representation
@@ -5870,6 +5864,11 @@ async function renderList(records, workId, onOpen, imageFields = null) {
 	}
 
 	const filteredRecords = records.filter(r => matchFilter(r, filter));
+	const progress = shouldShowProgress ? $('#loading-indicator progress') : null;
+	if (progress && filteredRecords.length) {
+		progress.max = filteredRecords.length;
+		progress.value = 0;
+	}
 
 	// 一覧の並び順: typedef で `$display.listOrder` を宣言したフィールドの辞書（$EnumDef_<field>）宣言を見る
 	// - `isListTop` は 3 値: true = 同一グループとして最上位（折りたたまない） / null(未指定) = 中間 / false = 末尾
@@ -6041,7 +6040,7 @@ async function renderList(records, workId, onOpen, imageFields = null) {
 							onclick: (ev) => {
 								ev.preventDefault();
 								ev.stopPropagation();
-								onOpen(r);
+								onOpen(r, ev);
 							}
 						}, [item.text])
 						: el('span', { class: 'chip accent' }, item.text)
@@ -6055,8 +6054,12 @@ async function renderList(records, workId, onOpen, imageFields = null) {
 			tabindex: 0,
 			// スタガー遅延は CSS 側（.fade-in の --i）で算出・上限制御する。再描画時は .fade-in が外れるので --i は無害
 			style: `--i: ${i}`,
-			onkeydown: (ev) => { if (ev.key === 'Enter') onOpen(r); },
-			onclick: () => onOpen(r)
+			onkeydown: (ev) => {
+				if (ev.target !== ev.currentTarget || !['Enter', ' '].includes(ev.key)) return;
+				ev.preventDefault();
+				onOpen(r, ev);
+			},
+			onclick: (ev) => onOpen(r, ev)
 		}, [
 			badgeText ? el('span', { class: 'grid-item__badge' }, [badgeText]) : null,
 			img ? el('img', {
@@ -6081,12 +6084,14 @@ async function renderList(records, workId, onOpen, imageFields = null) {
 		// setTimeout(0) はバックグラウンドタブで 1 秒単位に間引かれ、105 件 × 5 件ごとの yield で
 		// 描画が 15〜20 秒かかっていた（本番実測）。MessageChannel は間引きの対象外
 		if (shouldShowProgress && i % 20 === 19) {
+			if (progress) progress.value = i + 1;
 			await yieldToMain();
 		}
 	}
 	listPaintedOnce = true;
 
 	if (shouldShowProgress) {
+		if (progress) progress.value = filteredRecords.length;
 		hideLoadingIndicator();
 	}
 
@@ -6214,10 +6219,10 @@ async function loadDetailRenderContext(workId, dbName, cached = {}) {
  * @param {string} dbName - DB 名
  * @param {Array} imageFields - `extractImageFields()` の結果
  * @param {Object} ctx - `loadDetailRenderContext()` の戻り値
- * @returns {Promise<{left: HTMLElement, posterEl: HTMLElement|null, posterBadgeEl: HTMLElement|null, posterWipBadgeEl: HTMLElement|null, galleryEl: HTMLElement|null}>}
+ * @returns {Promise<HTMLElement>} ポスターとギャラリーを含む画像欄
  */
 async function buildDetailImageSection(workId, rec, dbName, imageFields, ctx) {
-	const { currentLayerName, fieldLabelMap, metaForLookup, globalDefType, workMeta } = ctx;
+	const { currentLayerName, fieldLabelMap, metaForLookup, globalDefType } = ctx;
 
 	// Enhanced poster image with dynamic resolution
 	const poster = await imageFromRecord(workId, rec, dbName, imageFields, currentLayerName);
@@ -6235,51 +6240,43 @@ async function buildDetailImageSection(workId, rec, dbName, imageFields, ctx) {
 	// その項目が AI 生成物・進捗画像なら、ポスターの代替テキストに注記を付け、「AI生成」「進捗」バッジも重ねる。
 	const posterSource = poster ? galleryImages.find((imgData) => imgData.url === poster) : null;
 	const posterAlt = `${getRecordPrimaryTitle(rec) || 'Character'} poster`;
+	const placeholder = () => el('div', { class: 'poster placeholder' }, [ui().noImage]);
 
-	// Create left section with poster and gallery - optimized loading
-	const imageSection = [
+	const posterFrame = el('div', { class: 'detail-hero__portrait' }, [
 		poster ? el('img', {
 			class: 'poster',
 			src: poster,
 			alt: appendAssetNotes(posterAlt, { aiGenerated: posterSource?.aiGenerated === true, wip: posterSource?.wip === true }),
-			loading: 'lazy'
-		}) : el('div', { class: 'poster placeholder' }, [ui().noImage]),
-		galleryImages.length > 0 ? el('div', { class: 'image-gallery' }, [
-			el('h4', {}, [getFieldLabel('Gallery', fieldLabelMap, metaForLookup, globalDefType, ui().gallery)]),
-			el('div', { class: 'image-grid' }, galleryImages.slice(0, 6).map(imgData => // Limit initial images for performance
-				createGalleryImageItem(imgData)
-			).concat(
-				galleryImages.length > 6 ? [
-					el('div', { class: 'image-more', style: 'text-align: center; padding: 10px;' }, [
-						el('button', {
-							type: 'button',
-							onclick: () => {
-								loadMoreImages(workId, rec, imageFields, dbName, fieldLabelMap, workMeta, globalDefType, currentLayerName)
-									.catch((e) => console.warn('⚠️ Failed to load more images:', e));
-							}
-						}, [ui().moreImages.replace('{n}', String(galleryImages.length - 6))])
-					])
-				] : []
-			))
-		]) : el('div', { class: 'image-gallery' }, [
-			el('h4', {}, [getFieldLabel('Gallery', fieldLabelMap, metaForLookup, globalDefType, ui().gallery)]),
-			el('div', { class: 'no-images', style: 'padding: 20px; text-align: center; color: var(--muted);' }, [
-				ui().noGalleryImages
-			])
+			loading: 'lazy',
+			onerror: (event) => event.currentTarget.parentElement.replaceChildren(placeholder())
+		}) : placeholder(),
+		posterSource?.aiGenerated ? createAIGenerationBadge('ai-generation-badge--poster') : null,
+		posterSource?.wip ? createWIPBadge('wip-badge--poster') : null
+	]);
+	if (!galleryImages.length) return el('div', { class: 'detail-hero__media' }, [posterFrame]);
+
+	const galleryTitle = getFieldLabel('Gallery', fieldLabelMap, metaForLookup, globalDefType, ui().gallery);
+	const remainingImages = galleryImages.slice(6);
+	const more = remainingImages.length ? el('div', { class: 'image-more' }, [
+		el('button', {
+			type: 'button',
+			onclick: (event) => {
+				// 追加画像は操作したギャラリーに展開し、消えるボタンからフォーカスを移す。
+				const items = remainingImages.map(createGalleryImageItem);
+				event.currentTarget.parentElement.replaceWith(...items);
+				items[0].querySelector('button, .image-unavailable').focus();
+			}
+		}, [ui().moreImages.replace('{n}', String(remainingImages.length))])
+	]) : null;
+	return el('div', {
+		class: 'detail-hero__media', tabindex: 0, role: 'region', 'aria-label': galleryTitle
+	}, [
+		posterFrame,
+		el('div', { class: 'image-gallery' }, [
+			el('h3', {}, [galleryTitle]),
+			el('div', { class: 'image-grid' }, [...galleryImages.slice(0, 6).map(createGalleryImageItem), more])
 		])
-	].filter(Boolean);
-
-	const posterBadgeEl = posterSource?.aiGenerated ? createAIGenerationBadge('ai-generation-badge--poster') : null;
-	const posterWipBadgeEl = posterSource?.wip ? createWIPBadge('wip-badge--poster') : null;
-
-	return {
-		left: el('div', {}, imageSection),
-		// ヒーロー帯用にポスター/ギャラリーを個別参照（imageSection[0]=poster, [1]=gallery）
-		posterEl: imageSection[0] || null,
-		posterBadgeEl,
-		posterWipBadgeEl,
-		galleryEl: imageSection[1] || null
-	};
+	]);
 }
 
 export async function renderDetail(workId, rec) {
@@ -6363,7 +6360,7 @@ export async function renderDetail(workId, rec) {
 			? cachedImageFields
 			: extractImageFields(workTypeDef, globalTypeDef);
 
-		const { left, posterEl, posterBadgeEl, posterWipBadgeEl, galleryEl } = await buildDetailImageSection(workId, rec, dbName, imageFields, renderCtx);
+		const media = await buildDetailImageSection(workId, rec, dbName, imageFields, renderCtx);
 
 		// トップレベルの `$display` / `$alt` を map 化（work 優先）
 		const topLevelDisplayMap = buildTopLevelDisplayMap(workTypeDef, globalTypeDef);
@@ -6899,10 +6896,10 @@ export async function renderDetail(workId, rec) {
 		const quickStatItems = basicFields.filter((it) => quickStatKeySet.has(it.sourceKey));
 		const basicFieldsForTable = basicFields.filter((it) => !quickStatKeySet.has(it.sourceKey));
 
-		const basic = kvTable(rec, basicFieldsForTable.map((it) => [
+		const basicRows = basicFieldsForTable.map((it) => [
 			getFieldLabel(it.labelKey, fieldLabelMap, metaForLookup, globalDefType, it.labelKey),
 			it.value
-		]));
+		]);
 
 		const pickSchemaType = (...candidates) => {
 			for (const c of candidates) {
@@ -8063,11 +8060,11 @@ export async function renderDetail(workId, rec) {
 		}
 
 		// basic セクションは「基本情報テーブル + スキーマで basic 指定された追加項目」をまとめて表示
-		const basicSection = el('div', { class: 'section' }, [
+		const basicSection = basicRows.length || basicExtraRows.length ? el('div', { class: 'section' }, [
 			el('h3', {}, [getFieldLabel('BasicInfo', fieldLabelMap, workMeta, globalDefType, ui().basicInfo)]),
-			basic,
+			basicRows.length ? kvTable(rec, basicRows) : null,
 			basicExtraRows.length ? kvTable({}, basicExtraRows) : null,
-		].filter(Boolean));
+		]) : null;
 
 		// スペック/能力: $display.section:'spec' の top-level フィールドのみ（ability/specStats は専用レンダラーがサブフィールドで表示）
 		const specSection = specRows.length
@@ -8175,9 +8172,8 @@ export async function renderDetail(workId, rec) {
 		// ヒーロー帯の情報側（名前見出し＋クイックステータス）
 		const heroMain = el('div', { class: 'detail-hero__main' }, [titleRow, quickStats].filter(Boolean));
 
-		// 本文側（ギャラリー＋各セクション）を全幅で並べる
+		// 名前と資料を画像欄から分け、画像の多いレコードでも右欄から概要を読めるようにする。
 		const body = el('div', { class: 'detail-body' }, [
-			galleryEl,
 			basicSection,
 			secondaryInfoSection,
 			specSection,
@@ -8197,10 +8193,9 @@ export async function renderDetail(workId, rec) {
 				})
 		].filter(Boolean));
 
-		// ヒーローバナー（縦長ポートレート＋情報）を組み、その下に本文を全幅で配置
-		const heroPortrait = el('div', { class: 'detail-hero__portrait' }, [posterEl, posterBadgeEl, posterWipBadgeEl].filter(Boolean));
-		const hero = el('div', { class: 'detail-hero detail-hero__frame' }, [heroPortrait, heroMain]);
-		mount.appendChild(el('div', { class: 'detail' }, [hero, body]));
+		const content = el('div', { class: 'detail-hero__content', tabindex: 0, role: 'region', 'aria-label': ui().detail }, [heroMain, body]);
+		const hero = el('div', { class: 'detail-hero detail-hero__frame' }, [media, content]);
+		mount.appendChild(el('div', { class: 'detail' }, [hero]));
 
 		// デバッグ: 画面内に「生コード（例: FemaleNeutral）」が残っている箇所を自動検出
 		// - 辞書解決自体は成功しているのに表示が変わらない場合、どのDOMノードが raw を出しているかを特定する
@@ -8663,6 +8658,11 @@ function wireControls() {
 		setQS({ db, num: '', idx: '', idxKey: '' });
 		await renderSelectionMeta($('#select-work').value, db);
 		await reload();
+		const list = $('#list-view');
+		const tabs = $('#db-tabs');
+		if (tabs && list.getBoundingClientRect().top < tabs.offsetHeight) {
+			list.scrollIntoView({ block: 'start', behavior: 'instant' });
+		}
 	};
 
 	window.__eventHandlers.searchInput = async () => {
@@ -8690,6 +8690,7 @@ function wireControls() {
 		$('#detail-view').hidden = true;
 		$('#list-view').hidden = false;
 		setQS({ num: '', idx: '', idxKey: '' });
+		window.__CHAR_STATE__?.detailTrigger?.focus();
 	};
 
 	window.__eventHandlers.copyShortClick = async () => {
@@ -8717,9 +8718,15 @@ function wireControls() {
 	};
 
 	window.__eventHandlers.lightboxKeydown = (event) => {
-		if (event.key === 'Escape' && imageLightbox && !imageLightbox.hidden) {
+		if (!imageLightbox || imageLightbox.hidden) return;
+		if (event.key === 'Escape') {
 			event.preventDefault();
 			closeImageLightbox();
+		}
+		// 現在の画像ダイアログ内で操作できるのは閉じるボタンだけ。
+		if (event.key === 'Tab') {
+			event.preventDefault();
+			imageLightboxClose?.focus();
 		}
 	};
 
@@ -8836,18 +8843,40 @@ async function populateDBs(workKey, initialDB) {
 		sel.appendChild(opt);
 	}
 	if (!sel.value && dbs[0]) sel.value = dbs[0].key;
+	const tabs = $('#db-tabs');
+	if (tabs) {
+		// タブのラベルと選択値は既存セレクトと共有し、切り替えも既存の change 経路へ流す。
+		tabs.replaceChildren(...Array.from(sel.options, (option) => el('button', {
+			type: 'button',
+			'data-db': option.value,
+			onclick: () => {
+				if (sel.value === option.value) return;
+				sel.value = option.value;
+				sel.dispatchEvent(new Event('change'));
+			}
+		}, option.textContent)));
+		tabs.hidden = !sel.options.length;
+		$('#db-select-label').hidden = !tabs.hidden;
+	}
 	await renderSelectionMeta(workKey, sel.value);
 	return sel.value;
 }
 
-async function openDetail(rec) {
+async function openDetail(rec, event) {
 	const state = window.__CHAR_STATE__;
 	if (!isPublicCharacterRecord(rec)) return;
 	state.currentDetailRecord = rec;
+	state.detailTrigger = event?.currentTarget;
+	const animate = !event || event.detail > 0;
 	closeImageLightbox({ restoreFocus: false });
 	$('#list-view').hidden = true;
-	$('#detail-view').hidden = false;
+	const view = $('#detail-view');
+	view.classList.toggle('detail-motion', animate);
+	view.hidden = false;
+	if (event) $('#btn-back').focus({ preventScroll: true });
+	window.scrollTo({ top: 0, behavior: 'instant' });
 	renderDetail(state.workId, rec);
+	if (animate) scrambleText($('#detail-title'));
 
 	// 作品ごとのインデックス定義に従って、直リンク用パラメータを更新
 	// work / db を state から明示的に渡し、URL を常に完全な圧縮ロケータ（Work/Db/Index）へ癒やす。
@@ -8866,7 +8895,7 @@ async function openDetail(rec) {
 	} catch {
 		if (rec.Num != null) setQS({ ...locatorBase, idx: String(rec.Num), idxKey: 'Num' });
 	}
-	updateShortLinkButton(rec);
+	updateShortLinkButton(rec, animate);
 }
 
 /* ========================================================================
@@ -8958,30 +8987,39 @@ async function resolveShortLocator(raw) {
  * @param {string} workKey - 作品識別子
  * @param {string} dbName - DB 名
  * @param {Object} rec - レコード
- * @returns {Promise<string>} 組み立てられなければ空文字
+ * @returns {Promise<{href: string, badge: string}|null>} バッジと短縮URL
  */
 async function buildShortHref(workKey, dbName, rec) {
 	const badge = recordBadge(rec, await loadBadgeContext(workKey, dbName));
-	if (!badge) return '';
+	if (!badge) return null;
 	const firstDb = (await listWorkDBs(workKey))[0]?.key || '';
-	return `${location.origin}${location.pathname}${buildShortQueryString(badge, dbName === firstDb ? '' : dbName)}`;
+	const href = `${location.origin}${location.pathname}${buildShortQueryString(badge, dbName === firstDb ? '' : dbName)}`;
+	return { href, badge };
 }
 
 /**
  * 詳細ヘッダの「短縮リンクをコピー」ボタンを、表示中レコードの短縮リンクで更新する
  * @param {Object} rec - 表示中レコード
+ * @param {boolean} animate - ポインター操作または直リンク時にバッジを演出する
  */
-function updateShortLinkButton(rec) {
+function updateShortLinkButton(rec, animate) {
 	const btn = $('#btn-copy-short');
 	if (!btn) return;
 	btn.hidden = true;
+	const indexBadge = $('#detail-index-badge');
+	if (indexBadge) indexBadge.hidden = true;
 	const state = window.__CHAR_STATE__;
-	buildShortHref(state.workId, state.db, rec).then((href) => {
+	buildShortHref(state.workId, state.db, rec).then((short) => {
 		// 解決中に別レコードへ移っていたら捨てる
-		if (!href || state.currentDetailRecord !== rec) return;
-		btn.dataset.href = href;
-		btn.title = href;
+		if (!short || window.__CHAR_STATE__ !== state || state.currentDetailRecord !== rec || $('#detail-view').hidden) return;
+		btn.dataset.href = short.href;
+		btn.title = short.href;
 		btn.hidden = false;
+		if (indexBadge) {
+			indexBadge.textContent = short.badge;
+			indexBadge.hidden = false;
+			if (animate) scrambleText(indexBadge);
+		}
 	}).catch(() => {});
 }
 
@@ -9024,6 +9062,8 @@ async function main() {
 		if (!qsLang && normalizedLang !== 'mix') setQS({ lang: normalizedLang });
 		applyLanguageState(normalizedLang);
 		applyStaticTextLanguage();
+		const overview = $('#meta-overview');
+		if (overview && window.matchMedia?.('(max-width: 630px)').matches) overview.open = false;
 
 		// ローディングインジケーターを表示
 		showLoadingIndicator('アプリケーションを初期化しています...');
@@ -9102,6 +9142,7 @@ async function main() {
 
 		const totalTime = performance.now() - startTime;
 		console.log(`🎉 Application initialization complete in ${totalTime.toFixed(2)}ms`);
+		scrambleText($('#page-title'));
 
 	} catch (error) {
 		const totalTime = performance.now() - startTime;
@@ -9137,12 +9178,14 @@ function showLoadingIndicator(message = '読み込み中...') {
 		}, [
 			el('div', { class: 'loading-content' }, [
 				el('div', { class: 'loading-spinner' }),
-				el('div', { class: 'loading-message' }, [message])
+				el('div', { class: 'loading-message', role: 'status' }, [message]),
+				el('progress', { class: 'loading-progress', 'aria-label': '読み込み進捗 / Loading progress' })
 			])
 		]);
 		document.body.appendChild(indicator);
 	} else {
 		indicator.querySelector('.loading-message').textContent = message;
+		indicator.querySelector('progress')?.removeAttribute('value');
 	}
 
 	// Show the indicator using CSS class

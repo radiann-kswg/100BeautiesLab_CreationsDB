@@ -2335,7 +2335,7 @@ body[data-lang=en] .lang-toggle .lang-toggle__opt[data-opt=en] {
 .detail-hero {
   position: relative;
   display: grid;
-  grid-template-columns: clamp(240px, 30%, 320px) 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(20px, 2.5vw, 28px);
   align-items: center;
   padding: clamp(18px, 2.4vw, 26px);
@@ -2346,12 +2346,18 @@ body[data-lang=en] .lang-toggle .lang-toggle__opt[data-opt=en] {
   background: linear-gradient(90deg, transparent, rgba(95, 214, 255, 0.7) 40%, transparent) top/100% 2px no-repeat, linear-gradient(180deg, rgba(95, 214, 255, 0.05), rgba(15, 24, 48, 0) 55%), var(--card);
   box-shadow: var(--shadow-md);
 }
+@media (min-width: 46em) {
+  .detail-hero {
+    grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+    gap: clamp(0.8rem, 2vw, 1.6rem);
+  }
+}
 
 .detail-hero__portrait {
   position: relative;
   align-self: center;
   width: 100%;
-  aspect-ratio: 3/4;
+  aspect-ratio: 7/5;
   max-height: 380px;
   border-radius: 12px;
   overflow: hidden;
@@ -2375,6 +2381,10 @@ body[data-lang=en] .lang-toggle .lang-toggle__opt[data-opt=en] {
 .detail-hero__portrait .poster.placeholder {
   width: 100%;
   height: 100%;
+  aspect-ratio: auto;
+  min-height: 4.5rem;
+}
+.detail-hero__portrait:has(.poster.placeholder) {
   aspect-ratio: auto;
 }
 
@@ -2443,15 +2453,6 @@ body[data-lang=en] .lang-toggle .lang-toggle__opt[data-opt=en] {
   color: var(--muted);
 }
 
-@media (max-width: 720px) {
-  .detail-hero {
-    grid-template-columns: 1fr;
-  }
-  .detail-hero__portrait {
-    max-width: 280px;
-    margin: 0 auto;
-  }
-}
 @supports (display: grid) {
   .detail .image-grid {
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -2519,6 +2520,51 @@ th {
     gap: 14px;
   }
 }
+.detail-hero__media {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.detail-hero__media .image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
+  gap: 0.55rem;
+  padding: 0.25rem;
+}
+.detail-hero__media .image-item img {
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.detail-hero__media .image-more {
+  grid-column: 1/-1;
+}
+.detail-hero__media .image-more button {
+  min-height: 44px;
+}
+@media (width < 46em) {
+  .detail-hero__media .image-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(44%, 12rem);
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .detail-hero__media .image-more {
+    grid-column: auto;
+  }
+}
+
+.image-unavailable {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4/3;
+  background: var(--card);
+  color: var(--muted);
+}
+
+.image-lightbox[hidden] {
+  visibility: hidden;
+}
+
 .kv-table, th, td {
   font-size: 15px;
 }

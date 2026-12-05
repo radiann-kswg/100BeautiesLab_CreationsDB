@@ -1,0 +1,450 @@
+// 端末全体の配色と書体。既存パネルと相関図キャンバスも同じ色を参照する。
+html.lab-theme
+	--lab-bg: #080f19
+	--lab-surface: #101d2b
+	--lab-line: #21364a
+	--lab-fg: #eaf6ff
+	--lab-muted: #9cb3c7
+	--lab-accent: #62e6ee
+	--bg: var(--lab-bg)
+	--bg-deep: #060b12
+	--card: var(--lab-surface)
+	--panel: var(--lab-surface)
+	--border: var(--lab-line)
+	--border-strong: #3c596d
+	--fg: var(--lab-fg)
+	--muted: var(--lab-muted)
+	--accent: var(--lab-accent)
+	--accent-bright: #a6f8fc
+	--accent-2: #a9bbff
+	--glow: #62e6ee35
+	--border-radius-sm: 3px
+	--border-radius-md: 5px
+	--border-radius-lg: 7px
+	--border-radius-xl: 9px
+	color-scheme: dark
+	scroll-behavior: auto
+
+body.lab-page
+	background: radial-gradient(ellipse at 85% 0%, #132b3a, transparent 40rem), var(--lab-bg)
+	color: var(--lab-fg)
+	font-family: var(--lab-font, system-ui, sans-serif)
+	font-weight: 700
+	overflow-x: clip // sticky の DB タブに対して body をスクロールコンテナにしない
+
+	&::before
+		background-image: linear-gradient(90deg, #5f99bb26 1px, transparent 1px), linear-gradient(#5f99bb26 1px, transparent 1px)
+		background-size: 32px 32px
+		opacity: .38
+		mask-image: linear-gradient(black, transparent)
+
+	:where(button, input, select, textarea)
+		font-family: inherit
+
+	:where(a, button, input, select, summary, [tabindex]):focus-visible
+		outline: 2px solid var(--lab-accent)
+		outline-offset: 3px
+
+	:where(h1, h2, h3)
+		font-weight: 900
+		overflow-wrap: anywhere
+
+	// 長文と表の値は日英とも Medium にそろえる。操作ラベル、見出し、ID は表示用書体を使う。
+	p, .meta-overview__sub, .detail-body, .relmap__adjacency, &.lab-api li
+		font-family: var(--lab-font-jp, system-ui, sans-serif)
+		font-weight: 500
+
+	.detail-body :is(h3, h4, summary)
+		font-family: var(--lab-font, system-ui, sans-serif)
+
+	// 英字の表示書体は小さいサイズでも字形の間に余白を取る。
+	:is(h1, h2)[lang="en"], a[lang="en"]:not(.lab-brand), .name-en
+		letter-spacing: .025em
+
+	.card
+		background: var(--lab-surface)
+		border: 1px solid var(--lab-line)
+		border-radius: var(--border-radius-lg)
+		box-shadow: none
+
+	.site-header
+		background: var(--lab-bg)
+		backdrop-filter: none
+		box-shadow: inset 0 2px 0 #62e6ee50
+
+	.site-header h1
+		background: none
+		color: var(--lab-fg)
+		-webkit-text-fill-color: currentColor
+
+.lab-brand
+	display: inline-flex
+	align-items: center
+	gap: .65rem
+	color: var(--lab-muted)
+	font-size: .85rem
+	letter-spacing: .08em
+	text-decoration: none
+
+	&::before
+		content: ""
+		flex: 0 0 13px
+		height: 13px
+		border: 1px solid var(--lab-accent)
+		background: linear-gradient(var(--lab-accent), var(--lab-accent)) center / 5px 5px no-repeat
+
+// トップでは作品閲覧への入口と API の導線を左右に配置する。
+.lab-home__layout
+	display: grid
+	gap: clamp(1rem, 3vw, 2.5rem)
+	min-height: 100svh
+	align-content: center
+
+.lab-home__hero
+	position: relative
+	padding: clamp(1.25rem, 5vw, 4.75rem) 0
+	border-block: 1px solid var(--lab-line)
+	background: repeating-radial-gradient(circle at 92% 50%, transparent 0 23px, #62e6ee17 23px 24px, transparent 24px 48px) right / 57% 100% no-repeat
+	box-shadow: inset 3px 0 var(--lab-accent)
+	padding-inline: clamp(1rem, 4vw, 3.25rem)
+
+	h1
+		margin: .6rem 0 1rem
+		font-size: clamp(2.2rem, 7vw, 6.5rem)
+		line-height: 1
+
+	h1 span
+		display: block
+		color: var(--lab-accent)
+		--scramble-color: var(--lab-accent)
+
+	.lead
+		font-size: 1rem
+
+.lab-home__access
+	display: grid
+	gap: .55rem
+
+	a
+		display: flex
+		align-items: center
+		justify-content: space-between
+		gap: .7rem
+		padding: min(3vw, 1rem) 1rem
+		min-height: 48px
+		border: 1px solid var(--lab-line)
+		background: var(--lab-surface)
+		color: var(--lab-fg)
+		transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out)
+
+		&:hover
+			background: #193347
+
+		&:active
+			transform: scale(.98)
+
+	.lab-home__primary
+		background: var(--lab-accent)
+		color: var(--lab-bg)
+
+		&:hover
+			background: var(--accent-bright)
+
+.lab-home__api
+	ul
+		list-style: none
+		padding: 0
+		margin: 0
+
+	li + li
+		border-top: 1px solid var(--lab-line)
+
+	a
+		display: block
+		padding: .6rem .1rem
+
+	code
+		font-family: var(--lab-font-jp, monospace)
+		font-weight: 500
+
+.lab-home__footer
+	display: flex
+	flex-wrap: wrap
+	column-gap: 1.25rem
+	row-gap: .5rem
+	font-size: .85rem
+
+@media (min-width: 760px)
+	.lab-home__layout
+		grid-template-columns: 3fr 2fr
+
+	.lab-home__hero, .lab-home__footer
+		grid-column: 1 / -1
+
+// DB の切り替えだけを常駐させ、スクロール中の表示領域を確保する。
+.lab-characters .site-header
+	position: relative
+	padding: .8rem max(1rem, calc((100% - 1152px) / 2))
+
+	h1
+		margin: .25rem 0 0
+		font-size: clamp(1.3rem, 3vw, 2rem)
+
+.lab-characters #app
+	padding-block: clamp(.75rem, 2.1vw, 1.5rem)
+
+@media (min-width: 760px)
+	.lab-characters .controls
+		display: grid
+		grid-template-columns: minmax(0, 1fr) auto
+		column-gap: .5rem
+
+		> .control-row:first-child, > details[open]
+			grid-column: 1 / -1
+
+		> details:not([open])
+			align-self: center
+
+.db-tabs:not([hidden])
+	display: flex
+	align-items: stretch
+	gap: .45rem
+	position: sticky
+	top: 0
+	z-index: 5
+	overflow-x: auto
+	scrollbar-width: thin
+	margin: 0 0 var(--spacing-md)
+	padding: .45rem
+	background: var(--lab-bg)
+	border-block: 1px solid var(--lab-line)
+
+	button
+		flex: 0 0 auto
+		min-height: 44px
+		padding: .45rem .8rem
+		border: 1px solid transparent
+		border-radius: 3px
+		background: var(--lab-surface)
+		color: var(--lab-muted)
+		font-weight: 700
+		cursor: pointer
+
+		&:hover
+			border-color: var(--lab-accent)
+			color: var(--lab-fg)
+
+		&[aria-pressed="true"]
+			border-color: #62e6ee50
+			box-shadow: inset 0 -2px var(--lab-accent)
+			background: #15343f
+			color: var(--lab-accent)
+
+#db-select-label[hidden]
+	display: none
+
+.lab-characters #list-view
+	background: transparent
+	border: 0
+	padding: .5rem 0
+	scroll-margin-top: 4.25rem
+
+.lab-characters #list
+	.grid-item
+		padding: .65rem
+		scroll-margin-top: 4.5rem
+		border-radius: var(--border-radius-lg)
+		box-shadow: inset 0 1px #ffffff10
+
+	.thumb
+		min-height: 0
+		aspect-ratio: 8 / 5
+		object-fit: contain
+		background: radial-gradient(ellipse at 50% 65%, #1c3448, var(--bg-deep))
+		border: 1px solid var(--lab-line)
+		border-radius: 3px
+
+	.grid-item__badge
+		top: .95rem
+		right: .95rem
+		background: #080f19ee
+
+	.fade-in
+		animation-delay: calc(min(var(--i, 0), 3) * 18ms)
+
+.lab-characters .meta-overview__panel
+	background: #0d1824
+	border-color: var(--lab-line)
+	border-left: 2px solid #62e6ee60
+
+.lab-characters .meta-overview__grid
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr))
+	margin-top: .65rem
+
+.lab-characters .meta-overview > summary
+	color: var(--lab-accent)
+	cursor: pointer
+	width: fit-content
+
+@media (min-width: 1250px)
+	.lab-characters #list.grid-list,
+	.lab-characters #list.grid-list > details.list-group > .grid-list
+		grid-template-columns: repeat(4, minmax(0, 1fr))
+
+// 画像と本文を別の欄に置き、7:5 のカード内でそれぞれ読めるようにする。
+.lab-characters #app:has(#detail-view:not([hidden]))
+	> .controls, > #db-tabs, > #meta-overview
+		display: none
+
+.lab-characters #detail-view
+	margin-inline: auto
+	max-width: 68rem
+
+	.detail-header
+		position: static
+		padding: 0 0 .75rem
+		gap: .5rem
+
+		.ghost
+			width: auto
+			white-space: normal
+			min-height: 36px
+
+		h2
+			color: var(--lab-fg)
+			font-size: 1rem
+			font-weight: 900
+
+	.detail-header__report
+		margin-left: 0
+
+	.detail-index-badge
+		background: #15343f
+		border: 1px solid #62e6ee50
+		border-radius: 3px
+		color: var(--lab-accent)
+		--scramble-color: var(--lab-accent)
+		padding: .3rem .55rem
+		letter-spacing: .12em
+
+	#detail
+		min-height: 0
+
+	.detail-hero
+		margin: 0
+		padding: clamp(.65rem, 1.6vw, 1rem)
+		align-items: start
+		background: var(--lab-bg)
+		box-shadow: none
+		border-radius: var(--border-radius-lg)
+
+	.detail-hero__portrait
+		background: radial-gradient(ellipse at 50% 65%, #1c3448, var(--bg-deep))
+		align-self: start
+
+	.detail-hero__main
+		padding-bottom: .85rem
+
+		.name
+			font-size: clamp(1.3rem, 3vw, 2.15rem)
+
+	.detail-hero__content
+		min-width: 0
+		overflow-wrap: anywhere
+
+@media (min-width: 46em) and (min-height: 38.75em)
+	.lab-characters #detail-view:not([hidden])
+		display: grid
+		grid-template-rows: auto minmax(0, 1fr)
+		width: min(100%, 68rem, calc((100svh - 9rem) * 1.4))
+		aspect-ratio: 7 / 5
+
+		.detail, .detail-hero
+			height: 100%
+			min-height: 0
+
+		.detail-hero
+			grid-template-rows: minmax(0, 1fr)
+
+		.detail-hero__media, .detail-hero__content
+			max-height: 100%
+			overflow: auto
+			overscroll-behavior-y: contain
+			scrollbar-gutter: stable
+			padding: .25rem .65rem .25rem .25rem
+
+// 擬似 API のフォームも共通の端末色にそろえる。
+.lab-api
+	header, footer
+		background: var(--lab-surface)
+		border-color: var(--lab-line)
+
+	h1
+		margin: .5rem 0
+
+	.lead
+		color: var(--lab-muted)
+
+	main
+		width: min(100%, 1200px)
+		margin-inline: auto
+		box-sizing: border-box
+
+	.endpointInput
+		flex-wrap: wrap
+
+		input
+			min-width: min(100%, 260px)
+			box-sizing: border-box
+
+// インジケーターの表示条件は既存 JS に任せ、回転だけを軽くする。
+.lab-page .loading-overlay
+	backdrop-filter: none
+	background: #080f19e8
+
+	.loading-content
+		border-top: 2px solid var(--lab-accent)
+
+	.loading-spinner
+		width: 28px
+		height: 28px
+		border-width: 2px
+		animation-duration: 650ms
+
+	.loading-progress
+		display: block
+		width: min(100%, 16rem)
+		height: .45rem
+		margin: .85rem auto 0
+		accent-color: var(--lab-accent)
+
+		&:not([value])
+			display: none
+
+@media (prefers-reduced-motion: no-preference)
+	.lab-page [data-scrambling]
+		position: relative
+		color: transparent
+		-webkit-text-fill-color: transparent
+
+		&::after
+			content: attr(data-scrambling) / ""
+			position: absolute
+			inset: 0
+			overflow: hidden
+			color: var(--scramble-color, var(--lab-fg))
+			-webkit-text-fill-color: currentColor
+			pointer-events: none
+
+	.detail-motion .detail-hero
+		animation: lab-enter 220ms var(--ease-out) both
+
+@keyframes lab-enter
+	from
+		opacity: .45
+		transform: translateY(7px)
+
+@media (prefers-reduced-motion: reduce)
+	.lab-characters #list .fade-in,
+	.lab-page .loading-spinner
+		animation: none

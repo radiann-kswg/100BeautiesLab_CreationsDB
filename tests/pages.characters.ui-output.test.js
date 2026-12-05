@@ -1722,6 +1722,22 @@ describe('pages/characters.js UI output', () => {
 		});
 	}
 
+	it('keeps the poster and additional gallery images in the media pane', async () => {
+		setNumberTalesPrimaryDetailState();
+		const record = numberTalesPrimaryRecords.find((item) => Number(item.Num) === 24);
+		await charactersModule.renderDetail('#Works_NumberTales', record);
+
+		const media = document.querySelector('.detail-hero__media');
+		const grid = media.querySelector('.image-grid');
+		expect(media.querySelector('img.poster')).toBeTruthy();
+		expect(document.querySelector('.detail-hero__content .image-gallery')).toBeNull();
+		expect(grid.querySelectorAll('.image-item')).toHaveLength(6);
+		grid.querySelector('.image-more button').click();
+		expect(grid.querySelectorAll('.image-item').length).toBeGreaterThan(6);
+		expect(grid.querySelector('.image-more')).toBeNull();
+		expect(document.activeElement).toBe(grid.querySelectorAll('.image-zoom-trigger')[6]);
+	});
+
 	it('marks only the gallery images listed in Images_AIGeneration as AI-generated', async () => {
 		setNumberTalesPrimaryDetailState();
 		await charactersModule.renderDetail('#Works_NumberTales', {

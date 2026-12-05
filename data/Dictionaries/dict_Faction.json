@@ -2,6 +2,7 @@
   {
     "Faction": "百花繚乱研究所",
     "Faction_EN": "HundredBeauties Laboratory",
+    "Faction_Code": "100BLb",
     "FactionsBaseArea": {
       "Area": "九蓮国"
     },
@@ -13,6 +14,7 @@
   {
     "Faction": "百花繚乱研究国際大使所",
     "Faction_EN": "HundredBeauties International Embassy Laboratory",
+    "Faction_Code": "HB.IEL",
     "FactionsBaseArea": {
       "Area": "九蓮国",
       "BaseAreaAbout_JP": "世界第7恐慌大戦による同国の「夜月機関」の兵役命令と「百戦錬磨開発所」の独立などにより「百花繚乱研究所」から名義変更",
@@ -26,6 +28,7 @@
   {
     "Faction": "百戦錬磨開発所",
     "Faction_EN": "HundredBattlers Development",
+    "Faction_Code": "HB.Dev",
     "FactionsBaseArea": {
       "Area": "九蓮国",
       "BaseAreaAbout_JP": "世界第7恐慌大戦による黒薔薇国の「シンフォニー.XVI」の兵役命令により「百花繚乱研究所」から分離",
@@ -39,6 +42,7 @@
   {
     "Faction": "夜月機関",
     "Faction_EN": "Yadzuki Organization",
+    "Faction_Code": "Yz.Org",
     "FactionsBaseArea": { "Area": "九蓮国" },
     "RegionstyleWithin": { "Regioministration": "Y" },
     "isForSecondary": false,
@@ -48,6 +52,7 @@
   {
     "Faction": "九蓮国皇族",
     "Faction_EN": "Royal of LotusNinea(n)",
+    "Faction_Code": "LN.Ryl",
     "FactionsBaseArea": { "Area": "九蓮国" },
     "RegionstyleWithin": { "Regioministration": "Z" },
     "isForSecondary": false,
@@ -58,6 +63,7 @@
     "Faction": "N3US大学",
     "Faction_JP": "N3US大学",
     "Faction_EN": "N3US University",
+    "Faction_Code": "N3US.U",
     "FactionsBaseArea": { "Area": "九蓮国" },
     "RegionstyleWithin": null,
     "isForSecondary": false,
@@ -67,6 +73,7 @@
   {
     "Faction": "夜月機関付属大学",
     "Faction_EN": "Yadzuki Org. Affiliated University",
+    "Faction_Code": "YzO.AU",
     "FactionsBaseArea": { "Area": "九蓮国" },
     "RegionstyleWithin": null,
     "isForSecondary": false,
@@ -76,6 +83,7 @@
   {
     "Faction": "南第三県専門学校",
     "Faction_EN": "S3 Vocational School",
+    "Faction_Code": "S3.VtS",
     "FactionsBaseArea": { "Area": "九蓮国" },
     "RegionstyleWithin": null,
     "isForSecondary": false,
@@ -85,6 +93,7 @@
   {
     "Faction": "第三県立朱音高等学校",
     "Faction_EN": "S3 Akane High School",
+    "Faction_Code": "S3A.HS",
     "FactionsBaseArea": { "Area": "九蓮国" },
     "RegionstyleWithin": null,
     "isForSecondary": false,
@@ -94,6 +103,7 @@
   {
     "Faction": "第三県立技巧美術女子高校",
     "Faction_EN": "Prefecture.3 Technical Arts Girls' High School",
+    "Faction_Code": "P3TAHS",
     "FactionsBaseArea": { "Area": "九蓮国" },
     "RegionstyleWithin": null,
     "isForSecondary": false,
@@ -103,6 +113,7 @@
   {
     "Faction": "照梅テクノロジー",
     "Faction_EN": "Shôbai Technology",
+    "Faction_Code": "SB.Tec",
     "FactionsBaseArea": { "Area": "九蓮国" },
     "RegionstyleWithin": { "Regioministration": "W" },
     "isForSecondary": null,
@@ -112,6 +123,7 @@
   {
     "Faction": "アルベッツ",
     "Faction_EN": "ALPBETS",
+    "Faction_Code": "ALBTS.",
     "FactionsBaseArea": { "Area": "九蓮国" },
     "RegionstyleWithin": { "Regioministration": "X" },
     "isForSecondary": false,
@@ -121,6 +133,7 @@
   {
     "Faction": "アルベッツ被害者の会",
     "Faction_EN": "Victims Association against ALPBETS",
+    "Faction_Code": "ALP.VA",
     "FactionsBaseArea": { "Area": "九蓮国" },
     "RegionstyleWithin": { "Regioministration": "Y" },
     "isForSecondary": false,
@@ -130,6 +143,7 @@
   {
     "Faction": "獣爾騎兵",
     "Faction_EN": "Shau'er Riders",
+    "Faction_Code": "SaEr.R",
     "FactionsBaseArea": { "Area": "龍天国" },
     "RegionstyleWithin": { "Regioministration": "Z" },
     "isForSecondary": false,
@@ -139,6 +153,7 @@
   {
     "Faction": "界座",
     "Faction_EN": "JièZuò",
+    "Faction_Code": "JZ.Tec",
     "FactionsBaseArea": { "Area": "龍天国" },
     "RegionstyleWithin": { "Regioministration": "Z" },
     "isForSecondary": null,
@@ -148,6 +163,7 @@
   {
     "Faction": "セブンティエイト特殊探偵団",
     "Faction_EN": "Team.78(Seventy-Eight) the Special Investigators",
+    "Faction_Code": "T78.SI",
     "FactionsBaseArea": { "Area": "英皇国" },
     "RegionstyleWithin": { "Regioministration": "X" },
     "isForSecondary": false,
@@ -157,6 +173,7 @@
   {
     "Faction": "王家英皇学会",
     "Faction_EN": "IK.Royal Society",
+    "Faction_Code": "IK.RyS",
     "FactionsBaseArea": { "Area": "英皇国" },
     "RegionstyleWithin": { "Regioministration": "X" },
     "isForSecondary": false,
@@ -167,6 +184,7 @@
     "Faction": "ティーポットベリー",
     "Faction_JP": "ティーポットベリー・コンピューティング",
     "Faction_EN": "Teapot-Berry Computing",
+    "Faction_Code": "TB.Cmp",
     "FactionsBaseArea": { "Area": "英皇国" },
     "RegionstyleWithin": { "Regioministration": "X" },
     "isForSecondary": null,
@@ -177,6 +195,7 @@
     "Faction": "シンフォニー.X",
     "Faction_JP": "シンフォニー.X(ツェーン)",
     "Faction_EN": "Symphony.X(Zehn)",
+    "Faction_Code": "Sym.10",
     "FactionsBaseArea": { "Area": "黒薔薇国" },
     "RegionstyleWithin": { "Regioministration": "W" },
     "isForSecondary": false,
@@ -187,6 +206,7 @@
     "Faction": "シンフォニー.XVI",
     "Faction_JP": "シンフォニー.XVI(ゼクズィン)",
     "Faction_EN": "Symphony.XVI(Sechzehn)",
+    "Faction_Code": "Sym.16",
     "FactionsBaseArea": { "Area": "黒薔薇国" },
     "RegionstyleWithin": { "Regioministration": "Z" },
     "isForSecondary": false,
@@ -197,6 +217,7 @@
     "Faction": "シンフォニー.XI",
     "Faction_JP": "シンフォニー.XI(エルフ)",
     "Faction_EN": "Symphony.XI(Elf)",
+    "Faction_Code": "Sym.11",
     "FactionsBaseArea": { "Area": "黒薔薇国" },
     "RegionstyleWithin": { "Regioministration": "W" },
     "isForSecondary": null,
@@ -207,6 +228,7 @@
     "Faction": "シンフォニー.XII",
     "Faction_JP": "シンフォニー.XII(ツヴェルフ)",
     "Faction_EN": "Symphony.XII(Zwölf)",
+    "Faction_Code": "Sym.12",
     "FactionsBaseArea": { "Area": "黒薔薇国" },
     "RegionstyleWithin": { "Regioministration": "W" },
     "isForSecondary": null,
@@ -216,6 +238,7 @@
   {
     "Faction": "レゾンデイトルカンパニー",
     "Faction_EN": "Raison-d'être Company",
+    "Faction_Code": "RD.Com",
     "FactionsBaseArea": { "Area": "神皇国" },
     "RegionstyleWithin": { "Regioministration": "X" },
     "isForSecondary": null,
@@ -225,6 +248,7 @@
   {
     "Faction": "アーヴァントガーデン学芸学会",
     "Faction_EN": "ArvantGarden Academic Society",
+    "Faction_Code": "AG.AcS",
     "FactionsBaseArea": { "Area": "神皇国" },
     "RegionstyleWithin": { "Regioministration": "W" },
     "isForSecondary": null,
@@ -234,6 +258,7 @@
   {
     "Faction": "ガスコニール重工",
     "Faction_EN": "Gascogneal Heavy Industries",
+    "Faction_Code": "GH.Ids",
     "FactionsBaseArea": { "Area": "神皇国" },
     "RegionstyleWithin": { "Regioministration": "Z" },
     "isForSecondary": null,
@@ -243,6 +268,7 @@
   {
     "Faction": "アローナ工業",
     "Faction_EN": "Athrɶna Industries",
+    "Faction_Code": "AthIds",
     "FactionsBaseArea": { "Area": "南英州諸国" },
     "RegionstyleWithin": { "Regioministration": "W" },
     "isForSecondary": null,
@@ -252,6 +278,7 @@
   {
     "Faction": "スターダスト財団",
     "Faction_EN": "Stardusts Foundation",
+    "Faction_Code": "SDFnd",
     "FactionsBaseArea": { "Area": "雄志結国" },
     "RegionstyleWithin": { "Regioministration": "W" },
     "isForSecondary": false,
@@ -261,6 +288,7 @@
   {
     "Faction": "スターダスト・テクノロジー",
     "Faction_EN": "Stardusts Technology",
+    "Faction_Code": "SD.Tec",
     "FactionsBaseArea": { "Area": "雄志結国" },
     "RegionstyleWithin": { "Regioministration": "W" },
     "isForSecondary": false,
@@ -270,6 +298,7 @@
   {
     "Faction": "ラストラステクニカ-インストゥルメント",
     "Faction_EN": "LustrousTechnica Instrument",
+    "Faction_Code": "LT.Ins",
     "FactionsBaseArea": { "Area": "雄志結国" },
     "RegionstyleWithin": { "Regioministration": "W" },
     "isForSecondary": null,
@@ -279,6 +308,7 @@
   {
     "Faction": "カレイドスコウプ教団",
     "Faction_EN": "Kaleidoscope Cult",
+    "Faction_Code": "KlScC",
     "FactionsBaseArea": { "Area": "雄志結国" },
     "RegionstyleWithin": { "Regioministration": "Z" },
     "isForSecondary": false,
@@ -288,6 +318,7 @@
   {
     "Faction": "白の六芒星",
     "Faction_EN": "WhiteHexagram",
+    "Faction_Code": "WhHxg",
     "FactionsBaseArea": { "Area": "雄志結国" },
     "RegionstyleWithin": { "Regioministration": "X" },
     "isForSecondary": false,
@@ -297,6 +328,7 @@
   {
     "Faction": "国際ヒューマノイド技術学会",
     "Faction_EN": "International Humanoid Technology Society",
+    "Faction_Code": "IH.T.S",
     "FactionsBaseArea": {
       "Area": "雄志結国",
       "BaseAreaAbout_JP": "本拠地（国際機関のため複数のエリアに所在）",
@@ -310,6 +342,7 @@
   {
     "Faction": "ジャンクガレージ『六花陛下』",
     "Faction_EN": "JunkGarage \"Majesty Rokka\"",
+    "Faction_Code": "JG.MjR",
     "FactionsBaseArea": { "Area": "紅雪連邦" },
     "RegionstyleWithin": { "Regioministration": "Y" },
     "isForSecondary": false,
@@ -319,6 +352,7 @@
   {
     "Faction": "ロジケスキーロマンティカ産業",
     "Faction_EN": "Logicheskiy Romantika Industry",
+    "Faction_Code": "LR.Ind",
     "FactionsBaseArea": { "Area": "紅雪連邦" },
     "RegionstyleWithin": { "Regioministration": "Y" },
     "isForSecondary": null,
@@ -328,6 +362,7 @@
   {
     "Faction": "デウスマキナ",
     "Faction_EN": "DeusMakhina",
+    "Faction_Code": "DuMkh.",
     "FactionsBaseArea": {
       "Area": "紅雪連邦",
       "BaseAreaAbout_JP": "名義上の所在地",
@@ -341,6 +376,7 @@
   {
     "Faction": "新生九蓮",
     "Faction_EN": "Neo.LotusNinea(n)",
+    "Faction_Code": "Neo.LN",
     "FactionsBaseArea": {
       "Area": "四蓮島",
       "BaseAreaAbout_JP": "名義上の所在地",
@@ -354,6 +390,7 @@
   {
     "Faction": "国際情報広報機関『ミハイル』",
     "Faction_EN": "\"Mikhail\" the International Information & Public Relations Agency",
+    "Faction_Code": "M.IIPR",
     "FactionsBaseArea": {
       "Area": "第８界",
       "BaseAreaAbout_JP": "厳密には本拠点を置かない",
@@ -367,6 +404,7 @@
   {
     "Faction": "『管理主』代理人",
     "Faction_EN": "Regioministrator Agents",
+    "Faction_Code": "Regm.A",
     "FactionsBaseArea": null,
     "RegionstyleWithin": null,
     "isForSecondary": false,
@@ -376,6 +414,7 @@
   {
     "Faction": "フィジカル9",
     "Faction_EN": "PHYSICAL.9",
+    "Faction_Code": "Phys.9",
     "FactionsBaseArea": {
       "Area": "超次元執筆空間(アトリエ)"
     },
@@ -387,6 +426,7 @@
   {
     "Faction": "超次元執筆空間(アトリエ)の住民",
     "Faction_EN": "Residents of #ATELIER: the super-dimensional owners' space",
+    "Faction_Code": ".ATLR.",
     "FactionsBaseArea": {
       "Area": "超次元執筆空間(アトリエ)"
     },
@@ -398,6 +438,7 @@
   {
     "Faction": "『管理主』",
     "Faction_EN": "Regioministrators",
+    "Faction_Code": "Regms.",
     "FactionsBaseArea": {
       "Area": "超次元執筆空間(アトリエ)"
     },
@@ -409,6 +450,7 @@
   {
     "Faction": "エイゼルベットの観測世界",
     "Faction_EN": "∀sellbuet's Observational World",
+    "Faction_Code": "invAOW",
     "FactionsBaseArea": {
       "BaseAreaAbout_JP": "別次元の世界",
       "BaseAreaAbout_EN": "A world of another dimension"
