@@ -112,6 +112,7 @@ AI で生成した 2D 画像・3D モデルは、画像・VRM フィールド定
 - `Items[].Levels` は表の 4 段階（`OK` / `Tolerated` / `PermitRequired` / `NG`）の転記で、AI での扱いは `Levels[*].AI_Content` が示します。`NG` は禁止、`PermitRequired` は許可を得た場合に限ります。
 - `Items[].Detail_JP` / `Detail_EN` は行の適用範囲と比較例です。ガイドライン末尾に日本語は `## 表の項目の適用範囲`、英語は `## Scope of Permissions List Items` を置き、`###` 見出しには各言語の表の項目名をそのまま使います。説明は日英で対にし、割り当てのない行は `null` です。
 - `Items[].Raw_JP` / `Raw_EN` に両言語のセル原文を残します。`Items[].NoteRefs` は `Levels` と同じ列順で、各セルの注釈番号の配列を持ちます。`Groups[].NoteRefs` は列見出しの注釈、`Notes[].NoteRefs` は注釈から別の注釈への参照です。番号は `Notes[].Ref` で引きます。
+- 日英の注釈末尾の `<!-- policy: condition -->`（適用条件）または `<!-- policy: guidance -->`（説明・推奨）は `Notes[].Kind` に出力します。
 - 段階が `null` のセルは、注釈だけで条件が決まる項目です。注釈を参照して判断し、判断できないときは許可として扱いません。
 - 作品がどの列に属するかは `Works` で引きます。載っていない作品は「その他」列に従います。
 - これは内容面の制限だけの宣言です。AI 利用そのものの可否は、上の `AI_Optout` 系で決まります。

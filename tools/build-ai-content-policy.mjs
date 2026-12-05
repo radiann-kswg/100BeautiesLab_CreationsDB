@@ -56,7 +56,7 @@ const SECTIONS = {
 };
 const VIOLATION = { JP: /^- ([①-⑳])\s*\*\*(.+?)\*\*/, EN: /^- \((\d+)\)\s+\*\*(.+?)\*\*/ };
 const NOTE_REF = "※\\d+['′’]?";
-const NOTE_DECLARATION = new RegExp(`^- (${NOTE_REF}): (.+)$`);
+const NOTE_DECLARATION = new RegExp(`^- (${NOTE_REF}): (.+?)(?: <!-- policy: (condition|guidance) -->)?$`);
 const NOTE_ONLY = new RegExp(`^${NOTE_REF}$`);
 
 /** 同じ深さの次の見出しまでを取り出す。 */
@@ -141,7 +141,8 @@ function parseGuideline(text, lang) {
 		if (!match) continue;
 		const ref = normalizeNoteRef(match[1]);
 		if (notes.has(ref)) throw new Error(`guideline の注釈が重複しています（${lang}: ${ref}）`);
-		notes.set(ref, match[2]);
+		if (match[2].includes('<!-- policy:')) throw new Error(`guideline の注釈の分類が不正です（${lang}: ${ref}）`);
+		notes.set(ref, { text: match[2], kind: match[3] });
 	}
 	return {
 		updated: lines[0].match(/Updated on ([\d.]+)/)?.[1] ?? null,
@@ -214,10 +215,15 @@ export function buildAiContentPolicy(sources = {
 		throw new Error(`guideline の日英で構造が合いません（列/行/違反行為/注釈: JP ${shape(jp)} / EN ${shape(en)}）`);
 	}
 	const langDiffs = [];
-	const Notes = [...jp.notes].map(([ref, text]) => {
-		const textEN = en.notes.get(ref);
-		if (!textEN) throw new Error(`日英の注釈番号が合いません（${ref}）`);
-		return { Ref: ref, Text_JP: text, Text_EN: textEN, NoteRefs: pairedNoteRefs(text, textEN, jp.notes, ref, langDiffs) };
+	const Notes = [...jp.notes].map(([ref, { text, kind }]) => {
+		const translated = en.notes.get(ref);
+		if (!translated) throw new Error(`日英の注釈番号が合いません（${ref}）`);
+		if (kind !== translated.kind) throw new Error(`日英の注釈の分類が合いません（${ref}）`);
+		return {
+			Ref: ref, Text_JP: text, Text_EN: translated.text,
+			NoteRefs: pairedNoteRefs(text, translated.text, jp.notes, ref, langDiffs),
+			...(kind && { Kind: kind }),
+		};
 	});
 	const Violations = jp.violations.map(({ no, text, detail }, i) => {
 		const translated = en.violations[i];

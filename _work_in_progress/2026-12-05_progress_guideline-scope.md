@@ -123,8 +123,8 @@ Assess whether a depiction or caption seriously damages the reputation of the wo
 This applies when fan works are sold or used in business advertising in real life. Assess shops and transactions within a story based on what is depicted.
 ```
 
-## 引き継ぎ
+## 反映結果と引き継ぎ
 
-- 検証は `npm test` 全1,709件成功。正本からの再生成は一致した。現行の許可段階の日英差はゼロで、注釈参照の差は軽い傷物表現の※5の1件。草案の11組の項目説明と表の修正をメモリ上で反映し、段階と注釈参照の差異ゼロで生成できることも確認した。
-- 著者の本文反映後、`npm run content-policy:write` で更新し、日英の項目説明と注釈参照の同期を確認する。
-- 出力取り込みは [CreationsAI #11](https://github.com/radiann-kswg/100BeautiesLab_CreationsAI/issues/11)、生成時の判定は [GeneratorsAI #88](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/issues/88) と [ShapeChangerAI #62](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/issues/62) で追跡する。
+- CreationsDB の本体ローカル `develop`（基点 `73981ef3`）で、今回に限る著者の許可を受けて両本文を更新した。JSONを再生成し、共通違反行為5件、表の11項目の日英説明、注釈の分類を収録した。日英の許可段階・注釈参照の差はゼロ。段階を変更したセルは合意済みのパストダイヴァーの「反社会的な表現運用」のみ。全1,710テスト成功。
+- [CreationsAI #11](https://github.com/radiann-kswg/100BeautiesLab_CreationsAI/issues/11) は本体ローカルの `master` に差分を適用した。検証はリモート `master` の `a339f32` と上流ピン `c33246e6` を基に行った。変更は `README.md`、`scripts/build-dataset.js`、`scripts/lib/policy.js`、`scripts/lib/policy.test.js`。全47テストが成功し、旧版・ポリシーなし・今回のJSONで配布ビルドを確認した。今回の配布出力は検証スクリプトも通過した。
+- 正式配布は上流の `addon-ai-tag` 反映と中流の公開ビルドを経て更新する。生成時の取り込みと判定は [GeneratorsAI #88](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/issues/88) と [ShapeChangerAI #62](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/issues/62) で追跡する。

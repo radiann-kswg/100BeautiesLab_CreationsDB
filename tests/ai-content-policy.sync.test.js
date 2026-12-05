@@ -35,7 +35,7 @@ const sources = {
 | 項目例 | OK（※4） | ※9 |
 
 - ※4: 該当する条件（※4′を参照）。
-- ※4′: 列の条件。
+- ※4′: 列の説明。 <!-- policy: guidance -->
 - ※9: 作品別の条件。
 
 ## 表の項目の適用範囲
@@ -58,7 +58,7 @@ Common prohibitions.
 | Example item | OK (※4) | ※9 |
 
 - ※4: Condition (see ※4').
-- ※4': Group condition.
+- ※4': Group explanation. <!-- policy: guidance -->
 - ※9: Title-specific condition.
 
 ## Scope of Permissions List Items
@@ -84,6 +84,7 @@ describe.skipIf(!fs.existsSync(path.join(repoRoot, 'guideline.md')))('ガイド�
 		});
 		expect(policy.Groups[0].NoteRefs).toEqual(["※4'"]);
 		expect(policy.Notes[0].NoteRefs).toEqual(["※4'"]);
+		expect(policy.Notes[1]).toMatchObject({ Kind: 'guidance', Text_JP: '列の説明。', Text_EN: 'Group explanation.' });
 		expect(policy.Items[0]).toMatchObject({
 			Levels: ['OK', null],
 			Raw: ['OK（※4）', '※9'],
@@ -106,6 +107,7 @@ describe.skipIf(!fs.existsSync(path.join(repoRoot, 'guideline.md')))('ガイド�
 		const EN = sources.EN.split('## Scope of Permissions List Items')[0];
 		expect(() => buildAiContentPolicy({ ...sources, EN })).toThrow('日英の説明がそろっていません');
 		expect(() => buildAiContentPolicy({ ...sources, EN: sources.EN.replace('OK (※4)', 'OK (※99)') })).toThrow('未定義の注釈 ※99');
+		expect(() => buildAiContentPolicy({ ...sources, EN: sources.EN.replace('policy: guidance', 'policy: condition') })).toThrow('日英の注釈の分類が合いません');
 	});
 
 	it(`${OUT} は guideline から再生成しても差分ゼロ`, () => {
