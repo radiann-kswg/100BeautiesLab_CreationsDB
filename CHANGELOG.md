@@ -1,5 +1,10 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### AIHints の構造的再同期 PR から整形だけの差分を除く（2026-12-06・addon-ai-tag）
+
+- `.github/workflows/aihints-structural-resync.yml`: AIHints を持つ DB すべてへの Prettier 実行を削除した。AIHints と `Images_Appearance` を更新するツールが作った差分で PR を判定する。PR #112 ではこれにより、値が同じ NumberTales の 3 DB を再同期差分から外せる。
+- `docs/ai-hints-usage.md`: `structuralSourceHash` は `_Commons` と `*_DBLink` で空欄を補った構造ソースで生成・比較することを §9.10 に明記した。
+
 ### AI API の許可表に Progress（`AI_Unready`）の判定を足し、CreationsAI と同じ範囲にそろえる（2026-12-05・addon-ai-tag）
 
 - `pkg/cloudflare/scripts/build-ai-image-policy.mjs`: `$EnumDef_Progress` で `AI_Unready` と宣言された Progress のレコードを `records.allowed` から外し、そのレコード自身の画像・VRM も許可しない。判定は CreationsAI の `buildProgressUnreadySet()` と同じ（`AI_Unready` の boolean → 未宣言なら `isForSecondary === true`。どちらでもない段階があれば許可表を作らない）。参照先の画像へは権利の拒否だけを伝える。理由: CreationsAI のデータセットが外している進捗未成熟のレコードを、Worker の AI API が返していたため（User 判断・2026-12-05）。
