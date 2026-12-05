@@ -179,8 +179,12 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
     for (const record of rows) {
       validateAssetOptouts(record, fields);
       const secondary = findSecondaryDef(record, dbEntry?._Secondaries ?? dbEntry?.Secondaries);
-      const flags = [work?.info.Works_Hidden, dbEntry?.DB_Hidden, dbEntry?.AI_Optout, secondary?.AI_Optout, record.AI_Optout];
-      const allowed = Boolean(work && dbEntry) && isPublicRecord(record) && flags.every((flag) => flag === undefined || flag === false);
+      const flags = [work?.info.Works_Hidden, dbEntry?.DB_Hidden, record.AI_Optout];
+      // 作品・DB・カテゴリの AI_Optout は三値（true 除外 / null 非推奨 / false 通常）。null は許可したうえで、画像を公式参照から外す
+      const parentOptouts = [work?.info.AI_Optout, dbEntry?.AI_Optout, secondary?.AI_Optout];
+      const allowed = Boolean(work && dbEntry) && isPublicRecord(record) && flags.every((flag) => flag === undefined || flag === false)
+        && parentOptouts.every((flag) => flag === undefined || flag === null || flag === false);
+      const parentDiscouraged = parentOptouts.includes(null);
       const index = buildIdxValue(record, idxSpec);
       if (index !== '') entry[allowed ? 'allowed' : 'denied'].push(index);
       if (!allowed) filterAIImageReferences(record.AIHints, (ref) => { permission.add(ref, false); return false; });
@@ -195,7 +199,7 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
           for (const path of resolved) {
             if (!raw?._DBCrossLinkPath || !permitted) permission.add(path, permitted && existsSync(join(repoRoot, path)));
           }
-          if (optout === null) for (const path of resolved) discouraged.add(path);
+          if (optout === null || parentDiscouraged) for (const path of resolved) discouraged.add(path);
           if (isAIGeneratedAsset(record, fields, field, raw, options)) {
             for (const path of resolved) generated.add(path);
           }

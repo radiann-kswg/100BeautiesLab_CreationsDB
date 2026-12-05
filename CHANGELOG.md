@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### AI API の許可表で、作品・DB・カテゴリの `AI_Optout: null` を許可＋非推奨として扱う（2026-12-05・addon-ai-tag）
+
+- `pkg/cloudflare/scripts/build-ai-image-policy.mjs`: 作品・DB・二次創作カテゴリの `AI_Optout` を三値で読む。`true` は従来どおり除外、`null` はレコードを許可したうえで画像を `discouragedPaths` に入れ、Worker が AIHints の `reference_images` から外す。`Works_Hidden` / `DB_Hidden` / `isPrivate` とレコードの `AI_Optout` は変えない。理由: develop で定義した `null`（非推奨・利用可）を、許可表が除外として読んでいたため（develop の同日項目「下流への波及」）。作品単位の `AI_Optout` も同じ合成に加えた。
+- `tests/cloudflare-ai-image-policy.test.js`: DB の `null` を拒否と期待していた項目を、作品・DB・カテゴリの `null` が許可＋非推奨になる検査へ置き換えた（`'false'` / `0` の拒否は残す）。`tests/patch-aihints.gates.test.js`: カタログの `AI_Optout` は boolean か `null`、未整理二次創作 DB の除外は `DB_Hidden` で確かめる。
+- `tools/patch-aihints.mjs` / `migrate-aihints.mjs` は `true` だけを拒否しており変更なし。仕様は `docs/aihints-spec.md`。
+- 下流への波及: なし（addon-ai-tag の AI API だけ）。反映には `cf-api-sync` の許可表再生成が要る。CreationsAI が `null` を読めるようになってから push すること。
+
 ### 作品・DB・カテゴリの `AI_Optout: null` を非推奨として定義（2026-12-05）
 
 - 作品・DB・二次創作カテゴリの `AI_Optout` に `null`（非推奨）を追加した。配下の素材は AI 利用を許可したまま、公式デザイン参照の自動選定から外す。画像/VRM フィールドの `null` と同じ意味で、層の合成は Strong Kleene の or（除外 `true` ＞ 非推奨 `null` ＞ 通常 `false`）。レコードの `AI_Optout` は従来どおり boolean のみ。

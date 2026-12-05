@@ -305,12 +305,32 @@ describe('AI API image policy', () => {
     }
   });
 
-  it.each([null, 'false', 0])('DBの不正なAI_Optout宣言を許可しない: %j', (value) => {
+  it.each(['false', 0])('DBの不正なAI_Optout宣言を許可しない: %j', (value) => {
     json('data/Works_Alpha/DataBases/db_meta.json', { Databases: { '#DB_Primary': { AI_Optout: value } } });
     const invalid = buildAIImagePolicy(root);
     expect(invalid.records['#Works_Alpha/Primary'].allowed).toEqual([]);
     expect(invalid.paths).not.toContain(ok);
     json('data/Works_Alpha/DataBases/db_meta.json', meta);
+  });
+
+  it.each([
+    ['作品', () => json('data/db_meta.json', { CreationWorks: { ...globalMeta.CreationWorks, '#Works_Alpha': { AI_Optout: null } } })],
+    ['DB', () => json('data/Works_Alpha/DataBases/db_meta.json', { Databases: { '#DB_Primary': { AI_Optout: null } } })],
+    ['カテゴリ', () => json('data/Works_Alpha/DataBases/db_meta.json', { Databases: { '#DB_Primary': { AI_Optout: false, _Secondaries: [{ AI_Optout: null, _Commons: {} }] } } })],
+  ])('%sの AI_Optout: null は非推奨として許可し、画像を公式参照から外す', (_, declare) => {
+    try {
+      declare();
+      const advisory = buildAIImagePolicy(root);
+      expect(advisory.records['#Works_Alpha/Primary'].allowed).toEqual(['1']);
+      expect(advisory.paths).toContain(ok);
+      expect(advisory.discouragedPaths).toContain(ok);
+      const filtered = filterAIResponse(record, advisory, { workKey: '#Works_Alpha', dbName: 'Primary' });
+      expect(filtered.Images.concept_PNGName).toBe('ok');
+      expect(filtered.AIHints.common.reference_images.main).toBeUndefined();
+    } finally {
+      json('data/db_meta.json', globalMeta);
+      json('data/Works_Alpha/DataBases/db_meta.json', meta);
+    }
   });
 
   it('同じデータ・同じ投入先のfull/AIHints同期の成功後だけ公開する', () => {

@@ -207,11 +207,11 @@ describe('AI_Optout の宣言（全作品横断の規則）', () => {
         expect(META_SCAN.decls.filter((d) => d.key !== 'AI_Optout')).toEqual([]);
     });
 
-    it('`AI_Optout` の値は必ず boolean', () => {
+    it('`AI_Optout` の値は必ず boolean か null（null は非推奨・利用可。2026-12-05）', () => {
         // 型が崩れると両方向に事故る: 文字列 `"false"` は truthy 判定の実装で opt-out 扱いになり、
         // 文字列 `"true"` は厳密比較（`AI_Optout === true`）の実装で opt-out が黙って消える。
         const bad = META_SCAN.decls
-            .filter((d) => typeof d.value !== 'boolean')
+            .filter((d) => d.value !== null && typeof d.value !== 'boolean')
             .map((d) => `${d.file} ${d.at}=${JSON.stringify(d.value)}`);
         expect(bad).toEqual([]);
     });
@@ -248,7 +248,9 @@ describe('AI_Optout の意味論（NumberTales 実データ）', () => {
         const secs = DBS['#DB_Secondary']._Secondaries;
         expect(secs.length).toBeGreaterThan(0);
         expect(secs.filter((s) => s.AI_Optout !== true)).toEqual([]);
-        expect(DBS['#DB_UnprocessedSecondary']).toMatchObject({ DB_Hidden: true, AI_Optout: true });
+        // 未整理二次創作 DB は 2026-12-05 に `AI_Optout: null`（非推奨）へ変わった。AI 除外は `DB_Hidden: true` が担う
+        expect(DBS['#DB_UnprocessedSecondary']).toMatchObject({ DB_Hidden: true });
+        expect(DBS['#DB_UnprocessedSecondary'].AI_Optout).not.toBe(false);
     });
 
     it('非公開 DB への AIHints 付与は --force-ai-optout でも拒否する', () => {

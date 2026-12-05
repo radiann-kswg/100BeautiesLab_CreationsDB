@@ -1,7 +1,7 @@
 # `addon-ai-tag`: 現状確認・進捗ログ棚卸し・AI_Optout 三値化（案A）の取り込み手順（2026-12-05）
 
-> 状態: **調査・整理案のみ（下書き・未コミット）**。作業場所は `sub1`（`addon-ai-tag`）。
-> コミット・push・ブランチ操作・ログの退避は、User の了承を得てから行う。
+> 状態: **sub1 で実施済み・push 待ち**。作業場所は `sub1`（`addon-ai-tag`）。
+> User の了承を得て、develop（`f061cc62`）の取り込みマージ（衝突 2 ファイルを両側残しで解消）、PR #106 のクローズ、ログ 3 件の退避と台帳更新、案A の addon 側実装を行った（下記「追記」）。push は CreationsAI の修正が入ってから。
 
 ## 1. 現状（2026-12-05 15時台 JST 実測）
 
@@ -101,3 +101,11 @@ main の計画（`develop` の `2026-12-05_progress_ai-optout-trit.md`、未 pus
 ## 影響範囲（このログ作成時点）
 
 - 本ファイルのみ（新規・未コミット）
+
+## 追記: 実施内容（2026-12-05）
+
+- develop（`f061cc62`。案A のデータ・`pkg/ai-image-policy.mjs`・docs を含む）を `addon-ai-tag` へマージ。衝突は `CHANGELOG.md` と `_work_in_progress/README.md` の 2 ファイルで、どちらも develop の 2026-12-05 分を上、addon 固有分を下にして両側を残した。
+- PR #106 をマージせずクローズ。
+- 2-1 のうち addon 固有の 3 件（`sub1-addon-issues-87-88` / `aihints-refactor` / `aihints-resync-gate-test`）を `.completed/` へ退避。develop 由来の `issues-87-88-appearance` / `corefolder-wip-vrms` は、取り込みマージで衝突しないよう develop 側で退避する（main の担当）。
+- 台帳の状態一覧を更新（A2 クローズ、A12 `--apply-vision-results`・A13 Num 64 の配色・A14 整形だけの自動 PR を追加）。
+- 案A の addon 側: `build-ai-image-policy.mjs` で作品・DB・カテゴリの `AI_Optout: null` を許可＋`discouragedPaths` に変更。`tests/cloudflare-ai-image-policy.test.js` と `tests/patch-aihints.gates.test.js`（`null` を許す型検査・未整理二次創作 DB は `DB_Hidden` で除外）を新仕様へ追従。`patch-aihints.mjs` は変えない（代表参照からの除外は配信時に Worker が `discouragedPaths` で行い、User の「有力候補から外れる形ならよい」に合う）。
