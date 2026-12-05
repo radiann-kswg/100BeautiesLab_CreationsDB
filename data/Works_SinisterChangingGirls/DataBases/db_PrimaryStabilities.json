@@ -376,7 +376,7 @@
       },
       "alt_modes": null,
       "_meta": {
-        "structuralSourceHash": "sha256:1f9016a407efd5c3b38e3c23f3b76bae6eb7bfc5cedfcfc777991376297f1665",
+        "structuralSourceHash": "sha256:3f41fb47bb312f4b4d4521e5643f52d76977cb84dc23b210a63b540d35692057",
         "structuralEntries": {
           "common.identity_tags": [
             "long hair in a high ponytail with a braid, orange",
@@ -405,7 +405,7 @@
             "lace-up boots, brown"
           ]
         },
-        "lastStructuralResync": "2026-12-03"
+        "lastStructuralResync": "2026-12-05"
       }
     }
   },
@@ -1246,7 +1246,7 @@
       },
       "alt_modes": null,
       "_meta": {
-        "structuralSourceHash": "sha256:2336f54dcead28bd51c7ab8041f799c2f882f3adfee8b6e774d3ce680dbceda1",
+        "structuralSourceHash": "sha256:df897302573acacd68645c18c816f07f6229f35788ede7153ca79a948fd843f9",
         "structuralEntries": {
           "common.identity_tags": [
             "long hair in a high ponytail with a braid, ochre",
@@ -1275,7 +1275,7 @@
             "lace-up boots, brown"
           ]
         },
-        "lastStructuralResync": "2026-12-03"
+        "lastStructuralResync": "2026-12-05"
       }
     }
   },
