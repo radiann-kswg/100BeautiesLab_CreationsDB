@@ -564,7 +564,7 @@ node tools/patch-aihints.mjs --work NumberTales --db Primary --all --apply-appea
 
 - **provenance の記録**: `AIHints._meta.structuralEntries` に「ツールが実際に挿入した文字列そのもの」をパス単位で記録する（例: `common.identity_tags` / `common.silhouette_features` / `forms.humanoid.form_tags`）。
 - **find-exact-and-replace**: 再同期時は、記録と一致する文字列**だけ**を差し替える。人が追記・編集したタグは記録に無いため素通りする。これにより `--force` のような巻き戻り（手仕上げ内容の TODO 雛形化）が起きない。
-- **no-op 判定**: `AIHints._meta.structuralSourceHash` が構造ソース（`TailsUnit` / `AppearanceDetail` / `ColorPalette` / `GenderType` / `ConceptAge` / `Height_cm` / `Num`）のハッシュと一致すれば、そのレコードは処理せず `resync-unchanged` を返す。
+- **no-op 判定**: `AIHints._meta.structuralSourceHash` が構造ソース（`TailsUnit` / `AppearanceDetail` / `ColorPalette` / `GenderType` / `ConceptAge` / `Height_cm` / `Num`）のハッシュと一致すれば `resync-unchanged` を返す。生成と比較には `_Commons` と `*_DBLink` で空欄を補ったレコードを使う。補った値は DB に書き戻さない（§9.12）。
 - **導出値の再生成**: `prompt_export` / `negative_prompt_export` はソース配列（`ai_tags` / `negative_visuals`）からの導出値のため、再同期の最後に `regenerateFormExports()` で常に作り直す。タグだけ更新して export が古いまま残る不整合（生成 AI へ渡る文字列と実データの食い違い）を防ぐ。
 - `_meta` は `_DBLink` と同様の内部補助情報として扱い、UI / 公開 API へは露出させない。
 - **参照画像は対象外**: `reference_images` は再同期しない。画像を改名した・レコードを別 DB へ移した等で URL が古くなると、`tests/aihints.schema.test.js` の「自サイトの画像 URL は実ファイルへ解決する」が落ちる。そのときは `--fix-refs` を `--records` で対象レコードに絞って実行する（`--all` は、参照画像が空欄のレコードや手で据えた参照画像まで作り直すため）。
@@ -588,7 +588,7 @@ node tools/patch-aihints.mjs --work NumberTales --db Primary --all --resync-stru
 
 #### CI 連携
 
-`.github/workflows/aihints-structural-resync.yml` が `addon-ai-tag` への push で起動し、構造ソースに変化があれば再同期の PR を作成する。構造ソース無変更なら no-op で停止し PR は作られない。
+`.github/workflows/aihints-structural-resync.yml` が `addon-ai-tag` への push で起動し、AIHints または `Images_Appearance` に更新があれば再同期の PR を作成する。各ツールは該当ブロックを差し替え、ワークフローでは DB 全体の整形を行わない。両方の処理が差分を出さなければ PR は作られない。
 
 > **制約**: `workflow_dispatch`（手動実行）は使えない。GitHub の仕様上、手動実行はデフォルトブランチ（`develop`）にワークフローファイルが存在しないと利用できないが、本ワークフローは AIHints 専用のため `addon-ai-tag` 限定である。手動で再同期したい場合はローカル実行して通常の PR を出す。
 

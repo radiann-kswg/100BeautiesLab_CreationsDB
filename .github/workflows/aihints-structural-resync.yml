@@ -102,14 +102,8 @@ jobs:
             echo "::endgroup::"
           done
 
-      # 整形は **再同期した DB ファイルだけ** に限定する。
-      # `data/Works_*/DataBases/db_*.json` のような広い glob を渡すと、リポジトリ上で
-      # prettier 準拠になっていない無関係なファイル（db_type.json / 他 DB 等）まで書き換わり、
-      # PR に整形ノイズが混入する（実測: 無関係な 4 ファイルが巻き込まれた）。
-      - name: 整形（prettier / 対象ファイルのみ）
-        if: steps.targets.outputs.files != ''
-        run: npx prettier --write ${{ steps.targets.outputs.files }}
-
+      # 更新ツールは必要な箇所だけを置換する。対象一覧に一括整形をかけると、
+      # 検査しただけの DB や、更新した DB 内の無関係な箇所まで差分に入る（PR #112）。
       # 差分判定も対象ファイルに限定する。想定外のファイルが混ざったまま PR を立てない。
       - name: 差分の判定
         id: diff

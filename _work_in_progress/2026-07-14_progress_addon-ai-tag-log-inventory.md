@@ -119,10 +119,17 @@
 | A11 検索テストの API プレフィックス分岐 | 🟡 本ブランチは対処済み | **`develop` 側でも同じ修正が要る**（下記）。12-05 も develop 未対応 |
 | A12 `--apply-vision-results` の実データ実行が未検証 | 🔴 継続 | `2026-08-08_progress_aihints-refactor.md` から引き継ぎ（12-05） |
 | A13 Num 64 の `common.palette_priority` が旧割り当て | 🟡 User 判断待ち | `2026-08-14_progress_aihints-resync-gate-test.md` から引き継ぎ。12-05 実測でも AIHints は `secondary: #6AA6D7` / `accent: #F26383`、ColorPalette は Secondary `#F26383`。直すには `--force-palette`（確定値の上書き） |
-| A14 構造的再同期の自動 PR が整形だけの差分でも作られる | 🔴 継続 | PR #106（12-04）は JSON として差分 0。develop 側の 1 行書式を再同期ツールが展開し直すため、develop の取り込みのたびに再発しうる |
+| A14 構造的再同期の自動 PR が整形だけの差分でも作られる | 🟡 PR #112 で修正 | ワークフローの DB 一括整形を削除。ベースからの再同期は NNE・SSW のメタデータ 2 件のみ更新し、再実行では差分 0（2026-12-06 の追記を参照） |
 
 > **`develop` 所有ファイルの課題（A7 / A9 / A11）は本ブランチで直さないこと。**
 > 逆マージ禁止のため、本ブランチで触ると永久分岐します（A8 は加えて創作判断が要る）。
+
+#### A14. PR #112 の確認と修正（2026-12-06）
+
+- main の分離作業ツリー `.cache/pr-112` で `addon-ai-tag` の `5db76b2a` と [PR #112](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/112) の修正前 `c51445bc` を照合。NumberTales の 3 DB は JSON 値が同じで、AIHints 保持 DB すべてへの Prettier 実行が差分の原因だった。ワークフローからこのステップを削除した。
+- NNE・SSW のハッシュは `AnotherRegions_DBLink` から `GenderType` を補ったレコードで再計算すると一致した。データ差分は `db_PrimaryStabilities.json` の 2 件のハッシュと再同期日のみ。`docs/ai-hints-usage.md` §9.10 と `CHANGELOG.md` を更新した。
+- `Images_Appearance` の更新 0 件。AIHints を持つ 7 DB に 2 回続けて再同期を実行し、2 周目は全 DB が書き込みなし。最終差分のデータでも同じ結果を確認した。SemiPrimary 222 の構造ソース欠損はベースから出ているスキップ警告で、今回の差分はない。
+- 残作業は PR #112 のレビューと取り込み。
 
 ### A1. `common.natural_language_description` が 92/92 件 `null`（優先度: 中）
 
