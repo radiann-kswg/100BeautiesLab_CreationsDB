@@ -10,7 +10,7 @@
  *    異なる値が同じ code を持たない（同じ値が複数辞書にあるのは可。先勝ちで同じ code なら問題ない）
  *
  * 未入力（列が無い行）は許容する。生値へフォールバックするだけで動作は変わらないため
- * （例: `Faction_Code` はまだ未入力）。
+ * （例: `Faction_Code` が省略された所属も生値のまま開ける）。
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';

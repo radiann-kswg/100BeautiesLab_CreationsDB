@@ -49,28 +49,112 @@ const LEVELS = {
  */
 const STRICTNESS = ['OK', 'Tolerated', null, 'PermitRequired', 'NG'];
 
-/** 違反行為の見出し（太字部分）を拾う行パターン */
-const VIOLATION = { JP: /^- [①-⑳]\*\*(.+?)\*\*/, EN: /^- \(\d+\) \*\*(.+?)\*\*/ };
+/** 日英のガイドラインに置く見出しと、現行の通報案内の開始位置 */
+const SECTIONS = {
+	JP: { violations: '違反行為について', report: '※なお ', items: '表の項目の適用範囲' },
+	EN: { violations: 'Violations', report: '※If you encounter', items: 'Scope of Permissions List Items' },
+};
+const VIOLATION = { JP: /^- ([①-⑳])\s*\*\*(.+?)\*\*/, EN: /^- \((\d+)\)\s+\*\*(.+?)\*\*/ };
+const NOTE_REF = "※\\d+['′’]?";
+const NOTE_DECLARATION = new RegExp(`^- (${NOTE_REF}): (.+)$`);
+const NOTE_ONLY = new RegExp(`^${NOTE_REF}$`);
+
+/** 同じ深さの次の見出しまでを取り出す。 */
+function sectionLines(lines, title) {
+	const start = lines.indexOf(`## ${title}`);
+	if (start < 0) return [];
+	const end = lines.findIndex((line, i) => i > start && line.startsWith('## '));
+	return lines.slice(start + 1, end < 0 ? undefined : end);
+}
+
+/** 各見出しから次の見出しまでの説明を Markdown のまま残す。 */
+function readBlocks(lines, pattern) {
+	const starts = lines.flatMap((line, index) => {
+		const match = line.match(pattern);
+		return match ? [{ index, match }] : [];
+	});
+	return starts.map(({ index, match }, i) => ({
+		index,
+		match,
+		detail: lines.slice(index + 1, starts[i + 1]?.index).join('\n').trim() || null,
+	}));
+}
+
+/** 注釈番号のプライム表記を、既存 JSON の ASCII アポストロフィにそろえる。 */
+function normalizeNoteRef(ref) {
+	return ref.replace(/[′’]$/, "'");
+}
+
+/** 両言語の参照先を検査し、採用する表記と同じ側の注釈参照を返す。 */
+function pairedNoteRefs(jp, en, notes, context, langDiffs, source = 'JP') {
+	const refsOf = (value) => [...new Set((value.match(new RegExp(NOTE_REF, 'g')) ?? []).map(normalizeNoteRef))];
+	const refs = refsOf(jp);
+	const refsEN = refsOf(en);
+	if (refs.length !== refsEN.length || refs.some((ref) => !refsEN.includes(ref))) {
+		langDiffs.push(`注釈参照（${context}）: JP [${refs}] / EN [${refsEN}] → ${source} を採用`);
+	}
+	for (const ref of new Set([...refs, ...refsEN])) {
+		if (!notes.has(ref)) throw new Error(`未定義の注釈 ${ref} を参照しています（${context}）`);
+	}
+	return source === 'EN' ? refsEN : refs;
+}
+
+/** 両言語がそろっている説明だけを対にする。 */
+function pairedDetails(jp, en, context) {
+	if (Boolean(jp) !== Boolean(en)) throw new Error(`日英の説明がそろっていません（${context}）`);
+	return { Detail_JP: jp ?? null, Detail_EN: en ?? null };
+}
 
 /**
- * ガイドライン 1 ファイルから、表・違反行為・注釈を取り出す
- * @param {string} rel - リポジトリ相対パス
+ * ガイドライン 1 ファイルから、表・違反行為・項目説明・注釈を取り出す
+ * @param {string} text - ガイドラインの Markdown
  * @param {'JP'|'EN'} lang - 言語
- * @returns {{updated: string|null, head: string[], rows: string[][], violations: string[], notes: Map<string,string>}}
  */
-function parseGuideline(rel, lang) {
-	const lines = fs.readFileSync(path.join(repoRoot, rel), 'utf8').replace(/\r\n/g, '\n').split('\n');
+function parseGuideline(text, lang) {
+	const lines = text.replace(/\r\n/g, '\n').split('\n');
 	// 区切り行（| --- |）を除いた表の行。guideline に表は OK/NG リストの 1 つだけ
 	const table = lines
 		.filter((l) => l.startsWith('|') && !/^\|\s*-/.test(l))
 		.map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
-	const pick = (re) => lines.map((l) => l.match(re)).filter(Boolean);
+	const [labels, ...rows] = table;
+	if (!labels || rows.some((row) => row.length !== labels.length)) {
+		throw new Error(`guideline の表が見つからないか、セル数が合いません（${lang}）`);
+	}
+	const headings = SECTIONS[lang];
+	const violationLines = sectionLines(lines, headings.violations);
+	const reportAt = violationLines.findIndex((line) => line.startsWith(headings.report));
+	const blocks = readBlocks(violationLines.slice(0, reportAt < 0 ? undefined : reportAt), VIOLATION[lang]);
+	const items = sectionLines(lines, headings.items);
+	const itemDetails = new Map();
+	for (const { match: [, label], detail } of readBlocks(items, /^### (.+)$/)) {
+		if (!detail || itemDetails.has(label) || !rows.some((row) => row[0] === label)) {
+			throw new Error(`guideline の項目説明の見出しまたは本文が不正です（${lang}: ${label}）`);
+		}
+		itemDetails.set(label, detail);
+	}
+	if (items.some((line) => line.trim()) && !itemDetails.size) {
+		throw new Error(`guideline の項目説明に項目見出しがありません（${lang}）`);
+	}
+	const notes = new Map();
+	for (const line of lines) {
+		const match = line.match(NOTE_DECLARATION);
+		if (!match) continue;
+		const ref = normalizeNoteRef(match[1]);
+		if (notes.has(ref)) throw new Error(`guideline の注釈が重複しています（${lang}: ${ref}）`);
+		notes.set(ref, match[2]);
+	}
 	return {
 		updated: lines[0].match(/Updated on ([\d.]+)/)?.[1] ?? null,
-		head: table[0].slice(1),
-		rows: table.slice(1),
-		violations: pick(VIOLATION[lang]).map((m) => m[1]),
-		notes: new Map(pick(/^- (※\d+'?): (.+)$/).map((m) => [m[1], m[2]])),
+		head: labels.slice(1),
+		rows,
+		violationIntro: violationLines.slice(0, blocks[0]?.index).join('\n').trim(),
+		violations: blocks.map(({ match: [, number, text], detail }) => ({
+			no: lang === 'JP' ? number.codePointAt(0) - '①'.codePointAt(0) + 1 : Number(number),
+			text,
+			detail,
+		})),
+		itemDetails,
+		notes,
 	};
 }
 
@@ -84,7 +168,7 @@ function parseGuideline(rel, lang) {
 function levelOf(raw, lang) {
 	const hit = Object.keys(LEVELS).find((code) => raw.startsWith(LEVELS[code][lang]));
 	if (hit) return hit;
-	if (/^※\d+'?$/.test(raw)) return null;
+	if (NOTE_ONLY.test(raw)) return null;
 	throw new Error(`guideline の表に未知の表記があります: "${raw}"（${lang}）`);
 }
 
@@ -115,33 +199,59 @@ function mapWorksToGroups(head) {
 
 /**
  * ガイドラインから宣言オブジェクトを組み立てる
- * @returns {{policy: object, langDiffs: string[]}} `langDiffs` は日英で段階が食い違うセルの説明
+ * @param {{JP: string, EN: string}} [sources] - 省略時は正本と英語版。検証時は草案の Markdown を渡せる
+ * @returns {{policy: object, langDiffs: string[]}} `langDiffs` は日英の段階・注釈参照の差異
  * @throws {Error} 日英で行数・列数・違反行為の数が合わない / 未知の表記
  */
-export function buildAiContentPolicy() {
-	const jp = parseGuideline('guideline.md', 'JP');
-	const en = parseGuideline('guideline.en.md', 'EN');
+export function buildAiContentPolicy(sources = {
+	JP: fs.readFileSync(path.join(repoRoot, 'guideline.md'), 'utf8'),
+	EN: fs.readFileSync(path.join(repoRoot, 'guideline.en.md'), 'utf8'),
+}) {
+	const jp = parseGuideline(sources.JP, 'JP');
+	const en = parseGuideline(sources.EN, 'EN');
 	const shape = (g) => [g.head.length, g.rows.length, g.violations.length, g.notes.size].join('/');
 	if (shape(jp) !== shape(en) || !jp.violations.length || !jp.rows.length) {
 		throw new Error(`guideline の日英で構造が合いません（列/行/違反行為/注釈: JP ${shape(jp)} / EN ${shape(en)}）`);
 	}
-
 	const langDiffs = [];
+	const Notes = [...jp.notes].map(([ref, text]) => {
+		const textEN = en.notes.get(ref);
+		if (!textEN) throw new Error(`日英の注釈番号が合いません（${ref}）`);
+		return { Ref: ref, Text_JP: text, Text_EN: textEN, NoteRefs: pairedNoteRefs(text, textEN, jp.notes, ref, langDiffs) };
+	});
+	const Violations = jp.violations.map(({ no, text, detail }, i) => {
+		const translated = en.violations[i];
+		if (no !== i + 1 || translated.no !== no) throw new Error(`違反行為の番号が合いません（項目 ${i + 1}）`);
+		return { No: no, Text_JP: text, Text_EN: translated.text, ...pairedDetails(detail, translated.detail, `違反行為 ${no}`) };
+	});
+	const Groups = jp.head.map((label, i) => ({
+		Label_JP: label,
+		Label_EN: en.head[i],
+		NoteRefs: pairedNoteRefs(label, en.head[i], jp.notes, label, langDiffs),
+	}));
+
 	const Items = jp.rows.map((row, r) => {
-		const cells = row.slice(1).map((raw, c) => {
-			const rawEN = en.rows[r][c + 1];
+		const [label, ...rawJP] = row;
+		const [labelEN, ...rawENs] = en.rows[r];
+		const cells = rawJP.map((raw, c) => {
+			const rawEN = rawENs[c];
 			const [level, levelEN] = [levelOf(raw, 'JP'), levelOf(rawEN, 'EN')];
-			if (level === levelEN) return { level, raw };
-			// 日英で食い違うセルは厳しい側を採る。表記（Raw）も採った側のものにそろえる
+			const context = `${label} × ${jp.head[c]}`;
 			const useEN = STRICTNESS.indexOf(levelEN) > STRICTNESS.indexOf(level);
-			langDiffs.push(`${row[0]} × ${jp.head[c]}: JP "${raw}" / EN "${rawEN}" → ${useEN ? 'EN' : 'JP'} を採用`);
-			return useEN ? { level: levelEN, raw: rawEN } : { level, raw };
+			const source = useEN ? 'EN' : 'JP';
+			const refs = pairedNoteRefs(raw, rawEN, jp.notes, context, langDiffs, source);
+			if (level !== levelEN) langDiffs.push(`${context}: JP "${raw}" / EN "${rawEN}" → ${source} を採用`);
+			return useEN ? { level: levelEN, raw: rawEN, refs } : { level, raw, refs };
 		});
 		return {
-			Label_JP: row[0],
-			Label_EN: en.rows[r][0],
+			Label_JP: label,
+			Label_EN: labelEN,
 			Levels: cells.map((cell) => cell.level),
 			Raw: cells.map((cell) => cell.raw),
+			Raw_JP: rawJP,
+			Raw_EN: rawENs,
+			NoteRefs: cells.map((cell) => cell.refs),
+			...pairedDetails(jp.itemDetails.get(label), en.itemDetails.get(labelEN), label),
 		};
 	});
 
@@ -151,14 +261,15 @@ export function buildAiContentPolicy() {
 			'tools/build-ai-content-policy.mjs が guideline.md（正本）/ guideline.en.md から生成する。手で編集しない（npm run content-policy:write）。' +
 			' 内容面の制限だけを表し、AI 利用そのものの可否（AI_Optout 系）とは別軸。' +
 			' Violations は全作品共通の禁止。Items[].Levels は Groups と同じ並びで、作品の列は Works で引く。' +
-			' Levels が null のセルは注釈だけで段階の記載が無いもの（Raw の ※ を Notes で引く）。' +
+			' Levels が null のセルは注釈だけで段階の記載が無いもの（Items の NoteRefs を Notes で引く）。' +
 			' 日英で段階が食い違うセルは厳しい側を採り、Raw も採った側の表記にしている。',
 		Source: { JP: 'guideline.md', EN: 'guideline.en.md', Updated: jp.updated },
 		Levels: LEVELS,
-		Violations: jp.violations.map((text, i) => ({ No: i + 1, Text_JP: text, Text_EN: en.violations[i] })),
-		Groups: jp.head.map((label, i) => ({ Label_JP: label, Label_EN: en.head[i] })),
+		ViolationIntro: { Text_JP: jp.violationIntro, Text_EN: en.violationIntro },
+		Violations,
+		Groups,
 		Items,
-		Notes: [...jp.notes].map(([ref, text]) => ({ Ref: ref, Text_JP: text, Text_EN: en.notes.get(ref) ?? null })),
+		Notes,
 		Works: works,
 	};
 	return { policy, langDiffs };

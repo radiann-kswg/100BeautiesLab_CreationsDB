@@ -1,54 +1,43 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="lab-theme">
 
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>100BeautiesLab. Creations DB (Web)</title>
-
-	<!--
-      pages/characters.html と同じデザインシステム（CSS変数）を流用します。
-      新規の配色・フォント定義を増やさず、トップ導線を最小限で提供するためです。
-    -->
+	<title>100BeautiesLab. Creations DB</title>
 	<link rel="stylesheet" href="./pages/characters.css" />
+	<link rel="stylesheet" href="./pages/fonts/fonts.css" />
+	<link rel="stylesheet" href="./pages/lab-theme.css?v=2026.12.05.1" />
+	<script type="module" src="./pages/lab-motion.js?v=2026.12.05.1"></script>
 </head>
 
-<body>
-	<header class="site-header">
-		<div class="container">
-			<h1>100BeautiesLab. Creations DB (Web)</h1>
-			<p class="lead">GitHub Pages 上で動作するキャラクターDB（UI / pseudo-API）</p>
-		</div>
-	</header>
+<body class="lab-page lab-home">
+	<main class="container lab-home__layout">
+		<header class="lab-home__hero">
+			<p class="lab-brand" lang="ja">百花繚乱研究所</p>
+			<h1 lang="en">100BeautiesLab. <span data-scramble>Creations DB</span></h1>
+			<p class="lead">作品とキャラクターの設定資料を閲覧できます。</p>
+		</header>
 
-	<main class="container" style="padding: var(--spacing-xl) 0;">
-		<section class="card" aria-labelledby="top-links">
-			<h2 id="top-links">まず見る</h2>
-			<p class="sub">閲覧者向けの入口です。</p>
-			<div class="control-row" style="margin-top: var(--spacing-md);">
-				<a class="btn btn-primary btn-lg" href="./pages/characters.html">キャラシートUI</a>
-				<a class="btn btn-secondary btn-lg" href="./pages/relations.html">相関図UI</a>
-				<a class="btn btn-secondary btn-lg" href="./api/">API（GUI）</a>
-				<a
-					class="btn btn-ghost btn-lg"
-					href="https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/develop/guideline.md"
-					rel="noreferrer">ガイドライン（JP）</a>
-				<a
-					class="btn btn-ghost btn-lg"
-					href="https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/develop/guideline.en.md"
-					rel="noreferrer">Guidelines (EN)</a>
-			</div>
-		</section>
+		<nav class="lab-home__access" aria-label="データベースを開く">
+			<a class="lab-home__primary" href="./pages/characters.html"><span>キャラシート</span><span aria-hidden="true">↗</span></a>
+			<a href="./pages/relations.html"><span>相関図</span><span aria-hidden="true">↗</span></a>
+			<a href="./api/"><span>API（GUI）</span><span aria-hidden="true">↗</span></a>
+		</nav>
 
-		<section class="card" aria-labelledby="api-links">
-			<h2 id="api-links">擬似 API（代表例）</h2>
-			<p class="sub">JSON DB を取得するエンドポイントです。</p>
-			<ul style="margin: var(--spacing-md) 0 0; padding-left: 1.2em;">
-				<li><a href="/api/v1/index">/api/v1/index</a></li>
-				<li><a href="/api/v1/works">/api/v1/works</a></li>
-				<li><a href="/pages/v1/works">/pages/v1/works</a></li>
+		<section class="card lab-home__api" aria-labelledby="api-links">
+			<h2 id="api-links">擬似API エンドポイント</h2>
+			<ul>
+				<li><a href="/api/v1/index"><code>/api/v1/index</code></a></li>
+				<li><a href="/api/v1/works"><code>/api/v1/works</code></a></li>
+				<li><a href="/pages/v1/works"><code>/pages/v1/works</code></a></li>
 			</ul>
 		</section>
+
+		<footer class="lab-home__footer">
+			<a href="https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/develop/guideline.md" rel="noreferrer">ガイドライン（JP）</a>
+			<a href="https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/develop/guideline.en.md" rel="noreferrer" lang="en">Guidelines (EN)</a>
+		</footer>
 	</main>
 </body>
 
