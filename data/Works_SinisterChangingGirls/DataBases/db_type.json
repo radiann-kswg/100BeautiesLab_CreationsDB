@@ -51,6 +51,7 @@
         {
           "hashTag": "concept_PNGName",
           "$type": "#PNGFileName",
+          "AI_Optout": false,
           "$palette": { "source": "swatch" },
           "hashTag_JP": "設定原画",
           "hashTag_EN": "Concept Art"
@@ -58,6 +59,7 @@
         {
           "hashTag": "conceptAlt_PNGName",
           "$type": "#PNGFileName[]",
+          "AI_Optout": false,
           "$palette": { "source": "swatch" },
           "hashTag_JP": "設定原画差分",
           "hashTag_EN": "Concept Art Variations"
@@ -65,6 +67,7 @@
         {
           "hashTag": "arts_PNGPath",
           "$type": "#PNGFilePath[]",
+          "AI_Optout": false,
           "hashTag_JP": "イラスト作品",
           "hashTag_EN": "Illustration Works"
         }

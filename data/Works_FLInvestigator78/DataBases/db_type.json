@@ -54,24 +54,28 @@
         {
           "hashTag": "concept_PNGName",
           "$type": "#PNGFileName",
+          "AI_Optout": false,
           "hashTag_JP": "設定原画",
           "hashTag_EN": "Concept Figure"
         },
         {
           "hashTag": "conceptAlt_PNGName",
           "$type": "#PNGFileName[]",
+          "AI_Optout": false,
           "hashTag_JP": "設定原画差分",
           "hashTag_EN": "Concept Figure Variations"
         },
         {
           "hashTag": "designAlt_PNGPath",
           "$type": "#PNGFilePath[]",
+          "AI_Optout": null,
           "hashTag_JP": "衣装差分など",
           "hashTag_EN": "Design Variations"
         },
         {
           "hashTag": "arts_PNGPath",
           "$type": "#PNGFilePath[]",
+          "AI_Optout": false,
           "hashTag_JP": "イラスト作品",
           "hashTag_EN": "Illustration Works"
         }

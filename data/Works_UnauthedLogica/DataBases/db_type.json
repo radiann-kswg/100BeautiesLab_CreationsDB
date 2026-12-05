@@ -83,6 +83,7 @@
         {
           "hashTag": "concept_PNGName",
           "$type": "#PNGFileName",
+          "AI_Optout": false,
           "$palette": { "source": "swatch" },
           "hashTag_JP": "設定原画",
           "hashTag_EN": "Concept Art"
@@ -90,6 +91,7 @@
         {
           "hashTag": "conceptWip_PNGName",
           "$type": "#PNGFileName",
+          "isWIP": true,
           "$palette": { "source": "swatch" },
           "hashTag_JP": "設定原画(WIP)",
           "hashTag_EN": "Concept Art (WIP)"
@@ -97,7 +99,6 @@
         {
           "hashTag": "mechaWip_PNGPath",
           "$type": "#PNGFilePath[]",
-          "AI_Optout": null,
           "isAIGeneration": true,
           "isWIP": true,
           "hashTag_JP": "メカデザイン検討(WIP・AI生成)",
@@ -106,6 +107,7 @@
         {
           "hashTag": "conceptAlt_PNGName",
           "$type": "#PNGFileName[]",
+          "AI_Optout": false,
           "$palette": { "source": "swatch" },
           "hashTag_JP": "設定原画差分",
           "hashTag_EN": "Concept Art Variations"
@@ -113,12 +115,14 @@
         {
           "hashTag": "designAlt_PNGPath",
           "$type": "#PNGFilePath[]",
+          "AI_Optout": null,
           "hashTag_JP": "衣装差分など",
           "hashTag_EN": "Design Variations"
         },
         {
           "hashTag": "arts_PNGPath",
           "$type": "#PNGFilePath[]",
+          "AI_Optout": false,
           "$palette": { "source": "illustration" },
           "hashTag_JP": "イラスト作品",
           "hashTag_EN": "Illustration Works"
@@ -126,6 +130,8 @@
         {
           "hashTag": "comics_PNGPath",
           "$type": "#PNGFilePath[]",
+          "isWIP": true,
+          "AI_Optout": false,
           "$palette": { "source": "illustration" },
           "hashTag_JP": "漫画作品",
           "hashTag_EN": "Comics Works"
