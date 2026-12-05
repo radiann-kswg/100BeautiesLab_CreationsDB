@@ -148,7 +148,7 @@
 
 ### T-10 🔴 `develop` → `addon-ai-tag` 一方向マージ（定常運用）
 
-- **関連ログ**: `2026-07-02_progress_addon-ai-tag-reverse-merge-incident.md`（事故記録）
+- **関連ログ**: 逆マージ事故の記録と再発防止チェックリスト。[退避前のログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/48c3556745dff297a4de2725d01226d1f2bf06c0/_work_in_progress/2026-07-02_progress_addon-ai-tag-reverse-merge-incident.md)
 - **確認コマンド**: `git rev-list --left-right --count develop...origin/addon-ai-tag`
 - **2026-07-25 実測**: **1 / 108**（未取り込みは `b737891`〈進捗ログのみ〉1 件で、コード差分は無い）
 - **2026-07-29 実測 → 同日マージ実施で解消**: 着手時 **8 / 114** → マージコミット `46a3845` で **0 / 116**。
@@ -351,13 +351,10 @@
   Cloud Run サービスの作成 / Secret Manager への仮 API Key 登録 / Workers への `/api/v1/generate` プロキシ追加
 - **未解決**: Vertex AI の採用可否、GCE スポット VM の活用可否
 
-### T-31 🟡 `addon-ai-tag` 逆マージ事故の後日談追記（部分完了）
+### T-31 ✅ `addon-ai-tag` 逆マージ事故の後日談追記（完了）
 
-- **関連ログ**: `2026-07-02_progress_addon-ai-tag-reverse-merge-incident.md`（単一）
-- **完了（2026-08-20）**: `2026-07-02_progress_addon-ai-tag-reverse-merge-incident.md` に反省事項と
-  逆マージ防止チェックリストを追記し、棚卸しログへ反映済み。
-- **残作業**: `addon-ai-tag` 側の `2026-07-01_progress_addon-ai-tag-merge-conflict-and-log-cleanup.md` への
-  後日談追記のみ（`addon-ai-tag` チェックアウト環境が必要）
+- **完了（2026-12-05 確認）**: `addon-ai-tag` 側のログに 2026-07-02 の後日談があり、同ログは `f23d7614` で退避済み。[後日談を含む退避前のログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/7a72e88b73948004af4698896574b1b6397c486d/_work_in_progress/2026-07-01_progress_addon-ai-tag-merge-conflict-and-log-cleanup.md)
+- `develop` 側の再発防止チェックリストを記録したログは `.completed/` へ退避。一方向マージの定常運用は T-10 で追う。[棚卸し記録](./README.md#2026-12-05-棚卸しで追加退避3件)
 
 ### T-32 🔵 任意拡張
 
@@ -387,7 +384,6 @@
 | [2026-09-24_progress_crosswork-dblink-meta-guard.md](./2026-09-24_progress_crosswork-dblink-meta-guard.md) | cross-work `$Def_DBLinkRef` enrich の `$DetailLayout` ガード | — | 🟡 `tools/build-roleplay-prompts.mjs` 側も揃えるかが User 判断待ち（揃えると生成物に差分） |
 | [2026-09-11_progress_guideline-new-titles.md](./2026-09-11_progress_guideline-new-titles.md) | 創作ガイドラインの新規 4 タイトル補填（`/grilling` で合意）＋ `grilling` / `grill-me` スキル取り込み | — | ✅ 反映完了（英語版の獣爾騎兵表記統一・既存差異の要否確認は申し送り） |
 | [2026-09-06_progress_corefolder-image-resolution.md](./2026-09-06_progress_corefolder-image-resolution.md) | corefolder 画像の原寸差し替え（下流 CreationsAI Issue #1 依頼2）と、その後始末 | **T-36 / T-37** | ✅ 差し替え完了（被覆率の主色判定のみ T-37 で継続） |
-| [2026-09-03_progress_short-link.md](./2026-09-03_progress_short-link.md) | キャラシートの短縮リンク（`?b=`）と相関図の圧縮ロケータ（`?r=`）の新設 | — | ✅ 実装完了（実機目視は未実施） |
 | [2026-08-11_progress_colorpalette-slots.md](./2026-08-11_progress_colorpalette-slots.md) | `ColorPalette` の配色スロット確定（7 枠・`Role`・`AppliesTo`）と全作品展開 | **T-20** | ✅ 全作品展開完了（`addon-ai-tag` での `--force-palette` 再実行の要否と、`BodyPart` 自動検出の未達が残） |
 | [2026-07-29_progress_belonging-faction-typedef.md](./2026-07-29_progress_belonging-faction-typedef.md) | `Belonging` の `$Def_Faction[]` 化・`$dictRef` 参照解決 | **T-33** | ⚠️ 実装完了・実機目視と Workers 側判断が残 |
 | [2026-07-18_progress_roleplay-prompt-en-phase4.md](./2026-07-18_progress_roleplay-prompt-en-phase4.md) | ロールプレイプロンプト EN 版の着手前調査 | **T-06** | 📝 着手条件は User 確認 2 件 |
@@ -395,7 +391,6 @@
 | [2026-07-13_progress_colorpalette-schema.md](./2026-07-13_progress_colorpalette-schema.md) | `ColorPalette` スキーマ・配色抽出 | **T-20** | ⚠️ 実装済み・User レビュー待ち（AIHints への導出は完了） |
 | [2026-07-11_progress_appearancedetail-images.md](./2026-07-11_progress_appearancedetail-images.md) | AppearanceDetail 参考画像の一括登録 | **T-23** | ⚠️ 割当確認待ち |
 | [2026-07-06_progress_unibytelive-formalname-draft.md](./2026-07-06_progress_unibytelive-formalname-draft.md) | アルベッツの苗字・コードネーム下書き | **T-22** | ⚠️ User レビュー中 |
-| [2026-07-02_progress_addon-ai-tag-reverse-merge-incident.md](./2026-07-02_progress_addon-ai-tag-reverse-merge-incident.md) | 逆マージ事故の記録と是正 | **T-10 / T-31** | 🟡 反省事項の文書化は完了・`addon-ai-tag` 側後日談のみ保留 |
 | [2026-06-28_progress_conversationpattern-handoff.md](./2026-06-28_progress_conversationpattern-handoff.md) | ConversationPattern 補完の引き継ぎ | **T-21** | ⚠️ User 入力待ち |
 | [2026-06-25_progress_localization-summary-inputs.md](./2026-06-25_progress_localization-summary-inputs.md) | Localization Summary の入力チェックリスト | **T-24** | ⚠️ 残 7 件 |
 | [2026-06-24_progress_localization-db.md](./2026-06-24_progress_localization-db.md) | Localization レイヤーの実装 | **T-24** | ⚠️ 原作者確認・項目追加が継続 |
