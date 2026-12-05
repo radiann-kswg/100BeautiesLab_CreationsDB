@@ -44,12 +44,30 @@ export function markAIImagePolicySync(repoRoot, phase, complete = false, { bucke
   writeFileSync(file, JSON.stringify(marker));
 }
 
+/**
+ * `$EnumDef_Progress` から AI_Unready な Progress 値を集める。CreationsAI の `buildProgressUnreadySet` と同じ規則
+ * （`AI_Unready` の boolean → 未宣言なら `isForSecondary === true`）。どちらでもない段階は許可側へ落とさず止める。
+ */
+function progressUnreadySet(globalMeta) {
+  const enumDef = globalMeta.General?.$VarsDef?.$EnumDef_Progress;
+  if (!enumDef || typeof enumDef !== 'object') throw new Error('AI画像ポリシー: $EnumDef_Progress を読めません');
+  const values = new Set();
+  for (const [key, entry] of Object.entries(enumDef)) {
+    if (!entry || typeof entry !== 'object') continue;
+    const unready = typeof entry.AI_Unready === 'boolean' ? entry.AI_Unready : entry.isForSecondary === true || null;
+    if (unready === null) throw new Error(`AI画像ポリシー: $EnumDef_Progress の ${key} に AI_Unready の宣言がありません`);
+    if (unready && entry.Progress != null) values.add(entry.Progress);
+  }
+  return values;
+}
+
 /** 元データ全体から直接宣言された画像だけを allow に加え、共有画像の deny を合成する。 */
 export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
   const dataDir = join(repoRoot, 'data');
   const files = new Map(policyFiles(repoRoot).map((file) => [relative(dataDir, file).replace(/\\/g, '/'), JSON.parse(readFileSync(file, 'utf8'))]));
   const globalMeta = files.get('db_meta.json');
   if (!globalMeta?.CreationWorks || !files.has('db_type.json')) throw new Error('AI画像ポリシー: グローバルメタ/typedefがありません');
+  const unreadyProgress = progressUnreadySet(globalMeta);
   const byDir = new Map(Object.entries(globalMeta.CreationWorks).map(([key, info]) => [info.Works_Dir || key.slice(1), { key, info }]));
   const workFile = (dir, file) => files.get(`${dir}/DataBases/${file}`) ?? files.get(`${dir}/${file}`);
   const imageRoots = [...byDir].map(([dir, work]) => `${posix.normalize(`data/${work.info.Works_ImagesDir || `${dir}/Images`}`)}/`);
@@ -182,12 +200,14 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
       const flags = [work?.info.Works_Hidden, dbEntry?.DB_Hidden, record.AI_Optout];
       // 作品・DB・カテゴリの AI_Optout は三値（true 除外 / null 非推奨 / false 通常）。null は許可したうえで、画像を公式参照から外す
       const parentOptouts = [work?.info.AI_Optout, dbEntry?.AI_Optout, secondary?.AI_Optout];
-      const allowed = Boolean(work && dbEntry) && isPublicRecord(record) && flags.every((flag) => flag === undefined || flag === false)
+      const rightsAllowed = Boolean(work && dbEntry) && isPublicRecord(record) && flags.every((flag) => flag === undefined || flag === false)
         && parentOptouts.every((flag) => flag === undefined || flag === null || flag === false);
+      // 充填軸（Progress の AI_Unready）はレコードと自分の画像だけを外す。参照先への拒否は権利軸だけ伝える（CreationsAI と同じ）
+      const allowed = rightsAllowed && !unreadyProgress.has(record.Progress);
       const parentDiscouraged = parentOptouts.includes(null);
       const index = buildIdxValue(record, idxSpec);
       if (index !== '') entry[allowed ? 'allowed' : 'denied'].push(index);
-      if (!allowed) filterAIImageReferences(record.AIHints, (ref) => { permission.add(ref, false); return false; });
+      if (!rightsAllowed) filterAIImageReferences(record.AIHints, (ref) => { permission.add(ref, false); return false; });
       for (const [field, value] of Object.entries(record.Images ?? {})) {
         for (const raw of Array.isArray(value) ? value : [value]) {
           const paths = imagePaths(raw, context, field);
@@ -195,9 +215,10 @@ export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
           const options = { resolveTargetFields: (link) => linkTarget(link, context)?.fields };
           const optout = resolveAssetAIOptout(record, fields, field, raw, options);
           const permitted = allowed && optout !== true;
-          // cross-link単独ではtarget側の許可を立証しない。拒否はどちらからでも、全 `_IsoPath` へ効かせる。
+          // cross-link単独ではtarget側の許可を立証しない。権利の拒否はどちらからでも、全 `_IsoPath` へ効かせる。
           for (const path of resolved) {
-            if (!raw?._DBCrossLinkPath || !permitted) permission.add(path, permitted && existsSync(join(repoRoot, path)));
+            if (!raw?._DBCrossLinkPath) permission.add(path, permitted && existsSync(join(repoRoot, path)));
+            else if (!rightsAllowed || optout === true) permission.add(path, false);
           }
           if (optout === null || parentDiscouraged) for (const path of resolved) discouraged.add(path);
           if (isAIGeneratedAsset(record, fields, field, raw, options)) {

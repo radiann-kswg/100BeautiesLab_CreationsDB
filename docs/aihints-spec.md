@@ -280,6 +280,8 @@ AI 生成・進捗の印がある素材と `AI_Optout: null` の素材は、公�
 
 作品・DB・二次創作カテゴリの `AI_Optout` は三値です（`true` 除外 / `null` 非推奨 / `false`・未指定は通常）。`null` の層の下にあるレコードは許可表の `allowed` に入り、その画像は `discouragedPaths` に入ります（`pkg/cloudflare/scripts/build-ai-image-policy.mjs`）。`tools/patch-aihints.mjs` と `migrate-aihints.mjs` は `true` だけを拒否するので、AIHints の生成と D1 投入は通常どおり行い、配信時に Worker が `reference_images` から外します。`Works_Hidden` / `DB_Hidden` / `isPrivate` とレコードの `AI_Optout` は今までどおり `true` で除外します。
 
+Progress が `$EnumDef_Progress` で `AI_Unready` と宣言された段階のレコードも `allowed` から外し、そのレコード自身の画像・VRM を許可しません（2026-12-05）。判定は CreationsAI の `buildProgressUnreadySet()` と同じで、`AI_Unready` の boolean、未宣言なら `isForSecondary === true` を使い、どちらでもない段階があれば許可表を作りません。`AI_Unready` は権利ではなく充填の軸なので、`_DBCrossLinkPath` や AIHints の `reference_images` で指した参照先の画像へは拒否を伝えず、参照先自身の判定に任せます。Progress の無いレコードは通常どおり許可します。
+
 API は実ファイルと利用許諾を確認した `VRMs` の参照を `vrmReferences` で照合します。画像・VRM の AI 生成と進捗の印は、API の応答に残るアセットに絞って返します。許可表に追加項目がない場合は空の一覧として扱います。詳しい指定方法は [schema/meta 詳解](schema-meta-processing.md) を参照してください。
 
 許可表の `records[<work>/<db>]` は `{ indexKey, subKeys, allowed, denied }` です（2026-12-04）。ネスト型 `$IndexDef` の DB は `indexKey` がルート名、`subKeys` が子の並びで、`allowed` / `denied` は D1 の `idx_value` と同じ複合トークンです。API はレコード本体から同じトークンを組み立てて照合し（`aiRecordIndex()`）、AIHints の行は `idx_value` で照合します。フラット型は `subKeys: null` で従来の値のままです。`subKeys` を持たない旧形式の表は `indexKey` のドット記法で照合し、形の壊れた `subKeys` を持つ表は不明な表として扱います。

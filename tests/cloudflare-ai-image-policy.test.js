@@ -27,7 +27,11 @@ const blockedFile = image('Alpha', 'arts', 'blocked-file');
 const blockedField = image('Alpha', 'cardDesign', 'card');
 image('Alpha', 'unknown', 'mystery');
 const hintOnly = image('Alpha', 'arts', 'hint-only');
-const globalMeta = { CreationWorks: { '#Works_Alpha': {}, '#Works_Beta': {} } };
+const globalMeta = { CreationWorks: { '#Works_Alpha': {}, '#Works_Beta': {} }, General: { $VarsDef: { $EnumDef_Progress: {
+  '#Progress_Released': { Progress: 'released', AI_Unready: false },
+  '#Progress_Creating': { Progress: 'nowCreating', AI_Unready: true },
+  '#Progress_Accepted': { Progress: 'accepted', isForSecondary: true },
+} } } };
 const meta = { Databases: { '#DB_Primary': { AI_Optout: false } } };
 const definition = { $IndexDef: { hashTag: 'Num' }, $DefType: [{ hashTag: 'Images', $type: [
   { hashTag: 'concept_PNGName', $type: '#PNGFileName' },
@@ -295,7 +299,7 @@ describe('AI API image policy', () => {
     expect(explicit.paths).not.toContain(unknown);
     expect(explicit.records['#Works_Alpha/Basics'].allowed).toEqual(['body']);
     expect(explicit.records['#Works_Alpha/Unregistered'].allowed).toEqual([]);
-    json('data/db_meta.json', { CreationWorks: { ...globalMeta.CreationWorks, '#Works_Alpha': { Works_ImagesDir: 'SharedImages' } } });
+    json('data/db_meta.json', { ...globalMeta, CreationWorks: { ...globalMeta.CreationWorks, '#Works_Alpha': { Works_ImagesDir: 'SharedImages' } } });
     const overridden = buildAIImagePolicy(root);
     expect(overridden.paths).toContain('data/SharedImages/Ref_Basics/concept-figure/body.png');
     expect(overridden.paths).not.toContain(declared);
@@ -314,7 +318,7 @@ describe('AI API image policy', () => {
   });
 
   it.each([
-    ['作品', () => json('data/db_meta.json', { CreationWorks: { ...globalMeta.CreationWorks, '#Works_Alpha': { AI_Optout: null } } })],
+    ['作品', () => json('data/db_meta.json', { ...globalMeta, CreationWorks: { ...globalMeta.CreationWorks, '#Works_Alpha': { AI_Optout: null } } })],
     ['DB', () => json('data/Works_Alpha/DataBases/db_meta.json', { Databases: { '#DB_Primary': { AI_Optout: null } } })],
     ['カテゴリ', () => json('data/Works_Alpha/DataBases/db_meta.json', { Databases: { '#DB_Primary': { AI_Optout: false, _Secondaries: [{ AI_Optout: null, _Commons: {} }] } } })],
   ])('%sの AI_Optout: null は非推奨として許可し、画像を公式参照から外す', (_, declare) => {
@@ -330,6 +334,45 @@ describe('AI API image policy', () => {
     } finally {
       json('data/db_meta.json', globalMeta);
       json('data/Works_Alpha/DataBases/db_meta.json', meta);
+    }
+  });
+
+  // CreationsAI の Progress ゲートと同じ基準。Progress の無いレコード（既定の fixture）は許可のまま
+  it.each(['nowCreating', 'accepted'])('Progress: %s のレコードと自分の画像を AI 許可表から外す', (progress) => {
+    const initial = [record, { Num: 2, isPrivate: true, AIHints: { reference_images: { main: hintOnly } } }];
+    try {
+      json('data/Works_Alpha/DataBases/db_Primary.json', [{ ...record, Progress: progress }, initial[1]]);
+      const unready = buildAIImagePolicy(root);
+      expect(unready.records['#Works_Alpha/Primary'].allowed).toEqual([]);
+      expect(unready.paths).not.toContain(ok);
+      json('data/Works_Alpha/DataBases/db_Primary.json', [{ ...record, Progress: 'released' }, initial[1]]);
+      expect(buildAIImagePolicy(root).records['#Works_Alpha/Primary'].allowed).toEqual(['1']);
+    } finally {
+      json('data/Works_Alpha/DataBases/db_Primary.json', initial);
+    }
+  });
+
+  it('Progress の除外は参照先の画像へ伝えず、権利の拒否だけを伝える', () => {
+    const betaMeta = { Databases: { '#DB_Primary': { AI_Optout: true } } };
+    const beta = [{ Num: 3, AI_Optout: false, Images: { arts_PNGPath: [{ _DBCrossLinkPath: { _Work: 'Alpha', _DB: 'Primary', _Field: 'arts_PNGPath', _IsoPath: 'shared' } }] } }];
+    try {
+      json('data/Works_Beta/DataBases/db_meta.json', { Databases: { '#DB_Primary': { AI_Optout: false } } });
+      json('data/Works_Beta/DataBases/db_Primary.json', [{ ...beta[0], Progress: 'nowCreating' }]);
+      const built = buildAIImagePolicy(root);
+      expect(built.records['#Works_Beta/Primary'].allowed).toEqual([]);
+      expect(built.paths).toContain(shared);
+    } finally {
+      json('data/Works_Beta/DataBases/db_meta.json', betaMeta);
+      json('data/Works_Beta/DataBases/db_Primary.json', beta);
+    }
+  });
+
+  it('AI_Unready も isForSecondary: true も無い進捗段階があれば許可表を作らない', () => {
+    try {
+      json('data/db_meta.json', { ...globalMeta, General: { $VarsDef: { $EnumDef_Progress: { '#Progress_New': { Progress: 'new' } } } } });
+      expect(() => buildAIImagePolicy(root)).toThrow('#Progress_New');
+    } finally {
+      json('data/db_meta.json', globalMeta);
     }
   });
 
@@ -354,7 +397,7 @@ describe('AI API image policy', () => {
     expect(() => finalizeAIImagePolicy(root)).toThrow('同一ソース');
   });
 
-  it('実データの61アイドル衣装とD-Vines対象4人をAI出力から除外する', () => {
+  it('実データの61アイドル衣装・D-Vines対象4人・未着手と仮公開のレコードをAI出力から除外する', () => {
     const repoRoot = fileURLToPath(new URL('../', import.meta.url));
     const actual = buildAIImagePolicy(repoRoot);
     const primary = JSON.parse(readFileSync(join(repoRoot, 'data/Works_NumberTales/DataBases/db_Primary.json'), 'utf8'));
@@ -368,7 +411,8 @@ describe('AI API image policy', () => {
     }
     const allowed = actual.records['#Works_NumberTales/SemiPrimary'].allowed;
     for (const index of ['3/3', '7/7', '8/8', '22/22']) expect(allowed).not.toContain(index);
-    expect(allowed).toContain('266');
-    expect(allowed).toContain('314');
+    // 266（notProceeded）・314（stillTentative）は Progress の AI_Unready で外れ、カテゴリの除外は他の公開レコードへ広がらない
+    for (const index of ['266', '314']) expect(allowed).not.toContain(index);
+    for (const index of ['111', '333']) expect(allowed).toContain(index);
   });
 });

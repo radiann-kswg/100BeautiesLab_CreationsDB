@@ -468,6 +468,8 @@ DB とカテゴリ単位の `AI_Optout` は**権利上の可否**を表します
 
 「付与不可」と「付与不要」は別物です（`docs/ai-hints-usage.md` §7）。前者は権利判断なので保守モードも含めて全モードを止めますが、後者は新規付与だけを見送るものであり、既存 AIHints の保守（`--resync-structural` 等）は妨げません。
 
+addon-ai-tag の AI API（Worker）は、`AI_Unready` な Progress のレコードとそのレコード自身の画像を許可表から外します（2026-12-05。CreationsAI のデータセットと同じ基準。`docs/aihints-spec.md`）。
+
 #### `AI_Unready`（`$EnumDef_Progress` の各エントリ）
 
 進捗段階そのものに「AIHints を作るには未成熟」という宣言を持たせ、ツール側に語彙のハードコードを置かないための仕組みです。

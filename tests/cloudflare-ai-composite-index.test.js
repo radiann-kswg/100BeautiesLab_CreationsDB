@@ -72,7 +72,7 @@ const image = (db, value) => {
 };
 
 const W = '#Works_Mecha';
-const globalMeta = { CreationWorks: { [W]: {} } };
+const globalMeta = { CreationWorks: { [W]: {} }, General: { $VarsDef: { $EnumDef_Progress: { '#Progress_Released': { Progress: 'released', AI_Unready: false } } } } };
 const workMeta = { Databases: { '#DB_Primary': { AI_Optout: false }, '#DB_PrimaryMobs': { AI_Optout: false } } };
 const workType = {
   $IndexDef: { hashTag: 'Num', $type: '#Number' },

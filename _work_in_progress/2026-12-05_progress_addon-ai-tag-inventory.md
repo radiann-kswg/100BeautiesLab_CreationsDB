@@ -109,3 +109,11 @@ main の計画（`develop` の `2026-12-05_progress_ai-optout-trit.md`、未 pus
 - 2-1 のうち addon 固有の 3 件（`sub1-addon-issues-87-88` / `aihints-refactor` / `aihints-resync-gate-test`）を `.completed/` へ退避。develop 由来の `issues-87-88-appearance` / `corefolder-wip-vrms` は、取り込みマージで衝突しないよう develop 側で退避する（main の担当）。
 - 台帳の状態一覧を更新（A2 クローズ、A12 `--apply-vision-results`・A13 Num 64 の配色・A14 整形だけの自動 PR を追加）。
 - 案A の addon 側: `build-ai-image-policy.mjs` で作品・DB・カテゴリの `AI_Optout: null` を許可＋`discouragedPaths` に変更。`tests/cloudflare-ai-image-policy.test.js` と `tests/patch-aihints.gates.test.js`（`null` を許す型検査・未整理二次創作 DB は `DB_Hidden` で除外）を新仕様へ追従。`patch-aihints.mjs` は変えない（代表参照からの除外は配信時に Worker が `discouragedPaths` で行い、User の「有力候補から外れる形ならよい」に合う）。
+
+## 追記: Worker の許可表に Progress（AI_Unready）判定を追加（2026-12-05）
+
+- 背景: 案A の反映後、Worker の許可表は Progress を見ておらず、CreationsAI が外している進捗未成熟のレコードを AI API が返していた。User 判断で CreationsAI と同じ基準にそろえる（「Worker の許可範囲は今のまま」の方針は撤回）。
+- 変更: `build-ai-image-policy.mjs` に `progressUnreadySet()`（CreationsAI の `buildProgressUnreadySet()` と同じ規則）を追加。`AI_Unready` な Progress のレコードを `records.allowed` から外し、自分の画像・VRM も許可しない。参照先の画像へは権利の拒否だけを伝える。
+- 実データの差分: 外れるレコード 356 件（null DB の 152 件＝運命線探偵 54・UL Primary 98、既存の 204 件＝NT SelfSecondary 119・SemiPrimary 48 ほか）、新たに許可されるものは 0。画像 491 → 477（14 枚はすべて外れたレコード自身の画像で、公開中のレコードと共有する画像は無いことを確認）、参照 501 → 486。`sync-numbertales-art.mjs --check` は更新 0 件。
+- 検証: `npx vitest run --dir tests` 2109 passed / 1 skipped。
+- 未完了: コミット・push と Cloudflare 反映（`cf-api-sync`）は User の確認待ち。

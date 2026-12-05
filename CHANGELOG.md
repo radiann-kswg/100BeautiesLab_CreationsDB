@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### AI API の許可表に Progress（`AI_Unready`）の判定を足し、CreationsAI と同じ範囲にそろえる（2026-12-05・addon-ai-tag）
+
+- `pkg/cloudflare/scripts/build-ai-image-policy.mjs`: `$EnumDef_Progress` で `AI_Unready` と宣言された Progress のレコードを `records.allowed` から外し、そのレコード自身の画像・VRM も許可しない。判定は CreationsAI の `buildProgressUnreadySet()` と同じ（`AI_Unready` の boolean → 未宣言なら `isForSecondary === true`。どちらでもない段階があれば許可表を作らない）。参照先の画像へは権利の拒否だけを伝える。理由: CreationsAI のデータセットが外している進捗未成熟のレコードを、Worker の AI API が返していたため（User 判断・2026-12-05）。
+- 影響: 実データで 356 レコードが外れる（運命線探偵 Primary 24・PrimaryDealer 10・MinorsDealer 20、アンオースドロジカ Primary 98・PrimaryMobs 14、ナンバーテールズ SelfSecondary 119・SemiPrimary 48・Primary 10・PrimaryHuman 1・SemiPrimaryHuman 2、獣爾騎兵 Primary 4、豹変系女子 PrimaryStabilities 3・SemiPrimary 3）。新たに許可されるものはない。画像は 491 → 477、参照は 501 → 486。`tools/sync-numbertales-art.mjs --check` の結果は変わらない。
+- `tests/cloudflare-ai-image-policy.test.js` / `tests/cloudflare-ai-composite-index.test.js`: fixture に `$EnumDef_Progress` を足し、未成熟レコードの除外、参照先へ伝えないこと、宣言漏れで止まることを確かめる。実データ検査の SemiPrimary 266（notProceeded）・314（stillTentative）は除外側の期待へ移した。
+- 下流への波及: なし（addon-ai-tag の AI API だけ）。反映には `cf-api-sync` の許可表再生成が要る。
+
 ### AI API の許可表で、作品・DB・カテゴリの `AI_Optout: null` を許可＋非推奨として扱う（2026-12-05・addon-ai-tag）
 
 - `pkg/cloudflare/scripts/build-ai-image-policy.mjs`: 作品・DB・二次創作カテゴリの `AI_Optout` を三値で読む。`true` は従来どおり除外、`null` はレコードを許可したうえで画像を `discouragedPaths` に入れ、Worker が AIHints の `reference_images` から外す。`Works_Hidden` / `DB_Hidden` / `isPrivate` とレコードの `AI_Optout` は変えない。理由: develop で定義した `null`（非推奨・利用可）を、許可表が除外として読んでいたため（develop の同日項目「下流への波及」）。作品単位の `AI_Optout` も同じ合成に加えた。
