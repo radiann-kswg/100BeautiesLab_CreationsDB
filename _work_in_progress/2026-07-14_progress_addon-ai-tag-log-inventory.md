@@ -102,21 +102,24 @@
 > 共通のファイルであり、AIHints 固有の項目を書き込むと取り込みマージのたびに衝突しやすい。
 > そのため **AIHints の残課題は本ログに集約**する。
 
-**状態一覧（2026-07-29 更新）**
+**状態一覧（2026-12-05 更新。実測は `2026-12-05_progress_addon-ai-tag-inventory.md`）**
 
 | 項目 | 状態 | 備考 |
 | --- | --- | --- |
-| A1 `natural_language_description` が全件 `null` | 🔴 継続 | 別経路で埋める設計が要る |
-| A2 `TODO: marking placement` 4 件 | 🔴 継続 | Num 29 / 58 / 85 / 92 |
-| A3 `AIHints` 未保持 13 件 / `ColorPalette` 未保持 1 件 | 🔴 継続 | 2026-07-29 も実測不変 |
+| A1 `natural_language_description` が全件 `null` | 🔴 継続 | 12-05 実測: 全 DB の `common` でほぼ全件 `null`（NT Primary 93/93、SemiPrimary 11/12、SelfSecondary 5/7、獣爾騎兵 6/6、豹変系女子 11/11、PrimaryHuman 2/2）。創作判断が要る枠 |
+| A2 `TODO: marking placement` 4 件 | ✅ **クローズ** | 12-05 実測で 0 件 |
+| A3 `AIHints` 未保持 13 件 / `ColorPalette` 未保持 1 件 | 🔴 継続 | 12-05 実測: NT Primary は 103 件中 93 件が保持（PrimaryHuman 分離で母数が変化）。他 DB の付与状況は A1 の欄を参照 |
 | A4 CI の自動 PR 作成が未実証 | ✅ **クローズ** | PR #14 で実証（2026-07-25） |
 | A5 `--suggest --force` の運用 | 🟢 運用ルールとして確定 | `docs/ai-hints-usage.md` §9.9 / §9.10 |
-| A6 `migrate-aihints.mjs` の per-record opt-out | 🔴 継続（latent） | `#DB_Secondary` へ seed する前に必須 |
+| A6 `migrate-aihints.mjs` の per-record opt-out | 🔴 継続 | SelfSecondary（D-Vines カテゴリ）に AIHints が入ったため latent ではない。配信は AI 許可表（カテゴリ単位も判定）で止まっており、D1 に行が入る多層防御の穴として残る |
 | A7 `_Secondaries` マッチャの三重化 | 🔴 継続 | **`develop` 側 T-08 項目 1** として登録済み |
 | A8 `CLASS_NAMES_EN` のレジスタ乖離 | 🟡 User 判断待ち | **`develop` 側 T-08 項目 7** として登録済み |
 | A9 `extract-enum-lists-to-dictionaries.mjs` のシェバン残存 | 🔴 継続 | **`develop` 側 T-08 項目 6** として登録済み |
 | A10 母艦 T-02 の誤記 | ✅ **クローズ** | `develop` 側で訂正 → 2026-07-29 に T-02 ごと畳まれた |
-| A11 検索テストの API プレフィックス分岐 | 🟡 本ブランチは対処済み | **`develop` 側でも同じ修正が要る**（下記） |
+| A11 検索テストの API プレフィックス分岐 | 🟡 本ブランチは対処済み | **`develop` 側でも同じ修正が要る**（下記）。12-05 も develop 未対応 |
+| A12 `--apply-vision-results` の実データ実行が未検証 | 🔴 継続 | `2026-08-08_progress_aihints-refactor.md` から引き継ぎ（12-05） |
+| A13 Num 64 の `common.palette_priority` が旧割り当て | 🟡 User 判断待ち | `2026-08-14_progress_aihints-resync-gate-test.md` から引き継ぎ。12-05 実測でも AIHints は `secondary: #6AA6D7` / `accent: #F26383`、ColorPalette は Secondary `#F26383`。直すには `--force-palette`（確定値の上書き） |
+| A14 構造的再同期の自動 PR が整形だけの差分でも作られる | 🔴 継続 | PR #106（12-04）は JSON として差分 0。develop 側の 1 行書式を再同期ツールが展開し直すため、develop の取り込みのたびに再発しうる |
 
 > **`develop` 所有ファイルの課題（A7 / A9 / A11）は本ブランチで直さないこと。**
 > 逆マージ禁止のため、本ブランチで触ると永久分岐します（A8 は加えて創作判断が要る）。

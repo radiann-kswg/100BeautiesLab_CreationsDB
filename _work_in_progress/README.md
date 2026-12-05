@@ -36,15 +36,17 @@
 
 | ログ                                                                                                                               | 主題                                                           | 状態                              |
 | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------- |
+| [2026-12-05_progress_addon-ai-tag-inventory.md](./2026-12-05_progress_addon-ai-tag-inventory.md) | 本ブランチの現状確認・ログ棚卸し・`AI_Optout` 三値化（案A）の取り込み | 🟢 現行（CreationsAI → push の順で反映待ち） |
+| [2026-11-24_progress_issue63-image-costume-map.md](./2026-11-24_progress_issue63-image-costume-map.md) | 画像ごとの形態・衣装・参考用区分（Issue #63） | 🟡 User 確認待ち（44・66・85 のハロウィン画像）・衣装セレクタ未実装 |
 | [.completed/2026-11-28_progress_addon-merge-human-db-split.md](./.completed/2026-11-28_progress_addon-merge-human-db-split.md) | `develop` 取り込みマージ（`483b1c52`）。人間キャラクターの DB 分離へ AIHints を追従 | ✅ 完了・退避済み |
 | [2026-11-20_progress_appearance-policy-tools.md](./2026-11-20_progress_appearance-policy-tools.md) | #60の外見校正・#62のAI除外・AppearanceDetail補助CLIとCreationsAI追従 | 実装・公開データセット・本番API検証完了（#63と自動推定は別課題） |
 | [2026-11-19_progress_aihints-shauer-sinister.md](./2026-11-19_progress_aihints-shauer-sinister.md) | AIHints を獣爾騎兵・豹変系女子へ拡張（作品別の形態キー / 索引キー、17 件へ付与） | 🟢 現行（下流 2 リポジトリの形態キー対応と、創作判断が要る枠の入力が残る） |
 | [2026-09-06_progress_aihints-seed-semiprimary-selfsecondary.md](./2026-09-06_progress_aihints-seed-semiprimary-selfsecondary.md) | AIHints seed 本体（SemiPrimary 11 件 / SelfSecondary 7 件）。下流 CreationsAI Issue #1 依頼1 | 🟢 現行（視覚 TODO の補完が残る） |
 | [2026-08-19_progress_aihints-optout-dvines.md](./2026-08-19_progress_aihints-optout-dvines.md)                     | `D-Vines` / 未整理枠への `AI_Optout` 宣言 ＋ opt-out テスト回路の整備 | 🟢 現行（`migrate-aihints` のカテゴリ単位対応が残る） |
-| [2026-08-08_progress_aihints-refactor.md](./2026-08-08_progress_aihints-refactor.md)                                               | `develop` 取り込みマージ ＋ AIHints 固有コードの同種リファクタ | 🟢 現行（実地実行の確認が残る）   |
+| [.completed/2026-08-08_progress_aihints-refactor.md](./.completed/2026-08-08_progress_aihints-refactor.md)                         | `develop` 取り込みマージ ＋ AIHints 固有コードの同種リファクタ | ✅ 完了・退避済み（残りは台帳 A12） |
 | [.completed/2026-07-29_progress_addon-ai-tag-merge.md](./.completed/2026-07-29_progress_addon-ai-tag-merge.md)                     | `develop` 取り込みマージ（`46a3845`）＋ 本ブランチの棚卸し     | ✅ 完了・退避済み                 |
 | [2026-07-17_progress_aihints-scope-semiprimary-selfsecondary.md](./2026-07-17_progress_aihints-scope-semiprimary-selfsecondary.md) | AIHints の適用範囲（SemiPrimary / SelfSecondary）の基盤整備    | ⚠️ seed 本体は 2026-09-06 に完了。残 3 件が継続 |
-| [2026-07-14_progress_addon-ai-tag-log-inventory.md](./2026-07-14_progress_addon-ai-tag-log-inventory.md)                           | 本ブランチのログ棚卸し記録＋**AIHints 残課題台帳（A1〜A11）**  | 🟢 台帳（AIHints の残課題はここ） |
+| [2026-07-14_progress_addon-ai-tag-log-inventory.md](./2026-07-14_progress_addon-ai-tag-log-inventory.md)                           | 本ブランチのログ棚卸し記録＋**AIHints 残課題台帳（A1〜A14）**  | 🟢 台帳（AIHints の残課題はここ） |
 
 > **AIHints の残課題は統合母艦ではなく `2026-07-14_progress_addon-ai-tag-log-inventory.md` の
 > 「AIHints 残課題台帳」に集約**しています。母艦は `develop` と共通のファイルであり、AIHints 固有の項目を
@@ -87,6 +89,12 @@
 ## 完了（.completed へ退避済み）
 
 以下のファイルは実装・検証が完了し、`_work_in_progress/.completed/` へ移動済みです（Git 管轄外）。
+
+### 2026-12-05 addon-ai-tag 棚卸しで追加退避（3件・本ブランチ固有）
+
+- `2026-12-03_progress_sub1-addon-issues-87-88.md`（PR #89 / #90 / #92 の取り込みと Issue #87 のクローズまで確認済み。未完了なし）
+- `2026-08-08_progress_aihints-refactor.md`（`--clean` 付き D1 投入と `migrate.mjs` 本体は、その後の `cf-api-sync` 本番 run の成功で確認済み。残る `--apply-vision-results` の実データ未検証は台帳 A12 へ）
+- `2026-08-14_progress_aihints-resync-gate-test.md`（テスト修正は着地済み。Num 64 の `palette_priority` の扱いは台帳 A13 へ）
 
 ### 2026-12-05 棚卸しで追加退避（3件）
 
@@ -386,6 +394,8 @@
 ---
 
 ## 整理履歴
+
+- **2026-12-05、addon-ai-tag 側で 3 件を `.completed/` へ退避（`sub1`）。** 台帳の状態一覧を実測で更新し（A2 クローズ、A12〜A14 を追加）、整形だけの自動再同期 PR #106 はマージせずクローズした。詳細は `2026-12-05_progress_addon-ai-tag-inventory.md`。
 
 - **2026-12-05 の棚卸しで進捗ログ 3 件を退避。** 古い表示検証・性能計測・テストの一時出力 31 ファイル（約 0.77 MiB）は `main` の `.cache/.archive/2026-12-05/` へ元の構成で移動。進行中の `AI_Optout` の作業ツリーと関連キャッシュは整理範囲から除外した。
 

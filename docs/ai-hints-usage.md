@@ -282,7 +282,7 @@ https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primar
 >
 > **獣爾騎兵（`Works_ShauErRiders`）/ 豹変系女子（`Works_SinisterChangingGirls`）**（2026-11-19）: `AI_Optout: false` 化に合わせて対応済みです。本セクションの TODO 雛形・視覚解析フローは使わず、§9.12 の経路で生成します。
 >
-> **`Secondary` / `Proxy` 等、およびその他の作品**（`Works_FLInvestigator78` / `Works_UnauthedLogica` / `Works_PastDivers` / `Works_DestinyFoxRecords` ほか）へ適用する際は、まず作品別 schema（`db_type.json($VersDef)`）へ `$Def_AIHints` 一式を宣言してください（未宣言の作品は `skipped-no-typedef` で止まり、NumberTales の雛形は流れません）。そのうえで画像ディレクトリ構造・`Images.*_PNGPath` 規則の差異を個別に検証してください。なお `#DB_Secondary` は `_Secondaries` の全カテゴリが `AI_Optout: true`（第三者デザインを含むため）であり、対象外です（カタログ直下の `#DB_UnprocessedSecondary` も `DB_Hidden: true` / `AI_Optout: true`）。
+> **`Secondary` / `Proxy` 等、およびその他の作品**（`Works_FLInvestigator78` / `Works_UnauthedLogica` / `Works_PastDivers` / `Works_DestinyFoxRecords` ほか）へ適用する際は、まず作品別 schema（`db_type.json($VersDef)`）へ `$Def_AIHints` 一式を宣言してください（未宣言の作品は `skipped-no-typedef` で止まり、NumberTales の雛形は流れません）。そのうえで画像ディレクトリ構造・`Images.*_PNGPath` 規則の差異を個別に検証してください。なお `#DB_Secondary` は `_Secondaries` の全カテゴリが `AI_Optout: true`（第三者デザインを含むため）であり、対象外です（カタログ直下の `#DB_UnprocessedSecondary` は `DB_Hidden: true` のため対象外。2026-12-05 に `AI_Optout` は `null`〈非推奨〉へ変わった）。
 
 ### 9.1 ワークフロー全体像
 

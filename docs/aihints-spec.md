@@ -278,6 +278,8 @@ Cloud Run POST /generate
 
 AI 生成・進捗の印がある素材と `AI_Optout: null` の素材は、公式デザイン参照の自動選定で非推奨です。許可済みの画像は `Images` に残り、非推奨の実パスを記録した `discouragedPaths` と旧形式の `generatedPaths` を使って、AIHints の `reference_images` から外します。`tools/patch-aihints.mjs` の参照画像選定にも同じ判定を使います。
 
+作品・DB・二次創作カテゴリの `AI_Optout` は三値です（`true` 除外 / `null` 非推奨 / `false`・未指定は通常）。`null` の層の下にあるレコードは許可表の `allowed` に入り、その画像は `discouragedPaths` に入ります（`pkg/cloudflare/scripts/build-ai-image-policy.mjs`）。`tools/patch-aihints.mjs` と `migrate-aihints.mjs` は `true` だけを拒否するので、AIHints の生成と D1 投入は通常どおり行い、配信時に Worker が `reference_images` から外します。`Works_Hidden` / `DB_Hidden` / `isPrivate` とレコードの `AI_Optout` は今までどおり `true` で除外します。
+
 API は実ファイルと利用許諾を確認した `VRMs` の参照を `vrmReferences` で照合します。画像・VRM の AI 生成と進捗の印は、API の応答に残るアセットに絞って返します。許可表に追加項目がない場合は空の一覧として扱います。詳しい指定方法は [schema/meta 詳解](schema-meta-processing.md) を参照してください。
 
 許可表の `records[<work>/<db>]` は `{ indexKey, subKeys, allowed, denied }` です（2026-12-04）。ネスト型 `$IndexDef` の DB は `indexKey` がルート名、`subKeys` が子の並びで、`allowed` / `denied` は D1 の `idx_value` と同じ複合トークンです。API はレコード本体から同じトークンを組み立てて照合し（`aiRecordIndex()`）、AIHints の行は `idx_value` で照合します。フラット型は `subKeys: null` で従来の値のままです。`subKeys` を持たない旧形式の表は `indexKey` のドット記法で照合し、形の壊れた `subKeys` を持つ表は不明な表として扱います。
