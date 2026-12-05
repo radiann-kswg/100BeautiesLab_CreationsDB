@@ -6,7 +6,7 @@ const raw = fs.readFileSync(inp, 'utf8').replace(/\r\n/g, '\n');
 const b = (raw.match(/BEGIN:VEVENT/g) || []).length, e = (raw.match(/END:VEVENT/g) || []).length;
 if (b !== e || !raw.trimEnd().endsWith('END:VCALENDAR')) { console.error(`CORRUPT begin=${b} end=${e}`); process.exit(3); }
 const text = raw.replace(/\n[ \t]/g, ''); // 折返し行の連結
-const unesc = s => s.replace(/\\n/g, '\n').replace(/\\,/g, ',').replace(/\;/g, ';').replace(/\\\\/g, '\\');
+const unesc = s => s.replace(/\\([nN,;\\])/g, (_, c) => (c === 'n' || c === 'N' ? '\n' : c)); // ICS エスケープ(\n \, \; \\)を1回で戻す
 const events = [];
 for (const blk of text.split('BEGIN:VEVENT').slice(1)) {
   const body = blk.split('END:VEVENT')[0];

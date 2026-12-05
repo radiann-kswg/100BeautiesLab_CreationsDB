@@ -28,7 +28,7 @@ if (!folder) { console.log('ERROR --folder が必要'); process.exit(2); }
 if (check) { const f = await list(); console.log(`CHECK OK folder=${folder} files=${f.length}`); process.exit(0); }
 if (!file || !name) { console.log('ERROR --file と --name が必要'); process.exit(2); }
 const local = fs.readFileSync(file); console.log(`LOCAL bytes=${local.length} sha256=${sha(local)}`);
-const files = (await list(` and name='${name.replace(/'/g, "\\'")}'`));
+const files = (await list(` and name='${name.replace(/[\\']/g, '\\$&')}'`));
 if (!files.length) { console.log('ACTION create-failed reason=対象名のファイルが無い（SAは新規作成不可。ユーザーが空ファイルを1回作る）'); process.exit(1); }
 const latest = files[0]; console.log(`EXISTING id=${latest.id} modified=${latest.modifiedTime} copies=${files.length}`);
 const cur = Buffer.from(await (await api(t, `https://www.googleapis.com/drive/v3/files/${latest.id}?alt=media&supportsAllDrives=true`)).arrayBuffer());
