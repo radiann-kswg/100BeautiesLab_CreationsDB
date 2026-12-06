@@ -29,3 +29,10 @@
 - GeneratorsAI と ShapeChangerAI の稼働中サービスを両形態で dry-run した。NTS-333 は両サービスで幾何学的な光輪と青い丸ブローチ1個を確認。NTS-78 は両サービスとも旧内訳で、いずれも CreationsAI `13db8c4` を固定していた。現行公開 manifest を ShapeChangerAI のローカルプレビューに渡した場合も、尾の構造は新内訳、外見説明は旧内訳だった。画像の本番生成は行っていない。
 - JsonCharacterDB-Framework と RadianNs_SecondaryWorksDB の同期マニフェストは `data/**` を取り込まない。今回の作品データ修正は CreationsAI 経由で配布する。
 - 残りは PR #115 の取り込み、CreationsAI の再同期、GeneratorsAI と ShapeChangerAI の参照更新・再デプロイ後の入力確認。Issue のコメントに検証結果を記録した。 [#88 のコメント](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/88#issuecomment-7454330746) · [#114 のコメント](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/114#issuecomment-7454326387)
+
+## #115 取り込み後の再デプロイ（2026-12-06）
+
+- PR #115 のマージコミット `2a4182e9` を取り込んだ CreationsAI 公開版 `23dadcd` の通常版・学習用 manifest で、NTS-78 の `TailsUnit` と共通 `AIHints` が上段7本・2束、下段1本・1束に一致した。 [配布ジョブ](https://github.com/radiann-kswg/100BeautiesLab_CreationsAI/actions/runs/47627799741)
+- GeneratorsAI は `develop` と `master` の `_creations-ai` を `23dadcd` に更新した。`master` の `a7875371` から Cloud Run に再デプロイ。自動起動を確認できなかったため既存のデプロイワークフローを手動起動し、成功を確認した。 [PR #92](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/92) · [デプロイ](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/actions/runs/47628603180)
+- ShapeChangerAI は `develop` と `main` の `_creations-ai` を同じ版に更新した。`main` の `5ca81af0` の自動デプロイが成功し、サブモジュールを再帰取得した Actions 環境で全テストが通過した。ローカルの隔離検証は202/203件で、残る1件は ZIP 展開にサブモジュールの Git メタデータがないため失敗した。 [開発版 PR #67](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/67) · [本番版 PR #68](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/68) · [デプロイ](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/actions/runs/47628747310)
+- 再デプロイ後、稼働中の両サービスでヒューマノイド・コアフォルダを dry-run した。4件とも新しい内訳で、旧内訳・生成ジョブの登録はなかった。画像の本番生成は行っていない。 [#114 の完了確認コメント](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/114#issuecomment-7454539971)
