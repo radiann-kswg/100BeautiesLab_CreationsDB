@@ -12,6 +12,447 @@
 - **影響範囲**: `data/db_meta.json` / `data/Localization/db_type.json` / `data/References/db_type.json`（宣言のみ）/ `lib/basic-renders/termOrigin.js`（新規）/ `pages/characters.js` / `pages/sw.js`（import 1 行ずつ）/ `tests/pages.characters.ui-output.test.js`（1 件追加）/ `.agents/skills/localize-proofread/**`・`.claude/skills/**`（生成物）/ `AGENTS.md`・`.github/copilot-instructions.md`（生成物）/ `docs/**` / `_work_in_progress/`（判断台帳・進捗ログ）。SW のルーティング・`_enrichment` の形状・API は変更なし（`Origin` は他の `$Def_*` と同じく `wrapperSummaries` に載る）。
 - **下流への申し送り**: `Origin` は `$Def_TermOrigin` を宣言した meta がある場合だけ描画される。フレームワークだけ取り込む下流は `lib/basic-renders/termOrigin.js` と `pages/*.js` の import を一緒に取り込むこと（片方だけだと wrapper 未登録で `Origin` が生値表示になる）。`_work_in_progress/` の台帳は本リポジトリ固有。
 
+### 作品・DB・カテゴリの `AI_Optout: null` を非推奨として定義（2026-12-05）
+
+- 作品・DB・二次創作カテゴリの `AI_Optout` に `null`（非推奨）を追加した。配下の素材は AI 利用を許可したまま、公式デザイン参照の自動選定から外す。画像/VRM フィールドの `null` と同じ意味で、層の合成は Strong Kleene の or（除外 `true` ＞ 非推奨 `null` ＞ 通常 `false`）。レコードの `AI_Optout` は従来どおり boolean のみ。
+- `tools/patch-appearance-detail.mjs` は、作品・DB・カテゴリの `null` を不許可として扱わなくなった（レコードの `null` は不正として停止する）。
+- `tests/ai-image-policy.test.js` に、`resolveAssetAIOptout` が trit-logic の `or` の畳み込みと全組み合わせで一致することと、作品・DB・カテゴリの `AI_Optout` が三値のどれかであることの検査を足した。
+- データ: 運命線探偵 78 の Primary / PrimaryDealer / MinorArcana / MinorsDealer / UnprocessedDealer、アンオースドロジカの Primary / PrimaryMobs、豹変系女子の SemiPrimary / Regioministrators、ナンバーテールズの UnprocessedSecondary を `null` にし、各作品の画像フィールドへ `AI_Optout` を宣言した。`true` から `null` にした DB は、Progress が `AI_Unready` でないレコードから AI 向けに出る（運命線探偵 78 は Primary 10 件・PrimaryDealer 2 件）。
+- **下流への波及（要取り込み）**: DB・カテゴリの `null` の読み方が下流でそろっていない。CreationsAI の画像の事前検証（`getImageRecordPolicy`）は `null` で停止し、テキスト側（`getAITrainingPolicy`）は許可として読む。addon-ai-tag の Worker 許可表（`build-ai-image-policy.mjs`）は除外として読む。`null` を非推奨（許可＋代表参照から除外）として読むよう、addon-ai-tag と CreationsAI を先にそろえてから、このデータを addon-ai-tag へ流すこと。計画と影響範囲は [進捗ログ](./_work_in_progress/2026-12-05_progress_ai-optout-trit.md)。
+
+### 二次創作ガイドラインの適用範囲を日英に反映（2026-12-05）
+
+- 合意した比較例と作品別注釈の適用範囲を日英の本文に反映した。機械可読版にも11項目の日英の説明と、条件・説明を区別する注釈の分類を収録した。
+
+### GitHub Pages に研究端末をモチーフにした共通テーマを適用（2026-12-05）
+
+- トップ、キャラシート、相関図、擬似 API GUI の配色と書体を統一。英字の見出しと識別子は PenchantManufacture、和文見出しは源石ゴシックP Bold〜Heavy、日英の本文は源石ゴシックP Medium を使う。書体は WOFF2 で同梱した。
+- キャラクター一覧にスクロール追従する DB タブを追加。詳細は左にポートレートとギャラリー、右に基本情報と説明を配置する。画面幅・高さが十分なときは 7:5 のパネル内で両欄をスクロールできる。狭い画面では画像・本文を縦に積み、サムネイルは横一列に並べる。
+- 詳細ギャラリーで追加画像を開いた後とライトボックスを閉じた後のキーボードフォーカスを調整した。画像の取得に失敗した場合は代替表示を出す。
+- 相関図の盤面を広げ、区画ラベル、ノードの数字と識別子、関係先と描画件数を読みやすくした。接続線のない層は画面幅に合うグリッドに整列し、狭い画面の少数焦点は中心ノードの近くに配置する。拡大・縮小・全体表示は盤面上に置き、狭い画面では設定を畳む。
+- 相関図の進捗バーは作品別のスキーマと辞書の取得完了数を表示し、総量が未確定の処理では不定表示に切り替わる。作品・所属・分類のパンくずは URL と同じ辞書コードをバッジで表示する。所属辞書 42 件に `Faction_Code` がそろい、`r=NTS/100BL` や `r=NTS/RaisondetreCompany/NSQ` で開ける。
+- 見出しと `Index_Badge` に短いスクランブル、詳細にスライドインを追加。動きを減らす OS 設定に対応する。件数が確定した一覧描画は、既存の描画バッチに合わせて進捗バーを更新する。
+- 下流の UI に取り込む場合は `index.html`、`api/index.html`、`pages/` のテーマ・フォント・画面の変更を合わせて参照する。性能計測は [進捗ログ](./_work_in_progress/2026-12-05_progress_pages-design-renewal.md) に記録した。
+
+### 二次創作ガイドラインの説明と注釈参照を機械可読版に残す（2026-12-05）
+
+- `tools/build-ai-content-policy.mjs` が共通違反行為の前文と説明、表の項目ごとの日英の説明、セルと列と注釈本文の参照を `data/ai_content_policy.json` に出力する。共通違反行為⑤の公式設定との軽微な差に関する補足も配布データから参照できる。
+- CreationsAI などの利用側は、既存キーに加えて `Detail_JP` / `Detail_EN` と `NoteRefs` を参照できる。日英のセル原文を出力し、段階と注釈参照の差を報告する。
+
+### 誕生日カレンダーの Drive ミラー用スクリプトを `tools/mirror/` に追加（2026-12-05）
+
+- ICS から events JSON を作る `convert-ics-to-events.mjs` と、Google ドライブ上の既存ファイルの中身を差し替える `drive-mirror-upload.mjs`（サービスアカウント・外部依存なし）を足した。スマホ版の誕生日カレンダーが読むミラーを、クラウドの定時実行から更新するためのもの。
+- 現行 ICS の説明欄（`英名:` 書式）に合わせ、note は「作品/DB/英名/記念日/出典」以外の行とした。
+- DB データ・ブラウザー表示・既存ツールは変更しない。下流への波及: なし。`docs/calendar-ics-spec.md` §5 に関連ファイルを追記した。
+
+### 公開パッケージで強 Kleene の3値論理を検証（2026-12-04）
+
+- 公開版 `@radiann-kswg/trit-logic` v0.1.0 の真理値表と不正入力を開発用テストで検証する。DB データやブラウザーでの動作は変更しない。
+- `tests/trit.test.js` で真理値表の全組み合わせと型違いを確認する。
+
+### AI 生成・進捗素材を公式デザイン参照の自動選定で非推奨にする（2026-12-04）
+
+- 画像と VRM の `AI_Optout: null` を非推奨として扱う。AI 生成か進捗の印が付いた素材も同じ判定とし、利用除外を優先する。許可済みの非推奨素材は AI 向け API に残し、公式デザイン参照の自動選定から外す。
+- `corefolderWip_VRMPath` と `mechaWip_PNGPath` に `AI_Optout: null` を宣言した。下流へ持ち出す場合は `pkg/ai-image-policy.mjs` の `resolveAssetAIOptout()` で判定できる。
+
+### ナンバーテールズの制作途中のコアフォルダ VRM を登録（2026-12-04）
+
+- NumberTales の `VRMs.corefolderWip_VRMPath`（`#VRMFilePath[]`）に、Primary DB の #5・#6・#23・#49・#57・#58・#75・#85 のモデルと同名の PNG サムネイルを登録した。型定義の `isWIP: true` と `isAIGeneration: true` により、キャラシートの「3Dアバター」に両方のバッジが表示される。
+- 登録先は `VRMs/DB_Primary/corefolderWip/`。型・フラグ・DB レコード・ファイルの対応は `tests/data.shape.test.js` で検証する。
+
+### 進捗画像の印（`isWIP` / `Images_WIP` / `VRMs_WIP`）を足す（2026-12-04）
+
+- `pkg/ai-image-policy.mjs` に `validateWIPMarks()` / `isWIPAsset()` を足した。形は `isAIGeneration` と同じで、フィールド定義の `isWIP: true`（そのフィールドのファイルすべて）か、レコードの `Images_WIP` / `VRMs_WIP`（ファイル単位、元の文字列と完全一致）で示す。共通部分は `validateFlagMarks()` / `isFlaggedAsset()` にまとめた。
+- `data/db_type.json` に `Images_WIP`、`Works_NumberTales` の typedef に `VRMs_WIP` を足した（`$enrich: false` / `$display.auto: false`）。`lib/data-common.js` `mergeFromLinkedRecord()` は、同じ DB のルート `_DBLink` で `Images` / `VRMs` を継承したとき `<key>_WIP` も一緒に引き継ぐ。
+- `pages/characters.js` / `lib/section-renders/vrmViewer.js`: ギャラリー・ポスター・3D アバターに「進捗」/「WIP」バッジ（`.wip-badge`）を付け、AI 生成バッジがあればその後ろに置く。代替テキストの注記は「（AI生成・進捗）」とまとめる。`pages/characters.sass` にバッジの見た目を足し、`asset-version` を `2026.12.04.1` に上げた。
+- 下流への波及: あり（`db_type.json` の宣言・`pkg/ai-image-policy.mjs`・`lib/data-common.js` の enrich・`pages/characters.js` の表示）。印の無い画像の表示は変わらない。
+- テスト: `tests/ai-image-policy.test.js`・`tests/pages.characters.ui-output.test.js`・`tests/section-renders.vrmViewer.test.js`・`tests/enrich.dblink.jump.merge.test.js`。仕様は `docs/schema-meta-processing.md`。
+- データ: UnauthedLogica の `mechaWip_PNGPath` に `isWIP: true` を足した（AI 生成かつ進捗として表示する）。
+
+### アンオースドロジカのオートマトンにメカデザイン検討画像の欄を足す（2026-12-04）
+
+- `data/Works_UnauthedLogica/DataBases/db_type.json` の `Images` に `mechaWip_PNGPath`（`#PNGFilePath[]`、`isAIGeneration: true`、表示名「メカデザイン検討(WIP・AI生成)」）を足した。画像は `Images/DB_<DbName>/mechaWip/<値>.png` に置く。理由: UnauthedLogica-GeneratorsAI のメカデザイン工程（第一〜第三工程）の出力を、AI 生成物かつ進捗絵として仮に収録するため。フィールド単位の宣言なので、この欄の画像はすべてサイトで「AI生成」と表示され、CreationsAI・GeneratorsAI は公式の設定画として参照しない。
+- 下流への波及: あり（UnauthedLogica の typedef に画像欄が 1 つ増える）。既存レコードの値は変えていない。
+
+### 台詞リストに評価（`TopicRank` / `dialogueRank`）を足す（2026-12-04）
+
+- `data/db_meta.json` の `$Def_MotifCommentary` に子要素 `TopicRank`（`$EnumDef_Rank,$EnumLink|#Null`、`$display.role: "dialogueRank"`）を足した。`lib/basic-renders/keyedDialogue.js` は、この役割の子要素を見出しの後ろへ `ライフパス3［S］`（英語は `Life Path 3 [S]`）の形で付け、`hideText`（`#List_hideText` のコード）でマスクした評価は辞書ラベル（`判定不能` / `Unjudgeble`）で出す。本文が空でも評価があれば見出しだけの行を出す。理由: アンオースドロジカの人形兵ゼロイドへ、数字の吉凶を流派別・総合の SABC で載せるため（数値は `$EnumDef_Rank` の値で持ち、本文は User が書く）。
+- ロールプレイプロンプトでは、本文の無い評価だけの要素は従来どおり省く（`isBodylessDialogueItem()`）。生成済みのプロンプトは変わらない。
+- 下流への波及: あり（`db_meta.json` の `$Def_MotifCommentary` の仕様・`lib/basic-renders/keyedDialogue.js` の整形）。`dialogueRank` を宣言しない台詞リストの表示は変わらない。
+- テスト: `tests/keyedDialogue.render.test.js`（評価の見出し・本文との連結・hideText・評価も本文も無いとき）。仕様は `docs/wrapper-summary-registry.md` と `docs/schema-meta-processing.md`。
+
+### D1 のインデックスをネスト型 `$IndexDef` で複合キーにする（2026-12-03）
+
+- `pkg/cloudflare/scripts/migrate-common.mjs` に `resolveIdxSpec()` / `buildIdxValue()` を足し、`migrate.mjs` が D1 `records` へ入れる `idx_key` / `idx_value` を変えた。ネスト型 `$IndexDef` の DB は `idx_key` をルート名（`Card` / `Logic`）、`idx_value` を `$slot` を除く子を宣言順に並べた複合トークン（`LogicSeries:74x,Num:181`）にする。フラット型（NumberTales 等の `Num`）は変わらない。理由: 子 1 つ（`#IndexListKey`）だけを `idx_value` にしていたため、ネスト型の全 DB で値が重複していた（UnauthedLogica `#DB_PrimaryMobs` 13 件が `74x`、同 `#DB_Primary` 98 件が `AttackerZeroid`、FLInvestigator78 `#DB_Primary` 12 件が `Major` など）。単件取得が別のレコードを返し、`?idxKey=Card.Num` のような子の指定は当たらなかった（PR #102 の Codex レビュー指摘）。
+- 複合トークンの値の `,` / `:` / `%` はパーセント表記（`%2C` / `%3A` / `%25`）にし、移行を止めない（`--clean` の後に止まると D1 が部分的に空になるため）。子が配列なら要素 1 つのときその要素、`{ value }` なら `value` を使い、識別に使えない子は省く。
+- `pkg/cloudflare/worker.js`: `/records/:idx` は `:idx` が複合トークン（`LogicSeries:74x,Num:181`）として読めるとき、指定した子がすべて一致する候補を DB 全体で数え、1 件に決まるときだけ返す（部分一致。複数一致は 409）。0 件なら `:` を含むフラット型の文字列インデックスとして完全一致で引き直す。複合トークンとして読めない値は従来どおり完全一致で、見つからず `:` を含むときは 400（形式の崩れ・同じ子の重複指定）。`?idxKey=<root>.<子>` は値を子の値としてそのまま扱い（`:` を含んでも複合トークンと解釈しない）、完全一致（旧形式の D1）か子 1 つの部分一致で引く。D1 のテーブル定義は変えていない（列の中身だけが変わる）。
+- 反映: `develop` へのマージで `.github/workflows/cf-api-sync.yml` が Worker のデプロイと R2/D1 の再同期を自動で行う。push で D1 を同期する run は、`data/**` だけの変更でも必ずその commit の Worker を先にデプロイし、デプロイの成功を待ってから同期するようにした（D1 が先に変わると旧 Worker がネスト型 DB の単件取得で 404 を返すため。前の run のデプロイが失敗・実行中でも、同期する run が自分でデプロイする。デプロイが失敗したときは同期しない）。新しい Worker は古い D1 に対しても従来の完全一致で動く。
+- Worker は索引の形を R2 の作品別 `db_type.json`（`$IndexDef_<Db>` → `$IndexDef`）で決める。フラット型の DB は `:` を含む値も完全一致だけで引き、ネスト型の DB で `?idxKey=` にルート以外を付けたときはその名前の完全一致だけで引く。ネスト型の DB で D1 に複合トークンの行が無いとき（`addon-ai-tag` の同期が旧形式で書き戻した場合）は、D1 の公開行（`is_private = 0`）の本体を読んで同じ部分一致で引く（R2 は読まないので、D1 の非公開化を迂回しない）。
+- `cf-api-sync.yml`: run 全体に `concurrency`（`cancel-in-progress: false`）を付け、後の push の run が前の run のデプロイと同期の間に割り込まないようにした。push のたびにその commit の Worker をデプロイし、R2/D1 の同期は「最後に成功した push の run」の commit からの差分に `data/**`・`pkg/cloudflare/scripts/**`・`schema/**`・`worker.js` の変更があるときだけ行う（置き換わって走らなかった run の変更も拾う。基点より後に、同期のステップまで進んで成功しなかった run があれば、本番が途中まで書き換わっている可能性があるので差分が無くても同期する（置き換わって未実行のままキャンセルされた run は数えない）。`wrangler.toml` だけの変更では同期せず、AI 許可表を無効化しない）。
+- 下流への波及: あり（`pkg/cloudflare/` の同期スクリプト・Worker の単件取得）。`addon-ai-tag` の同期（`migrate-aihints.mjs` / `build-ai-image-policy.mjs`）は D1 を旧形式で書く。本変更のマージ後に `develop` を `addon-ai-tag` へマージし、両方が同じ形式を書くようにする（それまでは上の D1 本体の照合で複合トークンの単件取得が動く）。
+- テスト: `tests/cloudflare-composite-index.test.js`（トークンの組み立て・実データのネスト型 DB で `idx_value` が一意・Worker の単件取得）。仕様は `docs/api-sw-spec.md` と `pkg/cloudflare/README.md`。
+
+### 継承した画像の作者クレジットを落とさない・`wrapper-common.js` のキャッシュ対策（2026-12-03）
+
+- `lib/data-common.js` `EnrichmentProcessor.mergeFromLinkedRecord()`: 同じ DB のルート `_DBLink` で `Images` / `VRMs` を参照先から穴埋めしたとき、`<key>_AIGeneration` に加えて `<key>_Credits`（`Images_Credits`）も一緒に引き継ぐ。条件は印と同じで、継承先が空値か `{}` のときだけ、クレジットだけの継承はしない（`$enrich: false` のまま）。理由: 画像を継承すると依頼画像の作者表記と「CC BY-NC 対象外」の注記が落ちていた（PR #102 の Copilot 指摘）。`_enrichment` の出力形状は変えていない。
+- `pages/characters.js`: `lib/wrapper-common.js` の import に `asset-version` と同じクエリ（`?v=2026.12.03.4`）を付け、`pages/characters.html` の `asset-version` を `2026.12.03.4` に上げた（`characters.js` 自体も新しい URL で読み直させるため。Copilot 指摘）。理由: PR #99 で足した `formatImageCredit()` は `wrapper-common.js` にあり、キャッシュに古いモジュールが残るとクレジットと注記が出ない（PR #102 の Copilot 指摘）。`wrapper-common.js` を import しているのは `characters.js` だけなので、二重読み込みにはならない。
+- 下流への波及: あり（`lib/data-common.js` の enrich・`pages/characters.js`）。
+- テスト: `tests/enrich.dblink.jump.merge.test.js`（`Images_Credits` の継承・自前の画像を持つとき）。
+
+### 台詞の「本文なしの枠」の判定をキー付きの台詞リストに限る（2026-12-03）
+
+- `tools/roleplay/render.mjs` の `isBodylessDialogueItem()` / `isEmptyForBlock()` に、台詞リストのキー項目名（`$display.role: "dialogueKey"`）を渡す引数を足した。要素がそのキー項目に値を持つときだけ「本文の入っていない枠」とみなし、キー項目名が渡されないときは判定しない。`tools/build-roleplay-prompts.mjs` の `buildVars()` が、`keyedDialogueSummary` のコンテナから集めたキー項目名を合成変数 `__dialogueKeyNames` に載せる。理由: `value` キーの有無だけで台詞と判定していたため、`Height_cm: [{ value: null, about_JP: '不詳' }]` のような通常の `{value, about}` 配列も空扱いされ、条件ブロックごと消え `{{#each}}` でも反復されなかった（PR #102 の Copilot 指摘。PR #100 で入った判定）。
+- 生成済みのロールプレイプロンプトは変わらない（`node tools/build-roleplay-prompts.mjs --check` で changed=0）。
+- 下流への波及: あり（`tools/roleplay/` の判定）。`isBodylessDialogueItem()` / `isEmptyForBlock()` を直接呼ぶ場合は、キー項目名を渡さないと枠の判定をしなくなる。
+- テスト: `tests/roleplay-render.test.js`（`Height_cm` の補足が残ること・キー項目名を渡さないとき）。`docs/roleplay-prompt-generation.md` に判定の範囲を書いた。
+
+### AI 生成物の指定と `_DBCrossLinkPath` の許諾確認を PR #98 のレビュー指摘に合わせて直す（2026-12-03）
+
+- `tools/patch-appearance-detail.mjs`: `_DBCrossLinkPath` の根拠で、参照先として指定した DB（`_Work` を DB 名として読んだ場合を含む）の上位拒否（`Works_Hidden` / `AI_Optout` / `DB_Hidden` / カテゴリ既定）も確認するようにした。理由: 拒否された DB を指定し、`_IsoPath` の親相対パス（`../../DB_Primary/...`）で許可 DB の画像へ戻ると、実体の DB だけを確認して根拠として受理していた（Copilot 指摘）。
+- `lib/data-common.js` `EnrichmentProcessor.mergeFromLinkedRecord()`: 同じ DB のルート `_DBLink` で `Images` / `VRMs` を参照先から穴埋めしたとき、参照先の `Images_AIGeneration` / `VRMs_AIGeneration` も一緒に引き継ぐ。印だけの継承はしない（`$enrich: false` のまま）。継承先の印が中身の無いオブジェクト（`{}`）のときも「印なし」とみなして参照先の印を引き継ぐ。理由: 画像を継承しても印が落ち、AI 生成の画像がバッジ無しで表示されていた。`{}` の印も、空値の判定が配列・文字列しか見ていなかったため同じ症状になっていた（どちらも Copilot 指摘）。`_enrichment` の出力形状は変えていない。
+- `pages/characters.js` `isAIGeneratedAssetValue()`: フィールド宣言を受け取り、宣言の無いフィールドはファイル単位の印があっても `false` を返す（`pkg` の `isAIGeneratedAsset()` と同じ規則）。ギャラリーの未宣言キーのフォールバックと VRM カードが対象。未宣言キーでも `_DBCrossLinkPath` の参照先フィールドの宣言は読む（Copilot 指摘）。
+- `pkg/ai-image-policy.mjs` `isAIGeneratedAsset()`: オプション `resolveTargetFields`（参照先 DB の合流済み `<container>.$type` を返す関数）を足し、渡されたときは `_DBCrossLinkPath` の参照先フィールド（`_Field`、省略時は参照元と同名）の `isAIGeneration: true` も見る。参照先は DB だけを指してレコードを特定しないため、参照先レコードのファイル単位の印は辿れない（`docs/schema-meta-processing.md` に記載）。オプションを渡さない呼び出しの結果は変わらない（Copilot 指摘）。
+- `pages/characters.js` `buildImageGallery()`: PR #99（依頼イラスト欄と画像別クレジット）と合わせ、ギャラリーの画像はクレジット（`formatImageCredit()`）と「AI生成」の印（`isAIGeneratedAssetValue()`）を両方持つ。クレジットは `_DBCrossLinkPath` の展開後も元の値で引く。`data/db_type.json` は `Images_AIOptout` → `Images_AIGeneration` → `Images_Credits` の順に並べた。両 PR が同じ値に上げていた `pages/characters.html` の `asset-version` を `2026.12.03.2` に上げ直した。
+- `pages/characters.js` `getAssetContainerFieldDefs()`: `Images` / `VRMs` の子フィールドを、作品 typedef とグローバル typedef の両方から集める（作品側が先）。同じフィールドが両方で宣言されていても、どちらかに `isAIGeneration: true` があれば AI 生成物として扱う（`pickAssetFieldDecl()` / `isAIGeneratedAssetWithTypeDefs()`。ギャラリーの `extractImageFields()` も同じ規則で重複宣言の印を合わせる）。理由: 作品側の宣言だけを見ていたため、グローバル側だけに宣言した VRM や、作品側で印を付けた画像フィールドがグローバル側の印の無い宣言に上書きされ、バッジが出なかった（`pkg` の `isAIGeneratedAsset()` は両方を合流していた。Copilot 指摘）。
+- `pages/characters.js`: 本 PR で公開 API が増えた `lib/section-renders/dbcrosslinkpath.js` と `vrmViewer.js` の import に `asset-version` と同じクエリを付け、`resolveDBCrossLinkPathAll()` が無い古いモジュールでは `resolveDBCrossLinkPath()` の 1 件に戻る。`pages/characters.html` の `asset-version` を `2026.12.03.3` に上げた。理由: キャッシュに古いモジュールが残ると、新しい `characters.js` が存在しない関数を呼んで画像欄ごと落ちる（Copilot 指摘）。
+- 下流への波及: あり（`pkg/ai-image-policy.mjs` の任意オプション・`lib/data-common.js` の enrich・`pages/characters.js` の表示・`tools/patch-appearance-detail.mjs`）。既存データに AI 生成物の指定は無いので、取り込んでも表示は変わらない。
+- テスト: `tests/patch-appearance-detail.test.js`（拒否 DB を `_Work` で指定した参照）、`tests/enrich.dblink.jump.merge.test.js`（`Images` / `VRMs` の印の継承・継承先の印が `{}` のとき・自前の値を持つとき）、`tests/pages.characters.ui-output.test.js`（未宣言キーの印・作品とグローバルの重複宣言・VRM 宣言の合流）、`tests/ai-image-policy.test.js`（`resolveTargetFields`）。
+
+### D1 同期で DB の日本語名を `DB_Label_JP` から読む（2026-12-03）
+
+- `pkg/cloudflare/scripts/migrate.mjs` が D1 の `dbs` へ入れる DB 名を、`DB_Label_JP` を優先し、無ければ旧形式の `DB_Label` を読むようにした。理由: カタログの日本語名は `DB_Label_JP` に書く形式へ移っており、`DB_Label` だけを読むと再同期後の `/api/v1/<work>/dbs` が日本語名の代わりに `#DB_<DbName>` を返していた（PR #98 の Copilot レビュー指摘。`#DB_PrimaryHuman` で表面化）。
+- 下流への波及: あり（`pkg/cloudflare/` の同期スクリプト）。`DB_Label` だけを持つカタログの結果は変わらない。反映には R2 / D1 の再同期が要る。
+
+### AI 生成物の指定（`isAIGeneration` / `Images_AIGeneration` / `VRMs_AIGeneration`）と「AI生成」表示（2026-12-03）
+
+- AI で生成した 2D 画像・3D モデルを示す指定を足した。フィールド定義（`Images.$type[*]` / `VRMs.$type[*]`）の `isAIGeneration: true` はそのフィールドのファイルすべて（`_DBCrossLinkPath` の値を含む）、レコードの `Images_AIGeneration` / `VRMs_AIGeneration` はファイル単位（形は `Images_AIOptout` と同じ「フィールド名 → 元の文字列値の配列」）。指定の無いファイルは AI 生成物として扱わない。理由: 作者（サークル主）の判断で、アンオースドロジカのメカデザインラフなど AI で作った絵・3D を公式の設定画と見分けられるようにし、CreationsAI・GeneratorsAI がそれを公式のデザイン参照に使わないようにするため。`AI_Optout`（権利軸）とは別の軸で、AI 利用の許否には使わない。
+- typedef: グローバル `data/db_type.json` に `Images_AIGeneration`、`data/Works_NumberTales/DataBases/db_type.json` に `VRMs_AIGeneration` を宣言した（どちらも `#Object|#Null`・`$enrich: false`・`$display.auto: false`）。
+- `pkg/ai-image-policy.mjs`: `validateAIGenerationMarks`（型・未宣言フィールド・元の値に無い文字列を拒否）と `isAIGeneratedAsset` を export した。`isAIGeneratedAsset` は、渡した `fields` にそのフィールドの宣言が無ければ、ファイル単位の印があっても `false` を返す（スキーマ未取得で `fields` が空のときも同じ）。`Images_AIOptout` の検証と共通の `validateAssetMarks` に寄せた。`validateImageOptouts` / `isImageOptedOut` の挙動は変えていない。
+- 表示（`pages/characters.js` / `lib/section-renders/vrmViewer.js` / `pages/characters.sass`）: ギャラリーの画像（「さらに表示」で足した分を含む）とポスター画像の左上、3D アバターのカードの起動ボタン側の先頭に「AI生成」バッジを出し、拡大表示のキャプション、ギャラリー画像・拡大画像・ポスター画像の代替テキストに「（AI生成）」を足す（キャプションが無いときも注記は 1 回だけ）。`vrmViewerSection` は helper `isAIGeneratedVrmAsset` / `createAIGenerationBadge` を受け取り、無ければバッジを出さない。`_DBCrossLinkPath` の値は、参照元フィールドの宣言・ファイル単位の印に加えて、参照先フィールドの `isAIGeneration` も見る（参照先の宣言だけでもバッジが付く。PR #98 の Codex レビュー指摘）。一覧のサムネイルと `AppearanceDetail` / `TailsUnit` の部位図は対象外。`pages/characters.html` の `asset-version` を `2026.12.03.1` に上げた。判定はレコードと typedef の読み取りだけで、ネットワーク要求は増えない。
+- ドキュメント: `docs/schema-meta-processing.md`（指定形式と表示）、`docs/third-party-policy.md` §3.2（AI 生成物の扱い）、`docs/wrapper-summary-registry.md`（`vrmViewerSection` の helper）、`AGENTS.md`（運用ルール）。
+- 下流への波及: あり（`data/db_type.json` の typedef・`pkg/ai-image-policy.mjs` の export・`lib/section-renders/vrmViewer.js` の helper 契約・`pages/characters.js` の表示）。既存データに指定は無いので、取り込んでも表示は変わらない。CreationsAI の `scripts/build-dataset.js` は、AI 生成物を参照画像（`preferred_reference_images` など）から外す追従が要る。
+- テスト: `tests/ai-image-policy.test.js`（フィールド単位とファイル単位の合成・VRMs・型の拒否・全作品 DB の指定値の検証）、`tests/section-renders.vrmViewer.test.js`（バッジの位置と helper が無いとき）、`tests/pages.characters.ui-output.test.js`（ギャラリー・ポスター・フィールド単位・`_DBCrossLinkPath` の参照先の宣言・指定なし）。
+
+### アンオースドロジカの人間のキャラクターを `#DB_PrimaryHuman` へ分ける（2026-12-03）
+
+- 零零（`Model.Num: "0"`）・零百（`"00"`）・六花雙葉（`"Q"`）を `data/Works_UnauthedLogica/DataBases/db_Primary.json` から新しい `db_PrimaryHuman.json` へ移し、作品別 `db_meta.json` に `#DB_PrimaryHuman`（`AI_Optout: true`・「一次創作(人間)」/「Primary (Human)」）を足した。理由: 作者（サークル主）の判断で、ナンバーテールズと同じく種族が人間のキャラクターを別の DB に分けるため。六花雙葉の漫画 2 枚は `Images/DB_PrimaryHuman/comics/` へ移した。
+- 他作品からの参照（豹変系女子の `db_Primary.json` / `db_SemiPrimary.json`、スターダストVSカレイドスコープの `db_PrimaryKaleidoscope.json`）の `_DB` を `PrimaryHuman` へ変えた。これらのキャラシートの直リンクは `?c=UnauthedLogica/PrimaryHuman/...` になる。
+- 下流への波及: データとテストのみ（フレームワークの変更なし）。R2 / D1 の再同期と `addon-ai-tag` への取り込みが要る。
+
+### `_DBCrossLinkPath` で `_IsoPath` の配列と `_Work` だけの DB 指定を読めるようにする（2026-12-03）
+
+- typedef `data/db_type.json` の `$Def_DBCrossLinkPath` を変えた。`_IsoPath` を `#PNGFilePath|#PNGFilePath[]` にし、1 つのラッパーで複数の画像を指せるようにした。`_DB` を `#String|#Null` にして `$fallbackFrom: "_Work"` を宣言し、`_DB` を省いて `_Work` だけを書いた参照を「現在作品の DB 名」として読むようにした。`#Works_` / `Works_` で始まる値は作品名なので読み替えず、読み替えた DB が現在作品の `db_meta.json` の `Databases` に無ければ解決しない（作品名の書き間違いを DB として扱わないため）。理由: アンオースドロジカの六花雙葉が、同じ作品の `#DB_PrimaryMobs` の漫画 3 ページを `{ "_Work": "PrimaryMobs", "_IsoPath": [...] }` の形で参照しており、作者がこの書き方を正としたため。新しい typedef キー `$fallbackFrom` は `docs/schema-meta-processing.md` §4.5 に記載。
+- 読み方を 3 か所で同じ規則にした: クライアント `lib/section-renders/dbcrosslinkpath.js`（`extractCrossLinkEntry` の戻り値に `isoPaths` と `dbFromWork` を追加、`resolveDBCrossLinkPathAll` を新設、ctx に `hasTargetDB` を追加）、SW `lib/data-common.js`（`parseDbCrossLinkPathEntry` を新設、`EnrichmentProcessor.hasCrossLinkTargetDB` / `fetchCrossLinkWorkMeta` を追加）、Node `pkg/ai-image-policy.mjs`（`parseDbCrossLinkPath` を export）。`tools/patch-appearance-detail.mjs` は Node の parser を使い、配列の参照は指す画像のすべてが許可され実在するときだけ根拠にする。参照先の DB が作品のカタログに無ければ（`_Work` を DB 名として読んだ場合を含む）、親相対パスで掲載済み DB の画像を指していても拒否する。これまでの tool は `_DB` の無い参照で「画像の横断参照が不正です」を投げていた。
+- `_enrichment.images` の出力形状: `_IsoPath` が配列のとき 1 パスにつき 1 件を追記し、`path` は `Images.<field>[i]._DBCrossLinkPath._IsoPath[j]`（j は元の配列位置。このパスで元のレコードをたどれる）。単一文字列の `_IsoPath` は従来どおり 1 件で `path` も変わらない。`pages/characters.js` のギャラリーは 1 パスにつき 1 枚を並べ、キャプションの `(i/n)` も展開後の枚数で数える。
+- 下流への波及: あり（`data/db_type.json` の typedef・SW の `_enrichment.images` の形状・`lib/section-renders/dbcrosslinkpath.js` の公開 API・`pkg/ai-image-policy.mjs` の export・`pages/characters.js` の表示）。既存データ（単一文字列の `_IsoPath` と `_DB` 指定）の解決結果は変わらないので、取り込みは任意。CreationsAI の `scripts/build-dataset.js` は独自の `resolveDbCrossLinkPath` を持つため、`parseDbCrossLinkPath` へ寄せる追従が要る。
+- テスト: `tests/enrich.dbcrosslinkpath.test.js`（配列・`_Work` の読み替え・カタログ確認・作品名の書式・クライアントと pkg の読み方の一致）、`tests/patch-appearance-detail.test.js`（配列と `_Work` だけの参照の許諾確認）、`tests/data.shape.test.js`（typedef の宣言）。
+
+### アンオースドロジカのモブ種族 DB の AI オプトアウトを外す（2026-12-03）
+
+- `data/Works_UnauthedLogica/DataBases/db_meta.json` の `#DB_PrimaryMobs.AI_Optout` を `true` から `false` に変えた。理由: 作者（サークル主）の判断で、7274オートマトン（例: 7274IS181:アリス）のメカデザインラフを GeneratorsAI の OpenAI / Gemini パイプラインで生成できるようにするため。`#DB_Primary`（人形兵ゼロイドほか）は `true` のまま。
+- 権利軸の JSON なので develop を正典とし、`addon-ai-tag` へは通常の一方向マージで取り込む。CreationsAI の `ai_training.allowed` は、取り込みと再ビルドの後にレコード単位の判定（`isPrivate`・Progress の `AI_Unready` など）を経て決まる。
+- 下流への波及: データのみ（フレームワークの変更なし）。
+
+### 依頼イラスト欄（AI 除外）と画像別クレジット表示を追加（2026-12-03）
+
+- `Works_NumberTales` の `Images` に `commissioned_PNGPath`（依頼イラスト（他作家）、`AI_Optout: true`）を追加した。他作家へ依頼して納品された作品を、取り決めで掲載できるものだけ縮小版で載せる欄。CC BY-NC 4.0 の対象外。
+- グローバル `db_type.json` にレコードの `Images_Credits`（`#Object|#Null`、`$enrich: false` / `$display.auto: false`）を追加した。形は 画像フィールド名 → 元の値 → `{ Artist_JP, Artist_EN, URL }`。
+- `lib/wrapper-common.js` の `CharacterValueWrapperRegistry` に built-in helper `formatImageCredit()` を追加し、`pages/characters.js` のギャラリーはその戻り値をキャプションへ連結するだけにした（main code / subscript 分離原則）。キャプションには作家名・作品 URL・「CC BY-NC 対象外」が付く。`pages/characters.html` の asset-version を 2026.12.03.1 に上げた。
+- `db_Primary.json` の 1・6・24・57・61 に `commissioned_PNGPath` の値とクレジットを入れ、縮小版 12 枚を `Images/DB_Primary/commissioned/` に置いた。61 は納品された 3 枚のうち 1 枚目だけを載せる。`tests/data.commissioned-credits.test.js` が `commissioned_PNGPath` の全値にクレジットがあることを、`tests/pages.characters.image-credits.test.js` がキャプションの表示を確かめる。
+- 下流への波及: `lib/wrapper-common.js` のレジストリへの helper 追加、`pages/characters.js` の表示仕様（クレジットが無ければ従来どおり）と `db_type.json` の宣言追加。下流で取り込むと、`Images_Credits` を持つレコードでだけキャプションが変わる。
+
+### ナンバーテールズの「数秘についての語り」に Topic を入れ、本文が空の枠をロールプレイプロンプトに出さない（2026-12-03）
+
+- `NumerospecStats.MotifCommentaries` に、`NumerospecStats` を持つ Primary 102 件・SemiPrimary 14 件・PrimaryHuman 2 件（計 118 件）の `Topic` / `TopicValue` を入れた（計 504 項目）。どの `Topic` を持つかは、CheatSheet-of_Numbers（`bf412b0`）の『数秘・占術・文化のいわれ』にその番号の項目があるかで決めた。数秘術・エンジェルナンバー・ヘブライ数字は全番号に付き（ヘブライ数字は 1〜999 のみ）、ゲマトリア・吉凶・伝承・語源・番号のいわれ・語呂・創作作品は項目がある番号だけに付く。ライフパス・ソウルナンバーは番号から決まらないため入れていない。数字（`PlainNumber`）は、番号が数字だけでない 8 件に、User が示した成り立ちだけを入れた。
+- `TopicValue` は、数秘術が還元値（11 / 22 / 33 で止める。0 は還元しないので null）、ヘブライ数字がヘブライ数字の表記と各文字の名前・字義（例: `נ״ז（ヌン＝蛇/魚・ザイン＝武器）`）、ほかは番号そのもの。字義は en.wikipedia「Phoenician alphabet」の文字表から取り、別説は「/」で並べた（User 判断）。
+- 番号が数字だけでないレコードは、User が示した意図に合わせた。`3x11` はマスターナンバーとしての 33 で、数秘術の還元値 33 がそのまま当たる。`777.Jackpot` は 777 の分類に、番号のいわれ `777（ジャックポット）` と数字 `㐂` を足した。`222A` は 222 の分類に数字 `2×111`、`222B` は数字 `2が3つ`、`216-cub` は 216 に数字 `6³`、`64-sxp` は 64 に数字 `2⁶, 4³, 8²` を足した（2⁶ に通じる 64 ビットの番号のいわれは元からある）。`000` と PrimaryHuman の `00` は零を 3 桁・2 桁で書いた数として、エンジェルナンバーを `000` / `00` と書き、伝承・語源は 0 のものを使い、数字 `000（千）` / `00（百）` を足した。PrimaryHuman の `0` は数字としての零で、数字 `0（零）` を足した。`67-old` / `2-alt` / `10-alt` は 67 / 2 / 10 として扱った。
+- 解説本文（`value_JP` / `value_EN` / `about_JP` / `about_EN`）は null のまま。User が手入力する。チートシートの本文は CC BY-SA 4.0 で本リポジトリ（CC BY-NC 4.0）と互換しないため、分類と計算値だけを使い本文は転記していない。2026-08-20 の「レコードへの空の器の事前挿入は行わない」は、この User 依頼で上書きした。
+- `tools/roleplay/render.mjs` に `isBodylessDialogueItem()` / `isEmptyForBlock()` を追加した。本文の入っていない台詞の枠は `{{#each}}` で反復せず、枠しか無いリストは条件ブロックでも空とみなす。理由: 枠だけを入れると、ロールプレイプロンプト 100 件に中身の無い「数秘についての語り」の見出しが足されていた。キャラシート UI（`pages/characters.js`）は本文の無い要素を元から出さないので変更なし。
+- `tests/roleplay-render.test.js` に枠の判定と条件ブロックのテストを追加し、`docs/roleplay-prompt-generation.md` に枠の扱いを書いた。
+- 下流への波及: データは `addon-ai-tag` へ通常のマージで流れる。生成済みのロールプレイプロンプトは変わらない。
+
+### NumberTales-HTML_CSS の Copilot 自動ロード版も同期の対象にする（2026-12-03）
+
+- `tools/roleplay-consumers.json` の NumberTales-HTML_CSS `.github/instructions/roleplay.instructions.md` を `notify` から `character-block`（正本 `nts-00`）へ変えた。理由: このファイルは圧縮版ではなく `copilot-roleplay-prompt.md` の全文転記で、同リポジトリの正本の冒頭注記と AGENTS.md §2.7 は「正本を更新したら自動ロード版も同期する」と定めている。`notify` のままだと同期 PR が正本だけを更新し、Copilot の読み込み経路によって設定が食い違っていた（NumberTales-HTML_CSS PR #8 の Codex レビュー指摘）。キャラクター設定ブロックの外（frontmatter・注記・命令文・末尾の節）は従来どおり書き換えない。
+- `docs/roleplay-prompt-generation.md` の `character-block` の説明に、このファイルを `notify` にしない理由を足した。
+- 下流への波及: 本リポジトリ固有の対応表とドキュメントのみ。
+
+### トレッドと錦野舞の写しで「性格」の節を残す（2026-12-03）
+
+- `tools/roleplay-consumers.json` の NumberTales-GeneratorsAI（`SOUL.md` と `.roleplay-datas/roleplay-prompt.md`）と Tarot-byFateLineDealer（`roleplay.instructions.md`）に `keep: ["## 「X」の性格"]` を足した。理由: 両リポジトリの写しは「最新版に無い節はこのファイルの文面を保つ」と定めていて、NumberTales-GeneratorsAI の AGENTS.md §2.2 は「性格」の節を名指ししている。正本は性格を「概要」と「口調」へ畳み込んで独立節を持たないため、`keep` が無いと同期のたびにこの節が消え、各リポジトリの運用ルールと食い違っていた（NumberTales-GeneratorsAI PR #8 の Codex レビュー指摘）。ほかの写しは従来どおり正本に無い節を消す。
+- `docs/roleplay-prompt-generation.md` の `character-block` の説明に、この 2 リポジトリが `keep` を使う理由を足した。
+- 下流への波及: 本リポジトリ固有の対応表とドキュメントのみ。
+
+### sections モードで写しの区切り線（---）を保つ（2026-12-03）
+
+- `tools/sync-roleplay-consumers.mjs` の `sections` モードが、上書きした節の末尾にあった区切り線（`---` 等）を消していたのを直した。節末尾の区切り線は写しの体裁として扱い、上書きした節は写しの区切り線を保つ。`drop` で消す節の区切り線は直前の節へ移し、写しに無い節を差し込むときは区切り線をその後ろへ送る。正本側の節末尾の区切り線は持ち込まない。理由: 2026-12-03 の同期で、SeventyEight-HTML_CSS の写し 3 つから「口調の例」と「キャラクター設定について」の間の `---` が消えた。
+- `tests/sync-roleplay-consumers.test.js` に区切り線の保持（上書き・削除・差し込み・冪等）のテストを追加した。
+- 下流への波及: 本リポジトリ固有のツールとテストのみ。
+
+### ロールプレイプロンプトの写しの対応表から Tarot の SOUL.md を外す（2026-12-03）
+
+- `tools/roleplay-consumers.json` から Tarot-byFateLineDealer の `SOUL.md` を外した。理由: 2026-12-02 の Tarot 側の更新（f878bca）で `SOUL.md` が `roleplay.instructions.md` を指すだけの案内になり、キャラクター設定ブロックを持たなくなった。対応表に残っていると同期ツールが毎回エラー（写しにキャラクター設定ブロックがありません）を出す。錦野舞の写しは引き続き `roleplay.instructions.md` を `character-block` で同期する。
+- Tarot に `post: python3 procedures/build_skills.py` を足した。理由: Tarot の外部配布用スキル（`plugins/tarot-by-fateline-dealer/` の `nishikino-mai/references/persona.md`）は `roleplay.instructions.md` の写しで、Tarot の AGENTS.md §5 が正本を変えたら再生成することを求めている。再生成しないと Tarot 側の `build_skills.py --check` が落ちる。`docs/roleplay-prompt-generation.md` の `post` の例にも足した。
+- 下流への波及: 本リポジトリ固有の対応表とドキュメントのみ。
+
+### ロールプレイプロンプトの写しの対応表に零零以外の写しを追加し、浅いクローンの「要確認」誤判定を直す（2026-12-02）
+
+- `tools/roleplay-consumers.json` に、対応表から漏れていた写しを追加した。Tarot-byFateLineDealer の `SOUL.md`（錦野舞。2026-11-30 に `roleplay.instructions.md` と同じ内容で追加されていた）は `character-block` で同期する。GeneratorsAI の `SOUL.md`（57(イズナ)の要約）と、Copilot 自動ロード用の圧縮版（GeneratorsAI の 57、NumberTales-GeneratorsAI のトレッド、CreationsAI・ShauErRider-HTML_CSS・CharacterVRMs の扇一春）は書き換えず `notify` で「要確認」だけ出す。各リポジトリの写しが参照する正本のパスは、すべて develop に実在することを確かめた。
+- `notify` の最終コミット時刻を、浅いクローンの履歴の切れ目（`.git/shallow`）のコミットから取った場合は「判定できない（`unknown`）」にした。理由: 深さ 1 のクローンではどのファイルも HEAD のコミットが最終更新に見え、正本と写しの比較が HEAD の日付の比較になっていた（定期タスクの実行環境のクローンも深さ 1）。`--check` は `unknown` も終了コード 1 にする。履歴は `git fetch --filter=blob:none --unshallow origin` で取れる。
+- `tests/sync-roleplay-consumers.test.js` に、合成リポジトリで `notify` の一致・要確認・浅いクローンの判定を確かめるテストを追加した。
+- 下流への波及: 本リポジトリ固有のツール・対応表・テストのみ（前項の除外リストの申し送りと同じ 3 ファイル）。SW・`lib/`・`pages/`・スキーマの変更なし。
+
+### 下流リポジトリのロールプレイプロンプトの写しを正本へ合わせるツールを追加（2026-12-02）
+
+- `tools/sync-roleplay-consumers.mjs` と対応表 `tools/roleplay-consumers.json` を追加。各リポジトリの `SOUL.md` などの写しを、キャラクター設定の部分だけ正本へ合わせる（`character-block` / `sections` / `full` / `notify` の 4 方式）。既定は差分の一覧だけで、`--write` で書き込む。ブランチ作成・コミット・PR は行わない。
+- 理由: 写しはすべて手で同期しており、2026-12-02 時点で 13 リポジトリ中 10 リポジトリの写しが正本より古かった。2026-11-28 の `DB_PrimaryHuman` 分離で `DB_Primary/roleplay-prompt-0.md` が無くなったことにも、写し側は追従できていなかった。
+- `tests/sync-roleplay-consumers.test.js` が変換の純関数と対応表の正本パスの実在を検査する。手順は `docs/roleplay-prompt-generation.md`「下流リポジトリの写しの同期」。
+- 下流への波及: このツール・対応表・テストは本リポジトリ固有（下流リポジトリ名と `data/` の正本パスに依存）。JsonCharacterDB-Framework の除外リストへ**3 ファイルを対で**追加する必要がある（未対応）。テストは対応表の正本パスが無いと落ちるため、除外せずに同期すると下流の `npm test` が失敗する。SW・`lib/`・`pages/`・スキーマの変更なし。
+
+### Cloudflare 同期の D1 投入に一時エラーのリトライを追加（2026-12-02）
+
+- `pkg/cloudflare/scripts/migrate-common.mjs` の `createD1Runner().d1Execute()` が、`wrangler d1 execute` の失敗時に最大 2 回（5 秒・10 秒待ち）同じ SQL を再実行するようにした。R2 アップロードで使っていた `sleepSync()` を共通モジュールへ移して共用する。
+- 理由: `cf-api-sync.yml` の develop 同期（run 46819137663）が、`--clean` で D1 を全削除した後の投入途中に wrangler の `fetch failed`（一時的な通信断）1 回で落ち、本番 D1 のレコードが欠けた状態で止まった。投入 SQL は `DELETE` / `INSERT OR REPLACE` だけなので再実行しても結果は変わらない。
+- 下流への波及: `pkg/cloudflare/scripts/` の 2 ファイルのみ。関数シグネチャ・D1 スキーマ・Worker・SW の変更なし。
+
+### `docs/implementation-playbook.md` の `AGENTS.md` 参照から節番号のアンカーを外す（2026-12-01）
+
+- §3.1 の「`AGENTS.md` §9」へのリンク（`#9-入口ファイルとの関係ssot-構成`）を、アンカー無しの `AGENTS.md` へのリンク＋「指示書（正典）を更新する手順」という文言に変えた。
+- 理由: 指示書の更新手順の節は、本リポジトリが §9、中流 JsonCharacterDB-Framework が §2、下流 RadianNs_SecondaryWorksDB が §3 と番号も見出しも違い、同期した先でリンクが切れていた（下流 PR のレビューで判明。`tests/docs.links.test.js` はアンカーを検査しない）。
+- 下流への波及: docs 1 行のみ。コード・スキーマ・SW の変更なし。
+
+### `tests/data.story-era.test.js` をデータ非依存にし、作品別の創作暦宣言を許可（2026-12-01、JsonCharacterDB-Framework#12）
+
+- 作品別 `db_meta.json` の `General.StoryEraEpochs` で、その作品の元年をグローバル宣言から `EraGen` 単位で上書きできるようにした（`docs/schema-meta-processing.md` §4.4）。UI / SW / `lib/` は元年を読まないため変更なし。
+- テストから「元年が 1 件以上宣言されている」検査を外した（元年の無い `EraGen` を使う点は従来どおり個別に失敗する）。「照合できる組が 1 つ以上ある」検査は、実年齢キャラクターが `$enrich: true` の `*_DBLink` を 1 本も持たない場合だけ skip する。上流の実データでは 3 件とも従来どおり実行される。
+- 理由: 上流の実データ暦（第6〜9創世紀）を前提にしていたため、`Works_Sample` しか持たない中流では「元年未宣言」で落ち、2026-10-22 から同期の `exclude` に入っていた。
+- 下流への波及: 中流は `.sync/upstream.json` の `exclude` から本テストを外して取り込める。`StoryEra` を使う下流作品は、自リポジトリのグローバルか作品別の `General.StoryEraEpochs` に元年を宣言する。data・SW・`pages/` の変更なし（ロード性能への影響なし）。
+
+### エージェント指示の SSOT を Codex でも末尾まで読める形に整備（2026-11-30）
+
+- `AGENTS.md` 冒頭に「着手時の読み込み」を追加。本ファイルは Codex の既定の自動読み込み上限（32 KiB）を超えるため、末尾の禁止事項まで読み直す手順・作業分担の確認・`data/AGENTS.md` とスキルの開き方を先頭 32 KiB 内に置いた。§9 に「作業の引き継ぎ」（進捗台帳 → Git → Issue／PR・CI の照合順と再開点の残し方）を追加。
+- 画像観察の節を「GPT を使う」へ改め、Codex は自身の画像認識で所見を取れることを明記。Prettier・Live Sass Compiler・`npm.cmd` / `npx.cmd` の読み替えを Claude 固有メモから正典へ移した。
+- `CLAUDE.md` から `@SOUL.md` の重複 import と、正典と重複していた手順を外した（`SOUL.md` は正典の人格本文と一致を確認済み）。`.github/copilot-instructions.md` は `npm run agents:build` で再生成。
+- 下流への波及: `docs/implementation-playbook.md` の指示書更新先を「生成済み Copilot 指示」から「正典 + `agents:build`」へ変更（3 箇所）と SASS 確認の 1 行。コード・スキーマ・SW の変更はなし。経緯は `_work_in_progress/2026-11-30_progress_claude-codex-handoff.md`。
+
+### ガイドラインの違反行為・OK/NG リストを AI 向けに機械可読化（2026-11-30）
+
+- `tools/build-ai-content-policy.mjs` を追加。`guideline.md`（正本）/ `guideline.en.md` の「違反行為（①〜⑤）」と「OK/NG リスト」（17 項目 × 7 列）から `data/ai_content_policy.json` を生成する。段階は表の語の先頭一致だけで決め、元の表記も残す。AI での扱いは `Levels[*].AI_Content`（NG は禁止、許可が必要は要許可）。ガイドライン本文は変更していない。
+- 理由: 下流の CreationsAI へ伝わっていたのは `AI_Optout` 系（誰の・どの画像を使ってよいか）だけで、内容面の禁止が機械可読な形で載っていなかった。宣言は権利軸の JSON と同じく `develop` を正典とし、`addon-ai-tag` は取り込みで追従する。
+- `tests/ai-content-policy.sync.test.js` が、再生成忘れ・注釈参照切れ・公開作品の列割り当てを検査する。npm scripts は `content-policy:plan` / `content-policy:write`。
+- 日英で段階が食い違うセルは厳しい側を採る（`OK` < `Tolerated` < 注釈のみ < `PermitRequired` < `NG`）。現状は 2 件で、うちよそ × その他は英語版の `※9`、ギャグなど軽い傷物表現 × 獣爾騎兵は日本語版の `黙認（※6）` を採用。ツールが実行のたびに表示する。
+- 同日、User の依頼でガイドライン本文の 2 セルも厳しい側へそろえた（`guideline.md` のうちよそ × その他を `※9`、`guideline.en.md` のギャグなど軽い傷物表現 × 獣爾騎兵を `Tacit Accepts (※6)`）。更新日を 2026.11.30 に改めた。宣言の段階は変わらず、日英差異は 0 件。
+- 下流への波及: このツールとテストは本リポジトリ固有（`guideline.md` と作品カタログに依存）。下流の除外リストへ対で追加するかは未対応。テストは `guideline.md` が無ければスキップするため、同期されても下流の `npm test` は落ちない。SW・`lib/`・`pages/` は変更なし（ロード性能への影響なし）。
+
+### NumberTales の人間キャラクターを `PrimaryHuman` / `SemiPrimaryHuman` へ分離（2026-11-28）
+
+- 種族が人間（コアフォルダを持たない）の 4 レコードを新 DB へ移した。`Primary` の `0`・`00` → `db_PrimaryHuman.json`、`SemiPrimary` の `%`・`∞` → `db_SemiPrimaryHuman.json`。`000` は実体が `PortableHumanoid` のため `Primary` に残す。
+- カタログに `#DB_PrimaryHuman` / `#DB_SemiPrimaryHuman` を追加（親 DB の `_Commons` から `RaceType` だけ除外）。`DB_Label` は仮置き、`DB_Summary` は未記入。
+- 作品別 typedef に `RelationTo_PrimaryHuman` を追加し、`0`・`00` 宛ての関係 13 件を `Relation` / `RelationTo_Primary` から付け替えた。ラベルは仮置き。
+- 4 作品の `_DBLink` 13 箇所と `_DBCrossLinkPath` 2 箇所の `_DB` を更新。画像 5 枚と配布用ロールプレイプロンプト 4 件を `DB_PrimaryHuman` / `DB_SemiPrimaryHuman` 配下へ移動。
+- `tools/build-roleplay-prompts.mjs` の `@RelationComments` が `Relation` に加えて `RelationTo_*` / `RelationOriginalTo_*` の台詞も拾うようにした。関係を別 DB 宛てフィールドへ付け替えた 85 の一言がプロンプトから落ちるのを防ぐため（85 は一言の並び順だけ変化、他の既存プロンプトは変化なし）。
+- 影響: 旧直リンク `?c=NumberTales/Primary/Num:0` などは開けなくなる（短縮形 `?b=NTS-0` はカタログ順の走査で引き続き解決）。下流への波及は上記ツールの 1 箇所と、テスト 2 ファイルの参照先変更（`Works_NumberTales` の実データを読むテスト）。R2 / D1 の再同期と `addon-ai-tag` 側の追従が別途必要。
+
+### ロールプレイプロンプトに関係キャラへの一言を口調の参考として追加（2026-11-24、#72）
+
+- `tools/build-roleplay-prompts.mjs` に合成変数 `@RelationComments` を追加し、4 作品のテンプレへ「ほかのキャラクターに向けた一言」節を足した。`Relation.*[].Comments` のうち「」で始まる台詞だけを、相手の名前なしで並べる（地の文・`Reply`・`hideText` は除外）。`docs/roleplay-prompt-generation.md` の「他キャラ言及を載せない」方針に、この例外を明記。
+- 台詞例が少ないキャラで AI が口調（方言・語尾）を誇張する問題（#72）への補助。配布用プロンプト 51 件を再生成（一言の無い 22 件は変化なし）。台詞例そのものの追加は User の手入力で継続。
+
+### test: AI 除外ポリシーのテストから NumberTales の実データ検証を分離（2026-11-24）
+
+- `tests/ai-image-policy.test.js` にあった「61のアイドル4項目と分数D-Vines4人の指定を維持する」を `tests/data.ai-image-policy-numbertales.test.js` へ移した。テスト内容は変更なし。
+- 理由: このテストだけが `data/Works_NumberTales/**` を読むため、Works_NumberTales を持たない下流はファイルごと同期対象から外すしかなく、`pkg/ai-image-policy.mjs` の純粋関数テスト 15 件も失っていた。下流は新ファイルだけを除外すれば、純粋関数テストを取り込める。
+
+### fix: キャラシートの初期表示作品を db_meta.json の先頭タイトルへ（2026-11-24）
+
+- `pages/characters.js` の `populateWorks()` で、作品指定なし（空文字）のとき `endsWith('')` が全作品に一致し、末尾の作品（共通資料等）が選ばれていた不具合を修正。
+- リンク指定が無い場合は `data/db_meta.json` の `CreationWorks` で最初に宣言された創作タイトル（`Works_Shared` を除く）を表示する。直リンク（`c=` / `b=` / 旧 `work=`）の挙動は変更なし。下流 2 リポジトリにも同じ不具合があるため取り込み推奨。
+
+### NumberTales の完成絵収録と制作候補の棚卸し（#28、2026-11-22）
+
+- 26番の絵チャットを既存の利用条件で収録し、89番を原寸・画素を保った PNG に修正。許可済みデータセットから制作候補と合同絵の参照元を集計する CLI を追加。
+- 登場形態の自動生成は `addon-ai-tag` で管理。CreationsAI は同じ実画像について各人の登場形態をまとめる。
+
+### 非公開 DB のカタログ修正と Cloudflare 同期先の検証（2026-11-21）
+
+- NumberTales の未整理二次創作 DB の宣言をカタログ直下に移し、既存の非公開指定と AI 除外指定を通常の判定経路に反映。DB の入れ子と、非公開・AI 除外の片方だけが指定された場合を回帰テストに追加。
+- D1 を更新する同期では、本番 D1 と検証 R2、検証 D1 と本番 R2 の両方を、許可表や D1 に書き込む前に拒否。検証 D1 には検証用バケットの明示が必要。R2 単独同期は選択したバケットを使用する。
+
+### fix: 未宣言だった部位図10枚を既存フィールドへ関連付け（2026-11-20）
+
+- 原画と部位図を照合し、NumberTalesの2-alt・5・50・58・63・75・87に既存の尻尾ユニット参考画像を登録。形状・本数・分岐配置は維持する。
+- 28の既存項目と表面の番号図を残し、番号意匠の裏面項目を追加。SelfSecondaryの223・753には、両形態の左頬で確認した下線付き番号印字を各1項目追加する。
+- schema・権利指定は変更せず、既存の明示参照で部位図を発見できるよう補完。根拠と検証は `_work_in_progress/2026-11-20_progress_attr-image-declarations.md`。
+
+### feat: 外見の形態・衣装・着脱補完と画像単位の AI 除外 (#60 / #61 / #62、2026-11-20)
+
+- **データ**: SCG の作者確認済み形態と小里の衣装差分、SAR カミツの獣化時とハネゝカの私服を補完。独立した着脱品は `AppearanceDetail.Detachable` で表す。画像にない設定は追加しない。
+- **画像の権利指定**: `Images` の従来形式を保ち、typedef の `AI_Optout` と `Images_AIOptout` を追加。FLI のカードデザインをフィールド単位、NTS-61 の第三者デザイン衣装の画像3件をファイル単位で除外。サイト表示と配色抽出は維持する。
+- **権利 JSON の正典を develop へ移管**: 16メタファイルの既存 `AI_Optout` 44指定（true27/false17）を値不変で移管。他項目も構造比較で不変を確認。画像・設定の登録と同じ工程で指定し、addon へのマージ時に再付与しない。AIHints 本文・API・`AI_Unready`・`AI_TextRP_Allowed` は addon 管理を維持する。
+- **追加の作者判断**: NTS の衣装辞書 `idol` を AI 利用除外にし、該当外見4項目と AIHints の衣装説明も AI 向け出力から除く。D-Vines の分数番号4人をレコード単位で除外。266/314はデザイン思想が適用されないため、この除外対象へ含めない。
+- **入力補助**: `tools/patch-appearance-detail.mjs` は候補準備・dry-run・明示 apply を提供。複合インデックス、before の一致、schema/辞書、出典画像を検証し、表情・動作の手動入力と原画に基づく校正も扱う。
+- **共通処理**: `pkg/ai-image-policy.mjs` に完全一致検証・画像参照の正規化・共有画像の拒否優先を集約。CreationsAI は全 AI 向け画像参照を同じ許可集合で絞る。API 実装は sub1 / `addon-ai-tag` で管理する。
+- **同期**: `migrate.mjs` は更新前に AI 向け画像許可表を無効化する。`addon-ai-tag` の同期完了後に再公開するまで AI 向け画像参照は返さない。本番同期・デプロイは未実施。
+- **下流への申し送り**: DB 固有 CLI と対応テストは対で同期対象から除外する。画像単位ポリシーの利用には上流差分と CreationsAI の追従が必要。詳細と検証結果は `_work_in_progress/2026-11-20_progress_appearance-policy-tools.md`。
+
+### chore: AIHints 拡張（`addon-ai-tag`）に合わせた `develop` 側のデータ整備 (2026-11-19)
+
+> 詳細は `_work_in_progress/2026-11-19_progress_aihints-develop-db-prep.md`。AIHints 本体は `addon-ai-tag` で実装（`develop` には含めない）。
+
+- **形態辞書**: 獣爾騎兵に `Dictionaries/dict_Formation.json`（`normal` = 通常時 / In normal form、`beasted` = 獣化時 / In beast form）を追加し、`Dictionaries/db_meta.json` へ `#Dict_Formation` を登録。`AppearanceDetail.Formation` に形態を入力できるようになった。キーとラベルは User 指定（AIHints の形態キーと同じ値）。既存レコードの値は変更していない。
+- **英訳修正**: ナンバーテールズ `0` の外見 2 値（目・マフラー）が `00` の英訳のコピーのままだったため、JP と設定原画に合わせて `red eyes` / `long light red scarf (ends with stripe pattern)` へ修正（User 承認）。豹変系女子 `N` がこの外見を継承するため、`addon-ai-tag` 側で `N` の AIHints の作り直しが必要。
+- **整形**: AIHints を載せる 5 DB（獣爾騎兵 Primary / 豹変系女子 Primary・PrimaryStabilities / ナンバーテールズ Primary・SelfSecondary）へ prettier を適用。内容は不変で、`addon-ai-tag` との差が AIHints ブロックの追加だけになる（マージ衝突の予防）。
+- **影響範囲**: 創作データのみ。`lib/` / `pages/` / `tools/` / `tests/` は変更なし、下流への波及なし。`npm test` 79 ファイル / 1448 件、`data:order:check` 0/1465。
+
+### fix: SAR / SCG の外見表示と NTS からの外見継承をメタ宣言で整備 (2026-11-19)
+
+- SAR / SCG の `$DetailLayout.subFields` に `AppearanceDetail`、SAR に `ColorPalette` を登録。入力済みの外見詳細が sectionWrapper の表示制御で抑止されていた状態を解消した。
+- SAR に鼠・兎・馬の耳／尾、羊の耳を含む形状enumを宣言し、NTS と同じ短い属性形式で外見を記録。SCG の形状は自由記述とし、耳・尾のenumと `#Element_NumberMark` のローカル宣言は持たせない。
+- User が追加した `#EarShapeType_Reptile`（鱗耳）はリウロンとカミツに適用。空の英語ラベルは既存の分類名 `Reptile` で補い、リウロンの角の形状説明は保持した。
+- SCG-N / USE の外見本文は複製せず、既存の `AnotherRegions_DBLink` から NTS-0 / 00 の `AppearanceDetail` を継承。画像の明示的な相互参照は維持し、Regioministrators のデータは今回の入力前へ戻した。
+- SAR の `$EnumDef_CommonColor` に既存4色に加えて黄土色 `#CABE82`・白 `#FFFFFF`・薄灰色 `#E2E6F2` を宣言し、計21行を個別パレットから除いた。白は設定画の値を共通値とし、年賀絵の `#FEFEFE` との差は作業ログへ記録した。
+- 衣装の上書きはハッカ4行・ネゝコ6行・ハネゝカ1行を `#ColorRole_CommonOverride` で記録。色名は現在の共通色ラベルへ追従し、HEX・適用部位は維持。ハネゝカの `#CDBD90` は同じ通常制服の設定画と年賀絵での色差として残した。
+- ハネゝカの通常制服の外見・配色には適用範囲の補足を付け、紫系の私服差分と区別。画像参照は維持した。
+- 表示・継承の適用範囲はメタ宣言で変わる。enrich の処理・API の形式は変更していない。外見rendererは未解決の分類タグを生コードで表示せず、継承した属性本文を保持する。辞書参照、NTS からの継承、SAR / SCG の実データ描画の回帰テストを追加した。
+- 追加レビューでネゝコの共通色上書き名を現行メタの「アクセント色①」へ同期し、JP / EN の対応を検証する回帰テストを追加。共通色の読取テストを表形式へ整理し、テスト内の重複した色距離関数を既存の共有関数へ一本化した。
+- **検証**: 追加レビュー後の `npm test` 79ファイル / 1,442件、キー順検査、差分チェックが成功。先行のローカルheadless Edge確認では形状と継承本文を表示し、再読込はキャラ一覧421.7ms・相関図517.8ms。本番同期は未実施。
+
+### fix: `scopeField` の値に構造化形式（`{ "Belonging": { "Faction": "…" } }`）を許容 (2026-11-15)
+
+- **背景**: グローバル Class 辞書 12 本の `scopeField` を、対象フィールド `Belonging` の型（`$Def_Faction[]`）に合わせた `{ "Belonging": { "Faction": "…" } }` 形式へ統一した（User 判断。`dict_Faction.json` の `管理主` → `『管理主』` 改名と同時）。従来の解決側は辞書行側の値を `String()` で比較していたため、この形式だと `"[object Object]"` になって**永久に一致せず**、スコープ付き辞書の Class が JP/EN とも生値表示になっていた（全作品監査で未解決 125 件 → 修正後 61 件。残りは辞書行の未作成・異体字など純粋なデータ側）。
+- **変更（フレームワーク）**: `lib/basic-renders/type-common.js` の `rowMatchesRecordScope()` が、辞書行側の scope 値もレコード側と同じ `scopeValueCandidates()` で配下スカラーへ展開して比較するようにした。構造化値に複数スカラーが含まれる場合はそのすべてがレコード側に含まれることを要求する。スカラー文字列の `scopeField`（作品別 `Dictionaries/db_meta.json` の既存宣言）は従来どおり動く。`_enrichment` の形状・公開 API のシグネチャは不変。
+- **テスト**: `tests/faction.render.test.js` に構造化 `scopeField` の一致 / 不一致ケースを追加。`npm test` 79 ファイル / 1439 件通過。
+- **ドキュメント**: `docs/schema-meta-processing.md` §3.4.1 を構造化形式を正とする記述へ更新し、「`scopeField.Belonging` の値は `dict_Faction.json` の `Faction` と同一文字列にする（異体字で一致しない）」の注意を追加。
+- **下流への申し送り**: `lib/basic-renders/type-common.js` の 1 関数の内部変更のみ。下流が `scopeField` にスカラー文字列しか使っていなければ挙動差は無い。`pkg/` クライアントは従来どおり `scopeField` 合成を行わないため影響なし。
+- **既知の残課題（データ側・User 判断）**: (1) `Works_UnauthedLogica/Dictionaries/db_meta.json` の `#Dict_Battlers.scopeField` が `百戦錬磨開発所`（練）で、`dict_Faction.json` / レコードの `百戦錬磨開発所`（錬）と異体字不一致 → 解決。(2) `Works_SinisterChangingGirls` の `#DB_Regioministrators` は `_Commons.Belonging` が `『管理主』` だが `_ListLinkIf_Regioministration` の Class は `『管理主』代理人` スコープ側の値 → 解決。(3) `Works_PastDivers` の Class 5 値が辞書に未登録 → 解決。(4) NumberTales `D-Vines` 行に `Class_EN` 無し → 解決。
+
+### refactor: グローバル辞書の `Class` 用 12 本を `data/Dictionaries/Class/` へ移動（`dictFile` でサブフォルダ宣言） (2026-11-15)
+
+- **背景**: `data/Dictionaries/` 直下の辞書ファイルが 20 本を超え、そのうち 12 本が所属組織ごとの `Class` 辞書（`keyField: "Class"`）で見通しが悪くなっていた。
+- **変更（データ）**: `dict_100BeautiesLab` / `LotusNineaRoyal` / `FLInvestigators` / `IKRoyalSociety` / `WhiteHexagram` / `NeoLotusNinean` / `RaisondetreCompany` / `SymphonyX` / `SymphonyXVI` / `Mikhail` / `RegioministratorAgents` / `Regioministrators` の 12 本を `data/Dictionaries/Class/` へ `git mv`（内容は不変）。`data/Dictionaries/db_meta.json` の該当 12 エントリへ `"dictFile": "Class/dict_<辞書名>.json"` を追加。`#Dict_*`・`compatListKey` は不変。
+- **変更（フレームワーク）**: SW（`lib/sw-common.js`）と UI（`pages/characters.js`）は既存の `dictFile` 宣言をそのまま相対パスとして読むため**変更なし**。`pkg/nodejs/index.mjs` / `pkg/python/creationsdb/client.py` / `pkg/csharp/CreationsDBClient.cs` の辞書バンドル読み込みが `dictFile` を読むようにした（従来は `dict_<辞書名>.json` 決め打ちで、`sec_DesignedBy.json` の `#Dict_DesignedBy` も読めていなかったのが同時に直る）。`tools/deepl/build-glossary-source.mjs` の `collectFromDir()` はサブフォルダも再帰で拾う。
+- **影響範囲**: API レスポンス・`_enrichment` の形状は不変。変わるのは辞書 JSON の静的 URL（`data/Dictionaries/dict_<X>.json` → `data/Dictionaries/Class/dict_<X>.json`）と、R2 ミラー上の同パス（次回 `scripts/migrate.mjs` で同期）。`docs/localization-glossary-quickref.md` は出典パスのみ変化（211 対訳のまま）。
+- **検証**: `npm test` 79 ファイル / 1438 件通過。Node.js / Python クライアントで `#Dict_*` 19 本（`#Dict_Mikhail` / `#Dict_DesignedBy` 含む）の読み込みを確認。C# はビルド未実施（同じ規則の数行変更）。ブラウザでの実機確認は未実施。
+- **下流への申し送り**: `dictFile` にサブフォルダ付き相対パスを書けるのは今回の `pkg/` 3 本と `tools/deepl/` の取り込みが前提。下流で辞書をサブフォルダへ移すときは `db_meta.json` の `dictFile` 宣言を忘れないこと（未宣言だと 404 扱いでその辞書だけ静かに欠ける）。`pkg/` クライアントは従来どおり `scopeField` の合成と同一 `compatListKey` の連結を行わない（SW との既存の差分。今回は未対応）。
+
+### feat: `$EnumDef_ColorRole` に `#ColorRole_CommonOverride`（共通配色の上書き）を追加 (2026-11-09)
+
+- **背景**: 設定画のカラーチップに、作品共通の造形色（`$EnumDef_CommonColor` の肌・体毛など）より優先して指定された色があるキャラがいる。既存の 4 役割（主色 / 副色 / 差し色 / 補助色）では「共通配色を上書きする色」を区別できず、`#ColorRole_Secondary` で仮置きしていた。
+- **変更**: `data/db_meta.json` の `$EnumDef_ColorRole` に `#ColorRole_CommonOverride`（JP「共通配色の上書き」/ EN「Common Color Override」）を追加。色名は上書き対象の共通配色に合わせる（例: 肌色 / 体毛の色）。
+- **データ**: NumberTales の `NTS-0` / `00` / `67A`（Primary）と `NTS-1000`（SemiPrimary）の `ColorPalette` に上書き色を設定。SinisterChangingGirls の `SCG-N`（Primary）/ `USE`（SemiPrimary）/ `NNE` / `SSW`（PrimaryStabilities）に、上書き色を含む `ColorPalette` を新設した。色は各設定画のカラーチップから計測した。
+- **錦野姉妹（`NTS-DIV` / `INF`）は `SCG-NNE` / `SSW` と同じパレットを複製して持つ**: `AnotherRegions_DBLink` の `$enrich` 穴埋めは「最初に解決できたエントリ 1 件」だけが対象で、先頭が FLI の `PrimaryDealer`（パレット無し）のため、SCG 側から補完されない。並びを入れ替えると FLI から補完している性別・人称・会話パターン・能力値が失われるため、複製で対応した（User 判断）。片方を変えたら、もう片方も合わせて更新すること。
+- **影響範囲**: `data/db_meta.json`（辞書追加のみ）、NumberTales の DB 2 本、SinisterChangingGirls の DB 3 本。`lib/` / SW / UI の変更なし（役割名は既存の辞書解決で表示される）。
+- **下流への申し送り**: `db_meta.json` の辞書追加は後方互換。`tools/patch-colorpalette.mjs` の `--assign-slots` は `COLOR_SLOTS` に無い役割を扱わないため、上書き色を持つレコードは「割当できない色が残る」として書き込みがスキップされる（データを壊すことはない）。
+
+### feat: キャラシート UI を現代〜近未来 SF 風へ（motion トークン・セクション番号・詳細設定の折りたたみ） (2026-11-08)
+
+- **背景**: GitHub Pages のキャラシート（`pages/characters.html`）を「閲覧者がキャラの詳細を追いやすい SF 風の紹介ページ」へ寄せる UI 改修。既存の navy × aqua 配色と schema 駆動の詳細スケルトンはそのまま、**モーションの統一・視線誘導・開発者向け UI の退避** の 3 点に絞った。全 `transition: all` を個別プロパティ指定へ置き換え、`:root` に motion / frame トークンを集約して以後の調整点を 1 箇所にしている。
+- **変更**:
+  - `pages/characters.sass`: `:root` に `--ease-out` / `--ease-in-out` / `--dur-fast`(160ms) / `--dur-base`(240ms) / `--frame-line` / `--frame-glow` を追加。`.btn` / `.chip` / `.ghost` / `.grid-item` / `.image-item` / `.model-viewer__launch-btn` / form 入力の transition を色・影・transform の個別指定へ。カード hover の浮き上がりは `@media (hover: hover)` でゲート、押下は `:active { transform: scale(0.99) }`。`@keyframes fadeIn` を 20px → 8px に縮め、`.fade-in` は `--i` による最大 12 件・40ms 刻みのスタガーに対応。`prefers-reduced-motion` ブロックは opacity のみ残して transform / delay を無効化。詳細側は `.detail-body` に `counter-reset: section`、`.detail-body .section > h3` と `.section__summary > .section__title` に `counter-increment` + `::before` の `decimal-leading-zero` 番号（構造セレクタのみなので `lib/section-renders/*` が出す `.section > h3` も無変更で番号が付く）。`.detail-hero__frame`（CSS のみのコーナーマーク付き枠）、`.detail__placeholder`、`.grid-item__badge`（一覧カード右上の Index バッジ）、`.controls__advanced`（閉じた `<details>`）、`.site-header__intro:empty { display: none }` を新設。モバイルで `.detail-header`（「一覧へ戻る」行）を sticky に。`.pill` / `.detail-stat__value` に `font-variant-numeric: tabular-nums`。
+  - `pages/characters.html`: `<meta name="asset-version">` を `2026.11.08.1` へ。`#page-lead` は `site-header__intro` クラスを付けて **空**（紹介文は User が手入力。空のときは非表示）。`.control-row.small` を「相関図リンク + 言語トグル」の常時表示行と、`<details class="controls__advanced"><summary id="label-advanced">詳細設定</summary>` 配下（`#chk-resolve` / `#chk-debug` / `#btn-reset-sw` / `#btn-feature-issue`）へ分割。既存 ID はすべて維持。
+  - `pages/characters.js`: 一覧カードに `.grid-item__badge`（主 Index の表示値）を先頭子要素として追加。初回描画のみ `fade-in` + `style="--i: N"` を付与し、2 回目以降（検索・フィルタの再描画）は付けない（モジュール変数 `listPaintedOnce`）。詳細の未選択 / 未取得プレースホルダを `el('div', { class: 'detail__placeholder' }, …)` へ、ヒーローを `class: 'detail-hero detail-hero__frame'` へ。UI 文言辞書は `copy.lead` を削除し `copy.advanced`（JP「詳細設定」/ EN「Advanced settings」）を追加、`setText('#label-advanced', copy.advanced)` に差し替え。
+- **影響範囲**: `pages/characters.sass` / `pages/characters.html` / `pages/characters.js` の 3 ファイル（＋ Live Sass が再生成した `pages/characters.css` / `.css.map`）。`lib/` / `data/` / SW / API のレスポンス形状は不変。`pages/relations.*` と `index.html` は未変更（`relations.js` が使う `.btn.btn-primary` は維持）。
+- **挙動の変化**: (1) ページ冒頭の紹介文（`#page-lead`）は既定で空＝非表示。(2) 参照解決 / デバッグ / SW リセット / 機能要望リンクは「詳細設定」を開かないと見えない。(3) 詳細セクション見出しに `01` `02` … の番号が付く（折りたたみセクション・`lib/section-renders` 由来のセクション含む）。(4) `prefers-reduced-motion: reduce` では transform 系アニメーションが止まり opacity のみ。
+- **検証**: `npm test`（Vitest）通過。`pages/characters.css` / `.css.map` は User の VS Code Live Sass Compiler により再生成済み（手編集・`npx sass` は未使用）。`http://127.0.0.1:5500/pages/characters.html` の 200 応答と `asset-version: 2026.11.08.1` を確認。ロード性能（2 回目以降 1000ms 未満）は継続観測する。
+- **下流への申し送り**: `pages/characters.sass` / `.html` / `.js` の 3 点を**対で**取り込み、取り込み先で CSS を再コンパイルすること（`.sass` だけ取り込むと `.css` が旧 UI のまま残る）。新設クラスは `.site-header__intro` / `.controls__advanced` / `.grid-item__badge` / `.detail-hero__frame` / `.detail__placeholder` の 5 つで、作品名のハードコードは無い。`copy.lead` を参照する下流固有コードがあれば `copy.advanced` へ読み替えが必要。
+
+### fix: SW の裏再取得が 404 のとき Cache API から消す／`_DBLink` 参照先の切り離しをテストで固定 (2026-11-02)
+
+- **背景**: 高速化 4 コミット分のコードレビュー（本番で characters 675/426ms・relations の bootstrap 437〜586ms と、両ページ 1 秒未満を確認した時点）で見つかった 2 点。
+  (1) `DataFetcher._revalidateInBackground()` が 404 で何もしないため、`data/` から消した・改名した JSON を一度読んだ訪問者には直リンク `/db/<消した DB>` が「キャッシュ/SWリセット」まで旧内容を返し続け、`fileExists()` も true のままだった。
+  (2) `readDBShared()` の共有配列から取り出した 1 件を `cloneLinkedRecord()` で切り離す設計に、外しても落ちるテストが無かった。
+- **変更**: `lib/sw-common.js` の `_revalidateInBackground()` は 404 で `cache.delete(url)`（ネットワーク失敗時は従来どおり残す）。`lib/data-common.js` の `cloneLinkedRecord()` は `structuredClone` 1 行に（SW / Node 22 とも対応済みで JSON フォールバックは走らない）。
+  `tests/sw.datafetcher-memo.test.js` に 404 で消えるケース、`tests/enrich.dblink-clone.test.js`（新規）に `resolveDbLinkSuffixRef` / `resolveDbLinkPrimaryRecord` の切り離し 2 ケースを追加。`docs/api-sw-spec.md` §2.2 に 404 の扱いを追記。
+- **影響範囲**: `lib/sw-common.js` / `lib/data-common.js` / `tests/` 2 本 / `docs/api-sw-spec.md`。レスポンス形状は不変。
+- **下流への申し送り**: `lib/` 2 ファイルと `tests/` 2 本を対で取り込むこと（新規テストは実データ非依存）。
+
+### perf: `bootstrap` の作品 / DB 収集を並行化（相関図の初回表示 20 秒 → 数秒見込み） (2026-11-02)
+
+- **背景**: その３デプロイ後の本番実測で、Cache API が空の状態から `relations.html` を開くと `/pages/v1/bootstrap` に **20.7 秒**かかった。`handleBootstrapEndpoint()` が作品 → DB を順番に `await` するため、約 230 本のネットワーク往復が数珠つなぎになっていた（2 回目以降は 0.7 秒）。
+- **変更**: `lib/sw-common.js` `handleBootstrapEndpoint()` で、作品ごとの収集（`buildWorkItem`）と作品内の DB ごとの収集を `Promise.all` で並行化。`works` / `databases` の順序は保つ（`Object.fromEntries` で DB 順どおり）。リクエストスコープのメモ化は Promise を共有する設計なので並行でも二重取得にならない。
+- **影響範囲**: `lib/sw-common.js` のみ。レスポンス形状・順序は不変（Node 計測で出力バイト数一致 6,794,841）。
+- **検証**: 開発環境（Live Server）で Cache API 空からの `bootstrap` 1056 → **578ms**、warm 270〜321ms。`npm test` 全件成功。
+- **下流への申し送り**: `lib/sw-common.js` を取り込むだけ。
+
+### perf: SW / UI の CPU コスト削減（相関図 bootstrap 1.0s → 0.4s、一覧描画 814ms → 270ms） (2026-11-02)
+
+- **背景**: ネットワークをゼロにした後（下記 2 件）の残り時間を CPU プロファイルで追ったところ、SW 側は `db_Primary.json`（1.6MB）を 1 リクエストで 8 回パースし、`ReferenceResolver.resolveAllInAny()` が全フィールドを await 付きで深いコピーしていた。UI 側は一覧描画でレコード × field の回数だけスキーマ木を再帰探索し、`getQS()`（`URLSearchParams` 生成）と `getWorkIndexAliasDefs()` をレコードごとに呼んでいた。
+- **変更**:
+  - `lib/sw-common.js`: `DataFetcher.readDBShared(workId, dbName)` を追加（`readDB()` のリクエストスコープ・メモ化版。**読み取り専用**）。
+  - `lib/data-common.js`: `_DBLink` / `$enrich` の参照先ルックアップ（`resolveDbLinkPrimaryRecord` / `resolveDbLinkSuffixRef`）が `readLinkedDBRecords()` 経由で `readDBShared()` を使い、取り出した 1 件は `cloneLinkedRecord()`（`structuredClone`）で共有元から切り離す。`ReferenceResolver.resolveAllInAny()` は `hasHashReference()` で参照キー（`#` 始まり × 文字列値）が無ければ引数をそのまま返す。
+  - `lib/basic-renders/type-common.js`: `findNestedKey` / `findDictNameInSchema` を IIFE スコープへ出し、探索ルート（object 同一性）× キーで `WeakMap` メモ化。
+  - `pages/characters.js`: `getQS()` を `location.search` 単位でメモ化（戻り値は浅いコピー）。`getWorkIndexAliasDefs()` を indexDef / 両 typedef の同一性で直近 1 件メモ化。一覧描画の yield を「5 件ごとの `setTimeout(0)`」から「20 件ごとの `MessageChannel`（`yieldToMain()`）」へ（非表示タブでは `setTimeout` が 1 秒単位に間引かれ、105 件の描画に 15〜20 秒かかる現象を本番で観測）。`asset-version` を `2026.11.02.2` へ。
+- **影響範囲**: `lib/sw-common.js` / `lib/data-common.js` / `lib/basic-renders/type-common.js` / `pages/characters.js` / `pages/characters.html` / `tests/data-common.reference-resolver.test.js`（新規）/ `docs/api-sw-spec.md` §2.1。`pkg/nodejs` は `readDBShared` を持たないため従来経路（`readDB`）へ自動フォールバック。
+- **検証**: 開発環境（Live Server・キャッシュ全命中）で `characters.html?c=NumberTales/Primary` の初期化 1243ms → **525ms**、`relations.html?r=NTS` の表示 1384ms → **673ms**（`bootstrap` 1056 → 374ms）。`npm test` 78 ファイル / 1435 件成功。
+- **下流への申し送り**: `lib/` 3 ファイルと `tests/data-common.reference-resolver.test.js` を対で取り込むこと。`_DBLink` マージの出力は不変（参照先の取り出し方が変わっただけ）。
+
+### perf: SW の `data/**` 取得を Cache API の stale-while-revalidate へ（10 分超の再訪でも 1 秒未満） (2026-11-02)
+
+- **背景**: 直前の `perf`（下記）で 10 分以内の再訪は 0.9 秒になったが、GitHub Pages の `max-age=600` が切れると SW が条件付き要求（304）を**直列に 45 本以上**出して 10 秒へ戻った（本番実測: `/works` だけで 4.4 秒）。ネットワーク往復そのものを消さないと目標に届かない。
+- **変更**（`lib/sw-common.js` の `DataFetcher`）:
+  - `_fetchTextShared()`: Cache API（既存の `CACHE_NAME` = `100bl-api-v1`）に本文があれば即返し、無ければネットワーク → 200 を保存（404 は保存しない）。
+  - `_revalidateInBackground()`: 命中時に裏で `fetch(url, { cache: 'no-cache' })` して差し替え。SW 生存中は同じ URL を 1 回だけ（`REVALIDATED_URLS`）。`no-cache` なのは、既定モードだと `max-age` 内の HTTP キャッシュの旧コピーを保存し直して push 後の反映が遅れるため。
+  - `fileExists()`: 本文がキャッシュ済みなら `HEAD` を省く。
+  - `_openDataCache()`: `caches` が無い環境（Node / Vitest）では null を返し、従来どおりネットワークだけで動く。
+- **鮮度の約束**: `data/` push 後、最初のロードは旧データ（裏で更新）、次のロードから新データ。即時反映は UI の「キャッシュ/SWリセット」（`caches` 全削除）。詳細は `docs/api-sw-spec.md` §2.2。
+- **影響範囲**: `lib/sw-common.js` / `tests/sw.datafetcher-memo.test.js`（Cache API フェイクで SWR の 5 ケース追加）/ `docs/api-sw-spec.md`。pages / svc / api の 3 SW すべてに効く。
+- **検証**: 開発環境（Live Server）で warm リロード時の **JSON ネットワーク要求 0 本**（cold 57 本 → 0 本。残る HEAD 5 本は本文未キャッシュ DB の存在確認）。本番はデプロイ後に再計測。
+- **下流への申し送り**: `lib/sw-common.js` と `tests/sw.datafetcher-memo.test.js` を対で取り込むこと。`CACHE_NAME` を変えている下流は、そのまま自分の名前の箱に入る。
+
+### perf: SW のデータ取得で HTTP キャッシュを使い、進行中フェッチを束ねる（ページロード短縮） (2026-11-02)
+
+- **背景**: 本番（GitHub Pages）でキャラシートが 1 ページ 4〜11 秒（`NumberTales/Primary`）、初回訪問は 17 秒かかっていた。SW の `DataFetcher.fetchJSON()` / `fileExists()` が `cache: 'no-store'` で、かつメモ化が 1 API リクエスト内に閉じていたため、1 ロードで **SW 発のネットワーク要求が 149〜158 本**（辞書 21 ファイル × 各 4 回、1.6MB の `db_Primary.json` × 3 回）出ていた。
+- **変更**:
+  - `lib/sw-common.js`: `DataFetcher._fetchTextShared(url)` を追加。`fetch` の `cache` モードを既定に戻し（GitHub Pages の `max-age=600` + ETag を活かす）、進行中の同一 URL フェッチをモジュールレベル `INFLIGHT_FETCH` で 1 本へ束ねる。共有するのは本文文字列までで、パースは利用側ごと（レコード本体の `_Commons` in-place 適用が混ざらない）。
+  - `lib/page-api-bridge.js`: `ensureApiSW()` の `reg.update()` を await しない（初回訪問で sw.js + importScripts 7 本の再取得を待っていた。更新は次回ロードから効けば十分）。
+  - `pages/characters.js` の `page-api-bridge.js?v=` と `pages/characters.html` の `asset-version` を `2026.11.02.1` へ。
+- **影響範囲**: `lib/sw-common.js` / `lib/page-api-bridge.js` / `pages/characters.js` / `pages/characters.html` / `tests/sw.datafetcher-memo.test.js` / `docs/api-sw-spec.md` §2.2。pages / svc / api の 3 SW すべてに効く。
+- **挙動の変化**: `data/` を push した直後、最大 10 分は旧データが見える可能性がある（HTML / JS と同じルール）。「キャッシュ/SWリセット」ボタンは HTTP キャッシュには触れない。
+- **下流への申し送り**: `lib/` と `tests/` を取り込めば同じ効果が出る。`pages/characters.js` の変更は import の `?v=` だけ。
+
+### feat: 相関図ファセットが `$IndexDef` 子要素の `$alt` を解釈 (2026-10-28)
+
+- **背景**: 星屑の万華鏡の `Sign` は「十二宮（`Zodiac`）か惑星（`Planet`）のどちらか」を持つインデックスで、軸 `Sign.Zodiac` は `Planet` だけのレコードから値を取れなかった（`graph.facets.test.js` の実データ不変条件で失敗）。
+- **変更**:
+  - `lib/graph/graph-facets.js`: `collectFacets()` が `$IndexDef` 子要素の `$alt`（兄弟サブキー名。文字列／配列）を `alts: [{ path, dict, codeFrom }]` として軸に載せる。借り先は独立した軸にしない。`extractFacetValues()` は借り元が空のとき宣言順に借り先から値を取る。`UNSET_GROUP_KEY` の生 NUL 文字を `'\u0000unset'` エスケープへ置換（値は同一。ファイルがバイナリ扱いされるのを回避）。
+  - `pages/relations.js`: ファセットのラベル解決（`resolveFacetLabelPack`）と URL code（`encodeDrillValue`）が、借り元の辞書で引けなければ借り先の `$dict` / `$display.facet.codeFrom` で引く。
+- **影響範囲**: `$alt` を持たない既存の軸は挙動不変（`alts` は空配列）。下流は `lib/graph/` / `pages/relations.js` / `tests/graph.facets.test.js` を取り込むこと。
+- **テスト**: `tests/pkg.nodejs.test.js`（`Works_Hidden` 作品配下の `DB_Hidden` を対象外に）と `tests/enrich.dblink.jump.merge.test.js`（null インデックス合流テストを実データ非依存のフィクスチャへ）も合わせて修正。
+
+### test: `tests/meta.catalog.schema.test.js` を実データ非依存化 (2026-10-22)
+
+- **背景**: 作品名（`Works_NumberTales`）と年代の実値（`EraGen` / `YearInEra` / `byRealYear`）をテストに直書きしていたため、上流でデータを更新するたびに中流 `JsonCharacterDB-Framework` の同期でコンフリクトしていた。
+- **変更**: `data/Works_*` を走査し、全作品の `DB_Label_JP/EN` が文字列であること、`StoryEra` の `FromEra` / `ToEra` / `InEra`（`{value, about}` 包み可）が年代点の配列であることだけを検査する。実値は書かない。
+- **下流への申し送り**: 中流にも同一ファイルを適用済み。以後このテストは上流／中流／下流で同一内容になるのでコンフリクトしない。
+
+### fix: キャラシート UI の表示整理（重複行・JP/EN 混入・モバイル段組み） (2026-10-17)
+
+- **背景**: References（共通資料）やモバイル幅で、同じ値が 2 行出る・JP 表示に英文が混入する・ヒーロー帯が 2 カラムのまま潰れる等の表示崩れがあった。
+- **変更**:
+  - `pages/characters.js`
+    - `Summary`（suffix 無し・共有言語）を概要の候補に含める。従来は `Summary_JP → Summary_EN` の順だけで、JP 表示に `Summary_EN` が出ていた。
+    - 基本情報テーブルで `*_JPReading` を base と同一視（読みは `用語名` 行に「JP （読み）」としてマージ済みのため）。
+    - `$alt` で他キーから借りた値の行（enrich 済みは `_enrichment.altFallbacks`、未 enrich は labelKey の差で判定）は、貸し元が同じテーブルに居れば出さない（`Title ← Term_JP` の「資料名」重複）。汎用経路側も `shownKeys` で同様に抑止。
+    - EN ラベルの逆引きを `*_JP` キーにも適用（`FormalName_JP` → `FormalName_EN.hashTag_EN`）。EN ラベルが無いときの最終手段は CamelCase を語に分ける（`BasicInfo` → `Basic Info`）。
+    - JP 固定だった UI 文言（`画像なし` / `画像ギャラリー` / `画像データがありません` / `基本情報` / `プロフィール/テキスト` / `スペック/能力` / `関連情報` / `非公開` / `詳細情報を読み込んでいます...` / `閉じる` / `相関図を開く` / `さらに N 枚`）を `getUiCopyByLanguage()` へ寄せ、EN 表示で英語にする。
+    - ヘッダーピルのラベルと値の間に `: ` を入れる（`進捗公開済み` → `進捗: 公開済み`）。
+  - `pages/characters.sass`: `.thumb` / `.poster` の `::before` 文言を削除（JS 側 placeholder と二重で「画像なし画像なし」になっていた）。`.detail-hero` のサイズ指定を本体へ集約し、後勝ちで `@media (max-width: 720px)` の 1 カラム化を潰していた再宣言を削除。モバイルで `.control-row .grow` の `flex-basis: 320px` が縦方向の高さになって空白が出る問題を media query 側の selector に追加して解消。
+  - `lib/section-renders/relation.js`: 関係ラベル無しのコメント行を `: - コメント` → `: コメント` に。
+  - `data/db_type.json`: `Height_cm` / `Weight_kg` のラベルを `身長` / `Height`・`体重` / `Weight` に（`$display.unit` が値側に単位を付けるため `身長_cm 152 cm` と二重だった）。
+- **影響範囲**: `pages/characters.js` / `pages/characters.sass`（`.css` 再生成）/ `pages/characters.html`（asset-version）/ `lib/section-renders/relation.js` / `data/db_type.json` / `tests/pages.characters.ui-output.test.js`。
+- **下流への申し送り**: `pages/` と `lib/section-renders/relation.js` はフレームワーク側。`db_type.json` のラベル変更は本リポジトリ固有の data なので取り込み不要（下流で `Height_cm` 等の `hashTag_JP/EN` を持つなら同じ理由で単位を外すとよい）。
+
+### feat: 創世紀元年を meta 宣言（`General.StoryEraEpochs`）し `YearInEra` を元年基準へ統一 + `StoryEra` / `Age` 整合テスト (2026-10-14)
+
+- **背景**: 作品別 `db_meta.json` の `StoryEra` は `EraGen` / `YearInEra` / `byRealYear` を並置するが元年の宣言が無く、第8創世紀の起点が作品により 2045 / 2046、第9創世紀が 2048 / 2050 と食い違っていた。`Age` が DB の `InEra.byRealYear` 時点の年齢であることを機械的に確認する手段も無かった。
+- **変更**:
+  - `data/db_meta.json` の `General.StoryEraEpochs`（`$Def_StoryEra[]`・`YearInEra: 1` の点）に元年を宣言: 第6=1995 / 第7=2021 / 第8=2046 / 第9=2050。
+  - 作品別 `db_meta.json` の `YearInEra` を `byRealYear` を変えずに元年基準へ統一（43 点）。元年より前は負数で表す（`-1` = 元前1年。0 年は無い）。`StoryEraAbout_JP/EN` の年数表記も同じ値へ追従（ShauErRiders は元から整合）。
+  - `lib/wrapper-common.js` `eraSummary`: 負の `YearInEra` を「第N創世紀元前M年」/「Gen.N BCE M」で表示。
+  - `tests/data.story-era.test.js`（新規）: (1) 全 `StoryEra` 点（`_Secondaries[].StoryEra` 含む）の `YearInEra` が元年との相対年数として `byRealYear` に合うこと、(2) 実年齢キャラクター（`Age` が数値・`BirthDay` に値あり・`ConceptAge` / `AnivDay` に値なし）の `誕生年 = InEra.byRealYear - Age` が、`$enrich: true` の `*_DBLink` で結ばれた参照先（`Age` が数値で `ConceptAge` / `AnivDay` を持たないレコード）と一致すること。
+- **影響範囲**: `data/db_meta.json` / `data/Works_{FLInvestigator78,NumberTales,PastDivers,SinisterChangingGirls,UnauthedLogica,UnibyteLive,VirtuesUs}/DataBases/db_meta.json` / `lib/wrapper-common.js` / `tests/data.story-era.test.js` / `tests/wrapper-common.test.js` / `tests/meta.catalog.schema.test.js` / `docs/schema-meta-processing.md` §4.4 / `docs/wrapper-summary-registry.md`。
+- **下流への申し送り**: `$Def_StoryEra.YearInEra` に負数（元前）が入り得る。`eraSummary` の表示と `tests/data.story-era.test.js` はフレームワーク側。下流で `StoryEra` を使う場合は自作品の `data/db_meta.json` に `General.StoryEraEpochs` を宣言しないと同テストが「元年未宣言」で落ちる（`StoryEra` や `$enrich: true` の `*_DBLink` を持たない下流は同テストを除外対象にする）。
+
 ### feat: 創作ローカライズ校正 Skill `localize-proofread`（候補提示のみ） (2026-10-07)
 
 - **背景**: `localize-en-draft` と `tools/deepl/` は「空の `_EN` を埋める」導線で、既にある英訳・対訳辞書・キャラスト本文を JP 原文と作品コンセプトに照らして**校正**する手順が無かった。
@@ -1489,9 +1930,9 @@ DB 大幅整備（`c99ab37`）で `GenderType` の辞書が `db_meta.json($EnumD
   - `buildEnJaMap()`: 併記形は**分割後の全断片**を個別の EN ソースキーとして登録するよう変更。これにより `ref_Society.json` の世代呼称（`WDCE.` 系）で、`Term_JP` 由来のペアと `Aliases` 由来のペアが同一の結合文字列キーに集約されて衝突していた問題（EN→JA 10件中ほぼ全てが自己参照ノイズ）を解消。
   - `isPluralPair()`（新規）: 単数形/複数形だけが異なる EN 候補（例: `Regiowner`/`Regiowners`）を検出した場合、JA→EN 用語集への登録を見送り `[文法差につき用語集登録なし]` として `glossary-conflicts.md` に候補を併記するのみに変更。JP側は文法上の数を持たないため、用語集で強制的に片方へ固定すると逆の文脈で誤訳になるため。EN→JA は元々キーが異なり衝突しないため両方とも正しく登録される。
   - `buildEnJaMap()`: `Term_JP` 由来（正式名）のペアと `Aliases` 由来（通称・略称）のペアが同一 EN キーで衝突した場合も同様に**登録を見送る**よう変更（`registerDependent`）。冗長な説明文では通称・略称、該当語自体を定義・説明する文では正式名という文脈依存の使い分けがあり、EN→JA の単一キーには機械的に固定できないため。`glossary-conflicts.md` に `[文脈依存につき用語集登録なし]` として両論併記し、訳出時は人間が文脈判断する運用にした。
-- **`data/References/ref_Society.json`**: `Aliases` からEN側の略号トークン（`WDCE.` / `WDC.VII` / `WDP.VII` / `WDC.VIII` / `WDP.VIII`）を削除（本来 JP 別表記のためのリストに EN トークンが紛れていたのが上記衝突の一因だったため）。JP側の本当の別表記（`創世期` 等）は維持。
+- **`data/References/ref_Society.json`**: `Aliases` からEN側の略号トークン（`WDCE.` / `WDC.VII` / `WDP.VII` / `WDC.VIII` / `WDP.VIII`）を削除（本来 JP 別表記のためのリストに EN トークンが紛れていたのが上記衝突の一因だったため）。JP側の本当の別表記（`創世紀` 等）は維持。
 - 背景: `npm run deepl:build-glossary` 実行時に EN→JA で 10 件の衝突が発生し、内容（文字化けした端末表示）から原因が分かりにくいとの相談を受けて調査。実際は「略号/全文併記」構造がスクリプト側で考慮されていなかったことが主因で、`創造主`（Regiowner/Regiowners）は本当の単数/複数の表記揺れ、残る10件は「正式名 vs 通称」の文脈依存の使い分けだった。いずれも用語集の単一キーには機械的に固定できないため、強制登録せず人間判断に委ねる方針で統一した。
-- 検証: `npm run deepl:build-glossary` で `WDCE.` 系の自己参照ノイズが解消し、JA→EN・EN→JA 双方に略号・全文の両方が個別に登録されることを確認（`WDCE.`→`創世期`、`the "World Development & Creation Era"`→`創世期` など）。`創造主` は JA→EN から、`WDC.VII` 系10件は EN→JA から自動除外され、それぞれ `[文法差につき用語集登録なし]` `[文脈依存につき用語集登録なし]` として記録されることを確認。`npm test`（152 passed）。
+- 検証: `npm run deepl:build-glossary` で `WDCE.` 系の自己参照ノイズが解消し、JA→EN・EN→JA 双方に略号・全文の両方が個別に登録されることを確認（`WDCE.`→`創世紀`、`the "World Development & Creation Era"`→`創世紀` など）。`創造主` は JA→EN から、`WDC.VII` 系10件は EN→JA から自動除外され、それぞれ `[文法差につき用語集登録なし]` `[文脈依存につき用語集登録なし]` として記録されることを確認。`npm test`（152 passed）。
 - ドキュメント: `docs/deepl-localization.md` §8（新規、§8-1〜8-3）に分割ロジック・単数複数・正式名/通称の扱いを追記。
 - 参照: [`docs/deepl-localization.md`](docs/deepl-localization.md) §8。
 

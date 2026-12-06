@@ -63,6 +63,46 @@
       "$slotNote": "画像コンテナ。field 名ではなく $display.section で識別する。画像を持たない作品(UnauthedLogica 等)は宣言自体が無く、このスロットは空になる"
     },
     {
+      "hashTag": "Images_AIOptout",
+      "$type": "#Object|#Null",
+      "hashTag_JP": "画像別AI利用除外",
+      "hashTag_EN": "Image AI Opt-outs",
+      "$enrich": false,
+      "$display": { "auto": false }
+    },
+    {
+      "hashTag": "Images_AIGeneration",
+      "$type": "#Object|#Null",
+      "hashTag_JP": "画像別AI生成物",
+      "hashTag_EN": "AI-generated Images",
+      "$enrich": false,
+      "$display": { "auto": false }
+    },
+    {
+      "hashTag": "Images_WIP",
+      "$type": "#Object|#Null",
+      "hashTag_JP": "画像別進捗",
+      "hashTag_EN": "WIP Images",
+      "$enrich": false,
+      "$display": { "auto": false }
+    },
+    {
+      "hashTag": "Images_Credits",
+      "$type": "#Object|#Null",
+      "hashTag_JP": "画像別クレジット",
+      "hashTag_EN": "Image Credits",
+      "$enrich": false,
+      "$display": { "auto": false }
+    },
+    {
+      "hashTag": "AI_Optout",
+      "$type": "#Boolean",
+      "hashTag_JP": "AI利用除外",
+      "hashTag_EN": "AI Opt-out",
+      "$enrich": false,
+      "$display": { "auto": false }
+    },
+    {
       "$slot": "#WorkBasic",
       "$slotMatch": { "$inLayout": "basicFields" },
       "$slotAnchor": "basicFields",
@@ -196,15 +236,15 @@
     {
       "hashTag": "Height_cm",
       "$type": "#Number|#Number_withAbout[]",
-      "hashTag_JP": "身長_cm",
-      "hashTag_EN": "Height_cm",
+      "hashTag_JP": "身長",
+      "hashTag_EN": "Height",
       "$display": { "unit": "cm" }
     },
     {
       "hashTag": "Weight_kg",
       "$type": "#Number|#Number_withAbout[]",
-      "hashTag_JP": "体重_kg",
-      "hashTag_EN": "Weight_kg",
+      "hashTag_JP": "体重",
+      "hashTag_EN": "Weight",
       "$display": { "unit": "kg" }
     },
     {
@@ -940,7 +980,8 @@
     "$DefType": [
       {
         "hashTag": "_DB",
-        "$type": "#String",
+        "$type": "#String|#Null",
+        "$fallbackFrom": "_Work",
         "hashTag_JP": "データベース参照先",
         "hashTag_EN": "Target DB Override"
       },
@@ -958,7 +999,7 @@
       },
       {
         "hashTag": "_IsoPath",
-        "$type": "#PNGFilePath",
+        "$type": "#PNGFilePath|#PNGFilePath[]",
         "hashTag_JP": "参照するフォルダからの相対パス",
         "hashTag_EN": "Isolate Path in Target Folder"
       }

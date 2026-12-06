@@ -1,30 +1,20 @@
 {
   "Databases": {
     "#DB_SemiPrimary": {
+      "AI_Optout": true,
       "DB_Label_JP": "準一次創作",
       "DB_Label_EN": "SemiPrimary",
       "DB_Summary": "このアンソロジーに相当するキャラクター。\n八徳それぞれをモチーフにしている。",
       "DB_Summary_EN": "Characters corresponding to this anthology.\nEach character is inspired by one of the Eight Virtues.",
       "StoryEra": {
-        "InEra": [{ "EraGen": 8, "YearInEra": 6 }, { "byRealYear": 2050 }],
-        "StoryEraAbout_JP": "第8創世紀6年(西暦2050年相当)周辺",
-        "StoryEraAbout_EN": "in around WDCE.VIII.6(Equivalent to in around: DC.2050)"
+        "InEra": [{ "EraGen": 8, "YearInEra": 5 }, { "byRealYear": 2050 }],
+        "StoryEraAbout_JP": "第8創世紀5年(西暦2050年相当)周辺",
+        "StoryEraAbout_EN": "in around WDCE.VIII.5(Equivalent to in around: DC.2050)"
       },
       "_Commons": { "Progress": "notProceeded", "RaceType": "Human" }
     }
   },
   "General": {
-    "$VarsDef": {
-      "#List_Virtues": [
-        { "Virtues": "仁", "Virtues_EN": "Benevolence", "Virtues_Num": 1 },
-        { "Virtues": "義", "Virtues_EN": "Righteousness", "Virtues_Num": 2 },
-        { "Virtues": "礼", "Virtues_EN": "Propriety", "Virtues_Num": 3 },
-        { "Virtues": "智", "Virtues_EN": "Wisdom", "Virtues_Num": 4 },
-        { "Virtues": "忠", "Virtues_EN": "Loyalty", "Virtues_Num": 5 },
-        { "Virtues": "信", "Virtues_EN": "Trustworthiness", "Virtues_Num": 6 },
-        { "Virtues": "孝", "Virtues_EN": "Filial Piety", "Virtues_Num": 7 },
-        { "Virtues": "悌", "Virtues_EN": "Brotherly Love", "Virtues_Num": 8 }
-      ]
-    }
+    "$VarsDef": {}
   }
 }

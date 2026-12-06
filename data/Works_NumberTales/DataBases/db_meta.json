@@ -1,28 +1,25 @@
 {
   "Databases": {
     "#DB_Primary": {
+      "AI_Optout": false,
       "DB_Label_JP": "一次創作",
       "DB_Label_EN": "Primary",
       "DB_Summary": "ナンバーテールズのうち、公式一次創作作品に登場するキャラクター。\n99以内の非負整数である数秘をそれぞれ有している。",
       "DB_Summary_EN": "Among NumberTales, characters appearing in official primary works.\nEach one has numerology based on a non-negative integer up to 99.",
       "StoryEra": {
         "FromEra": [
-          { "EraGen": 9, "YearInEra": 3 },
-          { "EraGen": 8, "YearInEra": 6 },
+          { "EraGen": 8, "YearInEra": 5 },
+          { "EraGen": 9, "YearInEra": 1 },
           { "byRealYear": 2050 }
         ],
         "ToEra": [
-          { "EraGen": 9, "YearInEra": 4 },
-          { "EraGen": 8, "YearInEra": 7 },
+          { "EraGen": 8, "YearInEra": 6 },
+          { "EraGen": 9, "YearInEra": 2 },
           { "byRealYear": 2051 }
         ],
-        "InEra": [
-          { "EraGen": 9, "YearInEra": 3 },
-          { "EraGen": 8, "YearInEra": 6 },
-          { "byRealYear": 2050 }
-        ],
-        "StoryEraAbout_JP": "第9創世紀3〜4年(第8創世紀6〜7年,西暦2050〜2051年相当)",
-        "StoryEraAbout_EN": "between WDCE.IX.3-4(Equivalent to between: WDCE.VIII.6-7, DC.2050-2051)"
+        "InEra": [{ "EraGen": 8, "YearInEra": 5 }, { "byRealYear": 2050 }],
+        "StoryEraAbout_JP": "第8創世紀5〜6年(第9創世紀1〜2年,西暦2050〜2051年相当)",
+        "StoryEraAbout_EN": "between WDCE.VIII.5-6(Equivalent to between: WDCE.IX.1-2, DC.2050-2051)"
       },
       "_Commons": {
         "Progress": "notProceeded",
@@ -32,25 +29,54 @@
         "isTriple": false
       }
     },
+    "#DB_PrimaryHuman": {
+      "AI_Optout": false,
+      "DB_Label_JP": "一次創作(人間)",
+      "DB_Label_EN": "Primary (Human)",
+      "DB_Summary": "ナンバーテールズのうち、公式一次創作作品に登場する開発者や主人などの人物。",
+      "DB_Summary_EN": "Among NumberTales, characters appearing in official primary works, such as developers and masters.",
+      "StoryEra": {
+        "FromEra": [
+          { "EraGen": 8, "YearInEra": 5 },
+          { "EraGen": 9, "YearInEra": 1 },
+          { "byRealYear": 2050 }
+        ],
+        "ToEra": [
+          { "EraGen": 8, "YearInEra": 6 },
+          { "EraGen": 9, "YearInEra": 2 },
+          { "byRealYear": 2051 }
+        ],
+        "InEra": [{ "EraGen": 8, "YearInEra": 5 }, { "byRealYear": 2050 }],
+        "StoryEraAbout_JP": "第8創世紀5〜6年(第9創世紀1〜2年,西暦2050〜2051年相当)",
+        "StoryEraAbout_EN": "between WDCE.VIII.5-6(Equivalent to between: WDCE.IX.1-2, DC.2050-2051)"
+      },
+      "_Commons": {
+        "Progress": "stillTentative",
+        "Belonging": [{ "Faction": "百花繚乱研究所" }],
+        "FromArea": { "Area": "九蓮国" },
+        "isTriple": false
+      }
+    },
     "#DB_SemiPrimary": {
+      "AI_Optout": false,
       "DB_Label_JP": "準一次創作",
       "DB_Label_EN": "Semi-Primary",
       "DB_Summary": "ナンバーテールズのうち、公式の下でアンソロジーとしてデザインされたキャラクターで、こちらは一次創作に準ずる括りとする。\n公式一次創作作品の延長として登場する番号やゾロ目(マスターナンバーとしての33および111の倍数)や一部キリ番などの非負整数を主とした数秘をそれぞれ有している。",
       "DB_Summary_EN": "Among NumberTales, characters designed as an anthology under official supervision and treated as quasi-primary creations.\nEach one has numerology centered on non-negative integers, including numbers extended from official primary works, repdigits (33 and multiples of 111 as master numbers), and selected milestone numbers.",
       "StoryEra": {
         "FromEra": [
-          { "EraGen": 9, "YearInEra": 3 },
-          { "EraGen": 8, "YearInEra": 6 },
+          { "EraGen": 8, "YearInEra": 5 },
+          { "EraGen": 9, "YearInEra": 1 },
           { "byRealYear": 2050 }
         ],
         "ToEra": [
-          { "EraGen": 9, "YearInEra": 5 },
-          { "EraGen": 8, "YearInEra": 8 },
+          { "EraGen": 8, "YearInEra": 7 },
+          { "EraGen": 9, "YearInEra": 3 },
           { "byRealYear": 2052 }
         ],
-        "InEra": [{ "EraGen": 8, "YearInEra": 6 }, { "byRealYear": 2050 }],
-        "StoryEraAbout_JP": "第9創世紀3〜5年(第8創世紀6〜8年,西暦2050〜2052年相当)",
-        "StoryEraAbout_EN": "between WDCE.IX.3-5(Equivalent to between: WDCE.VIII.6-8, DC.2050-2052)"
+        "InEra": [{ "EraGen": 8, "YearInEra": 6 }, { "byRealYear": 2051 }],
+        "StoryEraAbout_JP": "第8創世紀5〜7年(第9創世紀1〜3年,西暦2050〜2052年相当)",
+        "StoryEraAbout_EN": "between WDCE.VIII.5-7(Equivalent to between: WDCE.IX.1-3, DC.2050-2052)"
       },
       "_Commons": {
         "Progress": "notProceeded",
@@ -59,13 +85,42 @@
         "isTriple": true
       }
     },
+    "#DB_SemiPrimaryHuman": {
+      "AI_Optout": false,
+      "DB_Label_JP": "準一次創作(人間)",
+      "DB_Label_EN": "Semi-Primary (Human)",
+      "DB_Summary": "ナンバーテールズのうち、公式の下で一次創作に準する形式で制作されたアンソロジー作品に登場する開発者や主人などの人物。",
+      "DB_Summary_EN": "Among NumberTales, characters appearing in anthology under official supervision and treated as quasi-primary works, such as developers and masters.",
+      "StoryEra": {
+        "FromEra": [
+          { "EraGen": 8, "YearInEra": 5 },
+          { "EraGen": 9, "YearInEra": 1 },
+          { "byRealYear": 2050 }
+        ],
+        "ToEra": [
+          { "EraGen": 8, "YearInEra": 7 },
+          { "EraGen": 9, "YearInEra": 3 },
+          { "byRealYear": 2052 }
+        ],
+        "InEra": [{ "EraGen": 8, "YearInEra": 6 }, { "byRealYear": 2051 }],
+        "StoryEraAbout_JP": "第8創世紀5〜7年(第9創世紀1〜3年,西暦2050〜2052年相当)",
+        "StoryEraAbout_EN": "between WDCE.VIII.5-7(Equivalent to between: WDCE.IX.1-3, DC.2050-2052)"
+      },
+      "_Commons": {
+        "Progress": "stillTentative",
+        "Belonging": [{ "Faction": "百花繚乱研究所" }],
+        "isTriple": false
+      }
+    },
     "#DB_SelfSecondary": {
+      "AI_Optout": false,
       "DB_Label_JP": "セルフ二次創作",
       "DB_Label_EN": "Self-Secondary",
       "DB_Summary": "ナンバーテールズのうち、公式または公式指導の下で副次創作としてデザインされたキャラクターで、こちらは二次創作に準ずる括りとする。\nゾロ目(111の倍数)などの予約された番号を除く101以上999未満の非負整数である数秘をそれぞれ有している。",
       "DB_Summary_EN": "Among NumberTales, characters designed as derivative creations under official production or official guidance, treated as quasi-secondary creations.\nEach one has numerology based on a non-negative integer from 101 to below 999, excluding reserved numbers such as repdigits (multiples of 111).",
       "_Secondaries": [
         {
+          "AI_Optout": false,
           "sec_Category": "リクエストナンバー",
           "sec_DesignedBy": ["RadianN"],
           "sec_SeriesTitle": null,
@@ -78,27 +133,19 @@
           }
         },
         {
-          "sec_Category": "散狐アタストさん協賛",
+          "AI_Optout": false,
+          "sec_Category": "プレゼントナンバー",
           "sec_DesignedBy": ["RadianN"],
-          "sec_SeriesTitle": "D-Vines",
-          "SecondarySummary_JP": "散狐アタストさんの提案により考案された「D-Vines(ディ-バインズ)」の関連キャラクター。\nシンフォニー.X(ツェーン)に所属する「錦野舞」によりナンバーテールズの互換プロダクションとして開発設計するために試作された特殊な番号のナンバーテールズ。分数や特殊な無理数の近似値上3桁の番号を持つ個体が中心となっている。",
-          "StoryEra": {
-            "InEra": [
-              { "EraGen": 9, "YearInEra": 5 },
-              { "EraGen": 8, "YearInEra": 8 },
-              { "byRealYear": 2052 }
-            ],
-            "StoryEraAbout_JP": "第9創世紀5年(第8創世紀8年,西暦2052年相当)周辺",
-            "StoryEraAbout_EN": "in around WDCE.IX.5(Equivalent to in around: WDCE.VIII.8, DC.2052)"
-          },
+          "sec_SeriesTitle": null,
           "_Commons": {
-            "Progress": "stillTentative",
-            "Belonging": [{ "Faction": "シンフォニー.X" }],
-            "RaceType": "DeviatableHumanoid(TaleBeastType)",
+            "Progress": "nowCreating",
+            "Belonging": [{ "Faction": "百花繚乱研究所" }],
+            "RaceType": "PortableHumanoid(TaleBeastType)",
             "isTriple": true
           }
         },
         {
+          "AI_Optout": false,
           "sec_Category": null,
           "sec_DesignedBy": ["RadianN"],
           "sec_SeriesTitle": "量産型マスタートリプル",
@@ -111,6 +158,7 @@
           }
         },
         {
+          "AI_Optout": false,
           "sec_Category": null,
           "sec_DesignedBy": null,
           "sec_SeriesTitle": null,
@@ -131,18 +179,20 @@
       "DB_Summary_EN": "Among NumberTales, secondary-creation characters appearing in approved derivative works.\nAs for numerology constraints, almost any setting is acceptable in principle as long as it follows the guidelines.",
       "_Secondaries": [
         {
+          "AI_Optout": true,
           "sec_Category": "共同二次創作",
           "sec_DesignedBy": ["Atast"],
-          "sec_SeriesTitle": "ヘキサデミカル-テールズ",
+          "sec_SeriesTitle": "ヘキサデミカル・テールズ",
           "SecondarySummary_JP": "散狐アタストさんにより原案がキャラデザされ、現在はラジアン(柏木主税)に権利を譲渡されている。\n異世界から(散狐アタストさんの代理キャラである)「エイゼルベット」によりナンバーテールズを基にして生み出され、(同じく二次創作観測キャラである)「シグマ・クロステールズ」により百花繚乱研究所のある世界へ仲介された、十六進拡張用の数字を持つ６体のバーチャル同位体。現在は百花繚乱研究所に託され、研究開発の一要因として活動している。",
+          "SecondarySummary_EN": "Originally character-designed by Atast, with the rights now transferred to RadianN_kswg.\nSix virtual isotopes with numbers for hexadecimal extension, created from another world by '∀sellbuet' (Atast's proxy character) based on the NumberTales, and mediated into the world of the HundredBeauties Laboratory by 'Sigma-CrossTales' (likewise a secondary-creation observer character). They are now entrusted to the HundredBeauties Laboratory and active as one factor in its research and development.",
           "StoryEra": {
             "InEra": [
-              { "EraGen": 9, "YearInEra": 4 },
-              { "EraGen": 8, "YearInEra": 7 },
+              { "EraGen": 8, "YearInEra": 6 },
+              { "EraGen": 9, "YearInEra": 2 },
               { "byRealYear": 2051 }
             ],
-            "StoryEraAbout_JP": "第9創世紀4年(第8創世紀7年,西暦2051年相当)周辺",
-            "StoryEraAbout_EN": "in around WDCE.IX.4(Equivalent to in around: WDCE.VIII.7, DC.2051)"
+            "StoryEraAbout_JP": "第8創世紀6年(第9創世紀2年,西暦2051年相当)周辺",
+            "StoryEraAbout_EN": "in around WDCE.VIII.6(Equivalent to in around: WDCE.IX.2, DC.2051)"
           },
           "_Commons": {
             "Progress": "accepted",
@@ -155,18 +205,20 @@
           }
         },
         {
+          "AI_Optout": true,
           "sec_Category": "セルフ三次創作",
           "sec_DesignedBy": ["RadianN"],
-          "sec_SeriesTitle": "公式版ヘキサデミカル-テールズ",
+          "sec_SeriesTitle": "公式版ヘキサデミカル・テールズ",
           "SecondarySummary_JP": "散狐アタストさんにより原案がキャラデザされた「ヘキサデミカル・テールズ」をもとにナンバーテールズの公式副次創作としてキャラの構想を拡張した。\n百花繚乱研究所と「エイゼルベット」によりある世界からあらゆる\"観測\"を経て誕生した、特殊な十六進数を持つナンバーテールズ同位体。百花繚乱研究所にて研究開発の一要因として活動している。",
+          "SecondarySummary_EN": "The character concept was expanded as an official derivative creation of the NumberTales, based on the 'HexademicalTales' originally character-designed by Atast.\nNumberTales isotopes with special hexadecimal numbers, born from a certain world through all kinds of \"observations\" by the HundredBeauties Laboratory and '∀sellbuet'. They are active at the HundredBeauties Laboratory as one factor in its research and development.",
           "StoryEra": {
             "InEra": [
-              { "EraGen": 9, "YearInEra": 5 },
-              { "EraGen": 8, "YearInEra": 8 },
+              { "EraGen": 8, "YearInEra": 7 },
+              { "EraGen": 9, "YearInEra": 3 },
               { "byRealYear": 2052 }
             ],
-            "StoryEraAbout_JP": "第9創世紀5年(第8創世紀8年,西暦2052年相当)周辺",
-            "StoryEraAbout_EN": "in around WDCE.IX.5(Equivalent to in around: WDCE.VIII.8, DC.2052)"
+            "StoryEraAbout_JP": "第8創世紀7年(第9創世紀3年,西暦2052年相当)周辺",
+            "StoryEraAbout_EN": "in around WDCE.VIII.7(Equivalent to in around: WDCE.IX.3, DC.2052)"
           },
           "_Commons": {
             "Progress": "notProceeded",
@@ -175,27 +227,7 @@
           }
         },
         {
-          "sec_Category": "散狐アタストさん協賛",
-          "sec_DesignedBy": ["RadianN"],
-          "sec_SeriesTitle": "D-Vines",
-          "SecondarySummary_JP": "散狐アタストさんの提案により考案された。\nシンフォニー.X(ツェーン)に所属する「錦野舞」によりナンバーテールズの互換プロダクションとして開発された、胴部襷掛け方向に上下体の乖離・組み換え再接続が可能なカスタマイズ特化型ディビエイタブルヒューマノイド。上下の組み換え次第で性格に変化が生じるため、個体の外見デザイン以上のキャラクターバリエーションを有することが特徴。",
-          "StoryEra": {
-            "InEra": [
-              { "EraGen": 9, "YearInEra": 5 },
-              { "EraGen": 8, "YearInEra": 8 },
-              { "byRealYear": 2052 }
-            ],
-            "StoryEraAbout_JP": "第9創世紀5年(第8創世紀8年,西暦2052年相当)周辺",
-            "StoryEraAbout_EN": "in around WDCE.IX.5(Equivalent to in around: WDCE.VIII.8, DC.2052)"
-          },
-          "_Commons": {
-            "Progress": "stillTentative",
-            "Belonging": [{ "Faction": "シンフォニー.X" }],
-            "RaceType": "DeviatableHumanoid(TaleBeastType)",
-            "isTriple": false
-          }
-        },
-        {
+          "AI_Optout": true,
           "sec_Category": "自創作キャラ化企画",
           "sec_DesignedBy": ["RadianN"],
           "sec_SeriesTitle": "ナンバーテールズ化",
@@ -216,6 +248,7 @@
           }
         },
         {
+          "AI_Optout": true,
           "sec_Category": null,
           "sec_DesignedBy": null,
           "sec_SeriesTitle": null,
@@ -227,29 +260,30 @@
           },
           "isPrivate": true
         }
+      ]
+    },
+    "#DB_UnprocessedSecondary": {
+      "AI_Optout": null,
+      "DB_Label_JP": "未整理の二次創作枠",
+      "DB_Label_EN": "Unprocessed Secondary",
+      "DB_Summary": "ナンバーテールズのうち、まだ制作予定のない3桁の番号をもつキャラクターの空き枠で、こちらは二次創作に準ずる括りとする。\nゾロ目(111の倍数)などの予約された番号を除く101以上999未満の非負整数である数秘をそれぞれ有している。",
+      "DB_Summary_EN": "Among NumberTales, placeholder slots for characters with three-digit numbers that are not yet planned for production, treated as quasi-secondary creations.\nEach one has numerology based on a non-negative integer from 101 to below 999, excluding reserved numbers such as repdigits (multiples of 111).",
+      "_Secondaries": [
+        {
+          "sec_Category": null,
+          "sec_DesignedBy": null,
+          "sec_SeriesTitle": null,
+          "_Commons": {
+            "Progress": "notProceeded",
+            "Belonging": [{ "Faction": "百花繚乱研究所" }],
+            "RaceType": "PortableHumanoid(TaleBeastType)",
+            "GenderType": "Neutral",
+            "isTriple": true
+          },
+          "isPrivate": true
+        }
       ],
-      "#DB_UnprocessedSecondary": {
-        "DB_Label_JP": "未整理の二次創作枠",
-        "DB_Label_EN": "Unprocessed Secondary",
-        "DB_Summary": "ナンバーテールズのうち、まだ制作予定のない3桁の番号をもつキャラクターの空き枠で、こちらは二次創作に準ずる括りとする。\nゾロ目(111の倍数)などの予約された番号を除く101以上999未満の非負整数である数秘をそれぞれ有している。",
-        "DB_Summary_EN": "Among NumberTales, placeholder slots for characters with three-digit numbers that are not yet planned for production, treated as quasi-secondary creations.\nEach one has numerology based on a non-negative integer from 101 to below 999, excluding reserved numbers such as repdigits (multiples of 111).",
-        "_Secondaries": [
-          {
-            "sec_Category": null,
-            "sec_DesignedBy": null,
-            "sec_SeriesTitle": null,
-            "_Commons": {
-              "Progress": "notProceeded",
-              "Belonging": [{ "Faction": "百花繚乱研究所" }],
-              "RaceType": "PortableHumanoid(TaleBeastType)",
-              "GenderType": "Neutral",
-              "isTriple": true
-            },
-            "isPrivate": true
-          }
-        ],
-        "DB_Hidden": true
-      }
+      "DB_Hidden": true
     }
   },
   "General": {
@@ -598,7 +632,7 @@
           },
           {
             "hashTag": "Count",
-            "$type": "#Number",
+            "$type": "#Number|#Null",
             "hashTag_JP": "本数",
             "hashTag_EN": "Tail Count"
           },

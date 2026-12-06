@@ -438,7 +438,7 @@ describe('pages/characters.js UI output', () => {
 		await charactersModule.renderDetail('#Works_PastDivers', yayoiRecord);
 
 		expect(getBasicFieldValue('性別')).toBe('女性 / Female');
-		expect(getBasicFieldValue('体重_kg')).toBe('非公開希望');
+		expect(getBasicFieldValue('体重')).toBe('非公開希望');
 	});
 
 	// ChronoholderName は $DetailLayout の basicFields から subFields の先頭へ移した項目。
@@ -474,7 +474,7 @@ describe('pages/characters.js UI output', () => {
 
 		await charactersModule.renderDetail('#Works_PastDivers', record);
 
-		expect(getBasicFieldValue('Weight_kg')).toBe('Non-Public at Pleasure');
+		expect(getBasicFieldValue('Weight')).toBe('Non-Public at Pleasure');
 
 		// `_JP` だけにマスクがあり `_EN` が無い場合も、辞書 #List_hideText 経由で EN ラベルを出す
 		const detailText = document.querySelector('#detail')?.textContent || '';
@@ -757,10 +757,10 @@ describe('pages/characters.js UI output', () => {
 			}
 		});
 
-		// 錦野 舞 は db_SemiPrimary.json に移動済み（Belonging は直接レコードに入っている）。
+		// 錦野 舞 は db_SemiPrimaryHuman.json に移動済み（Belonging は直接レコードに入っている）。
 		// Class の1要素（グローバルの汎用クラス辞書には存在しない値）が
 		// scopeField 付きの #Dict_SymphonyXVI（Belonging一致行）から解決できることを確認する。
-		const dancyActresssilkRaw = structuredClone(numberTalesSemiPrimaryRecords.find((record) => record?.Name_JP === '錦野 舞'));
+		const dancyActresssilkRaw = structuredClone(loadJson('data/Works_NumberTales/DataBases/db_SemiPrimaryHuman.json').find((record) => record?.Name_JP === '錦野 舞'));
 		// Belonging は `$Def_Faction[]`（`{ Faction }` 子要素）なので、scopeField 照合対象の値を取り出して確認する
 		const dancyBelongingFactions = (Array.isArray(dancyActresssilkRaw?.Belonging) ? dancyActresssilkRaw.Belonging : [])
 			.map((item) => (item && typeof item === 'object') ? item.Faction : item);
@@ -1584,6 +1584,69 @@ describe('pages/characters.js UI output', () => {
 		expect(sectionText).toContain('先がアクセントカラー');
 	});
 
+	it.each([
+		{ label: 'SAR Cat', work: 'ShauErRiders', matches: (record) => record?.BeastType?.Beast === 'Cat', ear: '猫の耳', tail: '猫型' },
+		{ label: 'SCG E', work: 'SinisterChangingGirls', matches: (record) => record?.Drc === 'E', ear: '狐の耳', tail: 'キツネ型' }
+	])('renders AppearanceDetail ear and tail descriptions for $label', async ({ work, matches, ear, tail }) => {
+		const workDir = `Works_${work}`;
+		const workId = `#${workDir}`;
+		const primaryRecords = loadJson(`data/${workDir}/DataBases/db_Primary.json`);
+		charactersModule.__setCharactersTestState({
+			globalDefType,
+			charState: {
+				db: 'Primary',
+				workId,
+				records: primaryRecords,
+				workTypeDef: loadJson(`data/${workDir}/DataBases/db_type.json`),
+				globalTypeDef,
+				workMeta: buildWorkMetaFixture(workDir),
+				imageFields: []
+			}
+		});
+
+		await charactersModule.renderDetail(workId, primaryRecords.find(matches));
+
+		const section = getSubFieldSectionNode('AppearanceDetail');
+		expect(section).not.toBeNull();
+		const attrText = Array.from(section.querySelectorAll('.appearance-detail__attr-row'))
+			.map((node) => node.textContent).join(' ');
+		expect(attrText).toContain(ear);
+		expect(attrText).toContain(tail);
+		expect(attrText).not.toMatch(/#(?:Ear|Tail)ShapeType_/);
+	});
+
+	it('keeps inherited SCG N AppearanceDetail attributes without an unresolved NumberMark tag', async () => {
+		const workDir = 'Works_SinisterChangingGirls';
+		const workId = `#${workDir}`;
+		const primaryRecords = loadJson(`data/${workDir}/DataBases/db_Primary.json`);
+		const sourceRecord = loadJson('data/Works_NumberTales/DataBases/db_PrimaryHuman.json').find((record) => String(record?.Num) === '0');
+		// enrich 後の継承値を再現し、参照元作品の enum 宣言は持ち込まない。
+		const inheritedRecord = {
+			...primaryRecords.find((record) => record?.Drc === 'N'),
+			AppearanceDetail: structuredClone(sourceRecord.AppearanceDetail)
+		};
+		charactersModule.__setCharactersTestState({
+			globalDefType,
+			charState: {
+				db: 'Primary',
+				workId,
+				records: primaryRecords,
+				workTypeDef: loadJson(`data/${workDir}/DataBases/db_type.json`),
+				globalTypeDef,
+				workMeta: buildWorkMetaFixture(workDir),
+				imageFields: []
+			}
+		});
+
+		await charactersModule.renderDetail(workId, inheritedRecord);
+
+		const section = getSubFieldSectionNode('AppearanceDetail');
+		expect(section).not.toBeNull();
+		expect(section.querySelectorAll('.appearance-detail__entry')).toHaveLength(sourceRecord.AppearanceDetail.length);
+		expect(section.textContent).not.toContain('#Element_NumberMark');
+		expect(section.textContent).toContain('アラビア数字の「0」');
+	});
+
 	it('resolves AppearanceDetail Costume tags via #Dict_Costume (no raw idol/usual codes)', async () => {
 		// Costume は NT ローカルの Dictionaries/dict_Costume.json（#Dict_Costume カタログ登録）から
 		// JP/EN ラベル解決される。カタログ未登録だと生コード（idol/usual）のまま表示される回帰を検知する
@@ -1691,6 +1754,281 @@ describe('pages/characters.js UI output', () => {
 		expect(section?.querySelector('.tailsunit__reference-image .image-zoom-trigger')).toBeTruthy();
 	});
 
+	/**
+	 * AI 生成物の「AI生成」表示（isAIGeneration / Images_AIGeneration）。
+	 * ファイル単位の印はレコードに書いた生の値と完全一致で照合し、印の無い画像にはバッジを付けない。
+	 */
+	function setNumberTalesPrimaryDetailState(workTypeDefOverride = numberTalesWorkTypeDef, globalTypeDefOverride = globalTypeDef) {
+		charactersModule.__setCharactersTestState({
+			globalDefType,
+			charState: {
+				db: 'Primary',
+				workId: '#Works_NumberTales',
+				workTypeDef: workTypeDefOverride,
+				globalTypeDef: globalTypeDefOverride,
+				workMeta: numberTalesWorkMeta,
+				imageFields: []
+			}
+		});
+	}
+
+	it('keeps the poster and additional gallery images in the media pane', async () => {
+		setNumberTalesPrimaryDetailState();
+		const record = numberTalesPrimaryRecords.find((item) => Number(item.Num) === 24);
+		await charactersModule.renderDetail('#Works_NumberTales', record);
+
+		const media = document.querySelector('.detail-hero__media');
+		const grid = media.querySelector('.image-grid');
+		expect(media.querySelector('img.poster')).toBeTruthy();
+		expect(document.querySelector('.detail-hero__content .image-gallery')).toBeNull();
+		expect(grid.querySelectorAll('.image-item')).toHaveLength(6);
+		grid.querySelector('.image-more button').click();
+		expect(grid.querySelectorAll('.image-item').length).toBeGreaterThan(6);
+		expect(grid.querySelector('.image-more')).toBeNull();
+		expect(document.activeElement).toBe(grid.querySelectorAll('.image-zoom-trigger')[6]);
+	});
+
+	it('marks only the gallery images listed in Images_AIGeneration as AI-generated', async () => {
+		setNumberTalesPrimaryDetailState();
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images_AIGeneration: { arts_PNGPath: ['corefolders/sphericateDay/art_sphericateDay202302r1'] }
+		});
+
+		// 一覧の最初の 6 枚（設定画・カタログ・コアフォルダ 3 枚・arts 1 枚目）のうち、印を付けた arts だけが対象
+		const marked = [...document.querySelectorAll('.image-grid .image-item--ai-generated')];
+		expect(marked).toHaveLength(1);
+		expect(marked[0].querySelector('img')?.getAttribute('src')).toContain('art_sphericateDay202302r1');
+
+		// バッジは拡大ボタンの中に置き、読み上げはボタンの aria-label に任せる
+		const badge = marked[0].querySelector('.image-zoom-trigger .ai-generation-badge');
+		expect(badge?.textContent).toBe('AI生成');
+		expect(badge?.getAttribute('aria-hidden')).toBe('true');
+		expect(marked[0].querySelector('.image-zoom-trigger')?.getAttribute('aria-label')).toContain('（AI生成）');
+		// 画像の代替テキストにも注記を 1 回だけ付ける
+		const markedAlt = marked[0].querySelector('img')?.getAttribute('alt') ?? '';
+		expect(markedAlt.endsWith('（AI生成）')).toBe(true);
+		expect(markedAlt.split('AI生成')).toHaveLength(2);
+
+		// 印の無い画像と、ポスター（設定画）には付かない
+		const plainItems = [...document.querySelectorAll('.image-grid .image-item')]
+			.filter((item) => !item.querySelector('img')?.getAttribute('src')?.includes('art_sphericateDay202302r1'));
+		expect(plainItems.length).toBeGreaterThan(0);
+		expect(plainItems.some((item) => item.querySelector('.ai-generation-badge'))).toBe(false);
+		expect(plainItems.some((item) => item.querySelector('img')?.getAttribute('alt')?.includes('AI生成'))).toBe(false);
+		expect(document.querySelector('.detail-hero__portrait .ai-generation-badge')).toBeNull();
+		expect(document.querySelector('img.poster')).not.toBeNull();
+		expect(document.querySelector('img.poster')?.getAttribute('alt')).not.toContain('AI生成');
+	});
+
+	it('shows the AI-generation badge on the hero portrait when the poster image is AI-generated', async () => {
+		setNumberTalesPrimaryDetailState();
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images_AIGeneration: { concept_PNGName: ['cnsp_imgNTS-4'] }
+		});
+
+		const portrait = document.querySelector('.detail-hero__portrait');
+		const poster = portrait?.querySelector('img.poster');
+		expect(poster?.getAttribute('src')).toContain('cnsp_imgNTS-4');
+		const badge = portrait?.querySelector('.ai-generation-badge.ai-generation-badge--poster');
+		expect(badge?.textContent).toBe('AI生成');
+		expect(poster?.getAttribute('alt')).toMatch(/poster（AI生成）$/);
+	});
+
+	it('marks every file of an image field declared with isAIGeneration: true', async () => {
+		const workTypeDefWithFlag = structuredClone(numberTalesWorkTypeDef);
+		const imagesEntry = workTypeDefWithFlag.$DefType.find((entry) => entry?.hashTag === 'Images');
+		const corefolderDef = imagesEntry.$type.find((child) => child?.hashTag === 'corefolder_PNGPath');
+		corefolderDef.isAIGeneration = true;
+
+		setNumberTalesPrimaryDetailState(workTypeDefWithFlag);
+		await charactersModule.renderDetail('#Works_NumberTales', fourthNumberTalesPrimaryRecord);
+
+		const items = [...document.querySelectorAll('.image-grid .image-item')];
+		const corefolderItems = items.filter((item) => item.querySelector('img')?.getAttribute('src')?.includes('emstk_corefolderNTS-4-'));
+		expect(corefolderItems.length).toBeGreaterThan(0);
+		expect(corefolderItems.every((item) => item.classList.contains('image-item--ai-generated'))).toBe(true);
+		expect(items.filter((item) => item.classList.contains('image-item--ai-generated'))).toHaveLength(corefolderItems.length);
+	});
+
+	it('keeps a work-side isAIGeneration when the same image field is also declared in the global typedef', async () => {
+		// global が先に同じフィールドを（印なしで）宣言しても、work 側の isAIGeneration を落とさない（pkg と同じ合流）
+		const globalWithImages = structuredClone(globalTypeDef);
+		globalWithImages.$DefType.push({ hashTag: 'Images', $type: [{ hashTag: 'corefolder_PNGPath', $type: '#PNGFilePath[]' }] });
+		const workTypeDefWithFlag = structuredClone(numberTalesWorkTypeDef);
+		const imagesEntry = workTypeDefWithFlag.$DefType.find((entry) => entry?.hashTag === 'Images');
+		imagesEntry.$type.find((child) => child?.hashTag === 'corefolder_PNGPath').isAIGeneration = true;
+
+		setNumberTalesPrimaryDetailState(workTypeDefWithFlag, globalWithImages);
+		await charactersModule.renderDetail('#Works_NumberTales', fourthNumberTalesPrimaryRecord);
+
+		const items = [...document.querySelectorAll('.image-grid .image-item')];
+		const corefolderItems = items.filter((item) => item.querySelector('img')?.getAttribute('src')?.includes('emstk_corefolderNTS-4-'));
+		expect(corefolderItems.length).toBeGreaterThan(0);
+		expect(corefolderItems.every((item) => item.classList.contains('image-item--ai-generated'))).toBe(true);
+		expect(items.filter((item) => item.classList.contains('image-item--ai-generated'))).toHaveLength(corefolderItems.length);
+	});
+
+	it('merges work and global VRMs declarations when judging AI-generated 3D avatars', () => {
+		const vrms = (...children) => ({ $DefType: [{ hashTag: 'VRMs', $type: children }] });
+		const record = { VRMs_AIGeneration: { extra_VRMPath: ['16/vrm_extra16'] } };
+		const workDef = vrms({ hashTag: 'corefolder_VRMPath', $type: '#VRMFilePath[]' });
+		const globalDef = vrms(
+			{ hashTag: 'corefolder_VRMPath', $type: '#VRMFilePath[]', isAIGeneration: true },
+			{ hashTag: 'extra_VRMPath', $type: '#VRMFilePath[]' }
+		);
+		const judge = charactersModule.__isAIGeneratedAssetForTest;
+
+		// work に VRMs があっても、global 側のフィールド宣言（isAIGeneration）を無視しない
+		expect(judge({}, 'VRMs', 'corefolder_VRMPath', '16/vrm_corefolder16', workDef, globalDef)).toBe(true);
+		// global だけで宣言したフィールドも、ファイル単位の印で判定する
+		expect(judge(record, 'VRMs', 'extra_VRMPath', '16/vrm_extra16', workDef, globalDef)).toBe(true);
+		expect(judge(record, 'VRMs', 'extra_VRMPath', '16/vrm_other16', workDef, globalDef)).toBe(false);
+		// どちらにも宣言が無ければ、印があっても AI 生成物として扱わない
+		expect(judge(record, 'VRMs', 'extra_VRMPath', '16/vrm_extra16', workDef, {})).toBe(false);
+		expect(judge({}, 'VRMs', 'corefolder_VRMPath', '16/vrm_corefolder16', workDef, {})).toBe(false);
+	});
+
+	it('marks a _DBCrossLinkPath image when the referenced field is declared with isAIGeneration: true', async () => {
+		setNumberTalesPrimaryDetailState();
+		// 参照先の作品だけが arts_PNGPath を AI 生成物として宣言する（参照元の NumberTales には宣言が無い）
+		charactersModule.__setCharactersTestState({
+			workTypeDefs: {
+				'#Works_DestinyFoxRecords': {
+					$DefType: [
+						{
+							hashTag: 'Images',
+							$type: [{ hashTag: 'arts_PNGPath', $type: '#PNGFilePath[]', isAIGeneration: true }]
+						}
+					]
+				}
+			}
+		});
+		const crossLink = {
+			_DBCrossLinkPath: { _Work: '#Works_DestinyFoxRecords', _DB: 'Proxy', _Field: 'arts_PNGPath', _IsoPath: 'test/art_crosslinkAIGen' }
+		};
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images: {
+				...fourthNumberTalesPrimaryRecord.Images,
+				arts_PNGPath: [crossLink, ...fourthNumberTalesPrimaryRecord.Images.arts_PNGPath]
+			}
+		});
+
+		const items = [...document.querySelectorAll('.image-grid .image-item')];
+		const crossLinked = items.find((item) => item.querySelector('img')?.getAttribute('src')?.includes('art_crosslinkAIGen'));
+		expect(crossLinked?.querySelector('img')?.getAttribute('src')).toContain('/Works_DestinyFoxRecords/Images/DB_Proxy/');
+		expect(crossLinked?.classList.contains('image-item--ai-generated')).toBe(true);
+		expect(crossLinked?.querySelector('.ai-generation-badge')?.textContent).toBe('AI生成');
+		// 参照元の同じフィールドにある通常の画像には付かない
+		expect(items.filter((item) => item.classList.contains('image-item--ai-generated'))).toHaveLength(1);
+	});
+
+	it('does not mark an image under an undeclared key even when Images_AIGeneration lists it', async () => {
+		setNumberTalesPrimaryDetailState();
+		// typedef に宣言の無いキーも一覧に出るが、ファイル単位の印だけでは AI 生成物として扱わない（pkg と同じ規則）。
+		// 一覧は最初の 6 枚だけを描くので、宣言のある画像を外して未宣言のキーだけにする
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images: { extraUndeclared_PNGName: 'extra_undeclaredAIGen' },
+			Images_AIGeneration: { extraUndeclared_PNGName: ['extra_undeclaredAIGen'] }
+		});
+
+		const items = [...document.querySelectorAll('.image-grid .image-item')];
+		const undeclared = items.find((item) => item.querySelector('img')?.getAttribute('src')?.includes('extra_undeclaredAIGen'));
+		expect(undeclared).toBeTruthy();
+		expect(undeclared?.classList.contains('image-item--ai-generated')).toBe(false);
+		expect(document.querySelector('.ai-generation-badge')).toBeNull();
+	});
+
+	it('does not render any AI-generation badge for records without marks', async () => {
+		setNumberTalesPrimaryDetailState();
+		await charactersModule.renderDetail('#Works_NumberTales', fourthNumberTalesPrimaryRecord);
+
+		expect(document.querySelectorAll('.image-grid .image-item').length).toBeGreaterThan(0);
+		expect(document.querySelector('.ai-generation-badge')).toBeNull();
+	});
+
+	/**
+	 * 進捗絵（WIP）の「進捗」表示（isWIP / Images_WIP）。AI 生成物の印とは別の軸で、両方付いた画像は注記を並べる。
+	 */
+	it('marks only the gallery images listed in Images_WIP as work in progress', async () => {
+		setNumberTalesPrimaryDetailState();
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images_WIP: { arts_PNGPath: ['corefolders/sphericateDay/art_sphericateDay202302r1'] }
+		});
+
+		const marked = [...document.querySelectorAll('.image-grid .image-item--wip')];
+		expect(marked).toHaveLength(1);
+		expect(marked[0].querySelector('img')?.getAttribute('src')).toContain('art_sphericateDay202302r1');
+		const badge = marked[0].querySelector('.image-zoom-trigger .wip-badge');
+		expect(badge?.textContent).toBe('進捗');
+		expect(badge?.getAttribute('aria-hidden')).toBe('true');
+		expect(marked[0].querySelector('img')?.getAttribute('alt')?.endsWith('（進捗）')).toBe(true);
+		// WIP の印は AI 生成物の印にならない
+		expect(document.querySelector('.ai-generation-badge')).toBeNull();
+		expect(document.querySelector('.detail-hero__portrait .wip-badge')).toBeNull();
+	});
+
+	it('shows the WIP badge on the hero portrait when the poster image is a work in progress', async () => {
+		setNumberTalesPrimaryDetailState();
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images_WIP: { concept_PNGName: ['cnsp_imgNTS-4'] }
+		});
+
+		const portrait = document.querySelector('.detail-hero__portrait');
+		const badge = portrait?.querySelector('.wip-badge.wip-badge--poster');
+		expect(badge?.textContent).toBe('進捗');
+		expect(portrait?.querySelector('img.poster')?.getAttribute('alt')).toMatch(/poster（進捗）$/);
+	});
+
+	it('marks every file of an image field declared with isWIP: true', async () => {
+		const workTypeDefWithFlag = structuredClone(numberTalesWorkTypeDef);
+		const imagesEntry = workTypeDefWithFlag.$DefType.find((entry) => entry?.hashTag === 'Images');
+		imagesEntry.$type.find((child) => child?.hashTag === 'corefolder_PNGPath').isWIP = true;
+
+		setNumberTalesPrimaryDetailState(workTypeDefWithFlag);
+		await charactersModule.renderDetail('#Works_NumberTales', fourthNumberTalesPrimaryRecord);
+
+		const items = [...document.querySelectorAll('.image-grid .image-item')];
+		const corefolderItems = items.filter((item) => item.querySelector('img')?.getAttribute('src')?.includes('emstk_corefolderNTS-4-'));
+		expect(corefolderItems.length).toBeGreaterThan(0);
+		expect(corefolderItems.every((item) => item.classList.contains('image-item--wip'))).toBe(true);
+		expect(items.filter((item) => item.classList.contains('image-item--wip'))).toHaveLength(corefolderItems.length);
+		expect(items.some((item) => item.classList.contains('image-item--ai-generated'))).toBe(false);
+	});
+
+	it('shows both notes when an image is marked as AI-generated and work in progress', async () => {
+		setNumberTalesPrimaryDetailState();
+		const art = 'corefolders/sphericateDay/art_sphericateDay202302r1';
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images_AIGeneration: { arts_PNGPath: [art] },
+			Images_WIP: { arts_PNGPath: [art] }
+		});
+
+		const item = document.querySelector('.image-grid .image-item--ai-generated.image-item--wip');
+		expect(item).toBeTruthy();
+		expect(item?.querySelector('.ai-generation-badge')?.textContent).toBe('AI生成');
+		expect(item?.querySelector('.wip-badge')?.textContent).toBe('進捗');
+		expect(item?.querySelector('img')?.getAttribute('alt')?.endsWith('（AI生成・進捗）')).toBe(true);
+	});
+
+	it('does not mark an image under an undeclared key even when Images_WIP lists it', async () => {
+		setNumberTalesPrimaryDetailState();
+		await charactersModule.renderDetail('#Works_NumberTales', {
+			...fourthNumberTalesPrimaryRecord,
+			Images: { extraUndeclared_PNGName: 'extra_undeclaredWIP' },
+			Images_WIP: { extraUndeclared_PNGName: ['extra_undeclaredWIP'] }
+		});
+
+		expect(document.querySelector('.image-grid .image-item img')?.getAttribute('src')).toContain('extra_undeclaredWIP');
+		expect(document.querySelector('.wip-badge')).toBeNull();
+	});
+
 	it('does not render a TailsUnit reference image block when TailsUnit_PNGName is absent', async () => {
 		charactersModule.__setCharactersTestState({
 			globalDefType,
@@ -1746,6 +2084,19 @@ describe('pages/characters.js UI output', () => {
 
 		const topLevelOptions = Array.from(sel.children).filter((node) => node.tagName === 'OPTION');
 		expect(topLevelOptions.map((o) => o.value)).toEqual(['#Works_NumberTales']);
+	});
+
+	it('populateWorks() without a work link selects the first declared title, not the last one', async () => {
+		charactersModule.__setCharactersTestState({
+			worksCatalog: [
+				{ key: '#Works_NumberTales', Title_JP: 'ナンバーテールズ', Works_Shared: false },
+				{ key: '#Works_DestinyFoxRecords', Title_JP: '運命線狐の記録', Works_Shared: false },
+				{ key: '#Works_CommonReferences', Title_JP: '共通資料', Works_Shared: true }
+			]
+		});
+
+		expect(await charactersModule.__populateWorksForTest('')).toBe('#Works_NumberTales');
+		expect(await charactersModule.__populateWorksForTest('DestinyFoxRecords')).toBe('#Works_DestinyFoxRecords');
 	});
 
 	// Calling 系の行重複回帰（2026-07-04 の重複修正 → 2026-07-14 の棚卸しで裏取り）

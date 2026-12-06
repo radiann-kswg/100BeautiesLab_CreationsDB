@@ -1,6 +1,7 @@
 name: Cloudflare API 自動更新
 
-# develop ブランチへの push で、変更パスに応じて R2/D1 同期 or Worker デプロイを実行する。
+# develop ブランチへの push（下の paths のいずれかが変わったとき）で、Worker をデプロイしてから
+# （同期の要る変更があるときだけ）R2/D1 を同期する。
 # 手動実行（workflow_dispatch）でも強制的に再同期・再デプロイできる。
 on:
   push:
@@ -23,49 +24,92 @@ on:
           - sync-only
           - deploy-only
 
+# develop の run どうしを直列にする（Worker デプロイと D1 同期をまとめて排他する）。
+# run の中の needs だけでは、遅れて終わった古い run の Worker デプロイが、新しい run のデプロイと
+# 同期のあとに本番を上書きし、旧 Worker が新しい形式の D1 を読む状態が残るため。
+# cancel-in-progress: false … --clean の途中で止めると D1 が欠けるので、キャンセルせず順番に待たせる。
+# 待っている run は新しい push の run に置き換わることがある（GitHub の仕様）。そのため push の run は
+# 毎回デプロイし、同期の要否は「最後に成功した push の run」からの差分で決める（置き換わった run の変更も取りこぼさない）。
+# ※ ジョブ単位の cf-api-sync-d1-creationsdb（addon-ai-tag との D1 の排他）とは別のグループ名にする。
+concurrency:
+  group: cf-api-sync-develop-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   # ──────────────────────────────────────────────────────────────────────────
-  # 変更ファイル検出（後続ジョブの実行可否を決定）
+  # 同期の要否判定（最後に成功した push の run の commit からの差分で決める）
   # ──────────────────────────────────────────────────────────────────────────
   changes:
-    name: 変更ファイル検出
+    name: 同期の要否判定
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: read
     outputs:
-      data:    ${{ steps.filter.outputs.data }}
-      migrate: ${{ steps.filter.outputs.migrate }}
-      worker:  ${{ steps.filter.outputs.worker }}
+      sync: ${{ steps.diff.outputs.sync }}
     steps:
       - uses: actions/checkout@v7
-      - uses: dorny/paths-filter@v4
-        id: filter
         with:
-          filters: |
-            data:
-              - "data/**"
-            migrate:
-              - "pkg/cloudflare/scripts/**"
-              - "pkg/cloudflare/schema/**"
-              # migrate.mjs は worker.js から applyCommons() / isPublicRecord() を import しており、
-              # これらの変更は D1 の is_private 列の算出結果を変える。worker.js の変更でも再同期が必要。
-              - "pkg/cloudflare/worker.js"
-            worker:
-              - "pkg/cloudflare/worker.js"
-              - "pkg/cloudflare/wrangler.toml"
+          fetch-depth: 0
+      - id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          # 直前の push の差分だけで決めると、置き換わって走らなかった run の変更を取りこぼすため、
+          # 最後に成功した push の run の commit を基点にする。基点が無い・読めないときは同期する（安全側）。
+          runs=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/cf-api-sync.yml/runs?branch=develop&per_page=100" 2>/dev/null || true)
+          base_run=$(printf '%s' "$runs" | jq -c '[.workflow_runs[]? | select(.event == "push" and .conclusion == "success")][0] // empty' 2>/dev/null || true)
+          base=$(printf '%s' "$base_run" | jq -r '.head_sha // empty' 2>/dev/null || true)
+          if [ -z "$base" ] || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            echo "基点が見つからないので同期する"; echo "sync=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "基点: $base"
+          # 基点より後に成功しなかった run（失敗・キャンセル等。手動実行を含む）のうち、同期ジョブが実際に
+          # 本番へ書き込むステップまで進んだものがあると、本番が途中まで書き換わっている可能性がある
+          # （migrate.mjs は R2 の失敗後も D1 投入を続ける）。本番が基点の状態だと確かめられないので、差分が空でも同期する。
+          # 待機中に新しい run に置き換えられた未実行の run（ステップが 1 つも走っていない）は数えない
+          # （数えると wrangler.toml だけの push が続いたときに不要な全同期で AI 許可表が無効化されるため）。
+          base_created=$(printf '%s' "$base_run" | jq -r '.created_at')
+          ids=$(printf '%s' "$runs" | jq -r --arg t "$base_created" --argjson me "$GITHUB_RUN_ID" \
+            '.workflow_runs[] | select(.created_at > $t and .id != $me and .status == "completed"
+              and .conclusion != "success" and .conclusion != "skipped") | .id' 2>/dev/null) || ids=unknown
+          for id in $ids; do
+            n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/jobs?per_page=100" --jq \
+              '[.jobs[] | select(.name == "R2/D1 データ同期") | .steps[]?
+                | select((.name == "D1 スキーマ適用" or .name == "R2 + D1 データ同期") and .conclusion != "skipped"
+                  and (.status == "in_progress" or .status == "completed"))] | length' 2>/dev/null || echo unknown)
+            if [ "$n" != "0" ]; then
+              echo "基点より後に同期が途中で終わった run があるので同期する（run ${id}）"; echo "sync=true" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          done
+          # data/**、migrate（scripts/ schema/）、worker.js（migrate が applyCommons / isPublicRecord を import し
+          # is_private の算出が変わる）の変更で同期する。wrangler.toml だけの変更では同期しない
+          # （migrate.mjs が AI 許可表を無効化し、addon-ai-tag の再公開まで AI 本文 API が 503 になるため）。
+          if git diff --name-only "$base" "$GITHUB_SHA" | grep -Eq '^(data/|pkg/cloudflare/scripts/|pkg/cloudflare/schema/|pkg/cloudflare/worker\.js$)'; then
+            echo "sync=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "同期の要る変更なし"; echo "sync=false" >> "$GITHUB_OUTPUT"
+          fi
 
   # ──────────────────────────────────────────────────────────────────────────
-  # R2 + D1 データ同期（data/** が変更された場合のみ実行）
+  # R2 + D1 データ同期（同期の要る変更があるとき・手動実行）
   # ──────────────────────────────────────────────────────────────────────────
   sync-r2-d1:
     name: R2/D1 データ同期
-    needs: changes
-    # data/** の変更に加え、migration ロジック（scripts/ schema/ worker.js）の変更でも実行する。
-    # 例: migrate.mjs が is_private の算出方法を変えた場合、data/** は無変更でも D1 の再投入が必要。
-    # 手動実行（workflow_dispatch）では data の変更有無に関わらず強制実行できる。
+    # Worker デプロイと同じ push で走るときは、デプロイの成功を待ってから D1 を入れ替える。
+    # D1 の形式（idx_value の複合トークン等）を変えた変更で D1 が先に変わると、旧 Worker が
+    # 新しい D1 を読めずに 404 を返すため（デプロイが失敗したときも同期しない）。
+    needs: [changes, deploy-worker]
+    # push では changes が同期の要る変更を見つけたときだけ実行する（ワークフロー冒頭の concurrency を参照）。
+    # 手動実行（workflow_dispatch）では target で選べる（changes は skipped）。
+    # deploy-worker が実行されない（skipped）のは手動実行の sync-only だけ。そのときは待たずに同期する。
     if: >-
-      (github.event_name == 'workflow_dispatch' && contains(fromJSON('["both","sync-only"]'), inputs.target)) ||
-      (github.event_name == 'push' && (needs.changes.outputs.data == 'true' || needs.changes.outputs.migrate == 'true'))
+      !cancelled() &&
+      (needs.deploy-worker.result == 'success' || needs.deploy-worker.result == 'skipped') &&
+      ((github.event_name == 'workflow_dispatch' && contains(fromJSON('["both","sync-only"]'), inputs.target)) ||
+      (github.event_name == 'push' && needs.changes.outputs.sync == 'true'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -101,14 +145,16 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID:  ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   # ──────────────────────────────────────────────────────────────────────────
-  # Worker デプロイ（pkg/cloudflare/** が変更された場合のみ実行）
+  # Worker デプロイ（push では毎回。D1 同期の前に実行する）
   # ──────────────────────────────────────────────────────────────────────────
   deploy-worker:
     name: Worker デプロイ
-    needs: changes
+    # push では毎回この commit の Worker をデプロイしてから D1 を同期する（ワークフロー冒頭の concurrency を参照）。
+    # data/** だけの push でも、直前の run の Worker デプロイが失敗していると、
+    # 新しい形式の D1 を旧 Worker が読むことになるため（デプロイは冪等なので重ねて実行してよい）。
     if: >-
       (github.event_name == 'workflow_dispatch' && contains(fromJSON('["both","deploy-only"]'), inputs.target)) ||
-      (github.event_name == 'push' && needs.changes.outputs.worker == 'true')
+      github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: read

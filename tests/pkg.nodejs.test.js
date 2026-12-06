@@ -57,7 +57,9 @@ describe('pkg/nodejs: Works_Hidden / DB_Hidden による非公開制御', () => 
   /** 実データ上で DB_Hidden: true が宣言されている (work, db) を列挙する */
   const findHiddenDbs = () => {
     const found = [];
-    for (const workKey of Object.keys(globalMeta.CreationWorks ?? {})) {
+    for (const [workKey, workInfo] of Object.entries(globalMeta.CreationWorks ?? {})) {
+      // 作品ごと非公開なら DB_Hidden を見る前に 404 になるため対象外（Works_Hidden 側のテストで検証）
+      if (workInfo?.Works_Hidden === true) continue;
       const dirName = workKey.replace('#Works_', 'Works_');
       let workMeta;
       try {
@@ -80,7 +82,7 @@ describe('pkg/nodejs: Works_Hidden / DB_Hidden による非公開制御', () => 
   beforeAll(() => { hiddenDbs = findHiddenDbs(); });
 
   it('実データに DB_Hidden: true の DB が存在する（テストの前提）', () => {
-    expect(hiddenDbs.length).toBeGreaterThan(0);
+    expect(hiddenDbs).toContainEqual({ work: 'NumberTales', db: 'UnprocessedSecondary' });
   });
 
   it('DB_Hidden の DB は listDBs() の一覧に現れない', async () => {

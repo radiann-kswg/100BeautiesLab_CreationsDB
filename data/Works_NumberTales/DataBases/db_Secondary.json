@@ -3,7 +3,7 @@
     "Num": "0xA",
     "Num_Badge": "0xA",
     "Progress": "accepted\nremadeReleased",
-    "sec_SeriesTitle": "ヘキサデミカル-テールズ",
+    "sec_SeriesTitle": "ヘキサデミカル・テールズ",
     "Name_JP": "0xA(エース)",
     "Name_EN": "0xA(Ace)",
     "Images": {
@@ -15,11 +15,11 @@
         "hexademical-corefolders/art_sphericateDay202406-3"
       ]
     },
-    "FormalName_JP": "ヘキサデミカル-テールズ0xA番機",
+    "FormalName_JP": "ヘキサデミカル・テールズ0xA番機",
     "FormalName_EN": "HexademicalTales #0xA",
     "ModelNumber": "AVCR-HxT 0xA",
     "GenderType": "Neutral",
-    "Class": ["ヘキサデミカル-テールズ"],
+    "Class": ["ヘキサデミカル・テールズ"],
     "Height_cm": [
       { "value": 147, "about_JP": "推定", "about_EN": "Presumption" }
     ],
@@ -128,7 +128,7 @@
       "Actuation": { "hideText": "非公開" }
     },
     "InStory_JP": "「エイゼルベット」の観測者「シグマ-クロステールズ」の元で観測を受けている、ある電脳世界との間で生まれた個体\n彼(女)が切るカードには強い潜在能力が秘められていると推測されているようだが…？",
-    "InStory_EN": "An entity born from the interaction between a certain cyber world and \"Sigma-CrossTales,\" an observer of \"∀selbuet.\" It is speculated that the cards ze cuts hold strong latent abilities... but?",
+    "InStory_EN": "An entity born from the interaction between a certain cyber world and \"Sigma-CrossTales,\" an observer of \"∀sellbuet.\" It is speculated that the cards ze cuts hold strong latent abilities... but?",
     "NumerospecStats": {
       "NumerospecAbout_JP": { "hideText": "極秘事項" },
       "EffectStats": {
@@ -204,7 +204,7 @@
     "Num": "0xB",
     "Num_Badge": "0xB",
     "Progress": "accepted\nremadeReleased",
-    "sec_SeriesTitle": "ヘキサデミカル-テールズ",
+    "sec_SeriesTitle": "ヘキサデミカル・テールズ",
     "Name_JP": "0xB(ベータ)",
     "Name_EN": "0xB(Beta)",
     "Images": {
@@ -216,11 +216,11 @@
         "hexademical-corefolders/art_sphericateDay202406-3"
       ]
     },
-    "FormalName_JP": "ヘキサデミカル-テールズ0xB番機",
+    "FormalName_JP": "ヘキサデミカル・テールズ0xB番機",
     "FormalName_EN": "HexademicalTales #0xB",
     "ModelNumber": "AVCR-HxT 0xB",
     "GenderType": "FemaleNeutral",
-    "Class": ["ヘキサデミカル-テールズ"],
+    "Class": ["ヘキサデミカル・テールズ"],
     "Height_cm": [
       { "value": 144, "about_JP": "推定", "about_EN": "Presumption" }
     ],
@@ -325,7 +325,7 @@
       "Actuation": { "Rank": "C" }
     },
     "InStory_JP": "「エイゼルベット」の観測者「シグマ-クロステールズ」の元で観測を受けている、ある電脳世界との間で生まれた個体\n試験を受けた後に突然 自分自身の性能が良くなることがあるらしく……",
-    "InStory_EN": "An entity born from the interaction between a certain cyber world and \"Sigma-CrossTales,\" an observer of \"∀selbuet.\" It seems that after taking tests, her own performance suddenly improves...",
+    "InStory_EN": "An entity born from the interaction between a certain cyber world and \"Sigma-CrossTales,\" an observer of \"∀sellbuet.\" It seems that after taking tests, her own performance suddenly improves...",
     "NumerospecStats": {
       "NumerospecAbout_JP": { "hideText": "極秘事項" },
       "EffectStats": {
@@ -419,7 +419,7 @@
     "Num": "0xC",
     "Num_Badge": "0xC",
     "Progress": "accepted\nremadeReleased",
-    "sec_SeriesTitle": "ヘキサデミカル-テールズ",
+    "sec_SeriesTitle": "ヘキサデミカル・テールズ",
     "Name_JP": "0xC(セレス)",
     "Name_EN": "0xC(Ceres)",
     "Images": {
@@ -434,11 +434,11 @@
         "hexademical-corefolders/art_sphericateDay202406-3"
       ]
     },
-    "FormalName_JP": "ヘキサデミカル-テールズ0xC番機",
+    "FormalName_JP": "ヘキサデミカル・テールズ0xC番機",
     "FormalName_EN": "HexademicalTales #0xC",
     "ModelNumber": "AVCR-HxT 0xC",
     "GenderType": "MaleNeutral",
-    "Class": ["ヘキサデミカル-テールズ"],
+    "Class": ["ヘキサデミカル・テールズ"],
     "Height_cm": [
       { "value": 151, "about_JP": "推定", "about_EN": "Presumption" }
     ],
@@ -541,7 +541,7 @@
       "Actuation": { "Rank": "C" }
     },
     "InStory_JP": "「エイゼルベット」の観測者「シグマ-クロステールズ」の元で観測を受けている、ある電脳世界との間で生まれた個体\n試験中に機材を暴走させることがあり……",
-    "InStory_EN": "An entity born from the interaction between a certain cyber world and \"Sigma-CrossTales,\" an observer of \"∀selbuet.\"\nSometimes causes equipment to go berserk during tests...",
+    "InStory_EN": "An entity born from the interaction between a certain cyber world and \"Sigma-CrossTales,\" an observer of \"∀sellbuet.\"\nSometimes causes equipment to go berserk during tests...",
     "NumerospecStats": {
       "NumerospecAbout_JP": { "hideText": "極秘事項" },
       "EffectStats": {
@@ -554,7 +554,6 @@
       "SpecialPattern": { "hideText": "極秘事項" },
       "SafetyLevel": { "SafetyLevelText": "厳重注意" }
     },
-    "Relation": { "Related": [] },
     "RelationOriginalTo_Primary": {
       "Related": [
         {
@@ -630,7 +629,7 @@
     "Num": "0xD",
     "Num_Badge": "0xD",
     "Progress": "accepted\nremadeReleased",
-    "sec_SeriesTitle": "ヘキサデミカル-テールズ",
+    "sec_SeriesTitle": "ヘキサデミカル・テールズ",
     "Name_JP": "0xD(デプス)",
     "Name_EN": "0xD(Depth)",
     "Images": {
@@ -645,11 +644,11 @@
         "hexademical-corefolders/art_sphericateDay202406-3"
       ]
     },
-    "FormalName_JP": "ヘキサデミカル-テールズ0xD番機",
+    "FormalName_JP": "ヘキサデミカル・テールズ0xD番機",
     "FormalName_EN": "HexademicalTales #0xD",
     "ModelNumber": "AVCR-HxT 0xD",
     "GenderType": "FemaleNeutral",
-    "Class": ["ヘキサデミカル-テールズ"],
+    "Class": ["ヘキサデミカル・テールズ"],
     "Height_cm": [
       { "value": 130, "about_JP": "推定", "about_EN": "Presumption" }
     ],
@@ -754,8 +753,8 @@
       "Technic": { "Rank": "A" },
       "Actuation": { "Rank": "A" }
     },
-    "InStory_JP": "「エイゼルベット」の観測者「シグマ-クロステールズ」の元で観測を受けている、ある電脳世界との間で生まれた個体\n高い記録能力から、ヘキサデミカル-テールズの躯体開発で途中から記録担当を務めることとなった",
-    "InStory_EN": "An entity born from the interaction between a certain cyber world and \"Sigma-CrossTales,\" an observer of \"∀selbuet.\"\nDue to her high recording ability, she took on the role of recording during the development of HexademicalTales' body.",
+    "InStory_JP": "「エイゼルベット」の観測者「シグマ-クロステールズ」の元で観測を受けている、ある電脳世界との間で生まれた個体\n高い記録能力から、ヘキサデミカル・テールズの躯体開発で途中から記録担当を務めることとなった",
+    "InStory_EN": "An entity born from the interaction between a certain cyber world and \"Sigma-CrossTales,\" an observer of \"∀sellbuet.\"\nDue to her high recording ability, she took on the role of recording during the development of HexademicalTales' body.",
     "NumerospecStats": {
       "NumerospecAbout_JP": { "hideText": "極秘事項" },
       "EffectStats": {
@@ -848,7 +847,7 @@
     "Num": "0xE",
     "Num_Badge": "0xE",
     "Progress": "accepted\nremadeReleased",
-    "sec_SeriesTitle": "ヘキサデミカル-テールズ",
+    "sec_SeriesTitle": "ヘキサデミカル・テールズ",
     "Name_JP": "0xE(エネ)",
     "Name_EN": "0xE(Enè)",
     "Images": {
@@ -860,11 +859,11 @@
         "hexademical-corefolders/art_sphericateDay202406-3"
       ]
     },
-    "FormalName_JP": "ヘキサデミカル-テールズ0xE番機",
+    "FormalName_JP": "ヘキサデミカル・テールズ0xE番機",
     "FormalName_EN": "HexademicalTales #0xE",
     "ModelNumber": "AVCR-HxT 0xE",
     "GenderType": "Neutral",
-    "Class": ["ヘキサデミカル-テールズ"],
+    "Class": ["ヘキサデミカル・テールズ"],
     "Height_cm": [
       { "value": 143, "about_JP": "推定", "about_EN": "Presumption" }
     ],
@@ -983,7 +982,7 @@
       "Actuation": { "Rank": "S" }
     },
     "InStory_JP": "「エイゼルベット」の観測者「シグマ-クロステールズ」の元で観測を受けている、ある電脳世界との間で生まれた個体\n向こう側の電脳世界でもこちらの世界でも、色んなものの魔改造に勤しんでいる",
-    "InStory_EN": "An entity born from the interaction between a certain cyber world and \"Sigma-CrossTales,\" an observer of \"∀selbuet.\"\nEngaged in modding various things in both the cyber world over there and this world.",
+    "InStory_EN": "An entity born from the interaction between a certain cyber world and \"Sigma-CrossTales,\" an observer of \"∀sellbuet.\"\nEngaged in modding various things in both the cyber world over there and this world.",
     "NumerospecStats": {
       "NumerospecAbout_JP": { "hideText": "極秘事項" },
       "EffectStats": {
@@ -1051,7 +1050,7 @@
     "Num": "0xF",
     "Num_Badge": "0xF",
     "Progress": "accepted\nremadeReleased",
-    "sec_SeriesTitle": "ヘキサデミカル-テールズ",
+    "sec_SeriesTitle": "ヘキサデミカル・テールズ",
     "Name_JP": "0xF(フォルテ)",
     "Name_EN": "0xF(Forte)",
     "Images": {
@@ -1068,11 +1067,11 @@
         "hexademical-corefolders/art_sphericateDay202406-3"
       ]
     },
-    "FormalName_JP": "ヘキサデミカル-テールズ0xF番機",
+    "FormalName_JP": "ヘキサデミカル・テールズ0xF番機",
     "FormalName_EN": "HexademicalTales #0xF",
     "ModelNumber": "AVCR-HxT 0xF",
     "GenderType": "FemaleNeutral",
-    "Class": ["ヘキサデミカル-テールズ"],
+    "Class": ["ヘキサデミカル・テールズ"],
     "Height_cm": [
       { "value": 160, "about_JP": "推定", "about_EN": "Presumption" }
     ],
@@ -1163,7 +1162,7 @@
         "Note_EN": null
       }
     ],
-    "RelationNotes_JP": "他のヘキサデミカル-テールズの心の支えになっているらしい",
+    "RelationNotes_JP": "他のヘキサデミカル・テールズの心の支えになっているらしい",
     "RelationNotes_EN": "Seems to be a source of emotional support for the other HexademicalTales",
     "AbilityStats": {
       "Speed": { "Rank": "B" },
@@ -1174,7 +1173,7 @@
       "Actuation": { "hideText": "判定失敗" }
     },
     "InStory_JP": "「エイゼルベット」の観測者「シグマ-クロステールズ」の元で観測を受けている、ある電脳世界との間で生まれた個体\n彼女を前にした人々は彼女に「ママ」だと甘えだし……",
-    "InStory_EN": "An entity born from the interaction between a certain cyber world and \"Sigma-CrossTales,\" an observer of \"∀selbuet.\"\nPeople who are in front of her start to rely on her as their \"mama\"...",
+    "InStory_EN": "An entity born from the interaction between a certain cyber world and \"Sigma-CrossTales,\" an observer of \"∀sellbuet.\"\nPeople who are in front of her start to rely on her as their \"mama\"...",
     "NumerospecStats": {
       "NumerospecAbout_JP": { "hideText": "公開不能" },
       "EffectStats": {
@@ -1268,203 +1267,17 @@
       "_DB": "SelfSecondary",
       "Num": "255"
     },
-    "sec_SeriesTitle": "公式版ヘキサデミカル-テールズ",
+    "sec_SeriesTitle": "公式版ヘキサデミカル・テールズ",
     "Name_JP": "0xFF(エフエフ)",
     "Name_EN": "0xFF(eFeF)",
-    "FormalName_JP": "ヘキサデミカル-テールズ 第二最終番機(ナンバーテールズ異元255番機)",
+    "FormalName_JP": "ヘキサデミカル・テールズ 第二最終番機(ナンバーテールズ異元255番機)",
     "FormalName_EN": "HexademicalTales 2nd Final Unit (Over-dimension of NumberTales Mk.255)",
     "ModelNumber": "AVCR/APHR-HxT Final.2",
     "RaceType": "PortableHumanoid(TaleBeastType,SoftwareBody)",
     "GenderType": "Neutral",
-    "Class": ["ヘキサデミカル-テールズ", "バーチャリティテールズ"],
+    "Class": ["ヘキサデミカル・テールズ", "バーチャリティテールズ"],
     "Backgrounds_JP": "1バイト値の最大値（16進法）から由来",
     "Backgrounds_EN": "Derived from the maximum value of a 1-byte (hexadecimal)"
-  },
-  {
-    "Num": "3/3",
-    "Num_Badge": "3Dv3",
-    "Progress": "unprofiled",
-    "sec_SeriesTitle": "D-Vines",
-    "sec_Category": "散狐アタストさん協賛",
-    "sec_DesignedBy": ["RadianN"],
-    "VariantModels_DBLink": [
-      { "_DB": "Secondary", "Num": "3/" },
-      { "_DB": "Secondary", "Num": "/3" }
-    ],
-    "FormalName_JP": "D-Vines 3号機",
-    "FormalName_EN": "D-Vines Unit.3",
-    "ModelNumber": "ADPR-DV 3/3",
-    "RaceType": "DeviatableHumanoid(TaleBeastType)",
-    "GenderType": "FemaleNeutral",
-    "Class": ["D-Vines"],
-    "Backgrounds_JP": "ちなみに3で割った整数は9の剰余が一定にならない",
-    "Backgrounds_EN": "Note: the integer divided by 3 does not have a constant remainder of 9"
-  },
-  {
-    "Num": "7/7",
-    "Num_Badge": "7Dv7",
-    "Progress": "unprofiled",
-    "sec_SeriesTitle": "D-Vines",
-    "sec_Category": "散狐アタストさん協賛",
-    "sec_DesignedBy": ["RadianN"],
-    "VariantModels_DBLink": [
-      { "_DB": "Secondary", "Num": "7/" },
-      { "_DB": "Secondary", "Num": "/7" }
-    ],
-    "FormalName_JP": "D-Vines 7号機",
-    "FormalName_EN": "D-Vines Unit.7",
-    "ModelNumber": "ADPR-DV 7/7",
-    "RaceType": "DeviatableHumanoid(TaleBeastType)",
-    "GenderType": "FemaleNeutral",
-    "Class": ["D-Vines"]
-  },
-  {
-    "Num": "8/8",
-    "Num_Badge": "8Dv8",
-    "Progress": "unprofiled",
-    "sec_SeriesTitle": "D-Vines",
-    "sec_Category": "散狐アタストさん協賛",
-    "sec_DesignedBy": ["RadianN"],
-    "VariantModels_DBLink": [
-      { "_DB": "Secondary", "Num": "8/" },
-      { "_DB": "Secondary", "Num": "/8" }
-    ],
-    "FormalName_JP": "D-Vines 8号機",
-    "FormalName_EN": "D-Vines Unit.8",
-    "ModelNumber": "ADPR-DV 8/8",
-    "RaceType": "DeviatableHumanoid(TaleBeastType)",
-    "GenderType": "FemaleNeutral",
-    "Class": ["D-Vines"]
-  },
-  {
-    "Num": "22/22",
-    "Num_Badge": "22Dv22",
-    "Progress": "unprofiled",
-    "sec_SeriesTitle": "D-Vines",
-    "sec_Category": "散狐アタストさん協賛",
-    "sec_DesignedBy": ["RadianN"],
-    "VariantModels_DBLink": [
-      { "_DB": "Secondary", "Num": "22/" },
-      { "_DB": "Secondary", "Num": "/22" }
-    ],
-    "FormalName_JP": "D-Vines 22号機",
-    "FormalName_EN": "D-Vines Unit.22",
-    "ModelNumber": "ADPR-DV 22/22",
-    "RaceType": "DeviatableHumanoid(TaleBeastType)",
-    "GenderType": "FemaleNeutral",
-    "Class": ["D-Vines"]
-  },
-  {
-    "Num": "/3",
-    "Num_Badge": "Dv3",
-    "sec_SeriesTitle": "D-Vines",
-    "sec_Category": "散狐アタストさん協賛",
-    "sec_DesignedBy": ["RadianN"],
-    "FormalName_JP": "D-Vines 母艦3号機",
-    "FormalName_EN": "D-Vines Unit Mothership.3",
-    "ModelNumber": "ADPR-DV D3",
-    "RaceType": "DeviatableHumanoid(TaleBeastType)",
-    "GenderType": "FemaleNeutral",
-    "Class": ["D-Vines母艦機"],
-    "Backgrounds_JP": "ちなみに3で割った整数は9の剰余が一定にならない",
-    "Backgrounds_EN": "Note: the integer divided by 3 does not have a constant remainder of 9"
-  },
-  {
-    "Num": "/7",
-    "Num_Badge": "Dv7",
-    "sec_SeriesTitle": "D-Vines",
-    "sec_Category": "散狐アタストさん協賛",
-    "sec_DesignedBy": ["RadianN"],
-    "FormalName_JP": "D-Vines 母艦7号機",
-    "FormalName_EN": "D-Vines Unit Mothership.7",
-    "ModelNumber": "ADPR-DV D7",
-    "RaceType": "DeviatableHumanoid(TaleBeastType)",
-    "GenderType": "FemaleNeutral",
-    "Class": ["D-Vines母艦機"],
-    "Backgrounds_JP": "ちなみに22/7は円周率の近似値",
-    "Backgrounds_EN": "Note: 22/7 is an approximation of pi"
-  },
-  {
-    "Num": "/8",
-    "Num_Badge": "Dv8",
-    "sec_SeriesTitle": "D-Vines",
-    "sec_Category": "散狐アタストさん協賛",
-    "sec_DesignedBy": ["RadianN"],
-    "FormalName_JP": "D-Vines 母艦8号機",
-    "FormalName_EN": "D-Vines Unit Mothership.8",
-    "ModelNumber": "ADPR-DV D8",
-    "RaceType": "DeviatableHumanoid(TaleBeastType)",
-    "GenderType": "FemaleNeutral",
-    "Class": ["D-Vines母艦機"]
-  },
-  {
-    "Num": "/22",
-    "Num_Badge": "Dv22",
-    "sec_SeriesTitle": "D-Vines",
-    "sec_Category": "散狐アタストさん協賛",
-    "sec_DesignedBy": ["RadianN"],
-    "FormalName_JP": "D-Vines 母艦22号機",
-    "FormalName_EN": "D-Vines Unit Mothership.22",
-    "ModelNumber": "ADPR-DV D22",
-    "RaceType": "DeviatableHumanoid(TaleBeastType)",
-    "GenderType": "FemaleNeutral",
-    "Class": ["D-Vines母艦機"]
-  },
-  {
-    "Num": "3/",
-    "Num_Badge": "3Dv",
-    "sec_SeriesTitle": "D-Vines",
-    "sec_Category": "散狐アタストさん協賛",
-    "sec_DesignedBy": ["RadianN"],
-    "FormalName_JP": "D-Vines 基幹3号機",
-    "FormalName_EN": "D-Vines Unit Core.3",
-    "ModelNumber": "ADPR-DV C3",
-    "RaceType": "DeviatableHumanoid(TaleBeastType)",
-    "GenderType": "FemaleNeutral",
-    "Class": ["D-Vines基幹機"]
-  },
-  {
-    "Num": "7/",
-    "Num_Badge": "7Dv",
-    "sec_SeriesTitle": "D-Vines",
-    "sec_Category": "散狐アタストさん協賛",
-    "sec_DesignedBy": ["RadianN"],
-    "FormalName_JP": "D-Vines 基幹7号機",
-    "FormalName_EN": "D-Vines Unit Core.7",
-    "ModelNumber": "ADPR-DV C7",
-    "RaceType": "DeviatableHumanoid(TaleBeastType)",
-    "GenderType": "FemaleNeutral",
-    "Class": ["D-Vines基幹機"]
-  },
-  {
-    "Num": "8/",
-    "Num_Badge": "8Dv",
-    "sec_SeriesTitle": "D-Vines",
-    "sec_Category": "散狐アタストさん協賛",
-    "sec_DesignedBy": ["RadianN"],
-    "FormalName_JP": "D-Vines 基幹8号機",
-    "FormalName_EN": "D-Vines Unit Core.8",
-    "ModelNumber": "ADPR-DV C8",
-    "RaceType": "DeviatableHumanoid(TaleBeastType)",
-    "GenderType": "FemaleNeutral",
-    "Class": ["D-Vines基幹機"],
-    "Backgrounds_JP": "ちなみに8/3はヒルベルト数である2.66…の近似値",
-    "Backgrounds_EN": "Note: 8/3 is an approximation of the Hilbert number 2.66..."
-  },
-  {
-    "Num": "22/",
-    "Num_Badge": "22Dv",
-    "sec_SeriesTitle": "D-Vines",
-    "sec_Category": "散狐アタストさん協賛",
-    "sec_DesignedBy": ["RadianN"],
-    "FormalName_JP": "D-Vines 基幹22号機",
-    "FormalName_EN": "D-Vines Unit Core.22",
-    "ModelNumber": "ADPR-DV C22",
-    "RaceType": "DeviatableHumanoid(TaleBeastType)",
-    "GenderType": "FemaleNeutral",
-    "Class": ["D-Vines基幹機"],
-    "Backgrounds_JP": "ちなみに22/7は円周率の近似値",
-    "Backgrounds_EN": "Note: 22/7 is an approximation of pi"
   },
   {
     "Num": "115-numberize",
@@ -1558,8 +1371,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：おゆうわちゃん さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: おゆうわちゃん (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：おゆうわちゃん さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: おゆうわちゃん (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "148-numberize",
@@ -1568,7 +1381,17 @@
     "SameMPSeries_DBLink": [{ "_DB": "SelfSecondary", "Num": 148 }],
     "Name_JP": "(ナンバーテールズ化企画絵)",
     "Name_EN": "(Illustration of NumberizeTales Project)",
-    "Images": { "concept_PNGName": "numberize/cnsp_imgNTS-148ZE" },
+    "Images": {
+      "concept_PNGName": "numberize/cnsp_imgNTS-148ZE",
+      "arts_PNGPath": [
+        {
+          "_DBCrossLinkPath": {
+            "_DB": "SelfSecondary",
+            "_IsoPath": "gift/gift_imgNTS-148-corefolder,NTS-148ZE-humanoid"
+          }
+        }
+      ]
+    },
     "Class": ["ナンバーテールズ化"],
     "TailsUnit": [
       {
@@ -1650,8 +1473,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：よだれ さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: よだれ (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：よだれ さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: よだれ (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "227-numberize",
@@ -1750,8 +1573,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：散狐アタスト さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: 散狐アタスト (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：散狐アタスト さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: 散狐アタスト (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "232-numberize",
@@ -1851,8 +1674,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：広小路トトカ さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: 広小路トトカ (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：広小路トトカ さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: 広小路トトカ (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "238-numberize",
@@ -1943,8 +1766,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：「み」のひと さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: 「み」のひと (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：「み」のひと さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: 「み」のひと (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "241-numberize",
@@ -2043,8 +1866,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：SIANO さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: SIANO (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：SIANO さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: SIANO (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "258-numberize",
@@ -2135,8 +1958,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：CoiL25 さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: CoiL25 (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：CoiL25 さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: CoiL25 (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "263-numberize",
@@ -2237,8 +2060,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：月凪葉茶 さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: 月凪葉茶 (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：月凪葉茶 さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: 月凪葉茶 (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "265-numberize",
@@ -2329,8 +2152,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者(敬称略)：青木凪(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: 青木凪 (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方(敬称略)：青木凪(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: 青木凪 (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "294-numberize",
@@ -2416,8 +2239,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：ALK!(プロトタイプ) さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: ALK!(プロトタイプ) (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：ALK!(プロトタイプ) さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: ALK!(プロトタイプ) (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "295-numberize",
@@ -2513,8 +2336,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：いるいる さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: いるいる (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：いるいる さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: いるいる (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "337-numberize",
@@ -2607,8 +2430,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：猫吉よりお さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: 猫吉よりお (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：猫吉よりお さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: 猫吉よりお (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "366-numberize",
@@ -2708,8 +2531,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：うどん さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: うどん (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：うどん さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: うどん (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "376-numberize",
@@ -2800,8 +2623,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：きたやこ さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: きたやこ (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：きたやこ さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: きたやこ (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "377-numberize",
@@ -2891,8 +2714,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：爪葉京 さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: 爪葉京 (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：爪葉京 さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: 爪葉京 (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "387-numberize",
@@ -2983,8 +2806,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：つくえちゃん さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: つくえちゃん (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：つくえちゃん さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: つくえちゃん (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "401-numberize",
@@ -3053,8 +2876,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：江小森えこ さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: 江小森えこ (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：江小森えこ さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: 江小森えこ (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "411-numberize",
@@ -3142,8 +2965,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：Nor東 さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: Nor東 (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：Nor東 さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: Nor東 (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "421-numberize",
@@ -3236,8 +3059,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：でんねこ さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: でんねこ (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：でんねこ さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: でんねこ (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "467-numberize",
@@ -3328,8 +3151,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：キノアダモスデキノ さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: キノアダモスデキノ (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：キノアダモスデキノ さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: キノアダモスデキノ (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "476-numberize",
@@ -3420,8 +3243,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：ヨシアミさん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: ヨシアミ (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：ヨシアミさん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: ヨシアミ (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "510-numberize",
@@ -3507,8 +3330,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：エメラルド さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: エメラルド (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：エメラルド さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: エメラルド (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "558-numberize",
@@ -3517,7 +3340,12 @@
     "SameMPSeries_DBLink": [{ "_DB": "SelfSecondary", "Num": 558 }],
     "Name_JP": "(ナンバーテールズ化企画絵)",
     "Name_EN": "(Illustration of NumberizeTales Project)",
-    "Images": { "concept_PNGName": "numberize/cnsp_imgNTS-558ZE" },
+    "Images": {
+      "concept_PNGName": "numberize/cnsp_imgNTS-558ZE",
+      "arts_PNGPath": [
+        "numberize-corefolders/art_NTS-558ZE-corefolder,DFR-G3-weakening"
+      ]
+    },
     "Class": ["ナンバーテールズ化"],
     "TailsUnit": [
       {
@@ -3598,8 +3426,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：さふ さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: さふ (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：さふ さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: さふ (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "605-numberize",
@@ -3688,8 +3516,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：蓬 さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: 蓬 (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：蓬 さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: 蓬 (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "625-numberize",
@@ -3780,8 +3608,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：リヘナラ人形 さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: リヘナラ人形 (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：リヘナラ人形 さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: リヘナラ人形 (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "638-numberize",
@@ -3872,8 +3700,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：猫餅 さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: 猫餅 (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：猫餅 さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: 猫餅 (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "670-numberize",
@@ -3959,8 +3787,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：みとにゃん/Mitten さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: Mitten (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：みとにゃん/Mitten さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: Mitten (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "736-numberize",
@@ -4051,8 +3879,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：みるく・フローランス さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: みるく・フローランス (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：みるく・フローランス さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: みるく・フローランス (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "773-numberize",
@@ -4142,8 +3970,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：テンタクル七海 さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: テンタクル七海 (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：テンタクル七海 さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: テンタクル七海 (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "979-numberize",
@@ -4229,8 +4057,8 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：さくらば さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: さくらば (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：さくらば さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: さくらば (https://www.pixiv.net/artworks/137497481)"
   },
   {
     "Num": "1122-numberize",
@@ -4319,7 +4147,7 @@
         "Note_EN": null
       }
     ],
-    "AdditionalDesigned_JP": "企画参加者：しおん/猫又紫苑 さん(https://www.pixiv.net/artworks/137497481)",
-    "AdditionalDesigned_EN": "Project Participant: しおん/猫又紫苑 (https://www.pixiv.net/artworks/137497481)"
+    "AdditionalDesigned_JP": "ナンバーテールズ化した方：しおん/猫又紫苑 さん(https://www.pixiv.net/artworks/137497481)",
+    "AdditionalDesigned_EN": "Motif Account of Numberizing: しおん/猫又紫苑 (https://www.pixiv.net/artworks/137497481)"
   }
 ]

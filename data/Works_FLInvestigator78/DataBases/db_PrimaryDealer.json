@@ -412,7 +412,7 @@
     "SecondPersonCalling_JP": "きみ",
     "SecondPersonCalling_EN": "you",
     "ThirdPersonCalling_JP": "~くん/ちゃん",
-    "ThirdPersonCalling_EN": " [*by name] (-kun/-chan)",
+    "ThirdPersonCalling_EN": "[*by name] (-kun/-chan)",
     "For79thDealerCalling_JP": "まいちゃん",
     "For79thDealerCalling_EN": "Dancy",
     "For80thDealerCalling_JP": "うたかちゃん",
@@ -439,11 +439,18 @@
   {
     "Card": { "Suit": "Dealer", "Num": 79 },
     "Progress": "unreleased",
-    "AnotherRegions_DBLink": {
-      "_Work": "NumberTales",
-      "_DB": "SemiPrimary",
-      "Num": "%"
-    },
+    "AnotherRegions_DBLink": [
+      {
+        "_Work": "NumberTales",
+        "_DB": "SemiPrimaryHuman",
+        "Num": "%"
+      },
+      {
+        "_Work": "SinisterChangingGirls",
+        "_DB": "PrimaryStabilities",
+        "Drc": "NNE"
+      }
+    ],
     "ArcanaHolding_DBLink": {
       "_DB": "Primary",
       "Card": { "Suit": "Dealer", "Num": 79 }
@@ -531,11 +538,18 @@
   {
     "Card": { "Suit": "Dealer", "Num": 80 },
     "Progress": "unreleased",
-    "AnotherRegions_DBLink": {
-      "_Work": "NumberTales",
-      "_DB": "SemiPrimary",
-      "Num": "∞"
-    },
+    "AnotherRegions_DBLink": [
+      {
+        "_Work": "NumberTales",
+        "_DB": "SemiPrimaryHuman",
+        "Num": "∞"
+      },
+      {
+        "_Work": "SinisterChangingGirls",
+        "_DB": "PrimaryStabilities",
+        "Drc": "SSW"
+      }
+    ],
     "ArcanaHolding_DBLink": {
       "_DB": "Primary",
       "Card": { "Suit": "Dealer", "Num": 80 }

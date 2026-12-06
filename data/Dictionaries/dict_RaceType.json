@@ -17,6 +17,12 @@
     "basis": [{ "RaceType": "Human" }]
   },
   {
+    "RaceType": "Human(genderless)",
+    "RaceType_JP": "人間(無性別)",
+    "RaceType_EN": "Human (genderless)",
+    "basis": [{ "RaceType": "Human" }]
+  },
+  {
     "RaceType": "OverHuman",
     "RaceType_JP": "超過人間",
     "RaceType_EN": "OverHuman",
@@ -238,6 +244,12 @@
     "basis": [{ "RaceType": "Human" }, { "RaceType": "DreamEater" }]
   },
   {
+    "RaceType": "DreamEater(Fallen)",
+    "RaceType_JP": "夢羊(堕天型)",
+    "RaceType_EN": "DreamEater (Fallen)",
+    "basis": [{ "RaceType": "DreamEater" }, { "RaceType": "Terrorinaries" }]
+  },
+  {
     "RaceType": "FangSpeeder",
     "RaceType_JP": "猪突猛進者"
   },
@@ -316,7 +328,17 @@
     "RaceType": "DeviatableHumanoid(TaleBeastType)",
     "RaceType_JP": "妖獣型ディビエイタブルヒューマノイド",
     "RaceType_EN": "Deviatable Humanoid (Tale-Beast Appearance-Type)",
-    "basis": [{ "RaceType": "Humanoid" }, { "RaceType": "Raccoonian" }]
+    "basis": [
+      { "RaceType": "Humanoid" },
+      { "RaceType": "Warfox" },
+      { "RaceType": "Birdman" }
+    ]
+  },
+  {
+    "RaceType": "Half-Humanoid",
+    "RaceType_JP": "ハーフヒューマノイド",
+    "RaceType_EN": "Half-Humanoid",
+    "basis": [{ "RaceType": "Human" }, { "RaceType": "Humanoid" }]
   },
   {
     "RaceType": "Automaton",

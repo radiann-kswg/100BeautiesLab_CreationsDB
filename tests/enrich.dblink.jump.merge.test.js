@@ -62,6 +62,17 @@ const testConfig = {
   withRepoBase: (p) => String(p || '')
 };
 
+/**
+ * 型番未確定（Model の子要素が全 null）の参照を持つ SinisterChangingGirls/Primary 相当の参照元
+ * @returns {Object} Height_cm を持たず Age: 29 を持つレコード
+ */
+const nullModelBase = () => ({
+  Drc: 'S',
+  Name_JP: '六花 雙葉',
+  Age: 29,
+  AnotherRegions_DBLink: [{ _Work: 'UnauthedLogica', _DB: 'Primary', Model: { ModelSeries: null, Num: null } }]
+});
+
 describe('_DBLink / _Jump merge (in-process)', () => {
   it('#ListLink wrapper は varsdef から Rank などの補助情報を補完できる', async () => {
     class ListLinkDataFetcher extends TestDataFetcher {
@@ -280,24 +291,27 @@ describe('_DBLink / _Jump merge (in-process)', () => {
     // UnauthedLogica/Primary の Model: { LogicSeries: null, Num: null }（型番未確定）を参照するケース
     // NOTE: AnotherRegions_DBLink の $enrich: true はグローバル data/db_type.json 側の宣言のため、
     //   readGlobalType を実データで返すフェッチャーを使う
+    // 実データは型番確定・身長直書きへ移行したため、参照元・参照先ともフィクスチャで固定する
     class GlobalTypeDataFetcher extends TestDataFetcher {
       async readGlobalType() { return loadJson('data/db_type.json'); }
+      async readDB(workId, dbName) {
+        if (workId === '#Works_UnauthedLogica' && dbName === 'Primary') {
+          return [{ Model: { ModelSeries: null, Num: null }, Name_JP: '雙葉', Height_cm: 155, Age: 26 }];
+        }
+        return super.readDB(workId, dbName);
+      }
     }
     const dataFetcher = new GlobalTypeDataFetcher();
     const proc = new globalThis.EnrichmentProcessor(dataFetcher, testConfig);
 
-    const scg = loadJson('data/Works_SinisterChangingGirls/DataBases/db_Primary.json');
-    const base = scg.find(r => r?.Drc === 'S');
-    expect(base).toBeTruthy();
-    expect(base.Height_cm).toBeUndefined();
-
+    const base = nullModelBase();
     const out = await proc.enrichRecords([base], '#Works_SinisterChangingGirls', 'Primary');
     const e = out[0];
 
     // UnauthedLogica 側（雙葉レコード）の値が空値フィールドへマージされる想定
     expect(e.Height_cm).toBe(155);
     // 既存値は上書きされない（SCG 側の Age: 27 を維持。UnauthedLogica 側は 26）
-    expect(e.Age).toBe(27);
+    expect(e.Age).toBe(29);
   });
 
   it('$enrich: null 入りインデックスが複数レコードに一致する場合は曖昧一致としてスキップする', async () => {
@@ -307,8 +321,8 @@ describe('_DBLink / _Jump merge (in-process)', () => {
         if (workId === '#Works_UnauthedLogica' && dbName === 'Primary') {
           // Model が全 null のレコードが 2 件 → 曖昧一致
           return [
-            { Model: { LogicSeries: null, Num: null }, Name_JP: 'A', Height_cm: 100 },
-            { Model: { LogicSeries: null, Num: null }, Name_JP: 'B', Height_cm: 200 }
+            { Model: { ModelSeries: null, Num: null }, Name_JP: 'A', Height_cm: 100 },
+            { Model: { ModelSeries: null, Num: null }, Name_JP: 'B', Height_cm: 200 }
           ];
         }
         return super.readDB(workId, dbName);
@@ -318,9 +332,7 @@ describe('_DBLink / _Jump merge (in-process)', () => {
     const dataFetcher = new AmbiguousDataFetcher();
     const proc = new globalThis.EnrichmentProcessor(dataFetcher, testConfig);
 
-    const scg = loadJson('data/Works_SinisterChangingGirls/DataBases/db_Primary.json');
-    const base = scg.find(r => r?.Drc === 'S');
-
+    const base = nullModelBase();
     const out = await proc.enrichRecords([base], '#Works_SinisterChangingGirls', 'Primary');
     const e = out[0];
 
@@ -342,6 +354,37 @@ describe('_DBLink / _Jump merge (in-process)', () => {
     const e = out[0];
 
     expect(e.Name).toBe('TEST_NAME_OVERRIDE');
+  });
+
+  it.each([
+    ['Primary', 'N', '0'],
+    ['SemiPrimary', 'USE', '00']
+  ])('SCG/%s の %s は NTS/%s の外見を継承し明示画像を維持する', async (dbName, drc, num) => {
+    class RealGlobalTypeFetcher extends TestDataFetcher {
+      async readGlobalType() { return loadJson('data/db_type.json'); }
+    }
+
+    const records = loadJson(`data/Works_SinisterChangingGirls/DataBases/db_${dbName}.json`);
+    const input = records.find(r => r.Drc === drc);
+    const linked = loadJson('data/Works_NumberTales/DataBases/db_PrimaryHuman.json')
+      .find(r => String(r.Num) === num);
+
+    // キーを省略して NTS の正典を継承し、作品別の設定画リンクは SCG の宣言を使う。
+    expect(input).toBeTruthy();
+    expect(input).not.toHaveProperty('AppearanceDetail');
+    expect(linked).toBeTruthy();
+    expect(linked.AppearanceDetail.length).toBeGreaterThan(0);
+    expect(input.Images.conceptAlt_PNGName[0]._DBCrossLinkPath).toMatchObject({
+      _Work: 'NumberTales', _DB: 'PrimaryHuman', _Field: 'concept_PNGName',
+      _IsoPath: linked.Images.concept_PNGName
+    });
+    const expectedImages = structuredClone(input.Images);
+
+    const proc = new globalThis.EnrichmentProcessor(new RealGlobalTypeFetcher(), testConfig);
+    const [enriched] = await proc.enrichRecords([input], '#Works_SinisterChangingGirls', dbName);
+
+    expect(enriched.AppearanceDetail).toEqual(linked.AppearanceDetail);
+    expect(enriched.Images).toEqual(expectedImages);
   });
 
   it('別DB参照の場合、画像系フィールドは参照先で穴埋めされない', async () => {
@@ -754,7 +797,7 @@ describe('_DBLink / _Jump merge (in-process)', () => {
 
     // 参照先（NumberTales/SemiPrimary の Num: "%"）は Class と RelationTo_Primary の双方を持つ。
     // cross-work の `_DBLink` 制約により、これらが参照元へ流れ込んではいけない
-    const ntSemiPrimary = loadJson('data/Works_NumberTales/DataBases/db_SemiPrimary.json');
+    const ntSemiPrimary = loadJson('data/Works_NumberTales/DataBases/db_SemiPrimaryHuman.json');
     const linked = ntSemiPrimary.find(r => String(r?.Num) === '%');
     expect(linked).toBeTruthy();
     expect(linked.Class).toEqual(['開発者', 'ヒューマノイド開発部(シンフォニー.X)']);
@@ -773,7 +816,7 @@ describe('_DBLink / _Jump merge (in-process)', () => {
     expect(e.RelationNotes_JP).toContain('アルカナホルダー');
   });
 
-  it('UnauthedLogica/Primary の cross-work AnotherRegions_DBLink は明示 null の CodeName を $alt 経由でも埋めない', async () => {
+  it('UnauthedLogica/PrimaryHuman の cross-work AnotherRegions_DBLink は明示 null の CodeName を $alt 経由でも埋めない', async () => {
     class RealGlobalTypeFetcher extends TestDataFetcher {
       async readGlobalType() { return loadJson('data/db_type.json'); }
     }
@@ -781,13 +824,13 @@ describe('_DBLink / _Jump merge (in-process)', () => {
     const dataFetcher = new RealGlobalTypeFetcher();
     const proc = new globalThis.EnrichmentProcessor(dataFetcher, testConfig);
 
-    const primary = loadJson('data/Works_UnauthedLogica/DataBases/db_Primary.json');
-    const rei = primary.find(r => r?.FormalName_JP === '千歳 玲');
+    const human = loadJson('data/Works_UnauthedLogica/DataBases/db_PrimaryHuman.json');
+    const rei = human.find(r => r?.FormalName_JP === '千歳 玲');
     expect(rei).toBeTruthy();
     expect(rei.CodeName_JP).toBeNull();
     expect(rei.CodeName_EN).toBeNull();
 
-    const out = await proc.enrichRecords([rei], '#Works_UnauthedLogica', 'Primary');
+    const out = await proc.enrichRecords([rei], '#Works_UnauthedLogica', 'PrimaryHuman');
     const e = out[0];
 
     expect(e.CodeName_JP).toBeNull();
@@ -874,6 +917,82 @@ describe('_DBLink / _Jump merge (in-process)', () => {
 
     expect(e.Name).toBe('参照先の名前');
     expect(e.Secret).toBe('');
+  });
+  it.each([
+    ['Images', '_AIGeneration', { concept_PNGName: ['a', 'b'] }],
+    ['VRMs', '_AIGeneration', { corefolder_VRMPath: ['57/a', '57/b'] }],
+    ['Images', '_WIP', { concept_PNGName: ['a', 'b'] }],
+    ['VRMs', '_WIP', { corefolder_VRMPath: ['57/a', '57/b'] }]
+  ])('同じ DB のルート _DBLink で %s を継承したときは、印（%s）も一緒に引き継ぐ', async (container, suffix, assets) => {
+    const field = Object.keys(assets)[0];
+    const markKey = `${container}${suffix}`;
+    const mark = { [field]: [assets[field][1]] };
+    class SameDbFetcher extends TestDataFetcher {
+      async readDB(workId, dbName) {
+        if (workId === '#Works_MainWork' && dbName === 'Primary') return [{ Id: 'X', [container]: assets, [markKey]: mark }];
+        return [];
+      }
+      async readGlobalType() {
+        return {
+          $DefType: [
+            { hashTag: 'Id', $type: '#String' },
+            { hashTag: container, $type: [{ hashTag: field, $type: '#String[]' }] },
+            { hashTag: markKey, $type: '#Object|#Null', $enrich: false }
+          ]
+        };
+      }
+      async readWorkType() { return {}; }
+    }
+    const proc = new globalThis.EnrichmentProcessor(new SameDbFetcher(), testConfig);
+    const link = { worksTitle: 'MainWork', dbName: 'Primary', _Search: [{ hashTag: 'Id', key: 'X' }] };
+
+    const [inherited] = await proc.enrichRecords([{ Id: 'BASE', [container]: null, _DBLink: link }], '#Works_MainWork', 'Primary');
+    expect(inherited[container]).toEqual(assets);
+    expect(inherited[markKey]).toEqual(mark);
+
+    // 継承先の印が中身の無いオブジェクト（`{}`）でも「印なし」として参照先の印を引き継ぐ
+    const [blankMark] = await proc.enrichRecords([{ Id: 'BASE', [container]: null, [markKey]: {}, _DBLink: link }], '#Works_MainWork', 'Primary');
+    expect(blankMark[container]).toEqual(assets);
+    expect(blankMark[markKey]).toEqual(mark);
+
+    // 自前の値を持つレコードは継承しないので、参照先の印も持ち込まない（印だけの継承はしない）
+    const own = { [field]: ['own'] };
+    const [kept] = await proc.enrichRecords([{ Id: 'BASE', [container]: own, _DBLink: link }], '#Works_MainWork', 'Primary');
+    expect(kept[container]).toEqual(own);
+    expect(kept[markKey]).toBeUndefined();
+  });
+
+  it('同じ DB のルート _DBLink で Images を継承したときは、作者クレジット（Images_Credits）も一緒に引き継ぐ', async () => {
+    const assets = { arts_PNGName: ['skeb1', 'own1'] };
+    const credits = { arts_PNGName: { skeb1: { Artist_JP: '作者', Artist_EN: 'Artist', URL: 'https://example.com/' } } };
+    class SameDbFetcher extends TestDataFetcher {
+      async readDB(workId, dbName) {
+        if (workId === '#Works_MainWork' && dbName === 'Primary') return [{ Id: 'X', Images: assets, Images_Credits: credits }];
+        return [];
+      }
+      async readGlobalType() {
+        return {
+          $DefType: [
+            { hashTag: 'Id', $type: '#String' },
+            { hashTag: 'Images', $type: [{ hashTag: 'arts_PNGName', $type: '#String[]' }] },
+            { hashTag: 'Images_Credits', $type: '#Object|#Null', $enrich: false }
+          ]
+        };
+      }
+      async readWorkType() { return {}; }
+    }
+    const proc = new globalThis.EnrichmentProcessor(new SameDbFetcher(), testConfig);
+    const link = { worksTitle: 'MainWork', dbName: 'Primary', _Search: [{ hashTag: 'Id', key: 'X' }] };
+
+    const [inherited] = await proc.enrichRecords([{ Id: 'BASE', Images: null, _DBLink: link }], '#Works_MainWork', 'Primary');
+    expect(inherited.Images).toEqual(assets);
+    expect(inherited.Images_Credits).toEqual(credits);
+
+    // 画像を自前で持つレコードには、参照先のクレジットを持ち込まない
+    const own = { arts_PNGName: ['own'] };
+    const [kept] = await proc.enrichRecords([{ Id: 'BASE', Images: own, _DBLink: link }], '#Works_MainWork', 'Primary');
+    expect(kept.Images).toEqual(own);
+    expect(kept.Images_Credits).toBeUndefined();
   });
 });
 
@@ -1050,10 +1169,10 @@ describe('_Jump が $enrich: true の *_DBLink の参照先へ連動する', () 
     expect(v?._Jump).toBeTypeOf('object');
   });
 
-  it('実データ: UnauthedLogica/Primary に未解決の _Jump が残らない', async () => {
+  it.each(['Primary', 'PrimaryHuman'])('実データ: UnauthedLogica/%s に未解決の _Jump が残らない', async (dbName) => {
     const proc = new globalThis.EnrichmentProcessor(new GlobalTypeDataFetcher(), testConfig);
-    const records = loadJson('data/Works_UnauthedLogica/DataBases/db_Primary.json');
-    const out = await proc.enrichRecords(records, '#Works_UnauthedLogica', 'Primary');
+    const records = loadJson(`data/Works_UnauthedLogica/DataBases/db_${dbName}.json`);
+    const out = await proc.enrichRecords(records, '#Works_UnauthedLogica', dbName);
 
     const unresolved = [];
     const scan = (v, path) => {

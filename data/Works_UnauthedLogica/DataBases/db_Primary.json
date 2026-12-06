@@ -17,7 +17,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 3, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での3画の評価", "about_EN": "The rating for 3 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 3, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "KikkyoTier", "TopicValue": 3, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断は大吉、数意学は吉。飛星風水では争いの象とされ、評価に異説がある", "about_EN": "Very favorable in name stroke divination and favorable in Shiuma's numerology. In Flying Star Feng Shui, 3 is associated with conflict, though interpretations vary" }
+      ]
     }
   },
   {
@@ -38,7 +43,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 4, "TopicRank": { "Rank": "D" }, "value_JP": "大凶。", "value_EN": "Very unfavorable.", "about_JP": "資料が採用した81数理の公開表での4画の評価", "about_EN": "The rating for 4 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 4, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "KikkyoTier", "TopicValue": 4, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断は大凶、数意学は凶。飛星風水では学芸・恋愛の象。日中では「死」を連想させるため忌避される", "about_EN": "Very unfavorable in name stroke divination and unfavorable in Shiuma's numerology. Flying Star Feng Shui associates 4 with learning, the arts, and romance. In Japan and China, 4 is avoided for its association with death" }
+      ]
     }
   },
   {
@@ -59,7 +69,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 5, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での5画の評価", "about_EN": "The rating for 5 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 5, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "KikkyoTier", "TopicValue": 5, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断は大吉、数意学は吉。飛星風水では五黄煞を警戒する", "about_EN": "Very favorable in name stroke divination and favorable in Shiuma's numerology. Flying Star Feng Shui cautions against the Five Yellow Affliction" }
+      ]
     }
   },
   {
@@ -80,7 +95,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 6, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での6画の評価", "about_EN": "The rating for 6 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 6, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "KikkyoTier", "TopicValue": 6, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断・数意学は吉。飛星風水では権威・援助の象", "about_EN": "Favorable in name stroke divination and Shiuma's numerology. Flying Star Feng Shui associates 6 with authority and support" }
+      ]
     }
   },
   {
@@ -101,7 +121,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 7, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での7画の評価", "about_EN": "The rating for 7 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 7, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "KikkyoTier", "TopicValue": 7, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断・数意学は吉。飛星風水では破軍に当たり、時運で評価が変わる", "about_EN": "Favorable in name stroke divination and Shiuma's numerology. In Flying Star Feng Shui, 7 corresponds to Po Jun, and its evaluation varies by period" }
+      ]
     }
   },
   {
@@ -124,7 +149,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 8, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での8画の評価", "about_EN": "The rating for 8 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 8, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "KikkyoTier", "TopicValue": 8, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断は大吉、数意学は吉。日本では末広がり、中国では発財を連想させる。飛星風水では第8運を過ぎて退運となる", "about_EN": "Very favorable in name stroke divination and favorable in Shiuma's numerology. In Japan, 8 suggests growing prosperity, and in China it evokes wealth. In Flying Star Feng Shui, its influence wanes after Period 8" }
+      ]
     }
   },
   {
@@ -145,7 +175,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 9, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での9画の評価", "about_EN": "The rating for 9 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 9, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "KikkyoTier", "TopicValue": 9, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断・数意学は凶。飛星風水では第9運の旺気。日本では「苦」、中国では「久」を連想させる", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology. Flying Star Feng Shui considers 9 prosperous in Period 9. In Japan it evokes suffering, and in China it evokes longevity" }
+      ]
     }
   },
   {
@@ -175,7 +210,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 10, "TopicRank": { "Rank": "D" }, "value_JP": "大凶。", "value_EN": "Very unfavorable.", "about_JP": "資料が採用した81数理の公開表での10画の評価", "about_EN": "The rating for 10 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 10, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Cheiro", "TopicValue": 10, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 10, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断は大凶、数意学は凶、ケイローは吉", "about_EN": "Very unfavorable in name stroke divination, unfavorable in Shiuma's numerology, and favorable in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -198,7 +239,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 11, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での11画の評価", "about_EN": "The rating for 11 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 11, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 11, "TopicRank": { "Rank": "B" }, "value_JP": "伏位。", "value_EN": "Fu Wei.", "about_JP": "維持・安定を表す四吉星の一つ。この集計では0点", "about_EN": "One of the four favorable stars, associated with continuity and stability. It scores 0 in this comparison" },
+        { "Topic": "Cheiro", "TopicValue": 11, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 11, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は大吉、数意学は吉、八星数字は伏位、ケイローは警告。現代西洋数秘術ではマスターナンバー", "about_EN": "Very favorable in name stroke divination, favorable in Shiuma's numerology, Fu Wei in Eight Star Numbers, and cautionary in Cheiro's numerology. A master number in modern Western numerology" }
+      ]
     }
   },
   {
@@ -224,7 +272,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 12, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での12画の評価", "about_EN": "The rating for 12 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 12, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 12, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 12, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 12, "TopicRank": { "Rank": "D" }, "value_JP": "比較した体系で凶・警告の評価が強く重なる。", "value_EN": "Several systems agree strongly on unfavorable or cautionary ratings.", "about_JP": "姓名判断・数意学・八星数字は凶、ケイローは警告", "about_EN": "Unfavorable in name stroke divination, Shiuma's numerology, and Eight Star Numbers and cautionary in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -245,7 +300,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 13, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での13画の評価", "about_EN": "The rating for 13 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 13, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 13, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 13, "TopicRank": { "Rank": "B" }, "value_JP": "混合。", "value_EN": "Mixed.", "about_JP": "変革の象意がある", "about_EN": "Associated with transformation" },
+        { "Topic": "KikkyoTier", "TopicValue": 13, "TopicRank": { "Rank": "S" }, "value_JP": "比較した体系で吉評価が強く重なる。", "value_EN": "Several systems agree strongly on favorable ratings.", "about_JP": "姓名判断は大吉、数意学・八星数字は吉、ケイローは混合", "about_EN": "Very favorable in name stroke divination, favorable in Shiuma's numerology and Eight Star Numbers, and mixed in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -268,7 +330,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 14, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での14画の評価", "about_EN": "The rating for 14 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 14, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 14, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 14, "TopicRank": { "Rank": "B" }, "value_JP": "混合。", "value_EN": "Mixed.", "about_JP": "利益と危険が併存する", "about_EN": "Benefit and danger coexist" },
+        { "Topic": "KikkyoTier", "TopicValue": 14, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は凶、八星数字は吉、ケイローは混合", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology, favorable in Eight Star Numbers, and mixed in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -291,7 +360,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 15, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での15画の評価", "about_EN": "The rating for 15 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 15, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "数意学の五大吉数の一つ", "about_EN": "One of the five most fortunate numbers in Shiuma's numerology" },
+        { "Topic": "Cheiro", "TopicValue": 15, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 15, "TopicRank": { "Rank": "S" }, "value_JP": "比較した体系で吉評価が強く重なる。", "value_EN": "Several systems agree strongly on favorable ratings.", "about_JP": "姓名判断・数意学は大吉、ケイローは吉", "about_EN": "Very favorable in name stroke divination and Shiuma's numerology and favorable in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -314,7 +389,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 16, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での16画の評価", "about_EN": "The rating for 16 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 16, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 16, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 16, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 16, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は吉、八星数字は凶、ケイローは警告。現代西洋数秘術の一部ではカルマ数", "about_EN": "Favorable in name stroke divination and Shiuma's numerology, unfavorable in Eight Star Numbers, and cautionary in Cheiro's numerology. A karmic number in some schools of modern Western numerology" }
+      ]
     }
   },
   {
@@ -337,7 +419,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 17, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での17画の評価", "about_EN": "The rating for 17 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 17, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 17, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 17, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "4・8との関係には条件が付く", "about_EN": "The relationship with 4 and 8 is subject to conditions" },
+        { "Topic": "KikkyoTier", "TopicValue": 17, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学・ケイローは吉、八星数字は凶", "about_EN": "Favorable in name stroke divination, Shiuma's numerology, and Cheiro's numerology and unfavorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -358,7 +447,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 18, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での18画の評価", "about_EN": "The rating for 18 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 18, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 18, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 18, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 18, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は大吉、数意学は吉、八星数字は凶、ケイローは警告", "about_EN": "Very favorable in name stroke divination, favorable in Shiuma's numerology, unfavorable in Eight Star Numbers, and cautionary in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -379,7 +475,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 19, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での19画の評価", "about_EN": "The rating for 19 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 19, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 19, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 19, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 19, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は凶、八星数字・ケイローは吉", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology and favorable in Eight Star Numbers and Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -400,7 +503,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 20, "TopicRank": { "Rank": "D" }, "value_JP": "大凶。", "value_EN": "Very unfavorable.", "about_JP": "資料が採用した81数理の公開表での20画の評価", "about_EN": "The rating for 20 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 20, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Cheiro", "TopicValue": 20, "TopicRank": { "Rank": "B" }, "value_JP": "混合。", "value_EN": "Mixed.", "about_JP": "精神的覚醒などを象徴する", "about_EN": "Associated with spiritual awakening, among other meanings" },
+        { "Topic": "KikkyoTier", "TopicValue": 20, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断は大凶、数意学は凶、ケイローは混合", "about_EN": "Very unfavorable in name stroke divination, unfavorable in Shiuma's numerology, and mixed in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -421,7 +530,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 21, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での21画の評価", "about_EN": "The rating for 21 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 21, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 21, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "絶命", "about_EN": "Jue Ming" },
+        { "Topic": "Cheiro", "TopicValue": 21, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 21, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は大吉、数意学・ケイローは吉、八星数字は凶", "about_EN": "Very favorable in name stroke divination, favorable in Shiuma's numerology and Cheiro's numerology, and unfavorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -447,7 +563,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 22, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での22画の評価", "about_EN": "The rating for 22 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 22, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 22, "TopicRank": { "Rank": "B" }, "value_JP": "伏位。", "value_EN": "Fu Wei.", "about_JP": "維持・安定を表す四吉星の一つ。この集計では0点", "about_EN": "One of the four favorable stars, associated with continuity and stability. It scores 0 in this comparison" },
+        { "Topic": "Cheiro", "TopicValue": 22, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 22, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断・数意学は凶、八星数字は伏位、ケイローは警告。現代西洋数秘術ではマスターナンバー", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology, Fu Wei in Eight Star Numbers, and cautionary in Cheiro's numerology. A master number in modern Western numerology" }
+      ]
     }
   },
   {
@@ -470,7 +593,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 23, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での23画の評価", "about_EN": "The rating for 23 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 23, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 23, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "禍害", "about_EN": "Huo Hai" },
+        { "Topic": "Cheiro", "TopicValue": 23, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 23, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は大吉、数意学・ケイローは吉、八星数字は凶", "about_EN": "Very favorable in name stroke divination, favorable in Shiuma's numerology and Cheiro's numerology, and unfavorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -493,7 +623,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 24, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での24画の評価", "about_EN": "The rating for 24 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 24, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "数意学の五大吉数の一つ", "about_EN": "One of the five most fortunate numbers in Shiuma's numerology" },
+        { "Topic": "Hasshin", "TopicValue": 24, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "五鬼", "about_EN": "Wu Gui" },
+        { "Topic": "Cheiro", "TopicValue": 24, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 24, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は大吉、八星数字は凶、ケイローは吉", "about_EN": "Very favorable in name stroke divination and Shiuma's numerology, unfavorable in Eight Star Numbers, and favorable in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -514,7 +651,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 25, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での25画の評価", "about_EN": "The rating for 25 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 25, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Cheiro", "TopicValue": 25, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "試練を経た成功を表す", "about_EN": "Represents success after trials" },
+        { "Topic": "KikkyoTier", "TopicValue": 25, "TopicRank": { "Rank": "S" }, "value_JP": "比較した体系で吉評価が強く重なる。", "value_EN": "Several systems agree strongly on favorable ratings.", "about_JP": "姓名判断・数意学・ケイローは吉", "about_EN": "Favorable in name stroke divination, Shiuma's numerology, and Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -535,7 +678,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 26, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での26画の評価", "about_EN": "The rating for 26 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 26, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 26, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "延年", "about_EN": "Yan Nian" },
+        { "Topic": "Cheiro", "TopicValue": 26, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 26, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は凶、八星数字は吉、ケイローは警告", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology, favorable in Eight Star Numbers, and cautionary in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -561,7 +711,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 27, "TopicRank": { "Rank": "B" }, "value_JP": "小吉。", "value_EN": "Slightly favorable.", "about_JP": "資料が採用した81数理の公開表での27画の評価", "about_EN": "The rating for 27 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 27, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 27, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 27, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 27, "TopicRank": { "Rank": "A" }, "value_JP": "比較結果は吉寄り。", "value_EN": "The comparison leans favorable.", "about_JP": "姓名判断は小吉、数意学は凶、八星数字・ケイローは吉", "about_EN": "Slightly favorable in name stroke divination, unfavorable in Shiuma's numerology, and favorable in Eight Star Numbers and Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -582,7 +739,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 28, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での28画の評価", "about_EN": "The rating for 28 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 28, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 28, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "生気", "about_EN": "Sheng Qi" },
+        { "Topic": "Cheiro", "TopicValue": 28, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 28, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は凶、八星数字は吉、ケイローは警告", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology, favorable in Eight Star Numbers, and cautionary in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -608,7 +772,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 29, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での29画の評価", "about_EN": "The rating for 29 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 29, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 29, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 29, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 29, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は吉、八星数字は凶、ケイローは警告", "about_EN": "Favorable in name stroke divination and Shiuma's numerology, unfavorable in Eight Star Numbers, and cautionary in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -629,7 +800,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 30, "TopicRank": { "Rank": "B" }, "value_JP": "小吉。", "value_EN": "Slightly favorable.", "about_JP": "資料が採用した81数理の公開表での30画の評価", "about_EN": "The rating for 30 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 30, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Cheiro", "TopicValue": 30, "TopicRank": { "Rank": "B" }, "value_JP": "混合。", "value_EN": "Mixed.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 30, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断は小吉、数意学は凶、ケイローは混合", "about_EN": "Slightly favorable in name stroke divination, unfavorable in Shiuma's numerology, and mixed in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -650,7 +827,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 31, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での31画の評価", "about_EN": "The rating for 31 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 31, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 31, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 31, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "世俗面では不利とされる", "about_EN": "Considered unfavorable in worldly affairs" },
+        { "Topic": "KikkyoTier", "TopicValue": 31, "TopicRank": { "Rank": "A" }, "value_JP": "比較結果は吉寄り。", "value_EN": "The comparison leans favorable.", "about_JP": "姓名判断・数意学は大吉、八星数字は吉、ケイローは警告", "about_EN": "Very favorable in name stroke divination and Shiuma's numerology, favorable in Eight Star Numbers, and cautionary in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -671,7 +855,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 32, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での32画の評価", "about_EN": "The rating for 32 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 32, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "数意学の五大吉数の一つ", "about_EN": "One of the five most fortunate numbers in Shiuma's numerology" },
+        { "Topic": "Hasshin", "TopicValue": 32, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "禍害", "about_EN": "Huo Hai" },
+        { "Topic": "Cheiro", "TopicValue": 32, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 32, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は大吉、八星数字は凶、ケイローは吉", "about_EN": "Very favorable in name stroke divination and Shiuma's numerology, unfavorable in Eight Star Numbers, and favorable in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -694,7 +885,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 33, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での33画の評価", "about_EN": "The rating for 33 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 33, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 33, "TopicRank": { "Rank": "B" }, "value_JP": "伏位。", "value_EN": "Fu Wei.", "about_JP": "維持・安定を表す四吉星の一つ。この集計では0点", "about_EN": "One of the four favorable stars, associated with continuity and stability. It scores 0 in this comparison" },
+        { "Topic": "Cheiro", "TopicValue": 33, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 33, "TopicRank": { "Rank": "A" }, "value_JP": "比較結果は吉寄り。", "value_EN": "The comparison leans favorable.", "about_JP": "姓名判断は大吉、数意学・ケイローは吉、八星数字は伏位。現代西洋数秘術ではマスターナンバー", "about_EN": "Very favorable in name stroke divination, favorable in Shiuma's numerology and Cheiro's numerology, and Fu Wei in Eight Star Numbers. A master number in modern Western numerology" }
+      ]
     }
   },
   {
@@ -717,7 +915,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 34, "TopicRank": { "Rank": "D" }, "value_JP": "大凶。", "value_EN": "Very unfavorable.", "about_JP": "資料が採用した81数理の公開表での34画の評価", "about_EN": "The rating for 34 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 34, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 34, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 34, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 34, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は大凶、数意学は凶、八星数字・ケイローは吉", "about_EN": "Very unfavorable in name stroke divination, unfavorable in Shiuma's numerology, and favorable in Eight Star Numbers and Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -738,7 +943,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 35, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での35画の評価", "about_EN": "The rating for 35 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 35, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Cheiro", "TopicValue": 35, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 35, "TopicRank": { "Rank": "A" }, "value_JP": "比較結果は吉寄り。", "value_EN": "The comparison leans favorable.", "about_JP": "姓名判断・数意学は吉、ケイローは警告", "about_EN": "Favorable in name stroke divination and Shiuma's numerology and cautionary in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -759,7 +970,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 36, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での36画の評価", "about_EN": "The rating for 36 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 36, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Hasshin", "TopicValue": 36, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 36, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 36, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断・数意学・八星数字は凶、ケイローは吉", "about_EN": "Unfavorable in name stroke divination, Shiuma's numerology, and Eight Star Numbers and favorable in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -780,7 +998,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 37, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での37画の評価", "about_EN": "The rating for 37 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 37, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 37, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "絶命", "about_EN": "Jue Ming" },
+        { "Topic": "Cheiro", "TopicValue": 37, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 37, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学・ケイローは吉、八星数字は凶", "about_EN": "Favorable in name stroke divination, Shiuma's numerology, and Cheiro's numerology and unfavorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -801,7 +1026,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 38, "TopicRank": { "Rank": "B" }, "value_JP": "小吉。", "value_EN": "Slightly favorable.", "about_JP": "資料が採用した81数理の公開表での38画の評価", "about_EN": "The rating for 38 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 38, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 38, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 38, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 38, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断は小吉、数意学は吉、八星数字は凶、ケイローは警告", "about_EN": "Slightly favorable in name stroke divination, favorable in Shiuma's numerology, unfavorable in Eight Star Numbers, and cautionary in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -822,7 +1054,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 39, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での39画の評価", "about_EN": "The rating for 39 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 39, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 39, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 39, "TopicRank": { "Rank": "B" }, "value_JP": "混合。", "value_EN": "Mixed.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 39, "TopicRank": { "Rank": "S" }, "value_JP": "比較した体系で吉評価が強く重なる。", "value_EN": "Several systems agree strongly on favorable ratings.", "about_JP": "姓名判断は大吉、数意学・八星数字は吉、ケイローは混合", "about_EN": "Very favorable in name stroke divination, favorable in Shiuma's numerology and Eight Star Numbers, and mixed in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -845,7 +1084,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 40, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での40画の評価", "about_EN": "The rating for 40 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 40, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Cheiro", "TopicValue": 40, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "31に準じた評価", "about_EN": "Interpreted in line with 31" },
+        { "Topic": "KikkyoTier", "TopicValue": 40, "TopicRank": { "Rank": "D" }, "value_JP": "比較した体系で凶・警告の評価が強く重なる。", "value_EN": "Several systems agree strongly on unfavorable or cautionary ratings.", "about_JP": "姓名判断・数意学は凶、ケイローは警告", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology and cautionary in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -868,7 +1113,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 41, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での41画の評価", "about_EN": "The rating for 41 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 41, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 41, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 41, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 41, "TopicRank": { "Rank": "S" }, "value_JP": "比較した体系で吉評価が強く重なる。", "value_EN": "Several systems agree strongly on favorable ratings.", "about_JP": "姓名判断は大吉、数意学・八星数字・ケイローは吉", "about_EN": "Very favorable in name stroke divination and favorable in Shiuma's numerology, Eight Star Numbers, and Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -891,7 +1143,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 42, "TopicRank": { "Rank": "B" }, "value_JP": "小吉。", "value_EN": "Slightly favorable.", "about_JP": "資料が採用した81数理の公開表での42画の評価", "about_EN": "The rating for 42 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 42, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 42, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 42, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 42, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断は小吉、数意学・八星数字は凶、ケイローは吉", "about_EN": "Slightly favorable in name stroke divination, unfavorable in Shiuma's numerology and Eight Star Numbers, and favorable in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -912,7 +1171,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 43, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での43画の評価", "about_EN": "The rating for 43 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 43, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 43, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "延年", "about_EN": "Yan Nian" },
+        { "Topic": "Cheiro", "TopicValue": 43, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 43, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は凶、八星数字は吉、ケイローは警告", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology, favorable in Eight Star Numbers, and cautionary in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -938,7 +1204,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 44, "TopicRank": { "Rank": "D" }, "value_JP": "大凶。", "value_EN": "Very unfavorable.", "about_JP": "資料が採用した81数理の公開表での44画の評価", "about_EN": "The rating for 44 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 44, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 44, "TopicRank": { "Rank": "B" }, "value_JP": "伏位。", "value_EN": "Fu Wei.", "about_JP": "維持・安定を表す四吉星の一つ。この集計では0点", "about_EN": "One of the four favorable stars, associated with continuity and stability. It scores 0 in this comparison" },
+        { "Topic": "Cheiro", "TopicValue": 44, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 44, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断は大凶、数意学は凶、八星数字は伏位、ケイローは警告", "about_EN": "Very unfavorable in name stroke divination, unfavorable in Shiuma's numerology, Fu Wei in Eight Star Numbers, and cautionary in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -961,7 +1234,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 45, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での45画の評価", "about_EN": "The rating for 45 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 45, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Cheiro", "TopicValue": 45, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 45, "TopicRank": { "Rank": "S" }, "value_JP": "比較した体系で吉評価が強く重なる。", "value_EN": "Several systems agree strongly on favorable ratings.", "about_JP": "姓名判断は大吉、数意学・ケイローは吉", "about_EN": "Very favorable in name stroke divination and favorable in Shiuma's numerology and Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -984,7 +1263,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 46, "TopicRank": { "Rank": "B" }, "value_JP": "小吉。", "value_EN": "Slightly favorable.", "about_JP": "資料が採用した81数理の公開表での46画の評価", "about_EN": "The rating for 46 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 46, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 46, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 46, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 46, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断は小吉、数意学・八星数字は凶、ケイローは吉", "about_EN": "Slightly favorable in name stroke divination, unfavorable in Shiuma's numerology and Eight Star Numbers, and favorable in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -1007,7 +1293,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 47, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での47画の評価", "about_EN": "The rating for 47 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 47, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 47, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "Cheiro", "TopicValue": 47, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 47, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は吉、八星数字は凶、ケイローは警告", "about_EN": "Favorable in name stroke divination and Shiuma's numerology, unfavorable in Eight Star Numbers, and cautionary in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -1028,7 +1321,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 48, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での48画の評価", "about_EN": "The rating for 48 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 48, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 48, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "絶命", "about_EN": "Jue Ming" },
+        { "Topic": "Cheiro", "TopicValue": 48, "TopicRank": { "Rank": "B" }, "value_JP": "混合。", "value_EN": "Mixed.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 48, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は大吉、数意学は吉、八星数字は凶、ケイローは混合", "about_EN": "Very favorable in name stroke divination, favorable in Shiuma's numerology, unfavorable in Eight Star Numbers, and mixed in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -1049,7 +1349,14 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 49, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での49画の評価", "about_EN": "The rating for 49 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 49, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 49, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "天医", "about_EN": "Tian Yi" },
+        { "Topic": "Cheiro", "TopicValue": 49, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 49, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は凶、八星数字は吉、ケイローは警告", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology, favorable in Eight Star Numbers, and cautionary in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -1072,7 +1379,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 50, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での50画の評価", "about_EN": "The rating for 50 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 50, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Cheiro", "TopicValue": 50, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 50, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断・数意学は凶、ケイローは吉", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology and favorable in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -1095,7 +1408,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 51, "TopicRank": { "Rank": "B" }, "value_JP": "小吉。", "value_EN": "Slightly favorable.", "about_JP": "資料が採用した81数理の公開表での51画の評価", "about_EN": "The rating for 51 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 51, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Cheiro", "TopicValue": 51, "TopicRank": { "Rank": "B" }, "value_JP": "混合。", "value_EN": "Mixed.", "about_JP": "躍進と危険が併存する", "about_EN": "A breakthrough can come with danger" },
+        { "Topic": "KikkyoTier", "TopicValue": 51, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断は小吉、数意学は凶、ケイローは混合", "about_EN": "Slightly favorable in name stroke divination, unfavorable in Shiuma's numerology, and mixed in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -1116,7 +1435,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 52, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での52画の評価", "about_EN": "The rating for 52 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 52, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "数意学の五大吉数の一つ", "about_EN": "One of the five most fortunate numbers in Shiuma's numerology" },
+        { "Topic": "Cheiro", "TopicValue": 52, "TopicRank": { "Rank": "C" }, "value_JP": "警告。", "value_EN": "Cautionary.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 52, "TopicRank": { "Rank": "A" }, "value_JP": "比較結果は吉寄り。", "value_EN": "The comparison leans favorable.", "about_JP": "姓名判断・数意学は大吉、ケイローは警告", "about_EN": "Very favorable in name stroke divination and Shiuma's numerology and cautionary in Cheiro's numerology" }
+      ]
     }
   },
   {
@@ -1137,7 +1462,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 53, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での53画の評価", "about_EN": "The rating for 53 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 53, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "KikkyoTier", "TopicValue": 53, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断・数意学は凶", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology" }
+      ]
     }
   },
   {
@@ -1161,7 +1491,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 54, "TopicRank": { "Rank": "D" }, "value_JP": "大凶。", "value_EN": "Very unfavorable.", "about_JP": "資料が採用した81数理の公開表での54画の評価", "about_EN": "The rating for 54 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 54, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "KikkyoTier", "TopicValue": 54, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断は大凶、数意学は凶", "about_EN": "Very unfavorable in name stroke divination and unfavorable in Shiuma's numerology" }
+      ]
     }
   },
   {
@@ -1182,7 +1517,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 55, "TopicRank": { "Rank": "B" }, "value_JP": "小吉。", "value_EN": "Slightly favorable.", "about_JP": "資料が採用した81数理の公開表での55画の評価", "about_EN": "The rating for 55 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 55, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "KikkyoTier", "TopicValue": 55, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断は小吉、数意学は凶", "about_EN": "Slightly favorable in name stroke divination and unfavorable in Shiuma's numerology" }
+      ]
     }
   },
   {
@@ -1203,7 +1543,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 56, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での56画の評価", "about_EN": "The rating for 56 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 56, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "KikkyoTier", "TopicValue": 56, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断・数意学は凶", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology" }
+      ]
     }
   },
   {
@@ -1224,7 +1569,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 57, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での57画の評価", "about_EN": "The rating for 57 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 57, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "KikkyoTier", "TopicValue": 57, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断・数意学は吉", "about_EN": "Favorable in name stroke divination and Shiuma's numerology" }
+      ]
     }
   },
   {
@@ -1245,7 +1595,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 58, "TopicRank": { "Rank": "B" }, "value_JP": "小吉。", "value_EN": "Slightly favorable.", "about_JP": "資料が採用した81数理の公開表での58画の評価", "about_EN": "The rating for 58 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 58, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "KikkyoTier", "TopicValue": 58, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断は小吉、数意学は吉", "about_EN": "Slightly favorable in name stroke divination and favorable in Shiuma's numerology" }
+      ]
     }
   },
   {
@@ -1266,7 +1621,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 59, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での59画の評価", "about_EN": "The rating for 59 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 59, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "KikkyoTier", "TopicValue": 59, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断・数意学は凶", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology" }
+      ]
     }
   },
   {
@@ -1287,7 +1647,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 60, "TopicRank": { "Rank": "D" }, "value_JP": "大凶。", "value_EN": "Very unfavorable.", "about_JP": "資料が採用した81数理の公開表での60画の評価", "about_EN": "The rating for 60 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 60, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "KikkyoTier", "TopicValue": 60, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断は大凶、数意学は凶", "about_EN": "Very unfavorable in name stroke divination and unfavorable in Shiuma's numerology" }
+      ]
     }
   },
   {
@@ -1322,7 +1687,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 61, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での61画の評価", "about_EN": "The rating for 61 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 61, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 61, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "六煞", "about_EN": "Liu Sha" },
+        { "Topic": "KikkyoTier", "TopicValue": 61, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は吉、八星数字は凶", "about_EN": "Favorable in name stroke divination and Shiuma's numerology and unfavorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1354,7 +1725,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 62, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での62画の評価", "about_EN": "The rating for 62 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 62, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 62, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "延年", "about_EN": "Yan Nian" },
+        { "Topic": "KikkyoTier", "TopicValue": 62, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は凶、八星数字は吉", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology and favorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1375,7 +1752,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 63, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での63画の評価", "about_EN": "The rating for 63 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 63, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 63, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "五鬼", "about_EN": "Wu Gui" },
+        { "Topic": "KikkyoTier", "TopicValue": 63, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は大吉、数意学は吉、八星数字は凶", "about_EN": "Very favorable in name stroke divination, favorable in Shiuma's numerology, and unfavorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1401,7 +1784,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 64, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での64画の評価", "about_EN": "The rating for 64 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 64, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 64, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "KikkyoTier", "TopicValue": 64, "TopicRank": { "Rank": "D" }, "value_JP": "比較した体系で凶・警告の評価が強く重なる。", "value_EN": "Several systems agree strongly on unfavorable or cautionary ratings.", "about_JP": "姓名判断・数意学・八星数字は凶", "about_EN": "Unfavorable in name stroke divination, Shiuma's numerology, and Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1422,7 +1811,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 65, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での65画の評価", "about_EN": "The rating for 65 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 65, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "KikkyoTier", "TopicValue": 65, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断・数意学は吉", "about_EN": "Favorable in name stroke divination and Shiuma's numerology" }
+      ]
     }
   },
   {
@@ -1443,7 +1837,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 66, "TopicRank": { "Rank": "D" }, "value_JP": "大凶。", "value_EN": "Very unfavorable.", "about_JP": "資料が採用した81数理の公開表での66画の評価", "about_EN": "The rating for 66 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 66, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 66, "TopicRank": { "Rank": "B" }, "value_JP": "伏位。", "value_EN": "Fu Wei.", "about_JP": "維持・安定を表す四吉星の一つ。この集計では0点", "about_EN": "One of the four favorable stars, associated with continuity and stability. It scores 0 in this comparison" },
+        { "Topic": "KikkyoTier", "TopicValue": 66, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断は大凶、数意学は凶、八星数字は伏位", "about_EN": "Very unfavorable in name stroke divination, unfavorable in Shiuma's numerology, and Fu Wei in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1464,7 +1864,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 67, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での67画の評価", "about_EN": "The rating for 67 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 67, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 67, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "生気", "about_EN": "Sheng Qi" },
+        { "Topic": "KikkyoTier", "TopicValue": 67, "TopicRank": { "Rank": "S" }, "value_JP": "比較した体系で吉評価が強く重なる。", "value_EN": "Several systems agree strongly on favorable ratings.", "about_JP": "姓名判断・数意学・八星数字は吉", "about_EN": "Favorable in name stroke divination, Shiuma's numerology, and Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1487,7 +1893,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 68, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での68画の評価", "about_EN": "The rating for 68 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 68, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 68, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "天医", "about_EN": "Tian Yi" },
+        { "Topic": "KikkyoTier", "TopicValue": 68, "TopicRank": { "Rank": "S" }, "value_JP": "比較した体系で吉評価が強く重なる。", "value_EN": "Several systems agree strongly on favorable ratings.", "about_JP": "姓名判断は大吉、数意学・八星数字は吉", "about_EN": "Very favorable in name stroke divination and favorable in Shiuma's numerology and Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1510,7 +1922,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 69, "TopicRank": { "Rank": "D" }, "value_JP": "大凶。", "value_EN": "Very unfavorable.", "about_JP": "資料が採用した81数理の公開表での69画の評価", "about_EN": "The rating for 69 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 69, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 69, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "絶命", "about_EN": "Jue Ming" },
+        { "Topic": "KikkyoTier", "TopicValue": 69, "TopicRank": { "Rank": "D" }, "value_JP": "比較した体系で凶・警告の評価が強く重なる。", "value_EN": "Several systems agree strongly on unfavorable or cautionary ratings.", "about_JP": "姓名判断は大凶、数意学・八星数字は凶", "about_EN": "Very unfavorable in name stroke divination and unfavorable in Shiuma's numerology and Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1531,7 +1949,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 70, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での70画の評価", "about_EN": "The rating for 70 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 70, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "KikkyoTier", "TopicValue": 70, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断・数意学は凶", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology" }
+      ]
     }
   },
   {
@@ -1552,7 +1975,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 71, "TopicRank": { "Rank": "B" }, "value_JP": "小吉。", "value_EN": "Slightly favorable.", "about_JP": "資料が採用した81数理の公開表での71画の評価", "about_EN": "The rating for 71 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 71, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 71, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "禍害", "about_EN": "Huo Hai" },
+        { "Topic": "KikkyoTier", "TopicValue": 71, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断は小吉、数意学は吉、八星数字は凶", "about_EN": "Slightly favorable in name stroke divination, favorable in Shiuma's numerology, and unfavorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1575,7 +2004,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 72, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での72画の評価", "about_EN": "The rating for 72 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 72, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 72, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "天医", "about_EN": "Tian Yi" },
+        { "Topic": "KikkyoTier", "TopicValue": 72, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は凶、八星数字は吉", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology and favorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1596,7 +2031,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 73, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での73画の評価", "about_EN": "The rating for 73 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 73, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 73, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "絶命", "about_EN": "Jue Ming" },
+        { "Topic": "KikkyoTier", "TopicValue": 73, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断・数意学は吉、八星数字は凶", "about_EN": "Favorable in name stroke divination and Shiuma's numerology and unfavorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1619,7 +2060,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 74, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での74画の評価", "about_EN": "The rating for 74 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 74, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 74, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "六煞", "about_EN": "Liu Sha" },
+        { "Topic": "KikkyoTier", "TopicValue": 74, "TopicRank": { "Rank": "D" }, "value_JP": "比較した体系で凶・警告の評価が強く重なる。", "value_EN": "Several systems agree strongly on unfavorable or cautionary ratings.", "about_JP": "姓名判断・数意学・八星数字は凶", "about_EN": "Unfavorable in name stroke divination, Shiuma's numerology, and Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1640,7 +2087,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 75, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料が採用した81数理の公開表での75画の評価", "about_EN": "The rating for 75 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 75, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "KikkyoTier", "TopicValue": 75, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断・数意学は吉", "about_EN": "Favorable in name stroke divination and Shiuma's numerology" }
+      ]
     }
   },
   {
@@ -1663,7 +2115,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 76, "TopicRank": { "Rank": "D" }, "value_JP": "大凶。", "value_EN": "Very unfavorable.", "about_JP": "資料が採用した81数理の公開表での76画の評価", "about_EN": "The rating for 76 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 76, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 76, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "生気", "about_EN": "Sheng Qi" },
+        { "Topic": "KikkyoTier", "TopicValue": 76, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は大凶、数意学は凶、八星数字は吉", "about_EN": "Very unfavorable in name stroke divination, unfavorable in Shiuma's numerology, and favorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1686,7 +2144,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 77, "TopicRank": { "Rank": "B" }, "value_JP": "小吉。", "value_EN": "Slightly favorable.", "about_JP": "資料が採用した81数理の公開表での77画の評価", "about_EN": "The rating for 77 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 77, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 77, "TopicRank": { "Rank": "B" }, "value_JP": "伏位。", "value_EN": "Fu Wei.", "about_JP": "維持・安定を表す四吉星の一つ。この集計では0点", "about_EN": "One of the four favorable stars, associated with continuity and stability. It scores 0 in this comparison" },
+        { "Topic": "KikkyoTier", "TopicValue": 77, "TopicRank": { "Rank": "A" }, "value_JP": "比較結果は吉寄り。", "value_EN": "The comparison leans favorable.", "about_JP": "姓名判断は小吉、数意学は吉、八星数字は伏位。日本では喜寿を祝う年齢", "about_EN": "Slightly favorable in name stroke divination, favorable in Shiuma's numerology, and Fu Wei in Eight Star Numbers. In Japan, age 77 is celebrated as kiju" }
+      ]
     }
   },
   {
@@ -1716,7 +2180,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 78, "TopicRank": { "Rank": "B" }, "value_JP": "小吉。", "value_EN": "Slightly favorable.", "about_JP": "資料が採用した81数理の公開表での78画の評価", "about_EN": "The rating for 78 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 78, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 78, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "資料の公開表での数字対の評価", "about_EN": "Rating for this digit pair in the published table used for the comparison" },
+        { "Topic": "KikkyoTier", "TopicValue": 78, "TopicRank": { "Rank": "S" }, "value_JP": "比較した体系で吉評価が強く重なる。", "value_EN": "Several systems agree strongly on favorable ratings.", "about_JP": "姓名判断は小吉、数意学・八星数字は吉", "about_EN": "Slightly favorable in name stroke divination and favorable in Shiuma's numerology and Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1735,7 +2205,15 @@
     "Belonging": [{ "Faction": "百戦錬磨開発所" }],
     "Class": ["練磨第7小隊"],
     "InStory_JP": "宗教勧誘者のように疑われがち",
-    "InStory_EN": "Often mistaken for a religious recruiter and met with suspicion"
+    "InStory_EN": "Often mistaken for a religious recruiter and met with suspicion",
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 79, "TopicRank": { "Rank": "D" }, "value_JP": "大凶。", "value_EN": "Very unfavorable.", "about_JP": "資料が採用した81数理の公開表での79画の評価", "about_EN": "The rating for 79 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 79, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "Hasshin", "TopicValue": 79, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "五鬼", "about_EN": "Wu Gui" },
+        { "Topic": "KikkyoTier", "TopicValue": 79, "TopicRank": { "Rank": "D" }, "value_JP": "比較した体系で凶・警告の評価が強く重なる。", "value_EN": "Several systems agree strongly on unfavorable or cautionary ratings.", "about_JP": "姓名判断は大凶、数意学・八星数字は凶", "about_EN": "Very unfavorable in name stroke divination and unfavorable in Shiuma's numerology and Eight Star Numbers" }
+      ]
+    }
   },
   {
     "Model": { "ModelSeries": "AttackerZeroid", "Num": 80, "Num_Badge": "80" },
@@ -1755,7 +2233,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 80, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料が採用した81数理の公開表での80画の評価", "about_EN": "The rating for 80 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 80, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "37〜80の評価は二次資料の公開一覧による", "about_EN": "Ratings for 37–80 come from a published secondary source" },
+        { "Topic": "KikkyoTier", "TopicValue": 80, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断・数意学は凶。日本では傘寿を祝う年齢", "about_EN": "Unfavorable in name stroke divination and Shiuma's numerology. In Japan, age 80 is celebrated as sanju" }
+      ]
     }
   },
   {
@@ -1776,7 +2259,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 81, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "資料が採用した81数理の公開表での81画の評価", "about_EN": "The rating for 81 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Hasshin", "TopicValue": 81, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "五鬼", "about_EN": "Wu Gui" },
+        { "Topic": "KikkyoTier", "TopicValue": 81, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は大吉、八星数字は凶", "about_EN": "Very favorable in name stroke divination and unfavorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1797,7 +2285,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 2, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "82から80を引き、2画として暫定評価", "about_EN": "Provisional rating based on 2 strokes after subtracting 80 from 82" },
+        { "Topic": "Hasshin", "TopicValue": 82, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "生気", "about_EN": "Sheng Qi" },
+        { "Topic": "KikkyoTier", "TopicValue": 82, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は凶、八星数字は吉", "about_EN": "Unfavorable in name stroke divination and favorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1818,7 +2311,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 3, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "83から80を引き、3画として暫定評価", "about_EN": "Provisional rating based on 3 strokes after subtracting 80 from 83" },
+        { "Topic": "Hasshin", "TopicValue": 83, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "六煞", "about_EN": "Liu Sha" },
+        { "Topic": "KikkyoTier", "TopicValue": 83, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は大吉、八星数字は凶", "about_EN": "Very favorable in name stroke divination and unfavorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1839,7 +2337,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 4, "TopicRank": { "Rank": "D" }, "value_JP": "大凶。", "value_EN": "Very unfavorable.", "about_JP": "84から80を引き、4画として暫定評価", "about_EN": "Provisional rating based on 4 strokes after subtracting 80 from 84" },
+        { "Topic": "Hasshin", "TopicValue": 84, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "絶命", "about_EN": "Jue Ming" },
+        { "Topic": "KikkyoTier", "TopicValue": 84, "TopicRank": { "Rank": "D" }, "value_JP": "比較した体系で凶・警告の評価が強く重なる。", "value_EN": "Several systems agree strongly on unfavorable or cautionary ratings.", "about_JP": "姓名判断は大凶、八星数字は凶", "about_EN": "Very unfavorable in name stroke divination and unfavorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1860,7 +2363,11 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 5, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "85から80を引き、5画として暫定評価", "about_EN": "Provisional rating based on 5 strokes after subtracting 80 from 85" },
+        { "Topic": "KikkyoTier", "TopicValue": 85, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断は大吉", "about_EN": "Very favorable in name stroke divination" }
+      ]
     }
   },
   {
@@ -1881,7 +2388,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 6, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "86から80を引き、6画として暫定評価", "about_EN": "Provisional rating based on 6 strokes after subtracting 80 from 86" },
+        { "Topic": "Hasshin", "TopicValue": 86, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "天医", "about_EN": "Tian Yi" },
+        { "Topic": "KikkyoTier", "TopicValue": 86, "TopicRank": { "Rank": "S" }, "value_JP": "比較した体系で吉評価が強く重なる。", "value_EN": "Several systems agree strongly on favorable ratings.", "about_JP": "姓名判断・八星数字は吉", "about_EN": "Favorable in name stroke divination and Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1909,7 +2421,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 7, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "87から80を引き、7画として暫定評価", "about_EN": "Provisional rating based on 7 strokes after subtracting 80 from 87" },
+        { "Topic": "Hasshin", "TopicValue": 87, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "延年", "about_EN": "Yan Nian" },
+        { "Topic": "KikkyoTier", "TopicValue": 87, "TopicRank": { "Rank": "S" }, "value_JP": "比較した体系で吉評価が強く重なる。", "value_EN": "Several systems agree strongly on favorable ratings.", "about_JP": "姓名判断・八星数字は吉", "about_EN": "Favorable in name stroke divination and Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1932,7 +2449,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 8, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "88から80を引き、8画として暫定評価", "about_EN": "Provisional rating based on 8 strokes after subtracting 80 from 88" },
+        { "Topic": "Hasshin", "TopicValue": 88, "TopicRank": { "Rank": "B" }, "value_JP": "伏位。", "value_EN": "Fu Wei.", "about_JP": "維持・安定を表す四吉星の一つ。この集計では0点", "about_EN": "One of the four favorable stars, associated with continuity and stability. It scores 0 in this comparison" },
+        { "Topic": "KikkyoTier", "TopicValue": 88, "TopicRank": { "Rank": "A" }, "value_JP": "比較結果は吉寄り。", "value_EN": "The comparison leans favorable.", "about_JP": "姓名判断は大吉、八星数字は伏位。日本では米寿を祝う年齢", "about_EN": "Very favorable in name stroke divination and Fu Wei in Eight Star Numbers. In Japan, age 88 is celebrated as beiju" }
+      ]
     }
   },
   {
@@ -1956,7 +2478,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 9, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "89から80を引き、9画として暫定評価", "about_EN": "Provisional rating based on 9 strokes after subtracting 80 from 89" },
+        { "Topic": "Hasshin", "TopicValue": 89, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "禍害", "about_EN": "Huo Hai" },
+        { "Topic": "KikkyoTier", "TopicValue": 89, "TopicRank": { "Rank": "D" }, "value_JP": "比較した体系で凶・警告の評価が強く重なる。", "value_EN": "Several systems agree strongly on unfavorable or cautionary ratings.", "about_JP": "姓名判断・八星数字は凶", "about_EN": "Unfavorable in name stroke divination and Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -1977,7 +2504,11 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 10, "TopicRank": { "Rank": "D" }, "value_JP": "大凶。", "value_EN": "Very unfavorable.", "about_JP": "90から80を引き、10画として暫定評価", "about_EN": "Provisional rating based on 10 strokes after subtracting 80 from 90" },
+        { "Topic": "KikkyoTier", "TopicValue": 90, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断は大凶。日本では卒寿を祝う年齢", "about_EN": "Very unfavorable in name stroke divination. In Japan, age 90 is celebrated as sotsuju" }
+      ]
     }
   },
   {
@@ -1998,7 +2529,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 11, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "91から80を引き、11画として暫定評価", "about_EN": "Provisional rating based on 11 strokes after subtracting 80 from 91" },
+        { "Topic": "Hasshin", "TopicValue": 91, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "延年", "about_EN": "Yan Nian" },
+        { "Topic": "KikkyoTier", "TopicValue": 91, "TopicRank": { "Rank": "S" }, "value_JP": "比較した体系で吉評価が強く重なる。", "value_EN": "Several systems agree strongly on favorable ratings.", "about_JP": "姓名判断は大吉、八星数字は吉", "about_EN": "Very favorable in name stroke divination and favorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -2024,7 +2560,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 12, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "92から80を引き、12画として暫定評価", "about_EN": "Provisional rating based on 12 strokes after subtracting 80 from 92" },
+        { "Topic": "Hasshin", "TopicValue": 92, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "六煞", "about_EN": "Liu Sha" },
+        { "Topic": "KikkyoTier", "TopicValue": 92, "TopicRank": { "Rank": "D" }, "value_JP": "比較した体系で凶・警告の評価が強く重なる。", "value_EN": "Several systems agree strongly on unfavorable or cautionary ratings.", "about_JP": "姓名判断・八星数字は凶", "about_EN": "Unfavorable in name stroke divination and Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -2047,7 +2588,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 13, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "93から80を引き、13画として暫定評価", "about_EN": "Provisional rating based on 13 strokes after subtracting 80 from 93" },
+        { "Topic": "Hasshin", "TopicValue": 93, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "生気", "about_EN": "Sheng Qi" },
+        { "Topic": "KikkyoTier", "TopicValue": 93, "TopicRank": { "Rank": "S" }, "value_JP": "比較した体系で吉評価が強く重なる。", "value_EN": "Several systems agree strongly on favorable ratings.", "about_JP": "姓名判断は大吉、八星数字は吉", "about_EN": "Very favorable in name stroke divination and favorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -2070,7 +2616,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 14, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "94から80を引き、14画として暫定評価", "about_EN": "Provisional rating based on 14 strokes after subtracting 80 from 94" },
+        { "Topic": "Hasshin", "TopicValue": 94, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "天医", "about_EN": "Tian Yi" },
+        { "Topic": "KikkyoTier", "TopicValue": 94, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は凶、八星数字は吉", "about_EN": "Unfavorable in name stroke divination and favorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -2096,7 +2647,11 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 15, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "95から80を引き、15画として暫定評価", "about_EN": "Provisional rating based on 15 strokes after subtracting 80 from 95" },
+        { "Topic": "KikkyoTier", "TopicValue": 95, "TopicRank": { "Rank": { "hideText": "判定不能" } }, "value_JP": "姓名系のみで比較した暫定評価。", "value_EN": "Provisional comparison based only on the name-divination group.", "about_JP": "姓名判断は大吉", "about_EN": "Very favorable in name stroke divination" }
+      ]
     }
   },
   {
@@ -2119,7 +2674,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 16, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "96から80を引き、16画として暫定評価", "about_EN": "Provisional rating based on 16 strokes after subtracting 80 from 96" },
+        { "Topic": "Hasshin", "TopicValue": 96, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "絶命", "about_EN": "Jue Ming" },
+        { "Topic": "KikkyoTier", "TopicValue": 96, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は吉、八星数字は凶", "about_EN": "Favorable in name stroke divination and unfavorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -2142,7 +2702,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 17, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "97から80を引き、17画として暫定評価", "about_EN": "Provisional rating based on 17 strokes after subtracting 80 from 97" },
+        { "Topic": "Hasshin", "TopicValue": 97, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "五鬼", "about_EN": "Wu Gui" },
+        { "Topic": "KikkyoTier", "TopicValue": 97, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は吉、八星数字は凶", "about_EN": "Favorable in name stroke divination and unfavorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -2163,7 +2728,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 18, "TopicRank": { "Rank": "S" }, "value_JP": "大吉。", "value_EN": "Very favorable.", "about_JP": "98から80を引き、18画として暫定評価", "about_EN": "Provisional rating based on 18 strokes after subtracting 80 from 98" },
+        { "Topic": "Hasshin", "TopicValue": 98, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "禍害", "about_EN": "Huo Hai" },
+        { "Topic": "KikkyoTier", "TopicValue": 98, "TopicRank": { "Rank": "B" }, "value_JP": "流派間で評価が拮抗するか、集計結果が中間に収まる。", "value_EN": "Ratings are split across systems or the overall result falls in the middle range.", "about_JP": "姓名判断は大吉、八星数字は凶", "about_EN": "Very favorable in name stroke divination and unfavorable in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -2187,7 +2757,12 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 19, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "99から80を引き、19画として暫定評価", "about_EN": "Provisional rating based on 19 strokes after subtracting 80 from 99" },
+        { "Topic": "Hasshin", "TopicValue": 99, "TopicRank": { "Rank": "B" }, "value_JP": "伏位。", "value_EN": "Fu Wei.", "about_JP": "維持・安定を表す四吉星の一つ。この集計では0点", "about_EN": "One of the four favorable stars, associated with continuity and stability. It scores 0 in this comparison" },
+        { "Topic": "KikkyoTier", "TopicValue": 99, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断は凶、八星数字は伏位", "about_EN": "Unfavorable in name stroke divination and Fu Wei in Eight Star Numbers" }
+      ]
     }
   },
   {
@@ -2236,150 +2811,13 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": {
         "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
-    }
-  },
-  {
-    "Model": { "ModelSeries": "notModel", "Num": "0", "Num_Badge": "0" },
-    "Progress": "stillTentative",
-    "AnotherRegions_DBLink": [
-      { "_Work": "NumberTales", "_DB": "Primary", "Num": "0" },
-      { "_Work": "SinisterChangingGirls", "_DB": "Primary", "Drc": "N" }
-    ],
-    "Name_JP": "零 零",
-    "Name_JPReading": "かずない れい",
-    "Name_EN": "Zera Norumber",
-    "FormalName_JP": "千歳 玲",
-    "FormalName_JPReading": "ちとせ れい",
-    "FormalName_EN": "Zeena Thouser",
-    "CodeName_JP": null,
-    "CodeName_EN": null,
-    "RaceType": "Human(withAddon)",
-    "Belonging": [{ "Faction": "百花繚乱研究国際大使所" }],
-    "Class": ["開発責任者"],
-    "Age": 24,
-    "ForMasterCalling_JP": "クライアント君",
-    "ForMasterCalling_EN": "Client-kun",
-    "InStory_JP": "もともと百戦錬磨開発所（の前身）の一員として弟と人形兵ゼロイドの開発に携わっていたが、\"第７の世界破壊\"に伴う素子メーカとの企業戦争の激化による人形兵ゼロイドの兵役個体化に反対しているため、偶然その首謀者であるロジケスキーロマンティカ産業に釣られたクィーン-トゥエルヴと出会い軍事運用されてしまった人形兵ゼロイドの鎮圧に協力するよう要請する",
-    "InStory_EN": "Originally a member of the predecessor organization to HundredBattlers Development, involved with her younger brother in the development of AttackerZeroid humanoid infantry — but opposed to the militarization of individual AttackerZeroid units resulting from escalating corporate warfare between component manufacturers in the wake of 'The World Destruction Pandemic VII'. When she by chance encounters Queen.XII, who was lured in by Logicheskiy Romantika Industry — the mastermind behind it all — she petitions her to cooperate in suppressing the AttackerZeroid units that have been deployed for military use.",
-    "LogicspecStats": {
-      "LogicspecAbout_JP": {
-        "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
-    }
-  },
-  {
-    "Model": { "ModelSeries": "notModel", "Num": "00", "Num_Badge": "00" },
-    "Progress": "stillTentative",
-    "AnotherRegions_DBLink": [
-      { "_Work": "NumberTales", "_DB": "Primary", "Num": "00" }
-    ],
-    "Name_JP": "零 百",
-    "Name_JPReading": "かずない はげむ",
-    "Name_EN": "Hudret Norumber",
-    "FormalName_JP": "千歳 励",
-    "FormalName_JPReading": "ちとせ はげむ",
-    "FormalName_EN": "Hadler Thouser",
-    "CodeName_JP": null,
-    "CodeName_EN": null,
-    "RaceType": "Human(withAddon)",
-    "Belonging": [{ "Faction": "百戦錬磨開発所" }],
-    "Class": ["開発責任者"],
-    "Age": 24,
-    "InStory_JP": "人形兵ゼロイドを姉と開発したが、\"第７の世界破壊\"に伴う素子メーカとの企業戦争の激化による人形兵ゼロイドの兵役個体化に賛同してしまい、ロジケスキーロマンティカ産業に業務結託する形で百戦錬磨開発所として人形兵ゼロイドを用いた軍事開発を行っている",
-    "InStory_EN": "Developed AttackerZeroid humanoid infantry together with his older sister, but came to support the militarization of individual units resulting from escalating corporate warfare between component manufacturers in the wake of 'The World Destruction Pandemic VII' — and now conducts military development using AttackerZeroid units under HundredBattlers Development, operating in collusion with Logicheskiy Romantika Industry.",
-    "LogicspecStats": {
-      "LogicspecAbout_JP": {
-        "_Jump": { "hashTag": "NumerospecStats.NumerospecAbout" }
-      }
-    }
-  },
-  {
-    "Model": { "ModelSeries": "notModel", "Num": "Q", "Num_Badge": "Q12" },
-    "Progress": "stillTentative",
-    "AnotherRegions_DBLink": [
-      { "_Work": "SinisterChangingGirls", "_DB": "Primary", "Drc": "S" }
-    ],
-    "Name_JP": "六花 雙葉\nクィーン・トゥエルヴ",
-    "Name_JPReading": "ろくばな ふたは\nクィーン・トゥエルヴ",
-    "Name_EN": "Dozenne Hexacrys\nQueen.XII",
-    "FormalName_JP": null,
-    "FormalName_EN": null,
-    "CodeName_JP": null,
-    "CodeName_EN": null,
-    "RaceType": "Human(DoubleIdentity)",
-    "Belonging": [{ "Faction": "ジャンクガレージ『六花陛下』" }],
-    "Height_cm": 155,
-    "Weight_kg": { "hideText": "非公開" },
-    "BustSize": "AA",
-    "Age": 26,
-    "BirthDay": { "_Jump": { "hashTag": "BirthDay" } },
-    "FirstPersonCalling_JP": "雙葉(表人格)→雙葉(表人格)：私(わたくし)\n雙葉(表人格)→トゥエルヴ(裏人格)：トゥエルヴさん,もう一人の私(わたし)\nトゥエルヴ(裏人格)→トゥエルヴ(裏人格)：ワタシ\nトゥエルヴ(裏人格)→雙葉(表人格)：凡愚メガネ(裏人格→表人格)",
-    "FirstPersonCalling_EN": "Dozenne (front personality → front): I (formal fem.)\nDozenne (front personality → alt. self): Queen.XII-san, my other self\nQueen.XII (back personality → back): I (emphasized)\nQueen.XII (back personality → front): Dunce-glasses (back→front)",
-    "SecondPersonCalling_JP": "雙葉(表人格)：あなた(表人格)\nトゥエルヴ(裏人格)：キサマ",
-    "SecondPersonCalling_EN": "Dozenne (front personality): you (polite)\nQueen.XII (back personality): you (combative)",
-    "ThirdPersonCalling_JP": "雙葉(表人格)：彼/彼女;~さん\nトゥエルヴ(裏人格)：キサマ;*イツ;庶民ども,凡愚/凡愚ども",
-    "ThirdPersonCalling_EN": "Dozenne (front personality): he/she; Mr./Ms.~\nQueen.XII (back personality): you (combative); this/that/who/what/which/them (as personal, combative); commoners, ordinary folk/rabble",
-    "ForMasterCalling_JP": "[※三人称]",
-    "ForMasterCalling_EN": "[*third-person calling]",
-    "Character_JP": "雙葉(表人格)：基本お淑やかで平穏を求めているものの裏人格に振り回されている受難体質\nトゥエルヴ(裏人格)：強欲かつ傲慢でどんな手段を使ってでも欲しいものを手にしようとする",
-    "Character_EN": "Dozenne (front personality): fundamentally graceful and peace-seeking, yet constantly being dragged around by her alternate personality\nQueen.XII (back personality): greedy and arrogant, willing to resort to any means to obtain what she wants",
-    "Hobby_JP": "人格共通：72ISシリーズ素子(現実世界でいう7400シリーズIC)のコレクション収集・査定\n雙葉(表人格)：ジャンク店の運営、同人誌出版\nトゥエルヴ(裏人格)：廃番・レアロットとなった型番の部品を入手すること",
-    "Hobby_EN": "Both personalities: collecting and appraising the 72IS series components (real-world equivalent: the 7400-series ICs)\nDozenne (front personality): running the junk shop, publishing doujinshi\nQueen.XII (back personality): obtaining parts from discontinued or rare-lot model numbers",
-    "SpecialSkill_JP": "ジャンク品の査定・再利用、廃品・スクラップの分解",
-    "SpecialSkill_EN": "Appraising and repurposing junk items, disassembling discarded goods and scrap",
-    "Favor_JP": "人格共通：汎用集積素子部品 (=汎用IC)\n雙葉(表人格)：旧いパーツを再利用すること\nトゥエルヴ(裏人格)：生産中止になり入手困難となったレトロパーツ",
-    "Favor_EN": "Both personalities: GP-Comp.:general-purpose components (= generic ICs)\nDozenne (front personality): repurposing old parts\nQueen.XII (back personality): retro parts that have been discontinued and become hard to obtain",
-    "Unlike_JP": "雙葉(表人格)：睡眠不足(裏人格が夕方から夜間を主として活動するため)、裏人格の暴走\nトゥエルヴ(裏人格)：朝方から夕方前にかけての活動、入手不可能なものの存在",
-    "Unlike_EN": "Dozenne (front personality): sleep deprivation (as the alternate personality is primarily active from evening to nighttime), the alternate personality running rampant\nQueen.XII (back personality): activity from morning to early afternoon, the existence of things that cannot be obtained",
-    "ConversationPattern": {
-      "TalkingTone_JP": "雙葉(表人格)は一人称「私(わたくし)」で、語尾まで整った丁寧語を崩さず物腰やわらかに話す。トゥエルヴ(裏人格)は一人称「ワタシ」で尊大かつ断定的な口調になり、相手を「キサマ」「庶民ども」「凡愚」と見下して呼ぶ。夕方以降、もしくは眼鏡が外れたときに口調が切り替わる。",
-      "TalkingTone_EN": "Dozenne (front personality) speaks softly and never lets her polished, formal register slip, using the formal feminine 'I'. Queen.XII (back personality) switches to an emphatic 'I' with a haughty, declarative tone, looking down on others as 'you (combative)', 'commoners', or 'the rabble'. The register flips from evening onward, or whenever the glasses come off.",
-      "TopicPreference_JP": "どちらの人格も72ISシリーズ素子の話題には必ず食いつくが、雙葉は査定や再利用といった実用面へ、トゥエルヴは廃番・レアロットの所有欲へと話を寄せていく。",
-      "TopicPreference_EN": "Both personalities will invariably bite at any talk of the 72IS series components, but Dozenne steers toward the practical side — appraisal and repurposing — while Queen.XII steers toward her desire to possess discontinued and rare-lot items.",
-      "TalkFrequency_JP": "雙葉は接客中こそ自分から丁寧に声をかけるが、私的な会話では聞き役に回りがち。トゥエルヴは夕方から夜間にかけて饒舌になり、その日の獲物と戦果を一方的に語り続ける。",
-      "TalkFrequency_EN": "Dozenne speaks up politely of her own accord while serving customers, but tends to fall into the listener's role in private conversation. Queen.XII grows talkative from evening into the night, holding forth one-sidedly about the day's prey and spoils.",
-      "PreferredTopics_JP": "汎用集積素子部品(72ISシリーズ)のコレクションと査定、ジャンク品の再利用。雙葉は同人誌出版の話題も好み、トゥエルヴはジャンク狩りの戦果自慢に終始する。",
-      "PreferredTopics_EN": "Collecting and appraising general-purpose components (the 72IS series), and repurposing junk. Dozenne also enjoys talk of doujinshi publishing, while Queen.XII devotes herself entirely to boasting about her junk-hunting spoils.",
-      "AvoidedTopics_JP": "雙葉は裏人格の暴走と、それによる睡眠不足に触れられることを避ける。トゥエルヴは朝方から夕方前の活動や、入手不可能なものの存在を話題にされることを嫌う。",
-      "AvoidedTopics_EN": "Dozenne avoids having her alternate personality's rampages — and the sleep deprivation they cause — brought up. Queen.XII dislikes any mention of activity from morning to early afternoon, or of the existence of things that cannot be obtained.",
-      "ConversationNotes_JP": "廃番・入手困難になった型番の話題は人格切り替えの引き金になりやすく、トゥエルヴが表に出ると傲慢な恫喝へ転じるため、話題の選択はくれぐれも慎重に。雙葉は自分の身体を酷使する裏人格に困り果てており、会話の途中でも裏人格へ向けた呼びかけが混ざることがある。",
-      "ConversationNotes_EN": "Topics touching on discontinued or hard-to-find model numbers easily trigger a personality switch, and once Queen.XII surfaces she turns to arrogant threats — so choose your topics with the utmost care. Dozenne is at her wits' end over the alternate personality that overworks her body, and remarks addressed to that other self sometimes slip into the middle of a conversation.",
-      "DialogueExamples": [
-        {
-          "value_JP": "「今日は少しジャンクの仕入れが多すぎるので臨時休業してますが、トゥエルヴさんを……いえ、安価で済むようなものでしたら、少しだけ鑑定は受け付けますよ」",
-          "value_EN": "\"We're closed for the day, as the junk intake has been a little too heavy — but Queen.XII-san has... no, never mind. If it's something that can be settled cheaply, I can take on a little appraisal work.\"",
-          "about_JP": "雙葉(表人格)が接客している時",
-          "about_EN": "When Dozenne (front personality) is serving a customer"
-        },
-        {
-          "value_JP": "「トゥエルヴさんがこのオートマトンを標的にするのも納得です……これ以上不要なジャンク狩りで私の身体を痛めつけないでくださいね？」",
-          "value_EN": "\"I can see why Queen.XII-san would make this Automaton her target... but please stop hurting my body with any more needless junk hunting, won't you?\"",
-          "about_JP": "雙葉(表人格)がトゥエルヴ(裏人格)に対して",
-          "about_EN": "Dozenne (front personality) addressing Queen.XII (back personality)"
-        },
-        {
-          "value_JP": "「なかなか収穫の大きいパーツが揃ったな！ワタシの見込み通り、あのスラム街に蔓延るデカ物を獲物にして正解だったわ！」",
-          "value_EN": "\"Quite the sizable haul of parts I've lined up! Just as I foresaw — making prey of those big ones swarming that slum district was the right call!\"",
-          "about_JP": "トゥエルヴ(裏人格)がジャンク狩りをしている時①",
-          "about_EN": "When Queen.XII (back personality) is out junk hunting (1)"
-        },
-        {
-          "value_JP": "「このパーツ……最新化が進んでいるくせに少し焼け死んでいる気がしてならん……ちっ、標的を間違えたか。ワタシは興味ないし、翌朝にあの凡愚メガネに観てもらいジャンクの在庫処分してもらうか」",
-          "value_EN": "\"This part... for all how up-to-date it is, I can't shake the feeling it's a bit burnt out... Tch, did I pick the wrong target? I've no interest in it — come morning I'll have that dunce-glasses look it over and clear it out as junk stock.\"",
-          "about_JP": "トゥエルヴ(裏人格)がジャンク狩りをしている時②",
-          "about_EN": "When Queen.XII (back personality) is out junk hunting (2)"
-        },
-        {
-          "value_JP": "「このワタシ：クィーン・トゥエルヴ樣の依り代があの凡愚メガネで災難だったな。夜間行動は許可を得たとしても、身体が訛ってしかたないわ」",
-          "value_EN": "\"What a misfortune, that the vessel for I, the great Queen.XII, should be that dunce-glasses. Even with permission for nighttime activity, this body is hopelessly out of shape.\"",
-          "about_JP": "トゥエルヴ(裏人格)が雙葉(表人格)に対して",
-          "about_EN": "Queen.XII (back personality) addressing Dozenne (front personality)"
-        }
+      },
+      "MotifCommentaries": [
+        { "Topic": "SeimeiHandan", "TopicValue": 10, "TopicRank": { "Rank": "D" }, "value_JP": "大凶。", "value_EN": "Very unfavorable.", "about_JP": "資料が採用した81数理の公開表での10画の評価", "about_EN": "The rating for 10 strokes in the 81-number table used for the comparison" },
+        { "Topic": "Suiigaku", "TopicValue": 10, "TopicRank": { "Rank": "C" }, "value_JP": "凶。", "value_EN": "Unfavorable.", "about_JP": "資料はシウマ公式の0〜36の解説を参照", "about_EN": "The comparison references Shiuma's official guide to 0–36" },
+        { "Topic": "Cheiro", "TopicValue": 10, "TopicRank": { "Rank": "A" }, "value_JP": "吉。", "value_EN": "Favorable.", "about_JP": "複合数の解釈を吉・混合・警告の三段階に整理した評価", "about_EN": "The comparison groups compound-number interpretations as favorable, mixed, or cautionary" },
+        { "Topic": "KikkyoTier", "TopicValue": 10, "TopicRank": { "Rank": "C" }, "value_JP": "比較結果は凶・警告寄り。", "value_EN": "The comparison leans toward unfavorable or cautionary ratings.", "about_JP": "姓名判断は大凶、数意学は凶、ケイローは吉", "about_EN": "Very unfavorable in name stroke divination, unfavorable in Shiuma's numerology, and favorable in Cheiro's numerology" }
       ]
-    },
-    "InStory_JP": "72ISシリーズの収集のため暴走している7274オートマトンを乱獲していたが、ある日 ロジケスキーロマンティカ産業からレアパーツを取引条件の報酬に持ち掛けられたことからオートマトンの暴走抑圧任務を承ってしまい九蓮国に降り立つが……",
-    "InStory_EN": "Had been indiscriminately hunting rampaging 7274-series Automatons in order to collect the 72IS-series comps. — until one day, being approached by Logicheskiy Romantika Industry with an offer of rare parts as a reward under the terms of a deal, she took on the mission to suppress rogue Automatons and set foot in LotusNinea...",
-    "LogicspecStats": { "LogicspecAbout_JP": "オートマトンを狩猟する" }
+    }
   }
 ]

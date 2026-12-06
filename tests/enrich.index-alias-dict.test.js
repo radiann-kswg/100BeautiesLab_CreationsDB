@@ -230,9 +230,17 @@ describe('enrichRecords() 統合（実データ: Works_UnauthedLogica）', () =>
 		expect(zeroid10.Model.Model).toBeUndefined();
 		expect(zeroid10.Model.ModelSeries).toBe('AttackerZeroid');
 		expect(zeroid10.Model.ModelSeries_JP).toBe('人形兵ゼロイド');
+	});
+
+	it('PrimaryHuman: モデル系統を持たない人間のレコードも辞書補完される', async () => {
+		const dataFetcher = new UnauthedLogicaDataFetcher();
+		const proc = new globalThis.EnrichmentProcessor(dataFetcher, testConfig);
+		const records = await dataFetcher.readDB('#Works_UnauthedLogica', 'PrimaryHuman');
+		const out = await proc.enrichRecords(records, '#Works_UnauthedLogica', 'PrimaryHuman');
 
 		// モデル系統を持たないレコードは `notModel`（辞書のラベルは null）で表現される。
 		// 直リンクのインデックス解決を通すため、null ではなく辞書キーを置く運用へ 2026-07-21 に移行した。
+		// 人間のレコードは 2026-12-03 に PrimaryHuman へ分けたので、こちらで確かめる。
 		const notModel = out.find(r => r?.Model?.ModelSeries === 'notModel');
 		expect(notModel).toBeTruthy();
 		expect(notModel.Model.Model).toBeUndefined();

@@ -1,45 +1,221 @@
 [
   {
-    "Drc": "NW",
+    "Drc": "DN",
+    "isPrivate": true,
     "Progress": "notProceeded",
-    "AnotherRegions_DBLink": [
-      { "_DB": "Regioministrators", "Regioministration": "Z" }
-    ],
-    "AnotherVersion_DBLink": [
-      { "_DB": "Primary", "Drc": "NW" },
-      { "_DB": "Regioministrators", "Regioministration": "Y" }
-    ],
-    "Name_JP": "財前 小里",
-    "Name_JPReading": "ざいぜん こさと",
-    "Name_EN": "Foster Empressor",
-    "FormalName_JP": "財前 小里\n扇 爾秋",
-    "FormalName_JPReading": "ざいぜん こさと\nおうぎ ユースフォール",
-    "FormalName_EN": "Foster Empressor\nArch Falyouth",
-    "CodeName_JP": "正義の夜",
-    "CodeName_EN": "Justice o'clock in Night",
-    "RaceType": "Ghostinaries(Acquired)",
+    "CodeName_JP": "尊重の夜",
+    "CodeName_EN": "Respect o'clock in Night"
+  },
+  {
+    "Drc": "DNE",
+    "Progress": "notProceeded",
+    "Name_JP": "メルランディア・シラユキ",
+    "Name_EN": "Merlandia.Schnees",
+    "FormalName_JP": "メルランディア=フェブルーアス シラユキ\nティーレ フェブルーア",
+    "FormalName_EN": "Merlandia=Februars Schnees\nTile Februar",
+    "CodeName_JP": "感謝の未明",
+    "CodeName_EN": "Gratitude o'clock in Early",
+    "RaceType": "Human(genderless)",
     "GenderType": "FemaleNeutral",
-    "Height_cm": 154,
-    "Weight_kg": { "hideText": "判定失敗" },
-    "Age": { "hideText": "判定失敗" },
-    "FirstPersonCalling_JP": "ボク",
-    "FirstPersonCalling_EN": "I (masc. informal)",
-    "SecondPersonCalling_JP": "キミ",
-    "SecondPersonCalling_EN": "you",
-    "ThirdPersonCalling_JP": "[※名前呼び]",
-    "ThirdPersonCalling_EN": "[*by name]",
-    "Character_JP": "社会が互いに競い合い技術を磨き上げていく様子を「エンタメ」として楽しんでいる",
-    "Character_EN": "Enjoys observing society as people compete and refine their skills, seeing it as 'entertainment'",
-    "Hobby_JP": "エンターテインメント",
-    "Hobby_EN": "Entertainment",
-    "SpecialSkill_JP": "世界の情勢をすべて知っている",
-    "SpecialSkill_EN": "Knows all the world's affairs",
-    "Favor_JP": "人々が切磋琢磨し実力が実る様子",
-    "Favor_EN": "The sight of people striving and seeing their abilities bear fruit",
-    "Unlike_JP": "面白くないこと",
-    "Unlike_EN": "Uninteresting things",
-    "ColorPalette": null,
-    "Summary_JP": "第7創世期から第8創世期に掛けて活躍していた若手超大物政治ジャーナリストをしていた謎の若人で、十数年前に突如 電撃引退を宣言し各メディアから姿を消したが、それに伴い第9創世期に至るまで実体を失っていた。\nしかしある時からドッペルゲンガーともいわれるべき「終藤 こさと」の存在が各地の機関で警戒されるようになったことを危惧し、亡霊概念として自ら蘇生を試みたという。\n彼女と「終藤 こさと」の関係は未だ謎に包まれており、彼女の引退の真相と目的も知られる由がないだろう。",
-    "Summary_EN": "A mysterious young figure who was a prominent young political journalist active from WDCE.VII through WDCE.VIII. More than a decade ago, she abruptly announced her retirement and vanished from all media, and with it, she lost her physical form until WDCE.IX.\nHowever, growing wary that 'Formar Endrof', a being who could only be called her doppelgänger, had at some point come under the watch of institutions everywhere, she is said to have attempted to revive herself as a Ghostinary.\nHer relationship with 'Formar Endrof' remains shrouded in mystery, and the truth and purpose behind her retirement are unlikely ever to be known."
+    "Belonging": [{ "Faction": "シンフォニー.XI" }, { "Faction": "夜月機関" }],
+    "FromArea": { "Area": "黒薔薇国" },
+    "Class": [],
+    "Height_cm": 168,
+    "Weight_kg": { "hideText": "？？？" },
+    "Age": 32,
+    "BirthDay": { "Day": { "Month": 4, "DayOfMonth": 13 } }
+  },
+  {
+    "Drc": "UE",
+    "Progress": "notProceeded",
+    "Name_JP": "ヒュース・ナイチンゲール",
+    "Name_EN": "Hugh Nightingale",
+    "FormalName_JP": "ヒュース=ヴァイセットル・ナイチンゲール",
+    "FormalName_EN": "Hugh=Weißeter Nightingale",
+    "CodeName_JP": "忍耐の朝方",
+    "CodeName_EN": "Patience o'clock in Morning",
+    "RaceType": "Human",
+    "GenderType": "Male",
+    "Belonging": [
+      { "Faction": "シンフォニー.XI" },
+      { "Faction": "シンフォニー.XVI" }
+    ],
+    "FromArea": { "Area": "黒薔薇国" },
+    "Class": ["新人類研究部"],
+    "Height_cm": 167,
+    "Weight_kg": 59,
+    "Age": 34,
+    "BirthDay": { "Day": { "Month": 5, "DayOfMonth": 2 } }
+  },
+  {
+    "Drc": "USE",
+    "Progress": "stillTentative",
+    "AnotherRegions_DBLink": [
+      { "_Work": "NumberTales", "_DB": "PrimaryHuman", "Num": "00" },
+      {
+        "_Work": "UnauthedLogica",
+        "_DB": "PrimaryHuman",
+        "Model": { "ModelSeries": "notModel", "Num": "00" }
+      }
+    ],
+    "Name_JP": "零 百",
+    "Name_JPReading": "かずない はげむ",
+    "Name_EN": "Hudret Norumber",
+    "Images": {
+      "concept_PNGName": "cnsp_imgSCG-USE",
+      "conceptAlt_PNGName": [
+        {
+          "_DBCrossLinkPath": {
+            "_Work": "NumberTales",
+            "_DB": "PrimaryHuman",
+            "_Field": "concept_PNGName",
+            "_IsoPath": "cnsp_imgNTS-00"
+          }
+        }
+      ]
+    },
+    "FormalName_JP": "千歳 励",
+    "FormalName_JPReading": "ちとせ はげむ",
+    "FormalName_EN": "Hadler Thouser",
+    "CodeName_JP": "勤勉の午前",
+    "CodeName_EN": "Diligence o'clock in Forenoon",
+    "Belonging": [{ "Faction": "百花繚乱研究所" }],
+    "FromArea": { "Area": "九蓮国" },
+    "Class": ["最高技術所長"],
+    "Age": 27,
+    "Character_JP": "理知的で冷静だが、技術や機械に対する熱意は譲れない\n技術を冒涜する場面に出くわすと極めて思想的な一面を露にする（※姉談）",
+    "Character_EN": "Intellectual and composed, yet uncompromising in his passion for technology and machines\nWhen technology is desecrated: reveals an extremely ideological side (per older sibling's account)",
+    "ColorPalette": [
+      {
+        "Role": "#ColorRole_Primary",
+        "Hex": "#7EAEAB",
+        "ColorName_JP": "主色",
+        "ColorName_EN": "Primary Color",
+        "AppliesTo": ["#BodyPart_Hair", "#BodyPart_Neck"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Primary",
+        "Hex": "#E1DBCE",
+        "ColorName_JP": "主色(衣装)",
+        "ColorName_EN": "Primary Color (Costume)",
+        "AppliesTo": ["#BodyPart_Chest"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Secondary",
+        "Hex": "#628786",
+        "ColorName_JP": "副色",
+        "ColorName_EN": "Secondary Color",
+        "AppliesTo": ["#BodyPart_Hair", "#BodyPart_Neck"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Accent",
+        "Hex": "#95AD72",
+        "ColorName_JP": "メインアクセントカラー（瞳, アクセサリー）",
+        "ColorName_EN": "Main Accent Color (Eye Color, Accessory Color)",
+        "AppliesTo": ["#BodyPart_Eye", "#BodyPart_Neck"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Accent",
+        "Hex": "#F1F3EE",
+        "ColorName_JP": "サブアクセントカラー（アクセサリー）",
+        "ColorName_EN": "Sub Accent Color (Accessory Color)",
+        "AppliesTo": ["#BodyPart_Ear", "#BodyPart_Chest"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#A6A595",
+        "ColorName_JP": "副色（衣装）",
+        "ColorName_EN": "Secondary Color (Costume)",
+        "AppliesTo": ["#BodyPart_Hand", "#BodyPart_Foot"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#CEC8B7",
+        "ColorName_JP": "補助色",
+        "ColorName_EN": "Auxiliary Color",
+        "AppliesTo": ["#BodyPart_Arm", "#BodyPart_Foot"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#FFE3B5",
+        "ColorName_JP": "肌色",
+        "ColorName_EN": "Skin Color",
+        "AppliesTo": ["#BodyPart_Head", "#BodyPart_Ear"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      }
+    ],
+    "Summary_JP": "本名は「千歳励(ちとせ-はげむ)」だが、ヒューマノイドの開発活動を展開するにあたりこの名前で活動している若手男性エンジニア（特に、ナンバーテールズを提供している百花繚乱研究所では最年少級メカニックとも）。\n理知的で技術に対する造詣が極めて高く 自分の製造したヒューマノイドを含め自らの設計や加工技術についてプライド高き若人だが、その桁外れの「勤勉」さは時に低能な人間に対し冷酷な態度を示しやすく 時に思想的とまでいえる苦悶を露にする一面も",
+    "Summary_EN": "A young male engineer active under this name while developing humanoids — born as 'Hadler Thouser' but known in circles like the HundredBeauties Laboratory that creates NumberTales as one of its youngest mechanics.\nNot only intellectual and deeply versed in technology, but a young man proud of his own designs and fabrication skills including the humanoids he built — yet his extraordinary 'Diligence' tends to make him cold toward incompetent people, and at times he reveals an anguish that could almost be called ideological"
+  },
+  {
+    "Drc": "DS",
+    "isPrivate": true,
+    "Progress": "notProceeded",
+    "CodeName_JP": "知足の午前",
+    "CodeName_EN": "Contentment o'clock in Forenoon"
+  },
+  {
+    "Drc": "DSW",
+    "isPrivate": true,
+    "Progress": "notProceeded",
+    "CodeName_JP": "敬服の午後",
+    "CodeName_EN": "Admiration o'clock in Afternoon"
+  },
+  {
+    "Drc": "UW",
+    "isPrivate": true,
+    "Progress": "notProceeded",
+    "CodeName_JP": "希望の晩",
+    "CodeName_EN": "Hope o'clock in Evening"
+  },
+  {
+    "Drc": "UNW",
+    "isPrivate": true,
+    "Progress": "notProceeded",
+    "Name_JP": "ヴェクトル\nセレナ.V.A",
+    "Name_EN": "Vector\nSerena.V.A.Vector",
+    "FormalName_JP": "セレナ・フォン・アンデルセン",
+    "FormalName_EN": "Serena.von.Andersen",
+    "CodeName_JP": "謙虚の夜",
+    "CodeName_EN": "Humility o'clock in Night",
+    "ModelNumber": "ASERX-Vec XXII",
+    "ModelName_JP": "ヴェクトール型 特異演算機.ツヴァイウンドツヴァン",
+    "ModelName_EN": "Vector-type Singularity Enigma Nu.Zweiundzwanzig",
+    "RaceType": "Half-Humanoid",
+    "GenderType": "FemaleNeutral",
+    "Belonging": [
+      { "Faction": "国際情報広報機関『ミハイル』" },
+      { "Faction": "シンフォニー.XVI" }
+    ],
+    "FromArea": { "Area": "黒薔薇国" },
+    "Class": ["国際情報屋 同行者", "左遷・逆行研究部"],
+    "Height_cm": 162,
+    "Weight_kg": { "hideText": "？？？" },
+    "BustSize": "B",
+    "Age": { "hideText": "？？？" },
+    "BirthDay": { "Day": { "Month": 5, "DayOfMonth": 16 } }
   }
 ]

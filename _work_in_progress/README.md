@@ -51,6 +51,30 @@
 
 以下のファイルは実装・検証が完了し、`_work_in_progress/.completed/` へ移動済みです（Git 管轄外）。
 
+### 2026-12-05 棚卸しで追加退避（3件）
+
+`main` の `develop`（`a7e94590`）で確認し、直下を 46 件から 43 件に整理（残タスク台帳・README を含む）。
+
+- `2026-07-02_progress_addon-ai-tag-reverse-merge-incident.md`。`addon-ai-tag` 側の後日談は Git 履歴に記録済み。事故の項目 T-31 を完了へ更新し、定常の一方向マージは台帳 T-10 で継続する。
+- `2026-09-03_progress_short-link.md`。ローカル HTTP と Edge で `?b=NTS-57` と `?b=FLI-M16/PrimaryDealer` の詳細表示・正規 URL への変換・短縮リンクのコピーを確認。所属コードは `73981ef3` までに入力・検証済み。[退避前のログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/e7f97491e2076083c589a47fe95e6f0ead28c0ca/_work_in_progress/2026-09-03_progress_short-link.md)
+- `2026-11-19_progress_sar-scg-review.md`。レビュー指摘は `5c5d3103` までに反映済み。本番同期の確認は元の外見・配色ログで引き続き追う。
+
+### 2026-11-19 棚卸しで追加退避（19件）
+
+前回（08-09）以降に溜まった完了ログを、git・CI・本番 API で裏取りしてから退避。
+直下 42 件 → 23 件（母艦・README 含む）に整理。
+
+- 日次 triage 9 件: `2026-08-08` / `08-10` / `08-12` / `08-15` / `08-22` / `08-26` / `08-29` / `08-31` / `09-02_github-triage.md`
+  （最新 09-02 の未解決 5 項目も、jsdom×Node 不整合＝09-04 で解消・`github-actions` ラベル＝作成済み・Issue #13＝クローズ済みと確認。#28 は Issue 側で OPEN 継続）
+- AIHints 再同期 / CI 修正 3 件: `2026-08-20_progress_aihints-resync-ci-fix.md` / `2026-08-28_progress_aihints-resync-lockfile-fix.md` / `2026-09-04_progress_ci-node-version-fix.md`
+  （「次の push で緑になるか」は 2026-11-19 の「AIHints 構造的再同期」run がすべて success で確認）
+- 獣爾騎兵の改名 3 件: `2026-09-12_progress_shauer-api-alias.md` / `2026-09-12_progress_shauer-rename.md` / `2026-09-14_progress_shauer-alias-clients.md`
+  （本番 `/api/v1/ShauErRiders/dbs` と旧綴り別名 `/api/v1/ShouArRiders/dbs` がともに 200 で、R2/D1 再同期とデプロイ済みと確認。C# ビルド未確認は母艦 T-08 項目 10 へ）
+- `2026-08-20_progress_relations-url-locator.md`（09-03 に実装済み・`short-link` ログへ引継ぎ。`q=57` の過剰一致は母艦 T-08 項目 9 へ）
+- `2026-08-20_progress_task-inventory.md`（状態整理のみの棚卸しログ。本棚卸しで置換）
+- `2026-10-14_progress_story-era-epochs.md`（「未コミット」とされた誕生年ルール版は `4340a79b` でコミット済み。残りは「必要になったら」系のみ）
+- `2026-07-22_progress_issue13-numerology-skinship.md`（Issue #13 が 2026-10-30 に保留クローズ。User 判断で母艦 T-25 を 🔵 保留へ）
+
 ### 2026-08-09 棚卸しで追加退避（6件）
 
 完了済みの相関図ログ 2 件と、世代交代済みの日次 triage ログ 4 件を退避。
@@ -262,6 +286,16 @@
 ---
 
 ## 整理履歴
+
+- **2026-12-05 の棚卸しで進捗ログ 3 件を退避。** 古い表示検証・性能計測・テストの一時出力 31 ファイル（約 0.77 MiB）は `main` の `.cache/.archive/2026-12-05/` へ元の構成で移動。進行中の `AI_Optout` の作業ツリーと関連キャッシュは整理範囲から除外した。
+- **2026-11-19 の棚卸しで、19件 を `.completed/` へ退避し、直下を 42件 → 23件（母艦・README 含む）に整理しました。**
+  前回 08-20 の棚卸しは状態整理のみで退避を行っていなかったため、08-09 以降の完了ログがまとめて残っていた。
+  退避判断はすべて実地で裏取り済み（`gh run list` で AIHints 再同期 run の success、本番 API で `ShauErRiders` と旧綴り別名の 200、
+  `git log` で story-era 誕生年ルール版のコミット、`gh issue view 13` で保留クローズ、`gh label list` で `github-actions` ラベルの存在）。
+  母艦の進捗ログ索引は、別ローカルで退避済みの行（`image-rename-index-badge` / `unibytelive-streaming-bilingual` 等）が残っていたため
+  実ファイルと 1:1（22 件）になるよう作り直した。持ち越しは母艦 T-08 項目 9・10 の 2 件と T-25 の保留化のみ。
+  ponytail 方針で、棚卸し専用の `wip-tidy` ログは作らず本履歴に集約した。
+  （補足: ローカルの `node_modules` の glob が 11.1.0 のままで `package.json` の `^14.0.6` と不一致。`npm install` で解消する環境差分のためタスク化はしていない）
 
 - **2026-07-29 の棚卸しで、4件 を `.completed/` へ退避し、直下を 17件 → 13件（+ 母艦・+README）に整理しました。**
   今回は定点観測（`npm test` 46 files / **627 件全緑** ・`agents:check` 0/2 ・`data:order:check` 0/1287 ・

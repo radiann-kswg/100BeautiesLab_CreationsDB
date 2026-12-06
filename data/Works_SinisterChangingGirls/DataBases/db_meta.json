@@ -1,36 +1,52 @@
 {
   "Databases": {
     "#DB_Primary": {
-      "DB_Label_JP": "一次創作",
+      "AI_Optout": false,
+      "DB_Label_JP": "一次創作(豹変系女子)",
       "DB_Label_EN": "Primary",
       "DB_Summary": "豹変系女子に相当する８人の一次創作キャラクター。\n七つの大罪と八方位に関連する属性が付与されている。",
       "DB_Summary_EN": "Eight primary-creation characters corresponding to Sinister Changing Girls.\nThey are assigned attributes related to the seven deadly sins and the eight directions.",
       "StoryEra": {
-        "InEra": [{ "EraGen": 9, "YearInEra": 3 }, { "byRealYear": 2050 }],
-        "StoryEraAbout_JP": "第9創世紀3年(西暦2050年相当)周辺",
-        "StoryEraAbout_EN": "in around WDCE.IX.3(Equivalent to in around: DC.2050)"
+        "InEra": [{ "EraGen": 9, "YearInEra": 3 }, { "byRealYear": 2052 }],
+        "StoryEraAbout_JP": "第9創世紀3年(西暦2052年相当)周辺",
+        "StoryEraAbout_EN": "in WDCE.IX.3(Equivalent to in: DC.2052)"
+      },
+      "_Commons": {}
+    },
+    "#DB_PrimaryStabilities": {
+      "AI_Optout": false,
+      "DB_Label_JP": "一次創作(スタビリティ)",
+      "DB_Label_EN": "Semi-Primary",
+      "DB_Summary": "豹変系女子に類似する「スタビリティ」という８人の一次創作キャラクター。\n豹変系女子と同様に、七つの美徳と十六方位に関連する属性が付与されている。\nなお、天地方向の八方位にも対応している。",
+      "DB_Summary_EN": "Eight primary-creation characters called 'Stabilities' similar to Sinister Changing Girls.\nThey are assigned attributes related to the seven virtues corresponding to the deadly sins and the sixteen directions, similar to the Sinister Changing Girls.\nThey also correspond to the eight directions of the celestial/terrestrial realm.",
+      "StoryEra": {
+        "InEra": [{ "EraGen": 9, "YearInEra": 3 }, { "byRealYear": 2052 }],
+        "StoryEraAbout_JP": "第9創世紀3年(西暦2052年相当)周辺",
+        "StoryEraAbout_EN": "in WDCE.IX.3(Equivalent to in: DC.2052)"
       },
       "_Commons": {}
     },
     "#DB_SemiPrimary": {
+      "AI_Optout": null,
       "DB_Label_JP": "準一次創作",
       "DB_Label_EN": "Semi-Primary",
-      "DB_Summary": "豹変系女子に相当する８人に類似するキャラクター。\n類似元と同様に、七つの大罪と八方位に関連する属性が付与されている。",
-      "DB_Summary_EN": "Characters similar to the eight primary-creation characters corresponding to Sinister Changing Girls.\nThey are assigned attributes related to the seven deadly sins and the eight directions, similar to the original characters.",
+      "DB_Summary": "豹変系女子(一次創作)に類似する８人のアンソロジーキャラクター。\n類似元と同様に、七つの大罪に対応する別の美徳に関連する属性が付与されている。ちなみにこちらは男性も含まれる。\nなお、天地方向の八方位にも対応している。",
+      "DB_Summary_EN": "Eight anthology characters similar to corresponding to Sinister Changing Girls (in the primary-creation characters).\nThey are assigned attributes related to the seven another virtues corresponding to the deadly sins. And also, these includes men/male as well.\nThey also correspond to the eight directions of the celestial/terrestrial realm.",
       "StoryEra": {
-        "InEra": [{ "EraGen": 9, "YearInEra": 6 }, { "byRealYear": 2053 }],
-        "StoryEraAbout_JP": "第9創世紀6年(西暦2053年相当)周辺",
-        "StoryEraAbout_EN": "in WDCE.IX.6(Equivalent to in: DC.2053)"
+        "InEra": [{ "EraGen": 9, "YearInEra": 3 }, { "byRealYear": 2052 }],
+        "StoryEraAbout_JP": "第9創世紀3年(西暦2052年相当)周辺",
+        "StoryEraAbout_EN": "in WDCE.IX.3(Equivalent to in: DC.2052)"
       },
       "_Commons": {}
     },
     "#DB_Regioministrators": {
-      "DB_Label_JP": "管理主",
+      "AI_Optout": null,
+      "DB_Label_JP": "『管理主』",
       "DB_Label_EN": "Regioministrators",
       "DB_Summary": "４つの権限コードからなる、創作世界の『第８界』に存在し『第８界』を管理する重要な人物。",
       "DB_Summary_EN": "Important figures consisting of four authority codes, existing in the '#REGION.8' of the creative world and managing the '#REGION.8'.",
       "_Commons": {
-        "Belonging": [{ "Faction": "『管理主』" }],
+        "Belonging": [{ "Faction": "『管理主』代理人" }],
         "_ListLinkIf_Regioministration": [
           {
             "Regioministration": "W",
@@ -53,19 +69,6 @@
     }
   },
   "General": {
-    "$VarsDef": {
-      "#List_Drc": [
-        { "Drc": "N", "Drc_JP": "北", "Drc_EN": "North" },
-        { "Drc": "NE", "Drc_JP": "北東", "Drc_EN": "Northeast" },
-        { "Drc": "E", "Drc_JP": "東", "Drc_EN": "East" },
-        { "Drc": "SE", "Drc_JP": "南東", "Drc_EN": "Southeast" },
-        { "Drc": "S", "Drc_JP": "南", "Drc_EN": "South" },
-        { "Drc": "SW", "Drc_JP": "南西", "Drc_EN": "Southwest" },
-        { "Drc": "W", "Drc_JP": "西", "Drc_EN": "West" },
-        { "Drc": "NW", "Drc_JP": "北西", "Drc_EN": "Northwest" },
-        { "Drc": "W", "Drc_JP": "西", "Drc_EN": "West" },
-        { "Drc": "NW", "Drc_JP": "北西", "Drc_EN": "Northwest" }
-      ]
-    }
+    "$VarsDef": {}
   }
 }

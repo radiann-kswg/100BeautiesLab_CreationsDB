@@ -53,7 +53,12 @@
   },
   {
     "Area": "南英州諸国",
-    "Area_EN": "South Internations",
+    "Area_EN": "South Internations / Internazioni del Sud",
+    "isForSecondary": null
+  },
+  {
+    "Area": "暁美諸国",
+    "Area_EN": "Corizing Nations",
     "isForSecondary": null
   },
   {
@@ -74,11 +79,6 @@
   {
     "Area": "然天(ネーザ)大陸",
     "Area_EN": "Naitus Mainland",
-    "isForSecondary": null
-  },
-  {
-    "Area": "暁美諸国",
-    "Area_EN": "Corizing Nations",
     "isForSecondary": null
   },
   {

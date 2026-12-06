@@ -42,6 +42,26 @@
 - `works`: 作品メタ（`key`, `title`, `title_en`, `summary`, `is_hidden`, `meta_json`）
 - `dbs`: DB メタ（`work_key`, `db_key`, `db_label`, `db_label_en`, `db_layer`, `is_hidden`）
 - `records`: レコード本体（`work_key`, `db_name`, `idx_key`, `idx_value`, `is_private`, `searchable_text`, `data_json`）
+  - フラット型 `$IndexDef` の DB: `idx_key` は主インデックス（`Num`）、`idx_value` はその値。
+  - ネスト型 `$IndexDef` の DB: `idx_key` はルート名（`Card` / `Logic`）、`idx_value` は `$slot` を除く子を宣言順に
+    `子:値` で並べた複合トークン（`LogicSeries:74x,Num:181`。値が空の子は省く）。子 1 つだけでは一意にならないため
+    （例: UnauthedLogica `#DB_PrimaryMobs` は 13 件が `LogicSeries: "74x"`）。生成は `scripts/migrate-common.mjs` の
+    `resolveIdxSpec()` / `buildIdxValue()`。値の `,` / `:` / `%` は `%2C` / `%3A` / `%25` にする（移行は止めない）。
+    子が配列なら要素 1 つのときその要素、`{ value }` なら `value` を使い、識別に使えない子（複数要素の配列など）は省く。
+  - 単件取得 `/records/:idx`:
+    - `:idx` が複合トークンとして読めるときは、指定した子がすべて一致する候補を DB 全体で数え、1 件に決まるときだけ返す
+      （`/records/Suit:Major,SuitNum:16`。キャラシート直リンクの複合インデックスと同じ書式）。複数一致は 409。
+      子の一部が空のレコードが完全一致しても優先しない。0 件なら `:` を含むフラット型の値として完全一致で引き直し、それもなければ 404。
+      値の区切り文字は `%2C` / `%3A` で書く（URL では `%252C` のように二重に表記する）。
+    - 複合トークンとして読めない値は `idx_key` / `idx_value` の完全一致で引く。見つからず `:` を含むとき（形式の崩れ・同じ子の重複指定）は 400。
+    - `?idxKey=<root>.<子>`（例: `?idxKey=Card.Num`）は値を子の値としてそのまま扱い（`:` を含んでも複合トークンと解釈しない）、
+      完全一致（旧形式の D1）か、その子 1 つの部分一致で引く（一意でなければ 409）。
+    - 索引の形は R2 の作品別 `db_type.json` の `$IndexDef_<Db>`（無ければ `$IndexDef`）で決める。フラット型の DB は
+      `:` を含む値も完全一致だけで引く（複合トークンとして解釈しない）。ネスト型の DB で `?idxKey=` にルート以外の名前を
+      付けたときは、その名前の完全一致だけで引く。typedef を読めない DB は従来の手順（複合 → 完全一致）で引く。
+    - ネスト型の DB で D1 に複合トークンの行が 1 件も無いとき（`addon-ai-tag` の同期が旧形式で書き戻した場合など）は、
+      D1 の公開行（`is_private = 0`）の `data_json` のルートの子を照合して同じ部分一致で引く（複数一致は 409。
+      R2 は読まないので、D1 の非公開化を迂回しない）。
 - `records_fts`: FTS5 仮想テーブル（`records` を content として外部コンテンツ。INSERT/DELETE/UPDATE トリガーで自動同期）
 
 スキーマ定義: `pkg/cloudflare/schema/d1-init.sql`
@@ -157,9 +177,48 @@
 リクエスト **2105 → 252（88.0% 減）**、転送 25.46 → 20.14 MiB。
 導入前は `Works_FLInvestigator78/DataBases/db_meta.json` を **39 回**読み直していました。
 
-> 残る 252 リクエストの多くはレコード本体の再読み込みで、`_DBLink` 解決に使う `resolveCache` が
-> `handleBootstrapEndpoint()` の **DB ごとのループ内で作り直されている**ことに由来します。
-> こちらは別途の最適化対象です（本メモ化の対象外）。
+> 残るリクエストの多くはレコード本体の再読み込みでした。`_DBLink` / `$enrich` の参照先ルックアップが
+> 参照元レコードごとに `readDB()` を呼ぶため、`db_Primary.json`（1.6MB）を 1 リクエストで 8 回パースしていました。
+> 2026-11-02 から参照先ルックアップは `DataFetcher.readDBShared()`（リクエストスコープでパース結果を共有する
+> **読み取り専用**の `readDB()`）を使い、照合して取り出した 1 件だけを `cloneLinkedRecord()` で切り離します。
+> `_Commons` を in-place 適用する主読込は従来どおり `readDB()`（非共有）です。
+> 同時に `ReferenceResolver.resolveAllInAny()` は、木に `#` 始まりキー × 文字列値の参照が無ければ
+> 深いコピーをせずそのまま返します（実データに該当キーは 0 件。await 付きの全フィールド再帰が CPU の主要コストでした）。
+> この 2 点で bootstrap の SW 内 CPU は約 1.0 秒 → 0.4 秒（Node 計測 1046 → 543ms）。
+
+### 2.2 リクエストを跨いだフェッチの束ねと stale-while-revalidate（`DataFetcher._fetchTextShared`）
+
+§2.1 のメモ化は **1 API リクエストの内側**にしか効きません。キャラシートは 1 ページロードで
+`/works` → `/works/X/db` → `/db/Primary` ＋ `/meta` / `/deftype/global` / `/works/X/meta` … と
+API を 8 本前後呼ぶため、各スコープが同じ辞書 JSON を取りに行き、本番（GitHub Pages）では
+**1 ロードで SW 発のネットワーク要求が 149〜158 本**（辞書 21 本が各 4 回、1.6MB の `db_Primary.json` が 3 回）出ていました。
+`fetchJSON()` が `cache: 'no-store'` を付けていたため、ブラウザの HTTP キャッシュも一切使われていませんでした。
+
+2026-11-02 から `fetchJSON()` / `fileExists()` は次の 3 層で動きます（すべて `DataFetcher._fetchTextShared(url)` に集約）。
+
+1. **進行中の同一 URL フェッチを 1 本へ束ねる**（モジュールレベル `INFLIGHT_FETCH`）。リクエストスコープを跨いで共有し、
+   完了したら即座に外します。共有するのは **Response 本文の文字列**までで、パースは利用側ごとに行います
+   （§2.1 のレコード本体 in-place 書き換え問題を再発させないため）。
+2. **Cache API の stale-while-revalidate**（キャッシュ名は `CACHE_NAME` = `100bl-api-v1`。`precache()` の `db_meta.json` と同じ箱）。
+   本文がキャッシュにあれば **即返し**、裏で `_revalidateInBackground()` が `fetch(url, { cache: 'no-cache' })`
+   （サーバーへ条件付き要求を必ず投げる。変更が無ければ 304 で本文は流れない）で差し替えます。
+   同じ URL の再取得は **SW の生存中 1 回だけ**（`REVALIDATED_URLS`）。無ければネットワークへ行き、200 なら保存します（404 は保存しない）。
+   裏の再取得が **404** を返したらキャッシュから消します（`data/` から消した・改名したファイルが居座らないように）。
+   `fileExists()` も本文がキャッシュ済みなら `HEAD` を省きます。
+3. **ブラウザ HTTP キャッシュ**（`cache` モード既定）。2. のミス時のネットワーク取得は GitHub Pages の
+   `Cache-Control: max-age=600` + ETag に従います。
+
+**なぜ 2. が要るか**: HTTP キャッシュだけだと、`max-age=600` を過ぎた再訪で SW が条件付き要求を **直列に 45 本以上**出し、
+ロードが 10 秒へ戻りました（2026-11-02 本番実測: `/works` だけで 4.4 秒）。SW 側に本文を持てば、経過時間に関係なく
+JSON のネットワーク要求は 0 本（初回の充填と、裏の再取得を除く）になります。
+
+**鮮度の約束**:
+
+- `data/` を push した後、**最初のロードは旧データ**（裏で再取得）、**次のロードから新データ**。
+  SW が生き続けている間（タブを開きっぱなし等）は再取得が 1 回しか走らないので、その場合も「一度閉じて開き直す」で反映されます。
+- 即時に効かせたいときは UI の「キャッシュ/SWリセット」ボタン（`caches` を全削除して SW を登録し直す）。
+- 開発サーバー（Live Server）は `max-age=0` + ETag を返すため、3. の層は毎回 304 再検証になります。2. の層は本番と同じ挙動です。
+  編集した JSON を即座に見たいときは同じくリセットボタンを使ってください。
 
 ---
 
@@ -297,6 +356,8 @@ UI と enrich/search は、可能な限りこの `db_type.json($DefType)` に追
 ## 5.3 `DB_Hidden` によるDB単位の完全非公開
 
 `db_meta.json` の `Databases.#DB_<DbName>` に `"DB_Hidden": true` を設定すると、そのDB全体がAPIから非公開になります。
+
+DB 単位の AI 利用は `DB_Hidden` と `AI_Optout` のどちらかが `true` なら除外します。`AI_Optout: null` は非推奨で、AI 利用は許可したまま公式デザイン参照の自動選定から外します（合成規則は [schema/meta 詳解](schema-meta-processing.md) の画像の AI 除外）。JSON 原本のアクセス権はリポジトリと静的配信先の設定で管理します。
 
 挙動:
 
@@ -556,20 +617,24 @@ typedef 宣言だけだとグローバル宣言の全項目（`Summary_JP` / `Co
 
 サブフィールド（`$Def_DBCrossLinkPath`、`data/db_type.json` で宣言）:
 
-- `_DB`（必須・`#String`）: 参照先DB名。同一DB参照ならこの機構自体が不要なため、意味のあるデフォルト値が存在せず必須にしています
+- `_DB`（`#String|#Null`・`$fallbackFrom: "_Work"`）: 参照先DB名。同一DB参照ならこの機構自体が不要なため、意味のあるデフォルト値は無く、`_DB` か下記の読み替えのどちらかで必ず決まります
 - `_Work`（省略可・`#String|#Null`）: 参照先作品名。省略時は現在Workと同一（同一作品内DB跨ぎ参照）
+  - **`_DB` を省略して `_Work` だけを書いた場合**は、`_Work` の値を「現在Workの DB 名」として読みます（`_DB` の `$fallbackFrom`。2026-12-03 追加）。例: `{ "_Work": "PrimaryMobs", "_IsoPath": ... }` は現在作品の `#DB_PrimaryMobs` を指します
+  - `#Works_` / `Works_` で始まる値は作品名の書式なので読み替えず、解決しません（DB が決まらないため）
+  - 読み替えた DB が現在作品の `db_meta.json`（`Databases`）に無ければ解決しません。作品名の書き間違いを DB として扱わないためです
 - `_Field`（省略可・`#String|#Null`）: 参照先の画像フィールド名（folderHint 解決にのみ使用）。省略時は `_DBCrossLinkPath` が出現しているフィールド自身と同名
-- `_IsoPath`（必須・`#PNGFilePath`）: 参照先フォルダからの相対パス（単一パス固定）
+- `_IsoPath`（必須・`#PNGFilePath|#PNGFilePath[]`）: 参照先フォルダからの相対パス。**配列にすると 1 つのラッパーで複数の画像を指せます**（2026-12-03 追加）。空要素は無視し、1 件も残らなければ解決しません
 
 解決の流れと安全策:
 
 1. `_Field`（またはデフォルト値）が、参照先Workの実効スキーマ（グローバル + 参照先Workの `db_type.json`）で画像型として宣言されている場合のみ解決します。未宣言なら解決しません（安全側フェイルクローズ）
 2. 参照先Workが `Works_Hidden: true`（§5.4）、または参照先DBが参照先Workの `db_meta.json` で `DB_Hidden: true`（§5.3）の場合は解決しません。`_DBCrossLinkPath` はレコードを介さない直接パス参照のため `isPrivate` のようなレコード単位の制御は適用できませんが、Work/DB単位の完全非公開制御だけは同じ強度で尊重します
-3. 連鎖は禁止です。`_IsoPath` は常に単一の文字列であり、対象レコードを介さないため、解決結果が更に `_DBCrossLinkPath` になることは構造上ありません
+3. 連鎖は禁止です。`_IsoPath` は文字列（または文字列の配列）であり、対象レコードを介さないため、解決結果が更に `_DBCrossLinkPath` になることは構造上ありません
 
 出力への反映:
 
 - `_DBCrossLinkPath` の解決結果は `_enrichment.images`（§7）へ**追記のみ**され、`Images.*` の生値（ラッパーオブジェクトそのもの）は書き換えません（`ImageProcessor` の非破壊方針を踏襲）
+- `_IsoPath` が配列のときは 1 パスにつき 1 件を追記し、`path` は `Images.<field>[i]._DBCrossLinkPath._IsoPath[j]` の形で元の配列位置を指します（元レコードをこのパスでたどると該当要素に着きます。空要素を除いても添字は元の位置のまま）。キャラシートのギャラリーも 1 パスにつき 1 枚を並べます
 - `_DBLink` の「別DBからは画像フィールドを埋めない」ルール（本節冒頭の重要ルール、§8 実装上は `allowImages` ゲート）とは無関係の別機構です。`_DBLink` による自動穴埋めが画像を対象外とするルールは変更していません。`_DBCrossLinkPath` は画像パスを明示的に参照するための、意図的な別の opt-in 手段です
 
 ---

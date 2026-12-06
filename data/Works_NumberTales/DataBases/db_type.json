@@ -30,6 +30,7 @@
           "hashTag": "concept_PNGName",
           "$type": "#PNGFileName",
           "$palette": { "source": "swatch" },
+          "AI_Optout": false,
           "hashTag_JP": "設定原画",
           "hashTag_EN": "Concept Art"
         },
@@ -37,6 +38,7 @@
           "hashTag": "catalog_PNGName",
           "$type": "#PNGFileName",
           "$palette": { "source": "swatch" },
+          "AI_Optout": false,
           "hashTag_JP": "設定資料",
           "hashTag_EN": "Catalog Art"
         },
@@ -44,6 +46,7 @@
           "hashTag": "conceptAlt_PNGName",
           "$type": "#PNGFileName[]",
           "$palette": { "source": "swatch" },
+          "AI_Optout": false,
           "hashTag_JP": "設定原画差分",
           "hashTag_EN": "Concept Art Variations"
         },
@@ -51,21 +54,31 @@
           "hashTag": "corefolder_PNGPath",
           "$type": "#PNGFilePath[]",
           "$palette": { "source": "artwork" },
+          "AI_Optout": false,
           "hashTag_JP": "コアフォルダ画像",
           "hashTag_EN": "corefolder Images"
         },
         {
           "hashTag": "designAlt_PNGPath",
           "$type": "#PNGFilePath[]",
+          "AI_Optout": null,
           "hashTag_JP": "衣装差分など",
           "hashTag_EN": "Design Variations"
         },
         {
           "hashTag": "arts_PNGPath",
           "$type": "#PNGFilePath[]",
+          "AI_Optout": false,
           "$palette": { "source": "illustration" },
           "hashTag_JP": "イラスト作品",
           "hashTag_EN": "Illustration Works"
+        },
+        {
+          "hashTag": "commissioned_PNGPath",
+          "$type": "#PNGFilePath[]",
+          "AI_Optout": true,
+          "hashTag_JP": "依頼イラスト（他作家）",
+          "hashTag_EN": "Commissioned Artwork (by other artists)"
         }
       ],
       "$display": { "section": "images", "tagSpace": "internal" },
@@ -78,8 +91,18 @@
         {
           "hashTag": "corefolder_VRMPath",
           "$type": "#VRMFilePath[]",
+          "AI_Optout": null,
           "hashTag_JP": "コアフォルダ3Dアバター",
           "hashTag_EN": "corefolder 3D Avatar"
+        },
+        {
+          "hashTag": "corefolderWip_VRMPath",
+          "$type": "#VRMFilePath[]",
+          "AI_Optout": null,
+          "isAIGeneration": true,
+          "isWIP": true,
+          "hashTag_JP": "コアフォルダ3Dアバター（制作途中）",
+          "hashTag_EN": "corefolder 3D Avatar (WIP)"
         }
       ],
       "$display": {
@@ -90,6 +113,22 @@
       "hashTag_JP": "3Dアバター",
       "hashTag_EN": "3D Avatars",
       "searchable": false
+    },
+    {
+      "hashTag": "VRMs_AIGeneration",
+      "$type": "#Object|#Null",
+      "hashTag_JP": "3Dアバター別AI生成物",
+      "hashTag_EN": "AI-generated 3D Avatars",
+      "$enrich": false,
+      "$display": { "auto": false }
+    },
+    {
+      "hashTag": "VRMs_WIP",
+      "$type": "#Object|#Null",
+      "hashTag_JP": "3Dアバター別進捗",
+      "hashTag_EN": "WIP 3D Avatars",
+      "$enrich": false,
+      "$display": { "auto": false }
     },
     {
       "hashTag": "SameModels_DBLink",
@@ -267,6 +306,27 @@
       "$alt": "RelationOriginalTo_Primary",
       "hashTag_JP": "基本個体との関係",
       "hashTag_EN": "Relation to Basic Units",
+      "isForSecondary": false,
+      "$display": { "sectionWrapper": "relationSection", "open": true }
+    },
+    {
+      "hashTag": "RelationTo_PrimaryHuman",
+      "$type": [
+        {
+          "hashTag": "Related",
+          "$type": "$Def_Relations[]",
+          "hashTag_JP": "親密な関係",
+          "hashTag_EN": "Close Related to Primary Characters (Human)"
+        },
+        {
+          "hashTag": "Commented",
+          "$type": "$Def_Relations[]",
+          "hashTag_JP": "コメント",
+          "hashTag_EN": "Commented to Primary Characters (Human)"
+        }
+      ],
+      "hashTag_JP": "基本個体(人間)との関係",
+      "hashTag_EN": "Relation to Basic Units (Human)",
       "isForSecondary": false,
       "$display": { "sectionWrapper": "relationSection", "open": true }
     },

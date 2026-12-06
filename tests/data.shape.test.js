@@ -24,27 +24,19 @@ function load(file) {
 
 describe('database shapes', () => {
   it('each DB file is an array of records', () => {
-    // テスト対象の作品リスト
-    const works = [
-      'Works_NumberTales',
-      'Works_ShauErRiders',
-      'Works_SinisterChangingGirls',
-      'Works_FLInvestigator78',
-      'Works_PastDivers',
-      'Works_UnauthedLogica',
-    ];
-    // 検証対象のデータベースファイル名
-    const dbFiles = ['db_Primary.json', 'db_Secondary.json', 'db_SemiPrimary.json', 'db_SelfSecondary.json', 'db_Mobs.json'];
-
-    for (const wk of works) {
-      for (const db of dbFiles) {
-        try {
-          const data = load(`data/${wk}/DataBases/${db}`);
-          // 各データベースファイルがレコードの配列であることを確認
-          expect(Array.isArray(data)).toBe(true);
-        } catch (_) {
-          // すべての作品/DB の組み合わせでファイルが存在するとは限らないのでスキップ
-        }
+    const works = Object.entries(load('data/db_meta.json').CreationWorks)
+      .filter(([, work]) => !work.Works_Shared);
+    expect(works.length).toBeGreaterThan(0);
+    for (const [key, work] of works) {
+      const dir = `data/${work.Works_Dir || key.slice(1)}/DataBases`;
+      const { Databases } = load(`${dir}/db_meta.json`);
+      const keys = Object.keys(Databases);
+      expect(keys.length, dir).toBeGreaterThan(0);
+      for (const db of keys) {
+        expect(db, dir).toMatch(/^#DB_\w+$/);
+        expect(Object.keys(Databases[db]).filter(key => key.startsWith('#DB_')), `${dir}/${db}`).toEqual([]);
+        const file = `${dir}/${db.replace(/^#DB_/, 'db_')}.json`;
+        expect(load(file), file).toBeInstanceOf(Array);
       }
     }
   });
@@ -108,6 +100,7 @@ describe('database shapes', () => {
       'data/Works_DestinyFoxRecords/DataBases/db_Primary.json',
       'data/Works_NumberTales/DataBases/db_SemiPrimary.json',
       'data/Works_UnauthedLogica/DataBases/db_Primary.json',
+      'data/Works_UnauthedLogica/DataBases/db_PrimaryHuman.json',
     ];
 
     for (const target of targets) {
@@ -181,15 +174,18 @@ describe('database shapes', () => {
     expect(sharedRefsType?.$IndexDef?.hashTag).toBe('Term_JP');
   });
 
-  it('$Def_DBCrossLinkPath declares the expected sentinel fields, with _DB/_IsoPath required', () => {
+  it('$Def_DBCrossLinkPath declares the expected sentinel fields and the reading rules the resolvers implement', () => {
     const dbType = load('data/db_type.json');
     const defEntries = Array.isArray(dbType?.$Def_DBCrossLinkPath?.$DefType) ? dbType.$Def_DBCrossLinkPath.$DefType : [];
     const byTag = Object.fromEntries(defEntries.map((entry) => [entry?.hashTag, entry]));
 
     expect(Object.keys(byTag)).toEqual(['_DB', '_Work', '_Field', '_IsoPath']);
-    // _DB / _IsoPath は自動解決が困難なため必須（#Null を許容しない）
-    expect(byTag._DB?.$type).toBe('#String');
-    expect(byTag._IsoPath?.$type).toBe('#PNGFilePath');
+    // _DB は省略時に _Work を「同じ作品の DB 名」として読む（lib/section-renders/dbcrosslinkpath.js /
+    // lib/data-common.js / pkg/ai-image-policy.mjs の 3 実装がこの宣言に揃っている）
+    expect(byTag._DB?.$type).toBe('#String|#Null');
+    expect(byTag._DB?.$fallbackFrom).toBe('_Work');
+    // _IsoPath は 1 件の文字列か配列（1 wrapper で同じフォルダの複数画像を指せる）
+    expect(byTag._IsoPath?.$type).toBe('#PNGFilePath|#PNGFilePath[]');
     // _Work / _Field は既定値（現在Work / wrapperが出現したフィールド名）があるため省略可
     expect(byTag._Work?.$type).toBe('#String|#Null');
     expect(byTag._Field?.$type).toBe('#String|#Null');
@@ -419,23 +415,39 @@ describe('TailsUnit schema', () => {
     }
   });
 
-  it('NT db_Primary.json VRMs.corefolder_VRMPath references existing .vrm/.png files', () => {
+  it.each([
+    { category: 'corefolder', nums: [4, 16, 20, 22, 25, 93], wip: false },
+    { category: 'corefolderWip', nums: [5, 6, 23, 49, 57, 58, 75, 85], wip: true },
+  ])('NT db_Primary.json validates $category VRMs and their thumbnails', ({ category, nums, wip }) => {
+    const fieldName = `${category}_VRMPath`;
+    const { $DefType } = load('data/Works_NumberTales/DataBases/db_type.json');
+    const vrms = $DefType.find((field) => field.hashTag === 'VRMs');
+    const field = vrms.$type.find((entry) => entry.hashTag === fieldName);
+    expect(field?.$type).toBe('#VRMFilePath[]');
+    expect(field?.isWIP ?? false).toBe(wip);
+    expect(field?.isAIGeneration ?? false).toBe(wip);
+    if (wip) expect(field?.AI_Optout).toBeNull();
+
     const records = load('data/Works_NumberTales/DataBases/db_Primary.json');
-    const expected = new Map([
-      [4, 'vrm_NTS-4-corefolder'],
-      [16, 'vrm_NTS-16-corefolder'],
-      [20, 'vrm_NTS-20-corefolder'],
-      [25, 'vrm_NTS-25-corefolder'],
-    ]);
+    const suffix = wip ? '-wip' : '';
+    for (const num of nums) {
+      const record = records.find(({ Num }) => Num === num);
+      expect(record?.VRMs?.[fieldName], `Num:${num}`).toContain(`${num}/vrm_NTS-${num}-corefolder${suffix}`);
+    }
 
-    for (const [num, fileName] of expected) {
-      const rec = records.find((r) => r.Num === num);
-      // 値は「フォルダ/拡張子なしファイル名」規約（corefolder_PNGPath と同じ）
-      expect(rec?.VRMs?.corefolder_VRMPath, `Num:${num}`).toEqual([`${num}/${fileName}`]);
-
-      const baseDir = join(repoRoot, 'data/Works_NumberTales/VRMs/DB_Primary/corefolder', String(num));
-      expect(existsSync(join(baseDir, `${fileName}.vrm`)), `${fileName}.vrm`).toBe(true);
-      expect(existsSync(join(baseDir, `${fileName}.png`)), `${fileName}.png`).toBe(true);
+    const baseDir = join(repoRoot, 'data/Works_NumberTales/VRMs/DB_Primary', category);
+    for (const { Num, VRMs } of records.filter((record) => Object.hasOwn(record.VRMs ?? {}, fieldName))) {
+      const paths = VRMs[fieldName];
+      expect(paths, `Num:${Num}`).toBeInstanceOf(Array);
+      expect(paths.length, `Num:${Num}`).toBeGreaterThan(0);
+      for (const path of paths) {
+        // 値にはフォルダと拡張子なしのファイル名を指定する。
+        expect(path).toMatch(/^[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+$/);
+        for (const ext of ['.vrm', '.png']) {
+          const assetPath = join(baseDir, `${path}${ext}`);
+          expect(existsSync(assetPath), assetPath).toBe(true);
+        }
+      }
     }
   });
 
@@ -520,6 +532,41 @@ describe('EarShapeType schema', () => {
       }
     }
     expect(earAttrCount).toBeGreaterThan(0);
+  });
+
+  it('SAR/SCG AppearanceDetail ear and tail references resolve to bilingual work-scoped enums', () => {
+    const globalVars = load('data/db_meta.json').General.$VarsDef;
+    for (const work of ['Works_ShauErRiders', 'Works_SinisterChangingGirls']) {
+      const dbDir = `data/${work}/DataBases`;
+      const meta = load(`${dbDir}/db_meta.json`);
+      const workVars = meta.General.$VarsDef;
+      const dbKeys = Object.keys(meta.Databases);
+      expect(dbKeys, work).toContain('#DB_Primary');
+      for (const key of dbKeys) {
+        const file = `${key.replace(/^#DB_/, 'db_')}.json`;
+        const records = load(`${dbDir}/${file}`);
+        expect(records, `${dbDir}/${file}`).toBeInstanceOf(Array);
+        for (const rec of records) {
+          const recordId = JSON.stringify(rec[Object.keys(rec)[0]]);
+          const entries = Array.isArray(rec.AppearanceDetail) ? rec.AppearanceDetail : [];
+          for (const [entryIndex, entry] of entries.entries()) {
+            const attrs = Array.isArray(entry?.Attrs) ? entry.Attrs : [];
+            for (const [attrIndex, attr] of attrs.entries()) {
+              for (const name of ['EarShapeType', 'TailShapeType']) {
+                const code = attr?.[`vdict_${name}`];
+                if (code === null || code === undefined) continue;
+                const enumDef = { ...globalVars[`$EnumDef_${name}`], ...workVars[`$EnumDef_${name}`] };
+                const resolved = enumDef[code] || Object.values(enumDef).find((value) => value?.[name] === code);
+                const context = `${dbDir}/${file} record ${recordId} AppearanceDetail[${entryIndex}].Attrs[${attrIndex}].vdict_${name}=${JSON.stringify(code)}`;
+                expect(resolved, context).toBeDefined();
+                expect(resolved?.[`${name}_JP`], context).toEqual(expect.stringMatching(/\S/));
+                expect(resolved?.[`${name}_EN`], context).toEqual(expect.stringMatching(/\S/));
+              }
+            }
+          }
+        }
+      }
+    }
   });
 });
 

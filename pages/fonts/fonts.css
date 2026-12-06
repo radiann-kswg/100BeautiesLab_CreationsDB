@@ -1,0 +1,120 @@
+/* 和英混在でも英字は PenchantManufacture、和文は源石ゴシックPを優先する。 */
+@font-face {
+  font-family: "PenchantManufacture";
+  src: url("./PenchantManufacture.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  size-adjust: 108%;
+}
+
+/* 常用側を後ろに宣言し、収録外の文字だけ補助ファイルにフォールバックする。 */
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-M-1.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+2000-33FF;
+}
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-M-2.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+3400-70FF;
+}
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-M-3.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+7100-9FFF;
+}
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-M-4.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+F900-FAFF, U+FE10-FE6F, U+FF00-FFEF, U+1F100-1F2FF, U+20000-323AF;
+}
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-B-1.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+2000-33FF;
+}
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-B-2.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+3400-70FF;
+}
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-B-3.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+7100-9FFF;
+}
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-B-4.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+F900-FAFF, U+FE10-FE6F, U+FF00-FFEF, U+1F100-1F2FF, U+20000-323AF;
+}
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-H-1.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+2000-33FF;
+}
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-H-2.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+3400-70FF;
+}
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-H-3.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+7100-9FFF;
+}
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-H-4.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+F900-FAFF, U+FE10-FE6F, U+FF00-FFEF, U+1F100-1F2FF, U+20000-323AF;
+}
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-M.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+20-9FFF, U+F900-FAFF, U+FE10-FE6F, U+FF00-FFEF, U+1F100-1F2FF, U+20000-323AF;
+}
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-B.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+2000-9FFF, U+F900-FAFF, U+FE10-FE6F, U+FF00-FFEF, U+1F100-1F2FF, U+20000-323AF;
+}
+@font-face {
+  font-family: "GenSeki Gothic PJP";
+  src: url("./GenSekiGothic2PJP-H.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+2000-9FFF, U+F900-FAFF, U+FE10-FE6F, U+FF00-FFEF, U+1F100-1F2FF, U+20000-323AF;
+}
+
+:root {
+  --lab-font-jp: "GenSeki Gothic PJP", "Hiragino Kaku Gothic ProN", Meiryo, system-ui, sans-serif;
+  --lab-font: "PenchantManufacture", var(--lab-font-jp);
+}

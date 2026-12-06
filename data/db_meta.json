@@ -157,6 +157,8 @@
           "BirthDay"
         ],
         "subFields": [
+          "AppearanceDetail",
+          "ColorPalette",
           "BeastspecStats",
           "ConversationPattern",
           "AnotherRegions_DBLink"
@@ -225,8 +227,10 @@
           "AnivDay"
         ],
         "subFields": [
+          "AppearanceDetail",
           "ColorPalette",
           "ConversationPattern",
+          "AnotherVersions_DBLink",
           "AnotherRegions_DBLink",
           "SameRegioministration_DBLink"
         ]
@@ -330,6 +334,35 @@
         ]
       }
     },
+    "#Works_StardustVsKaleidoscope": {
+      "Title_JP": "星屑の万華鏡",
+      "CalendarColorId": "10",
+      "Title_EN": "Stardust vs. Kaleidoscope",
+      "Works_Code": "SKS",
+      "Works_Summary_JP": "雄志結国のインフラ技術と国防を担う「スターダスト財団」および同じく謎の軍事教団「カレイドスコウプ教団」に所属する特殊技術者。\n「パストダイヴァー」の後日譚に相当し、主に黄道十二星座や惑星・チェスの駒に基づいたキャラクターが存在する。",
+      "Works_Summary_EN": "Specialized engineers affiliated with 'Stardusts Foundation,' responsible for infrastructure technology and national defense in United.Heroic.Nation, or with 'Kaleidoscope Cult,' a mysterious military cult also based there.\nAs an after-story of 'PastDivers,' the title mainly features characters based on motifs such as the twelve zodiac signs, planets, and chess pieces.",
+      "$DetailLayout": {
+        "headerPills": ["Progress"],
+        "basicFields": [
+          "FormalName",
+          "CodeName",
+          "RaceType",
+          "GenderType",
+          "Belonging",
+          "FromArea",
+          "Class",
+          "Height_cm",
+          "Weight_kg",
+          "Age",
+          "BirthDay",
+          "FirstPersonCalling",
+          "SecondPersonCalling",
+          "ThirdPersonCalling"
+        ],
+        "subFields": ["AbilityStats", "AnotherRegions_DBLink"]
+      },
+      "Works_Hidden": true
+    },
     "#Works_DestinyFoxRecords": {
       "Title_JP": "運命線狐の記録\nフィジカル9",
       "CalendarColorId": "5",
@@ -379,6 +412,12 @@
     }
   },
   "General": {
+    "StoryEraEpochs": [
+      { "EraGen": 6, "YearInEra": 1, "byRealYear": 1995 },
+      { "EraGen": 7, "YearInEra": 1, "byRealYear": 2021 },
+      { "EraGen": 8, "YearInEra": 1, "byRealYear": 2046 },
+      { "EraGen": 9, "YearInEra": 1, "byRealYear": 2050 }
+    ],
     "$VarsDef": {
       "#List_OriginLang": [
         { "OriginLang": "de", "OriginLang_JP": "ドイツ語", "OriginLang_EN": "German" },
@@ -617,6 +656,13 @@
             "hashTag_JP": "対象の値",
             "hashTag_EN": "Topic Value",
             "$display": { "role": "dialogueKeyValue" }
+          },
+          {
+            "hashTag": "TopicRank",
+            "$type": "$EnumDef_Rank,$EnumLink|#Null",
+            "hashTag_JP": "評価",
+            "hashTag_EN": "Rating",
+            "$display": { "role": "dialogueRank" }
           },
           {
             "hashTag": "value_JP",
@@ -1083,6 +1129,12 @@
             "hashTag_EN": "Costume"
           },
           {
+            "hashTag": "Detachable",
+            "$type": "#Boolean|#Null",
+            "hashTag_JP": "着脱可能",
+            "hashTag_EN": "Detachable"
+          },
+          {
             "hashTag": "BodyPart",
             "$type": "#ListIndex[]|#Null",
             "hashTag_JP": "身体部位",
@@ -1193,6 +1245,11 @@
           "ColorRole": "Sub",
           "ColorRole_JP": "補助色",
           "ColorRole_EN": "Sub"
+        },
+        "#ColorRole_CommonOverride": {
+          "ColorRole": "CommonOverride",
+          "ColorRole_JP": "共通配色の上書き",
+          "ColorRole_EN": "Common Color Override"
         }
       },
       "$EnumDef_DesignBodyPart": {

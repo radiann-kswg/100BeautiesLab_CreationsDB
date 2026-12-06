@@ -2,25 +2,38 @@
   {
     "Regioministration": "W",
     "Progress": "unprofiled",
+    "AnotherVersions_DBLink": [
+      { "_DB": "Regioministrators", "Regioministration": "X" },
+      { "_DB": "Primary", "Drc": "NE" }
+    ],
     "AnotherRegions_DBLink": [
       {
         "_Work": "UnibyteLive",
-        "_DB": "PrimaryPerformers",
+        "_DB": "PrimaryPerformer",
         "Letter": { "Alphabet": "O", "AlphaGen": 2 }
-      }
-    ],
-    "AnotherVersion_DBLink": [
-      { "_DB": "Regioministrators", "Regioministration": "X" },
-      { "_Work": "SinisterChangingGirls", "_DB": "Primary", "Drc": "NE" }
+      },
+      { "_DB": "PrimaryStabilities", "Drc": "ENE" }
     ],
     "SameRegioministration_DBLink": [
       { "_Work": "DestinyFoxRecords", "_DB": "Proxy", "Generation": 3 }
     ],
+    "Name_JP": "扇 零夏・スフィリア",
+    "Name_JPReading": "おうぎ れいか・スフィリア",
+    "Name_EN": "Arch Origth.Spheria",
+    "Images": {
+      "concept_PNGName": {
+        "_DBCrossLinkPath": {
+          "_DB": "PrimaryStabilities",
+          "_Field": "concept_PNGName",
+          "_IsoPath": "cnsp_imgSCG-ENE"
+        }
+      }
+    },
     "FormalName_JP": "扇 零夏・スフィリア",
     "FormalName_JPReading": "おうぎ れいか・スフィリア",
     "FormalName_EN": "Arch Origth.Spheria",
     "RaceType": "Warfox",
-    "GenderType": "Unknown",
+    "GenderType": "ArbitraryFemale",
     "ConceptAge": 16,
     "BirthDay": { "Day": { "Month": 6, "DayOfMonth": 10 } },
     "AppearanceDetail": null
@@ -28,16 +41,17 @@
   {
     "Regioministration": "X",
     "Progress": "unprofiled",
-    "AnotherRegions_DBLink": [
-      { "_Work": "SinisterChangingGirls", "_DB": "Primary", "Drc": "NE" }
-    ],
-    "AnotherVersion_DBLink": [
+    "AnotherVersions_DBLink": [
       {
         "_Work": "UnibyteLive",
-        "_DB": "PrimaryPerformers",
+        "_DB": "PrimaryPerformer",
         "Letter": { "Alphabet": "O", "AlphaGen": 2 }
       },
-      { "_DB": "Proxy", "Generation": 1 }
+      { "_DB": "PrimaryStabilities", "Drc": "ENE" },
+      { "_Work": "DestinyFoxRecords", "_DB": "Proxy", "Generation": 1 }
+    ],
+    "AnotherRegions_DBLink": [
+      { "_Work": "SinisterChangingGirls", "_DB": "Primary", "Drc": "NE" }
     ],
     "SameRegioministration_DBLink": [
       { "_Work": "DestinyFoxRecords", "_DB": "Proxy", "Generation": 2 }
@@ -50,7 +64,7 @@
         "_DBCrossLinkPath": {
           "_DB": "Primary",
           "_Field": "concept_PNGName",
-          "_IsoPath": "concept/cnsp_imgSCG-NE"
+          "_IsoPath": "cnsp_imgSCG-NE"
         }
       }
     },
@@ -67,11 +81,12 @@
     "Regioministration": "Y",
     "Progress": "unprofiled",
     "AssignedRegioministratorRole": { "Regioministration": "Y" },
+    "AnotherVersions_DBLink": [
+      { "_DB": "Regioministrators", "Regioministration": "Z" },
+      { "_DB": "PrimaryStabilities", "Drc": "NNW" }
+    ],
     "AnotherRegions_DBLink": [
       { "_Work": "SinisterChangingGirls", "_DB": "Primary", "Drc": "NW" }
-    ],
-    "AnotherVersion_DBLink": [
-      { "_DB": "Regioministrators", "Regioministration": "Z" }
     ],
     "Name_JP": "扇 残冬",
     "Name_JPReading": "おうぎ ざんとう",
@@ -81,7 +96,7 @@
         "_DBCrossLinkPath": {
           "_DB": "Primary",
           "_Field": "concept_PNGName",
-          "_IsoPath": "concept/cnsp_imgSCG-NW"
+          "_IsoPath": "cnsp_imgSCG-NW"
         }
       }
     },
@@ -100,11 +115,11 @@
     "Regioministration": "Z",
     "Progress": "unprofiled",
     "AssignedRegioministratorRole": { "Regioministration": "Z" },
-    "AnotherRegions_DBLink": [{ "_DB": "SemiPrimary", "Drc": "NW" }],
-    "AnotherVersion_DBLink": [
-      { "_Work": "SinisterChangingGirls", "_DB": "Primary", "Drc": "NW" },
+    "AnotherVersions_DBLink": [
+      { "_DB": "Primary", "Drc": "NW" },
       { "_DB": "Regioministrators", "Regioministration": "Y" }
     ],
+    "AnotherRegions_DBLink": [{ "_DB": "PrimaryStabilities", "Drc": "NNW" }],
     "SameRegioministration_DBLink": [
       {
         "_Work": "DestinyFoxRecords",

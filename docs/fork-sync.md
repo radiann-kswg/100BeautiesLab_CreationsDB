@@ -55,6 +55,7 @@ RadianNs_SecondaryWorksDB    (private / 二次創作 DB)
 | データ補正スクリプト | `tools/patch-*.mjs` `tools/normalize-callings.mjs` `tools/inject-conversation-patterns.mjs` |
 | 独自ドメイン | `CNAME` |
 | 用語集（創作固有語） | `docs/localization-glossary-quickref.md` |
+| ガイドラインの機械可読化（2026-11-30 追加・下流の除外リストは未反映） | `tools/build-ai-content-policy.mjs` `tests/ai-content-policy.sync.test.js` |
 
 **不変則**: 上記のツールを追加したら、そのテストも下流で除外される必要があります。
 対になっていないと下流の `npm test` が壊れます。

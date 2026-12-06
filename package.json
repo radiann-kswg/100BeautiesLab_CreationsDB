@@ -19,6 +19,8 @@
     "agents:plan": "node tools/build-agent-instructions.mjs",
     "agents:build": "node tools/build-agent-instructions.mjs --write",
     "agents:check": "node tools/build-agent-instructions.mjs --check",
+    "content-policy:plan": "node tools/build-ai-content-policy.mjs",
+    "content-policy:write": "node tools/build-ai-content-policy.mjs --write",
     "calendar:build": "node tools/build-calendar-ics.mjs",
     "deepl:build-glossary": "node tools/deepl/build-glossary-source.mjs && node tools/deepl/build-copilot-quickref.mjs",
     "deepl:build-glossary:only": "node tools/deepl/build-glossary-source.mjs",
@@ -32,10 +34,11 @@
     "cache:clean:write": "node tools/clean-cache.mjs --write"
   },
   "devDependencies": {
-    "glob": "^13.0.6",
-    "jsdom": "^30.1.1",
-    "playwright": "^1.63.0",
-    "vitest": "^5.0.3"
+    "@radiann-kswg/trit-logic": "https://codeload.github.com/radiann-kswg/trit-logic/tar.gz/bb7257e6ae1a486eb5a3b7bb8a655e036ab7d40a",
+    "glob": "^14.0.6",
+    "jsdom": "^31.0.1",
+    "playwright": "^1.65.1",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22.19.0"

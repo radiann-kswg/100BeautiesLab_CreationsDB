@@ -38,6 +38,7 @@
       "$type": [
         {
           "hashTag": "concept_PNGName",
+          "AI_Optout": false,
           "$type": "#PNGFileName",
           "hashTag_JP": "設定原画",
           "hashTag_EN": "Concept Art"

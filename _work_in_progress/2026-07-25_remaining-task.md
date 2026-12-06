@@ -19,14 +19,14 @@
 
 | 印 | 意味 |
 | --- | --- |
-| 🔴 | Claude 側ですぐ着手できる（判断待ちが無い） |
-| 🟡 | User の判断・入力を待っている（Claude 側の準備は完了） |
+| 🔴 | エージェントがすぐ着手できる（判断待ちが無い） |
+| 🟡 | User の判断・入力を待っている（準備は完了） |
 | 🔵 | 長期保留（着手判断そのものが保留、または外部要因待ち） |
 | ✅ | 完了（次の棚卸しで削除） |
 
 ---
 
-## A. 技術タスク（Claude 側で着手できる）
+## A. 技術タスク（エージェントが着手できる）
 
 ### T-01 ✅ Cloudflare Worker のデプロイ（`Works_OfficialLinks` の本番反映）— **完了**（2026-07-29 実測）
 
@@ -129,6 +129,11 @@
      `addon-ai-tag` 側では `/api/v1` → `/api/ai` の順に叩いて 404 以外を採るプレフィックス自動検出
      （`resolveApiPrefix()`）を入れて解消済み。**`develop` 側も同じ形へ揃えると分岐が消える**。
      `develop` 単独では現状のままでも緑なので急がないが、**次にこのファイルを触るときは必ず揃える**
+  9. **キャラシートで `q=57` が番号 57 以外にも過剰一致する**（2026-08-20 に目視で発見・原因未調査。
+     検索対象へ参照解決後の値が混ざっている疑い）。同時に初回読み込みでコンソールに 404 が 1 件出ていた（対象未特定）。
+     出典: `.completed/2026-08-20_progress_relations-url-locator.md`（2026-11-19 退避）
+  10. **C# クライアントの旧綴り別名解決（PR #34）はビルド未確認**（作業時のサンドボックスに dotnet が無かった）。
+      項目 4 と同根。出典: `.completed/2026-09-14_progress_shauer-alias-clients.md`（2026-11-19 退避）
 
 ### T-09 🔴 AIHints 再同期がリポジトリ全体の `npm test` に依存する
 
@@ -143,7 +148,7 @@
 
 ### T-10 🔴 `develop` → `addon-ai-tag` 一方向マージ（定常運用）
 
-- **関連ログ**: `2026-07-02_progress_addon-ai-tag-reverse-merge-incident.md`（事故記録）
+- **関連ログ**: 逆マージ事故の記録と再発防止チェックリスト。[退避前のログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/48c3556745dff297a4de2725d01226d1f2bf06c0/_work_in_progress/2026-07-02_progress_addon-ai-tag-reverse-merge-incident.md)
 - **確認コマンド**: `git rev-list --left-right --count develop...origin/addon-ai-tag`
 - **2026-07-25 実測**: **1 / 108**（未取り込みは `b737891`〈進捗ログのみ〉1 件で、コード差分は無い）
 - **2026-07-29 実測 → 同日マージ実施で解消**: 着手時 **8 / 114** → マージコミット `46a3845` で **0 / 116**。
@@ -174,7 +179,7 @@
   `pages/characters.js`（`getWorkIndexAliasDefs` 他）/ `docs/schema-meta-processing.md` /
   キー順テスト（`/#Index\b/` は `#IndexAlt` にマッチしないため判定の明示的拡張が必要）
 
-## B. User の判断・入力を待っているもの（Claude 側の準備は完了）
+## B. User の判断・入力を待っているもの
 
 「滞留」は 2026-07-25 時点で当該ログが動いていない日数。**放置しても壊れないが、長いものは
 「進めるか畳むか」の判断が要る**ものです。
@@ -199,7 +204,7 @@
 - **関連ログ**: `2026-06-28_progress_conversationpattern-handoff.md`（単一）／滞留 15 日
 - **手順（2026-07-10 に変更・こちらが正）**:
   1. **User が先に `DialogueExamples[].value_JP` / `about_JP` を入力**
-  2. その `DialogueExamples` と既存フィールドのみを根拠に、Claude が 6 項目（`TalkingTone` / `TopicPreference` /
+  2. その `DialogueExamples` と既存フィールドのみを根拠に、エージェントが 6 項目（`TalkingTone` / `TopicPreference` /
      `TalkFrequency` / `PreferredTopics` / `AvoidedTopics` / `ConversationNotes`）を**仮入力**
   3. `DialogueExamples` 自体には手を加えない
 - **対象**: Num 92/94/95/98/99/2/10
@@ -229,18 +234,25 @@
     FL78 の現象・能力 3 件）＋ 第1〜7界の個別 Summary（世界観確定後）
   - `TransPolicy` / `Category` の仮判定に対する原作者確認
   - `trans_PlaceName.json` の Scope 空 4 件（登場作品確定後）
-- **Claude 側の残タスク**: Localization 層の enum 解決（`data/Localization/db_meta.json` の `$VarsDef` を
+- **エージェント側の残タスク**: Localization 層の enum 解決（`data/Localization/db_meta.json` の `$VarsDef` を
   `metaForLookup` へ合流）は、UI で enum ラベル表示が必要になった時点で対応
 
-### T-25 🟢 Issue #13（モチーフ解説 / 接触反応フィールド）— Phase 1〜3 完了（2026-08-20）
+### T-25 🔵 Issue #13（モチーフ解説 / 接触反応フィールド）— Phase 1〜3 完了（2026-08-20）・**保留**（2026-11-19）
 
-- **関連ログ**: `2026-07-22_progress_issue13-numerology-skinship.md`（単一）／2026-07-21 起票
+- **保留の経緯**: Issue #13 は 2026-10-30 に「Misskey AI Bot をアーカイブしたので保留」としてクローズ。
+  実装済みのスキーマ・表示はそのまま残し、下記「残」の 1・2 は再開時まで凍結（2026-11-19 の棚卸しで User 判断）。
+- **関連ログ**: `.completed/2026-07-22_progress_issue13-numerology-skinship.md`（単一・2026-11-19 退避）／2026-07-21 起票
 - **完了分**: 4 つの設計判断を User 確認で確定し、スキーマ（`TouchReactions` / `MotifCommentaries` ＋ 辞書 2 本）・
   キャラシート表示（`keyedDialogueSummary`）・ロールプレイプロンプトの 3 段を実装。
   `pages/characters.js` の `DialogueExamples` フィールド名ハードコードも同時に解消（正味 −21 行）。
   `npm test` 1257 件 / `data:order:check` / `roleplay:plan` すべて通過。
 - **残**:
   1. 実データの入力（`value_JP` / `about_JP`。**User 手動**）→ 入力後にローカル実機目視
+     - 2026-12-03: `MotifCommentaries` の `Topic` / `TopicValue` を 118 件へ機械的に入れた（本文は null のまま）。
+       詳細は [2026-12-03_progress_motif-topic-autofill.md](./2026-12-03_progress_motif-topic-autofill.md)
+     - 2026-12-04 の User 依頼で Angel の解説118件を入力し、HebrewNumeral 115件の語釈を `value` に移した。[作業ログ](./2026-12-04_progress_numbertales-angel-hebrew.md)
+     - 2026-12-04: アンオースドロジカの人形兵ゼロイド 97 体に数字の吉凶（流派別＋総合 Tier、`TopicRank`）を入れた。
+       詳細は [2026-12-04_progress_ul-motif-topic.md](./2026-12-04_progress_ul-motif-topic.md)
   2. Issue #13 へ確定した命名・形式をコメントして Bot 側とフィールド名を揃える（Issue は OPEN 継続）
   3. `*specAbout` の `*specStats` 集約は **T-34** へ分離
 - **制約**: 内容文（`value_JP` / `about_JP`）と辞書語彙の拡張は User 監修・手動入力。
@@ -339,13 +351,10 @@
   Cloud Run サービスの作成 / Secret Manager への仮 API Key 登録 / Workers への `/api/v1/generate` プロキシ追加
 - **未解決**: Vertex AI の採用可否、GCE スポット VM の活用可否
 
-### T-31 🟡 `addon-ai-tag` 逆マージ事故の後日談追記（部分完了）
+### T-31 ✅ `addon-ai-tag` 逆マージ事故の後日談追記（完了）
 
-- **関連ログ**: `2026-07-02_progress_addon-ai-tag-reverse-merge-incident.md`（単一）
-- **完了（2026-08-20）**: `2026-07-02_progress_addon-ai-tag-reverse-merge-incident.md` に反省事項と
-  逆マージ防止チェックリストを追記し、棚卸しログへ反映済み。
-- **残作業**: `addon-ai-tag` 側の `2026-07-01_progress_addon-ai-tag-merge-conflict-and-log-cleanup.md` への
-  後日談追記のみ（`addon-ai-tag` チェックアウト環境が必要）
+- **完了（2026-12-05 確認）**: `addon-ai-tag` 側のログに 2026-07-02 の後日談があり、同ログは `f23d7614` で退避済み。[後日談を含む退避前のログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/7a72e88b73948004af4698896574b1b6397c486d/_work_in_progress/2026-07-01_progress_addon-ai-tag-merge-conflict-and-log-cleanup.md)
+- `develop` 側の再発防止チェックリストを記録したログは `.completed/` へ退避。一方向マージの定常運用は T-10 で追う。[棚卸し記録](./README.md#2026-12-05-棚卸しで追加退避3件)
 
 ### T-32 🔵 任意拡張
 
@@ -362,22 +371,26 @@
 | ログ | 主題 | 関連タスク | 状態 |
 | --- | --- | --- | --- |
 | [2026-07-25_remaining-task.md](./2026-07-25_remaining-task.md) | **本ファイル**（残タスクの起点） | — | 🟢 現行 |
+| [2026-12-04_progress_ul-motif-topic.md](./2026-12-04_progress_ul-motif-topic.md) | 人形兵ゼロイドの「数字についての語り」（`MotifCommentaries`）に数字の吉凶（`TopicRank`）を入れる | T-25 | 🟡 目視確認・英訳確認待ち |
+| [2026-12-03_progress_motif-topic-autofill.md](./2026-12-03_progress_motif-topic-autofill.md) | ナンバーテールズの「数秘についての語り」（`MotifCommentaries`）の `Topic` / `TopicValue` 自動投入と、本文が空の枠をロールプレイプロンプトに出さないガード（`sub3` で実施） | **T-25** | 🟡 PR #100 でレビュー中。解説本文は User 入力待ち |
+| [2026-11-30_progress_claude-codex-handoff.md](./2026-11-30_progress_claude-codex-handoff.md) | Claude の作業履歴と Codex への引き継ぎ | — | 正典・入口を更新。11/30 時点の関連する残件を記録 |
+| [2026-11-30_progress_ai-content-policy.md](./2026-11-30_progress_ai-content-policy.md) | ガイドラインの違反行為・OK/NG リストを AI 向けに機械可読化（`data/ai_content_policy.json`） | — | 🟡 両ブランチへ push・CreationsAI PR #8 取り込み・データセット生成まで確認。フォークの除外リスト判断は残り |
+| [2026-11-28_progress_numbertales-human-db-split.md](./2026-11-28_progress_numbertales-human-db-split.md) | NumberTales の人間キャラクター 4 人を `PrimaryHuman` / `SemiPrimaryHuman` へ分離 | — | 🟡 実装・テスト完了。仮置きラベルの確定・実機目視・`addon-ai-tag` と R2 / D1 の追従が残り |
+| [2026-11-19_progress_aihints-develop-db-prep.md](./2026-11-19_progress_aihints-develop-db-prep.md) | AIHints 拡張に合わせた `develop` 側の DB 整備（獣爾騎兵の形態辞書・ナンバーテールズ `0` の外見英訳修正・5 DB の整形。`main` で実施） | — | 🟡 `addon-ai-tag` 側で豹変系女子 `N` の AIHints 作り直し待ち・カミツの `beasted` 外見は User 入力待ち |
+| [2026-11-19_progress_appearance-image-audit.md](./2026-11-19_progress_appearance-image-audit.md) | 画像と外見・配色データの検査（`ColorPalette` / `AppearanceDetail` / `Laterality` の原画照合と修正。`sub3` で実施） | **T-20 / T-23** | ⚠️ 修正は反映済み・「要確認の候補」が残 |
+| [2026-11-09_pages-perf.md](./2026-11-09_pages-perf.md) | GitHub Pages 軽量化・高速化の定期点検 | — | 🟡 案 1（VRM 添付 PNG の軽量化）が User 判断待ち |
+| [2026-11-08_progress_sf-ui-redesign.md](./2026-11-08_progress_sf-ui-redesign.md) | キャラシート UI の SF 風リデザイン（視線誘導・motion 統一） | — | 🟡 User の実機目視・紹介文（`#page-lead`）記入待ち（下流への取り込みは完了） |
+| [2026-11-02_progress_pages-load-time.md](./2026-11-02_progress_pages-load-time.md) | GitHub Pages のページロード時間短縮（SW の `no-store` 撤廃・進行中フェッチの束ね・`reg.update()` 非同期化） | — | ✅ 実装・本番実測完了（残は Cloudflare TTL / 連続スラッシュ URL の User 判断と、任意の約 −35 行削減） |
+| [2026-09-24_progress_crosswork-dblink-meta-guard.md](./2026-09-24_progress_crosswork-dblink-meta-guard.md) | cross-work `$Def_DBLinkRef` enrich の `$DetailLayout` ガード | — | 🟡 `tools/build-roleplay-prompts.mjs` 側も揃えるかが User 判断待ち（揃えると生成物に差分） |
 | [2026-09-11_progress_guideline-new-titles.md](./2026-09-11_progress_guideline-new-titles.md) | 創作ガイドラインの新規 4 タイトル補填（`/grilling` で合意）＋ `grilling` / `grill-me` スキル取り込み | — | ✅ 反映完了（英語版の獣爾騎兵表記統一・既存差異の要否確認は申し送り） |
 | [2026-09-06_progress_corefolder-image-resolution.md](./2026-09-06_progress_corefolder-image-resolution.md) | corefolder 画像の原寸差し替え（下流 CreationsAI Issue #1 依頼2）と、その後始末 | **T-36 / T-37** | ✅ 差し替え完了（被覆率の主色判定のみ T-37 で継続） |
-| [2026-09-03_progress_short-link.md](./2026-09-03_progress_short-link.md) | キャラシートの短縮リンク（`?b=`）と相関図の圧縮ロケータ（`?r=`）の新設 | — | ✅ 実装完了（実機目視は未実施） |
-| [2026-08-04_progress_unibytelive-streaming-bilingual.md](./2026-08-04_progress_unibytelive-streaming-bilingual.md) | ハンカクライブ `StreamingActivity` の配列系を和英共有フィールドへ統一 | — | ✅ 完了（残は `SUMMARY_KEYS` の schema 駆動化と既存の赤 3 件） |
-| [.completed/2026-08-02_progress_relations-graph.md](./.completed/2026-08-02_progress_relations-graph.md) | キャラクター相関図ページ（`pages/relations.html`）の新設（初期計画） | **T-13** | ✅ 完了・退避済み |
-| [.completed/2026-08-04_progress_relations-tri-grid.md](./.completed/2026-08-04_progress_relations-tri-grid.md) | 相関図の実装完走ログ（tri-grid/route/UX/遷移/導線） | **T-13** | ✅ 完了・退避済み |
-| [2026-08-02_progress_image-rename-index-badge.md](./2026-08-02_progress_image-rename-index-badge.md) | 画像ファイル名をインデックスバッジ（作品コード付き）へ一括改名（640 ファイル） | — | ✅ 完了（独立監査で受入可。指摘 8 件は相関図側の「前段」で解消済み） |
-| [2026-08-08_github-triage.md](./2026-08-08_github-triage.md) | GitHub 未解決問題の日次トリアージ | **T-25** | 🟢 現行（未解決は Issue #13 のみ） |
+| [2026-08-11_progress_colorpalette-slots.md](./2026-08-11_progress_colorpalette-slots.md) | `ColorPalette` の配色スロット確定（7 枠・`Role`・`AppliesTo`）と全作品展開 | **T-20** | ✅ 全作品展開完了（`addon-ai-tag` での `--force-palette` 再実行の要否と、`BodyPart` 自動検出の未達が残） |
 | [2026-07-29_progress_belonging-faction-typedef.md](./2026-07-29_progress_belonging-faction-typedef.md) | `Belonging` の `$Def_Faction[]` 化・`$dictRef` 参照解決 | **T-33** | ⚠️ 実装完了・実機目視と Workers 側判断が残 |
-| [2026-07-22_progress_issue13-numerology-skinship.md](./2026-07-22_progress_issue13-numerology-skinship.md) | Issue #13 の実装（モチーフ解説 / 接触反応 / `*specStats` 集約） | **T-25 / T-34 / T-35** | 🟢 Phase 1〜4 完了・実データ入力と綴り判断待ち |
 | [2026-07-18_progress_roleplay-prompt-en-phase4.md](./2026-07-18_progress_roleplay-prompt-en-phase4.md) | ロールプレイプロンプト EN 版の着手前調査 | **T-06** | 📝 着手条件は User 確認 2 件 |
 | [2026-07-17_progress_field-order-typedef.md](./2026-07-17_progress_field-order-typedef.md) | フィールドキー順の typedef 整列 | **T-04 / T-05 / T-28** | 🟢 Phase 4 以外は完了 |
 | [2026-07-13_progress_colorpalette-schema.md](./2026-07-13_progress_colorpalette-schema.md) | `ColorPalette` スキーマ・配色抽出 | **T-20** | ⚠️ 実装済み・User レビュー待ち（AIHints への導出は完了） |
 | [2026-07-11_progress_appearancedetail-images.md](./2026-07-11_progress_appearancedetail-images.md) | AppearanceDetail 参考画像の一括登録 | **T-23** | ⚠️ 割当確認待ち |
 | [2026-07-06_progress_unibytelive-formalname-draft.md](./2026-07-06_progress_unibytelive-formalname-draft.md) | アルベッツの苗字・コードネーム下書き | **T-22** | ⚠️ User レビュー中 |
-| [2026-07-02_progress_addon-ai-tag-reverse-merge-incident.md](./2026-07-02_progress_addon-ai-tag-reverse-merge-incident.md) | 逆マージ事故の記録と是正 | **T-10 / T-31** | 🟡 反省事項の文書化は完了・`addon-ai-tag` 側後日談のみ保留 |
 | [2026-06-28_progress_conversationpattern-handoff.md](./2026-06-28_progress_conversationpattern-handoff.md) | ConversationPattern 補完の引き継ぎ | **T-21** | ⚠️ User 入力待ち |
 | [2026-06-25_progress_localization-summary-inputs.md](./2026-06-25_progress_localization-summary-inputs.md) | Localization Summary の入力チェックリスト | **T-24** | ⚠️ 残 7 件 |
 | [2026-06-24_progress_localization-db.md](./2026-06-24_progress_localization-db.md) | Localization レイヤーの実装 | **T-24** | ⚠️ 原作者確認・項目追加が継続 |

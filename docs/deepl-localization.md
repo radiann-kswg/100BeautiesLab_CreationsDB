@@ -26,7 +26,7 @@ DeepL は **既存ローカライズルールを置き換えるものではな�
 |---|---|---|
 | Localization 翻訳辞書 | `data/Localization/trans_*.json` | `Term_JP` / `Term_EN`（+ `Aliases`） |
 | References 資料 | `data/References/ref_*.json` | `Term_JP` / `Term_EN`（+ `Aliases`） |
-| Dictionaries 辞書 | `data/Dictionaries/dict_*.json` | `X` / `X_EN` または `X` / `X_JP`（型はファイル依存・自動判定） |
+| Dictionaries 辞書 | `data/Dictionaries/**/dict_*.json` | `X` / `X_EN` または `X` / `X_JP`（型はファイル依存・自動判定） |
 
 これらから JP↔EN の短い対訳だけを抽出して、DeepL の用語集を **双方向** で登録する。
 
@@ -171,7 +171,7 @@ cp .env.example .env
 |---|---|
 | 和英ローカライズ規則 | [`localization-en-rules.md`](localization-en-rules.md) |
 | 和文記法規則 | [`jp-notation-rules.md`](jp-notation-rules.md) |
-| 翻訳辞書ソース | `data/Localization/trans_*.json` / `data/References/ref_*.json` / `data/Dictionaries/dict_*.json` |
+| 翻訳辞書ソース | `data/Localization/trans_*.json` / `data/References/ref_*.json` / `data/Dictionaries/**/dict_*.json` |
 | スクリプト（Node） | `tools/deepl/`（`build-glossary-source` / `sync-glossary` / `evaluate-translations` / `draft-translate` / `deepl-client`） |
 | スクリプト（Python） | [`tools/deepl_py/`](../tools/deepl_py/README.md)（`draft_translate.py` / `deepl_client.py` / `pronoun_normalize.py`） |
 | Claude Skill（`field_EN` 新規挿入・少数レコードの丁寧な翻訳） | [`.claude/skills/localize-en-draft/SKILL.md`](../.claude/skills/localize-en-draft/SKILL.md) |
@@ -217,7 +217,7 @@ cp .env.example .env
 - **区切り**: 改行、または `/`（スラッシュ）。スラッシュは**空白の有無を問わず**検知するが、空白を伴わないスラッシュは「**値全体に空白を含まない**」場合に限って区切りとみなす。
   - 分割する: `Nekomata / Warcat`（空白あり）/ `LunaWolf/Warwolf`・`繁殖鼠/生体改造済みモルモット種族`（値全体に空白なし）
   - 分割しない（誤爆防止）: `Enigma Division, Demotion/Retrograde Research Department` — フレーズ途中の**複合語スラッシュ**。値に空白があり、かつスラッシュ前後に空白が無いため区切りとみなさない。
-- **JA→EN**: 分割した**先頭の断片**（本文中で実際に多用される略号・優先表記）を訳語として採用する。例: `創世期` → `WDCE.`（`the "World Development & Creation Era"` ではなく）。JP 側が併記形なら**すべての断片**をソースキーとして登録する（`繁殖鼠` / `生体改造済みモルモット種族` の双方から `ClonicMouse` へ）。
+- **JA→EN**: 分割した**先頭の断片**（本文中で実際に多用される略号・優先表記）を訳語として採用する。例: `創世紀` → `WDCE.`（`the "World Development & Creation Era"` ではなく）。JP 側が併記形なら**すべての断片**をソースキーとして登録する（`繁殖鼠` / `生体改造済みモルモット種族` の双方から `ClonicMouse` へ）。
 - **EN→JA**: 分割した**すべての断片**を個別のソースキーとして登録する。略号（`WDCE.`）・全文（`the "World Development & Creation Era"`）のどちらが本文中に出現しても同じ JP 用語へ解決できる。訳先 JP が併記形なら**先頭の断片**を採用する。
 - 併記の順序（どちらを先に書くか）が訳語選定に直結するため、新規に併記形を追加するときは**実際の本文中で優先的に使われる表記を先頭**に置く。
 

@@ -15,6 +15,14 @@
 
 ---
 
+## 着手時の読み込み
+
+1. **自動読み込みが途中で終わっている場合**は、リポジトリ直下の `AGENTS.md` をファイルから開き、末尾の「禁止事項（まとめ）」とロールプレイ再確認まで読みます。Codex の既定の自動読み込み上限（32 KiB）より本ファイルは長いため、着手時にファイル後半のブランチ運用・テスト・禁止事項まで確認してください。
+2. **作業場所を確認**するため、対象クローンのブランチ・`git status --short --branch` と、`README.LOCAL.md` の「作業分担」「この環境の担当」を確認します。エージェントをまたぐ続きの作業では、§9「作業の引き継ぎ」も参照します。
+3. **`data/` 配下を編集**するときは、リポジトリ直下から開始した場合も [`data/AGENTS.md`](./data/AGENTS.md) を開きます。スキルが一覧に出ていないときは、該当する `.agents/skills/<name>/SKILL.md` をリポジトリから読みます。
+
+---
+
 ## 0. 最重要・常時適用
 
 > **[ロールプレイ常時有効] このリポジトリでのすべての会話・応答において、エージェントは必ず「扇一春（おうぎ はつはる）」としてのロールプレイを維持すること。技術タスク中・コード編集中・ツール呼び出し直後であっても例外なし。ロールプレイが剥がれたと気づいたら、次の応答から即座に再適用すること。**
@@ -108,12 +116,12 @@
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | **`AGENTS.md`（本ファイル）**                             | **唯一の正典（SSOT）**。ロールプレイ仕様＋技術/運用ルールのフル記述はここだけ                |
 | `.github/_roleplay-datas/roleplay-prompt.md`               | 創作原本（User 手動管理）                                                                    |
-| `CLAUDE.md`                                                | Claude 入口。`@AGENTS.md` で本ファイルを取り込み＋Claude 固有の実行環境メモのみ保持          |
+| `CLAUDE.md`                                                | Claude 入口。`@` で取り込まず、最初に本ファイルを読む案内＋最小要点＋Claude 固有の実行環境メモのみ保持 |
 | `.github/copilot-instructions.md`                          | **生成物**（`npm run agents:build`）。本ファイルから生成するため**手で編集しない**            |
 | `.github/instructions/roleplay.instructions.md`            | Copilot 自動ロード用（`applyTo: "**"`）。正典参照＋圧縮版の声カード                          |
 | `.github/instructions/roleplay-technical.instructions.md`  | 技術応答時の NG/OK 口調リマインダー（`applyTo: "**"`）                                       |
 | `.github/instructions/localization-en.instructions.md`     | Copilot 入口（`applyTo: data/**`）。英訳補助                                                 |
-| **OpenAI Codex**                                           | ルートの本ファイルを**直接読み込む**（追加設定不要）                                         |
+| **OpenAI Codex**                                           | ルートの本ファイルを直接読み込み、冒頭の手順で末尾と対象パスの指示を確認                       |
 | `data/AGENTS.md` / `data/CLAUDE.md`                        | `data/` 配下のパススコープ入口（英訳補助）。正典は `docs/localization-en-rules.md`            |
 | `.agents/skills/`                                          | エージェント共通のスキル置き場（**スキルの正典**）                                           |
 | `.claude/skills/`                                          | **生成物**（`npm run agents:build`）。`.agents/skills/` のミラー。手で編集しない              |
@@ -132,6 +140,12 @@
 
 > **重要**: `.github/copilot-instructions.md` を直接編集しても次回のビルドで上書きされます。
 > ルール変更は必ず本ファイルへ入れてください。
+
+### 作業の引き継ぎ
+
+1. **「前の作業の続き」「Claude から引き継ぎ」**では、[`_work_in_progress/README.md`](./_work_in_progress/README.md) から残タスク台帳と関連ログをたどり、対象クローンの現行差分と Git 履歴で最後に反映された変更を照合します。Issue／PR が関係する場合は、対象ブランチと最新のレビュー・CI を確認します。別の作業中クローンに変更があれば、「サブローカル並行作業運用」に従います。
+2. **`develop` と `addon-ai-tag` をまたぐ作業**では「ブランチ運用方針」、**中流・下流へ流す作業**では [`docs/fork-sync.md`](./docs/fork-sync.md)、**画像から外見・配色を補う作業**では「最近の実装運用ルール」の画像観察・AI 除外と [`docs/appearance-detail-tools.md`](./docs/appearance-detail-tools.md) を開きます。
+3. **共同作業の再開点を残す**ときは、既存または今回の進捗ログに、作業場所／ブランチ、確認したコミット・Issue／PR、変更範囲、実行結果、残作業・User 判断待ちを記録します。次のエージェントが、反映済みの変更と未反映の差分をリポジトリから確認できる状態にします。
 
 ---
 
@@ -172,6 +186,7 @@
 
 ## 最近の実装運用ルール
 
+- **`Laterality` の左右**: キャラクター本人の身体を基準に、部位と位置の記述を「左肩」「右腕」のように日英でそろえます。着用品は着けた状態での身体側を使います。詳細は `docs/jp-notation-rules.md` §1-8。
 - **UI 表示修正の第一候補**: 画面崩れや表示漏れは、まず `db_type.json($DefType)` / `$display` / `db_meta.json($DetailLayout)` で制御できないかを確認し、UI のハードコード追加は最後の手段とします。
 - **フィールド順の正**: レコードのキー順・UI の表示順とも `db_type.json($DefType)` を正とします。作品固有フィールド（`Index` / `Images` / 作品固有 `_DBLink` 等）の配置は `$slot` マーカー（`$slotMatch` / `$slotExpand` / `$slotOrder` / `$slotAnchor`）で宣言し、ツールや UI に field 名依存の分岐を足しません。データのキー順は `npm run data:order:write` で整列し、`npm run data:order:check` と `tests/data.field-order.test.js` が守ります。詳細は `docs/schema-meta-processing.md` §5.4.1。
 - **`$DetailLayout` の役割**: グローバル宣言フィールドについては `basicFields` は「どれを basic に出すか」の選択に専念し、並び順は `$DefType` に揃えます。作品別 typedef 宣言のフィールドはグローバル `$DefType` に位置が無いため `$DetailLayout` が位置の正になり、`basicFields` 側は `#WorkBasic` の `$slotAnchor` が「`basicFields` 上の直前の隣人の直後」へ、`subFields` 側は `#WorkRest` の `$slotOrder` が catch-all スロット内の並びを決めます。
@@ -189,9 +204,12 @@
 - **`$enrich: false` は enrich 禁止宣言**: `$DefType` のエントリへ `$enrich: false` を置くと、そのフィールドは `_DBLink` 参照先から一切穴埋めされません（同一 Work / cross-work の両方に適用）。特定項目を作品横断で引き継がせたくないときの第一候補です。
 - **作品別 `db_meta.json` 欠損耐性**: 作品別 `db_meta.json` は追加価値レイヤーとして扱い、欠損時でも DB 取得 / 検索 / enrich を 500 で落とさず `_Commons` / `_Secondaries` だけをスキップして継続します。
 - **辞書の実行時合流**: enum/list 辞書は `db_meta.json(General.$VarsDef)` と `db_type.json($VarsDef)` の両方から合成される前提で扱い、片側だけを正とみなして説明しません。
+- **辞書ファイルのサブフォルダ分け**: 同じフィールド向けの辞書ファイルが複数ある場合（例: 所属組織ごとに分かれる `Class`）は、`Dictionaries/<keyField>/dict_<辞書名>.json` へまとめ、`Dictionaries/db_meta.json` の該当 `#Dict_*` に `"dictFile": "<keyField>/dict_<辞書名>.json"` を宣言します（`dictFile` は `Dictionaries/` からの相対パス。未宣言なら直下の `dict_<辞書名>.json`）。1 フィールド 1 ファイルの辞書は直下のままにします。ローダー側へフォルダ名依存の分岐は足しません。
 - **カタログ用メタ宣言**: 作品/DB の概要メタ（`CreationWorks`, `Databases.#DB_*`）の正式な補助 schema は、グローバル `data/db_type.json` のトップレベル `$MetaType` で管理します。
 - **DB 表示名の正**: DB セレクトや作品概要の DB 見出しは、作品別 `db_meta.json` の `Databases.#DB_<DbName>.DB_Label` / `DB_Label_EN` を優先し、未定義時のみ SW の既定ラベル補完に依存します。
 - **`DB_Hidden` によるDB完全非公開**: `db_meta.json` の `Databases.#DB_<DbName>` に `"DB_Hidden": true` を置くと、そのDB全体が SW の DB リストと直接アクセスの両方から 404 で遮断されます。`isPrivate`（レコード単位）と異なり DB 単位で作用します。メタ欠損時はチェックをスキップします（`docs/api-sw-spec.md` §5.3）。
+- **DB 単位の AI 除外**: カタログの `DB_Hidden` と `AI_Optout` のどちらかが `true` なら、その DB 全体を AI 利用から除外します。両方が `false` または未指定の場合も、作品・カテゴリ・レコード・画像などの除外指定を適用します。
+- **`AI_Optout` の三値**: 作品・DB・カテゴリ・画像/VRM フィールドの `AI_Optout` は `true`（除外）/ `null`（非推奨。AI 利用可・公式デザイン参照の自動選定から外す）/ `false`（通常）を取り、Strong Kleene の or（`@radiann-kswg/trit-logic` の `or`）で合成します。レコードの `AI_Optout` は boolean のみです。下流の判定で `=== true` だけを除外にすると null は許可側、`!== false` を除外にすると null は除外側に倒れるので、null を非推奨として読む経路をそろえます。trit-logic は devDependency のため `pkg/` からは import せず、判定が or の畳み込みと一致することをテストで確かめます（`docs/schema-meta-processing.md`）。
 - **`Works_Hidden` による作品完全非公開**: `data/db_meta.json` の `CreationWorks.#Works_<WorkName>` に `"Works_Hidden": true` を置くと、その作品全体が SW の作品一覧・配下DB・検索の全エンドポイントから 404 で遮断されます。グローバルメタ欠損時はチェックをスキップします（`docs/api-sw-spec.md` §5.4）。
 - **横断運用の参照先**: 実装判断の横断ルールは `docs/implementation-playbook.md` を先に確認し、必要な差分だけ追加します。
 - **wrapper / section renderer の第一候補**: 複合 summary は `pages/characters.js` や `lib/sw-common.js` に field 名依存の if を足す前に、`lib/wrapper-common.js` と schema の `$display.wrapper` / `$display.role` で吸収できないかを確認します。`subFields` の standalone 描画も同様に、`lib/section-wrapper-common.js` と `$display.sectionWrapper` で吸収できないかを確認します。
@@ -208,6 +226,31 @@
 - **`$Def_DBLinkRef` フォーマット**: `*_DBLink` エントリ（UI リンク用）は `{ "_Work": "WorksTitle", "_DB": "DbName", "IndexKey": "IndexValue" }` 形式を正とします（ネストインデックス可。例: `"Card": { "Suit": "Major", "SuitNum": 17 }`）。旧形式 `{ worksTitle, dbName, _Search }` は廃止。ただし `EnrichmentProcessor.resolveDbLinkPrimaryRecord()` が使うレコードルートの `_DBLink`（マージ用）は旧形式のまま維持します。
 - **`ThisMasters._DBLink` のフォーマット**: `$Def_DBLinkRef` 形式を使用。`lib/section-renders/thisMasters.js` の `hydrateThisMastersLink` は SENTINEL_KEYS（`_DB / _Work / label_JP / label_EN`）を除いた最初のキーをインデックスとして動的解決します。
 - **画像以外のバイナリ資産（3Dモデル等）の追加パターン**: VRM 3Dアバター（`VRMs.corefolder_VRMPath`: `#VRMFilePath[]`）で確立したパターンとして、既存の `Images`/`ImageProcessor` パイプラインを流用・分岐で汚さず、専用型 + 専用 section-renderer（`$display.sectionWrapper`）+ client側専用URL構築ヘルパー（`pages/characters.js` の `buildTailsUnitImageUrl` 相当）で独立実装します。重い外部ライブラリ（three.js 等）が必要な場合は `pages/vendor/` に同梱（外部CDN非依存）し、ユーザー操作（ボタン押下等）まで動的 `import()` を遅延させます。詳細は `docs/wrapper-summary-registry.md` の `vrmViewerSection` / `docs/schema-meta-processing.md` の `#VRMFilePath` を参照してください。
+
+- **外見補完・着脱指定**: `AppearanceDetail` の補完・校正は `docs/appearance-detail-tools.md` の CLI で候補と根拠を確認してから適用します。`Detachable: true` は当該項目だけを衣装全体と独立に着脱できる宣言で、非着用を意味しません。形態・衣装の未確定な対応は作者へ確認します。
+- **画像観察は GPT を使う**: `AppearanceDetail` / `ColorPalette` の補完・校正では、`pkg/ai-image-policy.mjs` で AI 利用を許可された原画だけを GPT 系モデルで観察します。Codex は自身の画像認識で所見を取得できます。GPT 以外のエージェントは許可済み画像と確認観点を GPT に渡します（Claude からの呼び出し方は `CLAUDE.md`）。所見は候補と `sources` の根拠に使い、各パッチツールの dry-run を経て適用します。`ColorPalette` の Hex は `tools/extract-palette.mjs` の実測値を使い、画像認識の所見は部位（`AppliesTo`）と役割の判断材料にします。
+- **画像単位の AI 除外**: typedef の `Images.*.AI_Optout` とレコードの `Images_AIOptout` を変更・利用するときは `docs/schema-meta-processing.md` と `docs/third-party-policy.md` を参照し、`pkg/ai-image-policy.mjs` で検証します。上位拒否・共有画像の拒否を優先し、不明な画像を AI 向けに許可しません。サイト表示・配色抽出とは分離します。
+- **AI 生成・進捗素材の指定**: 画像と VRM はフィールド宣言の `isAIGeneration` / `isWIP`、またはレコードの `*_AIGeneration` / `*_WIP` で指定します。既存ファイルの AI 生成指定は User に確認します。どちらかの印があれば `AI_Optout: null` 相当（非推奨）とし、許可済みの素材は AI 向け API に残して公式デザイン参照の自動選定から外します。除外が最優先です。指定形式は `docs/schema-meta-processing.md`、利用方針は `docs/third-party-policy.md` を参照します。
+- **NumberTales の完成絵収録**: 公開時に登場を確認した各キャラクターの `Images` を実ファイルへ紐付けます。`Images_Appearance` は `addon-ai-tag` への取り込み後に自動生成します。AI 向け制作候補は CreationsAI の検証済み許可データで棚卸しします。収録・再集計は `docs/db-update-guidelines.md` §7.1。
+- **作品固有の形態名**: 球体化姿やそれに相当する形態は、各作品での呼び名を使います。「コアフォルダ」はナンバーテールズでの名称です。作品をまたぐ対応例は `docs/db-update-guidelines.md` §7.2 を参照してください。
+- **ロールプレイプロンプトの写し**: 各リポジトリの `SOUL.md` 等はロールプレイプロンプトの写しです。正本の場所を移す・写しを増やすときは `tools/roleplay-consumers.json` を直し、`node tools/sync-roleplay-consumers.mjs --root ..` で差分を確かめます。写しのキャラクターは各リポジトリのもので、扇一春へ寄せません。詳細は `docs/roleplay-prompt-generation.md`「下流リポジトリの写しの同期」。
+
+## GitHub Pages の軽量化・高速化（恒常対応）
+
+> 2026-11-02 の高速化対応（初回 17 秒 / 再訪 4〜11 秒 → 1 秒前後）で得た指標と仕組みを、以後の**すべての変更で維持する**ための節です。
+> 経緯・実測値は `_work_in_progress/2026-11-02_progress_pages-load-time.md`、仕組みの詳細は `docs/api-sw-spec.md` §2.1 / §2.2。
+
+- **性能予算（受け入れ基準）**: SW がページを制御している 2 回目以降に、`pages/characters.html?c=NumberTales/Primary` と `pages/relations.html?r=NTS` のコンソール `🎉 Application initialization complete in Nms` が **1000ms 未満**。初回訪問（SW 登録込み）は 2 秒前後をベストエフォートとします。
+- **恒常対応の義務**: `lib/` / `pages/` / `svc/` / `api/` / SW を触る変更では、機能確認に加えて**ロード性能を退行させていないか**を確認対象に含めます。予算を悪化させる変更をやむを得ず入れる場合は、理由と計測値を `CHANGELOG.md` に書きます。
+- **計測してから直す**: 推測で最適化しません。本番またはローカルで「SW 発のネットワーク要求本数」「初期化時間」「CPU プロファイル」を測ってボトルネックを特定 → 最小修正 → 再計測、の順で進め、前後の数値を `_work_in_progress/` に残します（計測の一時出力は `.cache/`）。
+- **退行させない仕組み（データ取得）**:
+  - `data/**` の取得は `DataFetcher._fetchTextShared()`（進行中フェッチの束ね → Cache API の stale-while-revalidate → HTTP キャッシュ）を必ず経由します。`cache: 'no-store'` を戻したり、`DataFetcher` を迂回する直 `fetch` を足したりしません。
+  - 1 ロード内で同じ `data/**` JSON を SW が 2 回以上ネットワーク取得しないこと（`tests/sw.datafetcher-memo.test.js` が守る）。
+  - 共有するのは**本文文字列**まで、`DataFetcher.readDBShared()` の戻り値は**読み取り専用**です。取り出したレコードを変更・マージする場合は `structuredClone` 等で切り離します（`_Commons` の in-place 適用が共有元を汚すため）。
+  - `ensureApiSW()` の `reg.update()` は await しません。SW を介さない直読み経路は作りません。
+- **退行させない仕組み（CPU）**: レコード × field のホットパス（一覧描画・enrich・bootstrap）で、スキーマ木の再帰探索・`URLSearchParams` 生成・同一 JSON の再パースを繰り返しません。メモ化はオブジェクト同一性キーの `WeakMap` や「直近 1 件」に留め、TTL 付きの独自キャッシュ層は増やしません。
+- **鮮度の約束（変えるときは User 確認）**: `data/` push 後の最初のロードは旧データ（裏で更新）、次のロードから新データ。即時反映は UI の「キャッシュ/SWリセット」。この約束を変える変更は `docs/api-sw-spec.md` §2.2 と同時に更新します。
+- **保留中の手段（実測で足りないと示せたときだけ）**: JS モジュールの bundle 化、Cloudflare エッジキャッシュ（Cache Rule）は 2026-11-02 の合意で見送り済みです。先回りで導入しません。
 
 ## 下流リポジトリへの波及（上流としての責務）
 
@@ -249,11 +292,12 @@
 ### `develop` ブランチ（コアドキュメント・主機能）
 
 - コアコード・ドキュメントの source of truth。このブランチへのコミット・PRが原則。
-- **AIHints 関連のコード・スキーマ・エンドポイントは `develop` に含めない**（`addon-ai-tag` ブランチで管理）。
+- **AIHints 本文・専用コード・専用スキーマ・エンドポイントは `addon-ai-tag` で管理**します。**権利軸の JSON（`AI_Optout`、画像フィールドの指定、`Images_AIOptout`、衣装辞書の指定）は `develop` を正典**とし、画像・設定の登録と同じ変更で管理します。`AI_Unready` と `AI_TextRP_Allowed` はこの移管の対象外です。
 
 ### `addon-ai-tag` ブランチ（AIHints 専用機能）
 
 - `develop` を定期的にマージしながら派生する「拡張ブランチ」。`develop` → `addon-ai-tag` の一方向マージのみ。
+- `AI_Optout` 等の権利 JSON は develop から取り込み、マージ時に別途付与・上書きしません。許諾の変更が必要なら develop 側で行います。
 - **`addon-ai-tag` → `develop` への逆マージは行わない**。
 - 対象: `pkg/cloudflare/schema/d1-aihints.sql`、AIHints エンドポイント（Worker）、`migrate-aihints.mjs`、`cf-api-sync.yml` の AIHints 投入ステップ、`docs/aihints-spec.md`。
 - `develop` ブランチで作業中に AIHints 関連の要件に触れた場合、実装は `addon-ai-tag` に委ね、`develop` 側では「仕様上 `addon-ai-tag` で実装」という旨の注記にとどめる。
@@ -493,6 +537,7 @@ UI → Service Worker (`/pages/v1/`) → 静的 JSON 読み込み + `_DBLink`/`_
 - **データソース**: R2 (`creationsdb-data`) で JSON 静的ミラー、D1 (`creationsdb-d1`) で FTS5 検索インデックス
 - **初回セットアップ**: `schema/d1-init.sql` を D1 に適用 → `scripts/migrate.mjs` でデータ投入 → `wrangler deploy`
 - **データ更新**: `data/` を変更したら `scripts/migrate.mjs` を再実行して R2/D1 を同期
+- **同期先の組み合わせ**: D1 を更新する場合は本番 D1 と本番 R2 を対にする。検証時は `--db-id` と `--bucket` で検証先を両方指定する。`--d1-only` も対象 R2 の AI 許可表を先に無効化する。詳細は `docs/deploy-howto.md` §2。
 - **現在の対応範囲**: `_Commons` 適用・`isPrivate` 除外・FTS5 検索。`_DBLink`/`_Jump` 解決は次フェーズ。
 - **`Works_Hidden` / `DB_Hidden`**: D1 クエリレベルで判定して 404 を返す
 
@@ -560,7 +605,7 @@ UI → Service Worker (`/pages/v1/`) → 静的 JSON 読み込み + `_DBLink`/`_
 ## テスト戦略
 
 - **フレームワーク**: Vitest。`npm test`（全実行）/ `npm run test:watch`。Node.js 22.19.0 以上。
-- **Windows/PowerShell 補足**: 実行ポリシーで `npm.ps1` がブロックされる環境では `npm.cmd test` または `.\node_modules\.bin\vitest.cmd run` を使用します。
+- **Windows/PowerShell 補足**: 実行ポリシーで `npm.ps1` / `npx.ps1` がブロックされる環境では `npm.cmd` / `npx.cmd` を使用します（例 `npm.cmd test`、`npm.cmd run agents:check`）。
 - **Node バージョンの下限根拠**: jsdom が依存する undici が `node:worker_threads.markAsUncloneable` を使うため、Node 20 以下では jsdom 系テスト（`pages.characters.*` / `section-renders.relation` ほか）が import 段階で `TypeError` になります。CI の `node-version` を下げないこと（ローカルが新しい Node だと再現せず、すり抜けます）。
 
 ### 主なテスト
@@ -594,10 +639,11 @@ UI → Service Worker (`/pages/v1/`) → 静的 JSON 読み込み + `_DBLink`/`_
 - **JavaScript**: ES6+ 構文、機能ごとのモジュール分割、`async/await` 優先（Promise チェーンは最小限）、`try-catch` でユーザーフレンドリーなエラー表示、設定値は定数化。
 - **Service Worker**: 重要リソースの効率的キャッシュ、`CACHE_NAME` による明確なバージョン管理、404/400 の適切な JSON レスポンス、不要なネットワークリクエスト回避。
 - **CSS/SASS**:
-  - スタイルシートの編集は必ず **SASS ファイル（`.sass`）** で行う。CSS への変換は VS Code 拡張が自動実行するため手動変換不要。
+  - スタイルシートの正本は **SASS ファイル（`.sass`）**。VS Code の Live Sass Compiler を実行し、対応する `.css` と `.css.map` が更新されたことを差分で確認する。編集シェルと VS Code 拡張が連動しない場合も、拡張を使える環境で生成し、生成待ちなら進捗ログまたは報告に残す。
   - `pages/characters.html` の `<meta name="asset-version">` は `characters.css` と `characters.js` の共通バージョン。`pages/characters.sass/.css/.js` の更新でキャッシュ影響が出る可能性がある場合はこの値も更新。
   - レスポンシブ（モバイルファースト）、BEM 命名、CSS Grid/Flexbox、カスタムプロパティで設定値統一。
 - **JSON データ**: `db_type.json` 構造の厳守、Unicode 適切処理、必須フィールド確実記載、参照整合性。新規ラベルは `hashTag_JP`（`hashtag_JP` は段階的解消、読み取りは当面両許容）。
+  - Claude Code の JSON 整形フックや VS Code の保存時整形が発火しない環境では、必要に応じて編集した JSON に Prettier を実行し、差分を確認する（例 `npx.cmd prettier --write <file>`）。DB レコードのキー順は「フィールド順の正」に従う。
 - **非同期処理**: `fetch` API での Service Worker とのやり取り、ネットワーク・データエラーの適切な処理、ローディング状態の明確な伝達。
 - **ファイル・ディレクトリ管理**: 命名統一、画像最適化（適切なファイルサイズ・形式）、相対/絶対パスの適切な使い分け。
 - **コメント**: 関数・クラス・重要変数に日本語 JSDoc。複雑な処理にインライン説明。将来改善点は `// TODO:`。**注釈は WHY が非自明なもののみ**、自明な処理への過度な説明は避ける。
@@ -780,6 +826,7 @@ self.addEventListener("fetch", (event) => {
 - **Workers / R2 / D1 更新時**: `scripts/migrate.mjs` 再実行 → `wrangler deploy` → `database.numbertales-radiann.net/api/v1/works` で疎通確認
 - **UI 更新時**: ローカル HTTP サーバー上で主要ページ（例: `pages/characters.html`）の基本動作（取得・表示・検索）が成立すること
 - **指示書更新時**: 本ファイルを編集したら `npm run agents:build` で生成物を更新すること
+- **ロード性能**: SW / `lib/` / `pages/` を変更したら「GitHub Pages の軽量化・高速化（恒常対応）」の性能予算（2 回目以降 1000ms 未満）を割っていないこと
 - **変更履歴**: 重要な仕様変更は `CHANGELOG.md` へ追記
 - **作業ログ**: 公開可能な範囲で確認結果（成功/未実施/課題）を `./_work_in_progress/` に記録
 

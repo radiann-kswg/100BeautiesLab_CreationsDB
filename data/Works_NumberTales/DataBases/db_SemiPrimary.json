@@ -199,8 +199,12 @@
       "TalkingTone_EN": "Speaks in a somewhat masculine, slightly clumsy yet approachable manner that shows consideration for her seniors. When the topic turns to the other NumberTales, her deep admiration for them sometimes shows through in small ways.",
       "TopicPreference_JP": "「ディケ」や他のナンバーテールズの様子・成長を気にかける話題を好み、相手の精神衛生状態にも自然と意識を向ける。また、精神的に不安定な個体に対しては安定するように適切な言葉をかけることができる。",
       "TopicPreference_EN": "Favors topics about how \"Dicat\" and the other NumberTales are doing and how they're growing, and naturally pays attention to the mental well-being of whoever she's talking with. Also, she can offer appropriate words to help stabilize mentally unstable individuals.",
+      "TalkFrequency_JP": "センパイの体調や進捗を気に掛け、自分から声を掛けて様子をうかがうことが多い。様子がすぐれない相手には、「おれでよければ」と進んで相談に乗る。",
+      "TalkFrequency_EN": "Keeps an eye on Senpai's health and progress, and often speaks up first to check in. When someone does not seem to be doing well, she willingly offers to listen, if she will do.",
       "PreferredTopics_JP": "精神衛生的な体調や社会復帰を気遣う話題、「アニキ」ことディケや他のナンバーテールズを気にかける話題を好む。",
       "PreferredTopics_EN": "Favors topics about mental well-being and social reintegration, and talking about how \"Aniki\" (Dicat) and the other NumberTales are doing.",
+      "AvoidedTopics_JP": "自分の命を諦めることは苦手であり、それに絡む話題には決して同調しない。相手を責める物言いも避け、悪くないと伝えたうえで一緒に解決を考えようとする。",
+      "AvoidedTopics_EN": "She cannot accept giving up on one's own life, and never goes along with topics tied to it. She also avoids blaming the other person, telling them it is not their fault and then trying to think through a solution together.",
       "ConversationNotes_JP": "精神衛生面が少しでも健常な状態になれるよう気遣い不器用ながらも親しく接することができる。暴走インシデントを起こした個体や精神的に不安定な相手であっても決して見放さず、寄り添い続ける姿勢がある。",
       "ConversationNotes_EN": "Pays attention to the mental well-being of others and interacts in a friendly manner despite being somewhat clumsy. Never gives up on individuals who have caused runaway incidents or who are mentally unstable, and continues to stand by them.",
       "DialogueExamples": [
@@ -232,7 +236,14 @@
     "Backgrounds_EN": "A prototype prepared for the release of mass-production models.\nThrough a technical partnership with Raison-d'être Company in SaintPapis, the Unit.10 lineage [Dicat] design was completed.",
     "NumerospecStats": {
       "NumerospecAbout_JP": "ナンバーテールズの暴走と、ナンバーテールズと契約する主人との関係悪化を抑止する",
-      "NumerospecAbout_EN": "Suppresses both runaway incidents among NumberTales and the deterioration of relationships between NumberTales and their contracted masters."
+      "NumerospecAbout_EN": "Suppresses both runaway incidents among NumberTales and the deterioration of relationships between NumberTales and their contracted masters.",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": "独立、創始、率先して道を開く。", "value_EN": "Independence, initiative, and the drive to lead the way.", "about_JP": "100 → 1 + 0 + 0 → 1。Decoz「Single Digit Numbers」", "about_EN": "100 → 1 + 0 + 0 → 1. Decoz (Single Digit Numbers)" },
+        { "Topic": "Angel", "TopicValue": 100, "value_JP": "愛と光を自ら体現し、ほかの存在と協力して使命に取り組むこと。", "value_EN": "Embodying love and light and working with others to fulfill one's calling.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/100-104/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/100-104/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "ק׳", "value": "コフ＝猿/針", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 100, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gogen", "TopicValue": 100, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "ThisMasters": [
       {
@@ -452,9 +463,7 @@
     "Num_Badge": "111",
     "Progress": "released",
     "isTriple": false,
-    "AnotherVersions_DBLink": [
-      { "_Work": "NumberTales", "_DB": "SelfSecondary", "Num": "111-mp" }
-    ],
+    "AnotherVersions_DBLink": [{ "_DB": "SelfSecondary", "Num": "111-mp" }],
     "Name_JP": "111(アイズ)",
     "Name_EN": "111(Ize)",
     "Images": {
@@ -522,8 +531,8 @@
         "Attrs": [
           {
             "AttrLabel": "#DesignAttr_Position",
-            "value_JP": "左肩からのマントの端",
-            "value_EN": "from the left shoulder to the edge of the cape"
+            "value_JP": "左肩から垂れるマントの裾",
+            "value_EN": "on the hem of the cape hanging from the left shoulder"
           },
           {
             "AttrLabel": "#DesignAttr_Color",
@@ -639,7 +648,7 @@
       },
       {
         "Formation": "humanoid",
-        "BodyPart": ["#BodyPart_Chest", "#BodyPart_Tail"],
+        "BodyPart": ["#BodyPart_Chest", "#BodyPart_Waist"],
         "Laterality": null,
         "DesignElement": "#Element_Motif",
         "Attrs": [
@@ -692,7 +701,7 @@
         "Hex": "#FFD58F",
         "ColorName_JP": "主色",
         "ColorName_EN": "Primary Color",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Hair", "#BodyPart_Tail"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -731,7 +740,7 @@
         "Hex": "#FCBD47",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Head", "#BodyPart_Chest", "#BodyPart_Arm"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -741,7 +750,7 @@
         "Hex": "#CDCCC6",
         "ColorName_JP": "サブアクセントカラー",
         "ColorName_EN": "Sub Accent Color",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Hand", "#BodyPart_Back", "#BodyPart_Foot"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -765,7 +774,14 @@
     "Backgrounds_EN": "The first high-tier unit for commercial sales. As with the other MasterTriples, it is priced above regular retail models.",
     "NumerospecStats": {
       "NumerospecAbout_JP": "自分のやるべきことを認識させる",
-      "NumerospecAbout_EN": "Makes one recognize what they ought to do"
+      "NumerospecAbout_EN": "Makes one recognize what they ought to do",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。", "value_EN": "Creativity and self-expression through words or the arts.", "about_JP": "111 → 1 + 1 + 1 → 3。Decoz「Single Digit Numbers」", "about_EN": "111 → 1 + 1 + 1 → 3. Decoz (Single Digit Numbers)" },
+        { "Topic": "Angel", "TopicValue": 111, "value_JP": "望む変化に意識を絞り、不安を預けて速やかに行動すること。", "value_EN": "Focusing on the change one wants, setting fears aside, and acting promptly.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-1/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-1/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "קי״א", "value": "コフ＝猿/針・ヨッド＝腕/手・アレフ＝牛", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 111, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 111, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "ThisMasters": [
       {
@@ -980,7 +996,11 @@
       { "Faction": "シンフォニー.XVI" }
     ],
     "FromArea": { "Area": "黒薔薇国" },
-    "Class": ["キュビクザール型", "ヒューマノイド開発部(シンフォニー.XVI)"]
+    "Class": [
+      "キュビクザール型",
+      "ヒューマノイド開発部(シンフォニー.XVI)",
+      "ポリポテンザーレン"
+    ]
   },
   {
     "Num": "144-sq",
@@ -1008,7 +1028,8 @@
       "マスマティカコンストレイント",
       "キャレ型",
       "キャレ型ハイナンバーズ開発部",
-      "マルチアドレセンス"
+      "マルチアドレセンス",
+      "ポリポテンザーレン"
     ]
   },
   {
@@ -1110,6 +1131,7 @@
       "キュビクザール型",
       "インターフェイスコンストレイント",
       "ヒューマノイド開発部(シンフォニー.X)",
+      "ポリポテンザーレン",
       "マルチアドレセンス"
     ],
     "Height_cm": 149,
@@ -1157,7 +1179,12 @@
         "Hex": "#C96C9C",
         "ColorName_JP": "主色",
         "ColorName_EN": "Primary Color",
-        "AppliesTo": null,
+        "AppliesTo": [
+          "#BodyPart_Hair",
+          "#BodyPart_Ear",
+          "#BodyPart_Tail",
+          "#BodyPart_Foot"
+        ],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -1167,7 +1194,7 @@
         "Hex": "#A4A2C3",
         "ColorName_JP": "主色(衣装)",
         "ColorName_EN": "Primary Color (Costume)",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Waist"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -1177,7 +1204,7 @@
         "Hex": "#FF7297",
         "ColorName_JP": "副色",
         "ColorName_EN": "Secondary Color",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Hair", "#BodyPart_Tail"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -1187,7 +1214,7 @@
         "Hex": "#F9C9DE",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Cheek"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -1197,7 +1224,13 @@
         "Hex": "#B8507B",
         "ColorName_JP": "サブアクセントカラー",
         "ColorName_EN": "Sub Accent Color",
-        "AppliesTo": null,
+        "AppliesTo": [
+          "#BodyPart_Shoulder",
+          "#BodyPart_Neck",
+          "#BodyPart_Chest",
+          "#BodyPart_Eye",
+          "#BodyPart_Foot"
+        ],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -1207,7 +1240,7 @@
         "Hex": "#F26383",
         "ColorName_JP": "副色（衣装）",
         "ColorName_EN": "Secondary Color (Costume)",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Chest"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -1217,7 +1250,7 @@
         "Hex": "#B2B0CE",
         "ColorName_JP": "補助色",
         "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Leg"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -1227,7 +1260,7 @@
         "Hex": "#EDD2DA",
         "ColorName_JP": "補助色（衣装）",
         "ColorName_EN": "Auxiliary Color (Costume)",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Foot"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -1241,7 +1274,13 @@
     "Backgrounds_EN": "As a multiple of 6, this unit has strong ties to \"6(Sics)\" and \"36(Trisixa).\"",
     "NumerospecStats": {
       "NumerospecAbout_JP": "異なる要素を調律する",
-      "NumerospecAbout_EN": "Tunes different elements"
+      "NumerospecAbout_EN": "Tunes different elements",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook.", "about_JP": "216 → 2 + 1 + 6 → 9。Decoz「Single Digit Numbers」", "about_EN": "216 → 2 + 1 + 6 → 9. Decoz (Single Digit Numbers)" },
+        { "Topic": "Angel", "TopicValue": 216, "value_JP": "内なる声に沿って動いてきたことで個性が深まり、その姿が他の人の気づきにつながること。", "value_EN": "Becoming more fully oneself through inner guidance and helping others find insight by example.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/215-219/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/215-219/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "רט״ז", "value": "レーシュ＝頭・テット＝車輪・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "PlainNumber", "TopicValue": "6³", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1249,9 +1288,7 @@
     "Num_Badge": "221",
     "Progress": "notProceeded",
     "isTriple": false,
-    "SameMPSeries_DBLink": [
-      { "_Work": "NumberTales", "_DB": "SelfSecondary", "Num": "221B" }
-    ],
+    "SameMPSeries_DBLink": [{ "_DB": "SelfSecondary", "Num": "221B" }],
     "Name_JP": "チェイン\n221(チェインプライム)",
     "Name_EN": "Chains\n221(PrimeChain)",
     "FormalName_JP": "ナンバーテールズ仮称13×17号機(同位異格221番機)",
@@ -1278,9 +1315,7 @@
     "Num_Badge": "222",
     "Progress": "unprofiled",
     "isTriple": false,
-    "AnotherVersions_DBLink": [
-      { "_Work": "NumberTales", "_DB": "SelfSecondary", "Num": "222-mp" }
-    ],
+    "AnotherVersions_DBLink": [{ "_DB": "SelfSecondary", "Num": "222-mp" }],
     "VariantModels_DBLink": [
       { "_DB": "SemiPrimary", "Num": "222A" },
       { "_DB": "SemiPrimary", "Num": "222B" }
@@ -1350,7 +1385,7 @@
         "Hex": "#FFA79B",
         "ColorName_JP": "アクセントカラー（222(ペルゲン)主色, 222(ドッペル)副色）",
         "ColorName_EN": "Accent Color (Primary of 222(Pelgäns), Secondary of 222(Doppelgäns))",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Head", "#BodyPart_Waist", "#BodyPart_Foot"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -1360,7 +1395,7 @@
         "Hex": "#FFD07D",
         "ColorName_JP": "アクセントカラー（222(ペルゲン)副色, 222(ドッペル)主色）",
         "ColorName_EN": "Accent Color (Secondary of 222(Pelgäns), Primary of 222(Doppelgäns))",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Head", "#BodyPart_Waist", "#BodyPart_Foot"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -1392,7 +1427,12 @@
     "Backgrounds_EN": "The extended By.2 type of Unit.1+11 model became the current 222(Doppels), while the extended Unit.2 model as By.3 Type became the current 222(Pelgäns), and both were originally designed as separate units. Due to development circumstances, they were ultimately unified into a single model format. As a result, the developer-original configuration is formally treated as one model consisting of a two-unit pair.",
     "NumerospecStats": {
       "NumerospecAbout_JP": "疎外感を解消し縁を育む",
-      "NumerospecAbout_EN": "Eases alienation and nurtures bonds"
+      "NumerospecAbout_EN": "Eases alienation and nurtures bonds",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": "世話、保護、身近な人への責任。", "value_EN": "Care, protection, and responsibility to those close to us.", "about_JP": "222 → 2 + 2 + 2 → 6。Decoz「Single Digit Numbers」", "about_EN": "222 → 2 + 2 + 2 → 6. Decoz (Single Digit Numbers)" },
+        { "Topic": "Angel", "TopicValue": 222, "value_JP": "心配を緩め、関わる人たちにも良い形で物事が進むと信じること。", "value_EN": "Letting go of worries and trusting that things can work out well for everyone involved.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-2/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-2/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "רכ״ב", "value": "レーシュ＝頭・カフ＝掌・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1400,9 +1440,7 @@
     "Num_Badge": "222A",
     "Progress": "released",
     "isTriple": false,
-    "AnotherVersions_DBLink": [
-      { "_Work": "NumberTales", "_DB": "SelfSecondary", "Num": "222-mp" }
-    ],
+    "AnotherVersions_DBLink": [{ "_DB": "SelfSecondary", "Num": "222-mp" }],
     "SameModels_DBLink": [{ "_DB": "SemiPrimary", "Num": 222 }],
     "Name_JP": "222(ペルゲン)",
     "Name_EN": "222(Pelgäns)",
@@ -1680,7 +1718,12 @@
         "Hex": "#FFA79B",
         "ColorName_JP": "サブアクセントカラー(瞳)",
         "ColorName_EN": "Sub Accent Color (Eye Color)",
-        "AppliesTo": ["#BodyPart_Eye"],
+        "AppliesTo": [
+          "#BodyPart_Head",
+          "#BodyPart_Eye",
+          "#BodyPart_Waist",
+          "#BodyPart_Foot"
+        ],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -1707,8 +1750,8 @@
       }
     ],
     "ConversationPattern": {
-      "TalkingTone_JP": "「私(わたし)」を一人称に、主人を「兄樣/姉樣」、相手を「貴方」と呼ぶ、ふんわりと落ち着いた丁寧語で話す。「～ですよ」「～してくださいね」と柔らかく諭すような語尾が多く、相手の様子を気づかう言葉を自然と添える。「222(ドッペル)」のことは「ドペさん」と呼び、恥ずかしい場面でも照れながら付き合ってあげる優しさがにじむ。",
-      "TalkingTone_EN": "She speaks in soft, calm polite language, calling her master 'my sir/lady'. Her sentences often end in gentle, coaxing forms such as \"...you know\" or \"...please, okay?\", and she naturally adds words of concern for how the other person is doing. She calls '222(Doppels)' 'Doppy', and even in embarrassing moments her kindness shows as she bashfully goes along with her.",
+      "TalkingTone_JP": "「私(わたし)」を一人称に、主人を「兄樣/姉樣」、相手を「貴方」と呼ぶ、ふんわりと落ち着いた丁寧語で話す。「～ですよ」「～してくださいね」と柔らかく諭すような語尾が多く、相手の様子を気づかう言葉を自然と添える。「～とよく聞きます」と人から聞いた話として切り出すこともある。「222(ドッペル)」のことは「ドペさん」と呼び、恥ずかしい場面でも照れながら付き合ってあげる優しさがにじむ。",
+      "TalkingTone_EN": "She speaks in soft, calm polite language, referring to herself as '私(わたし)', calling her master 'my sir/lady', and addressing others as '貴方'. Her sentences often end in gentle, coaxing forms such as \"...you know\" or \"...please, okay?\", and she naturally adds words of concern for how the other person is doing. She also sometimes opens with \"I often hear that...\", framing things as something she has been told. She calls '222(Doppels)' 'Doppy', and even in embarrassing moments her kindness shows as she bashfully goes along with her.",
       "TopicPreference_JP": "相手の暮らしや心身の調子に目を向けた話題を好み、孤立していないか、休めているかを気にかける方向へ会話を運ぶ。（製造元「シンフォニー.XVI(ゼクズィン)」から聞いた黒薔薇国の医療や技術の歴史についても、先人への敬意を込めて語ることがある。）",
       "TopicPreference_EN": "She favors topics that attend to the other person's daily life and physical and mental condition, steering conversation toward whether they are isolated or getting enough rest. (She also sometimes speaks, with respect for her predecessors, about the history of medicine and technology in SchwarzeRoseland as she has heard it from her manufacturer, 'Symphony.XVI(Sechzehn)'.)",
       "TalkFrequency_JP": "ボイスチャットでの雑談を趣味とし会話そのものは好むが、自分から話題を振るよりも周囲の様子をみて必要な時に声をかけることが多い。部屋の片付けを済ませたことを伝えたり、相手に一息つくよう促したりと、控えめながら要所で言葉をかける。",
@@ -1724,7 +1767,7 @@
           "value_JP": "「こんにちは。私は『222(ペルゲン)』、ナンバーテールズ222番機の片割れです。もう一人、私と似ている222番機の『ドペさん』がいるのですが、あちらともよろしくお願いします」",
           "value_EN": "\"Hello. I'm '222(Pelgäns)', one half of NumberTales #222. There's one more #222 unit who resembles me, 'Doppy', so I'd appreciate it if you'd get along with her as well.\"",
           "about_JP": "契約時の自己紹介\n（ちなみに：彼女の言う「ドペさん」とは「222(ドッペル)」のことである。一人称を参照）",
-          "about_EN": "Introduction upon first meeting\n(Note: the 'Doppy' she refers to is '222(Doppel)'. See her first-person pronoun.)"
+          "about_EN": "Self-introduction at the time of contract\n(Note: the 'Doppy' she refers to is '222(Doppels)'. See her first-person pronoun.)"
         },
         {
           "value_JP": "「お疲れ様です。兄樣/姉樣が帰ってくるまでの間に、部屋の掃除と寝室周りの整備を行ったので、ゆっくり羽を休めてくつろいでください」",
@@ -1743,7 +1786,7 @@
           "note_EN": "See '/data/References/_DesignNotes/schwarzeRoseland.md'"
         },
         {
-          "value_JP": "「ドペさん。あんまり他人とくっついていると、少し煙たがれますよ。ほどほどにしてくださいね？」",
+          "value_JP": "「ドペさん。あんまり他人とくっついていると、少し煙たがられますよ。ほどほどにしてくださいね？」",
           "value_EN": "\"Doppy, if you cling to others too much, they might find you a little bothersome. Please keep it in moderation, okay?\"",
           "about_JP": "222(ドッペル)とのやりとり①",
           "about_EN": "Exchange with '222(Doppels)' (case.1)"
@@ -1758,7 +1801,13 @@
     },
     "NumerospecStats": {
       "NumerospecAbout_JP": "疎外感を解消し縁を育む",
-      "NumerospecAbout_EN": "Eases alienation and nurtures bonds"
+      "NumerospecAbout_EN": "Eases alienation and nurtures bonds",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": "世話、保護、身近な人への責任。", "value_EN": "Care, protection, and responsibility to those close to us.", "about_JP": "222 → 2 + 2 + 2 → 6。Decoz「Single Digit Numbers」", "about_EN": "222 → 2 + 2 + 2 → 6. Decoz (Single Digit Numbers)" },
+        { "Topic": "Angel", "TopicValue": 222, "value_JP": "心配を緩め、関わる人たちにも良い形で物事が進むと信じること。", "value_EN": "Letting go of worries and trusting that things can work out well for everyone involved.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-2/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-2/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "רכ״ב", "value": "レーシュ＝頭・カフ＝掌・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "PlainNumber", "TopicValue": "2×111", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -1766,9 +1815,7 @@
     "Num_Badge": "222B",
     "Progress": "released",
     "isTriple": false,
-    "AnotherVersions_DBLink": [
-      { "_Work": "NumberTales", "_DB": "SelfSecondary", "Num": "222-mp" }
-    ],
+    "AnotherVersions_DBLink": [{ "_DB": "SelfSecondary", "Num": "222-mp" }],
     "SameModels_DBLink": [{ "_DB": "SemiPrimary", "Num": 222 }],
     "Name_JP": "222(ドッペル)",
     "Name_EN": "222(Doppels)",
@@ -2069,7 +2116,7 @@
       "TopicPreference_EN": "She shows interest in whatever the other person is doing and steers conversation toward joining in herself. (She also happily shares stories related to her roots, such as the origin of the name of her manufacturer, 'Symphony.X(Zehn)', and famous pieces of music from SchwarzeRoseland.)",
       "TalkFrequency_JP": "人と一緒にいるのが好きで、自分から積極的に話しかけて会話の輪に溶け込もうとする。ボイスチャットでの雑談や友人との番組の同時視聴を趣味とし、作業通話などの集まりにも進んで参加したがる。",
       "TalkFrequency_EN": "She loves being with people and actively strikes up conversations, trying to blend into the circle. Her hobbies include casual chatting over voice chat and watching programs simultaneously with friends, and she is eager to join gatherings such as work-along calls.",
-      "PreferredTopics_JP": "猫やコアフォルダの話題、親しい人とのスキンシップや一緒に過ごす時間の話を好む。新しい縁づくりにも積極的で、(「222(ペルゲン)」と契約している人など、)知り合いの輪の先にいる相手にも会ってみたがる。",
+      "PreferredTopics_JP": "猫やコアフォルダの話題、親しい人とのスキンシップや一緒に過ごす時間の話を好む。新しい縁づくりにも積極的で、（「222(ペルゲン)」と契約している人など、）知り合いの輪の先にいる相手にも会ってみたがる。",
       "PreferredTopics_EN": "She enjoys topics about cats and corefolders, and about physical closeness and time spent with trusted people. She is also keen on forming new bonds, wanting to meet even those beyond her immediate circle of acquaintances (such as the person contracted with '222(Pelgäns)').",
       "AvoidedTopics_JP": "自分勝手や私利私欲に走る態度、頑なに他者を拒絶する人の話題を好まない。板挟みになる状況も苦手だが、ケンカの場面では得意の仲裁役として割って入り、傷つけ合わないよう止めに入る。",
       "AvoidedTopics_EN": "She dislikes selfish or self-serving attitudes, as well as topics about people who stubbornly reject others. She also struggles with being caught in the middle, yet when a fight breaks out she steps in as a mediator — her specialty — to stop people from hurting each other.",
@@ -2080,7 +2127,7 @@
           "value_JP": "「はじめまして！僕はナンバーテールズ222番機の一人、『222(ドッペル)』だよ！もう一人僕と似た見た目で、同じ222番機の『ペーちゃん』もよろしくね！」",
           "value_EN": "\"Nice to meet you! I'm one of NumberTales #222, '222(Doppels)'! There's one more #222 unit who looks like me, 'Pelly', so please be friends with her too!\"",
           "about_JP": "契約時の自己紹介\n（ちなみに：彼女の言う「ペーちゃん」とは「222(ペルゲン)」のことである。一人称を参照）",
-          "about_EN": "Introduction upon first meeting\n(Note: the 'Pelly' she refers to is '222(Pelgän)'. See her first-person pronoun.)"
+          "about_EN": "Self-introduction at the time of contract\n(Note: the 'Pelly' she refers to is '222(Pelgäns)'. See her first-person pronoun.)"
         },
         {
           "value_JP": "「兄樣/姉樣っ、なにしてるの？僕も一緒にやっていい？もしダメだったら隣に座ってみるだけでもいいから、兄樣/姉樣のやってることをみせてほしいな！」",
@@ -2091,7 +2138,7 @@
           "value_EN": "\"You mustn't fight, my sir/lady! Even with someone precious to you, hurting each other to deepen your bond is kind of sad...! ><\""
         },
         {
-          "value_JP": "「僕の生まれた『シンフォニー.X』は、組織名がもともと『第3創世期に黒薔薇国の有名な音楽家さんの作曲した9部作の続きを奏でよう』っていう意味で、第5創世記から代々続く黒薔薇国の有名な行政技術組織なんだ！第3創世期当時の楽曲なら、『シンフォニー.V(フュンフ)』や『シンフォニー.IX(ノイン)』は有名な曲だから、兄樣/姉樣も機会があったら聴いてみてねっ」",
+          "value_JP": "「僕の生まれた『シンフォニー.X』は、組織名がもともと『第3創世紀に黒薔薇国の有名な音楽家さんの作曲した9部作の続きを奏でよう』っていう意味で、第5創世紀から代々続く黒薔薇国の有名な行政技術組織なんだ！第3創世紀当時の楽曲なら、『シンフォニー.V(フュンフ)』や『シンフォニー.IX(ノイン)』は有名な曲だから、兄樣/姉樣も機会があったら聴いてみてねっ」",
           "value_EN": "\"'Symphony.X', where I was born, originally got its name from the idea of 'playing the continuation of the nine-part series composed in WDCE.III by a famous musician from SchwarzeRoseland,' and it's a famous administrative technology organization in SchwarzeRoseland that has carried on for generations since WDCE.V! Among the pieces from back in WDCE.III, 'Symphony.V(Fünf)' and 'Symphony.IX(Neun)' are famous ones, so give them a listen if you get the chance, my sir/lady!\"",
           "about_JP": "製造機関『シンフォニー.X』について",
           "about_EN": "About her manufacturing organization 'Symphony.X'",
@@ -2105,7 +2152,7 @@
           "about_EN": "Exchange with '222(Pelgäns)' (case.1)"
         },
         {
-          "value_JP": "「今度、ぺーちゃんは作業通話するの？だったら僕も参加していいかな！ぺーちゃんと契約してる人とも会ってみたい！」",
+          "value_JP": "「今度、ペーちゃんは作業通話するの？だったら僕も参加していいかな！ペーちゃんと契約してる人とも会ってみたい！」",
           "value_EN": "\"Pelly, are you doing a work-along call next time? Then can I join too? I want to meet the person you're contracted with, too!\"",
           "about_JP": "222(ペルゲン)とのやりとり②",
           "about_EN": "Exchange with '222(Pelgäns)' (case.2)"
@@ -2114,14 +2161,20 @@
     },
     "NumerospecStats": {
       "NumerospecAbout_JP": "疎外感を解消し縁を育む",
-      "NumerospecAbout_EN": "Eases alienation and nurtures bonds"
+      "NumerospecAbout_EN": "Eases alienation and nurtures bonds",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": "世話、保護、身近な人への責任。", "value_EN": "Care, protection, and responsibility to those close to us.", "about_JP": "222 → 2 + 2 + 2 → 6。Decoz「Single Digit Numbers」", "about_EN": "222 → 2 + 2 + 2 → 6. Decoz (Single Digit Numbers)" },
+        { "Topic": "Angel", "TopicValue": 222, "value_JP": "心配を緩め、関わる人たちにも良い形で物事が進むと信じること。", "value_EN": "Letting go of worries and trusting that things can work out well for everyone involved.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-2/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-2/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "רכ״ב", "value": "レーシュ＝頭・カフ＝掌・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "PlainNumber", "TopicValue": "2が3つ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
     "Num": "225-sq",
     "Num_Badge": "225SQ",
     "Progress": "notProceeded",
-    "SameMPSeries_DBLink": [{ "_DB": "SelfSecondary", "Num": 225 }],
+    "AnotherVersions_DBLink": [{ "_DB": "SelfSecondary", "Num": 225 }],
     "Name_JP": "225(クインザリエ)\n15²(クインザリエ)",
     "Name_EN": "225(Quinzarrié)\n15²(Quinzarrié)",
     "FormalName_JP": "ナンバーテールズ キャレ・クインズ(同位異格225番機)",
@@ -2135,16 +2188,41 @@
       { "Faction": "レゾンデイトルカンパニー" }
     ],
     "FromArea": { "Area": "神皇国" },
-    "Class": ["キャレ型", "キャレ型ハイナンバーズ開発部", "マルチアドレセンス"]
+    "Class": [
+      "キャレ型",
+      "キャレ型ハイナンバーズ開発部",
+      "マルチアドレセンス",
+      "ポリポテンザーレン"
+    ]
+  },
+  {
+    "Num": "243-qp",
+    "Num_Badge": "243QP",
+    "Progress": "notProceeded",
+    "AnotherVersions_DBLink": [{ "_DB": "SelfSecondary", "Num": 243 }],
+    "Name_JP": "3⁵(ホッフュン)\n243(ホッフュン)",
+    "Name_EN": "3⁵(Hochünf)\n243(Hochünf)",
+    "FormalName_JP": "仮設型ハイナンバーテールズ3^5番機(ナンバーテールズ324番機)",
+    "FormalName_EN": "Tentative HighNumberTales Unit.3^5 (NumberTales Mk.324)",
+    "ModelNumber": "APHR-NT Hoch-V",
+    "GenderType": "Neutral",
+    "Belonging": [
+      { "Faction": "シンフォニー.XVI" },
+      { "Faction": "国際ヒューマノイド技術学会" }
+    ],
+    "FromArea": { "Area": "黒薔薇国" },
+    "Class": [
+      "仮設型ハイナンバーズ",
+      "ヒューマノイド開発部(シンフォニー.XVI)",
+      "ポリポテンザーレン"
+    ]
   },
   {
     "Num": "247-ma",
     "Num_Badge": "247MA",
     "Progress": "notProceeded",
     "isTriple": false,
-    "AnotherVersions_DBLink": [
-      { "_Work": "NumberTales", "_DB": "SelfSecondary", "Num": 247 }
-    ],
+    "AnotherVersions_DBLink": [{ "_DB": "SelfSecondary", "Num": 247 }],
     "Name_JP": "マンソーンジュ\n247(マンソーンジュ・ペンタゴン)",
     "Name_EN": "Mansonge\n247(Mansonge.Pentagone)",
     "FormalName_JP": "ナンバーテールズ仮称13×19号機(同位異格247番機)",
@@ -2219,9 +2297,28 @@
       { "Faction": "国際ヒューマノイド技術学会" }
     ],
     "FromArea": { "Area": "英皇国" },
-    "Class": ["トリプルフォーズ", "国際協議個体", "バーチャリティテールズ"],
+    "Class": ["国際協議個体", "ポリポテンザーレン", "バーチャリティテールズ"],
     "Backgrounds_JP": "1バイトで表現できる値の数から由来\nなお、国際ヒューマノイド技術学会協賛による特殊な型式シリーズの個体となる",
     "Backgrounds_EN": "Named after the number of values representable in one byte.\nNote: This unit is a special model series sponsored by the International Humanoid Technology Society."
+  },
+  {
+    "Num": 266,
+    "Num_Badge": "266",
+    "Progress": "notProceeded",
+    "isTriple": false,
+    "Name_JP": "266(ヒルベルト)",
+    "Name_EN": "266(Hilbert)",
+    "FormalName_JP": "ナンバーテールズ 仮設2^√2号機(ナンバーテールズ266番機, 正規型ディ-ヴァインズ8/3番開発機)",
+    "FormalName_EN": "NumberTales Tentative Unit.2^√2 (NumberTales Mk.266, Normalized D-Vines Mk.8/3 for Development)",
+    "CodeName_JP": "二六六",
+    "CodeName_EN": "Two-Six-Six",
+    "SPCodeName_JP": "ゲルフォント＝シュナイダー定数: ヒルベルトの第7問題（2^√2≈2.66≈3/8）",
+    "SPCodeName_EN": "Gelfond-Schneider constant: Hilbert's seventh problem (2^√2≈2.66≈3/8)",
+    "ModelNumber": "APHR-NT Dv.8/3",
+    "RaceType": "PortableHumanoid(PhoenixType)",
+    "GenderType": "Neutral",
+    "Belonging": [{ "Faction": "シンフォニー.X" }],
+    "Class": ["証明者", "D-Vines開発機", "マルチアドレセンス"]
   },
   {
     "Num": "289-sq",
@@ -2244,13 +2341,34 @@
     "Class": ["キャレ型", "キャレ型ハイナンバーズ開発部", "マルチアドレセンス"]
   },
   {
+    "Num": 314,
+    "Num_Badge": "314",
+    "Progress": "stillTentative",
+    "VariantModels_DBLink": [{ "_DB": "SelfSecondary", "Num": "314-rm" }],
+    "isTriple": false,
+    "Name_JP": "314(マドカ)",
+    "Name_EN": "314(Circcle)",
+    "Images": { "concept_PNGName": "DVinesForDevelop/cnsp_imgNTS-314" },
+    "FormalName_JP": "ナンバーテールズ仮設π号機(ナンバーテールズ314番機, 正規型ディ-ヴァインズ22/7番開発機)",
+    "FormalName_EN": "NumberTales Tentative Unit.π (NumberTales Mk.314, Normalized D-Vines Mk.22/7 for Development)",
+    "CodeName_JP": "三一四",
+    "CodeName_EN": "Three-One-Four",
+    "SPCodeName_JP": "π(=3.14…: 円周率上3桁)≒22/7",
+    "SPCodeName_EN": "π(=3.14…: First 3 Digits of the Circle Ratio)≒22/7",
+    "ModelNumber": "APHR-NT Dv.22/7",
+    "RaceType": "PortableHumanoid(PhoenixType)",
+    "GenderType": "FemaleNeutral",
+    "Belonging": [{ "Faction": "シンフォニー.X" }],
+    "Class": ["レイディアントコンストレイント", "D-Vines開発機"],
+    "Backgrounds_JP": "円周率(3.14)から由来",
+    "Backgrounds_EN": "Derived from the value of π(pi) (3.14)."
+  },
+  {
     "Num": "323-ma",
     "Num_Badge": "323MA",
     "Progress": "notProceeded",
     "isTriple": false,
-    "AnotherVersions_DBLink": [
-      { "_Work": "NumberTales", "_DB": "SelfSecondary", "Num": 323 }
-    ],
+    "AnotherVersions_DBLink": [{ "_DB": "SelfSecondary", "Num": 323 }],
     "Name_JP": "トロンペ\n323(トロンペ)",
     "Name_EN": "Tromper\n323(Tromper)",
     "FormalName_JP": "ナンバーテールズ仮称17×19号機(同位異格323番機)",
@@ -2276,7 +2394,7 @@
     "Num": "324-sq",
     "Num_Badge": "324SQ",
     "Progress": "notProceeded",
-    "SameMPSeries_DBLink": [{ "_DB": "SelfSecondary", "Num": 324 }],
+    "AnotherVersions_DBLink": [{ "_DB": "SelfSecondary", "Num": 324 }],
     "Name_JP": "324(キャデュイズ)\n18²(キャデュイズ)",
     "Name_EN": "324(Cadd'huits)\n18²(Cadd'huits)",
     "FormalName_JP": "ナンバーテールズ キャレ・ディズュイット(同位異格324番機)",
@@ -2290,29 +2408,488 @@
       { "Faction": "レゾンデイトルカンパニー" }
     ],
     "FromArea": { "Area": "黒薔薇国" },
-    "Class": ["キャレ型", "キャレ型ハイナンバーズ開発部", "マルチアドレセンス"]
+    "Class": [
+      "キャレ型",
+      "キャレ型ハイナンバーズ開発部",
+      "マルチアドレセンス",
+      "ポリポテンザーレン"
+    ]
   },
   {
     "Num": 333,
     "Num_Badge": "333",
     "isTriple": false,
-    "Progress": "notProceeded",
-    "AnotherVersions_DBLink": [
-      { "_Work": "NumberTales", "_DB": "SelfSecondary", "Num": "333-mp" }
-    ],
+    "Progress": "released",
+    "VariantModels_DBLink": [{ "_DB": "SelfSecondary", "Num": "333-mp" }],
     "Name_JP": "333(トリニティア)",
     "Name_EN": "333(Trinitia)",
+    "Images": {
+      "concept_PNGName": "cnsp_imgNTS-333",
+      "corefolder_PNGPath": [
+        "333/emstk_corefolderNTS-333-1",
+        "333/emstk_corefolderNTS-333-2"
+      ]
+    },
     "FormalName_JP": "ナンバーテールズ333番機",
     "FormalName_EN": "NumberTales #333",
     "CodeName_JP": "三三三",
     "CodeName_EN": "Three-Three-Three",
     "SPCodeName_JP": "三連三",
     "SPCodeName_EN": "Triple",
-    "ModelNumber": "APHR-NT [x3]III",
-    "ModelName_JP": "ナンバーテールズ3倍型3号機(333番機)",
-    "ModelName_EN": "NumberTales EXtended By.3 Type Unit.3 (Mk.333)",
-    "GenderType": "Neutral",
-    "Class": ["マスタートリプル"]
+    "ModelNumber": "APHR-NT [Cxi]III",
+    "ModelName_JP": "ナンバーテールズ仮設3連3号機(333番機)",
+    "ModelName_EN": "NumberTales Tentative Unit.Catena-3.by.3 (Mk.333)",
+    "GenderType": "FemaleNeutral",
+    "Belonging": [
+      { "Faction": "百花繚乱研究所" },
+      { "Faction": "アローナ工業" }
+    ],
+    "FromArea": {
+      "Area": "南英州諸国",
+      "BaseAreaAbout_JP": "製造工場の所在地（初稼働は九蓮国で行われた）",
+      "BaseAreaAbout_EN": "Location of the manufacturing plant (initial operation was conducted in LotusNinea)"
+    },
+    "Class": [
+      "マスタートリプル",
+      "テックシステマーズ",
+      "フェイタルテールズ",
+      "ワノマチ"
+    ],
+    "Height_cm": 113,
+    "Weight_kg": 30,
+    "BustSize": "A",
+    "TailsUnit": [
+      {
+        "TailShapeType": "#TailShapeType_Scorpion",
+        "Count": 3,
+        "Segment": 3,
+        "TailsUnit_PNGName": "attr_tailsUnitNTS-333",
+        "Note_JP": "編み込むように束ねられており、1本1本色が異なる",
+        "Note_EN": "Braided together like a plait, with each strand having a different color"
+      }
+    ],
+    "ConceptAge": 9,
+    "FirstPersonCalling_JP": "わたくし",
+    "FirstPersonCalling_EN": "I (watakushi; formal)",
+    "SecondPersonCalling_JP": "あなたさま",
+    "SecondPersonCalling_EN": "you (very polite)",
+    "ThirdPersonCalling_JP": "*ちら;~さま",
+    "ThirdPersonCalling_EN": "that/this person (*chira, formal); ~-sama",
+    "ForMasterCalling_JP": "お客さま",
+    "ForMasterCalling_EN": "Customer-sama",
+    "Character_JP": "おっとりしていて人懐っこいが、かなり積極的で饒舌になることがある",
+    "Character_EN": "Easygoing and friendly, but can become quite proactive and talkative",
+    "Hobby_JP": "レトロ機器・アンティーク機器の鑑賞（主に電信機材）",
+    "Hobby_EN": "Admiring retro and antique devices (mainly telegraph equipment)",
+    "SpecialSkill_JP": "言語の壁を越えられる（喩え人間でなくても）",
+    "SpecialSkill_EN": "Can overcome language barriers (even with non-humans)",
+    "Favor_JP": "通信機器・電信機材\n放送局周辺の喫茶店",
+    "Favor_EN": "Communication devices and telegraph equipment\nCafés near broadcasting stations",
+    "Unlike_JP": "ノイズ・音割れ・妨害電波\n言葉は通じても話は通じない存在",
+    "Unlike_EN": "Noise, audio clipping and jamming signals\nBeings who understand the words but not the conversation",
+    "AppearanceDetail": [
+      {
+        "Formation": "corefolder",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "この形態では番号の印字なし",
+            "value_EN": "no number marking on the body in this form"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "humanoid",
+        "BodyPart": [
+          "#BodyPart_Waist"
+        ],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "ゴスロリドレスの左裾にやや大きく",
+            "value_EN": "fairly large on the left hem of the gothic lolita dress"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "黄褐色",
+            "value_EN": "ochre"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「333」",
+            "value_EN": "Arabic numeral '333'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Ear"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_Ear",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Ear",
+            "vdict_EarShapeType": "#EarShapeType_Fox",
+            "about_JP": "薄黄色で、先端が薄灰色になっている",
+            "about_EN": "pale yellow with pale gray tips"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Hair"],
+        "Laterality": null,
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "スリートーンの金髪",
+            "value_EN": "three-tone blonde hair"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "揉み上げ2つと後ろ髪1つ(合計3つ)でそれぞれ3色をなして三つ編みされている",
+            "value_EN": "two sidelocks and one back lock (three in total), each braided in three colors"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "編み込まれるようにまとめられたサソリ型の分節尾3本",
+            "value_EN": "three scorpion-type segmented tails gathered as if braided together"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "分節尾1本1本は色が異なる",
+        "Note_EN": "Each segmented tail is a different color"
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "薄灰色1色と黄色2色からなる特殊な瞳孔を持つスカイブルーの目",
+            "value_EN": "sky-blue eyes with unique pupils in one pale gray and two shades of yellow"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_Expression",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "おっとりしているが少し積極的な一面も持つ純粋無垢な少女",
+            "value_EN": "A pure and innocent girl, easygoing yet with a somewhat proactive side"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_FaceMaking"],
+        "Laterality": null,
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "丸く剃られた薄黄色の眉",
+            "value_EN": "roundly shaved pale yellow eyebrows"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head", "#BodyPart_Back"],
+        "Laterality": null,
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "三色の長髪をまとめる大きくて灰色のリボン",
+            "value_EN": "large gray ribbon tying up her three-colored long hair"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": [
+          "#BodyPart_Neck"
+        ],
+        "Laterality": null,
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "首の前で結んだ灰色のリボン",
+            "value_EN": "gray bow tied at the front of her neck"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": [
+          "#BodyPart_Neck"
+        ],
+        "Laterality": null,
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "首前の灰色のリボンの中央に、三色模様の青く丸いブローチが1個",
+            "value_EN": "one round blue brooch with a three-color motif at the center of her gray neck bow"
+          }
+        ],
+        "img_PNGName": "attr_emblemNTS-333-brooch",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": [
+          "#BodyPart_Back"
+        ],
+        "Laterality": null,
+        "DesignElement": "#Element_Halo",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "淡灰色の輪に黄系3色の丸い点が並ぶヘイロー。内側は淡灰色の三角面と黄・橙の小さな三角、上端には灰色の短い棒が並ぶ",
+            "value_EN": "a pale gray halo ring dotted in three shades of yellow, with pale gray triangular panels and small yellow and orange triangles inside, and short gray bars above"
+          }
+        ],
+        "img_PNGName": "attr_haloNTS-333",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Neck", "#BodyPart_Shoulder"],
+        "Laterality": null,
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "薄灰色の襟",
+            "value_EN": "pale gray collar"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "少し肩出しされている",
+        "Note_EN": "Slightly off-the-shoulder"
+      },
+      {
+        "Formation": "humanoid",
+        "BodyPart": ["#BodyPart_Chest", "#BodyPart_Waist"],
+        "Laterality": null,
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ローマ風と昭和レトロ風を兼ね揃えた青いゴスロリ衣装",
+            "value_EN": "blue gothic lolita outfit combining Roman style and Japanese Showa-retro style"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "humanoid",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "小柄で可愛らしい体格",
+            "value_EN": "petite and cute build"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "humanoid",
+        "BodyPart": ["#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "灰色のリボンがあしらわれた靴底が高めな青と薄灰色の靴",
+            "value_EN": "blue and pale gray thick-soled shoes adorned with gray ribbons"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      }
+    ],
+    "ColorPalette": [
+      {
+        "Role": "#ColorRole_Primary",
+        "Hex": "#FFCB13",
+        "ColorName_JP": null,
+        "ColorName_EN": null,
+        "AppliesTo": [
+          "#BodyPart_Hair",
+          "#BodyPart_Eye",
+          "#BodyPart_Tail",
+          "#BodyPart_Halo"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Secondary",
+        "Hex": "#D3DBDC",
+        "ColorName_JP": null,
+        "ColorName_EN": null,
+        "AppliesTo": [
+          "#BodyPart_Arm",
+          "#BodyPart_Waist",
+          "#BodyPart_Back",
+          "#BodyPart_Halo"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Accent",
+        "Hex": "#FFA634",
+        "ColorName_JP": null,
+        "ColorName_EN": null,
+        "AppliesTo": [
+          "#BodyPart_Hair",
+          "#BodyPart_Eye",
+          "#BodyPart_Waist",
+          "#BodyPart_Tail",
+          "#BodyPart_Halo"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#F9FF9C",
+        "ColorName_JP": null,
+        "ColorName_EN": null,
+        "AppliesTo": [
+          "#BodyPart_Hair",
+          "#BodyPart_Ear",
+          "#BodyPart_Waist",
+          "#BodyPart_Tail",
+          "#BodyPart_Halo"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#F0F3ED",
+        "ColorName_JP": null,
+        "ColorName_EN": null,
+        "AppliesTo": [
+          "#BodyPart_Ear",
+          "#BodyPart_Neck",
+          "#BodyPart_Back",
+          "#BodyPart_Tail",
+          "#BodyPart_Foot",
+          "#BodyPart_Halo"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#A4DAEF",
+        "ColorName_JP": null,
+        "ColorName_EN": null,
+        "AppliesTo": [
+          "#BodyPart_Eye",
+          "#BodyPart_Neck",
+          "#BodyPart_Chest",
+          "#BodyPart_Foot"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#5B77A8",
+        "ColorName_JP": null,
+        "ColorName_EN": null,
+        "AppliesTo": ["#BodyPart_Neck", "#BodyPart_Foot"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      }
+    ],
+    "RelationNotes_JP": "英皇国や英州諸国で製造された個体とはよく外交目的で各々の関係者（主人または製造関係者）とお茶を交わす一面が見受けられる。しかし「111(アイズ)」ら雄志結国で製造された個体およびその関係者については少し気まずい一面があるらしく……",
+    "RelationNotes_EN": "Is often seen having tea, for diplomatic purposes, with units built in Internic.Kingdom and the Internation States and with their respective associates (such as: masters or manufacturing staff). However, she reportedly feels a little awkward around units built in United.Heroic.Nation, such as '111(Ize)', and their associates...",
+    "Summary_JP": "量産販売型ではあるが、3桁ゾロ目の数字を持つ「マスタートリプル」という特殊クラスの個体で、とりわけその開発用333番機である彼女は「22(フジ)」「トレッド」といった11号機型、および「111(アイズ)」「222(ドッペル)」「222(ペルゲン)」といった111番機系列の設計を結集させた集大成とも言える個体である。\n「3(ナオ)」や「33(ミサ)」をも遥かに上回る交友・交信能力の持ち主で、おっとりしている幼い見た目に反して人慣れした積極性はとても計り知れない…………たまに時計や音響機器にも話し掛けるほど饒舌な一面もあるが。",
+    "Summary_EN": "MasterTriples are a mass-produced retail type, yet form a special class of units bearing three-digit repdigit numbers. Among them, she, the Mk.333 for development, can be called the culmination that brings together the designs of the Unit.11 lineage, such as '22(Twin-twina)' and 'Treidre'', and the Mk.111 line-series, such as '111(Ize)', '222(Doppels)' and '222(Pelgäns)'.\nHer social and communication abilities far surpass even those of '3(Treiya)' and '33(Thirthrey)', and contrary to her easygoing, childlike appearance, her well-practiced assertiveness toward people is truly immeasurable... though she also has such a talkative side that she sometimes even strikes up conversations with clocks and audio equipment.",
+    "Backgrounds_JP": "英州諸国との技術的外交目的でも開発された個体のため、製造は南英州諸国のアローナ工業に委託された。ただ途中とある理由でアローナ工業が国際ヒューマノイド学会から脱退表明を公表し333番機製造先との外交が途絶えてしまったため、以後 彼女の初回稼働と量産版の「333(サザンカ)」らの設計は止むを得ず九蓮国で行われている。",
+    "Backgrounds_EN": "As she was also developed for the purpose of technological diplomacy with the Internation States, her manufacture was outsourced to Athrɶna Industries in the South Internations. However, partway through, Athrɶna Industries announced its withdrawal from the International Humanoid Society for a certain reason, severing diplomatic ties with the Mk.333 manufacturer. Since then, her initial activation and the design of her mass-produced versions such as '333(Thirthenca)' have had no choice but to be carried out in LotusNinea.",
+    "NumerospecStats": {
+      "NumerospecAbout_JP": "万物と会話（交信・通信）できる",
+      "NumerospecAbout_EN": "Can converse with all things (as communing and communicating)",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook.", "about_JP": "333 → 3 + 3 + 3 → 9。Decoz「Single Digit Numbers」", "about_EN": "333 → 3 + 3 + 3 → 9. Decoz (Single Digit Numbers)" },
+        { "Topic": "Angel", "TopicValue": 333, "value_JP": "取り組んでいる使命が広がる中で、必要な知識が得られると信じて行動を続けること。", "value_EN": "Continuing to act as one's calling grows, trusting that the knowledge needed will arrive in time.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-3/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-3/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "של״ג", "value": "シン＝歯/太陽・ラメッド＝突き棒・ギメル＝投げ棒/ラクダ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
+    }
   },
   {
     "Num": "343-cub",
@@ -2340,7 +2917,7 @@
     "Num": "361-sq",
     "Num_Badge": "361SQ",
     "Progress": "notProceeded",
-    "SameMPSeries_DBLink": [{ "_DB": "SelfSecondary", "Num": 361 }],
+    "AnotherVersions_DBLink": [{ "_DB": "SelfSecondary", "Num": 361 }],
     "Name_JP": "361(キャディネ)\n19²(キャディネ)",
     "Name_EN": "361(Caddinéf)\n19²(Caddinéf)",
     "FormalName_JP": "ナンバーテールズ キャレ・ディズネフ(同位異格361番機)",
@@ -2388,7 +2965,7 @@
   },
   {
     "Num": "400-dev",
-    "Num_Badge": "400B",
+    "Num_Badge": "400DV",
     "Progress": "notProceeded",
     "AnotherVersions_DBLink": [{ "_DB": "SelfSecondary", "Num": "400-gc" }],
     "SameMPSeries_DBLink": [
@@ -2409,16 +2986,14 @@
     "GenderType": "Neutral",
     "Class": ["百倍番(ハンドレッズデジッツ)", "カレンド"],
     "Backgrounds_JP": "「100倍数の年は閏年でないが、400倍数だと閏年」という（グレゴリオ暦の）400年周期法則から命名された",
-    "Backgrounds_EN": "Named after the Gregorian 400-year rule: years divisible by 100 are not leap years, but years divisible by 400 are leap years."
+    "Backgrounds_EN": "Named after (the Gregorian) 400-year rule: years divisible by 100 are not leap years, but years divisible by 400 are leap years."
   },
   {
     "Num": 444,
     "Num_Badge": "444",
     "isTriple": false,
     "Progress": "released",
-    "AnotherVersions_DBLink": [
-      { "_Work": "NumberTales", "_DB": "SelfSecondary", "Num": "444-mp" }
-    ],
+    "AnotherVersions_DBLink": [{ "_DB": "SelfSecondary", "Num": "444-mp" }],
     "Name_JP": "444(シテン)",
     "Name_EN": "444(Quad-emperone)",
     "Images": {
@@ -2484,7 +3059,7 @@
     "Unlike_EN": "Things that do not fit established theory",
     "AppearanceDetail": [
       {
-        "Formation": "humanoid",
+        "Formation": "corefolder",
         "BodyPart": ["#BodyPart_Waist"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_NumberMark",
@@ -2711,8 +3286,8 @@
         "Attrs": [
           {
             "AttrLabel": "#DesignAttr_Overview",
-            "value_JP": "水色のレギンス",
-            "value_EN": "light blue leggings"
+            "value_JP": "裾が広がった水色のパンツ",
+            "value_EN": "light blue pants with flared hems"
           }
         ],
         "img_PNGName": null,
@@ -2793,7 +3368,7 @@
         "Hex": "#FFD47A",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Neck", "#BodyPart_Chest"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -2818,7 +3393,7 @@
         "Hex": "#C9CDCB",
         "ColorName_JP": "副色（衣装）",
         "ColorName_EN": "Secondary Color (Costume)",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Back", "#BodyPart_Waist"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -2849,8 +3424,8 @@
       "TalkingTone_EN": "Ze speaks in a lofty, weighty register, referring to zirself as 'wagahai' and addressing others as 'kikun', 'shokun', or 'kiden'. Zir dignified bearing and deep respectfulness show directly in zir speech, and ze attaches the honorific '-dono' to others' names. When something unexpected happens and ze grows flustered, however, zir first person slips to 'boku' and zir second person to 'kimi', and zir tone turns flustered to match.",
       "TopicPreference_JP": "理論で説明できる話題を好み、数学や物理の裏付けがある方向へ会話を運びたがる。基礎理論によって証明できる特異点のような題材には特に強い関心を示す。逆に理論に乗らない話題は扱いあぐね、説明を避けるか話を打ち切ろうとする。",
       "TopicPreference_EN": "Ze favors topics explicable by theory, and likes to steer conversation toward whatever has mathematical or physical backing. Ze shows particularly strong interest in subject matter such as singularities, which fundamental theory can prove. Conversely, ze is at a loss with topics that do not fit established theory, and will either avoid explaining them or try to cut the conversation short.",
-      "TalkFrequency_JP": "自分の得意分野を振られると自ら進んで長く語り、話が長くなって相手から切り上げられることも少なくない。専門的すぎて誰も話題に触れてこないことは自覚しており、相手が興味を示した時は逃すまいと饒舌になる。",
-      "TalkFrequency_EN": "When a topic in zir field of expertise comes up, ze takes the lead and speaks at length — often long enough that the other party cuts the conversation short. Ze is aware that zir subjects are too specialized for anyone else to raise, so when someone does show interest, ze grows voluble, determined not to let the chance slip away.",
+      "TalkFrequency_JP": "自分の得意分野を振られると「いいだろう」と応じて自ら進んで長く語り、話が長くなって相手から切り上げられることも少なくない。切り上げられた時は相手の言葉を繰り返して「……そうか」と引き下がる。専門的すぎて誰も話題に触れてこないことは自覚しており、相手が興味を示した時は逃すまいと饒舌になる。",
+      "TalkFrequency_EN": "When a topic in zir field of expertise comes up, ze answers \"Very well\" and takes the lead, speaking at length — often long enough that the other party cuts the conversation short. When cut short, ze repeats the other party's words back and withdraws with a \"...I see.\" Ze is aware that zir subjects are too specialized for anyone else to raise, so when someone does show interest, ze grows voluble, determined not to let the chance slip away.",
       "PreferredTopics_JP": "論文で読んだ内容や数学の話題、とりわけ微分方程式のような物理学的な代数学の話を好んで持ち出す。所属クラス「スクエアエリート」と平方数の関係についての推測も語りたがる。主人には理知的な成功を授けるという形で話を運ぶ。",
       "PreferredTopics_EN": "Ze likes to bring up what ze has read in academic papers and topics in mathematics — above all physics-oriented algebra such as differential equations. Ze is also eager to expound zir conjecture about the relationship between zir class, the 'SquareElites', and square numbers. With zir master, ze frames the conversation around bestowing intellectual success.",
       "AvoidedTopics_JP": "理論に乗らないことや、理論以外の原因で起きた想定外の事態に触れられることを避ける。そうした場面では自分のプライドを守りたいがために様子が不安定になり、口調が崩れて「自分の所為ではない」と弁明する方向へ話を逸らす。",
@@ -2886,7 +3461,7 @@
         },
         {
           "value_JP": "「我輩の完璧な計算によると、このプログラムは精巧に動き天体位置の計算を容易に－－って、はぁ?! 取得できてないだとぉ!? 馬鹿な!! 僕のデータにないぞ!!? 僕の導き出した理論に間違いなど!!! エラーコードは…………『API取得失敗』？……あー…………心配するな、つまり少なくとも僕－－ｺﾞﾎﾝ!! 我輩の所為ではないぞ！」",
-          "value_EN": "\"By my perfect calculations, this program shall run with precision and render the computation of celestial positions a trivial matter—— wha, huh?! It hasn't retrieved anything?! Impossible!! That's not in my data!!? There's no way the theory I worked out is wrong!!! The error code is...... 'API retrieval failure'? ...Ahh...... Don't worry. I mean, at the very least, it's my—— *Ahem*!! It is NOT BY my doing!\"",
+          "value_EN": "\"By my perfect calculations, this program shall run with precision and render the computation of celestial positions a trivial matter—— wha, huh?! It hasn't retrieved anything?! Impossible!! That's not in my data!!? There's no way the theory I worked out is wrong!!! The error code is...... 'API retrieval failure'? ...Ahh...... Don't worry. I mean, at the very least, it's not my—— *Ahem*!! It is NOT BY my doing!\"",
           "about_JP": "（理論以外の原因で）想定外の事態が起きた時",
           "about_EN": "When something unforeseen occurs (from a cause outside of theory)"
         }
@@ -2896,7 +3471,12 @@
     "Summary_EN": "Although sold as a mass-production model, this unit belongs to the special \"MasterTriple\" class with a three-digit repdigit number and performance that rivals regular two-digit units.\nIn particular, ze — the original developer-exclusive build — possesses a manifesting power that even surpasses 4(Forna) and 44(Folfourn), and, having never once failed, receives extremely high praise for making virtually anything come true in zir dignified presence... except for those times when something \"extremely unlucky and unforeseen\" happens to occur.",
     "NumerospecStats": {
       "NumerospecAbout_JP": "完璧な理論に則り物事を実現する",
-      "NumerospecAbout_EN": "Realizes things in accordance with perfect theory"
+      "NumerospecAbout_EN": "Realizes things in accordance with perfect theory",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。", "value_EN": "Creativity and self-expression through words or the arts.", "about_JP": "444 → 4 + 4 + 4 → 12 → 1 + 2 → 3。Decoz「Single Digit Numbers」", "about_EN": "444 → 4 + 4 + 4 → 12 → 1 + 2 → 3. Decoz (Single Digit Numbers)" },
+        { "Topic": "Angel", "TopicValue": 444, "value_JP": "宇宙とのつながりに安心を見いだし、待ち望んだことが形になるのを迎えること。", "value_EN": "Finding reassurance in one's connection to the universe as something long awaited takes shape.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-4/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-4/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "תמ״ד", "value": "タヴ＝印・メム＝水・ダレット＝扉/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -2979,7 +3559,7 @@
       { "Faction": "国際ヒューマノイド技術学会" }
     ],
     "FromArea": { "Area": "英皇国" },
-    "Class": ["トリプルエイツ", "バーチャリティテールズ", "国際協議個体"],
+    "Class": ["バーチャリティテールズ", "国際協議個体", "ポリポテンザーレン"],
     "Backgrounds_JP": "SI接頭辞「ki(キロバイナリ)」の半分に相当する指数に由来\nなお、国際ヒューマノイド技術学会協賛による特殊な型式シリーズの個体となる",
     "Backgrounds_EN": "Named from the exponent corresponding to half of the SI prefix 'ki(kilo binary)'.\nNote: This unit is a special model series sponsored by the International Humanoid Technology Society."
   },
@@ -2988,9 +3568,7 @@
     "Num_Badge": "555",
     "Progress": "notProceeded",
     "isTriple": false,
-    "AnotherVersions_DBLink": [
-      { "_Work": "NumberTales", "_DB": "SelfSecondary", "Num": "555-mp" }
-    ],
+    "AnotherVersions_DBLink": [{ "_DB": "SelfSecondary", "Num": "555-mp" }],
     "Name_JP": "555(ハイファイブ)",
     "Name_EN": "555(High-Fiver)",
     "FormalName_JP": "ナンバーテールズ555番機",
@@ -3010,9 +3588,7 @@
     "Num_Badge": "666",
     "Progress": "released",
     "isTriple": false,
-    "AnotherVersions_DBLink": [
-      { "_Work": "NumberTales", "_DB": "SelfSecondary", "Num": "666-mp" }
-    ],
+    "AnotherVersions_DBLink": [{ "_DB": "SelfSecondary", "Num": "666-mp" }],
     "Name_JP": "666(リリス)",
     "Name_EN": "666(Lilith)",
     "Images": {
@@ -3290,7 +3866,7 @@
         "Hex": "#BC8797",
         "ColorName_JP": "主色",
         "ColorName_EN": "Primary Color",
-        "AppliesTo": ["#BodyPart_Halo", "#BodyPart_Neck"],
+        "AppliesTo": ["#BodyPart_Hair", "#BodyPart_Ear", "#BodyPart_Tail"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -3359,7 +3935,15 @@
     "Summary_EN": "Although sold as a mass-production model, this unit belongs to the special \"MasterTriple\" class with a three-digit repdigit number and performance that rivals regular two-digit units.\nIn particular, she — the original developer-exclusive build — possesses grace and sensitivity that stand alongside 6(Sics) and 66(Sixis), and is full of confidence in her own talents.\nYet that bewitching potential can at times drive her toward \"devil-like\" impulses of deadly sin...",
     "NumerospecStats": {
       "NumerospecAbout_JP": "自分の本能を認知し開花させる",
-      "NumerospecAbout_EN": "Helps one recognize and bloom their own instincts"
+      "NumerospecAbout_EN": "Helps one recognize and bloom their own instincts",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook.", "about_JP": "666 → 6 + 6 + 6 → 18 → 1 + 8 → 9。Decoz「Single Digit Numbers」", "about_EN": "666 → 6 + 6 + 6 → 18 → 1 + 8 → 9. Decoz (Single Digit Numbers)" },
+        { "Topic": "Angel", "TopicValue": 666, "value_JP": "自分の軸を保つ中で、内にある輝きがはっきりし、周囲にも届いていく時期。", "value_EN": "A time to stay grounded as one's inner light becomes more apparent and reaches others.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-6/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-6/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "תרס״ו", "value": "タヴ＝印・レーシュ＝頭・サメフ＝柱・ヴァヴ＝鉤", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gematria", "TopicValue": 666, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 666, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 666, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "ThisMasters": [
       {
@@ -3380,13 +3964,13 @@
     "SameMPSeries_DBLink": [{ "_DB": "SelfSecondary", "Num": 729 }],
     "Name_JP": "729(ズィライノイル)\n9³(ズィライノイル)",
     "Name_EN": "729(Si'weineul)\n9³(Si'weineul)",
-    "FormalName_JP": "ナンバーテールズ729番想定機",
-    "FormalName_EN": "NumberTales Assumed of #729",
+    "FormalName_JP": "ナンバーテールズ729番想定機\nナンバーテールズ キュビクザール・ノイン",
+    "FormalName_EN": "NumberTales Assumed of #729\nNumberTales Unit.Kubikzahl-IX",
     "CodeName_JP": "七二九, 9³",
     "CodeName_EN": "Seven-Two-Nine, 9³",
     "ModelNumber": "APHR-NT SXP.III",
-    "ModelName_JP": "ナンバーテールズ特殊個体：セクストパワーサード\nナンバーテールズ キュビクザール・ノイン",
-    "ModelName_EN": "NumberTales Special Model: Sextpower-III\nNumberTales Unit.Kubikzahl-IX",
+    "ModelName_JP": "ナンバーテールズ特殊個体：セクストパワーサード\nキュビクザール型ハイナンバーテールズ9号機",
+    "ModelName_EN": "NumberTales Special Model: Sextpower-3rd\nKubikzahl-Series HighNumberTales Unit.9",
     "GenderType": "Neutral",
     "Belonging": [
       { "Faction": "百花繚乱研究所" },
@@ -3397,6 +3981,7 @@
     "Class": [
       "キュビクザール型",
       "ヒューマノイド開発部(シンフォニー.X)",
+      "ポリポテンザーレン",
       "国際協議個体"
     ]
   },
@@ -3414,8 +3999,8 @@
     "Images": {
       "concept_PNGName": "cnsp_imgNTS-777",
       "conceptAlt_PNGName": [
-        "cnsp_imgNTS-777,NTS-777JPC",
-        "cnsp_imgNTS-777,NTS-777JP-orig"
+        "cnsp_imgNTS-777,NTS-777JP",
+        "cnsp_imgNTS-777,NTS-777JP-Purged"
       ]
     },
     "FormalName_JP": "ナンバーテールズ777番機",
@@ -3428,7 +4013,7 @@
     "ModelName_JP": "ナンバーテールズ3倍型7号機(777番機)",
     "ModelName_EN": "NumberTales EXtended By.3 Type Unit.7 (Mk.777)",
     "GenderType": "MaleNeutral",
-    "Class": ["マスタートリプル"],
+    "Class": ["マスタートリプル", "ワノマチ"],
     "Height_cm": 161,
     "Weight_kg": [
       { "value": 50 },
@@ -3581,6 +4166,7 @@
       },
       {
         "Formation": null,
+        "Detachable": true,
         "BodyPart": ["#BodyPart_Back", "#BodyPart_Chest"],
         "Laterality": null,
         "DesignElement": "#Element_CostumeItem",
@@ -3634,7 +4220,7 @@
         "Hex": "#C1A072",
         "ColorName_JP": "主色",
         "ColorName_EN": "Primary Color",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Hair", "#BodyPart_Ear", "#BodyPart_Tail"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -3644,7 +4230,7 @@
         "Hex": "#8B9BAC",
         "ColorName_JP": "主色(衣装)",
         "ColorName_EN": "Primary Color (Costume)",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Leg"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -3674,7 +4260,7 @@
         "Hex": "#FFD47A",
         "ColorName_JP": "サブアクセントカラー",
         "ColorName_EN": "Sub Accent Color",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Tail"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -3684,7 +4270,11 @@
         "Hex": "#FFA634",
         "ColorName_JP": "副色（衣装）",
         "ColorName_EN": "Secondary Color (Costume)",
-        "AppliesTo": null,
+        "AppliesTo": [
+          "#BodyPart_Back",
+          "#BodyPart_Chest",
+          "#BodyPart_FaceMaking"
+        ],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -3696,7 +4286,13 @@
     "Backgrounds_EN": "Derived from the old form of the kanji for joy (\"㐂\").",
     "NumerospecStats": {
       "NumerospecAbout_JP": "自分に拡張された機能に応じた効果をもたらす",
-      "NumerospecAbout_EN": "Produces effects in accordance with functions expanded for oneself"
+      "NumerospecAbout_EN": "Produces effects in accordance with functions expanded for oneself",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。", "value_EN": "Creativity and self-expression through words or the arts.", "about_JP": "777 → 7 + 7 + 7 → 21 → 2 + 1 → 3。Decoz「Single Digit Numbers」", "about_EN": "777 → 7 + 7 + 7 → 21 → 2 + 1 → 3. Decoz (Single Digit Numbers)" },
+        { "Topic": "Angel", "TopicValue": 777, "value_JP": "これまでの学びを生かした選択が霊的な成長につながり、周りにも良い影響を及ぼすこと。", "value_EN": "Choices informed by earlier learning leading to spiritual growth that benefits others as well.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-7/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-7/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "תשע״ז", "value": "タヴ＝印・シン＝歯/太陽・アイン＝目・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 777, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -3710,8 +4306,8 @@
     "Images": {
       "concept_PNGName": "cnsp_imgNTS-777JP",
       "conceptAlt_PNGName": [
-        "cnsp_imgNTS-777,NTS-777JPC",
-        "cnsp_imgNTS-777,NTS-777JP-orig"
+        "cnsp_imgNTS-777,NTS-777JP",
+        "cnsp_imgNTS-777,NTS-777JP-Purged"
       ]
     },
     "FormalName_JP": "ナンバーテールズ777番機-ジャックポット",
@@ -3720,7 +4316,7 @@
     "ModelName_JP": "ナンバーテールズ特殊個体:ラッキーセブンアール(777番機-ジャックポット)",
     "ModelName_EN": "NumberTales Special Model: Lucky.7R (Mk.777.Jackpot)",
     "GenderType": "MaleNeutral",
-    "Class": ["マスタートリプル"],
+    "Class": ["マスタートリプル", "ワノマチ"],
     "Height_cm": 161,
     "Weight_kg": [
       { "value": 50 },
@@ -3860,6 +4456,7 @@
       },
       {
         "Formation": "corefolder",
+        "Detachable": true,
         "BodyPart": ["#BodyPart_Interchangeable", "#BodyPart_Chest"],
         "Laterality": null,
         "DesignElement": "#Element_CostumeItem",
@@ -3876,6 +4473,7 @@
       },
       {
         "Formation": "humanoid",
+        "Detachable": true,
         "BodyPart": ["#BodyPart_Back", "#BodyPart_Chest"],
         "Laterality": null,
         "DesignElement": "#Element_CostumeItem",
@@ -3949,7 +4547,7 @@
         "Hex": "#FFD47A",
         "ColorName_JP": "副色",
         "ColorName_EN": "Secondary Color",
-        "AppliesTo": null,
+        "AppliesTo": ["#BodyPart_Tail"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -3979,7 +4577,15 @@
     "Summary_EN": "Although sold as a mass-production model, this unit belongs to the \"MasterTriple\" class with a three-digit repdigit number and performance equal to regular two-digit units, and is especially specialized in functional expandability.\nThe \"VIIx3.R (Lucky Seven-R)\" variant, provided as an expansion sample, equips a slot-game mechanism on the back expansion I/O controller, and is intended not only for entertainment scenes but also for applications such as countermeasures against gambling addiction.\nNaturally, the back expansion unit is detachable, so the soft corefolder-like texture remains intact.",
     "NumerospecStats": {
       "NumerospecAbout_JP": "スロットゲーム拡張アドオンにより運勢を娯楽的に見せる",
-      "NumerospecAbout_EN": "Shows fortune in an entertainment-oriented way via a slot-game expansion addon"
+      "NumerospecAbout_EN": "Shows fortune in an entertainment-oriented way via a slot-game expansion addon",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 3, "value_JP": "創造性、言葉や芸術での自己表現。", "value_EN": "Creativity and self-expression through words or the arts.", "about_JP": "777 → 7 + 7 + 7 → 21 → 2 + 1 → 3。Decoz「Single Digit Numbers」", "about_EN": "777 → 7 + 7 + 7 → 21 → 2 + 1 → 3. Decoz (Single Digit Numbers)" },
+        { "Topic": "Angel", "TopicValue": 777, "value_JP": "これまでの学びを生かした選択が霊的な成長につながり、周りにも良い影響を及ぼすこと。", "value_EN": "Choices informed by earlier learning leading to spiritual growth that benefits others as well.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-7/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-7/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "תשע״ז", "value": "タヴ＝印・シン＝歯/太陽・アイン＝目・ザイン＝武器", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 777, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": "777（ジャックポット）", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "PlainNumber", "TopicValue": "㐂", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
@@ -3987,9 +4593,7 @@
     "Num_Badge": "888",
     "Progress": "released",
     "isTriple": false,
-    "VariantModels_DBLink": [
-      { "_Work": "NumberTales", "_DB": "SelfSecondary", "Num": "888-mp" }
-    ],
+    "VariantModels_DBLink": [{ "_DB": "SelfSecondary", "Num": "888-mp" }],
     "Name_JP": "888(ムゲン)",
     "Name_EN": "888(Infy)",
     "Images": {
@@ -4006,15 +4610,15 @@
     "ModelName_EN": "NumberTales Final-Renovated Type Unit.8 (Mk.888)",
     "RaceType": "PortableHumanoid(PhoenixType)",
     "GenderType": "Neutral",
-    "Class": ["マスタートリプル", "最終型ハイナンバーズ"],
+    "Class": ["マスタートリプル", "最終型ハイナンバーズ", "東龍卦"],
     "Height_cm": 156,
     "Weight_kg": { "hideText": "？？？" },
     "BustSize": "A",
     "TailsUnit": [
       {
         "TailShapeType": "#TailShapeType_BirdTailOnly",
-        "Count": 1,
-        "Segment": 1,
+        "Count": null,
+        "TailsUnit_PNGName": "attr_tailsUnitNTS-888",
         "Note_JP": "左右の翼部と尾羽が3つの「8」のような模様をしている",
         "Note_EN": "The left and right wings and tail feathers have a pattern resembling three '8's."
       }
@@ -4049,13 +4653,13 @@
       {
         "Formation": null,
         "BodyPart": ["#BodyPart_FaceMaking"],
-        "Laterality": null,
+        "Laterality": "#Lat_Center",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
           {
             "AttrLabel": "#DesignAttr_Position",
-            "value_JP": "額に大きく",
-            "value_EN": "Large on the forehead"
+            "value_JP": "額の中央に大きく",
+            "value_EN": "large in the center of the forehead"
           },
           {
             "AttrLabel": "#DesignAttr_Color",
@@ -4124,7 +4728,7 @@
       {
         "Formation": null,
         "BodyPart": ["#BodyPart_Eye"],
-        "Laterality": null,
+        "Laterality": "#Lat_Both",
         "DesignElement": "#Element_Motif",
         "Attrs": [
           {
@@ -4135,7 +4739,7 @@
           {
             "AttrLabel": "#DesignAttr_Overview",
             "value_JP": "「8∞8」を両目で分けたような瞳孔",
-            "value_EN": "pupils divided like '8∞8'"
+            "value_EN": "pupils that together resemble '8∞8' split across both eyes"
           }
         ],
         "img_PNGName": null,
@@ -4268,11 +4872,10 @@
         "ColorName_JP": "副色",
         "ColorName_EN": "Secondary Color",
         "AppliesTo": [
-          "#BodyPart_Hair",
+          "#BodyPart_Chest",
           "#BodyPart_Shoulder",
           "#BodyPart_Arm",
-          "#BodyPart_Foot",
-          "#BodyPart_FaceMaking"
+          "#BodyPart_Foot"
         ],
         "Formation": null,
         "Note_JP": null,
@@ -4310,7 +4913,7 @@
         "Hex": "#FFA79B",
         "ColorName_JP": "副色（衣装）",
         "ColorName_EN": "Secondary Color (Costume)",
-        "AppliesTo": ["#BodyPart_Arm"],
+        "AppliesTo": ["#BodyPart_Hair", "#BodyPart_Arm"],
         "Formation": null,
         "Note_JP": null,
         "Note_EN": null
@@ -4330,7 +4933,14 @@
     "Backgrounds_EN": "The first Final-Renovated Type High-Numbers unit, and a different model type from the mass-production Mk.888, '888(Octachtate)'.\nZir blessing is a product of coincidence — (details omitted)",
     "NumerospecStats": {
       "NumerospecAbout_JP": "富を？？？",
-      "NumerospecAbout_EN": "Manage wealth to ????"
+      "NumerospecAbout_EN": "Manage wealth to ????",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 6, "value_JP": "世話、保護、身近な人への責任。", "value_EN": "Care, protection, and responsibility to those close to us.", "about_JP": "888 → 8 + 8 + 8 → 24 → 2 + 4 → 6。Decoz「Single Digit Numbers」", "about_EN": "888 → 8 + 8 + 8 → 24 → 2 + 4 → 6. Decoz (Single Digit Numbers)" },
+        { "Topic": "Angel", "TopicValue": 888, "value_JP": "足りなさにとらわれず、今の目的に必要なものが良い時機に得られると信じること。", "value_EN": "Trusting that what one needs for the present purpose will come in time and easing concerns about scarcity.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/repeating-number-8/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/repeating-number-8/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "תתפ״ח", "value": "タヴ＝印・ペー＝口/隅・ヘット＝中庭/壁", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Gematria", "TopicValue": 888, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 888, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     },
     "ThisMasters": [
       {
@@ -4349,9 +4959,7 @@
     "Num_Badge": "999",
     "Progress": "notProceeded",
     "isTriple": false,
-    "VariantModels_DBLink": [
-      { "_Work": "NumberTales", "_DB": "SelfSecondary", "Num": "999-mp" }
-    ],
+    "VariantModels_DBLink": [{ "_DB": "SelfSecondary", "Num": "999-mp" }],
     "Name_JP": "999(カンスト)",
     "Name_EN": "999(Counstop)",
     "FormalName_JP": "ナンバーテールズ999番機",
@@ -4371,8 +4979,7 @@
     "TailsUnit": [
       {
         "TailShapeType": "#TailShapeType_BirdTailOnly",
-        "Count": 1,
-        "Segment": 1,
+        "Count": null,
         "Note_JP": "左右の翼部と尾羽が3つの「9」のような模様をしている",
         "Note_EN": "The left and right wings and tail feathers have a pattern resembling three '9's."
       }
@@ -4540,8 +5147,8 @@
         "Attrs": [
           {
             "AttrLabel": "#DesignAttr_Overview",
-            "value_JP": "青・紫・マゼンタのイヤリング",
-            "value_EN": "earrings in blue, purple, and magenta"
+            "value_JP": "左耳の青・紫・マゼンタのイヤリング",
+            "value_EN": "earrings in blue, purple, and magenta on the left ear"
           }
         ],
         "img_PNGName": null,
@@ -4556,8 +5163,8 @@
         "Attrs": [
           {
             "AttrLabel": "#DesignAttr_Overview",
-            "value_JP": "黄・橙・マゼンタのイヤリング",
-            "value_EN": "earrings in yellow, orange, and magenta"
+            "value_JP": "右耳の黄・橙・マゼンタのイヤリング",
+            "value_EN": "earrings in yellow, orange, and magenta on the right ear"
           }
         ],
         "img_PNGName": null,
@@ -4566,7 +5173,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": null,
+        "BodyPart": ["#BodyPart_Tail"],
         "Laterality": null,
         "DesignElement": "#Element_Motif",
         "Attrs": [
@@ -4818,18 +5425,18 @@
       }
     ],
     "ConversationPattern": {
-      "TalkingTone_JP": "フレンドリーで若者言葉を顕著に使う、極めて陽気でギャルらしい話し方をする。ネット文化やサブカルチャーへの知見は深いが、ヲタク特有の口語表現はあまり使わない。ただし自分へ強い好意を向けられると、途端に乙女のように言葉が崩れて恥ずかしがることがある。",
-      "TalkingTone_EN": "Speaks in an extremely cheerful, gyaru-like manner, friendly and heavy on youth slang. Although she has deep knowledge of internet culture and subcultures, she rarely uses otaku-specific turns of phrase. However, the moment strong affection is directed at her, her words fall apart and she turns bashful like a maiden.",
+      "TalkingTone_JP": "フレンドリーで若者言葉を顕著に使う、極めて陽気でギャルらしい話し方をする。主人を「ヲタク君」と呼びかけながら、「～てんね」「～だかんね」のように音を崩した語尾で話す。ネット文化やサブカルチャーへの知見は深いが、ヲタク特有の口語表現はあまり使わない。ただしたまに若者言葉の中に『チョベリグ』『ジーマー』『マヂ』のような一昔前のギャル語が混じったり、自分へ強い好意を向けられると途端に乙女のように言葉が崩れて恥ずかしがることがある。",
+      "TalkingTone_EN": "Speaks in an extremely cheerful, gyaru-like manner, friendly and heavy on youth slang. She keeps addressing her master as 'ヲタク君' as she talks, with slurred, clipped sentence endings such as '～てんね' and '～だかんね'. Although she has deep knowledge of internet culture and subcultures, she rarely uses otaku-specific turns of phrase. However, her youth slang is occasionally sprinkled with dated gyaru slang such as 'choberigu' (super good), 'jiimaa' and 'maji' (both meaning 'for real'), and the moment strong affection is directed at her, her words fall apart and she turns bashful like a maiden.",
       "TopicPreference_JP": "相手の趣向や活動・趣味がどんなものであっても寛容に受け止め、自分から興味を示して話を広げていく。ナンバーテールズの世代の境界に立つ個体として、先輩個体と後輩個体の話題を橋渡しするような会話運びをすることが多い。",
       "TopicPreference_EN": "She accepts whatever tastes, activities, or hobbies the other person has with an open mind, showing interest herself and expanding the conversation from there. As a unit standing at the boundary between NumberTales generations, she often steers conversations in a way that bridges topics between senior and junior units.",
       "TalkFrequency_JP": "コミュニケーション力が高く、自分から積極的に話しかけたり絡んだりする。研究室内のムードメーカーとして場の空気を明るく保つように会話を回すが、自分への評判や好意が話題になると急に口数が減って照れ隠しに走ることがある。",
       "TalkFrequency_EN": "Highly communicative, she actively strikes up conversations and engages with others. As a mood-maker in the lab, she keeps the atmosphere bright and keeps the conversation flowing, but when her own reputation or the affection others feel for her comes up, she suddenly goes quiet and resorts to hiding her embarrassment.",
-      "PreferredTopics_JP": "学生などの期待の新人と談笑する話題を好み、ゲームセンターで獲得できる景品の話にも強い関心を示す。ネット文化・創作物・サブカルチャーの話題やアスキーアートの話も得意分野。（同型の「22(フジ)」や同番の「33(ミサ)」、自分の設計が活かされた「マスタートリプル」たちの話題もよく口にする。）",
+      "PreferredTopics_JP": "学生などの期待の新人と談笑することを好み、ゲームセンターで獲得できる景品の話にも強い関心を示す。ネット文化・創作物・サブカルチャーの話題やアスキーアートの話も得意分野。（同型の「22(フジ)」や同番の「33(ミサ)」、自分の設計が活かされた「マスタートリプル」たちの話題もよく口にする。）",
       "PreferredTopics_EN": "She enjoys chatting with promising newcomers such as students, and shows strong interest in talk about prizes won at arcades. Topics on internet culture, creative works, and subcultures — as well as ASCII art — are her specialty. (She also often brings up same-type 22(Twin-twina), same-number 33(Thirthrey), and the MasterTriples that inherited aspects of her design.)",
       "AvoidedTopics_JP": "個性や趣味を型にはめて「普通」であることを問うような話題を好まない。また、恋愛話や自分自身へ向けられた好意・評判の話題は照れてしまうため、はぐらかして流そうとする傾向がある。",
       "AvoidedTopics_EN": "She dislikes topics that force individuality or hobbies into a mold and demand that one be \"normal\". She also tends to dodge and deflect romance talk, as well as any discussion of the affection or praise directed at her, since it makes her flustered.",
-      "ConversationNotes_JP": "他人への好意や関心は積極的に示す一方、他人から自分への強い好意には未熟な節があり、時々乙女のように恥ずかしがる一面を見せる。先輩個体にも後輩個体にも分け隔てなく親しく接するため、その距離感の近さに戸惑ってしまった個体への対応に四苦八苦することもある。",
-      "ConversationNotes_EN": "While she actively expresses her own goodwill and interest toward others, she is immature when it comes to receiving strong affection, and at times shows a maidenly, bashful side. Because she treats senior and junior units alike with equal familiarity, she sometimes struggles to handle units who have become confused by just how close she gets.",
+      "ConversationNotes_JP": "他人への好意や関心は積極的に示す一方、他人から自分への強い好意には未熟な節があり、時々乙女のように恥ずかしがる一面を見せる。主人の頑張りはまず褒め、そのうえで手伝いを申し出たり無理をしないよう釘を刺したりする。先輩個体にも後輩個体にも分け隔てなく親しく接するため、その距離感の近さに戸惑ってしまった個体への対応に四苦八苦することもある。",
+      "ConversationNotes_EN": "While she actively expresses her own goodwill and interest toward others, she is immature when it comes to receiving strong affection, and at times shows a maidenly, bashful side. She first praises her master's hard work, then offers to help or warns against overdoing it. Because she treats senior and junior units alike with equal familiarity, she sometimes struggles to handle units who have become confused by just how close she gets.",
       "DialogueExamples": [
         {
           "value_JP": "「ヲタク君今日もめちゃがんばってんね！あーしも手伝おっか？」",
@@ -4861,16 +5468,21 @@
     "Backgrounds_EN": "Developed as an intermediate design in preparation for releasing mass-produced commercial units assigned three-digit numbers.",
     "NumerospecStats": {
       "NumerospecAbout_JP": "ありのままを表現させる",
-      "NumerospecAbout_EN": "Encourages expression of one's true self"
+      "NumerospecAbout_EN": "Encourages expression of one's true self",
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 33, "value_JP": "マスター数33/6。教え導くこと。3の表現力と6の世話・責任を、人を支える方向に用いる。ケイローは複合数33を「人とのつながり、愛情や援助による実り」と読む。", "value_EN": "Master number 33/6. Teaching and guiding others. The expressiveness of 3 and the care and responsibility of 6 help support others. Cheiro associates the compound number 33 with relationships and rewards that come from affection or help.", "about_JP": "3 × 11 → 33（マスター数。一桁まで進めると6）。Decoz「Master Numbers」。ケイロー『Cheiro’s Book of Numbers』第XIII章（24と同じ読み）", "about_EN": "3 × 11 → 33 (master number, or 6 when reduced to one digit). Decoz (Master Numbers). Cheiro’s Book of Numbers, chapter XIII (same reading as 24)" },
+        { "Topic": "Angel", "TopicValue": 33, "value_JP": "活動を広げながら、使命に役立つ知恵や支援を求めること。", "value_EN": "Seeking knowledge and support for one's calling as the work expands.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/30-34/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/30-34/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "ל״ג", "value": "ラメッド＝突き棒・ギメル＝投げ棒/ラクダ", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Kikkyo", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 33, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
     "Num": "64-sxp",
     "Num_Badge": "64XP",
     "Progress": "released",
-    "AnotherVersions_DBLink": [
-      { "_Work": "NumberTales", "_DB": "Primary", "Num": 64 }
-    ],
+    "AnotherVersions_DBLink": [{ "_DB": "Primary", "Num": 64 }],
     "Name_JP": "ゼフィア\n64(ゼフィア)",
     "Name_EN": "Secvier\n64(Secvier)",
     "Images": {
@@ -4885,7 +5497,7 @@
     "SPCodeName_EN": "Six-Four",
     "ModelNumber": "APHR-NT SXP.II",
     "ModelName_JP": "ナンバーテールズ特殊個体：セクストパワーセカンド(仮設新64番機)",
-    "ModelName_EN": "NumberTales Special Model: Sextpower-II (Tentative New-Mk.64)",
+    "ModelName_EN": "NumberTales Special Model: Sextpower-2nd (Tentative New-Mk.64)",
     "GenderType": "FemaleNeutral",
     "Belonging": [
       { "Faction": "国際ヒューマノイド技術学会" },
@@ -4895,6 +5507,7 @@
     "Class": [
       "キャレ型",
       "キュビクザール型",
+      "ポリポテンザーレン",
       "ヒューマノイド開発部(シンフォニー.XVI)",
       "国際協議個体",
       "バイナリーコンストレイント"
@@ -5202,13 +5815,22 @@
     "Backgrounds_JP": "「64(ムトシ)」の不祥事を受け、64番機の再設計個体として密かに開発が進められていた個体。\n3桁番号を持つ量産販売型の開発試験機として外注開発しているハイナンバーズ個体：「キャレ型」シリーズ・「キュビザール型」シリーズの基本設計も担っている。",
     "Backgrounds_EN": "Following the misconduct case of '64(Sixforns)', this unit was secretly developed as a redesigned successor for Mk.64.\nAs an outsourced HighNumbers testbed for mass-production sale models with three-digit numbers, it also serves as a core baseline design for both the 'Carré' series and the 'Kubikzahl' series.",
     "NumerospecStats": {
-      "NumerospecAbout_JP": { "hideText": "非公開" }
+      "NumerospecAbout_JP": { "hideText": "非公開" },
+      "MotifCommentaries": [
+        { "Topic": "Numerology", "TopicValue": 1, "value_JP": "独立、創始、率先して道を開く。", "value_EN": "Independence, initiative, and the drive to lead the way.", "about_JP": "64 → 6 + 4 → 10 → 1 + 0 → 1。Decoz「Single Digit Numbers」", "about_EN": "64 → 6 + 4 → 10 → 1 + 0 → 1. Decoz (Single Digit Numbers)" },
+        { "Topic": "Angel", "TopicValue": 64, "value_JP": "心が弾むことに意識を向け、自分らしく過ごせる環境を育てること。", "value_EN": "Paying attention to what excites one and cultivating conditions that make it easier to be oneself.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/60-64/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/60-64/" },
+        { "Topic": "HebrewNumeral", "TopicValue": "ס״ד", "value": "サメフ＝柱・ダレット＝扉/魚", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Folklore", "TopicValue": 64, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "Meisu", "TopicValue": 64, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
+        { "Topic": "PlainNumber", "TopicValue": "2⁶, 4³, 8²", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+      ]
     }
   },
   {
     "Num": "9x9",
     "Num_Badge": "9x9",
     "Progress": "notProceeded",
+    "AnotherVersions_DBLink": [{ "_DB": "Primary", "Num": 81 }],
     "Name_JP": "81(クック)\n9²(クック)",
     "Name_EN": "81(Neuf-neuf)\n9²(Neuf-neuf)",
     "FormalName_JP": "ナンバーテールズ キャレ・ネフ(仮設9x9番機)",
@@ -5224,7 +5846,12 @@
       { "Faction": "レゾンデイトルカンパニー" }
     ],
     "FromArea": { "Area": "神皇国" },
-    "Class": ["9倍2桁番", "キャレ型", "キャレ型ハイナンバーズ開発部"],
+    "Class": [
+      "9倍2桁番",
+      "キャレ型",
+      "キャレ型ハイナンバーズ開発部",
+      "ポリポテンザーレン"
+    ],
     "AnivDay": [
       {
         "Day": { "Month": 9, "DayOfMonth": 9 },
@@ -5241,113 +5868,110 @@
     "Backgrounds_EN": "A prototype designed for estimation purposes as part of the HighNumbers development budget plan led by 81(Eightone) and related units."
   },
   {
-    "Num": "%",
-    "Num_Badge": "DIV",
-    "Progress": "notProceeded",
-    "AnotherRegions_DBLink": {
-      "_Work": "FLInvestigator78",
-      "_DB": "PrimaryDealer",
-      "Card": { "Suit": "Dealer", "Num": 79 }
-    },
-    "Name_JP": "錦野 舞",
-    "Name_EN": "Dancy Actressilk",
-    "RaceType": "Human",
+    "Num": "3/3",
+    "Num_Badge": "Dv3",
+    "Progress": "unprofiled",
+    "AI_Optout": true,
+    "isTriple": false,
+    "FormalName_JP": "D-Vines 3番機",
+    "FormalName_EN": "D-Vines Mk.3",
+    "ModelNumber": "ADPR-DV 3/3",
+    "RaceType": "DeviatableHumanoid(TaleBeastType)",
+    "GenderType": "Neutral",
     "Belonging": [{ "Faction": "シンフォニー.X" }],
-    "Class": ["開発者", "ヒューマノイド開発部(シンフォニー.X)"],
-    "BustSize": "B",
-    "Age": 24,
-    "ForMasterCalling_JP": "クライアントさん",
-    "ForMasterCalling_EN": "Client-san",
-    "RelationNotes_JP": "ナンバーテールズ開発者である零(カズナイ)姉弟の後輩。妹:歌嫁は同じくしてかつ百花繚乱研究所のアシスタントを行なっている。",
-    "RelationNotes_EN": "Junior to the Norumber siblings, developers of NumberTales. Her sister, Phonia, is also an assistant at the 100 Beauties Lab.",
-    "Backgrounds_JP": "ちなみに運命線探偵としての錦野舞は、妹:歌嫁を含めおよそ7年前のパラレル存在に相当する",
-    "Backgrounds_EN": "Note: as a FateLine Investigators, Dancy Actressilk corresponds to a parallel existence from about 7 years ago, including her sister Phonia Actressilk.",
-    "InStory_JP": "シンフォニー.X(ツェーン)に所属後、量産販売型ナンバーテールズの相場的販売コストを抑えた互換個体ユニットの開発・提供を百花繚乱研究所（の主に零零(カズナイレイ)）と提携して行なっている",
-    "InStory_EN": "After joining Symphony.XVI(Sechzehn), she has been developing and providing compatible unit models with reduced market cost for mass-produced NumberTales in partnership with the 100 Beauties Lab. (mainly with Zera Norumber).",
-    "Relation": {
-      "Related": [{ "Num": "∞", "RelationLabel": ["brother|sister"] }]
-    },
-    "RelationTo_Primary": {
-      "Related": [
-        { "Num": 78, "RelationLabel": ["hadInCommision"] },
-        {
-          "Num": "0",
-          "RelationLabel": ["pioneer"],
-          "Reply": { "RelationLabel": ["successor_nearly"] }
-        },
-        {
-          "Num": "00",
-          "RelationLabel": ["pioneer_nearly"],
-          "Reply": { "RelationLabel": ["successor_nearly"] }
-        }
-      ]
-    }
+    "Class": ["D-Vines"],
+    "Backgrounds_JP": "ちなみに3で割った整数は9の剰余が一定にならない",
+    "Backgrounds_EN": "Note: the integer divided by 3 does not have a constant remainder of 9",
+    "AdditionalDesigned_JP": "原案：散狐アタスト(https://misskey.io/@atast)",
+    "AdditionalDesigned_EN": "Original Concept：Atast(https://misskey.io/@atast)"
   },
   {
-    "Num": "∞",
-    "Num_Badge": "INF",
-    "Progress": "notProceeded",
-    "AnotherRegions_DBLink": {
-      "_Work": "FLInvestigator78",
-      "_DB": "PrimaryDealer",
-      "Card": { "Suit": "Dealer", "Num": 80 }
-    },
-    "Name_JP": "錦野 歌嫁",
-    "Name_EN": "Phonia Actressilk",
-    "RaceType": "Human",
-    "Class": ["ゼミアシスタント"],
-    "BustSize": "B",
-    "Age": 24,
-    "ForMasterCalling_JP": "クライアントさん",
-    "ForMasterCalling_EN": "Client-san",
-    "RelationNotes_JP": "ナンバーテールズ開発者である零(カズナイ)姉弟の後輩。姉:舞は同じくしてシンフォニー.X(ツェーン)に所属し黒薔薇国へ単身赴任している",
-    "RelationNotes_EN": "Junior to the Norumber siblings, developers of NumberTales. Her sister, Dancy, belongs to Symphony.XVI(Sechzehn) and is on a solo assignment in the Black Rose Kingdom.",
-    "Backgrounds_JP": "ちなみに運命線探偵としての錦野歌嫁は、姉:舞を含めおよそ7年前のパラレル存在に相当する",
-    "Backgrounds_EN": "Note: as a FateLine Investigators, Phonia Actressilk corresponds to a parallel existence from about 7 years ago, including her sister Dancy Actressilk.",
-    "InStory_JP": "百花繚乱研究所の本体である元藤・千歳研究室にてN3US大学の大学院修士課程を卒業後、一時的な就職活動を経て同研究室で博士課程に進学し 主に零百(カズナイハゲム)の作業補助などといったゼミのアシスタントを務めている",
-    "InStory_EN": "After graduating from the master's program at N3US University in the Dr.Wisterigen & Dr.Thouser Seminar, which is the mainbase of the 100 Beauties Lab, she temporarily job-hunted before entering the doctoral program at the same laboratory, where she mainly serves as an assistant in seminars such as assisting Hudret Norumber.",
-    "Relation": {
-      "Related": [{ "Num": "%", "RelationLabel": ["brother|sister"] }]
-    },
-    "RelationTo_Primary": {
-      "Related": [
-        { "Num": 8, "RelationLabel": ["hadInCommision"] },
-        { "Num": 87, "RelationLabel": ["hadInCommision"] },
-        {
-          "Num": "0",
-          "RelationLabel": ["pioneer_nearly"],
-          "Reply": { "RelationLabel": ["successor"] }
-        },
-        {
-          "Num": "00",
-          "RelationLabel": ["pioneer"],
-          "Reply": { "RelationLabel": ["successor"] }
-        }
+    "Num": "7/7",
+    "Num_Badge": "Dv7",
+    "Progress": "unprofiled",
+    "isTriple": false,
+    "Name_JP": "ナッチ",
+    "Name_EN": "Sevec",
+    "Images": {
+      "concept_PNGName": "DVines/cnsp_imgNTS-Dv7",
+      "conceptAlt_PNGName": [
+        "cnsp_imgNTS-Dv7,NTS-Dv22",
+        "cnsp_imgNTS-Dv22,NTS-Dv7"
       ]
-    }
+    },
+    "AI_Optout": true,
+    "FormalName_JP": "D-Vines 7番機",
+    "FormalName_EN": "D-Vines Mk.7",
+    "ModelNumber": "ADPR-DV 7/7",
+    "RaceType": "DeviatableHumanoid(TaleBeastType)",
+    "GenderType": "Neutral",
+    "Belonging": [{ "Faction": "シンフォニー.X" }],
+    "Class": ["D-Vines"],
+    "AdditionalDesigned_JP": "原案：散狐アタスト(https://misskey.io/@atast)",
+    "AdditionalDesigned_EN": "Original Concept：Atast(https://misskey.io/@atast)"
+  },
+  {
+    "Num": "8/8",
+    "Num_Badge": "Dv8",
+    "Progress": "unprofiled",
+    "AI_Optout": true,
+    "isTriple": false,
+    "FormalName_JP": "D-Vines 8番機",
+    "FormalName_EN": "D-Vines Mk.8",
+    "ModelNumber": "ADPR-DV 8/8",
+    "RaceType": "DeviatableHumanoid(TaleBeastType)",
+    "GenderType": "Neutral",
+    "Belonging": [{ "Faction": "シンフォニー.X" }],
+    "Class": ["D-Vines"],
+    "AdditionalDesigned_JP": "原案：散狐アタスト(https://misskey.io/@atast)",
+    "AdditionalDesigned_EN": "Original Concept：Atast(https://misskey.io/@atast)"
+  },
+  {
+    "Num": "22/22",
+    "Num_Badge": "Dv22",
+    "Progress": "unprofiled",
+    "isTriple": false,
+    "Name_JP": "ニニィ",
+    "Name_EN": "Twibie",
+    "Images": {
+      "concept_PNGName": "DVines/cnsp_imgNTS-Dv22",
+      "conceptAlt_PNGName": [
+        "cnsp_imgNTS-Dv22,NTS-Dv7",
+        "cnsp_imgNTS-Dv7,NTS-Dv22"
+      ]
+    },
+    "AI_Optout": true,
+    "FormalName_JP": "D-Vines 22番機",
+    "FormalName_EN": "D-Vines Mk.22",
+    "ModelNumber": "ADPR-DV 22/22",
+    "RaceType": "DeviatableHumanoid(TaleBeastType)",
+    "GenderType": "FemaleNeutral",
+    "Belonging": [{ "Faction": "シンフォニー.X" }],
+    "Class": ["D-Vines"],
+    "AdditionalDesigned_JP": "原案：散狐アタスト(https://misskey.io/@atast)",
+    "AdditionalDesigned_EN": "Original Concept：Atast(https://misskey.io/@atast)"
   },
   {
     "Num": 1000,
     "Num_Badge": "1000",
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "isTriple": false,
-    "VariantModels_DBLink": [
-      { "_Work": "NumberTales", "_DB": "Primary", "Num": "000" }
-    ],
+    "VariantModels_DBLink": [{ "_DB": "Primary", "Num": "000" }],
     "Name_JP": "1000(センリ)",
     "Name_EN": "1000(Millodie)",
     "Images": {
+      "concept_PNGName": "DevelopperAndAgents/cnsp_imgNTS-1000",
       "corefolder_PNGPath": ["1000/emstk_corefolderNTS-1000-1"]
     },
-    "FormalName_JP": "ナンバーテールズ ツェール(仮設1000番機)",
-    "FormalName_EN": "NumberTales Unit.Zheull(Tentative Mk.1000)",
+    "FormalName_JP": "ナンバーテールズ ツェール(仮設1000番機)\nナンバーテールズ キュビクザール・ヌル+ツェーン",
+    "FormalName_EN": "NumberTales Unit.Zheull(Tentative Mk.1000)\nNumberTales Unit.Kubikzahl-Null+Zhen",
     "CodeName_JP": "千",
     "CodeName_EN": "Thousand",
     "SPCodeName_JP": "(10の乗数, 旋律)",
     "SPCodeName_EN": "(Multiplier of 10, Melodie)",
     "ModelNumber": "APHR-NT 0+[KRZ]X",
-    "ModelName_JP": "ナンバーテールズ キュビクザール・ヌル+ツェーン\nナンバーテールズ 仮設最終型0+10号機",
-    "ModelName_EN": "NumberTales Unit.Kubikzahl-0+X\nNumberTales Tentative Final-Renovated Type Unit.0+10",
+    "ModelName_JP": "ナンバーテールズ 仮設最終型0+10号機\nキュビクザール型ハイナンバーテールズ0+10号機",
+    "ModelName_EN": "NumberTales Tentative Final-Renovated Type Unit.0+10\nKubikzahl-Series HighNumberTales Unit.0+10",
     "GenderType": "FemaleNeutral",
     "Belonging": [
       { "Faction": "百花繚乱研究所" },
@@ -5362,6 +5986,7 @@
       "キュビクザール型",
       "ヒューマノイド開発部(シンフォニー.X)"
     ],
+    "BustSize": "B",
     "TailsUnit": [
       {
         "TailShapeType": "#TailShapeType_Fox",
@@ -5371,6 +5996,7 @@
         "Note_EN": null
       }
     ],
+    "ConceptAge": 23,
     "AnivDay": [
       {
         "Day": { "Month": 7, "DayOfMonth": 6 },
@@ -5386,6 +6012,130 @@
     "ThirdPersonCalling_EN": "he/she; [*by name]",
     "ForMasterCalling_JP": "クライアントさん",
     "ForMasterCalling_EN": "Client-san",
+    "ColorPalette": [
+      {
+        "Role": "#ColorRole_Primary",
+        "Hex": "#EF9D46",
+        "ColorName_JP": "主色",
+        "ColorName_EN": "Primary Color",
+        "AppliesTo": [
+          "#BodyPart_Hair",
+          "#BodyPart_Ear",
+          "#BodyPart_Chest",
+          "#BodyPart_Tail"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Primary",
+        "Hex": "#8C857B",
+        "ColorName_JP": "主色(衣装)",
+        "ColorName_EN": "Primary Color (Costume)",
+        "AppliesTo": [
+          "#BodyPart_Shoulder",
+          "#BodyPart_Arm",
+          "#BodyPart_Chest",
+          "#BodyPart_Waist"
+        ],
+        "Formation": "humanoid",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Accent",
+        "Hex": "#CCC31B",
+        "ColorName_JP": "メインアクセントカラー（瞳, アクセサリー）",
+        "ColorName_EN": "Main Accent Color (Eye Color, Accessory Color)",
+        "AppliesTo": ["#BodyPart_Eye", "#BodyPart_Chest"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Accent",
+        "Hex": "#84A252",
+        "ColorName_JP": "メインアクセントカラー（アクセサリー）",
+        "ColorName_EN": "Main Accent Color (Accessory Color)",
+        "AppliesTo": ["#BodyPart_Neck", "#BodyPart_Hand", "#BodyPart_Waist"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Accent",
+        "Hex": "#94795A",
+        "ColorName_JP": "サブアクセントカラー（アクセサリー）",
+        "ColorName_EN": "Sub Accent Color (Accessory Color)",
+        "AppliesTo": ["#BodyPart_Foot"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#BDAA10",
+        "ColorName_JP": "副色（瞳, 衣装）",
+        "ColorName_EN": "Secondary Color (Costume)",
+        "AppliesTo": ["#BodyPart_Eye", "#BodyPart_Waist", "#BodyPart_Leg"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#BCC6CB",
+        "ColorName_JP": "副色（衣装）",
+        "ColorName_EN": "Secondary Color (Costume)",
+        "AppliesTo": ["#BodyPart_Neck", "#BodyPart_Leg"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#E6EAE7",
+        "ColorName_JP": "補助色",
+        "ColorName_EN": "Auxiliary Color",
+        "AppliesTo": ["#BodyPart_Shoulder", "#BodyPart_Neck"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_CommonOverride",
+        "Hex": "#FFEBD6",
+        "ColorName_JP": "肌色",
+        "ColorName_EN": "Skin Color",
+        "AppliesTo": ["#BodyPart_Head", "#BodyPart_Arm", "#BodyPart_Hand"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_CommonOverride",
+        "Hex": "#FDA274",
+        "ColorName_JP": "舌色",
+        "ColorName_EN": "Tongue Color",
+        "AppliesTo": ["#BodyPart_Head", "#BodyPart_Cheek"],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_CommonOverride",
+        "Hex": "#F8F3E7",
+        "ColorName_JP": "体毛の色",
+        "ColorName_EN": "Fur Skin Color",
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Waist"],
+        "Formation": "corefolder",
+        "Note_JP": null,
+        "Note_EN": null
+      }
+    ],
+    "Summary_JP": "3桁番号への拡張と国際進出に加担することとなった錦野姉妹による、「ナンバーテールズ仮設1000番機」。\nキュビクザール型ハイナンバーズの設計を筆頭とした基礎研究に加え、ナンバーテールズと別件の\"ある経緯によって\"設計された。\nとはいえ彼女が完成したのはやはり「729(ズィライノイル)」や「999(カンスト)」などの安定開発後だった。\nなおこちらも「000(チトセ)」と同様、見た目どころか挙動や仕草などでさえ\"誰かにとても良く似せた\"外観をしている……",
+    "Summary_EN": "The 'NumberTales Tentative #1000', created by the Actressilk sisters, who came to take part in the expansion to three-digit numbers and the international advancement.\nIn addition to basic research led by the design of the Kubikzahl-Series HighNumbers, she was designed separately from NumberTales 'through a certain circumstance.'\nEven so, her completion came, as expected, only after the stable development of units such as '729(Si'weineul)' and '999(Counstop)'.\nAnd just like '000(Thouser)', not only her appearance but even her behavior and gestures have been 'made to look VERY SIMILAR to someone'...",
     "InStory_JP": "錦野舞の内定と錦野歌嫁の博士課程進学のためにシンフォニー.Xのインターンシップで試験開発され、729(ズィライノイル)や999(カンスト)の後続機として完成した。稀に錦野姉妹の代理として登場する",
     "InStory_EN": "It had been developed as a test during an internship at Symphony.X for the appointment of Dancy Actressilk and the advancement of Phonia Actressilk to the doctoral program, and was completed as the successor to 729(Si'weineul) and 999(Counstop). She occasionally appears as a proxy for the  Actressilk sisters."
   }
