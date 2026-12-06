@@ -421,3 +421,6 @@ FodyWeavers.xsd
 
 # wrangler ローカルキャッシュ
 .wrangler/
+
+# ロールプレイ写しの同期: クローンの場所（環境ごと・tools/sync-roleplay-consumers.mjs --paths）
+tools/roleplay-consumers.local.json
