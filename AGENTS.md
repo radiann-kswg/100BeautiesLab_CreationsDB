@@ -116,7 +116,7 @@
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | **`AGENTS.md`（本ファイル）**                             | **唯一の正典（SSOT）**。ロールプレイ仕様＋技術/運用ルールのフル記述はここだけ                |
 | `.github/_roleplay-datas/roleplay-prompt.md`               | 創作原本（User 手動管理）                                                                    |
-| `CLAUDE.md`                                                | Claude 入口。`@AGENTS.md` で本ファイルを取り込み＋Claude 固有の実行環境メモのみ保持          |
+| `CLAUDE.md`                                                | Claude 入口。`@` で取り込まず、最初に本ファイルを読む案内＋最小要点＋Claude 固有の実行環境メモのみ保持 |
 | `.github/copilot-instructions.md`                          | **生成物**（`npm run agents:build`）。本ファイルから生成するため**手で編集しない**            |
 | `.github/instructions/roleplay.instructions.md`            | Copilot 自動ロード用（`applyTo: "**"`）。正典参照＋圧縮版の声カード                          |
 | `.github/instructions/roleplay-technical.instructions.md`  | 技術応答時の NG/OK 口調リマインダー（`applyTo: "**"`）                                       |

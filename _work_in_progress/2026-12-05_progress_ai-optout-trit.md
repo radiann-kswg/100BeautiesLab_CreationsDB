@@ -94,7 +94,17 @@ User の入力で `true` → `null` にした DB は、除外から「非推奨�
 
 **流す順番を守ること。** CreationsAI の `sync-dataset.yml` は毎朝 6:00 JST に addon-ai-tag の最新を自動で取り込む。CreationsAI の修正より先に null を含む develop を addon-ai-tag へマージすると、画像の事前検証（`getImageRecordPolicy` の「AI_Optout は boolean が必要です」）で毎朝のビルドが止まる。
 
-1. **CreationsAI を先に**（master へ PR）。下書きをローカルブランチ `claude/project-thread-8n90to`（`63b5349`、未 push・未テスト）に置いてある。
+1. **CreationsAI を先に**（master へ PR）。→ **2026-12-05 仕上げ済み・draft PR [#12](https://github.com/radiann-kswg/100BeautiesLab_CreationsAI/pull/12)**（`claude/project-thread-8n90to` の `6f99058`）。User が develop / addon-ai-tag を先に push したため、毎朝の再生成は PR マージまで止まる（run 47490166084）。
+   - テスト 48/48 成功。最新 addon-ai-tag（`eda85858`）でビルド・検証が成功：キャラ 1516、許可 202（190 → +12。FLInvestigator78 Primary 10・PrimaryDealer 2）、非推奨 16（その 12 件＋SCG Regioministrators 4）。UL Primary は Progress で 0 件のまま。
+   - 追加で直したもの: `map.get() ?? false` が null を false に潰していた箇所、作品単位の `AI_Optout` がテキスト側の判定に入っていなかった箇所。
+   - Codex レビューの P2 を 3 件修正（`a041c2c`・`2e4360c`・`e96d14b`）: カテゴリの null は 3 軸マッチャの選択結果だけで決める（タイトル単独マップは master と同じく true だけ）／Images 以外（部位図・TailsUnit・DB_Image）で宣言した持ち主画像にも非推奨を登録する。最終コミットで Claude・Codex とも指摘なし、CI 成功。最新 addon-ai-tag（`5db76b2a`）でビルド・検証が成功し、現行データの出力は変わらない。マージは User。
+   - Worker の許可表には Progress（AI_Unready）判定が無い。Progress だけで CreationsAI が除外しているレコードは 356 件（うち今回 null で開いた FLI78 54・UL Primary 98、以前からの差が NT SelfSecondary 119・SemiPrimary 48 など 204）。User 決定（2026-12-05 15:51 JST、develop スレッド。sub1 での「現状のまま」を更新）: **Worker にも Progress 判定を足す**。実装は sub1。CreationsAI（`scripts/lib/policy.js`）にそろえる点:
+     - 場所: `pkg/cloudflare/scripts/build-ai-image-policy.mjs` の `flags` / `allowed` 判定（182 行付近）。
+     - 値: `data/db_meta.json` の `General.$VarsDef.$EnumDef_Progress[*].AI_Unready`。未宣言なら `isForSecondary === true` で代替し、どちらにも当たらないエントリがあれば許可にせずビルドを止める。
+     - `_Commons` / `_Secondaries._Commons` 適用後のレコードの Progress で判定する。Progress を持たないレコードには適用しない。
+     - 共有画像（Issue #5）: `_DBCrossLinkPath` で参照する側が Progress だけで止まっているときは、持ち主レコードの画像を拒否しない。共有画像の拒否に数えるのは権利軸（`Works_Hidden` / `DB_Hidden` / `AI_Optout` / `isPrivate` / カテゴリ別 `AI_Optout` / `Images_AIOptout`）だけ。
+     - 見込み: CreationsAI が Progress だけで外している約 356 件が Worker の許可から外れる。Worker 再デプロイと R2/D1 同期は User 承認後。
+   - 以下は着手前のメモ。
    - 済: `scripts/lib/policy.js`（作品・DB・カテゴリの null を許可＋`discouraged: true`、カテゴリは Kleene or で合成、レコードは boolean のまま）、`scripts/build-dataset.js`（`resolveAssetAIOptout` で非推奨の実画像を集め、`isDiscouraged()` で `preferred_reference_images` から外す）。
    - 残: `buildDerivedAiHints`（build-dataset.js 581 行付近）にも非推奨を除いた images を渡す／`validate-dataset.js` に「代表参照へ非推奨画像が入っていない」検査／`scripts/lib/policy.test.js` と `image-policy.test.js`（DB null の fixture）／`aiTrainingPolicySummary`（policy.json の説明文）／AGENTS.md の「`AI_Optout` は宣言時 boolean 必須」と「UnauthedLogica は Works_Hidden」（現データでは Works_Hidden なし）の記述更新。
 2. **addon-ai-tag**（develop をマージ）

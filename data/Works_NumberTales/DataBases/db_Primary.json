@@ -49811,8 +49811,8 @@
         "TailShapeType": "#TailShapeType_FoxBranched",
         "Count": 8,
         "Branches": [
-          { "Laterality": "#Lat_Upper", "TailCount": 1, "ClusterCount": 2 },
-          { "Laterality": "#Lat_Lower", "TailCount": 7, "ClusterCount": 1 }
+          { "Laterality": "#Lat_Upper", "TailCount": 7, "ClusterCount": 2 },
+          { "Laterality": "#Lat_Lower", "TailCount": 1, "ClusterCount": 1 }
         ],
         "Note_JP": null,
         "Note_EN": null
