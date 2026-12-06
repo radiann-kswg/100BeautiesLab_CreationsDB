@@ -24,6 +24,11 @@
  *   node tools/sync-roleplay-consumers.mjs --root ..               # 差分の一覧（書き込みなし）
  *   node tools/sync-roleplay-consumers.mjs --root .. --repo NTsMedalGame --write
  *   node tools/sync-roleplay-consumers.mjs --root .. --check       # 差分があれば終了コード 1
+ *   node tools/sync-roleplay-consumers.mjs --paths my-paths.json   # クローンの場所をリポジトリごとに指定
+ *
+ *   クローンが兄弟フォルダに並んでいない環境では、`dir` → クローンの場所を書いた JSON
+ *   （`{ "paths": { "APHRNTs_100": "C:/..." } }`）を `--paths` で渡す。省略時は
+ *   tools/roleplay-consumers.local.json があれば読む（Git 管理外・環境ごと）。載っていない `dir` は `--root` 配下を見る。
  *
  * @author 100BeautiesLab.
  * @version 1.0.0
@@ -377,6 +382,7 @@ function parseArgs(argv) {
     check: false,
     json: false,
     manifest: null,
+    paths: null,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -392,6 +398,7 @@ function parseArgs(argv) {
         .map((x) => x.trim())
         .filter(Boolean);
     else if (a.startsWith("--manifest")) opt.manifest = val();
+    else if (a.startsWith("--paths")) opt.paths = val();
     else if (a === "-h" || a === "--help") opt.help = true;
     else throw new Error(`不明な引数: ${a}`);
   }
@@ -465,7 +472,9 @@ export function run(manifest, ctx) {
     const name = consumer.dir || consumer.repo.split("/").pop();
     if (ctx.repos && !ctx.repos.some((r) => r === name || r === consumer.repo))
       continue;
-    const repoDir = resolve(ctx.root, name);
+    const repoDir = ctx.paths?.[name]
+      ? resolve(ctx.paths[name])
+      : resolve(ctx.root, name);
     const base = {
       repo: consumer.repo,
       dir: name,
@@ -576,7 +585,7 @@ async function main() {
   const opt = parseArgs(process.argv.slice(2));
   if (opt.help) {
     console.log(
-      "usage: node tools/sync-roleplay-consumers.mjs [--root <兄弟クローンの親>] [--repo a,b] [--write] [--check] [--json]",
+      "usage: node tools/sync-roleplay-consumers.mjs [--root <兄弟クローンの親>] [--paths <dir→場所の JSON>] [--repo a,b] [--write] [--check] [--json]",
     );
     return;
   }
@@ -585,9 +594,22 @@ async function main() {
     : join(here, "roleplay-consumers.json");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   const root = resolve(dbRoot, opt.root);
+  // クローンの場所の上書き（環境ごと）。相対パスはその JSON の置き場所から解決する
+  const pathsFile = opt.paths
+    ? resolve(opt.paths)
+    : join(here, "roleplay-consumers.local.json");
+  let paths = null;
+  if (existsSync(pathsFile)) {
+    const raw = JSON.parse(readFileSync(pathsFile, "utf8")).paths || {};
+    paths = Object.fromEntries(
+      Object.entries(raw).map(([k, v]) => [k, resolve(dirname(pathsFile), v)]),
+    );
+  } else if (opt.paths)
+    throw new Error(`--paths のファイルがありません: ${pathsFile}`);
   const results = run(manifest, {
     dbRoot,
     root,
+    paths,
     repos: opt.repos,
     write: opt.write,
   });

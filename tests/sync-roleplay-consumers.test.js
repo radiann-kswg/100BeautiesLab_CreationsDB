@@ -500,6 +500,34 @@ describe("run の post", () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it("paths に載ったリポジトリは root ではなくその場所を見る", () => {
+    const root = mkdtempSync(join(tmpdir(), "rp-consumers-"));
+    try {
+      const dbRoot = join(root, "db");
+      const repo = join(root, "elsewhere", "moved-clone");
+      mkdirSync(dbRoot);
+      mkdirSync(repo, { recursive: true });
+      writeFileSync(join(dbRoot, "source.md"), "# 正本\n", "utf8");
+      writeFileSync(join(repo, "SOUL.md"), "# 正本\n", "utf8");
+      const manifest = {
+        sources: { src: "source.md" },
+        consumers: [
+          {
+            repo: "owner/Consumer",
+            base: "develop",
+            targets: [{ path: "SOUL.md", source: "src", mode: "full" }],
+          },
+        ],
+      };
+      const ctx = { dbRoot, root, repos: null, write: false };
+      expect(run(manifest, ctx).map((r) => r.status)).toEqual(["repo-missing"]);
+      const moved = run(manifest, { ...ctx, paths: { Consumer: repo } });
+      expect(moved.map((r) => r.status)).toEqual(["ok"]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });
 
 describe("run の notify", () => {

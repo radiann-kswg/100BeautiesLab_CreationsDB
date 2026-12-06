@@ -280,6 +280,15 @@ node tools/sync-roleplay-consumers.mjs --root .. --check         # 差分・要�
 
 - `--root` は兄弟クローンを並べた親フォルダ（既定 `..`）。クローンの名前は対応表の `dir`。各クローンは
   対応表の `base` ブランチを出しておく。
+- クローンが兄弟フォルダに並んでいない環境（2026-12-05 の移管後の PC など）では、`dir` → クローンの場所を
+  書いた JSON を `--paths <ファイル>` で渡す。省略時は `tools/roleplay-consumers.local.json` があれば読む
+  （Git 管理外。物理パスは環境ごとなので対応表には書かない）。載っていない `dir` は `--root` 配下を見る。
+  相対パスは JSON の置き場所から解決する。
+
+  ```json
+  { "paths": { "APHRNTs_100": "C:/Visual Studio Code UserFile/APHRNTs_100" } }
+  ```
+
 - 結果は `.cache/roleplay-consumers/report.json` にも書き出す（`--json` で標準出力にも出す）。
 - スクリプトは写しのファイルを書き換えるだけで、ブランチ作成・コミット・PR は行いません。毎朝の定期タスクが
   差分のあるリポジトリに下書き PR を出し、マージは User が行います。

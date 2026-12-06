@@ -19,6 +19,12 @@
 - `tools/patch-aihints.mjs` / `migrate-aihints.mjs` は `true` だけを拒否しており変更なし。仕様は `docs/aihints-spec.md`。
 - 下流への波及: なし（addon-ai-tag の AI API だけ）。反映には `cf-api-sync` の許可表再生成が要る。CreationsAI が `null` を読めるようになってから push すること。
 
+### ロールプレイ写しの同期ツールでクローンの場所をリポジトリごとに指定できるようにした（2026-12-06）
+
+- `tools/sync-roleplay-consumers.mjs` に `--paths <JSON>` を追加した。`{ "paths": { "<dir>": "<クローンの場所>" } }` に載ったリポジトリは `--root` ではなくその場所を見る。省略時は Git 管理外の `tools/roleplay-consumers.local.json` があれば読む。2026-12-05 の移管でクローンが複数のフォルダに分かれ、`--root ..` だけでは届かなくなったため。
+- 対応表 `tools/roleplay-consumers.json` の形は変えていない。`tests/sync-roleplay-consumers.test.js` に `paths` の検査を 1 件足した。
+- **下流への波及**: `tools/` `tests/` `docs/` の変更。下流がこのツールを除外していなければ、ツールとテストを対で取り込むこと。
+
 ### 作品・DB・カテゴリの `AI_Optout: null` を非推奨として定義（2026-12-05）
 
 - 作品・DB・二次創作カテゴリの `AI_Optout` に `null`（非推奨）を追加した。配下の素材は AI 利用を許可したまま、公式デザイン参照の自動選定から外す。画像/VRM フィールドの `null` と同じ意味で、層の合成は Strong Kleene の or（除外 `true` ＞ 非推奨 `null` ＞ 通常 `false`）。レコードの `AI_Optout` は従来どおり boolean のみ。
