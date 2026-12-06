@@ -50206,224 +50206,241 @@
       }
     ],
     "AIHints": {
-      "common": {
-        "identity_tags": [
-          "Fox (multicolored with ear markings and tip color)",
-          "diamond and heart-patterned ear markings",
-          "very long pink hair",
-          "lavender eyes",
-          "blue beaded necklace with heart pendant"
-        ],
-        "silhouette_features": [
-          "branching fox 8 tails",
-          "exactly 8 tails total: Upper: 1 tail in 2 clusters, Lower: 7 tails in 1 cluster, no more no less",
-          "average stature (about 157cm)",
-          "Fox (multicolored with ear markings and tip color)",
-          "very long pink hair",
-          "lavender eyes"
-        ],
-        "immutable_traits": [
-          "number '78' marking: The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78'"
-        ],
-        "expression_tendency": null,
-        "age_appearance": "young adult",
-        "palette_priority": {
-          "primary": "#FF8FAD",
-          "secondary": "#FFE1EA",
-          "accent": "#FF9E68"
-        },
-        "natural_language_description": null,
-        "reference_images": {
-          "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-78.png",
-          "concept": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-78.png"
-        }
-      },
-      "work_common": {
-        "reference_images": {
-          "corefolder_reference": [
-            "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/Ref_Vocabulary/concept-figure/cnsp-fg_NTsCoreFolder.png"
-          ],
-          "humanoid_reference": [
-            "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/Ref_Vocabulary/concept-figure/cnsp-fg_NTsHumanoid.png"
-          ]
-        }
-      },
-      "forms": {
-        "humanoid": {
-          "form_tags": ["humanoid form"],
-          "outfit_features": [
-            "blue beaded necklace with heart pendant",
-            "purple short-sleeve top with orange trim",
-            "orange skirt",
-            "blue gloves",
-            "purple shoes"
-          ],
-          "silhouette_notes": {
-            "body_description": [
-              "Fox (multicolored with ear markings and tip color)",
-              "very long pink hair",
-              "lavender eyes"
+        "common": {
+            "identity_tags": [
+                "Fox (multicolored with ear markings and tip color)",
+                "diamond and heart-patterned ear markings",
+                "very long pink hair",
+                "lavender eyes",
+                "blue beaded necklace with heart pendant"
             ],
-            "attached_items": ["diamond and heart-patterned ear markings"]
-          },
-          "immutable_constraints": null,
-          "negative_keywords": null,
-          "ai_tags": [
-            "humanoid form",
-            "branching fox 8 tails",
-            "average stature (about 157cm)",
-            "young adult",
-            "The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78'",
-            "Fox (multicolored with ear markings and tip color)",
-            "diamond and heart-patterned ear markings",
-            "very long pink hair",
-            "lavender eyes",
-            "blue beaded necklace with heart pendant",
-            "purple short-sleeve top with orange trim",
-            "orange skirt",
-            "blue gloves",
-            "purple shoes"
-          ],
-          "negative_visuals": [],
-          "natural_language_description": null,
-          "prompt_export": "humanoid form, branching fox 8 tails, average stature (about 157cm), young adult, The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78', Fox (multicolored with ear markings and tip color), diamond and heart-patterned ear markings, very long pink hair, lavender eyes, blue beaded necklace with heart pendant, purple short-sleeve top with orange trim, orange skirt, blue gloves, purple shoes",
-          "negative_prompt_export": "",
-          "reference_images": {
-            "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-78.png"
-          }
-        },
-        "corefolder": {
-          "form_tags": ["corefolder form"],
-          "outfit_features": ["blue beaded necklace with heart pendant"],
-          "silhouette_notes": {
-            "body_description": [
-              "spherical core body with the head as the only protruding part on top",
-              "Fox (multicolored with ear markings and tip color)",
-              "very long pink hair",
-              "lavender eyes"
+            "silhouette_features": [
+                "branching fox 8 tails",
+                "exactly 8 tails total: Upper: 7 tails in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
+                "average stature (about 157cm)",
+                "Fox (multicolored with ear markings and tip color)",
+                "very long pink hair",
+                "lavender eyes"
             ],
-            "attached_items": ["diamond and heart-patterned ear markings"]
-          },
-          "immutable_constraints": [
-            "do not render arms or hands",
-            "do not render legs or feet",
-            "do not dress in humanoid casual / fashion outfit"
-          ],
-          "negative_keywords": [
-            "feet",
-            "legs",
-            "shoes",
-            "high heels",
-            "arms",
-            "hands",
-            "hoodie",
-            "blazer",
-            "fashion outfit",
-            "bound by rope"
-          ],
-          "ai_tags": [
-            "corefolder form",
-            "branching fox 8 tails",
-            "average stature (about 157cm)",
-            "young adult",
-            "The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78'",
-            "Fox (multicolored with ear markings and tip color)",
-            "diamond and heart-patterned ear markings",
-            "very long pink hair",
-            "lavender eyes",
-            "blue beaded necklace with heart pendant"
-          ],
-          "negative_visuals": [
-            "purple short-sleeve top with orange trim",
-            "orange skirt",
-            "blue gloves",
-            "purple shoes"
-          ],
-          "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox (multicolored with ear markings and tip color); very long pink hair; lavender eyes, with the number '78' marking (The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78'); diamond and heart-patterned ear markings.",
-          "prompt_export": "corefolder form, branching fox 8 tails, average stature (about 157cm), young adult, The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78', Fox (multicolored with ear markings and tip color), diamond and heart-patterned ear markings, very long pink hair, lavender eyes, blue beaded necklace with heart pendant",
-          "negative_prompt_export": "purple short-sleeve top with orange trim, orange skirt, blue gloves, purple shoes",
-          "reference_images": {
-            "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-78.png",
-            "corefolder": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/corefolder/78/emstk_corefolderNTS-78-1.png",
-            "corefolder_arts": [
-              "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/arts/corefolders/2025-2026/art_imgNTS-78-corefolder.png"
-            ]
-          }
-        }
-      },
-      "alt_modes": null,
-      "concept_contains_forms": ["corefolder", "humanoid"],
-      "_meta": {
-        "structuralSourceHash": "sha256:7f3b1b4813641bd53caded6f7e395cd58ee4e77fb0e53864acc2fd62d652e74d",
-        "structuralEntries": {
-          "common.identity_tags": [
-            "Fox (multicolored with ear markings and tip color)",
-            "diamond and heart-patterned ear markings",
-            "very long pink hair",
-            "lavender eyes",
-            "blue beaded necklace with heart pendant"
-          ],
-          "common.silhouette_features": [
-            "branching fox 8 tails",
-            "exactly 8 tails total: Upper: 1 tail in 2 clusters, Lower: 7 tails in 1 cluster, no more no less",
-            "average stature (about 157cm)",
-            "Fox (multicolored with ear markings and tip color)",
-            "very long pink hair",
-            "lavender eyes"
-          ],
-          "common.immutable_traits": [
-            "number '78' marking: The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78'"
-          ],
-          "forms.humanoid.form_tags": ["humanoid form"],
-          "forms.humanoid.ai_tags": [
-            "humanoid form",
-            "branching fox 8 tails",
-            "average stature (about 157cm)",
-            "young adult",
-            "The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78'",
-            "Fox (multicolored with ear markings and tip color)",
-            "diamond and heart-patterned ear markings",
-            "very long pink hair",
-            "lavender eyes",
-            "blue beaded necklace with heart pendant",
-            "purple short-sleeve top with orange trim",
-            "orange skirt",
-            "blue gloves",
-            "purple shoes"
-          ],
-          "forms.corefolder.form_tags": ["corefolder form"],
-          "forms.corefolder.ai_tags": [
-            "corefolder form",
-            "branching fox 8 tails",
-            "average stature (about 157cm)",
-            "young adult",
-            "The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78'",
-            "Fox (multicolored with ear markings and tip color)",
-            "diamond and heart-patterned ear markings",
-            "very long pink hair",
-            "lavender eyes",
-            "blue beaded necklace with heart pendant"
-          ],
-          "forms.corefolder.immutable_constraints": [
-            "do not render arms or hands",
-            "do not render legs or feet",
-            "do not dress in humanoid casual / fashion outfit"
-          ],
-          "forms.corefolder.negative_keywords": [
-            "feet",
-            "legs",
-            "shoes",
-            "high heels",
-            "arms",
-            "hands",
-            "hoodie",
-            "blazer",
-            "fashion outfit",
-            "bound by rope"
-          ]
+            "immutable_traits": [
+                "number '78' marking: The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78'"
+            ],
+            "expression_tendency": null,
+            "age_appearance": "young adult",
+            "palette_priority": {
+                "primary": "#FF8FAD",
+                "secondary": "#FFE1EA",
+                "accent": "#FF9E68"
+            },
+            "natural_language_description": null,
+            "reference_images": {
+                "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-78.png",
+                "concept": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-78.png"
+            }
         },
-        "lastStructuralResync": "2026-12-03"
-      }
+        "work_common": {
+            "reference_images": {
+                "corefolder_reference": [
+                    "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/Ref_Vocabulary/concept-figure/cnsp-fg_NTsCoreFolder.png"
+                ],
+                "humanoid_reference": [
+                    "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/Ref_Vocabulary/concept-figure/cnsp-fg_NTsHumanoid.png"
+                ]
+            }
+        },
+        "forms": {
+            "humanoid": {
+                "form_tags": [
+                    "humanoid form"
+                ],
+                "outfit_features": [
+                    "blue beaded necklace with heart pendant",
+                    "purple short-sleeve top with orange trim",
+                    "orange skirt",
+                    "blue gloves",
+                    "purple shoes"
+                ],
+                "silhouette_notes": {
+                    "body_description": [
+                        "Fox (multicolored with ear markings and tip color)",
+                        "very long pink hair",
+                        "lavender eyes"
+                    ],
+                    "attached_items": [
+                        "diamond and heart-patterned ear markings"
+                    ]
+                },
+                "immutable_constraints": null,
+                "negative_keywords": null,
+                "ai_tags": [
+                    "humanoid form",
+                    "branching fox 8 tails",
+                    "average stature (about 157cm)",
+                    "young adult",
+                    "The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78'",
+                    "Fox (multicolored with ear markings and tip color)",
+                    "diamond and heart-patterned ear markings",
+                    "very long pink hair",
+                    "lavender eyes",
+                    "blue beaded necklace with heart pendant",
+                    "purple short-sleeve top with orange trim",
+                    "orange skirt",
+                    "blue gloves",
+                    "purple shoes"
+                ],
+                "negative_visuals": [],
+                "natural_language_description": null,
+                "prompt_export": "humanoid form, branching fox 8 tails, average stature (about 157cm), young adult, The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78', Fox (multicolored with ear markings and tip color), diamond and heart-patterned ear markings, very long pink hair, lavender eyes, blue beaded necklace with heart pendant, purple short-sleeve top with orange trim, orange skirt, blue gloves, purple shoes",
+                "negative_prompt_export": "",
+                "reference_images": {
+                    "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-78.png"
+                }
+            },
+            "corefolder": {
+                "form_tags": [
+                    "corefolder form"
+                ],
+                "outfit_features": [
+                    "blue beaded necklace with heart pendant"
+                ],
+                "silhouette_notes": {
+                    "body_description": [
+                        "spherical core body with the head as the only protruding part on top",
+                        "Fox (multicolored with ear markings and tip color)",
+                        "very long pink hair",
+                        "lavender eyes"
+                    ],
+                    "attached_items": [
+                        "diamond and heart-patterned ear markings"
+                    ]
+                },
+                "immutable_constraints": [
+                    "do not render arms or hands",
+                    "do not render legs or feet",
+                    "do not dress in humanoid casual / fashion outfit"
+                ],
+                "negative_keywords": [
+                    "feet",
+                    "legs",
+                    "shoes",
+                    "high heels",
+                    "arms",
+                    "hands",
+                    "hoodie",
+                    "blazer",
+                    "fashion outfit",
+                    "bound by rope"
+                ],
+                "ai_tags": [
+                    "corefolder form",
+                    "branching fox 8 tails",
+                    "average stature (about 157cm)",
+                    "young adult",
+                    "The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78'",
+                    "Fox (multicolored with ear markings and tip color)",
+                    "diamond and heart-patterned ear markings",
+                    "very long pink hair",
+                    "lavender eyes",
+                    "blue beaded necklace with heart pendant"
+                ],
+                "negative_visuals": [
+                    "purple short-sleeve top with orange trim",
+                    "orange skirt",
+                    "blue gloves",
+                    "purple shoes"
+                ],
+                "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox (multicolored with ear markings and tip color); very long pink hair; lavender eyes, with the number '78' marking (The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78'); diamond and heart-patterned ear markings.",
+                "prompt_export": "corefolder form, branching fox 8 tails, average stature (about 157cm), young adult, The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78', Fox (multicolored with ear markings and tip color), diamond and heart-patterned ear markings, very long pink hair, lavender eyes, blue beaded necklace with heart pendant",
+                "negative_prompt_export": "purple short-sleeve top with orange trim, orange skirt, blue gloves, purple shoes",
+                "reference_images": {
+                    "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-78.png",
+                    "corefolder": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/corefolder/78/emstk_corefolderNTS-78-1.png",
+                    "corefolder_arts": [
+                        "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/arts/corefolders/2025-2026/art_imgNTS-78-corefolder.png"
+                    ]
+                }
+            }
+        },
+        "alt_modes": null,
+        "concept_contains_forms": [
+            "corefolder",
+            "humanoid"
+        ],
+        "_meta": {
+            "structuralSourceHash": "sha256:a634220082cff30ddd2524d746181f9fdc443ce06bd52964b8ec30dd49931a38",
+            "structuralEntries": {
+                "common.identity_tags": [
+                    "Fox (multicolored with ear markings and tip color)",
+                    "diamond and heart-patterned ear markings",
+                    "very long pink hair",
+                    "lavender eyes",
+                    "blue beaded necklace with heart pendant"
+                ],
+                "common.silhouette_features": [
+                    "branching fox 8 tails",
+                    "exactly 8 tails total: Upper: 7 tails in 2 clusters, Lower: 1 tail in 1 cluster, no more no less",
+                    "average stature (about 157cm)",
+                    "Fox (multicolored with ear markings and tip color)",
+                    "very long pink hair",
+                    "lavender eyes"
+                ],
+                "common.immutable_traits": [
+                    "number '78' marking: The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78'"
+                ],
+                "forms.humanoid.form_tags": [
+                    "humanoid form"
+                ],
+                "forms.humanoid.ai_tags": [
+                    "humanoid form",
+                    "branching fox 8 tails",
+                    "average stature (about 157cm)",
+                    "young adult",
+                    "The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78'",
+                    "Fox (multicolored with ear markings and tip color)",
+                    "diamond and heart-patterned ear markings",
+                    "very long pink hair",
+                    "lavender eyes",
+                    "blue beaded necklace with heart pendant",
+                    "purple short-sleeve top with orange trim",
+                    "orange skirt",
+                    "blue gloves",
+                    "purple shoes"
+                ],
+                "forms.corefolder.form_tags": [
+                    "corefolder form"
+                ],
+                "forms.corefolder.ai_tags": [
+                    "corefolder form",
+                    "branching fox 8 tails",
+                    "average stature (about 157cm)",
+                    "young adult",
+                    "The heart pattern on the ears is inspired by Arabic numerals, A heart pattern based on the Arabic numeral '78'",
+                    "Fox (multicolored with ear markings and tip color)",
+                    "diamond and heart-patterned ear markings",
+                    "very long pink hair",
+                    "lavender eyes",
+                    "blue beaded necklace with heart pendant"
+                ],
+                "forms.corefolder.immutable_constraints": [
+                    "do not render arms or hands",
+                    "do not render legs or feet",
+                    "do not dress in humanoid casual / fashion outfit"
+                ],
+                "forms.corefolder.negative_keywords": [
+                    "feet",
+                    "legs",
+                    "shoes",
+                    "high heels",
+                    "arms",
+                    "hands",
+                    "hoodie",
+                    "blazer",
+                    "fashion outfit",
+                    "bound by rope"
+                ]
+            },
+            "lastStructuralResync": "2026-12-06"
+        }
     }
   },
   {
