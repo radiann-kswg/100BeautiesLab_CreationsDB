@@ -446,7 +446,7 @@
       "BeastspecName_EN": "One's-Concentration",
       "BeastspecAbout_JP": "相手の急所など一点を狙って行動できる",
       "BeastspecAbout_EN": "Can act with precision, targeting vital points of opponents",
-      "Artifact": "応戦",
+      "Artifact": "遊撃",
       "HeartBeastizedPurity": "66.3%",
       "HeartBeastAbout_JP": "妹の姚.恋華(CN:寅刻ネゝコ)の身柄確保を経て獣爾騎兵に加入。\n精密検査の結果、月虎型山月病と打診：あらゆるものに興味関心を示すのと同時に注意散漫・継続力不信などの特性による欲求不満から発症したと推定。よって長期間の単一任務への配属は不能であると判断し、現在は偵察任務や派遣任務を主体に配属中。\n備考：体格変異が症状として顕著に表れているため、加入前の身柄特定はほぼ不能。代替策として姚.恋華が保護される経緯から調査を進めている。",
       "HeartBeastAbout_EN": "Joined the Shau'er Riders following the securing of his younger sister Yáo.LiànHuá (CN: Meowcats Tigertimes).\nDetailed examination suggests LunaTiger-type Shanyu Disease: presumed to have developed from frustration caused by traits such as showing curiosity toward everything while also being easily distracted and distrustful of his own perseverance. Accordingly, assignment to any single long-term mission has been judged impossible, and he is currently deployed mainly on reconnaissance and dispatch missions.\nNote: As physical mutation manifests prominently among his symptoms, identifying who he was before joining is nearly impossible. As an alternative measure, investigation is proceeding from the circumstances under which Yáo.LiànHuá was taken into protection.",
@@ -1826,7 +1826,7 @@
       "BeastspecName_EN": "PullingBreakthrough",
       "BeastspecAbout_JP": "馬力と俊敏性の高い走破で移動戦に持ち込む",
       "BeastspecAbout_EN": "Draws battles into mobile warfare with powerful horsepower and high-agility traversal",
-      "Artifact": "牽制",
+      "Artifact": "死守",
       "HeartBeastizedPurity": "81.7%",
       "HeartBeastAbout_JP": "龍天国敵軍の雄志結国兵であることが判明したため、獣爾騎兵へ身柄を確保中。のちに山月病の蔓延防止という口実で強制的に獣爾騎兵へ加入命令を下される。\n精密検査の結果、馬人型山月病と打診：獣爾騎兵としての仲裁任務を経て雄志結国兵としての忠誠心に強い葛藤が生じているため、精神面から山月病を促進していると判断。\n備考：南里ハッケン主治医より厳重なメンタルケアを講じるよう言伝あり。しかし子刻ハッカ兵長は曖昧に返答しているとのこと。",
       "HeartBeastAbout_EN": "Currently held in custody by the Shau'er Riders after being identified as a soldier of United.Heroic.Nation, an enemy force of LóngTiān's.Republic. He was later forcibly ordered to join the Shau'er Riders under the pretext of preventing the spread of Shanyu Disease.\nDetailed examination suggests Thoroughbreder-type Shanyu Disease: mediation missions as a Shau'er Rider have created intense conflict with his loyalty as a U.H.N. soldier, which is judged to be accelerating his Shanyu Disease from the mental side.\nNote: Word has come from attending physician Hachken Southmidog to provide thorough mental care. However, Commander Mus Mousetimes is said to be giving only vague replies.",
@@ -2145,7 +2145,7 @@
       "BeastspecName_EN": "Sleep-Overdose",
       "BeastspecAbout_JP": "睡魔を増幅しノンレム睡眠状態ないし昏睡状態にする",
       "BeastspecAbout_EN": "Amplifies the sleepiness and induces a deep sleep akin to a comatose state",
-      "Artifact": "支援",
+      "Artifact": "増幅",
       "HeartBeastizedPurity": "80.9%",
       "HeartBeastAbout_JP": "幼くして龍天国へ弟(CN:丑刻ギウニ)と違法入国を試み身柄を確保された際に、急患で応急施術を受ける形式で獣爾騎兵へ保護される。その後、本人の意思で加入。\n精密検査の結果、夢羊型山月病と打診：生育機能が脂肪と体毛に集中しており身体症状が全身の不均衡な体格として顕れている。不眠症状も発覚しており、獣騎能力で補完するよう延命施術を行っている。\n備考：亡命前に弟と育児放棄などの家庭問題があったことが判明。彼女自身の症状へ影響があるとみて調査中。",
       "HeartBeastAbout_EN": "Taken into the protection of the Shau'er Riders as a young child, receiving emergency treatment when she was detained while attempting to enter LóngTiān's.Republic illegally with her younger brother (CN: Holster Oxtimes). She later joined of her own will.\nDetailed examination suggests DreamEater-type Shanyu Disease: her growth functions are concentrated in body fat and hair, with physical symptoms manifesting as an unbalanced physique across her whole body. Insomnia has also been discovered, and life-prolonging procedures are being performed so that her Beastspec compensates for it.\nNote: It has been found that she and her younger brother experienced family problems, including child neglect, before their defection. Investigation is underway on the assumption that this affects her own symptoms.",
@@ -2158,6 +2158,156 @@
       },
       "SpecialPattern": [],
       "SpecLevel": { "Rank": "C" }
+    }
+  },
+  {
+    "BeastType": { "Beast": "Monkey" },
+    "Progress": "notProcessed",
+    "Name_JP": "申刻エンガ",
+    "Name_JPReading": "さるのこくエンガ",
+    "Name_EN": "Aper Monkeytimes",
+    "GenderType": "Male",
+    "FromArea": { "Area": "九蓮国" },
+    "AppearanceDetail": null,
+    "ColorPalette": null,
+    "BeastspecStats": {
+      "BeastspecName_JP": "猿真似",
+      "BeastspecName_EN": "ApeImitation",
+      "BeastspecAbout_JP": "相手の能力を模倣する",
+      "BeastspecAbout_EN": "Mimics the abilities of others",
+      "Artifact": "応戦",
+      "HeartBeastizedPurity": "8.9%",
+      "HeartBeastAbout_JP": "",
+      "HeartBeastAbout_EN": "",
+      "EffectStats": {
+        "Physical": { "EffectText": "標準" },
+        "Lethal": { "EffectText": "標準" },
+        "Intimidation": { "EffectText": "強力" },
+        "Healing": { "EffectText": "無能力" },
+        "MentalRisk": { "EffectText": "標準" }
+      },
+      "SpecialPattern": [],
+      "SpecLevel": { "Rank": "B" }
+    }
+  },
+  {
+    "BeastType": { "Beast": "Bird" },
+    "Progress": "notProcessed",
+    "Name_JP": "酉刻ケイラ",
+    "Name_JPReading": "とりのこくケイラ",
+    "Name_EN": "Cheirka Birdtimes",
+    "GenderType": "Male",
+    "FromArea": { "Area": "九蓮国" },
+    "AppearanceDetail": null,
+    "ColorPalette": null,
+    "BeastspecStats": {
+      "BeastspecName_JP": "羽翼送風",
+      "BeastspecName_EN": "WingedGust",
+      "BeastspecAbout_JP": "空気を揺動させ斥力などを生む",
+      "BeastspecAbout_EN": "Generates repulsive forces by agitating the air",
+      "Artifact": "工作狙撃",
+      "HeartBeastizedPurity": "40.0%",
+      "HeartBeastAbout_JP": "",
+      "HeartBeastAbout_EN": "",
+      "EffectStats": {
+        "Physical": { "EffectText": "強力" },
+        "Lethal": { "EffectText": "弱小" },
+        "Intimidation": { "EffectText": "特殊" },
+        "Healing": { "EffectText": "標準" },
+        "MentalRisk": { "EffectText": "標準" }
+      },
+      "SpecialPattern": [],
+      "SpecLevel": { "Rank": "A" }
+    }
+  },
+  {
+    "BeastType": { "Beast": "Raccoon" },
+    "Progress": "notProcessed",
+    "Name_JP": "戌刻アギサ",
+    "Name_JPReading": "いぬのこくアギサ",
+    "Name_EN": "Ahkitha Komatimes",
+    "GenderType": "Female",
+    "FromArea": { "Area": "九蓮国" },
+    "AppearanceDetail": null,
+    "ColorPalette": null,
+    "BeastspecStats": {
+      "BeastspecName_JP": "擬態変化：阿",
+      "BeastspecName_EN": "Mimicry: Ahk",
+      "BeastspecAbout_JP": "無生物に擬態できる",
+      "BeastspecAbout_EN": "Can mimic objects",
+      "Artifact": "支援",
+      "HeartBeastizedPurity": { "hideText": "判定失敗" },
+      "HeartBeastAbout_JP": "",
+      "HeartBeastAbout_EN": "",
+      "EffectStats": {
+        "Physical": { "EffectText": "特殊" },
+        "Lethal": { "EffectText": "特殊" },
+        "Intimidation": { "EffectText": "特殊" },
+        "Healing": { "EffectText": "特殊" },
+        "MentalRisk": { "EffectText": "標準" }
+      },
+      "SpecialPattern": [],
+      "SpecLevel": { "Rank": "B+" }
+    }
+  },
+  {
+    "BeastType": { "Beast": "Fox" },
+    "Progress": "notProcessed",
+    "Name_JP": "戌刻キウヌ",
+    "Name_JPReading": "いぬのこくキューヌ",
+    "Name_EN": "Cuhung Komatimes",
+    "GenderType": "Female",
+    "FromArea": { "Area": "九蓮国" },
+    "AppearanceDetail": null,
+    "ColorPalette": null,
+    "BeastspecStats": {
+      "BeastspecName_JP": "擬態変化：吽",
+      "BeastspecName_EN": "Mimicry: Hung",
+      "BeastspecAbout_JP": "他生物に擬態できる",
+      "BeastspecAbout_EN": "Can mimic other living beings",
+      "Artifact": "支援",
+      "HeartBeastizedPurity": { "hideText": "判定失敗" },
+      "HeartBeastAbout_JP": "",
+      "HeartBeastAbout_EN": "",
+      "EffectStats": {
+        "Physical": { "EffectText": "特殊" },
+        "Lethal": { "EffectText": "特殊" },
+        "Intimidation": { "EffectText": "特殊" },
+        "Healing": { "EffectText": "特殊" },
+        "MentalRisk": { "EffectText": "標準" }
+      },
+      "SpecialPattern": [],
+      "SpecLevel": { "Rank": "B+" }
+    }
+  },
+  {
+    "BeastType": { "Beast": "Boar" },
+    "Progress": "notProcessed",
+    "Name_JP": "亥刻トッパ",
+    "Name_JPReading": "いのこのくトッパ",
+    "Name_EN": "Branca Boartimes",
+    "GenderType": "Male",
+    "FromArea": { "Area": "九蓮国" },
+    "AppearanceDetail": null,
+    "ColorPalette": null,
+    "BeastspecStats": {
+      "BeastspecName_JP": "猪突猛進",
+      "BeastspecName_EN": "HeadlongRush",
+      "BeastspecAbout_JP": "まっすぐに突進し破壊する",
+      "BeastspecAbout_EN": "Charges straight ahead and destroys obstacles",
+      "Artifact": "牽制",
+      "HeartBeastizedPurity": "52.6%",
+      "HeartBeastAbout_JP": "",
+      "HeartBeastAbout_EN": "",
+      "EffectStats": {
+        "Physical": { "EffectText": "増強中" },
+        "Lethal": { "EffectText": "増強中" },
+        "Intimidation": { "EffectText": "強力" },
+        "Healing": { "EffectText": "無能力" },
+        "MentalRisk": { "EffectText": "脆弱" }
+      },
+      "SpecialPattern": [],
+      "SpecLevel": { "Rank": "S+" }
     }
   },
   {
