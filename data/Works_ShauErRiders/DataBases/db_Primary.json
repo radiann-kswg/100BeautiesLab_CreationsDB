@@ -1843,7 +1843,7 @@
   },
   {
     "BeastType": { "Beast": "Sheep" },
-    "Progress": "nowCreating",
+    "Progress": "unreleased",
     "Name_JP": "未刻ユメウツゝ",
     "Name_JPReading": "ひつじのこくユメウツツ",
     "Name_EN": "Dreamythrill Sheeptimes",
@@ -2162,7 +2162,7 @@
   },
   {
     "BeastType": { "Beast": "Monkey" },
-    "Progress": "notProcessed",
+    "Progress": "notProceeded",
     "Name_JP": "申刻エンガ",
     "Name_JPReading": "さるのこくエンガ",
     "Name_EN": "Aper Monkeytimes",
@@ -2192,7 +2192,7 @@
   },
   {
     "BeastType": { "Beast": "Bird" },
-    "Progress": "notProcessed",
+    "Progress": "notProceeded",
     "Name_JP": "酉刻ケイラ",
     "Name_JPReading": "とりのこくケイラ",
     "Name_EN": "Cheirka Birdtimes",
@@ -2222,7 +2222,7 @@
   },
   {
     "BeastType": { "Beast": "Raccoon" },
-    "Progress": "notProcessed",
+    "Progress": "notProceeded",
     "Name_JP": "戌刻アギサ",
     "Name_JPReading": "いぬのこくアギサ",
     "Name_EN": "Ahkitha Komatimes",
@@ -2252,7 +2252,7 @@
   },
   {
     "BeastType": { "Beast": "Fox" },
-    "Progress": "notProcessed",
+    "Progress": "notProceeded",
     "Name_JP": "戌刻キウヌ",
     "Name_JPReading": "いぬのこくキューヌ",
     "Name_EN": "Cuhung Komatimes",
@@ -2282,7 +2282,7 @@
   },
   {
     "BeastType": { "Beast": "Boar" },
-    "Progress": "notProcessed",
+    "Progress": "notProceeded",
     "Name_JP": "亥刻トッパ",
     "Name_JPReading": "いのこのくトッパ",
     "Name_EN": "Branca Boartimes",
