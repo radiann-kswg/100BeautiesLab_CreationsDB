@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 相関図・画像参照・D1 再試行を改善（2026-12-08）
+
+- #119 相関図の bootstrap で、参照先付き `_Jump` が無いレコードの処理を軽くし、typedef 由来の解決候補と wrapper の選択を DB 内で再利用する。ローカルの再訪時中央値は 1,398 → 977 ms。API 応答と相関図の件数は一致した。
+- #121 画像名またはパスが空なら、次の有効な候補かプレースホルダーを表示する。カタログ画像が空配列の場合の例外も防ぐ。
+- #122 D1 は元データに含まれる件数まで同一行を追加する。同じ SQL の再試行で `records` と全文検索が重複する問題を修正した。スキーマ移行は不要。過去の重複は通常の `--clean` 再同期で解消できる。
+- **下流への波及**: `lib/`、`pages/`、`pkg/cloudflare/scripts/` と対応テストを通常の同期で取り込める。#123 の判断カード試作は上流のローカル検証用。
+
 ### ロールプレイ写しの同期ツールでクローンの場所をリポジトリごとに指定できるようにした（2026-12-06）
 
 - `tools/sync-roleplay-consumers.mjs` に `--paths <JSON>` を追加した。`{ "paths": { "<dir>": "<クローンの場所>" } }` に載ったリポジトリは `--root` ではなくその場所を見る。省略時は Git 管理外の `tools/roleplay-consumers.local.json` があれば読む。2026-12-05 の移管でクローンが複数のフォルダに分かれ、`--root ..` だけでは届かなくなったため。
@@ -206,7 +213,7 @@
 ### Cloudflare 同期の D1 投入に一時エラーのリトライを追加（2026-12-02）
 
 - `pkg/cloudflare/scripts/migrate-common.mjs` の `createD1Runner().d1Execute()` が、`wrangler d1 execute` の失敗時に最大 2 回（5 秒・10 秒待ち）同じ SQL を再実行するようにした。R2 アップロードで使っていた `sleepSync()` を共通モジュールへ移して共用する。
-- 理由: `cf-api-sync.yml` の develop 同期（run 46819137663）が、`--clean` で D1 を全削除した後の投入途中に wrangler の `fetch failed`（一時的な通信断）1 回で落ち、本番 D1 のレコードが欠けた状態で止まった。投入 SQL は `DELETE` / `INSERT OR REPLACE` だけなので再実行しても結果は変わらない。
+- 理由: `cf-api-sync.yml` の develop 同期（run 46819137663）が、`--clean` で D1 を全削除した後の投入途中に wrangler の `fetch failed`（一時的な通信断）1 回で落ち、本番 D1 のレコードが欠けた状態で止まった。`records` への `INSERT OR REPLACE` は再実行で重複するため、#122 で修正した。
 - 下流への波及: `pkg/cloudflare/scripts/` の 2 ファイルのみ。関数シグネチャ・D1 スキーマ・Worker・SW の変更なし。
 
 ### `docs/implementation-playbook.md` の `AGENTS.md` 参照から節番号のアンカーを外す（2026-12-01）
