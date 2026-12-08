@@ -5589,6 +5589,7 @@ function resolveImageStatically(workId, rec, dbName, layer = '') {
 		() => {
 			if (img.conceptAlt_PNGName) {
 				const val = Array.isArray(img.conceptAlt_PNGName) ? img.conceptAlt_PNGName[0] : img.conceptAlt_PNGName;
+				if (val == null || val === '') return null;
 				return `${imagesBase}/${imageDbDir}/conceptAlt/${val}.png`;
 			}
 			return null;
@@ -5614,6 +5615,7 @@ function resolveImageStatically(workId, rec, dbName, layer = '') {
 		() => {
 			if (img.designAlt_PNGName) {
 				const val = Array.isArray(img.designAlt_PNGName) ? img.designAlt_PNGName[0] : img.designAlt_PNGName;
+				if (val == null || val === '') return null;
 				return `${imagesBase}/${imageDbDir}/designAlt/${val}.png`;
 			}
 			return null;
@@ -5621,6 +5623,7 @@ function resolveImageStatically(workId, rec, dbName, layer = '') {
 		() => {
 			if (img.designAlt_PNGPath) {
 				const val = Array.isArray(img.designAlt_PNGPath) ? img.designAlt_PNGPath[0] : img.designAlt_PNGPath;
+				if (val == null || val === '') return null;
 				return `${imagesBase}/${imageDbDir}/designAlt/${val}.png`;
 			}
 			return null;
@@ -5630,6 +5633,7 @@ function resolveImageStatically(workId, rec, dbName, layer = '') {
 		() => {
 			if (img.arts_PNGPath) {
 				const val = Array.isArray(img.arts_PNGPath) ? img.arts_PNGPath[0] : img.arts_PNGPath;
+				if (val == null || val === '') return null;
 				return `${imagesBase}/${imageDbDir}/arts/${val}.png`;
 			}
 			return null;
@@ -5639,6 +5643,7 @@ function resolveImageStatically(workId, rec, dbName, layer = '') {
 		() => {
 			if (img.corefolder_PNGPath) {
 				const val = Array.isArray(img.corefolder_PNGPath) ? img.corefolder_PNGPath[0] : img.corefolder_PNGPath;
+				if (val == null || val === '') return null;
 				return `${imagesBase}/${imageDbDir}/corefolder/${val}.png`;
 			}
 			return null;
@@ -5648,6 +5653,7 @@ function resolveImageStatically(workId, rec, dbName, layer = '') {
 		() => {
 			if (img.catalog_PNGPath) {
 				const val = Array.isArray(img.catalog_PNGPath) ? img.catalog_PNGPath[0] : img.catalog_PNGPath;
+				if (val == null || val === '') return null;
 				const ext = val.endsWith('.png') ? '' : '.png';
 				return `${imagesBase}/${imageDbDir}/catalog/${val}${ext}`;
 			}
