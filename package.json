@@ -37,7 +37,7 @@
     "@radiann-kswg/trit-logic": "https://codeload.github.com/radiann-kswg/trit-logic/tar.gz/bb7257e6ae1a486eb5a3b7bb8a655e036ab7d40a",
     "glob": "^14.0.6",
     "jsdom": "^31.0.1",
-    "playwright": "^1.65.1",
+    "playwright": "^1.65.2",
     "vitest": "^5.1.2"
   },
   "engines": {
