@@ -47,6 +47,7 @@ import {
   readWorkBaseFile,
   resolveDbBasePath,
   createD1Runner,
+  buildRecordInserts,
   WRANGLER_CMD,
   WRANGLER_BASE_ARGS,
   SPAWN_OPTS_BASE,
@@ -78,7 +79,7 @@ const readWorkBase = (workDir, filename) => readWorkBaseFile(DATA_DIR, workDir, 
 // D1 投入ユーティリティ
 // ─────────────────────────────────────────────────────────────────────────────
 
-const { d1Execute, d1BatchInsert } = createD1Runner({
+const { d1Execute, d1ExecuteBatches, d1BatchInsert } = createD1Runner({
   repoRoot: REPO_ROOT,
   dbId: DB_ID,
   dryRun: DRY_RUN,
@@ -174,7 +175,7 @@ if (!D1_ONLY) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 if (!R2_ONLY) {
-  // records テーブルは AUTOINCREMENT で自然キーがないため、再投入前に全削除が必要。
+  // 元データから削除・変更された行や過去の重複を除くには --clean が必要。
   if (CLEAN) {
     console.log("\n[D1] 既存データをクリア...");
     d1Execute("clean/records", "DELETE FROM records;");
@@ -311,12 +312,7 @@ if (!R2_ONLY) {
         );
       }
 
-      d1BatchInsert(
-        "records",
-        "work_key, db_name, idx_key, idx_value, is_private, searchable_text, data_json",
-        recordValues,
-        `records/${workDir}/${dbNorm}`
-      );
+      d1ExecuteBatches(buildRecordInserts(recordValues), `records/${workDir}/${dbNorm}`);
       totalRecords += records.length;
       console.log(`[D1] ${workKey}/${dbNorm}: ${records.length} 件`);
     }

@@ -115,8 +115,8 @@ node pkg/cloudflare/scripts/migrate.mjs --repo-root . --d1-only
 node pkg/cloudflare/scripts/migrate.mjs --repo-root . --clean
 ```
 
-> **`--clean` フラグについて**: `records` テーブルは AUTOINCREMENT PK のため `INSERT OR REPLACE` が upsert として機能しない。
-> `--clean` を付けると投入前に `DELETE FROM records/dbs/works;` を実行して重複を防ぐ。
+> `records` の各 INSERT は、投入済みの同じ行を数え、入力にある件数に達していれば再試行でも追加しない。
+> `--clean` を付けると投入前に既存の records・dbs・works を削除し、入力から消えた行や過去の重複も解消する。
 > GitHub Actions (`cf-api-sync.yml`) も `--clean` 付きで実行する。
 
 ---
