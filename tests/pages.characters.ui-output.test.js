@@ -1396,6 +1396,31 @@ describe('pages/characters.js UI output', () => {
 		expect(getListSubtitles()).toContain('1(Unitta)');
 	});
 
+	it.each([
+		'conceptAlt_PNGName',
+		'designAlt_PNGName',
+		'designAlt_PNGPath',
+		'arts_PNGPath',
+		'corefolder_PNGPath',
+		'catalog_PNGPath'
+	])('静的サムネイルは %s の空値でプレースホルダーを表示する', async (field) => {
+		for (const value of [[], '', [''], [null]]) {
+			await charactersModule.__renderListForTest([
+				{ Name_JP: 'テスト', Images: { [field]: value } }
+			], '#Works_NumberTales');
+			expect(document.querySelector('#list .thumb.placeholder')).not.toBeNull();
+			expect(document.querySelector('#list img.thumb')).toBeNull();
+		}
+	});
+
+	it('静的サムネイルは空の候補を飛ばし、拡張子付きのカタログ画像を表示する', async () => {
+		const images = { conceptAlt_PNGName: [], designAlt_PNGName: [''], catalog_PNGPath: ['sample.png'] };
+		await charactersModule.__renderListForTest([{ Name_JP: 'テスト', Images: images }], '#Works_NumberTales');
+
+		expect(document.querySelector('#list img.thumb')?.getAttribute('src'))
+			.toBe('/data/Works_NumberTales/Images/DB_Primary/catalog/sample.png');
+	});
+
 	it('builds list thumbnail paths under Ref image directories for references dbs', async () => {
 		charactersModule.__setCharactersTestState({
 			charState: {
