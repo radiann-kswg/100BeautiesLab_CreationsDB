@@ -185,6 +185,8 @@
 > 同時に `ReferenceResolver.resolveAllInAny()` は、木に `#` 始まりキー × 文字列値の参照が無ければ
 > 深いコピーをせずそのまま返します（実データに該当キーは 0 件。await 付きの全フィールド再帰が CPU の主要コストでした）。
 > この 2 点で bootstrap の SW 内 CPU は約 1.0 秒 → 0.4 秒（Node 計測 1046 → 543ms）。
+> #119 の再計測では、参照先付き `_Jump` のない木は一括でコピーし、フィールドごとの非同期処理を省く。
+> `*_DBLink` の候補・bilingual wrapper のパス・summary 用 wrapper の選択は、同じ DB のレコード間で使い回す。
 
 ### 2.2 リクエストを跨いだフェッチの束ねと stale-while-revalidate（`DataFetcher._fetchTextShared`）
 
