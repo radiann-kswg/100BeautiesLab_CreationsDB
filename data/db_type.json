@@ -55,7 +55,17 @@
     {
       "hashTag": "Name_EN",
       "$type": "##String_EN|#Null",
-      "hashTag_EN": "Name"
+      "hashTag_EN": "Name",
+      "$display": { "nameSupplement": { "origin": "NameOrigin", "native": ["Name_RU", "Name_EL"] } }
+    },
+    {
+      "hashTag": "Name_RU", "$type": "##String|#Null", "$enrich": false, "$display": { "auto": false }
+    },
+    {
+      "hashTag": "Name_EL", "$type": "##String|#Null", "$enrich": false, "$display": { "auto": false }
+    },
+    {
+      "hashTag": "NameOrigin", "$type": "$Def_TermOrigin[]|#Null", "$enrich": false, "$display": { "auto": false }
     },
     {
       "$slot": "#Images",
@@ -130,7 +140,17 @@
     {
       "hashTag": "FormalName_EN",
       "$type": "##String_EN|#Null",
-      "hashTag_EN": "Formal Name"
+      "hashTag_EN": "Formal Name",
+      "$display": { "nameSupplement": { "origin": "FormalNameOrigin", "native": ["FormalName_RU", "FormalName_EL"] } }
+    },
+    {
+      "hashTag": "FormalName_RU", "$type": "##String|#Null", "$enrich": false, "$display": { "auto": false }
+    },
+    {
+      "hashTag": "FormalName_EL", "$type": "##String|#Null", "$enrich": false, "$display": { "auto": false }
+    },
+    {
+      "hashTag": "FormalNameOrigin", "$type": "$Def_TermOrigin[]|#Null", "$enrich": false, "$display": { "auto": false }
     },
     {
       "hashTag": "CodeName_JP",
@@ -163,7 +183,16 @@
       "$type": "##String",
       "hashTag_JP": "型番",
       "hashTag_EN": "Model Number",
-      "$display": { "langMode": "shared" }
+      "$display": {
+        "langMode": "shared",
+        "nameSupplement": { "native": ["ModelNumber_RU", "ModelNumber_EL"], "shared": true }
+      }
+    },
+    {
+      "hashTag": "ModelNumber_RU", "$type": "##String|#Null", "$enrich": false, "$display": { "auto": false }
+    },
+    {
+      "hashTag": "ModelNumber_EL", "$type": "##String|#Null", "$enrich": false, "$display": { "auto": false }
     },
     {
       "hashTag": "ModelName_JP",
@@ -181,7 +210,16 @@
       "hashTag": "ModelName_EN",
       "$type": "##String_EN|#Summary|#Null",
       "hashTag_EN": "Model Name",
-      "$display": { "section": "basic", "tagSpace": "creation" }
+      "$display": {
+        "section": "basic", "tagSpace": "creation",
+        "nameSupplement": { "native": ["ModelName_RU", "ModelName_EL"], "shared": true }
+      }
+    },
+    {
+      "hashTag": "ModelName_RU", "$type": "##String|#Null", "$enrich": false, "$display": { "auto": false }
+    },
+    {
+      "hashTag": "ModelName_EL", "$type": "##String|#Null", "$enrich": false, "$display": { "auto": false }
     },
     {
       "hashTag": "RaceType",
@@ -238,6 +276,7 @@
       "$display": {
         "section": "basic",
         "tagSpace": "creation",
+        "nameSupplement": { "origin": "Origin", "native": ["Class_RU", "Class_EL"] },
         "facet": { "order": 30, "maxGroups": 12, "hierarchy": 30, "codeFrom": "Class_Code" }
       }
     },

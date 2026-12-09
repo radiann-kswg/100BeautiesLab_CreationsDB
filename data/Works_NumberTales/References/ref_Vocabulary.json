@@ -73,7 +73,7 @@
     ],
     "BodyBlocks_EN": [
       "NumberTales Mk.1, the prototype Mk.1 '1(Unitta)', serves as a test model for NumberTales, responsible for function testing of subsequent units.",
-      "Therefore, it does not engage in the same kind of Master-Servant contract as subsequent units, and is instead involved in development testing under the publisher, Yadzuki Organization."
+      "Therefore, it does not engage in the same kind of Master-Servant contract as subsequent units, and is instead involved in development testing under the publisher, Yadzuki Org."
     ],
     "Aliases": [],
     "Links": []
@@ -189,6 +189,7 @@
     "Term_EN": "Carré-Series HighNumbers",
     "TermType": null,
     "Category": "Bloodline",
+    "Origin": [{ "OriginLang": "fr", "OriginTerm": "Carré", "OriginReading_JP": "キャレ" }],
     "Summary_JP": null,
     "Summary_EN": null,
     "Aliases": ["キャレ型", "キャレ型ハイナンバーズ"],
@@ -200,6 +201,7 @@
     "Term_EN": "Kubikzahl-Series HighNumbers",
     "TermType": null,
     "Category": "Bloodline",
+    "Origin": [{ "OriginLang": "de", "OriginTerm": "Kubikzahl", "OriginReading_JP": "キュビクザール" }],
     "Summary_JP": null,
     "Summary_EN": null,
     "Aliases": ["キュビクザール型", "キュビクザール型ハイナンバーズ"],

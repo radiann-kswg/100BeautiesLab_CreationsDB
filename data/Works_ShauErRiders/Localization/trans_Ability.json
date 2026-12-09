@@ -1,19 +1,25 @@
 [
   {
     "Term_JP": "子機分身",
-    "Term_EN": "ChildCroning",
+    "Term_EN": "Child-Cloning",
+    "TransPolicy": "#TP_SemanticTranslate",
+    "Scope": ["Works_ShauErRiders"]
+  },
+  {
+    "Term_JP": "追従突撃",
+    "Term_EN": "Pursuing-Charge",
     "TransPolicy": "#TP_SemanticTranslate",
     "Scope": ["Works_ShauErRiders"]
   },
   {
     "Term_JP": "会心一中",
-    "Term_EN": "One'sConcentration",
+    "Term_EN": "One's-Concentration",
     "TransPolicy": "#TP_SemanticTranslate",
     "Scope": ["Works_ShauErRiders"]
   },
   {
     "Term_JP": "跳躍",
-    "Term_EN": "DashJumping",
+    "Term_EN": "Dash-Jumping",
     "TransPolicy": "#TP_SemanticTranslate",
     "Scope": ["Works_ShauErRiders"]
   },
@@ -36,8 +42,50 @@
     "Scope": ["Works_ShauErRiders"]
   },
   {
+    "Term_JP": "睡魔封印",
+    "Term_EN": "Sleep-Overdose",
+    "TransPolicy": "#TP_SemanticTranslate",
+    "Scope": ["Works_ShauErRiders"]
+  },
+  {
+    "Term_JP": "猿真似",
+    "Term_EN": "ApeImitation",
+    "TransPolicy": "#TP_SemanticTranslate",
+    "Scope": ["Works_ShauErRiders"]
+  },
+  {
+    "Term_JP": "羽翼送風",
+    "Term_EN": "WingedGust",
+    "TransPolicy": "#TP_SemanticTranslate",
+    "Scope": ["Works_ShauErRiders"]
+  },
+  {
+    "Term_JP": "擬態変化：阿",
+    "Term_EN": "Mimicry: Ahk",
+    "TransPolicy": "#TP_SemanticTranslate",
+    "Scope": ["Works_ShauErRiders"]
+  },
+  {
+    "Term_JP": "擬態変化：吽",
+    "Term_EN": "Mimicry: Hung",
+    "TransPolicy": "#TP_SemanticTranslate",
+    "Scope": ["Works_ShauErRiders"]
+  },
+  {
+    "Term_JP": "猪突猛進",
+    "Term_EN": "HeadlongRush",
+    "TransPolicy": "#TP_SemanticTranslate",
+    "Scope": ["Works_ShauErRiders"]
+  },
+  {
     "Term_JP": "軟体/着地",
-    "Term_EN": "SoftizeBody/TouchGrounding",
+    "Term_EN": "Softize-Body/Touch-Grounding",
+    "TransPolicy": "#TP_SemanticTranslate",
+    "Scope": ["Works_ShauErRiders"]
+  },
+  {
+    "Term_JP": "心獣鎮静",
+    "Term_EN": "HeartBeast-Calming",
     "TransPolicy": "#TP_SemanticTranslate",
     "Scope": ["Works_ShauErRiders"]
   }

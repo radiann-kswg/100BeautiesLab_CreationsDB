@@ -2,7 +2,7 @@
   {
     "Term_JP": "零 零",
     "Term_EN": "Zera Norumber",
-    "TransPolicy": "#TP_SemanticTranslate",
+    "TransPolicy": "#TP_LocalizeName",
     "Scope": [
       "Works_NumberTales",
       "Works_UnauthedLogica",
@@ -14,7 +14,7 @@
   {
     "Term_JP": "千歳 玲",
     "Term_EN": "Zeena Thouser",
-    "TransPolicy": "#TP_SemanticTranslate",
+    "TransPolicy": "#TP_LocalizeName",
     "Scope": ["Works_NumberTales"],
     "Summary_JP": "零 零の本名。双子の弟と修士課程の進学旅行で不慮の事故に遭った重症により、生還できなかった時に備えて自らの人格を模倣したペルソナAIに苗字である「チトセ」と名付けてしまったことから、混合を防ぐためにこの名前で名乗ることはなくなった。",
     "Summary_EN": "The real name of Zera Norumber. Due to a severe accident during a master's course study trip with her twin brother, they named the persona AI that mimicked their own personality with their surname 'Thouser' in case they could not survive. Therefore, she has not used this name to prevent confusion."
@@ -22,7 +22,7 @@
   {
     "Term_JP": "零 百",
     "Term_EN": "Hudret Norumber",
-    "TransPolicy": "#TP_SemanticTranslate",
+    "TransPolicy": "#TP_LocalizeName",
     "Scope": ["Works_NumberTales", "Works_UnauthedLogica"],
     "Summary_JP": "「九蓮国」に所在するヒューマノイド事業の天才メカニック。ナンバーテールズ/人形兵ゼロイドの躯体部分の開発や設計を担っている。",
     "Summary_EN": "A genius mechanic in the humanoid business located in LotusNinea. Responsible for the development and design of the body components of NumberTales / AttackerZeroid."
@@ -30,7 +30,7 @@
   {
     "Term_JP": "千歳 励",
     "Term_EN": "Hadler Thouser",
-    "TransPolicy": "#TP_SemanticTranslate",
+    "TransPolicy": "#TP_LocalizeName",
     "Scope": ["Works_NumberTales"],
     "Summary_JP": "零 百の本名。双子の姉と修士課程の進学旅行で不慮の事故に遭った重症により、彼が開発した補助機器が姉弟の生還までに完成しないことを恐れた姉により姉弟の代理人として開発されたペルソナAIに苗字である「チトセ」と名付けられてしまったことから、混合を防ぐためにこの名前で名乗ることはなくなった。",
     "Summary_EN": "The real name of Hudret Norumber. Due to a severe accident during a master's course study trip with his twin sister, the persona AI developed as a proxy for the siblings was named 'Thouser' by his sister, fearing that the auxiliary equipment he developed would not be completed in time for their survival. Therefore, he has not used this name to prevent confusion."
@@ -75,7 +75,7 @@
     "TransPolicy": "#TP_KeepOriginal",
     "Scope": ["Works_SinisterChangingGirls", "Works_UnauthedLogica"],
     "Summary_JP": "六花 雙葉の裏人格で、紅雪連邦の旧式部品である集積素子を誰よりも狙うバウンティーハンター。この人格が発現したのは表人格の六花 雙葉も全く心当たりがないとのことだが、少なくとも義妹：六花 ルノに引き渡されるはずの周辺（またはそれを巡る他の要因によりさらに前から）に六花 雙葉の身に何かが遭ったことは間違いない。",
-    "Summary_EN": "The alternate personality of Dozenne Hexacrys, a bounty hunter who targets IC components, which are old parts of the United.SnowRed.Republic, more than anyone else. It is said that even the primary personality, Dozenne Hexacrys, has no idea how this personality manifested. However, it is certain that something happened to Dozenne Hexacrys in the vicinity (or due to other factors surrounding it) before she was supposed to be handed over to her younger sister, Luno Hexacrys."
+    "Summary_EN": "The alternate personality of Dozenne Hexacrys, a bounty hunter who targets IS components, which are old parts of the United.SnowRed.Republic, more than anyone else. It is said that even the primary personality, Dozenne Hexacrys, has no idea how this personality manifested. However, it is certain that something happened to Dozenne Hexacrys in the vicinity (or due to other factors surrounding it) before she was supposed to be handed over to her younger sister, Luno Hexacrys."
   },
   {
     "Term_JP": "ミル・ニュクスフ",
@@ -116,5 +116,12 @@
     ],
     "Summary_JP": "「財前 小里」という電撃引退を経て消息を絶ってしまった若手超大物政治ジャーナリストと瓜二つな謎の若人。各地のマスコミから財前 小里の目撃情報として真相を狭まれているが、彼(女)自身は「終藤 こさと」を名乗っており財前 小里との関係について謎は深まるばかりとなっている。しかしながらそれ以前に近年では、彼(女)が政治・情勢・社会・事件・戦争などといった人間の織り成すすべての歴史を\"エンターテインメント\"として弄び、「第８界」の至る異変に関与していることへ警戒されていることが多く－－",
     "Summary_EN": "A mysterious young person who bears a striking resemblance to the young, up-and-coming political journalist 'Foster Empressor', who suddenly disappeared after announcing her retirement. While the media has speculated about sightings of 'Foster Empressor', ze goes by the name 'Formar Endrof', deepening the mystery surrounding their connection. In recent years, ze has been observed manipulating all aspects of human history—politics, society, events, wars—as 'entertainment', raising concerns about their involvement in various anomalies in the '#REGION.8'."
+  },
+  {
+    "Term_JP": "扇 爾秋",
+    "Term_JPReading": "おうぎ ユースフォール",
+    "Term_EN": "Arch Falyouth",
+    "TransPolicy": "#TP_LocalizeName",
+    "Scope": ["Works_SinisterChangingGirls"]
   }
 ]

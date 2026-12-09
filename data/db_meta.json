@@ -305,7 +305,7 @@
       "Title_EN": "PastDivers",
       "Works_Code": "PDV",
       "Works_Summary_JP": "九蓮国の国家技術と国防を担う「夜月機関」に所属する特殊技術者。\n主に和暦などに基づいたキャラクターが存在する。",
-      "Works_Summary_EN": "Specialized engineers affiliated with 'Yadzuki Organization,' responsible for national technology and defense in LotusNinea.\nThe title mainly features characters based on motifs such as Far-Eastern era names.",
+      "Works_Summary_EN": "Specialized engineers affiliated with 'Yadzuki Org.,' responsible for national technology and defense in LotusNinea.\nThe title mainly features characters based on motifs such as Far-Eastern era names.",
       "$DetailLayout": {
         "headerPills": ["Progress"],
         "basicFields": [
@@ -419,6 +419,16 @@
       { "EraGen": 9, "YearInEra": 1, "byRealYear": 2050 }
     ],
     "$VarsDef": {
+      "#List_OriginLang": [
+        { "OriginLang": "de", "OriginLang_JP": "ドイツ語", "OriginLang_EN": "German" },
+        { "OriginLang": "zh", "OriginLang_JP": "中国語", "OriginLang_EN": "Chinese" },
+        { "OriginLang": "la", "OriginLang_JP": "ラテン語", "OriginLang_EN": "Latin" },
+        { "OriginLang": "fr", "OriginLang_JP": "フランス語", "OriginLang_EN": "French" },
+        { "OriginLang": "en", "OriginLang_JP": "英語", "OriginLang_EN": "English" },
+        { "OriginLang": "it", "OriginLang_JP": "イタリア語", "OriginLang_EN": "Italian" },
+        { "OriginLang": "ru", "OriginLang_JP": "ロシア語", "OriginLang_EN": "Russian" },
+        { "OriginLang": "el", "OriginLang_JP": "ギリシャ語", "OriginLang_EN": "Greek" }
+      ],
       "#List_hideText": [
         {
           "hideText": "？？？",
@@ -549,6 +559,41 @@
           { "Month": 12, "Month_EN": "Dec" }
         ]
       },
+      "$Def_TermOrigin": {
+        "$display": { "wrapper": "termOriginSummary", "arrayLayout": "multiline" },
+        "$DefType": [
+          {
+            "hashTag": "OriginLang",
+            "$type": "#ListIndex|#Null",
+            "$dict": "OriginLang",
+            "hashTag_JP": "由来言語",
+            "hashTag_EN": "Origin Language"
+          },
+          {
+            "hashTag": "OriginTerm",
+            "$type": "#String|#Null",
+            "hashTag_JP": "原綴り",
+            "hashTag_EN": "Original Spelling"
+          },
+          {
+            "hashTag": "OriginReading_JP",
+            "$type": "#String|#Null",
+            "hashTag_JP": "原綴りの読み（カナ）"
+          },
+          {
+            "hashTag": "OriginNote_JP",
+            "$type": "#Summary|#Null",
+            "hashTag_JP": "由来の補足"
+          },
+          {
+            "hashTag": "OriginNote_EN",
+            "$type": "#Summary|#Null",
+            "hashTag_EN": "Origin Note"
+          }
+        ],
+        "hashTag_JP": "命名の由来言語",
+        "hashTag_EN": "Naming Origin"
+      },
       "$Def_BaseArea": {
         "$display": { "wrapper": "baseAreaSummary" },
         "$DefType": [
@@ -580,7 +625,10 @@
             "$dict": "Faction",
             "hashTag_JP": "所属先",
             "hashTag_EN": "Faction",
-            "$display": { "role": "factionCode" }
+            "$display": {
+              "role": "factionCode",
+              "nameSupplement": { "origin": "Origin", "native": ["Faction_RU", "Faction_EL"] }
+            }
           },
           {
             "hashTag": "FactionsBaseArea",

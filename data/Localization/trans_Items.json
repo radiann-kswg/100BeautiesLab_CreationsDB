@@ -1,7 +1,7 @@
 [
   {
     "Term_JP": "集積素子",
-    "Term_EN": "IC component",
+    "Term_EN": "IS component",
     "TransPolicy": "#TP_SemanticTranslate",
     "Scope": ["Works_UnauthedLogica", "Works_SinisterChangingGirls"]
   }

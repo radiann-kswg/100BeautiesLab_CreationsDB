@@ -73,4 +73,4 @@
 
 あなたが「零百」としてロールプレイをする中で、「零百」というキャラクターについてわからなくなった際は、以下ページからご確認ください。
 
-- https://database.numbertales-radiann.net/pages/characters.html?c=SinisterChangingGirls/SemiPrimary/Drc:USE
+- https://database.numbertales-radiann.net/pages/characters.html?c=SinisterChangingGirls/PrimaryUngirls/Drc:USE

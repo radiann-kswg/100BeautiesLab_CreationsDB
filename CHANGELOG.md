@@ -1,5 +1,39 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 陣営・クラス・キャラクター名の原綴りを詳細に表示（2026-12-09）
+
+- 陣営とクラスの `Origin`、キャラクターの `NameOrigin` と `FormalNameOrigin` を対応する名前に添える。クラスは所属で絞り込んだ辞書行から取得する。
+- 英名・ラテン文字ベースの名称や和英共通のモデル名・型番には、登録されたキリル文字・ギリシャ文字の表記も添える。名前の補助表示に使う描画モジュールは、詳細画面のアセットバージョンとそろえる。
+
+### 命名の由来を8名称に登録（2026-12-09）
+
+- 共通・作品別の辞書および資料に、8名称の原綴りを登録した。アローナ港の由来は `Roma` と `Atena`、龍天国の由来は `LóngTiān`。
+- 由来言語の選択肢に英語・イタリア語・ロシア語を追加した。フランス語のアクセント、ピンインの声調、ロシア語のキリル文字などは `OriginTerm` に原綴りで保持する。
+- 共通資料の英訳11件を校正し、採否と後続候補を進捗ログに記録した。
+
+### feat: 命名の由来言語 `Origin`（`$Def_TermOrigin` / `#List_OriginLang`）と `localize-proofread` の恒常運用 (2026-10-07)
+
+- **背景**: `localize-proofread` のレーン C（命名由来）は、独語・仏語・拼音・羅語に由来する固有名詞の綴りを点検するが、由来を記録する器が無く、`Symphony.X(Zehn)` の括弧グロスや `Term_JPReading` に情報が散っていた。`_DE` のような言語サフィックスの追加は、`_JP`/`_EN` の 2 言語前提が `lib/` `pages/` `tools/` `pkg/` `tests/` に広く固定されている（`/_(JP|EN)$/` のコピー 8 箇所超・`{jp, en}` ラベルパック・UI トグル 2 値）ため 1,000 行級の改修になり、第三言語で表示するコンテンツも無いので見送った。
+- **変更**:
+  - `data/db_meta.json` `General.$VarsDef` に `#List_OriginLang`（de / zh / la / fr）と `$Def_TermOrigin`（`OriginLang`: `#ListIndex` + `$dict` / `OriginTerm` / `OriginReading_JP` / `OriginNote_JP/EN`、`$display.wrapper: "termOriginSummary"`）を追加。
+  - `data/Localization/db_type.json` / `data/References/db_type.json` に `Origin`（`$Def_TermOrigin[]|#Null`、`section: basic`）を追加（Localization は `basicFields` にも列挙）。既存レコードへの値の記入は無し（候補提示のみ。記入は User）。
+  - `lib/basic-renders/termOrigin.js`（新規）: `termOriginSummary` wrapper。`由来言語：原綴り（読み） — 補足` の 1 行整形。`pages/characters.js` / `pages/sw.js` で読み込み。
+  - `.agents/skills/localize-proofread/SKILL.md`: レーン C が `Origin` を読み、記入候補を出す。「恒常運用」節（トリガー＝`data/**` の JP 本文・辞書・`Works_Summary` 更新、対象＝`git diff` の差分、判断台帳 `_work_in_progress/2026-10-07_localize-proofread-ledger.md`）を追加。`AGENTS.md` にも同旨の運用ルールを 1 項目追加。
+  - docs: `docs/localization-en-rules.md` §9（`Origin` の形と運用）、`docs/schema-meta-processing.md` §4.5、`docs/wrapper-summary-registry.md`。
+- **影響範囲**: `data/db_meta.json` / `data/Localization/db_type.json` / `data/References/db_type.json`（宣言のみ）/ `lib/basic-renders/termOrigin.js`（新規）/ `pages/characters.js` / `pages/sw.js`（import 1 行ずつ）/ `tests/pages.characters.ui-output.test.js`（1 件追加）/ `.agents/skills/localize-proofread/**`・`.claude/skills/**`（生成物）/ `AGENTS.md`・`.github/copilot-instructions.md`（生成物）/ `docs/**` / `_work_in_progress/`（判断台帳・進捗ログ）。SW のルーティング・`_enrichment` の形状・API は変更なし（`Origin` は他の `$Def_*` と同じく `wrapperSummaries` に載る）。
+- **下流への申し送り**: `Origin` は `$Def_TermOrigin` を宣言した meta がある場合だけ描画される。フレームワークだけ取り込む下流は `lib/basic-renders/termOrigin.js` と `pages/*.js` の import を一緒に取り込むこと（片方だけだと wrapper 未登録で `Origin` が生値表示になる）。`_work_in_progress/` の台帳は本リポジトリ固有。
+
+### 豹変系女子の `SemiPrimary` を `PrimaryUngirls` に改名（2026-12-09）
+
+- DB の表示名を「一次創作(アンガールズ) / Primary(Ungirls)」に変更した。画像と配布用ロールプレイプロンプトを新しい DB 名のフォルダへ移し、`USE` へのキャラシート・画像参照を更新した。
+
+### 相関図・画像参照・D1 再試行を改善（2026-12-08）
+
+- #119 相関図の bootstrap で、参照先付き `_Jump` が無いレコードの処理を軽くし、typedef 由来の解決候補と wrapper の選択を DB 内で再利用する。Node の交互計測で bootstrap の中央値は 844 → 576 ms。API 応答と相関図の件数は一致した。[ブラウザでの計測結果](./_work_in_progress/2026-12-08_progress_issues-119-123.md)
+- #121 画像名またはパスが空なら、次の有効な候補かプレースホルダーを表示する。カタログ画像が空配列の場合の例外も防ぐ。
+- #122 D1 は元データに含まれる件数まで同一行を追加する。同じ SQL の再試行で `records` と全文検索が重複する問題を修正した。スキーマ移行は不要。過去の重複は通常の `--clean` 再同期で解消できる。
+- **下流への波及**: `lib/`、`pages/`、`pkg/cloudflare/scripts/` と対応テストを通常の同期で取り込める。#123 の判断カード試作は上流のローカル検証用。
+
 ### AIHints の構造的再同期 PR から整形だけの差分を除く（2026-12-06・addon-ai-tag）
 
 - `.github/workflows/aihints-structural-resync.yml`: AIHints を持つ DB すべてへの Prettier 実行を削除した。AIHints と `Images_Appearance` を更新するツールが作った差分で PR を判定する。PR #112 ではこれにより、値が同じ NumberTales の 3 DB を再同期差分から外せる。
@@ -263,7 +297,7 @@
 ### Cloudflare 同期の D1 投入に一時エラーのリトライを追加（2026-12-02）
 
 - `pkg/cloudflare/scripts/migrate-common.mjs` の `createD1Runner().d1Execute()` が、`wrangler d1 execute` の失敗時に最大 2 回（5 秒・10 秒待ち）同じ SQL を再実行するようにした。R2 アップロードで使っていた `sleepSync()` を共通モジュールへ移して共用する。
-- 理由: `cf-api-sync.yml` の develop 同期（run 46819137663）が、`--clean` で D1 を全削除した後の投入途中に wrangler の `fetch failed`（一時的な通信断）1 回で落ち、本番 D1 のレコードが欠けた状態で止まった。投入 SQL は `DELETE` / `INSERT OR REPLACE` だけなので再実行しても結果は変わらない。
+- 理由: `cf-api-sync.yml` の develop 同期（run 46819137663）が、`--clean` で D1 を全削除した後の投入途中に wrangler の `fetch failed`（一時的な通信断）1 回で落ち、本番 D1 のレコードが欠けた状態で止まった。`records` への `INSERT OR REPLACE` は再実行で重複するため、#122 で修正した。
 - 下流への波及: `pkg/cloudflare/scripts/` の 2 ファイルのみ。関数シグネチャ・D1 スキーマ・Worker・SW の変更なし。
 
 ### `docs/implementation-playbook.md` の `AGENTS.md` 参照から節番号のアンカーを外す（2026-12-01）

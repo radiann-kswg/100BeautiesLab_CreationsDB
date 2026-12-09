@@ -12,7 +12,7 @@
 - **インライン補完（ゴーストテキスト）**: 補完はカスタム指示ファイルを読み込みません。英訳作業中は本ファイルを隣のタブで開いておくと、近傍文脈として対訳が補完に反映されやすくなります。
 - **正典はあくまで辞書本体**。表に無い語・揺れがある語は `data/**/trans_*.json` 等の辞書と `docs/localization-en-rules.md` を確認してください。最終採否は User 判断です。
 
-- 収録: **211 対訳**（延べ抽出。生成日時: 2026-11-17T06:33:43.867Z）
+- 収録: **217 対訳**（延べ抽出。生成日時: 2026-12-09T01:07:35.827Z）
 
 ## 人名（姓・代理）
 
@@ -38,6 +38,7 @@
 | 千歳 励 | Hadler Thouser |
 | 千歳 玲 | Zeena Thouser |
 | 扇 三春 | Mikhail Arch |
+| 扇 爾秋 | Arch Falyouth |
 | 零 百 | Hudret Norumber |
 | 零 零 | Zera Norumber |
 | 六花 ルノ | Luno Hexacrys |
@@ -92,6 +93,8 @@
 | 日本語 | English |
 | --- | --- |
 | アンオースドロジカ | UnauthedLogica |
+| シニスターアンガールズ | Sinister Changing Ungirls |
+| シニスタースタビリティ | Sinister Stabilities |
 | ナンバーテールズ | NumberTales |
 | パストダイヴァー | PastDivers |
 | ハンカクライブ | UnibyteLive |
@@ -115,7 +118,7 @@
 
 | 日本語 | English |
 | --- | --- |
-| 集積素子 | IC component |
+| 集積素子 | IS component |
 
 ## 現象・事象
 
@@ -153,6 +156,8 @@
 
 | 日本語 | English |
 | --- | --- |
+| カスタムオートマトン | Custom Automaton |
+| ポータブルヒューマノイド | Portable Humanoid |
 | 化狸 | Raccoonian |
 | 概念 | Immaginaries |
 | 月狼 | LunaWolf |
@@ -163,6 +168,7 @@
 | 超過人間 | OverHuman |
 | 猫惹き | Half Nekomata |
 | 猫又 | Nekomata |
+| 汎用オートマトン | General-Purpose Automaton |
 | 妖狐 | Warfox |
 
 ## 組織・派閥（References）
@@ -283,6 +289,7 @@
 | 照梅テクノロジー | Shôbai Technology |
 | 新生九蓮 | Neo.LotusNinea |
 | 第三県立技巧美術女子高校 | Prefecture.3 Technical Arts Girls' High School |
+| 第三県立朱音高等学校 | S3 Akane High School |
 | 超次元執筆空間(アトリエ)の住民 | Residents of #ATELIER: the super-dimensional owners' space |
 | 超次元執筆空間の住民 | Residents of #ATELIER: the super-dimensional owners' space |
 | 南第三県専門学校 | S3 Vocational School |
@@ -297,9 +304,8 @@
 | --- | --- |
 | VRアバター | Virtual Avatar |
 | オートマトン | Automaton |
-| カスタムオートマトン | Custom Automaton |
+| ハーフヒューマノイド | Half-Humanoid |
 | ヒューマノイド | Humanoid |
-| ポータブルヒューマノイド | Portable Humanoid |
 | 化猫 | Warcat |
 | 恐怖概念 | Terrorinaries |
 | 金牛 | Taurus |

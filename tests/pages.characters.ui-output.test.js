@@ -632,6 +632,53 @@ describe('pages/characters.js UI output', () => {
 		expect(parseViewerHref(logicAltPill.href).idxKey).toBe('LogicAlt.Num');
 	});
 
+	it.each(['jp', 'en', 'mix'])('shows name supplements beside the corresponding names in %s', async (pageLang) => {
+		const workId = '#Works_UnauthedLogica';
+		charactersModule.__setCharactersTestState({
+			charState: {
+				pageLang, db: 'PrimaryMobs', workId, workTypeDef: unauthedLogicaWorkTypeDef,
+				globalTypeDef, workMeta: unauthedLogicaWorkMeta, imageFields: []
+			}
+		});
+
+		for (const name of ['Arith', 'Looka']) {
+			const record = unauthedLogicaMobRecords.find(record => record.Name_EN === name);
+			await charactersModule.renderDetail(workId, record);
+			expect(document.querySelector('#detail .kv [translate="no"]')?.textContent).toBe(record.Name_RU);
+		}
+
+		// キリル文字は実レコードを使い、ギリシャ文字の表示条件だけテスト値で確認する。
+		await charactersModule.renderDetail(workId, {
+			...nixeeRecord, FormalName_EL: 'δοκιμή', ModelNumber_EL: 'ΔΟΚ-1'
+		});
+		const text = document.querySelector('#detail').textContent;
+		expect(document.querySelector('#detail .kv [translate="no"]')?.textContent).toBe(nixeeRecord.Name_RU);
+		expect(text.includes('δοκιμή')).toBe(pageLang !== 'jp');
+		expect(text.includes('ЛогическийРомантика Промышленность')).toBe(pageLang !== 'jp');
+		const modelNumber = getBasicFieldValue(pageLang === 'en' ? 'Model Number' : '型番');
+		expect(modelNumber.split('\n')).toEqual([nixeeRecord.ModelNumber, nixeeRecord.ModelNumber_RU, 'ΔΟΚ-1']);
+	});
+
+	it('displays only the origin terms for the matching name and scoped dictionary row', async () => {
+		const workId = '#Works_ShauErRiders';
+		charactersModule.__setCharactersTestState({
+			charState: {
+				pageLang: 'mix', db: 'Primary', workId, workTypeDef: shouArRidersWorkTypeDef,
+				globalTypeDef, workMeta: shouArRidersWorkMeta, imageFields: []
+			}
+		});
+		const liulong = shouArRidersPrimaryRecords.find(record => record.Name_EN === 'Liú-lóng Dragotimes');
+		await charactersModule.renderDetail(workId, {
+			...liulong, Belonging: [{ Faction: 'レゾンデイトルカンパニー' }, { Faction: 'ガスコニール重工' }],
+			Class: ['アヴァンギャルド広告部']
+		});
+		expect(document.querySelector('#detail .kv [translate="no"]')?.textContent).toBe('Liú-lóng');
+		expect(getBasicFieldValue('正式名称')).toContain('LiúYuánHuà');
+		expect(getBasicFieldValue('所属')).toContain('Gascogne');
+		expect(getBasicFieldValue('クラス名')).toMatch(/Avant-Garde[\s\S]+avant-garde/);
+		expect(document.querySelector('#detail').textContent).not.toMatch(/Chinese:|French:/);
+	});
+
 	it('keeps scalar index pills as plain single pills without grouping', async () => {
 		charactersModule.__setCharactersTestState({
 			charState: {
@@ -1273,6 +1320,56 @@ describe('pages/characters.js UI output', () => {
 		expect(profileSectionText).toContain('普段人類がなんの違和感もなく数える数字だが');
 	});
 
+	// `Origin`（`$Def_TermOrigin[]`）は辞書行・資料行の「命名の由来言語」。グローバル
+	// `db_meta.json` の `#List_OriginLang` を References レイヤーでも解決できることと、
+	// `termOriginSummary` wrapper が基本情報の 1 行へ「言語：原綴り（読み）」で整形することを 1 件で確認する。
+	it('renders references Origin entries as a basic row with origin-language labels resolved from the global list', async () => {
+		charactersModule.__setCharactersTestState({
+			charState: {
+				db: 'Reference',
+				workTypeDef: numberTalesWorkTypeDef,
+				globalTypeDef,
+				workMeta: numberTalesWorkMeta,
+				imageFields: []
+			}
+		});
+
+		const originalFetch = globalThis.fetch;
+		globalThis.fetch = async (input) => {
+			const url = String(input);
+			if (url.includes('/data/Works_NumberTales/References/db_type.json')) {
+				return new Response(JSON.stringify(numberTalesReferencesTypeDef), {
+					status: 200,
+					headers: { 'Content-Type': 'application/json' }
+				});
+			}
+			if (url.includes('/data/References/db_type.json')) {
+				return new Response(JSON.stringify(sharedReferencesTypeDef), {
+					status: 200,
+					headers: { 'Content-Type': 'application/json' }
+				});
+			}
+			if (url.includes('/data/References/db_meta.json')) {
+				return new Response(JSON.stringify(sharedReferencesMeta), {
+					status: 200,
+					headers: { 'Content-Type': 'application/json' }
+				});
+			}
+			throw new Error(`Unexpected fetch in references origin test: ${url}`);
+		};
+
+		try {
+			await charactersModule.renderDetail('#Works_NumberTales', {
+				...numberTalesReferenceRecord,
+				Origin: [{ OriginLang: 'de', OriginTerm: 'Zehn', OriginReading_JP: 'ツェーン' }]
+			});
+		} finally {
+			globalThis.fetch = originalFetch;
+		}
+
+		expect(getBasicFieldValue('命名の由来言語')).toBe('ドイツ語 / German：Zehn（ツェーン）');
+	});
+
 	it('formats story era summaries from structured era points when about_JP is absent', () => {
 		expect(charactersModule.__getStoryEraSummaryForTest({
 			InEra: [
@@ -1394,6 +1491,31 @@ describe('pages/characters.js UI output', () => {
 		expect(getListTitles()).toContain('1(ハジメ)');
 		expect(getListTitles()).not.toContain('1(ハジメ)（1）');
 		expect(getListSubtitles()).toContain('1(Unitta)');
+	});
+
+	it.each([
+		'conceptAlt_PNGName',
+		'designAlt_PNGName',
+		'designAlt_PNGPath',
+		'arts_PNGPath',
+		'corefolder_PNGPath',
+		'catalog_PNGPath'
+	])('静的サムネイルは %s の空値でプレースホルダーを表示する', async (field) => {
+		for (const value of [[], '', [''], [null]]) {
+			await charactersModule.__renderListForTest([
+				{ Name_JP: 'テスト', Images: { [field]: value } }
+			], '#Works_NumberTales');
+			expect(document.querySelector('#list .thumb.placeholder')).not.toBeNull();
+			expect(document.querySelector('#list img.thumb')).toBeNull();
+		}
+	});
+
+	it('静的サムネイルは空の候補を飛ばし、拡張子付きのカタログ画像を表示する', async () => {
+		const images = { conceptAlt_PNGName: [], designAlt_PNGName: [''], catalog_PNGPath: ['sample.png'] };
+		await charactersModule.__renderListForTest([{ Name_JP: 'テスト', Images: images }], '#Works_NumberTales');
+
+		expect(document.querySelector('#list img.thumb')?.getAttribute('src'))
+			.toBe('/data/Works_NumberTales/Images/DB_Primary/catalog/sample.png');
 	});
 
 	it('builds list thumbnail paths under Ref image directories for references dbs', async () => {

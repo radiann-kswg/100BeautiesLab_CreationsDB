@@ -16,7 +16,7 @@
     "Age": 31,
     "BirthDay": { "Day": { "Month": 2, "DayOfMonth": 18 } },
     "Summary_JP": "桜花義兄弟の長兄で、九蓮国皇族の血筋から生まれた。\n現在は九蓮国の天皇陛下を務めており、就任前は夜月機関の総帥として九蓮国の技術を牽引していた。\n桜花家の呪いともいえる\"料理の才能\"について味覚は一般を超えるほどに差し支えないものの、\"料理に不要な知識\"を無意識に取り入れてしまう所為か、過学習で調理の失敗率が全体的に高い。",
-    "Summary_EN": "The eldest of the Cherrybroom sworn brothers, born of the Royal of LotusNinea bloodline.\nHe currently serves as the Sovereign of LotusNinea; before his accession, he led LotusNinea's technology as the Head of the Yadzuki Organization.\nAs for the 'culinary talent' that could be called the Cherrybroom family curse, his sense of taste is perfectly fine, even beyond that of ordinary people, but perhaps because he unconsciously takes in 'knowledge unnecessary for cooking', he overlearns, and his cooking failure rate is high across the board."
+    "Summary_EN": "The eldest of the Cherrybroom sworn brothers, born of the Royal of LotusNinea bloodline.\nHe currently serves as the Sovereign of LotusNinea; before his accession, he led LotusNinea's technology as the Head of the Yadzuki Org.\nAs for the 'culinary talent' that could be called the Cherrybroom family curse, his sense of taste is perfectly fine, even beyond that of ordinary people, but perhaps because he unconsciously takes in 'knowledge unnecessary for cooking', he overlearns, and his cooking failure rate is high across the board."
   },
   {
     "Virtues": "義",
@@ -65,7 +65,7 @@
       "about_EN": "Age if she were alive"
     },
     "Summary_JP": "桜花義姉妹の長姉で、九蓮国皇族の血筋から生まれた。\n実兄：仁が夜月機関総帥時代の時に幹部として使えていたが、ある研究事故で自らの職務を全うするべくして昏睡状態となってしまう。\n桜花家の呪いともいえる\"料理の才能\"については、使用人にすべて料理を一任したまま育ったため\"料理がどういうものか\"についてを一切知らない。\nしかし、\"喩え実妹：訫が創った暗黒料理でも\"振舞われた料理はありがたく頂いている。",
-    "Summary_EN": "The eldest of the Cherrybroom sworn sisters, born of the Royal of LotusNinea bloodline.\nShe served as an executive under her older brother Benevoly during his time as Head of the Yadzuki Organization, but in a certain research accident she fell into a coma in the course of fulfilling her duties.\nAs for the 'culinary talent' that could be called the Cherrybroom family curse, she grew up leaving all cooking to the servants, so she knows nothing whatsoever about 'what cooking even is'.\nEven so, she gratefully eats any dish served to her, 'even if it is dark cuisine made by her younger sister Trustia'."
+    "Summary_EN": "The eldest of the Cherrybroom sworn sisters, born of the Royal of LotusNinea bloodline.\nShe served as an executive under her older brother Benevoly during his time as Head of the Yadzuki Org., but in a certain research accident she fell into a coma in the course of fulfilling her duties.\nAs for the 'culinary talent' that could be called the Cherrybroom family curse, she grew up leaving all cooking to the servants, so she knows nothing whatsoever about 'what cooking even is'.\nEven so, she gratefully eats any dish served to her, 'even if it is dark cuisine made by her younger sister Trustia'."
   },
   {
     "Virtues": "智",

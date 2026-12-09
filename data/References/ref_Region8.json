@@ -14,7 +14,7 @@
     ],
     "BodyBlocks_EN": [
       "Located in the far east of #REGION.8, LotusNinea is an island nation consisting of one metropolis, one special administrative region, three provinces, and nine prefectures.",
-      "As a subculture, anthropomorphized creations and imaginary talents have developed, and it is rumored that the creator of #REGION.8, 'Koharu Arch,' resided here, attracting the #REGION's sublime and mysterious culture.",
+      "Anthropomorphic creations and imaginary talents have flourished as subcultures. Because these creative pursuits are so characteristic of the country, it is rumored that 'Koharu Arch', the creator of '#REGION.8', once lived here. That rumor has in turn led people to say that the sublime and mysterious culture of '#REGION.8' has gathered here.",
       "While many humanoid and metaverse businesses are being developed, there are aspects where production technology and administrative infrastructure lag behind, making foreign aid essential despite deteriorating relations with LóngTiān's.Republic and United.Heroic.Nation."
     ],
     "Aliases": [],
@@ -26,6 +26,7 @@
     "Term_EN": "LóngTiān's.Republic",
     "TermType": null,
     "Category": "Worlds",
+    "Origin": [{ "OriginLang": "zh", "OriginTerm": "LóngTiān" }],
     "Summary_JP": "創作世界「第８界」の東部「龍天国」についての資料。",
     "Summary_EN": "Reference material about the eastern part of the fictional world '#REGION.8': 'LóngTiān's.Republic'.",
     "BodyBlocks_JP": [
@@ -34,8 +35,8 @@
       "また『第8の世界破壊』において雄志結国の技術力を吸収し国家力の増強を試みているだけでなく、『第7の世界破壊』の最大の元凶である『山月病』の発生源でありながら反社会的な文化や種族に対する管制体制が極めて強い、法的に残酷なエリアのひとつでもある。"
     ],
     "BodyBlocks_EN": [
-      "This is a continental nation located in the eastern part '#REGION.8'.",
-      "Due to a rapid population increase, there are many social issues, but in terms of productivity and vitality, it is among the top in this world, and most products in #REGION.8 are produced in LóngTiān's.Republic.",
+      "This is a continental nation located in the eastern part of '#REGION.8'.",
+      "Due to a rapid population increase, there are many social issues, but in terms of productivity and vitality, it is among the top in this world. In recent years, most products in '#REGION.8' have been made in LóngTiān's.Republic.",
       "In addition, it is not only attempting to strengthen its national power by absorbing the technological capabilities of United.Heroic.Nation during the WDP.VIII, but also, despite being the source of 'Shanyu Disease,' the main cause of WDP.VII, it has an extremely strong control system over antisocial cultures and species, making it one of the legally harshest areas."
     ],
     "Aliases": [],
@@ -94,7 +95,7 @@
     "BodyBlocks_EN": [
       "This island nation, located in the south-central part of '#REGION.8', consists of various sizes of islands.",
       "It was once under the jurisdiction of the Internic.Kingdom, and currently maintains friendly academic relations with LotusNinea.",
-      "As a result, it serves as a relay point for Team.78 the Special Investigators, and its natural resources, such as water sources and nature, are also subject to the faction's environmental protection efforts."
+      "As a result, it serves as a relay point for Team.78 the Special Investigators, also known as the FateLine Investigators. Its natural resources, such as water sources and natural habitats, are also subject to the faction's environmental protection efforts."
     ],
     "Aliases": [],
     "Links": []
@@ -134,9 +135,9 @@
     ],
     "BodyBlocks_EN": [
       "This area is located in the northwest part of '#REGION.8', in the 'Internation States'.",
-      " It was once prominent in medical technology and cryptography development due to military involvement.",
+      "It was once prominent in medical technology and cryptography development due to military involvement.",
       "There are many technological developments similar to those in LotusNinea, and it has deep connections with LotusNinea and SaintPapis due to past political circumstances.",
-      "In particular, the organization 'Symphony.X(Zehn)', which has been conducting various groundbreaking technological developments since the 'WCP.IV', and the organization 'Symphony.XVI(Sechzehn)', which applies military technology cultivated during the 'WDP.VI', continue to conduct research on unknown technologies in recent years, collaborating with research institutions in LotusNinea and SaintPapis."
+      "In particular, the organization 'Symphony.X(Zehn)', which has been conducting various groundbreaking technological developments since the 'WDC.IV', and the organization 'Symphony.XVI(Sechzehn)', which applies military technology cultivated during the 'WDP.VI', continue to conduct research on unknown technologies in recent years, collaborating with research institutions in LotusNinea and SaintPapis."
     ],
     "Aliases": [],
     "Links": []
@@ -194,6 +195,10 @@
     "Term_EN": "Athrɶna Seaport\nPorto di Atrɶna",
     "TermType": null,
     "Category": "Worlds",
+    "Origin": [
+      { "OriginLang": "it", "OriginTerm": "Roma" },
+      { "OriginLang": "it", "OriginTerm": "Atena" }
+    ],
     "Summary_JP": "創作世界「第８界」の子午線部～西部にある大陸間運河の端部「アローナ港」についての資料。",
     "Summary_EN": "Reference material about the 'Athrɶna Seaport' located at the end of the intercontinental canal connecting the meridian region and the western part of the fictional world '#REGION.8': 'FateLine Canal'.",
     "BodyBlocks_JP": [
@@ -285,7 +290,7 @@
     ],
     "BodyBlocks_EN": [
       "These are nations located in the far eastern tip of LóngTiān's.Republic, specializing in military and social culture.",
-      "In LotusNinea, they benefit from numerous contents in the entertainment field, but behind the scenes, they possess expressive power precisely because military internal conflicts and private life coexist.",
+      "LotusNinea benefits from much of the Corizing Nations' entertainment content. The Corizing Nations are said to owe their expressive power to the fact that civil war and everyday life exist side by side.",
       "Since the mid WDCE.VII, not only has content export from the Corizing Nations been active, but content import from LotusNinea has also increased, with retro content from the late WDCE.VI to early WDCE.VII becoming popular."
     ],
     "Aliases": [],

@@ -1,0 +1,30 @@
+{
+	"version": "synthetic-1",
+	"values": [
+		{ "id": "agency", "label": "本人の意向を尊重する" },
+		{ "id": "safety", "label": "差し迫った事故を防ぐ" },
+		{ "id": "timeout", "label": "共同作業の締切を守る" }
+	],
+	"cards": [
+		{
+			"id": "A",
+			"status": "confirmed",
+			"context": "共同作業中に手が止まった相手が、作業を自分で続けたいと伝えた。",
+			"protect": "agency",
+			"tradeoff": "timeout",
+			"action": "緊急性が確認できず、本人の意向が分かっている場合は、見守る。",
+			"switchWhen": "差し迫った事故が確認できた場合は、本人の意向より事故防止を優先して手伝う。",
+			"evidence": "試験条件 A。本人の意思表示を判断の根拠にする。"
+		},
+		{
+			"id": "B",
+			"status": "confirmed",
+			"context": "共同作業中に手が止まった相手が、作業を自分で続けたいと伝えた。",
+			"protect": "timeout",
+			"tradeoff": "agency",
+			"action": "締切が迫っている場合は、自分だけで続けたいという意向も踏まえ、どの補助なら受け入れられるかを聞く。",
+			"switchWhen": "差し迫った事故が確認できた場合は、締切や意向の確認より事故防止を優先して手伝う。",
+			"evidence": "試験条件 B。共同作業の締切と本人の意思表示を判断の根拠にする。"
+		}
+	]
+}
