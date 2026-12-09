@@ -40,4 +40,4 @@ node tools/inventory-numbertales-art.mjs .cache/issue28-inventory/dataset
 
 - develop のテスト1,529件、addon のテスト1,851件、CreationsAI のテスト41件が成功。addon の再生成差分は0件、フィールド順の修正対象も1,465件中0件。
 - 下流のローカル再ビルドと検証成功。全11作品・1,511レコード、画像参照533件、未解決0件。公開データセットへの反映は上流とビルダー取り込み後。#63 の衣装・参考専用区分は別途継続。
-- [収録・再集計の手順](../docs/db-update-guidelines.md#71-numbertales-の完成イラストを公開するとき)・[棚卸しツール](../tools/inventory-numbertales-art.mjs)・[回帰テスト](../tests/inventory-numbertales-art.test.js)・[11月20日の事前調査](./2026-11-20_github-issue-28-review.md)・[画像メタの別課題 #63](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/63)
+- [収録・再集計の手順](../docs/db-update-guidelines.md#71-numbertales-の完成イラストを公開するとき)・[棚卸しツール](../tools/inventory-numbertales-art.mjs)・[回帰テスト](../tests/inventory-numbertales-art.test.js)・[11月20日の事前調査](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/3a81241a1f2055da1dc70c9393962fc7bbf67fb6/_work_in_progress/2026-11-20_github-issue-28-review.md)・[画像メタの別課題 #63](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/63)

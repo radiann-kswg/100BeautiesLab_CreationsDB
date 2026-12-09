@@ -51,6 +51,16 @@
 
 以下のファイルは実装・検証が完了し、`_work_in_progress/.completed/` へ移動済みです（Git 管轄外）。
 
+### 2026-12-09 棚卸しで追加退避（5件）
+
+本体ローカルの `develop@3a81241a` で、直下を 50 件から 45 件へ整理（台帳・README を含む）。進行中の索引、検証結果と残作業は [残タスク台帳](./2026-07-25_remaining-task.md) に記録。
+
+- `2026-11-09_pages-perf.md`。VRM 添付 PNG は #120（`8704e454`）で縮小。公開物削減は [12/07 の点検](./2026-12-07_pages-perf.md)、相関図は [#119 の記録](./2026-12-08_progress_issues-119-123.md) へ引き継ぎ。 [退避前のログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/3a81241a1f2055da1dc70c9393962fc7bbf67fb6/_work_in_progress/2026-11-09_pages-perf.md)
+- `2026-11-20_github-issue-28-review.md`。#28 はクローズ済み。収録・制作候補・再集計手順は [11/22 の記録](./2026-11-22_progress_issue28-art.md) に残す。 [退避前のログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/3a81241a1f2055da1dc70c9393962fc7bbf67fb6/_work_in_progress/2026-11-20_github-issue-28-review.md)
+- `2026-11-21_progress_issue67-aihints-common.md`。#67 はクローズ済み。共通タグの補完と公開 manifest の検証済み。外見原本の入力待ち 3 件は T-23 へ引き継ぎ。 [退避前のログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/3a81241a1f2055da1dc70c9393962fc7bbf67fb6/_work_in_progress/2026-11-21_progress_issue67-aihints-common.md)
+- `2026-12-04_progress_corefolder-wip-vrms.md`。VRM 8 体は表示とハッシュを検証済み。登録コミット `c1c6e131` は公開済みの両ブランチに含まれる。 [退避前のログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/3a81241a1f2055da1dc70c9393962fc7bbf67fb6/_work_in_progress/2026-12-04_progress_corefolder-wip-vrms.md)
+- `2026-12-06_github-triage.md`。NTS-78 の対応は #114 で完了。NTS-333 の配布確認は [後続ログ](./2026-12-06_progress_issues-88-114.md)、生成品質の回帰は [GeneratorsAI #63](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/issues/63) と [ShapeChangerAI #41](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/issues/41) で継続。 [退避前のログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/3a81241a1f2055da1dc70c9393962fc7bbf67fb6/_work_in_progress/2026-12-06_github-triage.md)
+
 ### 2026-12-05 棚卸しで追加退避（3件）
 
 `main` の `develop`（`a7e94590`）で確認し、直下を 46 件から 43 件に整理（残タスク台帳・README を含む）。
