@@ -244,23 +244,13 @@
 - **エージェント側の残タスク**: Localization 層の enum 解決（`data/Localization/db_meta.json` の `$VarsDef` を
   `metaForLookup` へ合流）は、UI で enum ラベル表示が必要になった時点で対応
 
-### T-25 🔵 Issue #13（モチーフ解説 / 接触反応フィールド）— Phase 1〜3 完了（2026-08-20）・**保留**（2026-11-19）
+### T-25 🟡 モチーフ解説と接触反応（DB・表示・配布）
 
-- **保留の経緯**: Issue #13 は 2026-10-30 に「Misskey AI Bot をアーカイブしたので保留」としてクローズ。
-  Bot 側との連携と接触反応は保留。モチーフ解説の DB 入力は 12 月に別途進んだ。
-- **関連ログ**: `.completed/2026-07-22_progress_issue13-numerology-skinship.md`（単一・2026-11-19 退避）／2026-07-21 起票
-- **完了分**: 4 つの設計判断を User 確認で確定し、スキーマ（`TouchReactions` / `MotifCommentaries` ＋ 辞書 2 本）・
-  キャラシート表示（`keyedDialogueSummary`）・ロールプレイプロンプトの 3 段を実装。
-  `pages/characters.js` の `DialogueExamples` フィールド名ハードコードも同時に解消（正味 −21 行）。
-  `npm test` 1257 件 / `data:order:check` / `roleplay:plan` すべて通過。
-- **12 月の進捗と残作業**:
-  - NumberTales の Topic 自動投入 [PR #100](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/100) は `ba27cc88` で両ブランチに反映済み。[初回ログ](./2026-12-03_progress_motif-topic-autofill.md)
-  - Angel 118 件・HebrewNumeral 115 件・西洋数秘 119 件を更新。キャラシートの目視・英訳確認、プロンプト 100 件の配布差分と残る語彙の採否を確認する。[入力ログ](./2026-12-04_progress_numbertales-angel-hebrew.md)
-  - 人形兵ゼロイドは 98 体・383 項目の解説と補足を入力済み。英訳ラベルと目視の確認が残る。[入力ログ](./2026-12-04_progress_ul-motif-topic.md)
-  - Bot 側とのフィールド名のすり合わせは #13 再開時に行う。構造型集約は T-34 で完了済み。
-- **制約**: 内容文（`value_JP` / `about_JP`）と辞書語彙の拡張は User 監修・手動入力。
-  `#List_MotifTopic` の語彙は CheatSheet-of_Numbers（**CC BY-SA 4.0**）の分類と 1:1 だが、
-  本リポジトリは **CC BY-NC 4.0** でライセンス非互換のため**本文は転記しない**（分類語彙のみ取り込み）。
+- **対応不要**。閉鎖した Misskey AI Bot の F-06 / F-15 連携、Bot へのフィールド名・形式の通知、連携用の接触反応入力を残タスクから外す。Bot 向けの `LifePath` / `Soul` 追加も同様。 [Issue #13 の終了理由](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/13#issuecomment-6516802826)・[アーカイブ済みの Bot](https://github.com/radiann-kswg/NumberTales-MisskeyAIBot)
+- **実装済み**。`TouchReactions` / `MotifCommentaries` のスキーマ・辞書、キャラシート表示、ロールプレイプロンプト生成の Phase 1〜3 を検証済み（`npm test` 1,257 件・`data:order:check`・`roleplay:plan`）。構造型の集約は T-34 で完了。 [Issue #13 の旧ログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/6cc42af7340b94a70fcb47b3e1873f53b0ee6f55/_work_in_progress/2026-07-22_progress_issue13-numerology-skinship.md)
+- **入力済み**。NumberTales の Topic 自動投入 [PR #100](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/100) は `ba27cc88` で両ブランチに反映。Angel 118 件・HebrewNumeral 115 件・西洋数秘 119 件を更新。人形兵ゼロイドは 98 体・383 項目を入力済み。 [自動投入のログ](./2026-12-03_progress_motif-topic-autofill.md)
+- **継続**。数秘解説のキャラシート目視・英訳確認、NumberTales の配布用プロンプト 100 件の差分確認、ヘブライ数字の字義を英語ページでどう表示するかの判断。残る本文・語彙の採否は作者確認へ。 [NumberTales](./2026-12-04_progress_numbertales-angel-hebrew.md)・[人形兵ゼロイド](./2026-12-04_progress_ul-motif-topic.md)
+- **制約**。内容文（`value_JP` / `about_JP`）と辞書語彙の拡張は User 監修・手動入力。`#List_MotifTopic` は CheatSheet-of_Numbers（CC BY-SA 4.0）の分類語彙に対応。本リポジトリ（CC BY-NC 4.0）へは分類語彙のみを取り込む。
 
 ### T-26 🟡 創作用語DB / 基本資料DB
 
@@ -330,7 +320,7 @@
 
 ### T-34 🟢 `*specAbout` / `*specName` の `*specStats` 集約 — 完了（2026-08-20）
 
-- **関連ログ**: `2026-07-22_progress_issue13-numerology-skinship.md`（Phase 4）
+- **関連ログ**: [Issue #13 の旧ログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/6cc42af7340b94a70fcb47b3e1873f53b0ee6f55/_work_in_progress/2026-07-22_progress_issue13-numerology-skinship.md)（Phase 4）
 - **実施内容**: 4 作品 / 155 レコード / 7 ファイルを移行し、`$DetailLayout.subFields` からも該当キーを除去。
   併せて `numSpecSection` ≡ `chronoSpecSection` の完全重複を汎用 `specStatsSection` へ統合（`chronoSpec.js` 削除）、
   `pages/characters.js` の `ArcanumspecStats` ラベルハードコード 2 箇所を削除。
@@ -391,6 +381,14 @@
 
 - 人間 DB は本番 API の一覧に掲載済み。DB 説明・種族文面・AI 生成物の指定は作者確認待ち。既存の CreationsAI・GeneratorsAI 対応との残差は [DB 整備ログ](./2026-12-03_progress_unauthedlogica-mecha-design.md) で追う。
 
+## 2026-12-09 のログ棚卸し
+
+`main` の `develop@d6549041` で直下44本の見出し・状態欄と既存の退避一覧を照合。締められる範囲を Issue の終了理由、マージ履歴、後続ログで確認した。
+
+- **対応不要**。Issue #13 の Bot 連携。退避済みの設計ログと終了理由を T-25 へ記録。
+- **完了・参照専用**。PR #100 の Topic 自動投入・空枠ガードと、corefolder 画像の原寸差し替え（T-36）。後続の入力・検証は T-25、色被覆率の判断は T-37 が担当。
+- **継続**。#87 はクローズ、#88 は後続ログで追跡。先行ログの横展開候補と原本未入力は T-23 で確認する。11/21 の実装候補ログは合意した非公開制御・同期先ガードの実装まで確認済み。ほかの指摘は該当タスクで扱う。
+
 ## 進捗ログ索引（`_work_in_progress/` 直下）
 
 各ログが「どのタスクの詳細情報源か」を示します。**タスクを持たないログは参照専用**です。
@@ -408,7 +406,7 @@
 | [2026-12-04_progress_ul-motif-topic.md](./2026-12-04_progress_ul-motif-topic.md) | 人形兵ゼロイドの「数字についての語り」（`MotifCommentaries`）に数字の吉凶（`TopicRank`）を入れる | T-25 | 🟡 目視確認・英訳確認待ち |
 | [2026-12-04_progress_numbertales-angel-hebrew.md](./2026-12-04_progress_numbertales-angel-hebrew.md) | NumberTales の数秘解説入力 | T-25 | 配布用プロンプト 100 件の差分、目視、英訳確認が残る |
 | [2026-12-03_progress_unauthedlogica-mecha-design.md](./2026-12-03_progress_unauthedlogica-mecha-design.md) | UnauthedLogica のメカデザイン用 DB | T-42 | 人間 DB は本番一覧掲載済み。作者確認と下流の反映を照合 |
-| [2026-12-03_progress_motif-topic-autofill.md](./2026-12-03_progress_motif-topic-autofill.md) | ナンバーテールズの「数秘についての語り」（`MotifCommentaries`）の `Topic` / `TopicValue` 自動投入と、本文が空の枠をロールプレイプロンプトに出さないガード（`sub3` で実施） | **T-25** | PR #100 は両ブランチへ反映済み。入力済みの本文と残確認は T-25 |
+| [2026-12-03_progress_motif-topic-autofill.md](./2026-12-03_progress_motif-topic-autofill.md) | ナンバーテールズの「数秘についての語り」（`MotifCommentaries`）の `Topic` / `TopicValue` 自動投入と、本文が空の枠をロールプレイプロンプトに出さないガード（`sub3` で実施） | **T-25** | 📖 参照専用。PR #100 は両ブランチへ反映済み。入力・検証は T-25 |
 | [2026-12-03_progress_issues-87-88-appearance.md](./2026-12-03_progress_issues-87-88-appearance.md) | #87・#88 の外見原本と生成側の整形 | T-23 | #87 はクローズ。#88 の続報は 12/06 のログ |
 | [2026-12-03_progress_conversation-pattern-rough.md](./2026-12-03_progress_conversation-pattern-rough.md) | NumberTales の会話パターン仮入力 | T-21 | ログは Git に反映済み。作者確認と配布差分の照合が残る |
 | [2026-12-02_progress_conversation-pattern-review.md](./2026-12-02_progress_conversation-pattern-review.md) | NumberTales の会話パターン推敲 | T-21 | ログは Git に反映済み。未回答の文面が残る |
@@ -425,10 +423,10 @@
 | [2026-11-19_progress_sar-scg-appearance-palette.md](./2026-11-19_progress_sar-scg-appearance-palette.md) | 獣爾騎兵・豹変系女子の外見と配色 | T-20 / T-23 | 原本入力完了。本番表示・同期結果の照合が残る |
 | [2026-11-08_progress_sf-ui-redesign.md](./2026-11-08_progress_sf-ui-redesign.md) | キャラシート UI の SF 風リデザイン（視線誘導・motion 統一） | — | 🟡 User の実機目視・紹介文（`#page-lead`）記入待ち（下流への取り込みは完了） |
 | [2026-11-02_progress_pages-load-time.md](./2026-11-02_progress_pages-load-time.md) | GitHub Pages のページロード時間短縮（SW の `no-store` 撤廃・進行中フェッチの束ね・`reg.update()` 非同期化） | — | ✅ 実装・本番実測完了（残は Cloudflare TTL / 連続スラッシュ URL の User 判断と、任意の約 −35 行削減） |
-| [2026-10-07_localize-proofread-ledger.md](./2026-10-07_localize-proofread-ledger.md) | 原文・英訳・由来の校正判断台帳 | T-24 | 恒常運用中 |
+| [2026-10-07_localize-proofread-ledger.md](./2026-10-07_localize-proofread-ledger.md) | 原文・英訳・由来の校正判断台帳 | T-24 | 恒常運用中。未完了・反映済み・見送りを台帳で確認 |
 | [2026-09-24_progress_crosswork-dblink-meta-guard.md](./2026-09-24_progress_crosswork-dblink-meta-guard.md) | cross-work `$Def_DBLinkRef` enrich の `$DetailLayout` ガード | — | 🟡 `tools/build-roleplay-prompts.mjs` 側も揃えるかが User 判断待ち（揃えると生成物に差分） |
 | [2026-09-11_progress_guideline-new-titles.md](./2026-09-11_progress_guideline-new-titles.md) | 創作ガイドラインの新規 4 タイトル補填（`/grilling` で合意）＋ `grilling` / `grill-me` スキル取り込み | — | ✅ 反映完了（英語版の獣爾騎兵表記統一・既存差異の要否確認は申し送り） |
-| [2026-09-06_progress_corefolder-image-resolution.md](./2026-09-06_progress_corefolder-image-resolution.md) | corefolder 画像の原寸差し替え（下流 CreationsAI Issue #1 依頼2）と、その後始末 | **T-36 / T-37** | ✅ 差し替え完了（被覆率の主色判定のみ T-37 で継続） |
+| [2026-09-06_progress_corefolder-image-resolution.md](./2026-09-06_progress_corefolder-image-resolution.md) | corefolder 画像の原寸差し替え（下流 CreationsAI Issue #1 依頼2）と、その後始末 | **T-36 / T-37** | 📖 原寸差し替えは完了。被覆率の計測は T-37 の参照資料 |
 | [2026-08-11_progress_colorpalette-slots.md](./2026-08-11_progress_colorpalette-slots.md) | `ColorPalette` の配色スロット確定（7 枠・`Role`・`AppliesTo`）と全作品展開 | **T-20** | ✅ 全作品展開完了（`addon-ai-tag` での `--force-palette` 再実行の要否と、`BodyPart` 自動検出の未達が残） |
 | [2026-07-29_progress_belonging-faction-typedef.md](./2026-07-29_progress_belonging-faction-typedef.md) | `Belonging` の `$Def_Faction[]` 化・`$dictRef` 参照解決 | **T-33** | ⚠️ 実装完了・実機目視と Workers 側判断が残 |
 | [2026-07-18_progress_roleplay-prompt-en-phase4.md](./2026-07-18_progress_roleplay-prompt-en-phase4.md) | ロールプレイプロンプト EN 版の着手前調査 | **T-06** | 📝 着手条件は User 確認 2 件 |
