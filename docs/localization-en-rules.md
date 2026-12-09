@@ -714,3 +714,19 @@ function setCommentEN(record, type, targetNum, enText) {
 | 実装方針 | `docs/implementation-playbook.md` |
 | 英訳作業進捗（最新） | `_work_in_progress/2026-06-24_progress_localization-rules-audit.md` |
 | 英訳作業進捗（旧） | `_work_in_progress/2026-06-15_progress_localization-audit.md` |
+| 校正の判断台帳       | `_work_in_progress/2026-10-07_localize-proofread-ledger.md`（Skill `localize-proofread` の fix / suggest の採否） |
+
+---
+
+## 9. 命名の由来言語（`Origin`）— 2026-10-07〜
+
+固有名詞の命名に使った語を、辞書行・資料行の属性 `Origin` に記録する。英語から作った造語も対象とする。英訳や作中での別言語表記は、既存の対訳欄や別名欄で扱う。
+
+- **置き場**: 共通・作品別の `Localization/trans_*.json` と `References/ref_*.json` の行。共通 typedef の `Origin` を使う。
+- **形**: `"Origin": [{ "OriginLang": "de", "OriginTerm": "Zehn", "OriginReading_JP": "ツェーン", "OriginNote_JP": "...", "OriginNote_EN": "..." }]`
+  - `OriginLang` はグローバル `data/db_meta.json` の `#List_OriginLang` のコード。足りない言語は `OriginLang_JP` / `OriginLang_EN` のラベルとともに追加する。
+  - `OriginTerm` は命名に使った原綴り。ロシア語のキリル文字などは原綴りのまま保持し、ピンインは声調付きで記録する。 `OriginReading_JP` は作中で使う片仮名読み。
+  - 複数言語の合成語（例: 希 *deka* + 仏 *lune*）は要素を 1 つずつ配列に並べる
+- **表示**: 基本情報テーブルに「命名の由来言語」として `由来言語：原綴り（読み） — 補足` で出る（`termOriginSummary`）。
+- **運用**: `localize-proofread` のレーン C は、既存データから原綴りと読みの候補を出す。採用する値は User が決める。 `Origin` に記入済みの由来は、以後の校正で作中表記の意図を確認する根拠にする。
+- **用語集との関係**: `Origin` は入れ子なので `tools/deepl/build-glossary-source.mjs` の JP↔EN 抽出対象にならない（DeepL 用語集には影響しない）。
