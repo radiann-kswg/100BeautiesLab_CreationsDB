@@ -232,7 +232,7 @@
 
 ### T-24 🟡 Localization の入力（Summary 残 7 件ほか）— **2 ログに跨るタスク**
 
-- **由来・恒常校正**は PR #126（`3a81241a`）と [PR #127](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/127)（`f3573dec`）まで反映済み。次回の原綴り・採否は [由来の確認候補](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/f3573dec51d4b5a84198450b1605bc7f8e6690e3/_work_in_progress/2026-10-07_progress_multi-localized.md#登録を持ち越した他言語校正) と [判断台帳](./2026-10-07_localize-proofread-ledger.md) で追う。
+- **由来・恒常校正**は PR #126（`3a81241a`）と [PR #127](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/127)（`f3573dec`）まで反映済み。次回の原綴り・採否は [持ち越した他言語校正](./2026-10-07_localize-proofread-ledger.md#持ち越した他言語校正) と [判断台帳](./2026-10-07_localize-proofread-ledger.md) で追う。
 - **Summary 入力の関連ログ**（2 本）:
   - `2026-06-25_progress_localization-summary-inputs.md`（入力チェックリスト本体）／滞留 30 日
   - `2026-06-24_progress_localization-db.md`（Localization レイヤーの実装・仮データ投入）
