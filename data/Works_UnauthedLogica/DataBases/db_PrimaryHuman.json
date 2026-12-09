@@ -33,7 +33,7 @@
     "Progress": "stillTentative",
     "AnotherRegions_DBLink": [
       { "_Work": "NumberTales", "_DB": "PrimaryHuman", "Num": "00" },
-      { "_Work": "SinisterChangingGirls", "_DB": "SemiPrimary", "Drc": "USE" }
+      { "_Work": "SinisterChangingGirls", "_DB": "PrimaryUngirls", "Drc": "USE" }
     ],
     "Name_JP": "零 百",
     "Name_JPReading": "かずない はげむ",

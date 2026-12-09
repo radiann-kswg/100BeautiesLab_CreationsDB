@@ -2,9 +2,9 @@
   "Databases": {
     "#DB_Primary": {
       "AI_Optout": false,
-      "DB_Label_JP": "一次創作(豹変系女子)",
-      "DB_Label_EN": "Primary",
-      "DB_Summary": "豹変系女子に相当する８人の一次創作キャラクター。\n七つの大罪と八方位に関連する属性が付与されている。",
+      "DB_Label_JP": "一次創作(豹変系女子/シニスターガールズ)",
+      "DB_Label_EN": "Primary (Sinister Changing Girls)",
+      "DB_Summary": "豹変系女子(シニスターガールズ)に相当する８人の一次創作キャラクター。\n七つの大罪と八方位に関連する属性が付与されている。",
       "DB_Summary_EN": "Eight primary-creation characters corresponding to Sinister Changing Girls.\nThey are assigned attributes related to the seven deadly sins and the eight directions.",
       "StoryEra": {
         "InEra": [{ "EraGen": 9, "YearInEra": 3 }, { "byRealYear": 2052 }],
@@ -15,10 +15,10 @@
     },
     "#DB_PrimaryStabilities": {
       "AI_Optout": false,
-      "DB_Label_JP": "一次創作(スタビリティ)",
-      "DB_Label_EN": "Semi-Primary",
-      "DB_Summary": "豹変系女子に類似する「スタビリティ」という８人の一次創作キャラクター。\n豹変系女子と同様に、七つの美徳と十六方位に関連する属性が付与されている。\nなお、天地方向の八方位にも対応している。",
-      "DB_Summary_EN": "Eight primary-creation characters called 'Stabilities' similar to Sinister Changing Girls.\nThey are assigned attributes related to the seven virtues corresponding to the deadly sins and the sixteen directions, similar to the Sinister Changing Girls.\nThey also correspond to the eight directions of the celestial/terrestrial realm.",
+      "DB_Label_JP": "一次創作(シニスタースタビリティ)",
+      "DB_Label_EN": "Primary (Sinister Stabilities)",
+      "DB_Summary": "豹変系女子に類似し「スタビリティ」に属する８人の一次創作キャラクター。\n豹変系女子と同様に、七つの美徳と十六方位に関連する属性が付与されている。\nなお、天地方向の八方位にも対応している。",
+      "DB_Summary_EN": "Eight original characters who resemble the Sinister Changing Girls and belong to the 'Stabilities'.\nLike their counterparts, they have attributes associated with the seven virtues and the sixteen directions.\nThey also correspond to the eight celestial and terrestrial directions.",
       "StoryEra": {
         "InEra": [{ "EraGen": 9, "YearInEra": 3 }, { "byRealYear": 2052 }],
         "StoryEraAbout_JP": "第9創世紀3年(西暦2052年相当)周辺",
@@ -26,12 +26,12 @@
       },
       "_Commons": {}
     },
-    "#DB_SemiPrimary": {
+    "#DB_PrimaryUngirls": {
       "AI_Optout": null,
-      "DB_Label_JP": "準一次創作",
-      "DB_Label_EN": "Semi-Primary",
-      "DB_Summary": "豹変系女子(一次創作)に類似する８人のアンソロジーキャラクター。\n類似元と同様に、七つの大罪に対応する別の美徳に関連する属性が付与されている。ちなみにこちらは男性も含まれる。\nなお、天地方向の八方位にも対応している。",
-      "DB_Summary_EN": "Eight anthology characters similar to corresponding to Sinister Changing Girls (in the primary-creation characters).\nThey are assigned attributes related to the seven another virtues corresponding to the deadly sins. And also, these includes men/male as well.\nThey also correspond to the eight directions of the celestial/terrestrial realm.",
+      "DB_Label_JP": "一次創作(シニスターアンガールズ)",
+      "DB_Label_EN": "Primary (Sinister Ungirls)",
+      "DB_Summary": "豹変系女子に類似し「アンガールズ」に属する８人の一次創作キャラクター。\n類似元と同様に、七つの大罪に対応する別の美徳に関連する属性が付与されている。ちなみにこちらは男性も含まれる。\nなお、天地方向の八方位にも対応している。",
+      "DB_Summary_EN": "Eight original characters who resemble the Sinister Changing Girls and belong to the 'Ungirls'.\nTheir attributes are likewise linked to virtues corresponding to the seven deadly sins, with a different set of virtues for the 'Stabilities'. The group also includes male characters.\nThey also correspond to the eight celestial and terrestrial directions.",
       "StoryEra": {
         "InEra": [{ "EraGen": 9, "YearInEra": 3 }, { "byRealYear": 2052 }],
         "StoryEraAbout_JP": "第9創世紀3年(西暦2052年相当)周辺",

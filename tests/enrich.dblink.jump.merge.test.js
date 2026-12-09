@@ -358,7 +358,7 @@ describe('_DBLink / _Jump merge (in-process)', () => {
 
   it.each([
     ['Primary', 'N', '0'],
-    ['SemiPrimary', 'USE', '00']
+    ['PrimaryUngirls', 'USE', '00']
   ])('SCG/%s の %s は NTS/%s の外見を継承し明示画像を維持する', async (dbName, drc, num) => {
     class RealGlobalTypeFetcher extends TestDataFetcher {
       async readGlobalType() { return loadJson('data/db_type.json'); }

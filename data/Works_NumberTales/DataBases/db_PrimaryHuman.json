@@ -357,7 +357,7 @@
     "Num_Badge": "00",
     "Progress": "released",
     "AnotherRegions_DBLink": [
-      { "_Work": "SinisterChangingGirls", "_DB": "SemiPrimary", "Drc": "USE" }
+      { "_Work": "SinisterChangingGirls", "_DB": "PrimaryUngirls", "Drc": "USE" }
     ],
     "Name_JP": "零 百",
     "Name_JPReading": "カズナイ ハゲム",
@@ -369,7 +369,7 @@
         {
           "_DBCrossLinkPath": {
             "_Work": "SinisterChangingGirls",
-            "_DB": "SemiPrimary",
+            "_DB": "PrimaryUngirls",
             "_Field": "concept_PNGName",
             "_IsoPath": "cnsp_imgSCG-USE"
           }
