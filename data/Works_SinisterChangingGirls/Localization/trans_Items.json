@@ -1,7 +1,7 @@
 [
   {
     "Term_JP": "汎用論理集積素子",
-    "Term_EN": "general-purpose IC component",
+    "Term_EN": "general-purpose IS component",
     "TransPolicy": "#TP_SemanticTranslate",
     "Scope": ["Works_UnauthedLogica", "Works_SinisterChangingGirls"]
   }
