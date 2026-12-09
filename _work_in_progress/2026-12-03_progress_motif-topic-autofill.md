@@ -116,14 +116,11 @@
 - `node tools/build-roleplay-prompts.mjs --check`（全作品）: changed=0（ガードを入れる前は NumberTales の 100 件が changed）
 - `npm run agents:check`: 生成物は正典と一致
 
-## 未完了タスク
+## 実装完了と引き継ぎ
 
-- [ ] 解説本文（`value_JP` / `value_EN` / `about_JP` / `about_EN`）の入力（**User**）。入力するとキャラシートとロールプレイプロンプトに自動で載る。
-- [x] コミット・push（`1421285`、PR #100）。PR のレビューで `npm test`（vitest 1564 件）・`data:order:check`・`roleplay:check` の通過を Linux のクラウド環境で再確認。Claude・Codex・Copilot のレビューは指摘なし（2026-12-03）。
-- [ ] PR #100 のマージ後、`addon-ai-tag` へ通常のマージ（**User**）。
-- [ ] キャラシートの実機目視（本文を入れたあと）。
-- [ ] 英語ページでは `TopicValue` がそのまま出るため、ヘブライ数字の字義（日本語）が英語ページにも出る（`TopicValue` に言語別の欄が無い）。気になるなら扱いを User が判断。
-- [ ] `LifePath` / `Soul` を使うかどうか（**User**）。
+- **完了**。PR #100 は `ba27cc88` で `develop` と `addon-ai-tag` に反映済み。Topic 自動投入と空の本文枠を表示しないガードは検証済み。 [PR #100](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/100)
+- **継続**。解説本文・語彙の入力、キャラシートの目視・英訳、`TopicValue` のヘブライ数字の字義の英語表示、配布用プロンプトの確認は [残タスク T-25](./2026-07-25_remaining-task.md#t-25--モチーフ解説と接触反応db表示配布) へ。 [入力後のログ](./2026-12-04_progress_numbertales-angel-hebrew.md)
+- **対応不要**。閉鎖した Bot 向け `LifePath` / `Soul` と接触反応の連携。 [Issue #13 の終了理由](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/13#issuecomment-6516802826)
 
 ## 参考リンク
 

@@ -92,7 +92,7 @@
 
 ### 2026-12-09 命名由来と現地文字表示のログを退避
 
-- `2026-10-07_progress_multi-localized.md`。[PR #127](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/127) を `main` の `develop` へマージ（`f3573dec`）。`sub3` のレビュー修正（`938b4a56`）で描画モジュールのキャッシュを更新し、アリスの作者確定表記を判断台帳へ反映。Vitest 94ファイル・1,725件、`agents:check`、`data:order:check`、GitHub CI が成功。Edge では3言語モードで確認し、SW 制御下の再訪はキャラ画面 472〜573 ms、相関図 598〜654 ms。校正続行は [T-24](./2026-07-25_remaining-task.md) と [判断台帳](./2026-10-07_localize-proofread-ledger.md) へ引き継ぐ。 [退避前のログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/f3573dec51d4b5a84198450b1605bc7f8e6690e3/_work_in_progress/2026-10-07_progress_multi-localized.md)
+- `2026-10-07_progress_multi-localized.md`。[PR #127](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/127) を `main` の `develop` へマージ（`f3573dec`）。`sub3` のレビュー修正（`938b4a56`）で描画モジュールのキャッシュを更新し、アリスの作者確定表記を判断台帳へ反映。Vitest 94ファイル・1,725件、`agents:check`、`data:order:check`、GitHub CI が成功。Edge では3言語モードで確認し、SW 制御下の再訪はキャラ画面 472〜573 ms、相関図 598〜654 ms。校正続行は [T-24](./2026-07-25_remaining-task.md) と [持ち越した他言語校正](./2026-10-07_localize-proofread-ledger.md#持ち越した他言語校正) へ引き継ぐ。 [退避前のログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/f3573dec51d4b5a84198450b1605bc7f8e6690e3/_work_in_progress/2026-10-07_progress_multi-localized.md)
 
 ### 2026-12-09 棚卸しで追加退避（5件）
 
@@ -137,7 +137,7 @@
 - `2026-08-20_progress_relations-url-locator.md`（09-03 に実装済み・`short-link` ログへ引継ぎ。`q=57` の過剰一致は母艦 T-08 項目 9 へ）
 - `2026-08-20_progress_task-inventory.md`（状態整理のみの棚卸しログ。本棚卸しで置換）
 - `2026-10-14_progress_story-era-epochs.md`（「未コミット」とされた誕生年ルール版は `4340a79b` でコミット済み。残りは「必要になったら」系のみ）
-- `2026-07-22_progress_issue13-numerology-skinship.md`（Issue #13 が 2026-10-30 に保留クローズ。User 判断で母艦 T-25 を 🔵 保留へ）
+- `2026-07-22_progress_issue13-numerology-skinship.md`。閉鎖した Misskey AI Bot の連携は対応不要。DB・キャラシート・配布の継続分は [残タスク T-25](./2026-07-25_remaining-task.md#t-25--モチーフ解説と接触反応db表示配布) へ。 [退避前のログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/6cc42af7340b94a70fcb47b3e1873f53b0ee6f55/_work_in_progress/2026-07-22_progress_issue13-numerology-skinship.md)
 
 ### 2026-08-09 棚卸しで追加退避（6件）
 
