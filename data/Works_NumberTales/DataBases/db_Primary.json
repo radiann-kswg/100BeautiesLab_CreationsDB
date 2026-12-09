@@ -9446,18 +9446,18 @@
           },
           {
             "AttrLabel": "#DesignAttr_Position",
-            "value_JP": "小さな月は首・頭周り、大きな太陽は背部寄り。細い軌道が頭の手前と奥を回る",
-            "value_EN": "the small moon around the neck and head, the large sun toward the back; thin orbits pass in front of and behind the head"
+            "value_JP": "太陽は背部。月は頭を中心とする衛星軌道の上にあり、衛星軌道は顎下・首元の手前と頭上の奥を通る。惑星軌道は太陽を中心に頭を通る",
+            "value_EN": "the sun at the back; the moon sits on a satellite orbit centered on the head; that orbit passes in front of the chin and neck and behind the top of the head; a planetary orbit centered on the sun passes through the head"
           },
           {
             "AttrLabel": "#DesignAttr_Color",
-            "value_JP": "月は淡色、太陽は橙金色",
-            "value_EN": "pale moon, orange-gold sun"
+            "value_JP": "太陽は橙色、月は白（薄金色）、軌道は灰白色の細線",
+            "value_EN": "orange sun, white (pale gold) moon, thin grayish-white orbit lines"
           },
           {
             "AttrLabel": "#DesignAttr_Shape",
-            "value_JP": "月は小さく、太陽は大きい",
-            "value_EN": "the moon is small and the sun is large"
+            "value_JP": "丸型の太陽と月の2つと、惑星軌道と衛星軌道の軌道型2本。月は小さく、太陽は大きい",
+            "value_EN": "two round halos, the sun and the moon, and two orbit-shaped halos, the planetary orbit and the satellite orbit; the moon is small and the sun is large"
           }
         ],
         "img_PNGName": null,
