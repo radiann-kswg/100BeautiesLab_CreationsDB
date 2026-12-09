@@ -9443,6 +9443,21 @@
             "AttrLabel": "#DesignAttr_Overview",
             "value_JP": "自分の頭を地球に見立て月と太陽を模したホログラム",
             "value_EN": "holograms resembling the moon and sun on a head modeled as Earth"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "小さな月は首・頭周り、大きな太陽は背部寄り。細い軌道が頭の手前と奥を回る",
+            "value_EN": "the small moon around the neck and head, the large sun toward the back; thin orbits pass in front of and behind the head"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "月は淡色、太陽は橙金色",
+            "value_EN": "pale moon, orange-gold sun"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "月は小さく、太陽は大きい",
+            "value_EN": "the moon is small and the sun is large"
           }
         ],
         "img_PNGName": null,
