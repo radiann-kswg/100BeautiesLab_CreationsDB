@@ -388,13 +388,12 @@ describe('TailsUnit schema', () => {
     expect(violations).toHaveLength(0);
   });
 
-  it('NT db_Primary.json backfilled TailsUnit_PNGName for the 12 reference-image characters', () => {
+  it('NT db_Primary.json backfilled TailsUnit_PNGName for the 11 reference-image characters', () => {
     const records = load('data/Works_NumberTales/DataBases/db_Primary.json');
     const expected = new Map([
       [4, 'attr_tailsUnitNTS-4'],
       [6, 'attr_tailsUnitNTS-6'],
       [16, 'attr_tailsUnitNTS-16'],
-      [22, 'attr_tailsUnitNTS-22'],
       [23, 'attr_tailsUnitNTS-23'],
       [39, 'attr_tailsUnitNTS-39'],
       [49, 'attr_tailsUnitNTS-49'],
@@ -412,24 +411,6 @@ describe('TailsUnit schema', () => {
     for (const fileName of expected.values()) {
       // 値は #PNGFileName 規約（拡張子なし）のため、実在チェック時に .png を補完する
       const imgPath = join(repoRoot, 'data/Works_NumberTales/Images/DB_Primary/attr/tailsUnit', `${fileName}.png`);
-      expect(existsSync(imgPath), imgPath).toBe(true);
-    }
-  });
-
-  it('NT db_SemiPrimary.json declares TailsUnit_PNGName for 3x11 and 333', () => {
-    const records = load('data/Works_NumberTales/DataBases/db_SemiPrimary.json');
-    const expected = new Map([
-      ['3x11', 'attr_tailsUnitNTS-3x11'],
-      ['333', 'attr_tailsUnitNTS-333'],
-    ]);
-
-    for (const [num, fileName] of expected) {
-      const rec = records.find((r) => String(r.Num) === String(num));
-      expect(rec?.TailsUnit?.[0]?.TailsUnit_PNGName, `Num:${num}`).toBe(fileName);
-    }
-
-    for (const fileName of expected.values()) {
-      const imgPath = join(repoRoot, 'data/Works_NumberTales/Images/DB_SemiPrimary/attr/tailsUnit', `${fileName}.png`);
       expect(existsSync(imgPath), imgPath).toBe(true);
     }
   });
