@@ -204,7 +204,7 @@
 ### T-21 🟡 ConversationPattern の入力（`DialogueExamples` 先行方式）
 
 - **関連ログ**: [引き継ぎ](./2026-06-28_progress_conversationpattern-handoff.md)、[#72 の台詞例優先度](./2026-11-24_progress_issue72-dialogue-priority.md)、[12/02 の推敲](./2026-12-02_progress_conversation-pattern-review.md)、[12/03 の仮入力](./2026-12-03_progress_conversation-pattern-rough.md)。
-- **2026-12-09**: #72 は OPEN。台詞例は優先度一覧と現行データを照合してから入力する。推敲・仮入力後の作者確認と配布差分の照合は継続。
+- **2026-12-09**: #72 は OPEN。ワカツの改善は作者確認済み。ヤソ・トリィレブンを先に作者入力し、錦野姉妹の参照先と配布プロンプトの共通文言を照合する。[今回の検討](./2026-12-09_progress_roleplay-prompt-quality.md)
 - **手順（2026-07-10 に変更・こちらが正）**:
   1. **User が先に `DialogueExamples[].value_JP` / `about_JP` を入力**
   2. その `DialogueExamples` と既存フィールドのみを根拠に、エージェントが 6 項目（`TalkingTone` / `TopicPreference` /
@@ -227,7 +227,7 @@
   - `10` / `10alt` の corefolder/humanoid 割当の正誤（色記述ベースの推定のため要確認）
   - 保留 4 枚の扱い（`2alt` 用エントリ追加 / `earingBack` の複数画像対応 / `halo99` 用エントリ追加 / `tag/` の正式化）
 
-- **追加の外見確認**: #87・#114 はクローズ。#88 は配布・生成前の入力確認済みで OPEN。表情・仕草は DB #61、画像メタは DB #63、着衣差分は DB #77 で継続する。
+- **追加の外見確認**: #87・#114 はクローズ。#61 は既存外見パッチで作者確認済みの観察を1件から収録する案。#63 は参考用画像3人分の割当を作者確認し、画像対応表と衣装別選定は `addon-ai-tag` と CreationsAI で追う。#88 は日英原典・配布・清書の対象2点が確認済みで OPEN。着衣差分は #77 で継続する。 [AIヒント品質の検討](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/addon-ai-tag/_work_in_progress/2026-12-09_progress_ai-hint-quality.md)
 - **#67 の入力待ち**: SemiPrimary `216-cub`、SelfSecondary の 148・216 は外見原本の入力後に AIHints を再評価する。対象 30 件の補完と公開 manifest の検証は完了。詳細は README の退避記録を参照。
 
 ### T-24 🟡 Localization の入力（Summary 残 7 件ほか）— **2 ログに跨るタスク**
@@ -378,9 +378,9 @@
 - 両修正は PR #125 でマージ済み。#122 の重複解消に必要な本番 D1 全量再同期の実施記録を照合する。#121 は中流の既存ガードと上流修正の取り込み範囲を確認する。[統合ログ](./2026-12-08_progress_issues-119-123.md)・[デプロイ手順](../docs/deploy-howto.md)
 - NumberTales の人間 DB は本番 API の一覧に掲載済み。実機表示、配布版 AIHints、仮ラベルと説明文の確定は [DB 分割ログ](./2026-11-28_progress_numbertales-human-db-split.md) で追う。
 
-### T-40 #123 のペルソナ判断カードの比較
+### T-40 #51 の会話場面とペルソナ判断カードの比較
 
-- ローカル試作はマージ済み。Claude Code の比較は OAuth 有効化後に実施し、両モデルの結果で正式な DB 型への採用を判断する。[試作ログ](./2026-12-08_progress_issues-119-123.md)
+- #123 は #51 に統合済み。公開対話1件の閲覧とローカル試演を独立して検証する。判断カードのローカル試作はマージ済み。Claude Code の比較は OAuth 有効化後に実施し、両モデルの結果で正式な DB 型への採用を判断する。 [試作ログ](./2026-12-08_progress_issues-119-123.md)・[今回の検討](./2026-12-09_progress_roleplay-prompt-quality.md)
 
 ### T-41 ガイドライン・AI 利用条件の配布先照合
 
@@ -398,6 +398,7 @@
 | ログ | 主題 | 関連タスク | 状態 |
 | --- | --- | --- | --- |
 | [2026-07-25_remaining-task.md](./2026-07-25_remaining-task.md) | **本ファイル**（残タスクの起点） | — | 🟢 現行 |
+| [2026-12-09_progress_roleplay-prompt-quality.md](./2026-12-09_progress_roleplay-prompt-quality.md) | #51 の会話場面・ローカル試演と #72 の口調補完 | T-21 / T-40 | 対応順と受け入れ条件の検討 |
 | [2026-12-08_progress_issues-119-123.md](./2026-12-08_progress_issues-119-123.md) | 相関図・空画像参照・D1 再試行・ペルソナ判断カード | T-38 / T-39 / T-40 | #119〜#123 はクローズ。運用・比較の残件を追跡 |
 | [2026-12-07_pages-perf.md](./2026-12-07_pages-perf.md) | Pages 定期点検 | T-38 | 書体の軽量化を判断待ち。公開物の絞り込みは継続提案 |
 | [2026-12-06_progress_issues-88-114.md](./2026-12-06_progress_issues-88-114.md) | NTS-333 の光輪・ブローチと NTS-78 の尾 | T-23 | #114 は配布・本番プレビュー確認済み。#88 は OPEN |
