@@ -602,6 +602,7 @@ UI 側は厳密構造より `about_JP` / `about_EN` を優先して整形表示�
 - `$Def_AppearanceAttr` — `AttrLabel` + 規約駆動フィールド（`vdict_*` / `value_*` / `about_*`）を持つ属性行
 - `$Def_BaseArea` — `Area`（`#DictIndex` / `$dict: "Area"`）+ `BaseAreaAbout_JP/EN` を持つ活動地域エントリ（`$display.wrapper: "baseAreaSummary"`）
 - `$Def_Faction`（2026-07-29 新設）— `Faction`（`#DictIndex` / `$dict: "Faction"`）と、そこから参照解決する `FactionsBaseArea`（`$Def_BaseArea`）を持つ所属エントリ
+- `$Def_TermOrigin`（2026-10-07 新設）— 辞書行・資料行（`Localization/trans_*` / `References/ref_*`）の `Origin[]` に使う「命名の由来言語」エントリ。`OriginLang`（`#ListIndex` / `$dict: "OriginLang"` → グローバル `#List_OriginLang`）+ `OriginTerm`（原綴り）+ `OriginReading_JP`（原綴りの片仮名読み）+ `OriginNote_JP/EN`（`$display.wrapper: "termOriginSummary"`）。入力規則は `docs/localization-en-rules.md` §9。
 
 `AppearanceDetail.Attrs` の形状辞書（`$EnumDef_EarShapeType` / `$EnumDef_TailShapeType`）は作品別の `$VarsDef` に置かれています。SAR は猫・爬虫類系に加え、鼠・兎・馬の耳／尾と羊の耳を宣言しています。リウロンとカミツには User が宣言した鱗耳（`#EarShapeType_Reptile`）を使い、リウロンの「龍の角」の形状説明も保持します。長さ・垂れ方などの個体差は、耳属性の `about_JP/EN` や別の形状属性に残します。SCG は形状辞書を持たず、`#DesignAttr_Shape` の `value_JP` / `value_EN` で表現します。`vdict_*` を持つ属性行はその辞書ラベルを正式な表示値とするため、未定義コードと自由記述を併記しても自由記述へのフォールバックにはなりません。NTS 固有の `TailsUnit` は別の専用構造型です。
 
