@@ -43,11 +43,13 @@
 
 > 44・66・85 の「仮装」は、各レコードの `designAlt_PNGPath` にあるハロウィン画像を対象にした。画像名からの対応付けなので、User の目視確認を待つ（下記の未完了タスク）。
 
-## 未完了タスク
+## 反映済みと残作業
 
 - [ ] 44・66・85 のハロウィン画像が #60 の「仮装」と一致するか User 確認
 - [ ] 衣装を選んで代表画像を選ぶ仕組み（衣装セレクタ）は未実装。今回は「参考用を代表に選ばない」「未確認を代表に選ばない」まで
-- [ ] PR 作成（CreationsDB: `addon-ai-tag` 向け、CreationsAI: `master` 向け）と、CreationsAI のサブモジュール更新
+- [x] [CreationsDB PR #73](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/73) と [CreationsAI PR #6](https://github.com/radiann-kswg/100BeautiesLab_CreationsAI/pull/6) をマージ済み。CreationsAI `master@e4ec3d0` の `creations-db` は #73 を含む `03da354a` を参照。
+
+最新の衣装指定・権利テスト・下流確認は [AIヒント品質の検討](./2026-12-09_progress_ai-hint-quality.md#63-画像ごとの形態衣装と参考用区分を引き継ぐ) を参照。
 
 ## 検証（2026-11-24）
 
@@ -55,6 +57,6 @@
 - CreationsAI: `cd scripts && npm test` 42 テスト成功（追加: 共通・参考用・未確認の代表画像選択、`Costume` 未定義コード・真偽値でない `ReferenceOnly`・不明な項目の停止、`form_common` / `costume_common` / `reference_only` の投影）。
 - 実データ結合: この変更込みの main を `CREATIONS_DB_ROOT` にして `build-dataset.js` → `validate-dataset.js` が成功（11 作品 / 1512 キャラ / 許可 187）。68・35・66・222A の `design_alt` に `reference_only: true` が付き、humanoid の代表は concept または確認済みの arts のまま。
 
-## マージ順（重要）
+## 初回取り込み時のマージ順
 
 旧 CreationsAI は `arts_PNGPath` 以外のキーを不正として生成を止める。**CreationsAI 側を先にマージ**し、そのあとで本変更を `addon-ai-tag` に入れる（新 CreationsAI は旧データも読める）。

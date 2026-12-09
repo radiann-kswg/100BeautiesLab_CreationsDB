@@ -32,12 +32,13 @@
 
 ### 本ブランチ（`addon-ai-tag`）固有の進捗ログ
 
-統合母艦は `develop` 由来のため、**AIHints 関連の固有ログは母艦の索引に載りません**。本節が索引を兼ねます。
+全体の現在地は [12月9日の未完了一覧](./2026-12-09_remaining-task.md)、AIHints の再開点と状態は [ブランチ固有の台帳](./2026-07-14_progress_addon-ai-tag-log-inventory.md#2026-12-09-の再開点) を参照してください。
 
 | ログ                                                                                                                               | 主題                                                           | 状態                              |
 | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------- |
-| [2026-12-05_progress_addon-ai-tag-inventory.md](./2026-12-05_progress_addon-ai-tag-inventory.md) | 本ブランチの現状確認・ログ棚卸し・`AI_Optout` 三値化（案A）の取り込み | 🟢 現行（CreationsAI → push の順で反映待ち） |
-| [2026-11-24_progress_issue63-image-costume-map.md](./2026-11-24_progress_issue63-image-costume-map.md) | 画像ごとの形態・衣装・参考用区分（Issue #63） | 🟡 User 確認待ち（44・66・85 のハロウィン画像）・衣装セレクタ未実装 |
+| [2026-12-09_progress_ai-hint-quality.md](./2026-12-09_progress_ai-hint-quality.md) | #61・#63・#88 の要件と受け入れ条件 | #61・#63 は検討継続。#88 は修正確認済み・クローズ判断待ち |
+| [2026-12-05_progress_addon-ai-tag-inventory.md](./2026-12-05_progress_addon-ai-tag-inventory.md) | `AI_Optout` 三値化と `AI_Unready` 判定の経緯 | ✅ Worker・D1・許可表への反映済み |
+| [2026-11-24_progress_issue63-image-costume-map.md](./2026-11-24_progress_issue63-image-costume-map.md) | 画像ごとの形態・衣装・参考用区分の初回実装（#63） | DB PR #73・CreationsAI PR #6 を取り込み済み。衣装選定と作者確認は最新ログへ |
 | [.completed/2026-11-28_progress_addon-merge-human-db-split.md](./.completed/2026-11-28_progress_addon-merge-human-db-split.md) | `develop` 取り込みマージ（`483b1c52`）。人間キャラクターの DB 分離へ AIHints を追従 | ✅ 完了・退避済み |
 | [2026-11-20_progress_appearance-policy-tools.md](./2026-11-20_progress_appearance-policy-tools.md) | #60の外見校正・#62のAI除外・AppearanceDetail補助CLIとCreationsAI追従 | 実装・公開データセット・本番API検証完了（#63と自動推定は別課題） |
 | [2026-11-19_progress_aihints-shauer-sinister.md](./2026-11-19_progress_aihints-shauer-sinister.md) | AIHints を獣爾騎兵・豹変系女子へ拡張（作品別の形態キー / 索引キー、17 件へ付与） | 🟢 現行（下流 2 リポジトリの形態キー対応と、創作判断が要る枠の入力が残る） |
@@ -408,6 +409,8 @@
 ---
 
 ## 整理履歴
+
+- **2026-12-09、`sub1` の `addon-ai-tag` で棚卸し。** 新しい AIヒント品質の検討を索引に加え、AIHints の件数、#112 のマージと本番同期、#61・#63・#88 の再開点を [AIHints 残課題台帳](./2026-07-14_progress_addon-ai-tag-log-inventory.md#aihints-残課題台帳退避ログから引き継ぎ) に記録。
 
 - **2026-12-05、addon-ai-tag 側で 3 件を `.completed/` へ退避（`sub1`）。** 台帳の状態一覧を実測で更新し（A2 クローズ、A12〜A14 を追加）、整形だけの自動再同期 PR #106 はマージせずクローズした。詳細は `2026-12-05_progress_addon-ai-tag-inventory.md`。
 

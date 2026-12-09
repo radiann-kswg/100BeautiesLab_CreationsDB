@@ -1,6 +1,8 @@
 # `addon-ai-tag`: 現状確認・進捗ログ棚卸し・AI_Optout 三値化（案A）の取り込み手順（2026-12-05）
 
-> 状態: **sub1 で実施済み・push 待ち**。作業場所は `sub1`（`addon-ai-tag`）。
+> **2026-12-09 確認**。三値化と Worker の `AI_Unready` 判定を含む `03da354a` で Worker デプロイ、R2/D1 同期、AIHints 投入、許可表公開が成功。継続事項は [AIHints 残課題台帳](./2026-07-14_progress_addon-ai-tag-log-inventory.md#2026-12-09-の再開点) を参照。 [Cloudflare の実行](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/actions/runs/48227777086)
+>
+> 2026-12-05 当時は `sub1`（`addon-ai-tag`）で実施し、push を待っていた。
 > User の了承を得て、develop（`f061cc62`）の取り込みマージ（衝突 2 ファイルを両側残しで解消）、PR #106 のクローズ、ログ 3 件の退避と台帳更新、案A の addon 側実装を行った（下記「追記」）。push は CreationsAI の修正が入ってから。
 
 ## 1. 現状（2026-12-05 15時台 JST 実測）
@@ -116,4 +118,4 @@ main の計画（`develop` の `2026-12-05_progress_ai-optout-trit.md`、未 pus
 - 変更: `build-ai-image-policy.mjs` に `progressUnreadySet()`（CreationsAI の `buildProgressUnreadySet()` と同じ規則）を追加。`AI_Unready` な Progress のレコードを `records.allowed` から外し、自分の画像・VRM も許可しない。参照先の画像へは権利の拒否だけを伝える。
 - 実データの差分: 外れるレコード 356 件（null DB の 152 件＝運命線探偵 54・UL Primary 98、既存の 204 件＝NT SelfSecondary 119・SemiPrimary 48 ほか）、新たに許可されるものは 0。画像 491 → 477（14 枚はすべて外れたレコード自身の画像で、公開中のレコードと共有する画像は無いことを確認）、参照 501 → 486。`sync-numbertales-art.mjs --check` は更新 0 件。
 - 検証: `npx vitest run --dir tests` 2109 passed / 1 skipped。
-- 未完了: コミット・push と Cloudflare 反映（`cf-api-sync`）は User の確認待ち。
+- 当時の確認待ちだったコミット・push・Cloudflare 反映は、2026-12-09 に成功を確認。

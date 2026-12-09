@@ -102,24 +102,41 @@
 > 共通のファイルであり、AIHints 固有の項目を書き込むと取り込みマージのたびに衝突しやすい。
 > そのため **AIHints の残課題は本ログに集約**する。
 
-**状態一覧（2026-12-05 更新。実測は `2026-12-05_progress_addon-ai-tag-inventory.md`）**
+### 2026-12-09 の再開点
+
+`sub1` の `addon-ai-tag@323e2cdf` で確認。ローカルには `develop@0f6c7ea2` の進捗整理を取り込み済み。公開側は `addon-ai-tag@e4d0f599` で、ローカルが4コミット先。両者の差分は進捗ログ。 [全体の未完了一覧](./2026-12-09_remaining-task.md)
+
+| 項目 | 確認済み | 次に進めること |
+| --- | --- | --- |
+| #61 表情・仕草 | `#Element_Expression` と外見パッチで収録できる。 | 作者が認めた根拠で1レコード・1候補を監修する。原典の採用後に addon 側で構造的再同期の差分と配布を照合する。 |
+| #63 形態・衣装と参考用区分 | 画像対応表と参考用・未確認素材の代表除外は DB PR #73 と CreationsAI PR #6 で反映済み。 | 44・66・85 を作者が確認する。CreationsAI で同じ対応行の形態と衣装を照合する代表選定と、権利拒否・参考用区分の対照テストを試す。 |
+| #88 NTS-333 | 光輪の図形とブローチ1個は日英原典・配布・清書で確認済み。 | Issue は OPEN。対象2点の確認記録をもとにクローズを判断する。残る描画品質は GeneratorsAI #63・ShapeChangerAI #41 で追う。 |
+
+#61・#63・#88 の作業分担、受け入れ条件と根拠は [AIヒント品質の検討](./2026-12-09_progress_ai-hint-quality.md) に記録済み。
+
+- **公開確認**。#127 を含む `03da354a` の R2/D1 同期、AIHints 投入、AI画像許可表の公開が成功。PR #112 と #115 はマージ済み。 [Cloudflare の実行](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/actions/runs/48227777086)・[構造的再同期の実行](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/actions/runs/48227777094)
+- **運用上の残り**。T-09 の全体テスト依存と T-41 の共有画像・非推奨素材の配布確認は、共有の [残タスク台帳](./2026-07-25_remaining-task.md) で追う。
+
+### AIHints 固有課題の状態
+
+件数は `323e2cdf` の追跡 DB を再集計した値。
 
 | 項目 | 状態 | 備考 |
 | --- | --- | --- |
-| A1 `natural_language_description` が全件 `null` | 🔴 継続 | 12-05 実測: 全 DB の `common` でほぼ全件 `null`（NT Primary 93/93、SemiPrimary 11/12、SelfSecondary 5/7、獣爾騎兵 6/6、豹変系女子 11/11、PrimaryHuman 2/2）。創作判断が要る枠 |
-| A2 `TODO: marking placement` 4 件 | ✅ **クローズ** | 12-05 実測で 0 件 |
-| A3 `AIHints` 未保持 13 件 / `ColorPalette` 未保持 1 件 | 🔴 継続 | 12-05 実測: NT Primary は 103 件中 93 件が保持（PrimaryHuman 分離で母数が変化）。他 DB の付与状況は A1 の欄を参照 |
+| A1 `common.natural_language_description` の未入力 | 🟡 作者判断待ち | AIHints 保持131件のうち128件が未入力。対象と入力範囲を作者が決める。 |
+| A2 `TODO: marking placement` の残存 | ✅ クローズ | 現行 DB で0件。 |
+| A3 AIHints 未保持・視覚情報の補完 | 🔴 継続 | NumberTales Primary は93／103件が保持。保持93件は全件に共通配色の値がある。未保持分と準一次・自作二次の視覚情報は、権利・進捗・現行データを照合して補完対象を確認する。 |
 | A4 CI の自動 PR 作成が未実証 | ✅ **クローズ** | PR #14 で実証（2026-07-25） |
 | A5 `--suggest --force` の運用 | 🟢 運用ルールとして確定 | `docs/ai-hints-usage.md` §9.9 / §9.10 |
-| A6 `migrate-aihints.mjs` の per-record opt-out | 🔴 継続 | SelfSecondary（D-Vines カテゴリ）に AIHints が入ったため latent ではない。配信は AI 許可表（カテゴリ単位も判定）で止まっており、D1 に行が入る多層防御の穴として残る |
+| A6 D1 投入時のカテゴリ別 `AI_Optout` | 🔴 継続 | DB 単位の投入ガードと API 側のカテゴリ除外は実装済み。AIHints を持つ SelfSecondary についても、D1 投入で `_Secondaries` のカテゴリを判定する対応が残る。 |
 | A7 `_Secondaries` マッチャの三重化 | 🔴 継続 | **`develop` 側 T-08 項目 1** として登録済み |
 | A8 `CLASS_NAMES_EN` のレジスタ乖離 | 🟡 User 判断待ち | **`develop` 側 T-08 項目 7** として登録済み |
 | A9 `extract-enum-lists-to-dictionaries.mjs` のシェバン残存 | 🔴 継続 | **`develop` 側 T-08 項目 6** として登録済み |
 | A10 母艦 T-02 の誤記 | ✅ **クローズ** | `develop` 側で訂正 → 2026-07-29 に T-02 ごと畳まれた |
-| A11 検索テストの API プレフィックス分岐 | 🟡 本ブランチは対処済み | **`develop` 側でも同じ修正が要る**（下記）。12-05 も develop 未対応 |
+| A11 検索テストの API プレフィックス分岐 | 🟡 addon 側は対処済み | `develop` の T-08 項目8で共通化を追う。 |
 | A12 `--apply-vision-results` の実データ実行が未検証 | 🔴 継続 | `2026-08-08_progress_aihints-refactor.md` から引き継ぎ（12-05） |
-| A13 Num 64 の `common.palette_priority` が旧割り当て | 🟡 User 判断待ち | `2026-08-14_progress_aihints-resync-gate-test.md` から引き継ぎ。12-05 実測でも AIHints は `secondary: #6AA6D7` / `accent: #F26383`、ColorPalette は Secondary `#F26383`。直すには `--force-palette`（確定値の上書き） |
-| A14 構造的再同期の自動 PR が整形だけの差分でも作られる | 🟡 PR #112 で修正 | ワークフローの DB 一括整形を削除。ベースからの再同期は NNE・SSW のメタデータ 2 件のみ更新し、再実行では差分 0（2026-12-06 の追記を参照） |
+| A13 Num 64 の `common.palette_priority` | 🟡 作者判断待ち | 再照合でも AIHints は `secondary: #6AA6D7` / `accent: #F26383`、ColorPalette の Secondary は `#F26383`。確定値を更新するか作者が判断する。 |
+| A14 構造的再同期の整形だけの差分 | ✅ 反映済み | [PR #112](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/112) を `766497dd` でマージ済み。DB 一括整形を外し、再実行で差分0を確認した。 |
 
 > **`develop` 所有ファイルの課題（A7 / A9 / A11）は本ブランチで直さないこと。**
 > 逆マージ禁止のため、本ブランチで触ると永久分岐します（A8 は加えて創作判断が要る）。
@@ -129,21 +146,21 @@
 - main の分離作業ツリー `.cache/pr-112` で `addon-ai-tag` の `5db76b2a` と [PR #112](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/112) の修正前 `c51445bc` を照合。NumberTales の 3 DB は JSON 値が同じで、AIHints 保持 DB すべてへの Prettier 実行が差分の原因だった。ワークフローからこのステップを削除した。
 - NNE・SSW のハッシュは `AnotherRegions_DBLink` から `GenderType` を補ったレコードで再計算すると一致した。データ差分は `db_PrimaryStabilities.json` の 2 件のハッシュと再同期日のみ。`docs/ai-hints-usage.md` §9.10 と `CHANGELOG.md` を更新した。
 - `Images_Appearance` の更新 0 件。AIHints を持つ 7 DB に 2 回続けて再同期を実行し、2 周目は全 DB が書き込みなし。最終差分のデータでも同じ結果を確認した。SemiPrimary 222 の構造ソース欠損はベースから出ているスキップ警告で、今回の差分はない。
-- 残作業は PR #112 のレビューと取り込み。
+- PR #112 は `766497dd` でマージ済み。全体テストへの依存は T-09 で継続。
 
-### A1. `common.natural_language_description` が 92/92 件 `null`（優先度: 中）
+### A1. 自然言語説明の未入力（初回調査）
 
 `buildAihintsFromAppearanceDetail()` が毎回 `null` へ潰しており、実データでも全件 `null`。
 `VisionResult` typedef に対応フィールドが無いため視覚解析ワークフローの対象外でもある。
 `forms.*.natural_language_description` も 91/92 件で `null` を含む。
 **別タスクとして扱う**（palette と同様に「据え置き + 別経路で埋める」設計が要る）。
 
-### A2. `TODO: marking placement` が 4 件（優先度: 中）
+### A2. `TODO: marking placement` が 4 件あったときの記録
 
 Num **29 / 58 / 85 / 92**。`common.immutable_traits` の number marking 行が抽出できず TODO が残っている。
 `AppearanceDetail` の `#Element_NumberMark` エントリの有無・記述を確認して埋める必要がある。
 
-### A3. `AIHints` を持たない 13 件 / `ColorPalette` を持たない 1 件の扱い（優先度: 低）
+### A3. AIHints・配色の不足（初回調査）
 
 - `AIHints` なし: 13 件（対象外とするか、scaffold するかの方針判断が要る）
 - `palette_priority` が `null`: 1 件（`10-alt`。`ColorPalette` を持たないため導出不可）
@@ -183,11 +200,7 @@ Num **29 / 58 / 85 / 92**。`common.immutable_traits` の number marking 行が�
 
 ### A6. `migrate-aihints.mjs` の per-record `_Secondaries` opt-out 判定（優先度: 中）
 
-2026-07-17 の基盤整備で **DB レベル**の `AI_Optout: true` 遮断は入れたが、`_Secondaries` のカテゴリ単位
-`AI_Optout` はレコード単位の 3 軸解決が必要なため未対応。カテゴリ単位 opt-out を持つのは `#DB_Secondary`
-（公認二次創作・第三者デザインを含む）のみで、同 DB に AIHints の実データが無いため現状 latent。
-**`#DB_Secondary` へ AIHints を入れる前には必須**。
-実装する場合、`tools/patch-aihints.mjs` の `findSecondaryDef()` と同じ 3 軸マッチャが要る（下記 A7 と関連）。
+2026-07-17 に DB レベルの `AI_Optout: true` を D1 投入前に遮断する処理を追加した。現行では AIHints を持つ SelfSecondary にもカテゴリ別設定がある。配信側の AI 許可表はカテゴリを判定し、D1 投入時の `_Secondaries` 照合が残っている。実装時は `tools/patch-aihints.mjs` の `findSecondaryDef()` と同じ3軸の条件（A7）を確認する。
 → 詳細: [`2026-07-17_progress_aihints-scope-semiprimary-selfsecondary.md`](./2026-07-17_progress_aihints-scope-semiprimary-selfsecondary.md)
 
 ### A7. `_Secondaries` マッチャの三重化（優先度: 低・保守負債）
