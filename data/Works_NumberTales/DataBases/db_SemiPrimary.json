@@ -5039,6 +5039,7 @@
         "TailShapeType": "#TailShapeType_Scorpion",
         "Count": 3,
         "Segment": 11,
+        "TailsUnit_PNGName": "attr_tailsUnitNTS-3x11",
         "Note_JP": "先端だけ節の先の色が異なる",
         "Note_EN": "Only the tips of the segments have different colors"
       }

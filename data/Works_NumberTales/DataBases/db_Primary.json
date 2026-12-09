@@ -9223,6 +9223,7 @@
         "TailShapeType": "#TailShapeType_Scorpion",
         "Count": 2,
         "Segment": 11,
+        "TailsUnit_PNGName": "attr_tailsUnitNTS-22",
         "Note_JP": null,
         "Note_EN": null
       }
@@ -9441,13 +9442,28 @@
         "Attrs": [
           {
             "AttrLabel": "#DesignAttr_Overview",
-            "value_JP": "自分の頭を地球に見立て月と太陽を模したホログラム",
-            "value_EN": "holograms resembling the moon and sun on a head modeled as Earth"
+            "value_JP": "自分の頭を地球に見立てた、月と太陽モチーフのホログラム",
+            "value_EN": "moon-and-sun motif holograms around a head modeled as Earth"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "首周りの手前側に小さな月、背中寄りの奥側に大きな太陽",
+            "value_EN": "a small moon at the front near the neck and a larger sun toward the back"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "月は淡色、太陽は橙金色",
+            "value_EN": "the moon is pale-toned, while the sun is orange-gold"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "細い軌道線が手前と奥を回り込み、月と太陽をつないで周回する",
+            "value_EN": "thin orbital lines pass in front and behind, linking the moon and sun in orbit"
           }
         ],
-        "img_PNGName": null,
-        "Note_JP": null,
-        "Note_EN": null
+        "img_PNGName": "attr_haloNTS-22",
+        "Note_JP": "軌道の固定角度・左右配置・回転規則は作者確認待ち",
+        "Note_EN": "Fixed orbital angle, left-right arrangement, and rotation rules are pending author confirmation"
       },
       {
         "Formation": "humanoid",
