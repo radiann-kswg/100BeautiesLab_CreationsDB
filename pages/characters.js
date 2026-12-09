@@ -49,11 +49,11 @@ import {
 import '../lib/wrapper-common.js?v=2026.12.03.4';
 import '../lib/section-wrapper-common.js';
 import '../lib/basic-renders/calling-common.js';
-import '../lib/basic-renders/type-common.js';
+import '../lib/basic-renders/type-common.js?v=2026.12.09.3';
 import '../lib/basic-renders/def-object-common.js';
-import '../lib/basic-renders/faction.js';
+import '../lib/basic-renders/faction.js?v=2026.12.09.3';
 import '../lib/basic-renders/baseArea.js';
-import '../lib/basic-renders/termOrigin.js';
+import '../lib/basic-renders/termOrigin.js?v=2026.12.09.3';
 import '../lib/basic-renders/keyedDialogue.js';
 import '../lib/section-renders/appearanceDetail.js';
 import '../lib/section-renders/colorPalette.js';

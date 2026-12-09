@@ -47,7 +47,7 @@
 | G-15 | ShauEr trans_Phenomenon 山月病 | C | 英名は `Shanyu Disease`、命名元は `Origin`（zh / `Shānyuè`） | 反映済 | User 確認済み・sub3 作業ツリー |
 | G-31 / S-03 | Works_Summary_EN ほか | B | 概要などの長文では略称 `100 Beauties Lab.`、陣営名としては `HundredBeauties Laboratory` | 見送り | User 確認済み。作品概要を正式名に変える案は見送り |
 | G-32 | ShauEr trans_Ability / db_Primary.json | B | 辞書・キャラDBとも `One's-Concentration`、`Dash-Jumping`、`Softize-Body/Touch-Grounding` | 反映済 | User 確認済み・sub3 作業ツリー |
-| G-33 | UAL `db_PrimaryMobs.json` アリス（`UAL-74x181`） | C | `Arith` の銘板と `Name_RU` にある `Ариф` の原作誤記を確認 | 保留 | 作者持ち帰り。修正後の綴りを確認してからDBに反映 |
+| G-33 | UAL `db_PrimaryMobs.json` アリス（`UAL-74x181`） | C | `Arith` の作中銘板 `Ариф` を誤記として記録し、`Name_RU` に `Арит` を登録 | 反映済 | 作者コミット `13ede3b5` で正式表記と概要の注記を反映。原作画像の修正は作者対応 |
 | S-01 / R-42 | ref_Faction.json シンフォニー.X / XVI Term_EN | B | 陣営辞書の `Symphony.X(Zehn)` / `Symphony.XVI(Sechzehn)` に統一 | 反映済 | 既存の `Origin` と照合済み・sub3 作業ツリー |
 | S-02 / R-38 | 夜月機関の辞書・資料見出しと概要・経歴 | B | 正式名は `Yadzuki Organization`、長文の略称は `Yadzuki Org.` に統一 | 反映済 | 長文33箇所と英訳ルールを更新・sub3 作業ツリー |
 | S-04 | data/Localization/db_type.json | — | `Term_JPReading` / `isSecondary` の宣言追加（実データにあり typedef に無い） | 保留 | スキーマ |
