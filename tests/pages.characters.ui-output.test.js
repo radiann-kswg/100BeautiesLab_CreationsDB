@@ -632,6 +632,53 @@ describe('pages/characters.js UI output', () => {
 		expect(parseViewerHref(logicAltPill.href).idxKey).toBe('LogicAlt.Num');
 	});
 
+	it.each(['jp', 'en', 'mix'])('shows name supplements beside the corresponding names in %s', async (pageLang) => {
+		const workId = '#Works_UnauthedLogica';
+		charactersModule.__setCharactersTestState({
+			charState: {
+				pageLang, db: 'PrimaryMobs', workId, workTypeDef: unauthedLogicaWorkTypeDef,
+				globalTypeDef, workMeta: unauthedLogicaWorkMeta, imageFields: []
+			}
+		});
+
+		for (const name of ['Arith', 'Looka']) {
+			const record = unauthedLogicaMobRecords.find(record => record.Name_EN === name);
+			await charactersModule.renderDetail(workId, record);
+			expect(document.querySelector('#detail .kv [translate="no"]')?.textContent).toBe(record.Name_RU);
+		}
+
+		// キリル文字は実レコードを使い、ギリシャ文字の表示条件だけテスト値で確認する。
+		await charactersModule.renderDetail(workId, {
+			...nixeeRecord, FormalName_EL: 'δοκιμή', ModelNumber_EL: 'ΔΟΚ-1'
+		});
+		const text = document.querySelector('#detail').textContent;
+		expect(document.querySelector('#detail .kv [translate="no"]')?.textContent).toBe(nixeeRecord.Name_RU);
+		expect(text.includes('δοκιμή')).toBe(pageLang !== 'jp');
+		expect(text.includes('ЛогическийРомантика Промышленность')).toBe(pageLang !== 'jp');
+		const modelNumber = getBasicFieldValue(pageLang === 'en' ? 'Model Number' : '型番');
+		expect(modelNumber.split('\n')).toEqual([nixeeRecord.ModelNumber, nixeeRecord.ModelNumber_RU, 'ΔΟΚ-1']);
+	});
+
+	it('displays only the origin terms for the matching name and scoped dictionary row', async () => {
+		const workId = '#Works_ShauErRiders';
+		charactersModule.__setCharactersTestState({
+			charState: {
+				pageLang: 'mix', db: 'Primary', workId, workTypeDef: shouArRidersWorkTypeDef,
+				globalTypeDef, workMeta: shouArRidersWorkMeta, imageFields: []
+			}
+		});
+		const liulong = shouArRidersPrimaryRecords.find(record => record.Name_EN === 'Liú-lóng Dragotimes');
+		await charactersModule.renderDetail(workId, {
+			...liulong, Belonging: [{ Faction: 'レゾンデイトルカンパニー' }, { Faction: 'ガスコニール重工' }],
+			Class: ['アヴァンギャルド広告部']
+		});
+		expect(document.querySelector('#detail .kv [translate="no"]')?.textContent).toBe('Liú-lóng');
+		expect(getBasicFieldValue('正式名称')).toContain('LiúYuánHuà');
+		expect(getBasicFieldValue('所属')).toContain('Gascogne');
+		expect(getBasicFieldValue('クラス名')).toMatch(/Avant-Garde[\s\S]+avant-garde/);
+		expect(document.querySelector('#detail').textContent).not.toMatch(/Chinese:|French:/);
+	});
+
 	it('keeps scalar index pills as plain single pills without grouping', async () => {
 		charactersModule.__setCharactersTestState({
 			charState: {

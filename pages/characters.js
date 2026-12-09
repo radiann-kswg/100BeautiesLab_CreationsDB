@@ -345,31 +345,23 @@ function mapDbNameToImageDir(dbName, layer = '') {
 	return `DB_${rawName}`;
 }
 
+function getRecordTitleKey(rec, secondary = false) {
+	const english = ['Name_EN', 'FormalName_EN', 'Title_EN', 'Term_EN'];
+	const japanese = ['Name_JP', 'FormalName_JP', 'ModelName_JP', 'Title_JP', 'Term_JP'];
+	const en = getCurrentPageLanguage() === 'en';
+	const order = secondary
+		? (en ? ['Name_JP', 'FormalName_JP', 'Term_JP', 'Title_JP', 'Name_EN', 'FormalName_EN', 'Term_EN', 'Title_EN', 'ModelNumber']
+			: ['Name_EN', 'FormalName_EN', 'Term_EN', 'Title_EN', 'ModelNumber'])
+		: (en ? [...english, ...japanese] : [...japanese, ...english]);
+	return order.find(key => typeof rec?.[key] === 'string' && rec[key].trim());
+}
+
 function getRecordPrimaryTitle(rec) {
-	if (!rec || typeof rec !== 'object') return '(No Name)';
-	const lang = getCurrentPageLanguage();
-	const primaryOrder = lang === 'en'
-		? [
-			rec.Name_EN, rec.FormalName_EN, rec.Title_EN, rec.Term_EN,
-			rec.Name_JP, rec.FormalName_JP, rec.ModelName_JP, rec.Title_JP, rec.Term_JP
-		]
-		: [
-			rec.Name_JP, rec.FormalName_JP, rec.ModelName_JP, rec.Title_JP, rec.Term_JP,
-			rec.Name_EN, rec.FormalName_EN, rec.Title_EN, rec.Term_EN
-		];
-	const base = primaryOrder.find((value) => typeof value === 'string' && value.trim());
-	return String(base || '(No Name)').trim();
+	return rec?.[getRecordTitleKey(rec)]?.trim() || '(No Name)';
 }
 
 function getRecordSecondaryTitle(rec) {
-	if (!rec || typeof rec !== 'object') return '';
-	const lang = getCurrentPageLanguage();
-	const order = lang === 'en'
-		? [rec.Name_JP, rec.FormalName_JP, rec.Term_JP, rec.Title_JP, rec.Name_EN, rec.FormalName_EN, rec.Term_EN, rec.Title_EN, rec.ModelNumber]
-		: [rec.Name_EN, rec.FormalName_EN, rec.Term_EN, rec.Title_EN, rec.ModelNumber];
-	const sub = order
-		.find((value) => typeof value === 'string' && value.trim());
-	return String(sub || '').trim();
+	return rec?.[getRecordTitleKey(rec, true)]?.trim() || '';
 }
 
 async function fetchSharedLayerTypeDef(layerName) {
@@ -3309,9 +3301,9 @@ function findDictScopeCondition(dictionariesCatalog, listKeyCandidates) {
  * @param {Object|null} recordContext - 同一レコードの他フィールド値（scopeField による辞書行の絞り込みに使う。省略時は従来通りスコープ無視）
  * @returns {{ jp?: string, en?: string, raw?: string } | null}
  */
-function resolveVarsDefLabelPack(fieldName, rawValue, globalDefType = null, metaForLookup = null, fieldKey = null, recordContext = null) {
+function resolveVarsDefLabelPack(fieldName, rawValue, globalDefType = null, metaForLookup = null, fieldKey = null, recordContext = null, includeRow = false) {
 	// 実体は lib/basic-renders/type-common.js（globalThis.TypeResolver）へ移設済み
-	return globalThis.TypeResolver.resolveVarsDefLabelPack(fieldName, rawValue, globalDefType, metaForLookup, fieldKey, recordContext);
+	return globalThis.TypeResolver.resolveVarsDefLabelPack(fieldName, rawValue, globalDefType, metaForLookup, fieldKey, recordContext, includeRow);
 }
 
 /**
@@ -4098,9 +4090,14 @@ function formatValueForDisplay(value, labelMap = {}, workMeta = null, globalDefT
 		if ((schemaTypeIncludes(opt.schemaType, '#ListIndex') || schemaTypeIncludes(opt.schemaType, '#DictIndex')) && opt.fieldKey) {
 			const simple = normalizeVarsDefKey(String(opt.fieldKey).split('.').pop());
 			if (simple) {
-				const pack = resolveVarsDefLabelPack(simple, value, globalDefType, workMeta, opt.fieldKey, opt?.recordContext);
+				const config = displayHint.nameSupplement;
+				const pack = resolveVarsDefLabelPack(simple, value, globalDefType, workMeta, opt.fieldKey, opt.recordContext, Boolean(config));
 				const text = formatBilingualLabel(pack, String(value ?? '').trim(), opt?.display);
-				if (text) return withUnit(text);
+				if (text) {
+					const showsEnglish = _fvLang !== 'jp' && Boolean(pack?.englishLabel && text.includes(pack.englishLabel));
+					const terms = globalThis.TermOriginRenderer?.getNameSupplements(config, pack?.row, text, showsEnglish) || [];
+					return [withUnit(text), ...terms].join('\n');
+				}
 			}
 		}
 
@@ -4188,6 +4185,11 @@ function formatValueForDisplay(value, labelMap = {}, workMeta = null, globalDefT
 
 	if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
 		if (typeof value === 'boolean') return String(value);
+		const supplement = displayHint.nameSupplement;
+		if (typeof value === 'string' && supplement?.shared && !/_(JP|EN)$/.test(opt?.fieldKey || '')) {
+			const terms = globalThis.TermOriginRenderer?.getNameSupplements(supplement, opt?.recordContext, value) || [];
+			if (terms.length) return [withUnit(value), ...terms].join('\n');
+		}
 		// NOTE: `$shorthand` によるスカラー→子要素オブジェクト解釈は、辞書ラベル解決より先に
 		//       効かせる必要があるため上流（`opt` ありのスカラー分岐）で処理済み
 		return withUnit(value, value);
@@ -6386,6 +6388,12 @@ export async function renderDetail(workId, rec) {
 			return { base: m[1], lang: m[2] === 'JP' ? 'JP' : 'EN' };
 		};
 
+		const nameSupplementConfig = (base) => topLevelDisplayMap?.[`${base}_EN`]?.nameSupplement
+			|| topLevelDisplayMap?.[base]?.nameSupplement;
+		const nameSupplementNode = (terms) => terms.length
+			? el('div', { translate: 'no' }, terms.map(term => el('div', {}, [term])))
+			: null;
+
 		/**
 		 * enrich メタ（_enrichment.bilingualWrapperFields）を path キーで引けるよう正規化する
 		 * - 例: StreamingActivity.StreamingGreeting
@@ -6445,6 +6453,8 @@ export async function renderDetail(workId, rec) {
 		const formatBilingualGroup = (baseKey) => {
 			const base = String(baseKey || '').trim();
 			if (!base) return { text: '', usedKeys: [], node: null };
+			const config = nameSupplementConfig(base);
+			const originRenderer = globalThis.TermOriginRenderer;
 
 			const candidates = [base, `${base}_JP`, `${base}_EN`];
 			const pieces = [];
@@ -6461,7 +6471,8 @@ export async function renderDetail(workId, rec) {
 					fieldKey: k,
 					recordContext: rec
 				});
-				const t = String(formatted ?? '').trim();
+				const formattedText = String(formatted ?? '').trim();
+				const t = originRenderer?.omitNativeNameLines(config, rec, formattedText) ?? formattedText;
 				if (!t) continue;
 				if (seenText.has(t)) continue;
 				seenText.add(t);
@@ -6475,6 +6486,14 @@ export async function renderDetail(workId, rec) {
 			const lang = getCurrentPageLanguage();
 			const displayHint = topLevelDisplayMap?.[base] ?? topLevelDisplayMap?.[`${base}_JP`] ?? topLevelDisplayMap?.[`${base}_EN`] ?? null;
 			const sharedLanguage = isSharedLanguageDisplay(displayHint);
+			const finish = (text, node = null, showsEnglish = false) => {
+				const displayed = lang === 'jp' ? [base, `${base}_JP`] : lang === 'en' && enText
+					? [`${base}_EN`] : candidates;
+				if (!config || displayed.some(key => isMaskedValue(rec?.[key]))) return { text, usedKeys, node };
+				const terms = originRenderer?.getNameSupplements(config, rec, text, showsEnglish) || [];
+				const supplement = nameSupplementNode(terms);
+				return { text, usedKeys, node: supplement ? el('div', {}, [node || preWrapText(text), supplement]) : node };
+			};
 			if (lang === 'en') {
 				// マスクは言語非依存なので、`_EN` が無くても JP 側の値を EN でも採用する
 				// （textByKey の各値は既にページ言語で整形済み＝辞書 #List_hideText で EN ラベルへ解決されている）
@@ -6482,7 +6501,7 @@ export async function renderDetail(workId, rec) {
 					? baseText
 					: '';
 				const text = sharedLanguage ? (enText || baseText || pieces[0] || '') : (enText || maskedFallback || '');
-				return { text, usedKeys, node: null };
+				return finish(text, null, Boolean(enText));
 			}
 			if (lang === 'jp') {
 				const text = baseText || '';
@@ -6502,19 +6521,19 @@ export async function renderDetail(workId, rec) {
 							return r ? `${jpLine} （${r}）` : jpLine;
 						});
 						if (mergedLines.length > 1) {
-							return { text: mergedLines[0], usedKeys, node: preWrapText(mergedLines.join('\n')) };
+							return finish(mergedLines[0], preWrapText(mergedLines.join('\n')));
 						}
-						return { text: mergedLines[0], usedKeys, node: null };
+						return finish(mergedLines[0]);
 					}
 				}
-				return { text, usedKeys, node: null };
+				return finish(text);
 			}
 
 			const hasBilingualPair = !!baseText && !!enText;
 			const hasMultiline = hasBilingualPair && (baseText.includes('\n') || enText.includes('\n'));
 			const node = hasMultiline ? bilingualColumnsText(baseText, enText) : null;
 			const text = hasBilingualPair ? `${baseText} / ${enText}` : (baseText || enText || pieces[0] || '');
-			return { text, usedKeys, node };
+			return finish(text, node, Boolean(enText || (typeof rec?.[`${base}_EN`] === 'string' && rec[`${base}_EN`].trim() === baseText)));
 		};
 
 		const isEmptyForAlt = (v) => {
@@ -6617,7 +6636,20 @@ export async function renderDetail(workId, rec) {
 
 		// JP モードかつ Name_JP が主タイトルの場合、Name_JPReading を見出しに付与する
 		// （Name_JP は shownKeys に事前追加されるため sectionBuckets 経由では表示されない）
+		const primaryTitleKey = getRecordTitleKey(rec);
+		const secondaryTitleKey = getRecordTitleKey(rec, true);
 		const _primaryTitle = getRecordPrimaryTitle(rec);
+		const secondaryTitle = getRecordSecondaryTitle(rec);
+		const detailLayout = globalMeta?.CreationWorks?.[workId]?.$DetailLayout || null;
+		const titleSupplements = new Set();
+		for (const [key, label] of [[primaryTitleKey, _primaryTitle], [secondaryTitleKey, secondaryTitle]]) {
+			if (!key) continue;
+			const langInfo = parseLangSuffix(key);
+			if (!langInfo && (detailLayout?.basicFields?.includes(key) || detailLayout?.headerPills?.includes(key))) continue;
+			const config = nameSupplementConfig(langInfo?.base || key);
+			const terms = globalThis.TermOriginRenderer?.getNameSupplements(config, rec, label, langInfo?.lang === 'EN') || [];
+			for (const term of terms) titleSupplements.add(term);
+		}
 		const _titleNameContent = (() => {
 			if (getCurrentPageLanguage() !== 'jp') return _primaryTitle;
 			const nameJP = typeof rec.Name_JP === 'string' ? rec.Name_JP.trim() : '';
@@ -6634,7 +6666,8 @@ export async function renderDetail(workId, rec) {
 		})();
 		const titleRow = el('div', { class: 'kv' }, [
 			el('div', { class: 'name' }, _titleNameContent),
-			getRecordSecondaryTitle(rec) ? el('div', { class: 'name-en' }, getRecordSecondaryTitle(rec)) : null,
+			secondaryTitle ? el('div', { class: 'name-en' }, secondaryTitle) : null,
+			nameSupplementNode([...titleSupplements]),
 			el('div', { class: 'row small' }, [
 				(() => {
 					const workIndexDef = getWorkIndexField(workId, globalMeta, dbName);
@@ -6751,7 +6784,6 @@ export async function renderDetail(workId, rec) {
 		]);
 
 		// Build basic info table with localized field names (layout-driven via db_meta.json $DetailLayout)
-		const detailLayout = globalMeta?.CreationWorks?.[workId]?.$DetailLayout || null;
 		const detailSubFieldKeys = Array.isArray(detailLayout?.subFields)
 			? detailLayout.subFields
 				.map((key) => String(key ?? '').trim())

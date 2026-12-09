@@ -721,13 +721,14 @@ function setCommentEN(record, type, targetNum, enText) {
 
 ## 9. 命名の由来言語（`Origin`）— 2026-10-07〜
 
-固有名詞の命名に使った語を、辞書行・資料行の属性 `Origin` に記録する。英語から作った造語も対象とする。英訳や作中での別言語表記は、既存の対訳欄や別名欄で扱う。
+固有名詞の命名に使った語を、辞書・資料やキャラクター名に紐づけて記録する。英語から作った造語も対象とする。
 
-- **置き場**: 共通・作品別の `Localization/trans_*.json` と `References/ref_*.json` の行。共通 typedef の `Origin` を使う。
+- **置き場**は `Localization/trans_*.json`、`References/ref_*.json`、陣営・クラスの辞書行の `Origin`。キャラDBでは活動名に `NameOrigin`、正式名に `FormalNameOrigin` を使う。命名に使った語を1つずつ記録する（例 `Liú.YuánHuà` は `Liú` と `YuánHuà`）。
 - **形**: `"Origin": [{ "OriginLang": "de", "OriginTerm": "Zehn", "OriginReading_JP": "ツェーン", "OriginNote_JP": "...", "OriginNote_EN": "..." }]`
   - `OriginLang` はグローバル `data/db_meta.json` の `#List_OriginLang` のコード。足りない言語は `OriginLang_JP` / `OriginLang_EN` のラベルとともに追加する。
   - `OriginTerm` は命名に使った原綴り。ロシア語のキリル文字などは原綴りのまま保持し、ピンインは声調付きで記録する。 `OriginReading_JP` は作中で使う片仮名読み。
   - 複数言語の合成語（例: 希 *deka* + 仏 *lune*）は要素を 1 つずつ配列に並べる
-- **表示**: 基本情報テーブルに「命名の由来言語」として `由来言語：原綴り（読み） — 補足` で出る（`termOriginSummary`）。
+- **表示**は、対訳辞書と資料では「命名の由来言語」欄（`termOriginSummary`）。キャラ詳細では、キャラ・陣営・クラス名のそばに原綴りだけを添える。
+- **作中の現地文字表記**は、正式に採用された表記を `Name`、`FormalName`、`ModelName`、`ModelNumber` や、陣営・クラス名に対応する `_RU` / `_EL` の欄（例 `ModelNumber_RU`）に記録する。日本語・英語・日英併記の各画面で、英名やラテン文字ベースの名称、和英共通のモデル名と型番に添える。
 - **運用**: `localize-proofread` のレーン C は、既存データから原綴りと読みの候補を出す。採用する値は User が決める。 `Origin` に記入済みの由来は、以後の校正で作中表記の意図を確認する根拠にする。
 - **用語集との関係**: `Origin` は入れ子なので `tools/deepl/build-glossary-source.mjs` の JP↔EN 抽出対象にならない（DeepL 用語集には影響しない）。

@@ -426,7 +426,8 @@
         { "OriginLang": "fr", "OriginLang_JP": "フランス語", "OriginLang_EN": "French" },
         { "OriginLang": "en", "OriginLang_JP": "英語", "OriginLang_EN": "English" },
         { "OriginLang": "it", "OriginLang_JP": "イタリア語", "OriginLang_EN": "Italian" },
-        { "OriginLang": "ru", "OriginLang_JP": "ロシア語", "OriginLang_EN": "Russian" }
+        { "OriginLang": "ru", "OriginLang_JP": "ロシア語", "OriginLang_EN": "Russian" },
+        { "OriginLang": "el", "OriginLang_JP": "ギリシャ語", "OriginLang_EN": "Greek" }
       ],
       "#List_hideText": [
         {
@@ -624,7 +625,10 @@
             "$dict": "Faction",
             "hashTag_JP": "所属先",
             "hashTag_EN": "Faction",
-            "$display": { "role": "factionCode" }
+            "$display": {
+              "role": "factionCode",
+              "nameSupplement": { "origin": "Origin", "native": ["Faction_RU", "Faction_EL"] }
+            }
           },
           {
             "hashTag": "FactionsBaseArea",

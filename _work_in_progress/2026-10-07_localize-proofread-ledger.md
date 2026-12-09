@@ -17,6 +17,8 @@
 | 2026-12-09 | 獣爾騎兵 `trans_Ability` の差分と `db_Primary` の能力名15組 | 54c6aa17・DeepL 未使用 | 未登録の8件を現行の対訳で追加。既存の綴り違いは G-03 と G-32 を参照 | Codex（扇一春）/ sub3・multi-localized |
 | 2026-12-09 | 夜月機関の長文、獣爾騎兵の能力名と山月病、シンフォニー.X／XVI の資料名 | 54c6aa17・DeepL 未使用 | S-02 / R-38、G-03、G-32、G-15、S-01 / R-42 を反映 | Codex（扇一春）/ sub3・multi-localized |
 
+| 2026-12-09 | 陣営・クラス・獣爾騎兵の命名由来、およびアンオースドロジカの現地文字表記 | aaef3f7b・DeepL 未使用 | 承認済みの由来9欄・キリル文字4欄を登録。由来確認待ちは[進捗ログ](./2026-10-07_progress_multi-localized.md#登録を持ち越した他言語校正) | Codex（扇一春）/ sub3・multi-localized |
+
 ## fix の判断と反映
 
 | ID | 場所 | レーン | 要旨 | 判断 | 備考 |
@@ -45,6 +47,7 @@
 | G-15 | ShauEr trans_Phenomenon 山月病 | C | 英名は `Shanyu Disease`、命名元は `Origin`（zh / `Shānyuè`） | 反映済 | User 確認済み・sub3 作業ツリー |
 | G-31 / S-03 | Works_Summary_EN ほか | B | 概要などの長文では略称 `100 Beauties Lab.`、陣営名としては `HundredBeauties Laboratory` | 見送り | User 確認済み。作品概要を正式名に変える案は見送り |
 | G-32 | ShauEr trans_Ability / db_Primary.json | B | 辞書・キャラDBとも `One's-Concentration`、`Dash-Jumping`、`Softize-Body/Touch-Grounding` | 反映済 | User 確認済み・sub3 作業ツリー |
+| G-33 | UAL `db_PrimaryMobs.json` アリス（`UAL-74x181`） | C | `Arith` の銘板と `Name_RU` にある `Ариф` の原作誤記を確認 | 保留 | 作者持ち帰り。修正後の綴りを確認してからDBに反映 |
 | S-01 / R-42 | ref_Faction.json シンフォニー.X / XVI Term_EN | B | 陣営辞書の `Symphony.X(Zehn)` / `Symphony.XVI(Sechzehn)` に統一 | 反映済 | 既存の `Origin` と照合済み・sub3 作業ツリー |
 | S-02 / R-38 | 夜月機関の辞書・資料見出しと概要・経歴 | B | 正式名は `Yadzuki Organization`、長文の略称は `Yadzuki Org.` に統一 | 反映済 | 長文33箇所と英訳ルールを更新・sub3 作業ツリー |
 | S-04 | data/Localization/db_type.json | — | `Term_JPReading` / `isSecondary` の宣言追加（実データにあり typedef に無い） | 保留 | スキーマ |
@@ -61,4 +64,4 @@
 
 - ref_Faction レゾンデイトルカンパニー Summary_JP の「聖職業課」は dict_RaisondetreCompany の「聖職課」と不一致（JP 表記ゆれ。`docs/jp-notation-rules.md` 側）。
 - 公式サイト shouar-riders.com は旧綴り（DB は Shau'er / ShauErRiders）。
-- `#List_OriginLang` は de / zh / la / fr の 4 言語で開始。ru（Mikhail）など必要になったら行を足す。
+- `#List_OriginLang` は de / zh / la / fr / en / it / ru / el に対応。`Mikhail` の原綴りは確認待ち。

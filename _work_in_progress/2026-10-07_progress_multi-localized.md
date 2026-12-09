@@ -59,7 +59,7 @@
 - [x] 現行データに残った英語校正11件を反映。採否は[判断台帳](./2026-10-07_localize-proofread-ledger.md)を参照。
 - [x] `Origin` の初回記入。8名称・9レコードに反映（龍天国は辞書と資料）。
 - [x] `#List_OriginLang` に `en`・`it`・`ru` を追加。
-- [ ] `develop` への取り込み（PR のレビューとマージ）。作業範囲と後続候補は 2026-12-09 追記を参照。
+- [x] 初回分を PR #126 で `develop` に取り込み。後続作業は 2026-12-09 追記を参照。
 
 ## 参考
 
@@ -82,7 +82,7 @@
 | 南英州諸国の名称 | `South Internations` と `Internazioni del Sud` は設定上の対訳。アローナ工業 `Athrɶna Industries` とアローナ港は綴りを共有する。工業名自体にも港と同じ由来を付けるか、作品上の資料で確認する。ギリシャ語の原綴りが確定したときは `el` 追加を検討。 [設計ノート](../data/References/_DesignNotes/internazioniDelSud.md#L4)、[陣営辞書](../data/Dictionaries/dict_Faction.json#L269) |
 | 紅雪連邦の原綴り | 漫画 01-001・002 の銘板に社名 `ЛогическийРомантика Промышленность` とロゴ `LogicheskiyRomantika Industry`。陣営辞書の英語表記 `Logicheskiy Romantika Industry` は意図的なラテン文字表記。アリスの `Ариф`・ルッカの `Лука` は銘板上の表記。ニッキーは型式 `7ИУ55ИД1` を確認し、個体名のキリル文字は未確認。『ミハイル』は辞書 `Mikhail` の原綴り確認待ち。 [漫画](../data/Works_UnauthedLogica/Images/DB_PrimaryMobs/comics/cmc_UAL_01-002.png)、[機体DB](../data/Works_UnauthedLogica/DataBases/db_PrimaryMobs.json#L295)、[陣営辞書](../data/Dictionaries/dict_Faction.json#L353) |
 | 雄志結国・英皇国の英語由来 | `United.Heroic.Nation`、`Internic.Kingdom`、`Teapot-Berry Computing`、`IK.Royal Society`、`Stardusts Foundation`、`Stardusts Technology`、`WhiteHexagram`、`Kaleidoscope Cult`、`LustrousTechnica Instrument`。命名材料として採用した要素を確認してから個別に登録する。 [資料](../data/References/ref_Region8.json)、[陣営辞書](../data/Dictionaries/dict_Faction.json) |
-| ピンインの用語・クラス | 界座は陣営辞書に `JièZuò`。東龍卦は NumberTales のクラス辞書に `Dōng-lóng-guà`、設計ノートに中国語圏のいわれ。山月病は作品別辞書・資料で `Shanyu Disease`。 `Shānyuè` が命名に使われたかは要確認。 [陣営辞書](../data/Dictionaries/dict_Faction.json#L153)、[東龍卦](../data/Works_NumberTales/Dictionaries/dict_Class.json#L314)、[山月病の辞書行](../data/Works_ShauErRiders/Localization/trans_Phenomenon.json#L3) |
+| ピンインの用語・クラス | 界座は陣営辞書に `JièZuò`。東龍卦は NumberTales のクラス辞書に `Dōng-lóng-guà`、設計ノートに中国語圏のいわれ。山月病の `Shānyuè` は作者確認を経て用語辞書へ登録済み。 [陣営辞書](../data/Dictionaries/dict_Faction.json#L153)、[東龍卦](../data/Works_NumberTales/Dictionaries/dict_Class.json#L314)、[山月病の辞書行](../data/Works_ShauErRiders/Localization/trans_Phenomenon.json#L3) |
 | 運命線探偵78の命名 | トランプのコートカードの人物描写が着想元。 `DB_Primary` のアルカナ16枚と `DB_MinorsDealer` の名前入り13件を照合。 `Ogier.Cavalier` と `Daus.Le.Danois`、`La-Hire.Cavalier` と `Anger'lina.Rage.Gascony`、`Athena` と `Minerva.Parthenon` が主な対応。 `Lancelot.Cavalier` と `Macnimue.von.Sea` の湖の乙女への連想は作者未確認。 `DB_UnprocessedDealer` の愛嬌 黒／白の `Noirs`／`Blancs` はフランス語由来と作者確認済み。 `Blanche.Burn`、`Cinqlair`／`Squad.Blans`、`Catrec.Unbattle` は由来候補。 [名前メモ](../data/Works_FLInvestigator78/minors.md)、[アルカナ](../data/Works_FLInvestigator78/DataBases/db_Primary.json#L546)、[ディーラー](../data/Works_FLInvestigator78/DataBases/db_MinorsDealer.json#L94) |
 
 陣営・クラス・キャラDBへ直接登録する場合は、その行のスキーマと表示先を決める。 `Origin` に記入する値は、作中の表記・説明訳・命名時の原綴りを照合して採否を決める。
@@ -113,10 +113,28 @@
 
 ### PR #126 マージ後の追加対応
 
-- PR #126 は `3a81241a` で `develop` に取り込み済み。追加対応は `sub3` の `multi-localized` で仕様確認中。確定した校正は[判断台帳](./2026-10-07_localize-proofread-ledger.md)で追う。
+- PR #126 は `3a81241a` で `develop` に取り込み済み。追加対応の作業場所は `sub3` の `multi-localized`。確定した校正は[判断台帳](./2026-10-07_localize-proofread-ledger.md)で追う。
 - 陣営・クラスの辞書行に `Origin` を、キャラの活動名・正式名には名前ごとの由来欄を追加する。由来欄には命名素材の語を保存し、詳細画面で対応する名前のそばに原綴りを添える。機械翻訳時の補足として使い、翻訳に揺れが出た場合は用語集との連携も検討する。
 - 登録済みのキリル文字・ギリシャ文字表記は `_RU` / `_EL` の言語別フィールドで持つ。日英併記を含め、英名やラテン文字ベースの名前・型式が表示される箇所に添える。アリスの `Ариф`、ルッカの `Лука`、陣営辞書の `ЛогическийРомантика Промышленность` は作者が銘板表記を確認済み。ニッキーは既存の和英モデル名の2行目から `7ИУ55ИД1` を採録し、画面での表示を一度にする。個体名のキリル文字は未確認。
 - 由来の初回登録は、ガスコニール重工 `Gascogne`、アーヴァントガーデン学芸学会とアヴァンギャルド広告部 `avant-garde`、辰刻リウロンの活動名 `Liú-lóng`、上表の獣爾騎兵5人の正式名。正式名は既存のピリオドを境に別々の `FormalNameOrigin` 要素へ入れ、`Ěr jī` の空白や `huā` の小文字を含めて原表記を採る。
 - 概要などの長文では陣営の略称を使う。『ナンバーテールズ』の作品概要では `100 Beauties Lab.` を採用。夜月機関は長文33箇所と英訳ルールの略称を `Yadzuki Org.` に統一し、辞書・資料見出しでは正式名 `Yadzuki Organization` を使う。
 - 獣爾騎兵の `db_Primary.json` に記載された能力名15組を照合し、未登録の8組を `Localization/trans_Ability.json` に追加した。子機分身・会心一中・跳躍・軟体/着地の英名をハイフン入りに統一し、15組が日英ともキャラDBと一致することを確認した。
 - 山月病の命名元 `Shānyuè` を用語辞書の `Origin` に登録し、シンフォニー.X／XVI の資料英名を陣営辞書の `Symphony.X(Zehn)`／`Symphony.XVI(Sechzehn)` にそろえた。
+
+#### 由来欄と現地文字表記の実装
+
+- `sub3` の `multi-localized`（作業開始時 `aaef3f7b`）。`data/db_type.json` と `data/db_meta.json` で補助フィールドを宣言し、詳細画面と既存の辞書レンダラーから表示する。`Name`、`FormalName`、`ModelName` に加えて `ModelNumber_RU` / `ModelNumber_EL` に対応。型番とモデル名は和英共通で、他は画面に実際に表示された英名・ラテン文字に添える。詳細画面のアセットバージョンは `2026.12.09.2`。
+- フランス語由来を [陣営辞書](../data/Dictionaries/dict_Faction.json) と [クラス辞書](../data/Dictionaries/Class/dict_RaisondetreCompany.json) に、ピンイン由来を [獣爾騎兵のキャラDB](../data/Works_ShauErRiders/DataBases/db_Primary.json) に登録した。アリス・ルッカの銘板名、ニッキーの型式、ロジケスキーロマンティカ産業の作中表記を登録した。ニッキーの `7ИУ55ИД1` は現行モデル名から採録した `ModelName_RU`。型番欄とギリシャ文字欄の表示はテスト値で検証した。
+- 未確認の綴り・由来は「登録を持ち越した他言語校正」と判断台帳で追う。
+- `npm test -- --configLoader runner --no-cache --maxWorkers 4` は94ファイル・1,725件成功。`agents:check`、`data:order:check` も成功。Edge で実レコードと型番のテスト値を日本語・英語・日英併記で確認した。SW 制御下の3回の測定は、キャラ一覧の初期化が439〜673 ms、相関図の描画準備が551〜921 ms。
+
+#### ニッキーの型番追記とロシア語名の確認
+
+- 現行DBのニッキー（`UAL-141`）は `ModelNumber_RU` に `АМ-ЛГ 7ИУ55ИД1` を持つ。回帰テストは実データの型番を使い、型番欄の元表記・キリル文字・ギリシャ文字の順を3モードで検証する。和英モデル名にも型式が含まれるため、画面全体での出現回数への依存を外した。全1,725件成功。
+- `Nixee` → `Никси` は `nixie` と同じ /ˈnɪksi/ と読む場合に合う。`Looka` → `Лука` は /ˈluːkə/ と読む場合に合い、作中の銘板とも一致する。`Arith` → `Ариф` は作者確認済みの銘板表記。語末の `th` を /θ/ と読む場合、一般的な英露音写では `т` が対応する。 [Cambridge Dictionary の発音](https://dictionary.cambridge.org/us/pronunciation/english/nixie)、[Ермолович の音写表 §5.1](https://dispace.edu.nstu.ru/didesk/file/get/372094)
+
+#### 追加対応の残作業
+
+- アリスの `Ариф` は、作者が原作の誤記として持ち帰る。修正後の綴りは作者確認待ち。DBの掲載値は銘板に合わせておく。[判断台帳 G-33](./2026-10-07_localize-proofread-ledger.md)
+- 追加対応とニッキーのテスト修正はローカルの `aaef3f7b` / `23a02a44` に反映済み。GitHub の `multi-localized` は PR #126 の `54c6aa17` を指している。追加分の push・PR・CI と `develop` への取り込みが残る。作業分担用の `multi-localized` は維持する。
+- 開発の完了後も、多言語の命名元・採用表記の確認、校正台帳の保留項目（`S-04` の宣言、`E-*` や `R-*` の本文校正など）を引き継ぐ。次回の登録は、候補ごとに根拠がそろい次第判断する。
