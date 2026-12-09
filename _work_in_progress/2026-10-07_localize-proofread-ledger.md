@@ -13,11 +13,11 @@
 | 日付 | 対象 | 入力 | 結果 | 実行者 |
 |---|---|---|---|---|
 | 2026-10-07 | 全 `trans_*.json`（295 行・B/C）+ `References/ref_Region8.json` / `ref_Faction.json`（A/D）| DeepL eval 25 件（Works_NumberTales）| fix 15 / suggest 32 / note 41 | Claude Code（扇一春）/ `multi-localized` |
-| 2026-12-09 | 共通 References の fix 13行と初回 Origin 8名称の差分 | 78d6f9a6・DeepL 未使用 | 11件反映、2行は既に修正済み。後続候補は[進捗ログ](./2026-10-07_progress_multi-localized.md#登録を持ち越した他言語校正) | Codex（扇一春）/ sub3・multi-localized |
+| 2026-12-09 | 共通 References の fix 13行と初回 Origin 8名称の差分 | 78d6f9a6・DeepL 未使用 | 11件反映、2行は既に修正済み。後続候補は[進捗ログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/f3573dec51d4b5a84198450b1605bc7f8e6690e3/_work_in_progress/2026-10-07_progress_multi-localized.md#登録を持ち越した他言語校正) | Codex（扇一春）/ sub3・multi-localized |
 | 2026-12-09 | 獣爾騎兵 `trans_Ability` の差分と `db_Primary` の能力名15組 | 54c6aa17・DeepL 未使用 | 未登録の8件を現行の対訳で追加。既存の綴り違いは G-03 と G-32 を参照 | Codex（扇一春）/ sub3・multi-localized |
 | 2026-12-09 | 夜月機関の長文、獣爾騎兵の能力名と山月病、シンフォニー.X／XVI の資料名 | 54c6aa17・DeepL 未使用 | S-02 / R-38、G-03、G-32、G-15、S-01 / R-42 を反映 | Codex（扇一春）/ sub3・multi-localized |
 
-| 2026-12-09 | 陣営・クラス・獣爾騎兵の命名由来、およびアンオースドロジカの現地文字表記 | aaef3f7b・DeepL 未使用 | 承認済みの由来9欄・キリル文字4欄を登録。由来確認待ちは[進捗ログ](./2026-10-07_progress_multi-localized.md#登録を持ち越した他言語校正) | Codex（扇一春）/ sub3・multi-localized |
+| 2026-12-09 | 陣営・クラス・獣爾騎兵の命名由来、およびアンオースドロジカの現地文字表記 | aaef3f7b・DeepL 未使用 | 承認済みの由来9欄・キリル文字4欄を登録。由来確認待ちは[進捗ログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/f3573dec51d4b5a84198450b1605bc7f8e6690e3/_work_in_progress/2026-10-07_progress_multi-localized.md#登録を持ち越した他言語校正) | Codex（扇一春）/ sub3・multi-localized |
 
 ## fix の判断と反映
 

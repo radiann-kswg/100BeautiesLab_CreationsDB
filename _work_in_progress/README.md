@@ -51,6 +51,10 @@
 
 以下のファイルは実装・検証が完了し、`_work_in_progress/.completed/` へ移動済みです（Git 管轄外）。
 
+### 2026-12-09 命名由来と現地文字表示のログを退避
+
+- `2026-10-07_progress_multi-localized.md`。[PR #127](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/127) を `main` の `develop` へマージ（`f3573dec`）。`sub3` のレビュー修正（`938b4a56`）で描画モジュールのキャッシュを更新し、アリスの作者確定表記を判断台帳へ反映。Vitest 94ファイル・1,725件、`agents:check`、`data:order:check`、GitHub CI が成功。Edge では3言語モードで確認し、SW 制御下の再訪はキャラ画面 472〜573 ms、相関図 598〜654 ms。校正続行は [T-24](./2026-07-25_remaining-task.md) と [判断台帳](./2026-10-07_localize-proofread-ledger.md) へ引き継ぐ。 [退避前のログ](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/f3573dec51d4b5a84198450b1605bc7f8e6690e3/_work_in_progress/2026-10-07_progress_multi-localized.md)
+
 ### 2026-12-09 棚卸しで追加退避（5件）
 
 本体ローカルの `develop@3a81241a` で、直下を 50 件から 45 件へ整理（台帳・README を含む）。進行中の索引、検証結果と残作業は [残タスク台帳](./2026-07-25_remaining-task.md) に記録。

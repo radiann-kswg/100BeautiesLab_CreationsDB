@@ -232,7 +232,7 @@
 
 ### T-24 🟡 Localization の入力（Summary 残 7 件ほか）— **2 ログに跨るタスク**
 
-- **由来・恒常校正**: [PR #126](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/126) は `3a81241a` でマージ済み。原綴り・採否は [由来登録ログ](./2026-10-07_progress_multi-localized.md) と [判断台帳](./2026-10-07_localize-proofread-ledger.md) で継続する。
+- **由来・恒常校正**は PR #126（`3a81241a`）と [PR #127](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/127)（`f3573dec`）まで反映済み。次回の原綴り・採否は [由来の確認候補](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/f3573dec51d4b5a84198450b1605bc7f8e6690e3/_work_in_progress/2026-10-07_progress_multi-localized.md#登録を持ち越した他言語校正) と [判断台帳](./2026-10-07_localize-proofread-ledger.md) で追う。
 - **Summary 入力の関連ログ**（2 本）:
   - `2026-06-25_progress_localization-summary-inputs.md`（入力チェックリスト本体）／滞留 30 日
   - `2026-06-24_progress_localization-db.md`（Localization レイヤーの実装・仮データ投入）
@@ -424,7 +424,6 @@
 | [2026-11-19_progress_sar-scg-appearance-palette.md](./2026-11-19_progress_sar-scg-appearance-palette.md) | 獣爾騎兵・豹変系女子の外見と配色 | T-20 / T-23 | 原本入力完了。本番表示・同期結果の照合が残る |
 | [2026-11-08_progress_sf-ui-redesign.md](./2026-11-08_progress_sf-ui-redesign.md) | キャラシート UI の SF 風リデザイン（視線誘導・motion 統一） | — | 🟡 User の実機目視・紹介文（`#page-lead`）記入待ち（下流への取り込みは完了） |
 | [2026-11-02_progress_pages-load-time.md](./2026-11-02_progress_pages-load-time.md) | GitHub Pages のページロード時間短縮（SW の `no-store` 撤廃・進行中フェッチの束ね・`reg.update()` 非同期化） | — | ✅ 実装・本番実測完了（残は Cloudflare TTL / 連続スラッシュ URL の User 判断と、任意の約 −35 行削減） |
-| [2026-10-07_progress_multi-localized.md](./2026-10-07_progress_multi-localized.md) | 命名由来の共通スキーマと初回登録 | T-24 | PR #126 はマージ済み。後続候補は作者確認待ち |
 | [2026-10-07_localize-proofread-ledger.md](./2026-10-07_localize-proofread-ledger.md) | 原文・英訳・由来の校正判断台帳 | T-24 | 恒常運用中 |
 | [2026-09-24_progress_crosswork-dblink-meta-guard.md](./2026-09-24_progress_crosswork-dblink-meta-guard.md) | cross-work `$Def_DBLinkRef` enrich の `$DetailLayout` ガード | — | 🟡 `tools/build-roleplay-prompts.mjs` 側も揃えるかが User 判断待ち（揃えると生成物に差分） |
 | [2026-09-11_progress_guideline-new-titles.md](./2026-09-11_progress_guideline-new-titles.md) | 創作ガイドラインの新規 4 タイトル補填（`/grilling` で合意）＋ `grilling` / `grill-me` スキル取り込み | — | ✅ 反映完了（英語版の獣爾騎兵表記統一・既存差異の要否確認は申し送り） |
