@@ -14,6 +14,8 @@
 |---|---|---|---|---|
 | 2026-10-07 | 全 `trans_*.json`（295 行・B/C）+ `References/ref_Region8.json` / `ref_Faction.json`（A/D）| DeepL eval 25 件（Works_NumberTales）| fix 15 / suggest 32 / note 41 | Claude Code（扇一春）/ `multi-localized` |
 | 2026-12-09 | 共通 References の fix 13行と初回 Origin 8名称の差分 | 78d6f9a6・DeepL 未使用 | 11件反映、2行は既に修正済み。後続候補は[進捗ログ](./2026-10-07_progress_multi-localized.md#登録を持ち越した他言語校正) | Codex（扇一春）/ sub3・multi-localized |
+| 2026-12-09 | 獣爾騎兵 `trans_Ability` の差分と `db_Primary` の能力名15組 | 54c6aa17・DeepL 未使用 | 未登録の8件を現行の対訳で追加。既存の綴り違いは G-03 と G-32 を参照 | Codex（扇一春）/ sub3・multi-localized |
+| 2026-12-09 | 夜月機関の長文、獣爾騎兵の能力名と山月病、シンフォニー.X／XVI の資料名 | 54c6aa17・DeepL 未使用 | S-02 / R-38、G-03、G-32、G-15、S-01 / R-42 を反映 | Codex（扇一春）/ sub3・multi-localized |
 
 ## fix の判断と反映
 
@@ -37,13 +39,14 @@
 
 | ID | 場所 | レーン | 要旨 | 判断 | 備考 |
 |---|---|---|---|---|---|
-| G-02 | SCG trans_Items | B | general-purpose IC component → general-purpose **logic** IC component | 保留 | |
-| G-03 | ShauEr trans_Ability（+ db_Primary.json:52） | B | ChildCroning → ChildCloning？（Croning が意図的造語なら見送り） | 保留 | |
-| G-11 | trans_ServiceInfra R-デイトル | C | R-detre → R-d'être、または現状維持 + Origin(fr / raison d'être) | 保留 | fr 由来の初候補 |
-| G-15 | ShauEr trans_Phenomenon 山月病（+ 本文 30 箇所超） | C | Shanyu → Shanyue（拼音なら）。日本語読み由来なら Origin で明示 | 保留 | 直すなら一括置換 |
-| G-31 / S-03 | Works_Summary_EN ほか | B | '100 Beauties Lab.' vs 'HundredBeauties Laboratory' の統一（辞書行追加） | 保留 | |
-| S-01 / R-42 | ref_Faction.json シンフォニー.X / XVI Term_EN | B | "Symphony.X / Symphony.Zehn" → "Symphony.X(Zehn)"（dict_Faction と同形） | 保留 | Origin 採用なら Term_EN から読みを外せる |
-| S-02 / R-38 | ref_Faction.json 夜月機関 Term_EN | B | "Yadzuki Organization"（辞書）vs "Yadzuki Orgs"（散文・rules §4-4）の正を決める | 保留 | |
+| G-02 | SCG trans_Items / db_Primary.json | B | 汎用論理集積素子の英名を `general-purpose IS component` に統一 | 反映済 | User 確認済み。辞書と本文は `1f6d1989` で対応済み |
+| G-03 | ShauEr trans_Ability / db_Primary.json の子機分身 | B | 辞書・キャラDBとも `Child-Cloning` | 反映済 | User 確認済み・sub3 作業ツリー |
+| G-11 | trans_ServiceInfra R-デイトル | C | `R-detre` と `Origin`（fr / `raison d'être`）を採用 | 反映済 | User 確認済み。`3e871068` で由来登録済み |
+| G-15 | ShauEr trans_Phenomenon 山月病 | C | 英名は `Shanyu Disease`、命名元は `Origin`（zh / `Shānyuè`） | 反映済 | User 確認済み・sub3 作業ツリー |
+| G-31 / S-03 | Works_Summary_EN ほか | B | 概要などの長文では略称 `100 Beauties Lab.`、陣営名としては `HundredBeauties Laboratory` | 見送り | User 確認済み。作品概要を正式名に変える案は見送り |
+| G-32 | ShauEr trans_Ability / db_Primary.json | B | 辞書・キャラDBとも `One's-Concentration`、`Dash-Jumping`、`Softize-Body/Touch-Grounding` | 反映済 | User 確認済み・sub3 作業ツリー |
+| S-01 / R-42 | ref_Faction.json シンフォニー.X / XVI Term_EN | B | 陣営辞書の `Symphony.X(Zehn)` / `Symphony.XVI(Sechzehn)` に統一 | 反映済 | 既存の `Origin` と照合済み・sub3 作業ツリー |
+| S-02 / R-38 | 夜月機関の辞書・資料見出しと概要・経歴 | B | 正式名は `Yadzuki Organization`、長文の略称は `Yadzuki Org.` に統一 | 反映済 | 長文33箇所と英訳ルールを更新・sub3 作業ツリー |
 | S-04 | data/Localization/db_type.json | — | `Term_JPReading` / `isSecondary` の宣言追加（実データにあり typedef に無い） | 保留 | スキーマ |
 | E-01 | NT db_Primary Num 2 Summary_EN | A | "1(Unitta)" → '1(Unitta)'（§3-6 引用符）、"99ers" の揺れ | 保留 | |
 | E-02 | NT db_Primary Num 6 Summary_EN | A | "9(Nina)" → '9(Nina)'、symmetrical → contrasting（対称的＝対照的） | 保留 | |

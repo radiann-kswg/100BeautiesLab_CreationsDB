@@ -13,6 +13,7 @@
 - **既にある日本語を訳す入力補助に限る**: 未記入のキャラ設定・台詞・固有用語などの創作本文を新規生成しない。翻訳元の JP が無いフィールドは空のままにする。
 - **既存 `_EN` は上書きしない**: 空（`null`/`""`/未定義）のときだけ訳案を補う（詳細は §0）。
 - **固有名詞は監修辞書に固定**: 早見表 [`localization-glossary-quickref.md`](localization-glossary-quickref.md) → 辞書本体（`data/Localization/trans_*.json` / `data/References/ref_*.json` / `data/Dictionaries/dict_*.json`）の順に確認し、勝手な別訳を作らない。作品タイトルの英名は `Works_` 識別子が正。
+- **陣営の略称**は、作品概要・キャラ概要・経歴などの長文で使う。百花繚乱研究所は `100 Beauties Lab.`、夜月機関は `Yadzuki Org.`。辞書の正式名はそれぞれ `HundredBeauties Laboratory`、`Yadzuki Organization`。
 - **`hideText` を尊重**: `{ "hideText": "..." }` はマスク。訳したり展開したりしない。
 - **マスクは片方だけでよい**（2026-08-20〜）: `{ "hideText": "..." }` は `#List_hideText` の辞書コードなので、
   `_JP` 側にだけ書けば英語ページでも対訳（例: `極秘事項` → `Confidential`）が出ます。`_EN` 側へマスクを複製する必要はありません。
@@ -567,7 +568,7 @@ NT db_SelfSecondary 等でよく使われる頻出パターン:
 - `ChronospecName_EN`: 詩的な英語表現（`"Beginning of Impulse"` 等）
 - `ChronospecAbout_EN`: 時間能力の効果説明（13 件）。主語を省いた動詞句で統一。例: `時間の進行を加速させる` → `Accelerates the flow of time` / `時間の進行を止めて動きを封じる` → `Stops the flow of time, sealing movement` / `時間を逆行し傷を癒す` → `Reverses time to heal wounds`。
 - `ChronoizedAbout_EN`: 複数段落可
-- `Career_EN`: 経歴文（13 件）。複数文の散文。`夜月機関` → `Yadzuki Orgs`、登場キャラ名は `'Name'` 形式で引用するなど、固有名詞の既存訳を踏襲する。
+- `Career_EN`: 経歴文（13 件）。複数文の散文。夜月機関は略称 `Yadzuki Org.` を使い、登場キャラ名は `'Name'` 形式で引用する。
 
 ### 4-5. DestinyFoxRecords / Proxies
 
