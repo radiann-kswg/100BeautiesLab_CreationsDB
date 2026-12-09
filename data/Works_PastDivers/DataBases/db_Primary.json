@@ -30,7 +30,7 @@
     "Weakness_JP": "女に弱すぎる",
     "Weakness_EN": "Far too susceptible to feminine charm",
     "Summary_JP": "情報処理能力に秀でており、夜月機関の通信インフラ整備を先代から引き継ぎ担っている。\n紳士のような気質だが、女にめっぽう弱い残念なイケメン。",
-    "Summary_EN": "Outstanding in information processing capabilities, he took over from his predecessor: 'September' in maintaining the communication infrastructure of the Yadzuki Orgs.\nA gentleman at heart, but an unfortunately handsome man who is far too weak to feminine charm.",
+    "Summary_EN": "Outstanding in information processing capabilities, he took over from his predecessor: 'September' in maintaining the communication infrastructure of the Yadzuki Org.\nA gentleman at heart, but an unfortunately handsome man who is far too weak to feminine charm.",
     "ChronoholderName_JP": "時空始動",
     "ChronoholderName_JPReading": "じくうしどう/クロノライズ",
     "ChronoholderName_EN": "ChronoRize",
@@ -55,7 +55,7 @@
       "SafetyLevel": { "SafetyLevelText": "抑制可能" }
     },
     "Career_JP": "情報系の大学院修士課程を卒業後、事業を建てた功績を認められ夜月機関に加入。加入５年目前半で、幹部配属は３年目。",
-    "Career_EN": "After completing a master's program in information sciences and being recognized for establishing a business, he joined the Yadzuki Orgs. Now in the first half of his 5th year since joining, and his 3rd year in executive assignment."
+    "Career_EN": "After completing a master's program in information sciences and being recognized for establishing a business, he joined the Yadzuki Org. Now in the first half of his 5th year since joining, and his 3rd year in executive assignment."
   },
   {
     "Chronos": { "Lunar": "Kisaragi" },
@@ -165,7 +165,7 @@
     "Weakness_JP": "料理が下手すぎる（有機物だけで無機物の味を創ってしまう）",
     "Weakness_EN": "Far too poor at cooking — somehow creates the taste of inorganic matter using only organic ingredients",
     "Summary_JP": "夜月機関の第3幹部『弥生』として『第9の世界創造』に関する技術発明に勤しむ若手エリート。\nもともと九蓮国の皇族である純血の桜花家の末っ子として生まれ、兄：仁は夜月機関の先代総帥であり九蓮国天皇として活動し、姉：礼(あきら)は『弥生』の先代幹部だった。\nそんな兄姉の2人の背中を追って明るく研究に勤しんでいるが、兄姉の背中を追っていく過程で\"焦燥感\"が芽生えているだけでなく、先代幹部である姉の行方について知らされてないことがあり……",
-    "Summary_EN": "A young elite who, as the 3rd executive of the Yadzuki Orgs., 'Yayoi', devotes herself to technological invention concerning the 'WDC.IX'.\nBorn the youngest child of the pure-blooded Cherrybroom family, royalty of LotusNinea, her elder brother Benevoly served as the previous head of the Yadzuki Orgs. and was active as the Sovereign of LotusNinea, while her elder sister Propriet was the previous 'Yayoi' executive.\nShe cheerfully devotes herself to her research while following in the footsteps of those two — yet in the course of chasing after them, not only has a sense of \"impatience\" begun to take root within her, but there are also things she has never been told about the whereabouts of her sister, the previous executive...",
+    "Summary_EN": "A young elite who, as the 3rd executive of the Yadzuki Org., 'Yayoi', devotes herself to technological invention concerning the 'WDC.IX'.\nBorn the youngest child of the pure-blooded Cherrybroom family, royalty of LotusNinea, her elder brother Benevoly served as the previous head of the Yadzuki Org. and was active as the Sovereign of LotusNinea, while her elder sister Propriet was the previous 'Yayoi' executive.\nShe cheerfully devotes herself to her research while following in the footsteps of those two — yet in the course of chasing after them, not only has a sense of \"impatience\" begun to take root within her, but there are also things she has never been told about the whereabouts of her sister, the previous executive...",
     "ChronoholderName_JP": "時空開花",
     "ChronoholderName_JPReading": "じくうかいか/クロノブルーム",
     "ChronoholderName_EN": "ChronoBloom",
@@ -190,7 +190,7 @@
       "SafetyLevel": { "hideText": "公開不能" }
     },
     "Career_JP": "公立名門高校を飛び級で卒業後、夜月機関に加入。加入３年目後半で、幹部配属は２年目。",
-    "Career_EN": "After graduating from a prestigious public high school by skipping grades, she joined the Yadzuki Orgs. Now in the second half of her 3rd year since joining, and her 2nd year in executive assignment."
+    "Career_EN": "After graduating from a prestigious public high school by skipping grades, she joined the Yadzuki Org. Now in the second half of her 3rd year since joining, and her 2nd year in executive assignment."
   },
   {
     "Chronos": { "Lunar": "Udzuki" },
@@ -220,7 +220,7 @@
     "Strength_JP": "",
     "Weakness_JP": "",
     "Summary_JP": "おっとり天然系で幹部の癒しキャラ。\n幹部「水無月」こと雫とは夜月機関で３年前に出会ってから大の親友で、戦火に呑まれたトラウマもあり雫に執着している一面がある。",
-    "Summary_EN": "A gentle, natural-type who serves as the soothing presence among the executives.\nShe and 'Minadzuki' executive Aquanne, whom she met at the Yadzuki Orgs. three years ago, have been the best of friends — and with the trauma of being engulfed in the flames of war, she has a side that clings to Aquanne.",
+    "Summary_EN": "A gentle, natural-type who serves as the soothing presence among the executives.\nShe and 'Minadzuki' executive Aquanne, whom she met at the Yadzuki Org. three years ago, have been the best of friends — and with the trauma of being engulfed in the flames of war, she has a side that clings to Aquanne.",
     "ChronoholderName_JP": "時空満開",
     "ChronoholderName_JPReading": "じくうまんかい/クロノフィル",
     "ChronoholderName_EN": "ChronoFill",
@@ -249,7 +249,7 @@
       "SafetyLevel": { "SafetyLevelText": "KY事例有" }
     },
     "Career_JP": "医大在学中で戦火に呑まれたところを夜月機関に拾われ、卒業後正式に加入。正式な加入から２年目後半・仮加入から４年目で、幹部に配属して間もない。",
-    "Career_EN": "While enrolled at a medical university, she was rescued from the flames of war by the Yadzuki Orgs., and joined officially upon graduation. Now in the second half of her 2nd year since officially joining — 4th year since provisional entry — and has only recently been assigned to executive duties."
+    "Career_EN": "While enrolled at a medical university, she was rescued from the flames of war by the Yadzuki Org., and joined officially upon graduation. Now in the second half of her 2nd year since officially joining — 4th year since provisional entry — and has only recently been assigned to executive duties."
   },
   {
     "Chronos": { "Lunar": "Satsuki" },
@@ -304,7 +304,7 @@
       "SafetyLevel": { "SafetyLevelText": "要検証" }
     },
     "Career_JP": "海外の大学院と大手企業を経て 夜月機関に加入。加入４年目前半で、幹部配属は１年間の降格処分期間を含めて２年目。",
-    "Career_EN": "After an overseas graduate school and a major corporation, he joined the Yadzuki Orgs. Now in the first half of his 4th year since joining, and his 2nd year in executive assignment including a one-year demotion period."
+    "Career_EN": "After an overseas graduate school and a major corporation, he joined the Yadzuki Org. Now in the first half of his 4th year since joining, and his 2nd year in executive assignment including a one-year demotion period."
   },
   {
     "Chronos": { "Lunar": "Minadzuki" },
@@ -344,7 +344,7 @@
     "Weakness_JP": "繊細過ぎる",
     "Weakness_EN": "Too delicate",
     "Summary_JP": "夜月機関の第6幹部『水無月』として『時空遷移』による心身損傷の治癒方法の研究に努める最年少幹部。\n妖狐の母と癒術師の父の娘だが、幼くして先々代『水無月』幹部である祖父：青雲を巡る戦渦に巻き込まれ、先代幹部：六花ルノから保護される形式で夜月機関に加入した。\nしかし高い能力適正と先代たちの銘を受けて、繊細で内気な自身の性格にも負けず最短で幹部昇進を果たした彼女は、今日も夜月機関が守れなかった人の命を\"追悼\"するかの如く九蓮国の過去に祈りを捧げている。",
-    "Summary_EN": "The youngest of the executives, who as the 6th executive of the Yadzuki Orgs., 'Minadzuki', devotes herself to research into ways of healing damage to body and mind caused by 'ChronoidShift'.\nThe daughter of a Warfox mother and a father who practiced the healing arts, she was caught up at a young age in the flames of war surrounding her grandfather Navisky, the early-era 'Minadzuki' executive, and joined the Yadzuki Orgs. in the form of being taken into protection by the previous executive, Luno Hexacrys.\nYet with her high aptitude for the ability, and bearing the mark her predecessors left on her, she achieved promotion to executive in the shortest time on agency record, undaunted even by her own delicate and reserved nature — and today as well she offers her prayers to the past of LotusNinea, as though in \"remembrance\" of the lives the Yadzuki Orgs. could not protect.",
+    "Summary_EN": "The youngest of the executives, who as the 6th executive of the Yadzuki Org., 'Minadzuki', devotes herself to research into ways of healing damage to body and mind caused by 'ChronoidShift'.\nThe daughter of a Warfox mother and a father who practiced the healing arts, she was caught up at a young age in the flames of war surrounding her grandfather Navisky, the early-era 'Minadzuki' executive, and joined the Yadzuki Org. in the form of being taken into protection by the previous executive, Luno Hexacrys.\nYet with her high aptitude for the ability, and bearing the mark her predecessors left on her, she achieved promotion to executive in the shortest time on agency record, undaunted even by her own delicate and reserved nature — and today as well she offers her prayers to the past of LotusNinea, as though in \"remembrance\" of the lives the Yadzuki Org. could not protect.",
     "ChronoholderName_JP": "時空零涙",
     "ChronoholderName_JPReading": "じくうれいるい/クロノドロップ",
     "ChronoholderName_EN": "ChronoDrop",
@@ -369,7 +369,7 @@
       "SafetyLevel": { "SafetyLevelText": "訓練中" }
     },
     "Career_JP": "４年前に自殺した先々代幹部の「水無瀬 青雲」の孫娘で、祖父を巡り夜月機関へ加入を志す。加入初年で、幹部配属試験を機関最短でクリアし幹部配属。",
-    "Career_EN": "The granddaughter of 'Junius' (the late early-era executive) / 'Navisky Afterains', who died by suicide four years ago, she aspires to join the Yadzuki Orgs. in connection with her grandfather. In her first year of membership, she cleared the executive placement exam in the shortest time on agency record and was assigned to executive duties."
+    "Career_EN": "The granddaughter of 'Junius' (the late early-era executive) / 'Navisky Afterains', who died by suicide four years ago, she aspires to join the Yadzuki Org. in connection with her grandfather. In her first year of membership, she cleared the executive placement exam in the shortest time on agency record and was assigned to executive duties."
   },
   {
     "Chronos": { "Lunar": "Fumdzuki" },
@@ -432,7 +432,7 @@
       "SafetyLevel": { "SafetyLevelText": "訓練中" }
     },
     "Career_JP": "文豪一家生まれで学歴も文系育ちだが、母の影響を受けて夜月機関に加入。加入５年目前半で、幹部配属は１年目。",
-    "Career_EN": "Born into a family of literary figures and having a humanities-focused academic background, she joined the Yadzuki Orgs. under her mother's influence. Now in the first half of her 5th year since joining, and her 1st year in executive assignment."
+    "Career_EN": "Born into a family of literary figures and having a humanities-focused academic background, she joined the Yadzuki Org. under her mother's influence. Now in the first half of her 5th year since joining, and her 1st year in executive assignment."
   },
   {
     "Chronos": { "Lunar": "Hadzuki" },
@@ -492,7 +492,7 @@
       "SafetyLevel": { "SafetyLevelText": "KY事例有" }
     },
     "Career_JP": "元陸軍所属である慣れ行きで、夜月機関の国防技術開発に関与。\n加入してから３年目後半で、幹部配属から２年目後半。",
-    "Career_EN": "Through the course of his background as a former army soldier, he became involved in the Yadzuki Orgs.' national defense technology development.\nNow in the second half of his 3rd year since joining, and the second half of his 2nd year in executive assignment."
+    "Career_EN": "Through the course of his background as a former army soldier, he became involved in the Yadzuki Org.'s national defense technology development.\nNow in the second half of his 3rd year since joining, and the second half of his 2nd year in executive assignment."
   },
   {
     "Chronos": { "Lunar": "Nagatsuki" },
@@ -518,7 +518,7 @@
     "SecondPersonCalling_JP": "",
     "ThirdPersonCalling_JP": "",
     "Character_JP": "正義感が強く勤勉\n夜月機関の美魔女枠とも名高く、一見10代後半のように若く見えるが……",
-    "Character_EN": "Strong sense of justice and hardworking\nAlso widely known as the Yadzuki Orgs.' 'ageless beauty' — appearing at first glance like young as younger teenagers, but...",
+    "Character_EN": "Strong sense of justice and hardworking\nAlso widely known as the Yadzuki Org.'s 'ageless beauty' — appearing at first glance like young as younger teenagers, but...",
     "Hobby_JP": "",
     "SpecialSkill_JP": "",
     "Favor_JP": "",
@@ -526,7 +526,7 @@
     "Strength_JP": "",
     "Weakness_JP": "",
     "Summary_JP": "年齢不詳の青年。国を護るという志を胸に夜月機関に加わり、勤勉で正義感が強い気質と誠意から医務班で最初の幹部となった。\n一見10代後半のように若く見える彼だが、実は妻子持ちという噂が出ており 夜月機関の美魔女枠とも名高い。",
-    "Summary_EN": "A young man of unknown age. He joined the Yadzuki Orgs. with the aspiration to protect the nation, and through his diligent, justice-driven character and sincerity, became the first executive of the medical corps.\nAt first glance he appears to be in his late teens, yet there are rumors that he is in fact married with children — and he is widely celebrated as the Yadzuki Orgs.' 'ageless beauty'.",
+    "Summary_EN": "A young man of unknown age. He joined the Yadzuki Org. with the aspiration to protect the nation, and through his diligent, justice-driven character and sincerity, became the first executive of the medical corps.\nAt first glance he appears to be in his late teens, yet there are rumors that he is in fact married with children — and he is widely celebrated as the Yadzuki Org.'s 'ageless beauty'.",
     "ChronoholderName_JP": "時空癒光(じくうゆこう)",
     "ChronoholderName_JPReading": "じくうゆこう/クロノヒーリング",
     "ChronoholderName_EN": "ChronoHealing",
@@ -551,7 +551,7 @@
       "SafetyLevel": { "hideText": "非公開希望" }
     },
     "Career_JP": "医学部の大学院を経て数年間医者として活動をしていたが、自ら夜月機関へ加入。加入してから４年目で、幹部配属から１年が経とうとしているところ。",
-    "Career_EN": "After graduate studies in medicine and several years of practice as a doctor, he joined the Yadzuki Orgs. of his own accord. Now in his 4th year since joining, and approaching his 1st year in executive assignment."
+    "Career_EN": "After graduate studies in medicine and several years of practice as a doctor, he joined the Yadzuki Org. of his own accord. Now in his 4th year since joining, and approaching his 1st year in executive assignment."
   },
   {
     "Chronos": { "Lunar": "Kannadzuki" },
@@ -604,7 +604,7 @@
       "SafetyLevel": { "hideText": "？？？" }
     },
     "Career_JP": "先代幹部および夜月期間の現総帥の弟で、兄弟揃っての配属。加入６年目前半で、現幹部の中では夜月機関の所属年数が最も長い若手ベテラン。幹部配属は２年目。\n軽い記憶喪失により、幹部配属の２年前までのことを憶えていないらしいが……",
-    "Career_EN": "The younger brother of the previous executive: 'October' and the current head of the Yadzuki Orgs.; both brothers were assigned together. Now in the first half of his 6th year since joining — the longest tenure among current executives. In his 2nd year in executive assignment.\nDue to mild amnesia, he apparently cannot recall anything up to two years before his executive assignment..."
+    "Career_EN": "The younger brother of the previous executive: 'October' and the current head of the Yadzuki Org.; both brothers were assigned together. Now in the first half of his 6th year since joining — the longest tenure among current executives. In his 2nd year in executive assignment.\nDue to mild amnesia, he apparently cannot recall anything up to two years before his executive assignment..."
   },
   {
     "Chronos": { "Lunar": "Shimotsuki" },
@@ -659,7 +659,7 @@
       "SafetyLevel": { "SafetyLevelText": "恐らく制御可能" }
     },
     "Career_JP": "某所大学院の博士号と弁護士資格を取得している。夜月機関に匿われた義理の妹の行方を探るために自ら加入。\n加入してから２年目後半で、幹部配属から１年半が経ったところ。夜月機関に姉がいる。",
-    "Career_EN": "Holds a doctoral degree and bar qualification from a certain graduate school. He joined the Yadzuki Orgs. of his own accord to search for his adopted younger sister who was taken in by the organization.\nNow in the second half of his 2nd year since joining, and one and a half years into his executive assignment. Has an older sister in the Yadzuki Orgs."
+    "Career_EN": "Holds a doctoral degree and bar qualification from a certain graduate school. He joined the Yadzuki Org. of his own accord to search for his adopted younger sister who was taken in by the organization.\nNow in the second half of his 2nd year since joining, and one and a half years into his executive assignment. Has an older sister in the Yadzuki Org."
   },
   {
     "Chronos": { "Lunar": "Shiwasu" },
@@ -712,7 +712,7 @@
       "SafetyLevel": { "SafetyLevelText": "制御可能" }
     },
     "Career_JP": "夜月機関の技術交流を図るため、海外の皇族から派遣される。派遣員としての加入してから４年目で、幹部配属から１年経ったところ。",
-    "Career_EN": "Dispatched from overseas royalty to facilitate technology exchange with the Yadzuki Orgs. Now in her 4th year since joining as a dispatch officer, and one year into her executive assignment."
+    "Career_EN": "Dispatched from overseas royalty to facilitate technology exchange with the Yadzuki Org. Now in her 4th year since joining as a dispatch officer, and one year into her executive assignment."
   },
   {
     "Chronos": { "Lunar": "Leap" },

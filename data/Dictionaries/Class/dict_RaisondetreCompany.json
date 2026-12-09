@@ -15,6 +15,7 @@
     "Class": "アヴァンギャルド広告部",
     "Class_JP": "技術者倫理美学課 アヴァンギャルド広告部",
     "Class_EN": "Engineers' Ethics & Aesthetics Division, Avant-Garde Advertising Department",
+    "Origin": [{ "OriginLang": "fr", "OriginTerm": "avant-garde" }],
     "Class_Code": "EAA"
   }
 ]

@@ -248,6 +248,7 @@
   {
     "Faction": "アーヴァントガーデン学芸学会",
     "Faction_EN": "ArvantGarden Academic Society",
+    "Origin": [{ "OriginLang": "fr", "OriginTerm": "avant-garde" }],
     "Faction_Code": "AG.AcS",
     "FactionsBaseArea": { "Area": "神皇国" },
     "RegionstyleWithin": { "Regioministration": "W" },
@@ -258,6 +259,7 @@
   {
     "Faction": "ガスコニール重工",
     "Faction_EN": "Gascogneal Heavy Industries",
+    "Origin": [{ "OriginLang": "fr", "OriginTerm": "Gascogne" }],
     "Faction_Code": "GH.Ids",
     "FactionsBaseArea": { "Area": "神皇国" },
     "RegionstyleWithin": { "Regioministration": "Z" },
@@ -352,6 +354,7 @@
   {
     "Faction": "ロジケスキーロマンティカ産業",
     "Faction_EN": "Logicheskiy Romantika Industry",
+    "Faction_RU": "ЛогическийРомантика Промышленность",
     "Faction_Code": "LR.Ind",
     "FactionsBaseArea": { "Area": "紅雪連邦" },
     "RegionstyleWithin": { "Regioministration": "Y" },

@@ -68,7 +68,7 @@
   {
     "Term_JP": "シンフォニー.X",
     "Term_JPReading": "シンフォニー・ツェーン",
-    "Term_EN": "Symphony.X / Symphony.Zehn",
+    "Term_EN": "Symphony.X(Zehn)",
     "TermType": null,
     "Category": "Faction",
     "Origin": [{ "OriginLang": "de", "OriginTerm": "Zehn", "OriginReading_JP": "ツェーン" }],
@@ -80,7 +80,7 @@
   {
     "Term_JP": "シンフォニー.XVI",
     "Term_JPReading": "シンフォニー・ゼクズィン",
-    "Term_EN": "Symphony.XVI / Symphony.Sechzehn",
+    "Term_EN": "Symphony.XVI(Sechzehn)",
     "TermType": null,
     "Category": "Faction",
     "Origin": [{ "OriginLang": "de", "OriginTerm": "Sechzehn", "OriginReading_JP": "ゼクズィン" }],

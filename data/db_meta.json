@@ -305,7 +305,7 @@
       "Title_EN": "PastDivers",
       "Works_Code": "PDV",
       "Works_Summary_JP": "九蓮国の国家技術と国防を担う「夜月機関」に所属する特殊技術者。\n主に和暦などに基づいたキャラクターが存在する。",
-      "Works_Summary_EN": "Specialized engineers affiliated with 'Yadzuki Organization,' responsible for national technology and defense in LotusNinea.\nThe title mainly features characters based on motifs such as Far-Eastern era names.",
+      "Works_Summary_EN": "Specialized engineers affiliated with 'Yadzuki Org.,' responsible for national technology and defense in LotusNinea.\nThe title mainly features characters based on motifs such as Far-Eastern era names.",
       "$DetailLayout": {
         "headerPills": ["Progress"],
         "basicFields": [
@@ -426,7 +426,8 @@
         { "OriginLang": "fr", "OriginLang_JP": "フランス語", "OriginLang_EN": "French" },
         { "OriginLang": "en", "OriginLang_JP": "英語", "OriginLang_EN": "English" },
         { "OriginLang": "it", "OriginLang_JP": "イタリア語", "OriginLang_EN": "Italian" },
-        { "OriginLang": "ru", "OriginLang_JP": "ロシア語", "OriginLang_EN": "Russian" }
+        { "OriginLang": "ru", "OriginLang_JP": "ロシア語", "OriginLang_EN": "Russian" },
+        { "OriginLang": "el", "OriginLang_JP": "ギリシャ語", "OriginLang_EN": "Greek" }
       ],
       "#List_hideText": [
         {
@@ -624,7 +625,10 @@
             "$dict": "Faction",
             "hashTag_JP": "所属先",
             "hashTag_EN": "Faction",
-            "$display": { "role": "factionCode" }
+            "$display": {
+              "role": "factionCode",
+              "nameSupplement": { "origin": "Origin", "native": ["Faction_RU", "Faction_EL"] }
+            }
           },
           {
             "hashTag": "FactionsBaseArea",
