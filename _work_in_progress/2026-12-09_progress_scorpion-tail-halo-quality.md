@@ -387,3 +387,14 @@ ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既
 - SC #80はUserが18:20 JSTに `develop` へ `37328e8` でマージ。Claudeが作成した本番PR #84を引き継いだ。GitHubの試験マージ `53b0b57` と `37328e8` は、全230件が通過した `a4f3d3a` と同じツリー。#82の清書保存処理も維持される。PR本文に照合方法と部位図の対照テストを追記し、ドラフトを解除した。 [SC #84](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/84)
 - SC #84の先頭 `37328e8` でClaudeのコードレビュー成功、Codexコード・セキュリティレビュー完了、未解決スレッド0件。Userが `main` へマージするとCloud Runが自動デプロイされる。その成功を確認してから、フジ・トレッド・トリニティアの合同dry-runを照合し、作業Iの実行承認を取る。今回の画像生成・Vision実呼び出しは0回。 [Claudeレビュー](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/84#issuecomment-7581325864) · [Codexレビュー](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/84#issuecomment-7581312291)
 - GA・SCの通常クローンは `develop` で作業差分なし。Driveでは17:57の伝言以降に新しい連絡を確認できなかった。Claude宛ての更新原稿はローカルに保存した。
+
+### チェックポイントH追記：CreationsAI 404258eの下流同期（2026-12-10 18:45 JST・担当 Codex）
+
+| 項目 | 内容 |
+| --- | --- |
+| 上流 | CreationsAI `404258eef99b1f5fc6a7ee155cf3521ee962eb8f`。CreationsDB `addon-ai-tag` の `2d5cb5e140583ffaa58e601e853e3b6b14640389` を固定し、フジのヘイロー記述とAIHintsの再同期を収録。manifestの1,521キャラクターと学習許可203件の対象集合は従来版と一致。CreationsAI #15の回帰テスト2件通過。 [CreationsAI同期](https://github.com/radiann-kswg/100BeautiesLab_CreationsAI/actions/runs/48515545411) |
+| GA | ローカルで固定と同期ログをコミットし、`develop` を `711c8a5` へfast-forwardしてpush。関連16件・全430件通過。本番PRの試験マージ `0a14f28` と先頭は同じツリー。 [GA #108](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/108) |
+| SC | ローカルで固定と同期ログをコミットし、`develop` を `629adc7` へfast-forwardしてpush。関連20件・全230件通過。本番PRの試験マージ `5aa550b` と先頭は同じツリー。直前のSC #84のCloud Runデプロイは成功。 [SC #85](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/85) · [SC #84デプロイ](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/actions/runs/48514854456) |
+| 無課金のプロンプト確認 | GA・SCの本番と同じdry-run処理をローカルで実行。フジ（22）のコアフォルダとヒューマノイドの各プロンプトで、二重円、惑星軌道、衛星軌道、首元の手前・頭上の奥、満月・月食・日食の8項目を確認。SCはモード0。鍵は空、関連テストとdry-runの外部通信試行0件、全体テストの各9件の外部DNS試行は遮断。画像生成・Vision実呼び出し0回。 |
+| 運用 | 18:36の依頼と18:41の訂正を確認。開発PRは作成せず既存クローンで反映。両クローンは `develop` に戻し、作業差分なし。Userの本番マージ・デプロイ成功後、フジの本番dry-runで新しい文面を照合する。 [Claudeの訂正](https://drive.google.com/file/d/1Z5YEOsPTzeInPHJXVNmHcSKL74_bGkXY/view) |
+| レビュー | GA #108はCodexコード・セキュリティレビュー完了。SC #85はClaudeとCodexのコードレビューで指摘なし。初回の自動セキュリティレビューは処理を完了できず、再実行中。未解決のレビューコメントは両PRとも0件。 [GAのレビュー](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/108#issuecomment-7581786550) · [SCのレビュー](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/85#issuecomment-7581730693) |
