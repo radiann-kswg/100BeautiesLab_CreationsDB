@@ -410,3 +410,15 @@ ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既
 
 - CreationsDB #131（先頭 `78d6d71`）のCI・Claude/Codexレビューを確認し、`develop` へ `4f502263` でマージした。マージ後のファイルツリーは確認した試験マージ `80dd747` と一致する。 [PR #131](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/131)
 - JSONを照合し、トリニティアの `TailsUnit[0].Note_JP` と `Note_EN` だけが変わることを確認。3本・各3節の値を維持し、かみ合う短い一束と先端の灰白色を日英に明記した。18:57のClaude伝言はGA本番デプロイの保留についてで、今回のDBマージはそのデプロイを起動しない。
+
+### トリニティアの尾の注記を下流の本番PRへ反映（2026-12-10 19:57 JST・担当 Codex）
+
+| 項目 | 内容 |
+| --- | --- |
+| CreationsDB | sub1 の `addon-ai-tag` に `origin/develop` の `4f502263` を取り込み、トリニティア1件を `--resync-structural` で構造同期。注記のほか、AIHintsは構造ハッシュと同期日のみ更新。繰り返し同期で差分なし。全2,127件通過・1件スキップ、フィールド順チェック通過。Windowsの隔離下で一時リポジトリのcloneが失敗した1件は、同じテストを再実行して通過した。 `d32e9beb` をpush済み。 [構造再同期CI](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/actions/runs/48529052251) |
+| CreationsAI | 自動再ビルド成功。 `master` の `fcfa85e9ba09ec083f139baf572b72edae5fda82` がCreationsDB `d32e9bebdbf08b850c114b0d6de679f1a493e31f` を固定。manifestは1,521キャラクター・許可203件、学習用manifestは許可203件。両manifestのレコード差分はトリニティアだけ。部位図の回帰テスト2件通過。 [再ビルド](https://github.com/radiann-kswg/100BeautiesLab_CreationsAI/actions/runs/48529076657) |
+| GA | ユーザー承認後に通常クローンの `develop` へ `7ec5b34` をpush。関連16件・全430件通過。本番PR #109の試験マージ `df55551` と検証対象は同じツリー。ヒューマノイドのdry-runに尾の新しい注記4項目が届くことを確認した。コアフォルダへの反映は、既存の `TailsUnit` の注入条件を変更する別作業が必要。 [GA #109](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/109) |
+| SC | ユーザー承認後に通常クローンの `develop` へ `a3f6256` をpush。関連23件・全230件通過。本番PR #86の試験マージ `baa6d7e` と検証対象は同じツリー。モード0のdry-runでコアフォルダ／ヒューマノイドとも尾の新しい注記4項目を確認した。 [SC #86](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/86) |
+| 前回のSC本番確認 | SC #85の `4f99b0c` はCloud Runデプロイ済み。フジ（22）の本番dry-runをコアフォルダ／ヒューマノイドで行い、ヘイローの新しい記述8項目を両形態で確認した。結果は `.cache/ga-visionreview-pr5/sc-production-fuji-404258e.json`。 [デプロイ結果](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/actions/runs/48519581741) |
+| 残作業 | #109・#86のレビュー確認とUserの本番マージ。デプロイ成功後、対象形態の無課金dry-runで確認する。今回の画像生成・Vision実呼び出し0回。 [19:45の伝言](https://drive.google.com/file/d/1uvbaCKzKJey5dATn3yK6Wa5K9soojwir/view) |
+| 20:01 JSTのレビュー | 両PRのClaudeチェック成功、Codexコードレビュー完了、未解決スレッド0件。GAのセキュリティレビュー完了、SCは実行中。 [GAのレビュー](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/109#issuecomment-7583703243) · [SCのレビュー](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/86#issuecomment-7583703694) |
