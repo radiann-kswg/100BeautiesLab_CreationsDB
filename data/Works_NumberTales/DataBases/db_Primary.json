@@ -13983,8 +13983,23 @@
         "Attrs": [
           {
             "AttrLabel": "#DesignAttr_Overview",
-            "value_JP": "自分の頭を地球に見立て月と太陽を模したホログラム",
-            "value_EN": "holograms resembling the moon and sun on a head modeled as Earth"
+            "value_JP": "自分の頭を地球に見立て月と太陽を模したホログラム。満月・月食の時は月のヘイロー（首回りの円）もそれに応じて変化し、日食の時は太陽のヘイロー（背中の円）もそれに応じて変化する",
+            "value_EN": "holograms resembling the moon and sun on a head modeled as Earth; during a full moon or a lunar eclipse, the moon halo (the circle around the neck) changes accordingly; during a solar eclipse, the sun halo (the circle on the back) also changes accordingly"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "太陽は背部。月は頭を中心とする衛星軌道の上にあり、衛星軌道は顎下・首元の手前と頭上の奥を通る。惑星軌道は太陽を中心に頭を通る",
+            "value_EN": "the sun at the back; the moon sits on a satellite orbit centered on the head; that orbit passes in front of the chin and neck and behind the top of the head; a planetary orbit centered on the sun passes through the head"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "太陽は橙色と金色の二重円、月は白（薄金色）、軌道は灰白色の細線",
+            "value_EN": "an orange-and-gold double circle for the sun, a white (pale gold) moon, and thin grayish-white orbit lines"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "太陽：背面の円1つと、頭を通る惑星軌道1つ。月：首回りの衛星軌道1つと、円1つ。月は小さく、太陽は大きい",
+            "value_EN": "sun: one circle at the back and one planetary orbit passing through the head; moon: one satellite orbit around the neck and one circle; the moon is small and the sun is large"
           }
         ],
         "img_PNGName": null,

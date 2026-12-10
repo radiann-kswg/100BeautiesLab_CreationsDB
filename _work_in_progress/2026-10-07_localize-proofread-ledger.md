@@ -99,6 +99,9 @@
 | 2026-12-09 | 獣爾騎兵 `trans_Ability` の差分と `db_Primary` の能力名15組 | 54c6aa17・DeepL 未使用 | 未登録の8件を現行の対訳で追加。既存の綴り違いは G-03 と G-32 を参照 | Codex（扇一春）/ sub3・multi-localized |
 | 2026-12-09 | 夜月機関の長文、獣爾騎兵の能力名と山月病、シンフォニー.X／XVI の資料名 | 54c6aa17・DeepL 未使用 | S-02 / R-38、G-03、G-32、G-15、S-01 / R-42 を反映 | Codex（扇一春）/ sub3・multi-localized |
 | 2026-12-09 | 陣営・クラス・獣爾騎兵の命名由来、およびアンオースドロジカの現地文字表記 | aaef3f7b・DeepL 未使用 | 承認済みの由来9欄・キリル文字4欄を登録。由来確認待ちは[持ち越し候補](#持ち越した他言語校正) | Codex（扇一春）/ sub3・multi-localized |
+| 2026-12-09 | NTS-22 の光輪属性3件（A） | PR #129 の日英差分、設定画・コアフォルダ公式画 | fix 0 / suggest 0。大小・配色・前後の対応を照合 | 扇一春 / codex/fix-numbertales-fruit-tread |
+| 2026-12-09 | NTS-22 の光輪属性3件の改訂（A） | 作者の構成説明（2円2線）、コアフォルダ公式画1〜3の GPT 観察 | fix 1（関係代名詞の係り先を明確化）/ suggest 0。太陽・月・惑星軌道・衛星軌道の位置と色を照合 | 扇一春 / codex/fix-numbertales-fruit-tread |
+| 2026-12-10 | NTS-22 の光輪属性の再改訂（Overview・Color・Shape） | 作者の回答（円と軌道を太陽・月ごとに分ける、橙と金の二重円、満月・月食で月、日食で太陽が変化） | fix 0 / suggest 0。日英の対応と既存の Position との整合を照合 | 扇一春 / codex/fix-numbertales-fruit-tread |
 
 ## 台帳の更新
 
