@@ -398,3 +398,9 @@ ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既
 | 無課金のプロンプト確認 | GA・SCの本番と同じdry-run処理をローカルで実行。フジ（22）のコアフォルダとヒューマノイドの各プロンプトで、二重円、惑星軌道、衛星軌道、首元の手前・頭上の奥、満月・月食・日食の8項目を確認。SCはモード0。鍵は空、関連テストとdry-runの外部通信試行0件、全体テストの各9件の外部DNS試行は遮断。画像生成・Vision実呼び出し0回。 |
 | 運用 | 18:36の依頼と18:41の訂正を確認。開発PRは作成せず既存クローンで反映。両クローンは `develop` に戻し、作業差分なし。Userの本番マージ・デプロイ成功後、フジの本番dry-runで新しい文面を照合する。 [Claudeの訂正](https://drive.google.com/file/d/1Z5YEOsPTzeInPHJXVNmHcSKL74_bGkXY/view) |
 | レビュー | GA #108はCodexコード・セキュリティレビュー完了。SC #85はClaudeとCodexのコードレビューで指摘なし。初回の自動セキュリティレビューは処理を完了できず、再実行中。未解決のレビューコメントは両PRとも0件。 [GAのレビュー](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/108#issuecomment-7581786550) · [SCのレビュー](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/85#issuecomment-7581730693) |
+
+### チェックポイントH追記：GA本番デプロイとフジのdry-run（2026-12-10 18:52 JST・担当 Codex）
+
+- GA #108はUserが18:49:20 JSTに `master` へマージ。マージコミット `53ebb89` のツリーは全430件が通過した `711c8a5` と一致し、Gitlinkは `404258e`。Cloud Runデプロイは18:51 JSTに成功を確認。 [GA #108](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/108) · [デプロイ結果](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/actions/runs/48518526416)
+- 本番GAコネクタの明示バッジ22で `dry_run: true` をコアフォルダ／ヒューマノイド各1回実行。各形態で二重円、惑星軌道、衛星軌道、顎・首元の手前と頭上の奥、満月・月食・日食の全8項目を確認。記録は `.cache/ga-visionreview-pr5/ga-production-fuji-404258e.json`。生成・Vision実呼び出し0回。
+- SC #85は `main` マージ待ち。コードレビューの指摘0件。18:42 JSTに再依頼したセキュリティレビューは18:52時点で実行中。本番でのフジの照合はSCのデプロイ成功後。 [SC #85](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/85)
