@@ -14289,244 +14289,263 @@
     ],
     "VRMs": { "corefolder_VRMPath": ["22/vrm_NTS-22-corefolder"] },
     "AIHints": {
-      "common": {
-        "identity_tags": [
-          "Fox",
-          "pale golden hair",
-          "two scorpion-type segmented tails (freely movable like arms)",
-          "eyes with special orange pupils and dark yellow irises",
-          "earrings"
-        ],
-        "silhouette_features": [
-          "scorpion 2 tails",
-          "average stature (about 153cm)",
-          "Fox",
-          "pale golden hair",
-          "two scorpion-type segmented tails (freely movable like arms)",
-          "eyes with special orange pupils and dark yellow irises"
-        ],
-        "immutable_traits": null,
-        "expression_tendency": ["gentle dreamy soft smile"],
-        "age_appearance": "teenager",
-        "palette_priority": {
-          "primary": "#FFC879",
-          "secondary": "#ABB1B1",
-          "accent": "#FFD07D"
-        },
-        "natural_language_description": null,
-        "reference_images": {
-          "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-22.png",
-          "concept": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-22.png"
-        }
-      },
-      "work_common": {
-        "reference_images": {
-          "corefolder_reference": [
-            "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/Ref_Vocabulary/concept-figure/cnsp-fg_NTsCoreFolder.png"
-          ],
-          "humanoid_reference": [
-            "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/Ref_Vocabulary/concept-figure/cnsp-fg_NTsHumanoid.png"
-          ]
-        }
-      },
-      "forms": {
-        "corefolder": {
-          "form_tags": ["corefolder form"],
-          "outfit_features": [
-            "earrings",
-            "gray round brooch with a cross and ochre choker"
-          ],
-          "silhouette_notes": {
-            "body_description": [
-              "spherical core body with the head as the only protruding part on top",
-              "Fox",
-              "pale golden hair",
-              "two scorpion-type segmented tails (freely movable like arms)",
-              "eyes with special orange pupils and dark yellow irises",
-              "holograms resembling the moon and sun on a head modeled as Earth"
+        "common": {
+            "identity_tags": [
+                "Fox",
+                "pale golden hair",
+                "two scorpion-type segmented tails (freely movable like arms)",
+                "eyes with special orange pupils and dark yellow irises",
+                "earrings"
             ],
-            "attached_items": ["gray round brooch with a cross"]
-          },
-          "immutable_constraints": [
-            "do not render arms or hands",
-            "do not render legs or feet",
-            "do not dress in humanoid casual / fashion outfit"
-          ],
-          "negative_keywords": [
-            "feet",
-            "legs",
-            "shoes",
-            "high heels",
-            "arms",
-            "hands",
-            "hoodie",
-            "blazer",
-            "fashion outfit",
-            "bound by rope"
-          ],
-          "ai_tags": [
-            "corefolder form",
-            "scorpion 2 tails",
-            "average stature (about 153cm)",
-            "teenager",
-            "Fox",
-            "pale golden hair",
-            "earrings",
-            "two scorpion-type segmented tails (freely movable like arms)",
-            "eyes with special orange pupils and dark yellow irises",
-            "gentle dreamy soft smile",
-            "gray round brooch with a cross and ochre choker",
-            "gray round brooch with a cross",
-            "holograms resembling the moon and sun on a head modeled as Earth",
-            "the white area on the front left chest of the sphere, gray, Arabic numeral '22'"
-          ],
-          "negative_visuals": [
-            "golden yellow layered dress",
-            "ribbon sash at waist",
-            "fashion boots in orange with gray accent color"
-          ],
-          "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox; pale golden hair; two scorpion-type segmented tails (freely movable like arms); eyes with special orange pupils and dark yellow irises; holograms resembling the moon and sun on a head modeled as Earth, with the number '22' marking (the white area on the front left chest of the sphere, gray, Arabic numeral '22'); gray round brooch with a cross.",
-          "prompt_export": "corefolder form, scorpion 2 tails, average stature (about 153cm), teenager, Fox, pale golden hair, earrings, two scorpion-type segmented tails (freely movable like arms), eyes with special orange pupils and dark yellow irises, gentle dreamy soft smile, gray round brooch with a cross and ochre choker, gray round brooch with a cross, holograms resembling the moon and sun on a head modeled as Earth, the white area on the front left chest of the sphere, gray, Arabic numeral '22'",
-          "negative_prompt_export": "golden yellow layered dress, ribbon sash at waist, fashion boots in orange with gray accent color",
-          "reference_images": {
-            "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-22.png",
-            "corefolder": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/corefolder/22/emstk_corefolderNTS-22-1.png",
-            "corefolder_arts": [
-              "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/arts/corefolders/autumnMoon/art_autumnMoon2023.png",
-              "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/arts/corefolders/autumnMoon/art_autumnMoon2024.png"
-            ]
-          }
-        },
-        "humanoid": {
-          "form_tags": ["humanoid form"],
-          "outfit_features": [
-            "earrings",
-            "gray round brooch with a cross and ochre choker",
-            "golden yellow layered dress",
-            "ribbon sash at waist",
-            "fashion boots in orange with gray accent color"
-          ],
-          "silhouette_notes": {
-            "body_description": [
-              "Fox",
-              "pale golden hair",
-              "two scorpion-type segmented tails (freely movable like arms)",
-              "eyes with special orange pupils and dark yellow irises",
-              "holograms resembling the moon and sun on a head modeled as Earth",
-              "large breasts"
+            "silhouette_features": [
+                "scorpion 2 tails",
+                "average stature (about 153cm)",
+                "Fox",
+                "pale golden hair",
+                "two scorpion-type segmented tails (freely movable like arms)",
+                "eyes with special orange pupils and dark yellow irises"
             ],
-            "attached_items": ["gray round brooch with a cross"]
-          },
-          "immutable_constraints": null,
-          "negative_keywords": null,
-          "ai_tags": [
-            "humanoid form",
-            "scorpion 2 tails",
-            "average stature (about 153cm)",
-            "teenager",
-            "Fox",
-            "pale golden hair",
-            "earrings",
-            "two scorpion-type segmented tails (freely movable like arms)",
-            "eyes with special orange pupils and dark yellow irises",
-            "gentle dreamy soft smile",
-            "gray round brooch with a cross and ochre choker",
-            "gray round brooch with a cross",
-            "holograms resembling the moon and sun on a head modeled as Earth",
-            "somewhat large, straddling the zipper at the center of the chest of the top, gray, Arabic numeral '22' (one digit on each side of the zipper)",
-            "golden yellow layered dress",
-            "large breasts",
-            "ribbon sash at waist",
-            "fashion boots in orange with gray accent color"
-          ],
-          "negative_visuals": [],
-          "natural_language_description": null,
-          "prompt_export": "humanoid form, scorpion 2 tails, average stature (about 153cm), teenager, Fox, pale golden hair, earrings, two scorpion-type segmented tails (freely movable like arms), eyes with special orange pupils and dark yellow irises, gentle dreamy soft smile, gray round brooch with a cross and ochre choker, gray round brooch with a cross, holograms resembling the moon and sun on a head modeled as Earth, somewhat large, straddling the zipper at the center of the chest of the top, gray, Arabic numeral '22' (one digit on each side of the zipper), golden yellow layered dress, large breasts, ribbon sash at waist, fashion boots in orange with gray accent color",
-          "negative_prompt_export": "",
-          "reference_images": {
-            "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-22.png"
-          }
-        }
-      },
-      "alt_modes": null,
-      "concept_contains_forms": ["corefolder", "humanoid"],
-      "_meta": {
-        "structuralSourceHash": "sha256:9ec18c672bb41fbf61c7eb37438d9c4e9ada4698fd46d468894353db7f282014",
-        "structuralEntries": {
-          "common.identity_tags": [
-            "Fox",
-            "pale golden hair",
-            "two scorpion-type segmented tails (freely movable like arms)",
-            "eyes with special orange pupils and dark yellow irises",
-            "earrings"
-          ],
-          "common.silhouette_features": [
-            "scorpion 2 tails",
-            "average stature (about 153cm)",
-            "Fox",
-            "pale golden hair",
-            "two scorpion-type segmented tails (freely movable like arms)",
-            "eyes with special orange pupils and dark yellow irises"
-          ],
-          "common.expression_tendency": ["gentle dreamy soft smile"],
-          "forms.corefolder.form_tags": ["corefolder form"],
-          "forms.corefolder.ai_tags": [
-            "corefolder form",
-            "scorpion 2 tails",
-            "average stature (about 153cm)",
-            "teenager",
-            "Fox",
-            "pale golden hair",
-            "earrings",
-            "two scorpion-type segmented tails (freely movable like arms)",
-            "eyes with special orange pupils and dark yellow irises",
-            "gentle dreamy soft smile",
-            "gray round brooch with a cross and ochre choker",
-            "gray round brooch with a cross",
-            "holograms resembling the moon and sun on a head modeled as Earth",
-            "the white area on the front left chest of the sphere, gray, Arabic numeral '22'"
-          ],
-          "forms.corefolder.immutable_constraints": [
-            "do not render arms or hands",
-            "do not render legs or feet",
-            "do not dress in humanoid casual / fashion outfit"
-          ],
-          "forms.corefolder.negative_keywords": [
-            "feet",
-            "legs",
-            "shoes",
-            "high heels",
-            "arms",
-            "hands",
-            "hoodie",
-            "blazer",
-            "fashion outfit",
-            "bound by rope"
-          ],
-          "forms.humanoid.form_tags": ["humanoid form"],
-          "forms.humanoid.ai_tags": [
-            "humanoid form",
-            "scorpion 2 tails",
-            "average stature (about 153cm)",
-            "teenager",
-            "Fox",
-            "pale golden hair",
-            "earrings",
-            "two scorpion-type segmented tails (freely movable like arms)",
-            "eyes with special orange pupils and dark yellow irises",
-            "gentle dreamy soft smile",
-            "gray round brooch with a cross and ochre choker",
-            "gray round brooch with a cross",
-            "holograms resembling the moon and sun on a head modeled as Earth",
-            "somewhat large, straddling the zipper at the center of the chest of the top, gray, Arabic numeral '22' (one digit on each side of the zipper)",
-            "golden yellow layered dress",
-            "large breasts",
-            "ribbon sash at waist",
-            "fashion boots in orange with gray accent color"
-          ]
+            "immutable_traits": null,
+            "expression_tendency": [
+                "gentle dreamy soft smile"
+            ],
+            "age_appearance": "teenager",
+            "palette_priority": {
+                "primary": "#FFC879",
+                "secondary": "#ABB1B1",
+                "accent": "#FFD07D"
+            },
+            "natural_language_description": null,
+            "reference_images": {
+                "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-22.png",
+                "concept": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-22.png"
+            }
         },
-        "lastStructuralResync": "2026-12-03"
-      }
+        "work_common": {
+            "reference_images": {
+                "corefolder_reference": [
+                    "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/Ref_Vocabulary/concept-figure/cnsp-fg_NTsCoreFolder.png"
+                ],
+                "humanoid_reference": [
+                    "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/Ref_Vocabulary/concept-figure/cnsp-fg_NTsHumanoid.png"
+                ]
+            }
+        },
+        "forms": {
+            "corefolder": {
+                "form_tags": [
+                    "corefolder form"
+                ],
+                "outfit_features": [
+                    "earrings",
+                    "gray round brooch with a cross and ochre choker"
+                ],
+                "silhouette_notes": {
+                    "body_description": [
+                        "spherical core body with the head as the only protruding part on top",
+                        "Fox",
+                        "pale golden hair",
+                        "two scorpion-type segmented tails (freely movable like arms)",
+                        "eyes with special orange pupils and dark yellow irises",
+                        "holograms resembling the moon and sun on a head modeled as Earth"
+                    ],
+                    "attached_items": [
+                        "gray round brooch with a cross"
+                    ]
+                },
+                "immutable_constraints": [
+                    "do not render arms or hands",
+                    "do not render legs or feet",
+                    "do not dress in humanoid casual / fashion outfit"
+                ],
+                "negative_keywords": [
+                    "feet",
+                    "legs",
+                    "shoes",
+                    "high heels",
+                    "arms",
+                    "hands",
+                    "hoodie",
+                    "blazer",
+                    "fashion outfit",
+                    "bound by rope"
+                ],
+                "ai_tags": [
+                    "corefolder form",
+                    "scorpion 2 tails",
+                    "average stature (about 153cm)",
+                    "teenager",
+                    "Fox",
+                    "pale golden hair",
+                    "earrings",
+                    "two scorpion-type segmented tails (freely movable like arms)",
+                    "eyes with special orange pupils and dark yellow irises",
+                    "gentle dreamy soft smile",
+                    "gray round brooch with a cross and ochre choker",
+                    "gray round brooch with a cross",
+                    "holograms resembling the moon and sun on a head modeled as Earth; during a full moon or a lunar eclipse, the moon halo (the circle around the neck) changes accordingly; during a solar eclipse, the sun halo (the circle on the back) also changes accordingly, the sun at the back; the moon sits on a satellite orbit centered on the head; that orbit passes in front of the chin and neck and behind the top of the head; a planetary orbit centered on the sun passes through the head, an orange-and-gold double circle for the sun, a white (pale gold) moon, and thin grayish-white orbit lines, sun: one circle at the back and one planetary orbit passing through the head; moon: one satellite orbit around the neck and one circle; the moon is small and the sun is large",
+                    "the white area on the front left chest of the sphere, gray, Arabic numeral '22'"
+                ],
+                "negative_visuals": [
+                    "golden yellow layered dress",
+                    "ribbon sash at waist",
+                    "fashion boots in orange with gray accent color"
+                ],
+                "natural_language_description": "Corefolder form: a spherical cushion-like body in Fox; pale golden hair; two scorpion-type segmented tails (freely movable like arms); eyes with special orange pupils and dark yellow irises; holograms resembling the moon and sun on a head modeled as Earth, with the number '22' marking (the white area on the front left chest of the sphere, gray, Arabic numeral '22'); gray round brooch with a cross.",
+                "prompt_export": "corefolder form, scorpion 2 tails, average stature (about 153cm), teenager, Fox, pale golden hair, earrings, two scorpion-type segmented tails (freely movable like arms), eyes with special orange pupils and dark yellow irises, gentle dreamy soft smile, gray round brooch with a cross and ochre choker, gray round brooch with a cross, holograms resembling the moon and sun on a head modeled as Earth; during a full moon or a lunar eclipse, the moon halo (the circle around the neck) changes accordingly; during a solar eclipse, the sun halo (the circle on the back) also changes accordingly, the sun at the back; the moon sits on a satellite orbit centered on the head; that orbit passes in front of the chin and neck and behind the top of the head; a planetary orbit centered on the sun passes through the head, an orange-and-gold double circle for the sun, a white (pale gold) moon, and thin grayish-white orbit lines, sun: one circle at the back and one planetary orbit passing through the head; moon: one satellite orbit around the neck and one circle; the moon is small and the sun is large, the white area on the front left chest of the sphere, gray, Arabic numeral '22'",
+                "negative_prompt_export": "golden yellow layered dress, ribbon sash at waist, fashion boots in orange with gray accent color",
+                "reference_images": {
+                    "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-22.png",
+                    "corefolder": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/corefolder/22/emstk_corefolderNTS-22-1.png",
+                    "corefolder_arts": [
+                        "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/arts/corefolders/autumnMoon/art_autumnMoon2023.png",
+                        "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/arts/corefolders/autumnMoon/art_autumnMoon2024.png"
+                    ]
+                }
+            },
+            "humanoid": {
+                "form_tags": [
+                    "humanoid form"
+                ],
+                "outfit_features": [
+                    "earrings",
+                    "gray round brooch with a cross and ochre choker",
+                    "golden yellow layered dress",
+                    "ribbon sash at waist",
+                    "fashion boots in orange with gray accent color"
+                ],
+                "silhouette_notes": {
+                    "body_description": [
+                        "Fox",
+                        "pale golden hair",
+                        "two scorpion-type segmented tails (freely movable like arms)",
+                        "eyes with special orange pupils and dark yellow irises",
+                        "holograms resembling the moon and sun on a head modeled as Earth",
+                        "large breasts"
+                    ],
+                    "attached_items": [
+                        "gray round brooch with a cross"
+                    ]
+                },
+                "immutable_constraints": null,
+                "negative_keywords": null,
+                "ai_tags": [
+                    "humanoid form",
+                    "scorpion 2 tails",
+                    "average stature (about 153cm)",
+                    "teenager",
+                    "Fox",
+                    "pale golden hair",
+                    "earrings",
+                    "two scorpion-type segmented tails (freely movable like arms)",
+                    "eyes with special orange pupils and dark yellow irises",
+                    "gentle dreamy soft smile",
+                    "gray round brooch with a cross and ochre choker",
+                    "gray round brooch with a cross",
+                    "holograms resembling the moon and sun on a head modeled as Earth; during a full moon or a lunar eclipse, the moon halo (the circle around the neck) changes accordingly; during a solar eclipse, the sun halo (the circle on the back) also changes accordingly, the sun at the back; the moon sits on a satellite orbit centered on the head; that orbit passes in front of the chin and neck and behind the top of the head; a planetary orbit centered on the sun passes through the head, an orange-and-gold double circle for the sun, a white (pale gold) moon, and thin grayish-white orbit lines, sun: one circle at the back and one planetary orbit passing through the head; moon: one satellite orbit around the neck and one circle; the moon is small and the sun is large",
+                    "somewhat large, straddling the zipper at the center of the chest of the top, gray, Arabic numeral '22' (one digit on each side of the zipper)",
+                    "golden yellow layered dress",
+                    "large breasts",
+                    "ribbon sash at waist",
+                    "fashion boots in orange with gray accent color"
+                ],
+                "negative_visuals": [],
+                "natural_language_description": null,
+                "prompt_export": "humanoid form, scorpion 2 tails, average stature (about 153cm), teenager, Fox, pale golden hair, earrings, two scorpion-type segmented tails (freely movable like arms), eyes with special orange pupils and dark yellow irises, gentle dreamy soft smile, gray round brooch with a cross and ochre choker, gray round brooch with a cross, holograms resembling the moon and sun on a head modeled as Earth; during a full moon or a lunar eclipse, the moon halo (the circle around the neck) changes accordingly; during a solar eclipse, the sun halo (the circle on the back) also changes accordingly, the sun at the back; the moon sits on a satellite orbit centered on the head; that orbit passes in front of the chin and neck and behind the top of the head; a planetary orbit centered on the sun passes through the head, an orange-and-gold double circle for the sun, a white (pale gold) moon, and thin grayish-white orbit lines, sun: one circle at the back and one planetary orbit passing through the head; moon: one satellite orbit around the neck and one circle; the moon is small and the sun is large, somewhat large, straddling the zipper at the center of the chest of the top, gray, Arabic numeral '22' (one digit on each side of the zipper), golden yellow layered dress, large breasts, ribbon sash at waist, fashion boots in orange with gray accent color",
+                "negative_prompt_export": "",
+                "reference_images": {
+                    "main": "https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-22.png"
+                }
+            }
+        },
+        "alt_modes": null,
+        "concept_contains_forms": [
+            "corefolder",
+            "humanoid"
+        ],
+        "_meta": {
+            "structuralSourceHash": "sha256:69c88e76bfface64f1d9b8ee5c1210d74241f4eb07b1fabc02a45a28ea8682fe",
+            "structuralEntries": {
+                "common.identity_tags": [
+                    "Fox",
+                    "pale golden hair",
+                    "two scorpion-type segmented tails (freely movable like arms)",
+                    "eyes with special orange pupils and dark yellow irises",
+                    "earrings"
+                ],
+                "common.silhouette_features": [
+                    "scorpion 2 tails",
+                    "average stature (about 153cm)",
+                    "Fox",
+                    "pale golden hair",
+                    "two scorpion-type segmented tails (freely movable like arms)",
+                    "eyes with special orange pupils and dark yellow irises"
+                ],
+                "common.expression_tendency": [
+                    "gentle dreamy soft smile"
+                ],
+                "forms.corefolder.form_tags": [
+                    "corefolder form"
+                ],
+                "forms.corefolder.ai_tags": [
+                    "corefolder form",
+                    "scorpion 2 tails",
+                    "average stature (about 153cm)",
+                    "teenager",
+                    "Fox",
+                    "pale golden hair",
+                    "earrings",
+                    "two scorpion-type segmented tails (freely movable like arms)",
+                    "eyes with special orange pupils and dark yellow irises",
+                    "gentle dreamy soft smile",
+                    "gray round brooch with a cross and ochre choker",
+                    "gray round brooch with a cross",
+                    "holograms resembling the moon and sun on a head modeled as Earth; during a full moon or a lunar eclipse, the moon halo (the circle around the neck) changes accordingly; during a solar eclipse, the sun halo (the circle on the back) also changes accordingly, the sun at the back; the moon sits on a satellite orbit centered on the head; that orbit passes in front of the chin and neck and behind the top of the head; a planetary orbit centered on the sun passes through the head, an orange-and-gold double circle for the sun, a white (pale gold) moon, and thin grayish-white orbit lines, sun: one circle at the back and one planetary orbit passing through the head; moon: one satellite orbit around the neck and one circle; the moon is small and the sun is large",
+                    "the white area on the front left chest of the sphere, gray, Arabic numeral '22'"
+                ],
+                "forms.corefolder.immutable_constraints": [
+                    "do not render arms or hands",
+                    "do not render legs or feet",
+                    "do not dress in humanoid casual / fashion outfit"
+                ],
+                "forms.corefolder.negative_keywords": [
+                    "feet",
+                    "legs",
+                    "shoes",
+                    "high heels",
+                    "arms",
+                    "hands",
+                    "hoodie",
+                    "blazer",
+                    "fashion outfit",
+                    "bound by rope"
+                ],
+                "forms.humanoid.form_tags": [
+                    "humanoid form"
+                ],
+                "forms.humanoid.ai_tags": [
+                    "humanoid form",
+                    "scorpion 2 tails",
+                    "average stature (about 153cm)",
+                    "teenager",
+                    "Fox",
+                    "pale golden hair",
+                    "earrings",
+                    "two scorpion-type segmented tails (freely movable like arms)",
+                    "eyes with special orange pupils and dark yellow irises",
+                    "gentle dreamy soft smile",
+                    "gray round brooch with a cross and ochre choker",
+                    "gray round brooch with a cross",
+                    "holograms resembling the moon and sun on a head modeled as Earth; during a full moon or a lunar eclipse, the moon halo (the circle around the neck) changes accordingly; during a solar eclipse, the sun halo (the circle on the back) also changes accordingly, the sun at the back; the moon sits on a satellite orbit centered on the head; that orbit passes in front of the chin and neck and behind the top of the head; a planetary orbit centered on the sun passes through the head, an orange-and-gold double circle for the sun, a white (pale gold) moon, and thin grayish-white orbit lines, sun: one circle at the back and one planetary orbit passing through the head; moon: one satellite orbit around the neck and one circle; the moon is small and the sun is large",
+                    "somewhat large, straddling the zipper at the center of the chest of the top, gray, Arabic numeral '22' (one digit on each side of the zipper)",
+                    "golden yellow layered dress",
+                    "large breasts",
+                    "ribbon sash at waist",
+                    "fashion boots in orange with gray accent color"
+                ]
+            },
+            "lastStructuralResync": "2026-12-10"
+        }
     }
   },
   {
