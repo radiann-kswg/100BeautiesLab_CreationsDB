@@ -342,3 +342,13 @@ ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既
 | 採用条件の確認 | 上記の作者確認、送信画像5枚のAI利用条件の記録、PR本文の既知の弱点と作業Iでの目視補完が揃った。検証済みの先頭は `26cd08f4`。現行baseはその祖先で、差分チェックと既存テスト11件が通過。GitHub上のPRはドラフト。 |
 | 採用判断 | 比較・計測用として採用可。再生成した合同の元清書では確認済み2本を新版が拾い、フジの公式画では中間節の過計上が減った。333の編み髪の過計上とフジのF02の見落としが残るため、作業Iでは先端の位置を目視で補う。F2は採否の自動判定を評価したものではない。 |
 | 追加実行 | Vision・生成APIは0回。 |
+
+### チェックポイントG追記：VisionReview #4のレビュー対応とmain反映（2026-12-10 16:56 JST・担当 Codex）
+
+| 項目 | 内容 |
+| --- | --- |
+| 対応範囲 | PR #4の既存ブランチで `26cd08f4` → `59f3f85e`。README.md、beauty_review/measure.py、tests/test_review.py。 |
+| 指摘と対応 | 同じ尾先を複数個体に割り当てると完全一致になるP2を再現し、全体と個体別の位置を照合して重複・対応先なしを検出。単体比較では付随するmembersを参照せず、期待本数の不正値をVision呼び出し前に検出。遮蔽項目の欠落と0件、本数差と先端単位の目視照合の区別も維持した。 [指摘スレッド](https://github.com/radiann-kswg/100BeautiesLab_VisionReview/pull/4#discussion_r4869094703) |
+| 検証 | 既存・追加テスト14件通過。F2の保存応答14件を追加APIなしで再生。旧版の描き直し2件は全体と個体別で位置の文言が異なるため、集計関数では完全一致から外れる。F2の目視照合は既存記録を参照。 |
+| 再レビュー | `59f3f85e` でコード・セキュリティレビューとも完了。新規指摘0件、未解決スレッド0件。 [レビュー状況](https://github.com/radiann-kswg/100BeautiesLab_VisionReview/pull/4#issuecomment-7579069005) |
+| main反映 | 16:56:32 JSTに `f4070bd6` へマージ。`origin/main` がテストした先頭と同じファイル内容であることを確認。Issue #2はクローズ。 [PR #4](https://github.com/radiann-kswg/100BeautiesLab_VisionReview/pull/4) |
