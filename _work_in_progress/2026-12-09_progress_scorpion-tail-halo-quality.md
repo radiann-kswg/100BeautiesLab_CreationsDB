@@ -405,3 +405,8 @@ ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既
 - 本番GAコネクタの明示バッジ22で `dry_run: true` をコアフォルダ／ヒューマノイド各1回実行。各形態で二重円、惑星軌道、衛星軌道、顎・首元の手前と頭上の奥、満月・月食・日食の全8項目を確認。記録は `.cache/ga-visionreview-pr5/ga-production-fuji-404258e.json`。生成・Vision実呼び出し0回。
 - SC #85は `main` マージ待ち。コードレビューの指摘0件。18:42 JSTに再依頼したセキュリティレビューは18:52時点で実行中。本番でのフジの照合はSCのデプロイ成功後。 [SC #85](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/85)
 - 18:53 JST追記。SC #85のセキュリティ再レビューが `629adc7` で完了。未解決の指摘0件。Userの `main` マージ待ち。 [レビュー結果](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/85#issuecomment-7581730693)
+
+### トリニティアの尾の注記をdevelopへ反映（2026-12-10 19:43 JST・担当 Codex）
+
+- CreationsDB #131（先頭 `78d6d71`）のCI・Claude/Codexレビューを確認し、`develop` へ `4f502263` でマージした。マージ後のファイルツリーは確認した試験マージ `80dd747` と一致する。 [PR #131](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/131)
+- JSONを照合し、トリニティアの `TailsUnit[0].Note_JP` と `Note_EN` だけが変わることを確認。3本・各3節の値を維持し、かみ合う短い一束と先端の灰白色を日英に明記した。18:57のClaude伝言はGA本番デプロイの保留についてで、今回のDBマージはそのデプロイを起動しない。
