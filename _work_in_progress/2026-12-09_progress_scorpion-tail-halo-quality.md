@@ -369,3 +369,14 @@ ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既
 ### チェックポイントG追記：GeneratorsAI #106のdevelop反映（2026-12-10 17:48 JST・担当 Codex）
 
 - レビュー対象 `02e73a5` は、コード・セキュリティレビュー完了、チェック2件成功、未解決スレッド0件。固定先 `3ca40d0`、関連158件・全体425件通過の確認済みツリーを、17:48:16 JSTに `develop` へ `98ad5d4` でマージした。リモートとローカルのdevelopで、テスト済みの内容と一致することを確認した。 [GA #106](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/106) · [レビュー結果](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/106#issuecomment-7580330613)
+
+### チェックポイントH：GA #105・SC #80のレビュー対応と本番反映の準備（2026-12-10 18:10 JST・担当 Codex）
+
+| 項目 | 内容 |
+| --- | --- |
+| GA #105（作業C） | Userが17:58:26 JSTに `develop` へ `9ca18ea` でマージ。現行 `develop` を取り込んでテストしたローカル `33c2335` とツリーが一致した。トレッドの両形態でヘイロー部位図が `detail` に入り、プロンプトの `[部位図: …]` と実添付が一致。ヒューマノイドは3本・11節、コアフォルダは人型の腰の付け根を示す語なし、未登録の尾の部位図は添付なし。 [GA #105](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/105) |
+| GA #107 | `develop` の `9ca18ea` → `master`。最新先頭でClaudeレビュー成功、Codexコード・セキュリティレビュー完了、未解決0件。関連16件・全体430件通過の結果をPR本文へ追記した。Userの本番マージ待ち。 [GA #107](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/107) |
+| SC #80（作業D） | `5687e53` → `a4f3d3a`（push済み）。#83を含む `develop` を取り込み、状態・画像索引・実ファイルで絞り込んでからヘイロー部位図の枠を確保。分節・ヘイローの特徴行の抽出を生成と補正で共用。フジの仮データで上限1・2・4枚を確認し、別状態の図・欠損・重複で枠を消費しないテストを追加した。トリニティアの三つ編みの分類は作者確認待ち。 [SC #80](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/80) |
+| SC #80のレビュー・検証 | 旧先頭のCodex P2（対象外の部位図が枠を確保する条件）を修正してスレッドを解決。最新 `a4f3d3a` でClaudeレビュー成功、Codexコード・セキュリティレビュー完了、未解決0件、User承認済み。関連3件・全体230件通過。固定が一致する通常クローンのサブモジュールを参照してテストした。 [レビュー](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/80#issuecomment-7580699922) |
+| 実行条件 | GA・SCともVisionReview `3ca40d0`、APIキーを空にし、外部の名前解決と接続を遮断。関連テストの外部通信試行0件。全体では各9件の外部DNS試行を遮断。Vision・生成の実呼び出し0回。 |
+| 次の反映 | SC #80のUserマージ後、`develop` が検証済みツリーと一致するか確認し、`develop` → `main` の本番PRを作成する。SC本番マージでCloud Runがデプロイされる。作業Iはその後、別途承認されたdry-runを使う。 |
