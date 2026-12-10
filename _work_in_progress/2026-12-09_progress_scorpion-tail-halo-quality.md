@@ -215,3 +215,9 @@ ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既
 - Cloud Loggingで、2026-12-09 16:35〜16:38 JSTにリビジョン `shapechanger-ai-00050-c84` が `joint_01.jpg`、`joint_01_retry_01.jpg`、`joint_01_side_retry_01.jpg` を扱った記録を確認した。GCSにある `run_meta.json` でも、Stage 5の `synth` に原本、`retries` に描き直しと左右修正が残り、両retryの `kept` は原本。3枚とも計測結果があり、内容検査は `clear`。
 - `--out` の上書き指定がなく、既定の保存先は実行コンテナの `/app/outputs/<run-id>/stage5_final/`。Cloud Runのコンテナが入れ替わると、この領域にだけあるファイルは失われる。GCSへの永続保存に使う `results` は `stage5_final/canva/joint_01_canva_01.png` のみ。Driveの公開結果も同じ1枚。元JPEGが当時作られた証拠はあるが、回収可能な永続コピーは確認できなかった。
 - ユーザーの指示に従い、Claude側の同じプロンプトでの再生成を新しい比較候補とする。旧実行の画像・応答との対応は引き継がず、新画像ごとに目視ラベルを作成する。対象の再生成はこの時点でShapeChangerAIの実行一覧・Cloud Logging・GCSに確認できず、実行IDまたは保存先の共有待ち。Vision呼び出し0回。
+
+### ShapeChangerAI #81のレビューとマージ（2026-12-10 14:17 JST）
+
+- [PR #81](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/81) の先頭 `95486a18` をレビューした。Stage 5で内容検査を通った元清書とretry画像を `results` とは別にGCSへ保持する。既存の公開結果と復元先の選定はそのまま。ClaudeとCodexのコードレビューに対応待ちの指摘はなく、セキュリティレビューも完了。
+- ローカルの `tests/test_input_images.py` は、PRの固定サブモジュールと画像を一時スナップショットから参照できるようにして **13 pass / 0 fail**。PR記載のクラウドテスト225件とは別の実行。Vision・生成APIは未実行。
+- 確認したSHAに固定して `develop` にマージした（`1bbbd870`）。Cloud Runのデプロイは `main` への反映後。Claude側の再生成前に、反映・デプロイの完了を確認する。
