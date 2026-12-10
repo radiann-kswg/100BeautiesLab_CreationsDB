@@ -1,0 +1,201 @@
+# 分節尾とヘイローの生成品質調査（フジ・トレッド・トリニティア）
+
+2026-12-09 JST。CreationsDB 本体ローカル `develop@0f6c7ea2`、配布 `origin/addon-ai-tag@9a2dffdb`、CreationsAI `master@14ed2b0`、GeneratorsAI `develop@7f16052`、ShapeChangerAI `develop@1a7935b` を読み取り確認した。両パイプラインが固定する VisionReview は `f897a76`。作業範囲は原因調査、過去結果の再生、事前確認、改善の提案。 [GeneratorsAI #103](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/issues/103)・[ShapeChangerAI #78](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/issues/78)
+
+## フジの背部・首周りのヘイロー
+
+| 一次資料 | 確認できたこと |
+| --- | --- |
+| ヒューマノイド設定画と公式の立ち絵 | 頭を地球に見立て、頭・首周りには小さな淡色の月、背部から胴の脇にかけては大きな橙金色の太陽が見える。両者は細い灰色系の軌道と組み合わさる。全身設定画で大きな円は本人の右肩から下がった背・胴寄りに見える。 |
+| コアフォルダ公式画 1〜3 | 1・2 では淡色の小円と顎・襟の前を通る細い線が見える。3 では大きな橙金色の円が後方に、小さな淡色円が首に近い手前側にあり、奥と手前を通る弧を見分けやすい。 |
+| コアフォルダ VRM の公式サムネイル | 首元を手前で横切る軌道と淡色円を補足できる。VRM の `corefolder_VRMPath` は `AI_Optout: null` なので自動で公式参照に選ばない。 |
+
+[フジの設定画](../data/Works_NumberTales/Images/DB_Primary/concept/cnsp_imgNTS-22.png)・[ヒューマノイド公式絵](../data/Works_NumberTales/Images/DB_Primary/arts/chattingArt/chart_imgNTS-22-humanoid.png)・[コアフォルダ公式画 3](../data/Works_NumberTales/Images/DB_Primary/corefolder/22/emstk_corefolderNTS-22-3.png)・[VRM サムネイル](../data/Works_NumberTales/VRMs/DB_Primary/corefolder/22/vrm_NTS-22-corefolder.png)・[VRM の宣言](../data/Works_NumberTales/DataBases/db_type.json)
+
+現行原典は `#Element_Halo` 一項目に `#BodyPart_Neck` と `#BodyPart_Back` を指定し、月と太陽を模すことを日英で記録する。両者の大きさの差、軌道の奥行き、部位図は記録されていない。現在の本番事前確認では、GeneratorsAI のコアフォルダと ShapeChangerAI のヒューマノイドの両方にこの文章が入る。ShapeChangerAI の実行時には Stage 2 が灰色の楕円軌道と淡色・橙金色の円まで観察していたが、採用清書では月と太陽が箱の上面の模様になった。描き直し候補では太陽の左右に指摘が入り、左右修正候補でも上面の模様が残った。 [原典 `AppearanceDetail`](../data/Works_NumberTales/DataBases/db_Primary.json)・[素材の観察と登録手順](../docs/appearance-detail-tools.md)
+
+最初の作者確認候補は、既存 `AppearanceDetail.Attrs` における「首・頭周りの小さい淡色円」「背部側の大きい橙金色円」「灰色系の細い軌道と前後の重なり」。部位図は形態と視点を明示し、首元のチョーカー・ブローチと軌道を別々に示す。軌道の正確な傾斜、裏側で隠れる部分、月・太陽の固定左右や動きは、今回見た画だけでは確定できない。
+
+## 上流 CreationsDB / CreationsAI
+
+| 対象 | `TailsUnit.Count` / `Segment` | 公式の尾部位図 | 公式のヘイロー部位図 |
+| --- | --- | --- | --- |
+| NTS-22 フジ | 2 / 11 | 未登録 | 未登録。全身設定画・公式画に描写あり |
+| NTS-3x11 トレッド | 3 / 11 | 未登録 | 登録・索引あり。ハート型、三色の内部意匠、6本の帯 |
+| NTS-333 トリニティア | 3 / 3 | 登録・配布あり。色の異なる3本の編み束 | 登録・索引あり。淡灰色の輪、内部の三角面と黄・橙の小三角、上部の短い棒 |
+
+[フジのレコード](../data/Works_NumberTales/DataBases/db_Primary.json)・[トレッドとトリニティアのレコード](../data/Works_NumberTales/DataBases/db_SemiPrimary.json)・[CreationsAI の画像索引生成](https://github.com/radiann-kswg/100BeautiesLab_CreationsAI/blob/14ed2b0/scripts/build-dataset.js)
+
+- 22 と 3x11 に優先するのは、付け根・節の突起・末端が区別できる尾図。22 は軌道の手前と奥が見えるヘイロー図も加える。利用できる公式原画を作者と照合し、必要なら正面・斜め・背面の図を追加して `TailsUnit_PNGName` と `AppearanceDetail.img_PNGName` で登録する。333 では編み束の構造を既存図と記述で試験できる。ヘイローと首元ブローチの既存修正には清書での確認記録もある。 [CreationsDB #88 の確認](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/88#issuecomment-7454062073)
+- `develop` の公式資料と権利指定を `addon-ai-tag` に取り込む。CreationsAI の `image-index.json` にはトレッドとトリニティアのヘイロー実パスが既に入る。本人・DB・形態の宣言と、索引にある同一実ファイルの突合で渡す。許可済みの公式部位図に頻発する取りこぼしが残る場合に限り、manifest のキャラクター別画像に部位図情報を追加する。 [配布・形態の既存方針](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/addon-ai-tag/_work_in_progress/2026-12-09_progress_ai-hint-quality.md)・[実名と画像索引の照合例](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/blob/7f16052/src/utils/dataset.py#L315)
+
+## 中流 VisionReview
+
+両サービスが使う `measure()` の数え上げ指示に、尾を「根元から先端へ細くなる毛の束」とする説明がある。分節尾にも同じ文が使われている。保存済みの Vision 応答を実関数に流し、完成画像で見える末端と照合した。 [両サービスが固定する計測実装](https://github.com/radiann-kswg/100BeautiesLab_VisionReview/blob/f897a76f737eb41456f1a1e19ea122e6ef4ff1e7/beauty_review/measure.py)
+
+| 画像と対象 | 計測ログ | 目視で末端と読める数 |
+| --- | ---: | ---: |
+| トレッドのタイピング案 1 | 2 | 4。キー付近の2つには袖口状の描写がある |
+| トレッドのタイピング案 2 | 5 | 5 |
+| 箱化合同の採用清書・フジ | 0 | 1 |
+| 箱化合同の採用清書・トレッド | 0 | 3 |
+
+正確一致は 4 体中 1 体。過小カウントは 3 体。既知の失敗から選んだ少数例なので、全体の精度や特定のプロンプトが誤計測を起こす割合は推定できない。タイピング案 1 では同じ画像の別の検査が末端 4 つを指摘しており、判定経路間でも食い違う。箱化の描き直し候補のログは 2・3 本まで回復したが、実コードの採用判定を再生すると、フジの左右反転と両者の手足の指摘が増えて不採用になる。
+
+最小の変更は、共通の数え上げ指示で分節・編み束・房など異なる尾を扱い、見える根元と末端、本人への帰属、重なって判別不能なものを区別すること。既定の計測には期待本数を渡さず、回収した観察を後段で個体別の仕様と照合する。単発の不確かな本数は記録し、末端や付け根が明確な重複や誤帰属を検査項目にできるかを保存画像で検証する。トリニティアの編み束と、一般的な房状の尾を対照に含める。 [両サービス共通の採用判定](https://github.com/radiann-kswg/100BeautiesLab_VisionReview/blob/f897a76f737eb41456f1a1e19ea122e6ef4ff1e7/beauty_review/final.py)
+
+## GeneratorsAI #103 の対応範囲
+
+- [#105](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/105) の、形状名を分類として解釈して部位図を優先する指示は採用候補。実配布の3人のコアフォルダ入力に対し、同 PR の語句除外撤廃だけを切り替えた差分は **0/3**。現行は3人とも構造化 `silhouette_notes` を使い、3x11・333 は `attached_items` にヘイローが残る。フジにも `AppearanceDetail` 由来のホログラム文が届く。既存の形態別装飾処理と部位図を使う方が観測結果に対応する。
+- [#104](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/104) の一律の「腰背部から立ち上がり背中の上を前へ曲がる」という補足は、フジの公式画の複数方向への曲がり方や 333 の編み束を保持しにくい。個体の `TailsUnit` の本数・節数・注記と公式部位図を渡し、構図上の曲がり方は場面に合わせる。コアフォルダを含めるときは、球体へ人型腰部の付け根を持ち込まないよう形態に合う図を優先する。
+
+## ShapeChangerAI #78 の対応範囲
+
+- [#79](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/79) のうち `Segment` と原典の注記を伝える変更は採用候補。現行の本番事前確認では、333 の尾部位図と本数は届くが、`TailsUnit` の行に節数が出ない。部位図の追加は許可済みの画像索引と本人の宣言から選ぶ。PR のローカルファイルの存在確認だけを通す経路では、索引の除外や形態の適合を確認できない。フジは首の手前を回る線もあるため、すべてのヘイローを頭と背の後ろに固定する文言は持ち込まない。
+- [#80](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/80) の、生成と検査の両方で重要部位を明示する方向は採用候補。既存の `TailsUnit` と `#Element_Halo` で項目を特定すれば、日英の語句マッチを生成・検査の2か所に作る必要がない。今の合同ルートでは、トレッドのヘイロー図は索引にあるのに参照に入らない。まず、この図と役割を各人の Stage 2・4・5 へ届ける。
+- 箱化の寸法は既に `0.7 × 0.7 × 0.7`。保存済みの採用案と修正候補の全てで、縦長の箱や袖の突出が指摘された。清書に使う単体ラフにも同じ袖の指摘がある。尾やヘイローの更新後も残る場合に、同寸の立方体2個を並べた無彩色の構図ガイドを同じ入力で比較する。手足の突出・顔の面・全身の輪郭を確認し、配色改善だけで形状差を相殺しない現行の採用判定を維持する。 [清書と採用処理](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/blob/1a7935b/src/pipeline/final_generator.py)
+
+確認時点の4件は全て draft。レビューとチェック実行の取得結果は空だった。差分・対象現行コード・本番事前確認を照合した。PR のレビュー送信や変更は行っていない。
+
+## 比較試験と引き継ぎ
+
+1. **固定画像で計測を比較。** 上の3枚のほか、フジとトレッドの公式画、333 の編み束、一般的な房状の尾を使う。目視のラベルは先端の位置と帰属を含め、不明は別に数える。同じ Vision モデル・画像・前処理で計測文だけを変え、個体別の完全一致と見落とし・過剰検出・判別不能を記録する。同じ画像での比較を優先し、目視ラベルとモデル結果を独立させる。
+2. **生成なしで配布を確認。** 同じ manifest で、両形態の22・3x11・333について、選ばれた部位図、参照の役割、参照の行き先、`Count`・`Segment`・束ね方を並べる。索引外の部位図と別形態の部位図が自動選定されない対照も確認する。今回の再生では ShapeChangerAI の索引済みヘイロー2点の欠落と、合同清書の計測・目視の差で失敗を再現した。
+3. **作画の対照は別に行う。** トレッドのタイピングとフジ・トレッドのモード0合同を固定し、公式参照の追加のみ、または立方体ガイドのみを変えた組を比較する。同じモデル・場面・生成設定で各条件を複数回試し、乱数指定がなければ条件の実行順を交互にする。尾の件数・帰属・節、ヘイローの部品と前後位置、立方体・手足の突出・表情を別々に採点する。効果が見えた条件で333と既存の通常個体を確認する。
+
+保存済み実行は GeneratorsAI `20261209_070153_pipeline_corefolder_num3x11` と ShapeChangerAI `20261209_072827_gemini_joint_NumberTales-22_NumberTales-3x11`。ローカルの `.cache/2026-12-09-tail-halo-replay.py` と隣の JSON で保存応答・参照選定・清書採否を再生できる。VisionReview の既存 unittest 8件、CreationsAI の既存画像選定・権利テスト10件は成功した。今回の比較用の有料生成、部位図の新規登録と原典への書き込み、下流の実装は未実施。
+
+## ドラフトの精査と統合（2026-12-09 JST）
+
+| 対象 | 統合先・確認結果 |
+| --- | --- |
+| CreationsDB | [Claude #129](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/129) → [Codex #130](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/130)（`453b2af`）。#129 の日英属性追記は原画の大小・配色・前後と合う。#130 の追加PNG 3枚は既存のフジ設定画・トレッド設定画・フジのコアフォルダ公式画とGit blobハッシュが一致。尾図2枚は人型とコアフォルダが混在するため、両下流の固定の背面ラベルと食い違う。公式部位図の確認、軌道表現の修正、英訳差分校正、#128 のクローズ連携をマージ前に確認する。 |
+| CreationsAI | [Codex #15](https://github.com/radiann-kswg/100BeautiesLab_CreationsAI/pull/15)（`b45a877`）。#14 のタイムラインと公開PR一覧でClaude側の重複PRは見つからなかった。追加2テストは通る。学習用manifestからトレッド・トリニティアのヘイロー宣言を落とし、666の形態別衣装属性を両方削除した対照でも通った。学習用のヘイロー解決と各形態の具体パスを検証する形に修正する。 |
+| VisionReview | [Claude #3](https://github.com/radiann-kswg/100BeautiesLab_VisionReview/pull/3) → [Codex #4](https://github.com/radiann-kswg/100BeautiesLab_VisionReview/pull/4)（`829dc46`）。#3 の旧版合同プロンプトの固定は引き継ぐ。#4 は保存済み合同ログの全体4本と各人1・3本を足し8本と判定し、旧版計測にも新版合同文を使う。#3・#4は表示番号の欠落・短縮と同一番号に弱く、独立した不足と余分を取り違えとして数える。位置で目視ラベルを対応づけ、保存画像で評価する。 |
+| GeneratorsAI | [Claude #104](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/104) → [Codex #105](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/105)（`eb40073`）。個体の尾の形・節・束と部位図による解釈を後続作業に記録した。 |
+| ShapeChangerAI | [Claude #79](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/79) → [Codex #80](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/80)（`bb80cc1`）。節数・個体の注記と、許可済み索引からヘイロー図を参照に渡す作業を引き継いだ。 |
+
+重複の4組は、Codex側の本文に引き継ぎ事項と取り込み条件を追記し、Claude側は対応先を明記してクローズした。Codex側5件はいずれもオープンのドラフト。ブランチ先頭は確認時のまま。VisionReviewのPR差分を別ディレクトリに再現したテストは #3 が10件、#4 が9件通過。実画像を使った計測の再実行は未実施。ローカルの検証資料は `.cache/2026-12-09_pr-tail-review/` に置いた。
+
+## ローカルでのブランチ統合（2026-12-09 JST）
+
+`C:/Users/s-chi/.codex/worktrees/tail-halo-pr-integration/` 以下の4つの作業ツリーでClaude側のPRブランチをCodex側にマージした。両PRの先頭がマージコミットの親として残っていること、各PRの基点からの `git diff --check` が通ることを確認した。GitHubへのプッシュは未実施。
+
+- CreationsDB `65b6e136` はフジのヘイローの日英属性と校正台帳を更新した。追加候補の部位図3点とパス登録は公式の形態別素材が揃うまで見送った。1,723件とキー順チェックが通過した。
+- VisionReview `f55c0b2` は計測、比較手順、回帰テストを統合した。テスト10件が通過し、保存応答の全体4本・個体別1本と3本を重複なしで集計した。新旧プロンプトの実画像比較は残っている。
+- GeneratorsAI `cf5efdb` はデータ選定と生成指示、使い方、回帰テストを統合した。固定データ版で33件が通過した。
+- ShapeChangerAI `ffed6c7` は生成・検査の指示と索引ベースの参照選定、回帰テストを統合した。参照選定17件とパイプライン60件が通過した。
+- CreationsAI `b45a877` は追加2件が通過した。学習用のヘイロー宣言と通常用の形態別衣装宣言の欠落を検出するアサーションが残っている。
+
+各PRの変更範囲、検証、取り込み前の確認事項は [ドラフトPR 5件の日本語概要](./2026-12-09_pr-summary-tail-halo-ja.md) に記録した。
+
+## チェックポイント：A CreationsAI #15 のアサーション修正（2026-12-09 21:45 JST・担当 Codex）
+
+| 項目 | 内容 |
+| --- | --- |
+| 作業場所／ブランチ | 100BeautiesLab_CreationsAI / `codex/test-validate-body-figures` |
+| 開始SHA → 終了SHA | `b45a877` → `2938e91`（push：済。GitHub上の先頭 `2938e91` を確認） |
+| 変更範囲 | `scripts/lib/body-detail-resolution.test.js` のみ（+12/−1） |
+| 実行結果 | `node --test`：現行データと現行データの複製でそれぞれ 2 pass / 0 fail |
+| 欠落・対照の再現 | 修正前は両欠落ケースで 2 pass / 0 fail。修正後は学習用の333・3x11のヘイロー削除 → 1 pass / 1 fail、666の両形態の衣装削除 → 1 pass / 1 fail。3x11のみ、666のヒューマノイドのみを抜いた追加対照でも、それぞれ期待画像パスのアサーションで 1 pass / 1 fail。 |
+| レビュー | Claudeの検証済み差分案を適用。確定コミットは未レビュー。 |
+| 残課題 | ClaudeがPR #15の `2938e91` をレビューする。Claudeへの連絡はUserが担当。 |
+| User 判断待ち | なし。 |
+
+## チェックポイント：D ShapeChangerAI #80 のレビュー（2026-12-09 21:59 JST・担当 Codex）
+
+| 項目 | 内容 |
+| --- | --- |
+| 作業場所／ブランチ | ShapeChangerAI / `codex/fix-scorpion-tail-interpretation` |
+| 開始SHA → 終了SHA | `ffed6c7` → `5687e53`（push：済。GitHub上の先頭 `5687e53`） |
+| 変更範囲 | 変更なし（レビューのみ） |
+| 実行結果 | 引き継ぎの期待値は228 pass。今回の `pytest` 1回目は226 pass / 2 fail（どちらも固定依存のGit SHA取得）。同じ固定コミットの実パスとWindowsで失われる子プロセスのGit設定を保った再実行で228 pass / 0 fail。 |
+| 欠落・対照の再現 | トレッドの両形態で上限1・2・4ともヘイロー図を保持。フジは部位図なしでコアフォルダの通常参照が1・2・4枚。2枚の合成部位図と欠損ファイル1つでは上限1・2・4に対し1・2・4枚、通常参照と部位図それぞれの順序を維持。生成側と補正側は同じ節数・ヘイロー行を採用し、重複と別状態のヘイロー行を除外。 |
+| レビュー | Codex：`src/utils/dataset.py:816` の枠予約が、別状態として除外した図も数える。許可済みのヘイロー図2枚のうち1枚を別状態にし、通常参照1枚を用意すると、上限2でヘイロー1枚しか返らなかった。予約対象を状態・実ファイル・重複の選定後の候補に揃える必要がある。 |
+| 残課題 | Claude側で状態除外後の枠予約を修正・回帰固定。トリニティアは今回も `3 segments per tail (Braided…)` として重点に入り、編み束の例外は作者確認待ち。 |
+| User 判断待ち | トリニティアの三つ編みの分類。 |
+
+## チェックポイント：E CreationsDB #130 のレビュー（2026-12-09 21:59 JST・担当 Codex）
+
+| 項目 | 内容 |
+| --- | --- |
+| 作業場所／ブランチ | CreationsDB / `codex/fix-numbertales-fruit-tread` |
+| 開始SHA → 終了SHA | `65b6e136` → `4977559c`（push：済。GitHub上の先頭 `4977559c`） |
+| 変更範囲 | 変更なし（レビューのみ） |
+| 実行結果 | 既存記録と独立に `npm test -- --reporter=dot`：94ファイル・1,723 pass / 0 fail。`npm run data:order:check`：pass、30ファイル・1,472レコードの並べ替え0件。 |
+| 欠落・対照の再現 | 公式コアフォルダ画1〜3で背部の橙色の太陽、首周りの淡色の月、顎下・首元を横切る手前の線と頭上側の奥の線を照合。投影図だけで確定できない両軌道の中心は、Claudeの引き継ぎ計画第2版§5にある作者の「2円2線」と照合。 |
+| レビュー | Codex：位置・色・形の日本語は作者指定と整合。 `#DesignAttr_Count` は `value_Num` 専用のため、種類別の構成をShapeに残す出し方が妥当。Positionの英訳は `in front of the chin` だと「顎下」の高さが抜けるため、`beneath the chin and in front of the neck` を提案。Shapeの `two orbit-shaped halos` は `two halo orbit lines` と書くと部品が線であることも伝わる。PR本文は `Refs #128` で、構成の文章属性と校正台帳のみと分かる。AI権利フラグ・ガイドラインの差分なし。 |
+| 残課題 | 英訳の修正候補をClaudeへ共有。作者確認が必要な固定の左右・角度・動きと公式専用部位図は別扱い。 |
+| User 判断待ち | 公式専用部位図と、未確定の固定位置・動き。 |
+
+## チェックポイント：B VisionReview #4 の保存応答再生と比較ラベル（2026-12-09 22:07 JST・担当 Codex）
+
+| 項目 | 内容 |
+| --- | --- |
+| 作業場所／ブランチ | VisionReview / `codex/fix-measurement-issues` |
+| 開始SHA → 終了SHA | `f55c0b25` → `26cd08f4`（push：済。GitHub上の先頭 `26cd08f4` を確認） |
+| 変更範囲 | `README.md` 1行、`tests/test_review.py`。目視ラベル用の記録と再生結果は `.cache/2026-12-09_visionreview-pr4/` に保存し、コミット対象から除外。 |
+| 実行結果 | 既存記録は10 pass。今回の `python -m unittest discover -s tests -v` は11 pass / 0 fail。保存応答3点を旧版の計測として再生した。 |
+| 欠落・対照の再現 | 現行プロンプトに対応する保存応答を渡さない対照で、旧版の集計を保持し、現行側は未取得とする回帰を追加。 |
+| レビュー | Claude：確定コミットは未レビュー。 |
+| 残課題 | RAWの保存画像の位置を確認して、先端の位置・帰属・遮蔽・判別不能を目視で記録する。作業Fの有料の実計測は未実施。 |
+| User 判断待ち | 比較用の保存画像3枚の所在。 |
+
+### 保存画像と旧版応答（箱化合同）
+
+| 画像 | 目視ラベルの根拠 | 旧版応答の再生（全体／フジ／トレッド） | 旧版応答の遮蔽記録 | 新版応答 |
+| --- | --- | --- | --- | --- |
+| `joint_01.jpg` | 先行観察は全体4／1／3。先端ごとの位置・遮蔽・判別不能の記録は未取得。 | 0／0／0。既知の目視数に対し全体4本不足。 | 項目なし | 未取得 |
+| `joint_01_retry_01.jpg` | 保存画像を確認できるまで未確定。 | 5／2／3。帰属不明0。 | 項目なし | 未取得 |
+| `joint_01_side_retry_01.jpg` | 保存画像を確認できるまで未確定。 | 4／1／3。帰属不明0。 | 項目なし | 未取得 |
+
+以前記載した4／1／3は、左右修正retryに付いていた**旧版**の保存応答の値。全体配列は4件で、個体別1件と3件は同じ先端の内訳。採用清書の目視数4／1／3をretryへ流用していない。旧版が付けた先端の位置は `.cache/2026-12-09_visionreview-pr4/results.json` に保存し、目視ラベルとは別に扱った。
+
+## チェックポイント：C GeneratorsAI #105 の参照・プロンプト照合（2026-12-09 22:09 JST・担当 Codex）
+
+| 項目 | 内容 |
+| --- | --- |
+| 作業場所／ブランチ | GeneratorsAI / `codex/fix-tail-interpretation-issues` |
+| 開始SHA → 終了SHA | `cf5efdb8` → `989b26f4`（push：済。GitHub上の先頭 `989b26f4` を確認） |
+| 変更範囲 | `tests/test_tread_typing_references.py` のみ。既存の参照選定とプロンプトが条件を満たすことを確認した。CreationsAI `669e7a7f` と内部のCreationsDB `3619e3b4` をgitlinkどおり展開し、参照コミットは変更していない。 |
+| 実行結果 | 既存の固定データ確認は関連33件pass。今回の `pytest -q tests` は428 pass / 0 fail。固定 `MANIFEST_PATH` を明示した追加テストは2 pass / 0 fail。 |
+| 欠落・対照の再現 | サブモジュールなしの複製テストで両形態がskip（2 skipped）。固定データありではヘイローの実ファイル・添付URL・部位図ラベルが一致し、未登録の尾図は両方とも添付なし。コアフォルダのプロンプトに人型の腰を示す語は無し。 |
+| レビュー | Claude：確定コミットは未レビュー。 |
+| 残課題 | フジ・トレッドの公式尾図の登録と実画像の作画品質確認は別作業。 |
+| User 判断待ち | なし。 |
+
+### 保存実行との比較
+
+保存実行は `20261209_070153_pipeline_corefolder_num3x11`（ジョブ `5cf4be292bff`）。Stage 1の保存プロンプトとURL一覧、Stage 2の件数を、固定スナップショットで `collect_reference_images` と `build_gemini_prompt(resolve_llm=False)` にタイピング場面を渡した結果と照合した。
+
+| 項目 | 保存Stageログ・コアフォルダ | 現行オフライン・コアフォルダ | 現行オフライン・ヒューマノイド |
+| --- | --- | --- | --- |
+| 参照の件数・順序 | Stage 2はURL 5・ローカル7。Stage 1のURLはコアフォルダ1 → ブローチ → ヘイロー → 番号 → 設定画。 | URL 5・ローカル7。保存Stage 1のURL順と一致。 | URL 4・ローカル4。設定画 → ブローチ → ヘイロー → 番号。保存実行にはこの形態なし。 |
+| ヘイロー部位図 | Stage 1に `[部位図: attr_haloNTS-3x11]` と対応するURLあり。 | 同じラベル・URLで、実ファイルをdetail枠に選定。 | 同じラベル・URLで、実ファイルをdetail枠に選定。 |
+| 尾の構造と人型の腰 | Stage 1のGeminiプロンプトには立体解釈の専用行、人型の腰の付け根を示す語、尾図のURLなし。 | 立体解釈の専用行と人型の腰の語なし。尾図は未登録のため添付なし。 | `3 tails, 11 segments` と、構造を守りつつ場面に応じて尾を動かす立体解釈あり。尾図は未登録のため添付なし。 |
+
+保存実行ではStage 3に7件、Stage 4に5件、Stage 5に2件が記録されている。今回の比較は参照選定とプロンプト組み立てまで。
+
+## チェックポイント：F VisionReview新旧実計測の前提確認（2026-12-10 12:21 JST・担当 Codex）
+
+| 項目 | 内容 |
+| --- | --- |
+| 作業場所／ブランチ | VisionReview / `codex/fix-measurement-issues` |
+| 開始SHA → 終了SHA | `26cd08f4` → `26cd08f4`。GitHubのPR #4には `f55c0b2` が含まれ、先頭は `26cd08f4`。 |
+| 作業Bの前提 | 保存実行 `20261209_072827_gemini_joint_NumberTales-22_NumberTales-3x11` の対象画像3枚は、確認したローカル出力とキャッシュで見つからなかった。`joint_01.jpg` の目視記録は合計4／フジ1／トレッド3の件数のみ。retry 2枚の目視ラベルと作者確認の記録は未確認。 |
+| 比較条件 | `compare_measurement_prompts` の新旧が同じ画像と `vision` 関数を使う構造を確認。実行時の画像実体・モデル・前処理の固定は未確認。 |
+| 実行結果 | 前提未達のためdry-run提示と実計測は保留。Vision呼び出し0回。新旧の比較結果は未取得。予定は3枚×新旧各1回の6回、上限8回。 |
+| 残課題 | 画像を入手して先端の位置・帰属・遮蔽を記録し、retry 2枚について作者確認を得る。画像・モデル・前処理を固定したdry-runを提示し、承認後に実計測する。 |
+| User 判断待ち | 対象画像3枚の所在または添付。すでに作者確認済みのラベルがあればその所在。 |
+
+### 比較画像の受け入れ
+
+対象は ShapeChangerAI の保存実行 `20261209_072827_gemini_joint_NumberTales-22_NumberTales-3x11`。ヒューマノイドからモード0で箱化したフジ（左）とトレッド（右）が、同じ床で同程度の大きさの立方体として向き合う横長3:2の合同絵。顔、上面、側面、床への接地が見える構図が元の指示。
+
+| 原ファイル | 保存応答に対応する画像 |
+| --- | --- |
+| `joint_01.jpg` | Stage 5の元の合同清書。Canva仕上げ画像の前段。 |
+| `joint_01_retry_01.jpg` | 元の合同清書から描き直したretry。 |
+| `joint_01_side_retry_01.jpg` | 元の合同清書に左右修正を加えた別のretry。 |
+
+元の実行の `stage5_final/` にある3枚を、ファイル名・画角・画素を保ったままCreationsDB本体の `.cache/2026-12-09_visionreview-pr4/images/` に配置する。正式素材の登録や配布は今回の手順に含まれない。Codexが画像ごとに画面上の先端位置、帰属、遮蔽・判別不能を `images/` の1階層上にある `labels.json` に記録する。retry 2枚はこの目視ラベルを作者が確認する。保存画像を再発見できず検証画像を新たに用意する場合は、別サンプルとして記録する。
