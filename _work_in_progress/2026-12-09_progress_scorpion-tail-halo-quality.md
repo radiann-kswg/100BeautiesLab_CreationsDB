@@ -380,3 +380,10 @@ ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既
 | SC #80のレビュー・検証 | 旧先頭のCodex P2（対象外の部位図が枠を確保する条件）を修正してスレッドを解決。最新 `a4f3d3a` でClaudeレビュー成功、Codexコード・セキュリティレビュー完了、未解決0件、User承認済み。関連3件・全体230件通過。固定が一致する通常クローンのサブモジュールを参照してテストした。 [レビュー](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/80#issuecomment-7580699922) |
 | 実行条件 | GA・SCともVisionReview `3ca40d0`、APIキーを空にし、外部の名前解決と接続を遮断。関連テストの外部通信試行0件。全体では各9件の外部DNS試行を遮断。Vision・生成の実呼び出し0回。 |
 | 次の反映 | SC #80のUserマージ後、`develop` が検証済みツリーと一致するか確認し、`develop` → `main` の本番PRを作成する。SC本番マージでCloud Runがデプロイされる。作業Iはその後、別途承認されたdry-runを使う。 |
+
+### チェックポイントH追記：GA本番デプロイ・SC本番PRのレビュー（2026-12-10 18:27 JST・担当 Codex）
+
+- GA #107はUserが18:19:50 JSTに `master` へマージ。マージコミット `5120341` は、全430件が通過した `9ca18ea` と同じツリー。Cloud Runのデプロイステップは18:22 JSTに成功を確認した。 [GA #107](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/107) · [デプロイ結果](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/actions/runs/48513417547)
+- SC #80はUserが18:20 JSTに `develop` へ `37328e8` でマージ。Claudeが作成した本番PR #84を引き継いだ。GitHubの試験マージ `53b0b57` と `37328e8` は、全230件が通過した `a4f3d3a` と同じツリー。#82の清書保存処理も維持される。PR本文に照合方法と部位図の対照テストを追記し、ドラフトを解除した。 [SC #84](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/84)
+- SC #84の先頭 `37328e8` でClaudeのコードレビュー成功、Codexコード・セキュリティレビュー完了、未解決スレッド0件。Userが `main` へマージするとCloud Runが自動デプロイされる。その成功を確認してから、フジ・トレッド・トリニティアの合同dry-runを照合し、作業Iの実行承認を取る。今回の画像生成・Vision実呼び出しは0回。 [Claudeレビュー](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/84#issuecomment-7581325864) · [Codexレビュー](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/84#issuecomment-7581312291)
+- GA・SCの通常クローンは `develop` で作業差分なし。Driveでは17:57の伝言以降に新しい連絡を確認できなかった。Claude宛ての更新原稿はローカルに保存した。
