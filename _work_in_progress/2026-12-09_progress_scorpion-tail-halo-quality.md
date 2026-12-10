@@ -227,3 +227,13 @@ ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既
 - [PR #82](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/82) は14:19に `main@0d531fcb` にマージ。[デプロイの実行](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/actions/runs/48478656825) は14:23に成功し、Cloud Runの `shapechanger-ai-00051-kg4` にトラフィックが100%移った。マージ後にClaudeとCodexのコードレビュー、セキュリティレビューが完了し、再生成の完了時点で未解決のレビュースレッドは0件。
 - 本番のフジ・トレッド合同再生成 `20261210_052341_gemini_joint_NumberTales-22_NumberTales-3x11` は14:23:41に開始、14:31:45に `ok_with_issues` で完了。GCSの `stage5_final/` に清書 `joint_01.jpg`、描き直し `joint_01_retry_01.jpg`、Canva仕上げ版が存在した。メタデータでは2枚のJPEGとも内容検査は `clear`。記録されたretryは描き直し1回で、左右修正retryは生成されなかった。
 - 元JPEG2枚を `.cache/2026-12-09_visionreview-pr4/replacements/20261210_052341_gemini_joint_NumberTales-22_NumberTales-3x11/` に取得し、JPEGヘッダーを確認。先端位置・帰属・遮蔽の目視ラベル案を同じフォルダの `labels.json` に記録した。2枚は旧実行の保存応答と別の比較候補。今回のretryラベルの作者確認と、比較対象の3枚目または試行数の見直しが残る。VisionReview新旧実計測の呼び出しは0回。
+
+### チェックポイントF：再生成2枚での目視ラベル案とdry-run（2026-12-10 JST）
+
+| 項目 | 内容 |
+| --- | --- |
+| 比較対象 | 作業B・Fは再生成 `20261210_052341_gemini_joint_NumberTales-22_NumberTales-3x11` の元JPEG2枚で進める。左右修正retryは今回の実行では生成されなかった。旧実行の画像・保存応答・ラベルは参考記録。 |
+| 目視ラベル案（フジ／トレッド／全体） | `joint_01.jpg` は1／1／2、`joint_01_retry_01.jpg` は1／2／3。画面上の位置、帰属、遮蔽・判別不能を `labels.json` に記録。確定値は作者の確認後に採用する。 |
+| 固定条件 | VisionReview PR #4 `26cd08f4`。モデルは再生成時の検査と同じOpenAI `gpt-6.2-sol`。前処理はShapeChangerAIの `load_reference_bytes(max_side=1536)` を使用し、両画像（1264×848）が再圧縮されず元JPEGのバイト列で渡ることを確認。各ペアで同じ画像ハッシュ、同じモデル、固定の旧版合同文と現行合同文を使う。 |
+| dry-run | ネットワークに接続しないスタブで `compare_measurement_prompts(joint=True)` の順序とハッシュを検査し、JPEG2枚×旧版・現行版各1回の4呼び出しを確認。上限6、実呼び出し0。結果は `labels.json` と同じGit管理外フォルダの `dry-run.json`。 |
+| 残課題 | 目視ラベルを作者が確認し、4回の実計測を承認した後に実行する。現在のセッションにOpenAIの認証環境変数が見つからないため、認証経路の確認も必要。実計測後は位置表現を目視ラベルの個体に対応づけ、Claudeレビュー用に結果を記録する。 |
