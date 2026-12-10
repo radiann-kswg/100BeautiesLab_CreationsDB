@@ -365,3 +365,7 @@ ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既
 - PR #83の既存ブランチでVisionReview固定を `f4070bd` から `3ca40d0` に更新し、物品化テストで房飾りが尾の先端に入らないことを確認する形に直した。レビュー対象の先頭は `4880cd5`。 [SC #83](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/83)
 - 初回はシェーダーのコミットを取れず2件失敗。Windowsのテスト子プロセスで一時的なGit設定の値が失われたことを再現し、テスト環境からその設定を外して225件すべて通過した。外部DNS試行9件は遮断。生成・Visionの実呼び出し0回。PR本文の別環境での225件通過も確認した。
 - コードとセキュリティの再レビューが完了し未解決指摘0件。17:41:31 JSTにSCの `develop` へ `b82d5532` でマージし、テスト済み先頭とツリー一致を確認。GA・SCのローカルは `develop` に復帰した。 [SCのレビュー](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/83#issuecomment-7579955234)
+
+### チェックポイントG追記：GeneratorsAI #106のdevelop反映（2026-12-10 17:48 JST・担当 Codex）
+
+- レビュー対象 `02e73a5` は、コード・セキュリティレビュー完了、チェック2件成功、未解決スレッド0件。固定先 `3ca40d0`、関連158件・全体425件通過の確認済みツリーを、17:48:16 JSTに `develop` へ `98ad5d4` でマージした。リモートとローカルのdevelopで、テスト済みの内容と一致することを確認した。 [GA #106](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/106) · [レビュー結果](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/106#issuecomment-7580330613)
