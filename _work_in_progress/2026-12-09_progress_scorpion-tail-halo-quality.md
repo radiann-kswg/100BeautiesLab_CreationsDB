@@ -209,3 +209,9 @@
 ### Halvanのローカル出力を再確認（2026-12-10 13:55 JST）
 
 ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既知のCodex・Cowork保存先とローカルバックアップを、対象実行IDとファイル名で調べた。ShapeChangerAIの `outputs/` に同名候補は23件あり、retryの3件は実行メタデータで12月2日のナンバーテールズ25・52、または12月4日の獣爾騎兵と確認した。対象実行のフォルダと元JPEGは確認できず、比較画像の配置は0枚のまま。
+
+### Cloud Runの生成ログと再生成への切り替え（2026-12-10 14:02 JST）
+
+- Cloud Loggingで、2026-12-09 16:35〜16:38 JSTにリビジョン `shapechanger-ai-00050-c84` が `joint_01.jpg`、`joint_01_retry_01.jpg`、`joint_01_side_retry_01.jpg` を扱った記録を確認した。GCSにある `run_meta.json` でも、Stage 5の `synth` に原本、`retries` に描き直しと左右修正が残り、両retryの `kept` は原本。3枚とも計測結果があり、内容検査は `clear`。
+- `--out` の上書き指定がなく、既定の保存先は実行コンテナの `/app/outputs/<run-id>/stage5_final/`。Cloud Runのコンテナが入れ替わると、この領域にだけあるファイルは失われる。GCSへの永続保存に使う `results` は `stage5_final/canva/joint_01_canva_01.png` のみ。Driveの公開結果も同じ1枚。元JPEGが当時作られた証拠はあるが、回収可能な永続コピーは確認できなかった。
+- ユーザーの指示に従い、Claude側の同じプロンプトでの再生成を新しい比較候補とする。旧実行の画像・応答との対応は引き継がず、新画像ごとに目視ラベルを作成する。対象の再生成はこの時点でShapeChangerAIの実行一覧・Cloud Logging・GCSに確認できず、実行IDまたは保存先の共有待ち。Vision呼び出し0回。
