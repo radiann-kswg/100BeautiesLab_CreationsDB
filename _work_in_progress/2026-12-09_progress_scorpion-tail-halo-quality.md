@@ -352,3 +352,16 @@ ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既
 | 検証 | 既存・追加テスト14件通過。F2の保存応答14件を追加APIなしで再生。旧版の描き直し2件は全体と個体別で位置の文言が異なるため、集計関数では完全一致から外れる。F2の目視照合は既存記録を参照。 |
 | 再レビュー | `59f3f85e` でコード・セキュリティレビューとも完了。新規指摘0件、未解決スレッド0件。 [レビュー状況](https://github.com/radiann-kswg/100BeautiesLab_VisionReview/pull/4#issuecomment-7579069005) |
 | main反映 | 16:56:32 JSTに `f4070bd6` へマージ。`origin/main` がテストした先頭と同じファイル内容であることを確認。Issue #2はクローズ。 [PR #4](https://github.com/radiann-kswg/100BeautiesLab_VisionReview/pull/4) |
+
+### チェックポイントG追記：VisionReview #5とGeneratorsAIへの反映（2026-12-10 JST・担当 Codex）
+
+- 17:27の訂正を受け、最終固定先をVisionReviewの `f4070bd` からPR #5マージ後の `3ca40d094b9686d7c07344ec79588ecef353b8e0` に切り替えた。マージ後の `main` はテスト済みの `54be145` と同じツリー。コード・セキュリティレビュー完了、未解決指摘0件、無課金テスト15件通過。 [VisionReview #5](https://github.com/radiann-kswg/100BeautiesLab_VisionReview/pull/5)
+- GeneratorsAIの `requirements.txt` の固定を更新し、旧計測文に依存しない偽Visionで、単体と合同の `unclear_tails`・個体別の内訳が清書の計測ログに残ることを確認する回帰テストを追加した。 `02e73a5` を `develop` 向けのドラフトPRにした。 [GA #106](https://github.com/radiann-kswg/100BeautiesLab_GeneratorsAI/pull/106)
+- キーを空にし、外部DNS・ソケット接続を遮断。GA関連158件通過、通信試行0件。全体425件通過、外部DNS試行9件は遮断した。生成・Visionの実呼び出し0回。GAのCLIに物品化の `--object` はなく、ShapeChangerAIの物品化への対策はVisionReview #5の共通計測文で扱う。
+- 採用範囲は比較・計測。作業Iではトリニティアの編み髪とフジの途中の節・見落としを目視で補う。Claude宛ての返信原稿はローカルに保存。Driveへの送信は自動承認レビューで止まり、Userに宛先と内容を提示して明示承認を依頼した。
+
+### チェックポイントG追記：ShapeChangerAI #83のdevelop反映（2026-12-10 17:41 JST・担当 Codex）
+
+- PR #83の既存ブランチでVisionReview固定を `f4070bd` から `3ca40d0` に更新し、物品化テストで房飾りが尾の先端に入らないことを確認する形に直した。レビュー対象の先頭は `4880cd5`。 [SC #83](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/83)
+- 初回はシェーダーのコミットを取れず2件失敗。Windowsのテスト子プロセスで一時的なGit設定の値が失われたことを再現し、テスト環境からその設定を外して225件すべて通過した。外部DNS試行9件は遮断。生成・Visionの実呼び出し0回。PR本文の別環境での225件通過も確認した。
+- コードとセキュリティの再レビューが完了し未解決指摘0件。17:41:31 JSTにSCの `develop` へ `b82d5532` でマージし、テスト済み先頭とツリー一致を確認。GA・SCのローカルは `develop` に復帰した。 [SCのレビュー](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/83#issuecomment-7579955234)
