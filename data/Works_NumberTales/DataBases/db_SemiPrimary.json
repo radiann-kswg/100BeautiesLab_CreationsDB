@@ -3777,7 +3777,7 @@
       },
       "alt_modes": null,
       "_meta": {
-        "structuralSourceHash": "sha256:88bf5f99f930dea4962cc0d16e9984d81d0836e569f3e1f3f1f5f1a48a6e4625",
+        "structuralSourceHash": "sha256:53f76cc88c16b3b1827363d579a80c74060d2c3d41495f41fe1ce450062091fc",
         "structuralEntries": {
           "common.identity_tags": [
             "Fox (pale yellow with pale gray tips)",
@@ -3857,7 +3857,7 @@
             "blue and pale gray thick-soled shoes adorned with gray ribbons"
           ]
         },
-        "lastStructuralResync": "2026-12-03"
+        "lastStructuralResync": "2026-12-10"
       }
     }
   },
