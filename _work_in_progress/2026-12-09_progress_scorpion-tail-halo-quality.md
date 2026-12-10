@@ -205,3 +205,7 @@
 - ShapeChangerAIコネクタのGCS一覧では、対象実行のStage 4中間画像が見つかった。既存のGCP認証で `gcloud storage ls` を実行し、`gs://generators-ai-outputs/shapechange/runs/20261209_072827_gemini_joint_NumberTales-22_NumberTales-3x11/` 以下を確認した。Stage 5にある画像は `canva/joint_01_canva_01.png` のみ。旧世代・ソフト削除済みの一覧にも比較用JPEG 3枚は無かった。
 - 実行メタデータの `results` はCanva仕上げ版1枚。元JPEGとretry 2枚のファイル名は計測・retry記録に残っている。`src/mcp_server/output_sink.py` の `store_run()` は `results` に載る画像とテキストログを保存するため、この実行のGCSの実態と一致する。実行IDによるDrive検索でも [Canva仕上げ版](https://drive.google.com/file/d/1RKtclAJWOAHBNdNqHaOZgXiJWLbRDeE1/view) のみ見つかった。
 - 比較画像フォルダへの配置は0枚。元の実行フォルダのコピーが見つかるまで、元画像の目視確認と作業Fの実計測は保留。
+
+### Halvanのローカル出力を再確認（2026-12-10 13:55 JST）
+
+ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既知のCodex・Cowork保存先とローカルバックアップを、対象実行IDとファイル名で調べた。ShapeChangerAIの `outputs/` に同名候補は23件あり、retryの3件は実行メタデータで12月2日のナンバーテールズ25・52、または12月4日の獣爾騎兵と確認した。対象実行のフォルダと元JPEGは確認できず、比較画像の配置は0枚のまま。
