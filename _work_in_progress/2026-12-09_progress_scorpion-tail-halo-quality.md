@@ -221,3 +221,9 @@ ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既
 - [PR #81](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/81) の先頭 `95486a18` をレビューした。Stage 5で内容検査を通った元清書とretry画像を `results` とは別にGCSへ保持する。既存の公開結果と復元先の選定はそのまま。ClaudeとCodexのコードレビューに対応待ちの指摘はなく、セキュリティレビューも完了。
 - ローカルの `tests/test_input_images.py` は、PRの固定サブモジュールと画像を一時スナップショットから参照できるようにして **13 pass / 0 fail**。PR記載のクラウドテスト225件とは別の実行。Vision・生成APIは未実行。
 - 確認したSHAに固定して `develop` にマージした（`1bbbd870`）。Cloud Runのデプロイは `main` への反映後。Claude側の再生成前に、反映・デプロイの完了を確認する。
+
+### ShapeChangerAI #82の本番反映と再生成（2026-12-10 JST）
+
+- [PR #82](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/pull/82) は14:19に `main@0d531fcb` にマージ。[デプロイの実行](https://github.com/radiann-kswg/100BeautiesLab_ShapeChangerAI/actions/runs/48478656825) は14:23に成功し、Cloud Runの `shapechanger-ai-00051-kg4` にトラフィックが100%移った。マージ後にClaudeとCodexのコードレビュー、セキュリティレビューが完了し、再生成の完了時点で未解決のレビュースレッドは0件。
+- 本番のフジ・トレッド合同再生成 `20261210_052341_gemini_joint_NumberTales-22_NumberTales-3x11` は14:23:41に開始、14:31:45に `ok_with_issues` で完了。GCSの `stage5_final/` に清書 `joint_01.jpg`、描き直し `joint_01_retry_01.jpg`、Canva仕上げ版が存在した。メタデータでは2枚のJPEGとも内容検査は `clear`。記録されたretryは描き直し1回で、左右修正retryは生成されなかった。
+- 元JPEG2枚を `.cache/2026-12-09_visionreview-pr4/replacements/20261210_052341_gemini_joint_NumberTales-22_NumberTales-3x11/` に取得し、JPEGヘッダーを確認。先端位置・帰属・遮蔽の目視ラベル案を同じフォルダの `labels.json` に記録した。2枚は旧実行の保存応答と別の比較候補。今回のretryラベルの作者確認と、比較対象の3枚目または試行数の見直しが残る。VisionReview新旧実計測の呼び出しは0回。
