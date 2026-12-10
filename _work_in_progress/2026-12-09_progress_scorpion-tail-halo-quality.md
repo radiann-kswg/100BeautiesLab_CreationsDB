@@ -199,3 +199,9 @@
 | `joint_01_side_retry_01.jpg` | 元の合同清書に左右修正を加えた別のretry。 |
 
 元の実行の `stage5_final/` にある3枚を、ファイル名・画角・画素を保ったままCreationsDB本体の `.cache/2026-12-09_visionreview-pr4/images/` に配置する。正式素材の登録や配布は今回の手順に含まれない。Codexが画像ごとに画面上の先端位置、帰属、遮蔽・判別不能を `images/` の1階層上にある `labels.json` に記録する。retry 2枚はこの目視ラベルを作者が確認する。保存画像を再発見できず検証画像を新たに用意する場合は、別サンプルとして記録する。
+
+### GCS・Driveの保存確認（2026-12-10 13:45 JST）
+
+- ShapeChangerAIコネクタのGCS一覧では、対象実行のStage 4中間画像が見つかった。既存のGCP認証で `gcloud storage ls` を実行し、`gs://generators-ai-outputs/shapechange/runs/20261209_072827_gemini_joint_NumberTales-22_NumberTales-3x11/` 以下を確認した。Stage 5にある画像は `canva/joint_01_canva_01.png` のみ。旧世代・ソフト削除済みの一覧にも比較用JPEG 3枚は無かった。
+- 実行メタデータの `results` はCanva仕上げ版1枚。元JPEGとretry 2枚のファイル名は計測・retry記録に残っている。`src/mcp_server/output_sink.py` の `store_run()` は `results` に載る画像とテキストログを保存するため、この実行のGCSの実態と一致する。実行IDによるDrive検索でも [Canva仕上げ版](https://drive.google.com/file/d/1RKtclAJWOAHBNdNqHaOZgXiJWLbRDeE1/view) のみ見つかった。
+- 比較画像フォルダへの配置は0枚。元の実行フォルダのコピーが見つかるまで、元画像の目視確認と作業Fの実計測は保留。
