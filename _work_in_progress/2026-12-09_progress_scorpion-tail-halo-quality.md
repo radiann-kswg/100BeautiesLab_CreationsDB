@@ -299,3 +299,21 @@ ShapeChangerAI本体の `outputs/` と `.archive/`、統合作業ツリー、既
 | `joint_01_canva_01.png` | 暫定333／666通常型／量産型＝4／6／6 | 4／7／6 → 4／6／6 | 4 | 新旧とも暫定の16本が一致。通常型の外側上段の背後にある小さい桃色の形を旧版は7本目に計上し、新版は `unclear_tails` に移した。今回の結果はCanva仕上げ版についての比較。 |
 
 旧版に `unclear_tails` の項目はない。前回分も合わせると、合同の元清書で旧版0件は3試行中3回、描き直しは両版とも3試行中3回で目視3本と一致した。追加の対照3枚は各版1回。フジの公式画では途中の節の過計上が減り、666では保留箇所を別記できた。トリニティアでは髪の編み束の誤計上が1件増えており、これらの結果から一律の改善は判断できない。
+
+### チェックポイントF2追記：送信済み画像の利用権利と作者確認資料（2026-12-10 JST・担当 Codex）
+
+- Claudeの15:32レビューで、14回の開始・応答、再試行0回、計測表と保存応答の一致を確認済み。元清書の新版は各試行で目視2本と保留の鉤1箇所を挙げた。
+- 事前照合では、22・333の公式画がCreationsAIの manifest に画像パス付きで収録され、`ai_training.allowed が true` であることを確認した。`AI_Optout` の画像単位の判定は当時の進捗ログに無かったため、以下は送信後の照合として記録する。照合元は CreationsAI `14ed2b09` の manifest（2026-12-09 14:02 JST生成）、同manifestが固定するCreationsDB `9a2dffdb`、F2の承認済みdry-runとSC実行メタデータ。
+- 原画2枚は、CreationsAIの既存の画像許可集計で作品・DB・レコード・画像の `AI_Optout` と関連フラグを確認した。SC出力3枚はGCSと保存画像のMD5が一致。SC生成物そのものにDBの個別画像フラグは適用されないため、実行時の内容検査、登場キャラの利用条件、Userの実計測承認を記録した。
+
+| 照合時刻（JST） | 外部Vision送信済みの画像 | 照合結果 |
+| --- | --- | --- |
+| 15:45 | `emstk_corefolderNTS-22-3.png`（フジの公式画） | 送信元のSHA-256が固定原画と一致。画像許可あり・非推奨なし。NTS-22の `ai_training.allowed=true`。 |
+| 15:45 | `emstk_corefolderNTS-333-1.png`（トリニティアの公式画） | 送信元のSHA-256が固定原画と一致。画像許可あり・非推奨なし。NTS-333の `ai_training.allowed=true`。 |
+| 15:45 | `joint_01.jpg`（SC再生成の元清書） | GCSの20261210_052341…で当該JPEGの内容検査は `clear`。NTS-22・3x11とも `ai_training.allowed=true`。承認済み比較画像。 |
+| 15:45 | `joint_01_retry_01.jpg`（SC再生成の描き直し） | 同実行の当該JPEGは `clear`。NTS-22・3x11とも `ai_training.allowed=true`。承認済み比較画像。 |
+| 15:45 | `joint_01_canva_01.png`（SCの666対照） | GCSの20261207_035538…にある、元清書 `joint_01.jpg` からのCanva仕上げ版。内容検査 `clear`。333・666・666-mpとも `ai_training.allowed=true`。UserがCanva版を含む比較構成を承認。 |
+
+- `.cache/2026-12-09_visionreview-pr4/f2/labels-review.md` に追加3枚の表と番号付き座標を保存。`labels.json`（SHA-256 `75bf14070b07316620a7701da8a41565cbc7ebad68352fd1b592c60df5b3a722`）は作者確認待ち。確認後に承認の言葉・時刻・確認した版のハッシュを記録する。
+- 15:48 JSTにVisionReview #4本文を更新。トリニティアの編み髪1件、フジの途中の節2件の過計上と、作業Iでのトリニティアの目視補完を追記した。 [VisionReview #4](https://github.com/radiann-kswg/100BeautiesLab_VisionReview/pull/4)
+- 作業Gの残りは追加3枚の作者確認。作業場所と結果をClaude宛てのDrive連絡に記録した。追加のVision・生成API実行は0回。 [Driveの返信](https://drive.google.com/file/d/19DhUJHiZkTYtn3NYwFAAmytf8oDfDEeO/view)
