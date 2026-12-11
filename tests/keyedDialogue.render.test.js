@@ -232,3 +232,31 @@ describe('keyedDialogue: 評価（TopicRank / role dialogueRank）', () => {
 		expect(format({ Topic: 'LifePath', TopicValue: 3, TopicRank: null }, MOTIF_TYPE, 'jp')).toBe('');
 	});
 });
+
+describe('keyedDialogue: 会話シーンの台詞（$Def_SceneLine, #51）', () => {
+	const sceneType = load('data/Works_NumberTales/References/db_type.json');
+	const LINES_TYPE = sceneType.$DefType.find((e) => e?.hashTag === 'Lines')?.$type;
+
+	// 架空の話し手（公開 DB のキャラクターではない）
+	const speakerA = { _DB: 'Primary', Num: 'test-a', label_JP: 'テストA', label_EN: 'Test A' };
+
+	it('Lines は台詞リスト型として判定される', () => {
+		expect(LINES_TYPE).toBe('$Def_SceneLine[]|#Null');
+		expect(K.isKeyedDialogueListType(LINES_TYPE, { workMeta: metaForLookup, globalDefType: globalType })).toBe(true);
+	});
+
+	it('話し手のラベルをページ言語で接頭辞にする', () => {
+		const item = { Speaker: speakerA, value_JP: 'こんにちは', value_EN: 'Hello' };
+		expect(format(item, LINES_TYPE, 'jp')).toBe('テストA：こんにちは');
+		expect(format(item, LINES_TYPE, 'en')).toBe('Test A: Hello');
+	});
+
+	it('ラベルが片方しか無ければもう一方を使い、無ければ参照キーの値を使う', () => {
+		expect(format({ Speaker: { _DB: 'Primary', Num: 'test-a', label_JP: 'テストA' }, value_EN: 'Hi' }, LINES_TYPE, 'en')).toBe('テストA: Hi');
+		expect(format({ Speaker: { _DB: 'Primary', Num: 'test-a' }, value_JP: 'やあ' }, LINES_TYPE, 'jp')).toBe('test-a：やあ');
+	});
+
+	it('話し手が無い台詞は接頭辞を付けない', () => {
+		expect(format({ value_JP: '（静寂）' }, LINES_TYPE, 'jp')).toBe('（静寂）');
+	});
+});

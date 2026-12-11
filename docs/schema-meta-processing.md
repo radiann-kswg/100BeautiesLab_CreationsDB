@@ -185,7 +185,7 @@
   - 数値
 - `#String_withAbout`, `#Summary_withAbout`, `#Dialogue_withAbout`
   - `value` と `about_JP/about_EN/about` を持つ補足付き値
-- `$Def_TouchReaction`, `$Def_MotifCommentary`
+- `$Def_TouchReaction`, `$Def_MotifCommentary`, `$Def_SceneLine`
   - **キー付き台詞リスト**。`#Dialogue_bilingual` に「辞書コードのキー項目」を足した形（`{ Action, value_JP, value_EN, about_JP, about_EN }` / `{ Topic, TopicValue, value_JP, … }`）。Bot など外部クライアントがキーで安定して引けるよう、キー項目は生の日本語文字列ではなく `#ListIndex` ＋ `$dict` の辞書コードで持つ。表示は `keyedDialogueSummary` wrapper が `キー：台詞（補足）` へ整形する（`docs/wrapper-summary-registry.md`）
 - **`_JP` / `_EN` 分離フィールドの参照**
   - 参照側（`_Jump` の `hashTag`、`_Search` の `hashTag`）は `TypeDefUtils.expandLangAliasCandidates()` で
@@ -238,7 +238,7 @@
   - 単位表示
 - `role`
   - wrapper formatter が子要素を意味単位で読むための役割名
-  - 例: `factionCode`（辞書コードを持つ主要素）/ `dialogueKey`（台詞リストのキー項目。`$dict` で辞書名を宣言）/ `dialogueKeyValue`（キーへ連結する数値・識別子。`ライフパス` ＋ `3` → `ライフパス3`） / `dialogueRank`（キーの後ろへ付ける評価。`ライフパス3［S］`）
+  - 例: `factionCode`（辞書コードを持つ主要素）/ `dialogueKey`（台詞リストのキー項目。`$dict` で辞書名を宣言）/ `dialogueKeyValue`（キーへ連結する数値・識別子。`ライフパス` ＋ `3` → `ライフパス3`） / `dialogueRank`（キーの後ろへ付ける評価。`ライフパス3［S］`） / `dialogueSpeaker`（会話シーンの話し手。`$Def_DBLinkRef` の `label_*` を接頭辞にする）
 - `auto:false`
   - 自動表示から除外
 - `aliasOf`
@@ -525,6 +525,16 @@
 資料系 DB の画像定義は shared `data/References/db_type.json` を土台にしつつ、作品別 `References/db_type.json` の `Images.*` 宣言で上書きや追加を行えます。UI の画像解決では、この 2 層を合流したうえで field 名から folder hint を導出し、DB 固有名のハードコード追加を避けます。
 
 `DB_Image` は特定レコードに紐づかない、DB全体の代表画像（俯瞰画像・DBアイコン等）のファイル名を表す補助キーです。`works/{work}/db` 応答へそのまま含まれ、UI の DB 概要欄（`renderSelectionMeta()`）に表示されます。per-record画像フィールドのようなフォルダ推論（`extractImageFields`系）は行わず、画像ディレクトリ（`Images/DB_<DbName>/` または `Images/Ref_<RefName>/`、共通資料の疑似作品では `Works_ImagesDir` オーバーライド先）直下のファイル名として直接解決します。
+
+#### 会話シーン（`#Ref_Scene`、#51）
+
+複数のキャラクターが登場する会話の場面は、作品別 References の `#Ref_Scene`（`References/ref_Scene.json`）に 1 場面 1 レコードで置きます。キャラクターのレコードへ相手の台詞を書き写さず、場面を 1 か所にまとめて、登場人物それぞれのキャラシートから同じ場面へたどれるようにするためです。いまはナンバーテールズだけにあり、場面が入るまでは `DB_Hidden: true`（一覧にも直接アクセスにも出さない）と `AI_Optout: true` です。
+
+- 1 レコードの形: `SceneId`（作品内で一意。`$IndexDef_Scene` で直リンク `?c=NumberTales/Scene/SceneId:<id>` になる）、`Title_JP` / `Title_EN`、`Summary_JP` / `Summary_EN`（共有 References typedef の項目）、`Participants_DBLink`（`$Def_DBLinkRef[]`）、`Lines`（`$Def_SceneLine[]`）
+- `Participants_DBLink` の各参照は `_DB` が必須（場面は References レイヤーにあり、既定の DB が無いため）。`_Work` を省くと場面と同じ作品を指す。参照の非メタキー（`Num` など）がすべて一致したレコードを登場人物とみなす
+- `Lines[]` は `{ Speaker, value_JP, value_EN, about_JP, about_EN }`。`Speaker` は登場人物と同じ形の `$Def_DBLinkRef` で、`label_JP` / `label_EN` が台詞の接頭辞になる（`$display.role: "dialogueSpeaker"`、`keyedDialogueSummary`）
+- キャラシートは、表示中のレコードが登場する公開場面を「登場する会話シーン」に並べる（`pages/characters.js` の `findScenesForRecord()`）。同じ作品の Scene DB だけを見る。Scene DB が非公開のあいだは取得もしない
+- 入力の整合（ID の重複、登場人物の一致、話し手が登場人物にいるか）は `tests/data.scenes.test.js` が確かめる
 
 `DB_Layer` が作品の物理ディレクトリ名（`Works_Dir` オーバーライド解決後）自身と一致する場合、SW/Workers/migrateの各実装はレイヤーセグメントをパスから畳み込みます（`docs/api-sw-spec.md` §5.5参照）。これは共通資料の疑似作品（`Works_Dir: "References"` + `DB_Layer: "References"`）のように、`DataBases/`のような追加サブフォルダを持たないフラットなレイアウトの作品を扱うための規則で、通常の作品（`DB_Layer`が`Works_<Name>`と一致することはない）には影響しません。
 
