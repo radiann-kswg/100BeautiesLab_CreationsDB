@@ -4,11 +4,13 @@
  * jsdom 上で renderDetail() を直接実行し、
  * キャラシートの基本情報テーブルが期待どおりの文言を出力するかを検証する。
  */
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { JSDOM } from 'jsdom';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { findScenesForRecord } from '../lib/section-renders/scene-backlinks.js';
+import { workKeyForURL } from '../lib/viewer-locator.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -2222,5 +2224,147 @@ describe('pages/characters.js UI output', () => {
 		expect(countOccurrences(text, 'For Master Calling')).toBe(1);
 		expect(squashSpaces(text)).toContain(squashSpaces(thirdNumberTalesPrimaryRecord.ForMasterCalling_EN));
 		expect(squashSpaces(text)).not.toContain(squashSpaces(thirdNumberTalesPrimaryRecord.ForMasterCalling_JP));
+	});
+});
+
+// 会話シーン（#51）。公開 DB のキャラクターではなく、架空の 2 人と場面だけの合成フィクスチャで確かめる
+describe('pages/characters.js scene backlinks (#51)', () => {
+	const sceneTestA = { Num: 'scene-test-a', Name_JP: 'テストA' };
+	const sceneTestB = { Num: 'scene-test-b', Name_JP: 'テストB' };
+	const refA = { _DB: 'Primary', Num: 'scene-test-a' };
+	const refB = { _DB: 'Primary', Num: 'scene-test-b' };
+	const sharedScene = {
+		SceneId: 'scene-test-1',
+		Title_JP: 'テストの場面',
+		Title_EN: 'Test Scene',
+		Participants_DBLink: [refA, refB],
+		Lines: [
+			{ Speaker: { ...refA, label_JP: 'テストA' }, value_JP: 'いちばんめの台詞' },
+			{ hideText: 'fixture-mask' },
+			{ Speaker: { ...refB, label_JP: 'テストB' }, value_JP: 'にばんめの台詞' }
+		]
+	};
+	const privateScene = { SceneId: 'scene-test-private', isPrivate: true, Participants_DBLink: [refA] };
+	const otherDbScene = { SceneId: 'scene-test-other-db', Participants_DBLink: [{ _DB: 'Secondary', Num: 'scene-test-a' }] };
+	const otherWorkScene = { SceneId: 'scene-test-other-work', Participants_DBLink: [{ _Work: 'PastDivers', _DB: 'Primary', Num: 'scene-test-a' }] };
+	const scenes = [sharedScene, privateScene, otherDbScene, otherWorkScene];
+
+	const jsonResponse = (body) => new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
+	const setSceneState = (db, catalog, workMeta = numberTalesWorkMeta) => charactersModule.__setCharactersTestState({
+		workDbCatalogs: { Works_NumberTales: catalog.map((key) => ({ key })) },
+		charState: { db, workTypeDef: numberTalesWorkTypeDef, globalTypeDef, workMeta, imageFields: [] }
+	});
+
+	it('finds the same scene from both participants and skips private, other-DB and other-work scenes', () => {
+		const find = (rows, record, work, db) => findScenesForRecord(rows, record, work, db, {
+			normalizeWorkKey: workKeyForURL,
+			isPublicCharacterRecord: (row) => row.isPrivate !== true
+		});
+		expect(find(scenes, sceneTestA, '#Works_NumberTales', 'Primary').map((s) => s.SceneId)).toEqual(['scene-test-1']);
+		expect(find(scenes, sceneTestB, '#Works_NumberTales', 'Primary').map((s) => s.SceneId)).toEqual(['scene-test-1']);
+		expect(find(scenes, sceneTestA, '#Works_NumberTales', 'Secondary').map((s) => s.SceneId)).toEqual(['scene-test-other-db']);
+		expect(find(scenes, { Num: 'nobody' }, '#Works_NumberTales', 'Primary')).toEqual([]);
+		expect(find(scenes, sharedScene, '#Works_NumberTales', 'Scene')).toEqual([]);
+	});
+
+	it('shows a scene link on the character sheet when the Scene DB is public', async () => {
+		setSceneState('Primary', ['Primary', 'Scene']);
+		const requested = [];
+		const originalFetch = globalThis.fetch;
+		globalThis.fetch = async (input) => {
+			const url = String(input);
+			requested.push(url);
+			if (url.includes('/db/Scene')) return jsonResponse({ records: scenes });
+			throw new Error(`Unexpected fetch in scene backlinks test: ${url}`);
+		};
+		try {
+			await charactersModule.renderDetail('#Works_NumberTales', sceneTestA);
+			await vi.waitFor(() => expect(getSectionNode('登場する会話シーン')).not.toBeNull());
+		} finally {
+			globalThis.fetch = originalFetch;
+		}
+
+		const section = getSectionNode('登場する会話シーン');
+		expect(section).not.toBeNull();
+		const links = Array.from(section.querySelectorAll('a'));
+		expect(links.map((a) => a.textContent.trim())).toEqual(['テストの場面']);
+		const href = new URL(links[0].getAttribute('href'), 'http://127.0.0.1');
+		expect(href.searchParams.get('c')).toBe('NumberTales/Scene/SceneId:scene-test-1');
+		const sceneIndexDef = numberTalesReferencesTypeDef.$IndexDef_Scene;
+		expect(charactersModule.__recordMatchesIndexQueryForTest(sharedScene, sceneIndexDef, 'scene-test-1', 'SceneId')).toBe(true);
+		expect(requested.filter((url) => url.includes('/db/Scene'))).toHaveLength(1);
+	});
+
+	it('renders the current character before Scene responds and ignores a detached detail', async () => {
+		setSceneState('Primary', ['Primary', 'Scene']);
+		const pending = [];
+		const originalFetch = globalThis.fetch;
+		globalThis.fetch = (input) => String(input).includes('/db/Scene')
+			? new Promise((resolve) => pending.push(resolve))
+			: originalFetch(input);
+		try {
+			await charactersModule.renderDetail('#Works_NumberTales', sceneTestA);
+			const previous = document.querySelector('#detail .detail');
+			await charactersModule.renderDetail('#Works_NumberTales', sceneTestB);
+			const current = document.querySelector('#detail .detail');
+			expect(current).not.toBe(previous);
+			expect(current.textContent).toContain('テストB');
+			expect(previous.isConnected).toBe(false);
+			await vi.waitFor(() => expect(pending).toHaveLength(2));
+			pending[1](jsonResponse({ records: [{ ...sharedScene, Title_JP: 'fixture-current' }] }));
+			await vi.waitFor(() => expect(getSectionNode('登場する会話シーン')?.textContent).toContain('fixture-current'));
+			pending[0](jsonResponse({ records: scenes }));
+			await new Promise(setImmediate);
+			expect(document.querySelectorAll('#detail .detail')).toHaveLength(1);
+			expect(current.textContent).not.toContain('テストの場面');
+		} finally {
+			globalThis.fetch = originalFetch;
+		}
+	});
+
+	it('fetches nothing and shows no section while the Scene DB is hidden', async () => {
+		setSceneState('Primary', ['Primary']);
+		const requested = [];
+		const originalFetch = globalThis.fetch;
+		globalThis.fetch = async (input) => {
+			requested.push(String(input));
+			throw new Error(`Unexpected fetch in hidden scene test: ${input}`);
+		};
+		try {
+			await charactersModule.renderDetail('#Works_NumberTales', sceneTestA);
+		} finally {
+			globalThis.fetch = originalFetch;
+		}
+		expect(getSectionNode('登場する会話シーン')).toBeNull();
+		expect(requested.filter((url) => url.includes('/db/Scene'))).toEqual([]);
+	});
+
+	it('renders scene lines in order with the speaker label', async () => {
+		const sceneWorkMeta = {
+			...numberTalesWorkMeta,
+			Databases: { ...numberTalesWorkMeta.Databases, ...loadJson('data/Works_NumberTales/References/db_meta.json').Databases }
+		};
+		setSceneState('Scene', ['Primary', 'Scene'], sceneWorkMeta);
+		const originalFetch = globalThis.fetch;
+		globalThis.fetch = async (input) => {
+			const url = String(input);
+			if (url.includes('/data/Works_NumberTales/References/db_type.json')) return jsonResponse(numberTalesReferencesTypeDef);
+			if (url.includes('/data/References/db_type.json')) return jsonResponse(sharedReferencesTypeDef);
+			if (url.includes('/data/References/db_meta.json')) return jsonResponse(sharedReferencesMeta);
+			throw new Error(`Unexpected fetch in scene lines test: ${url}`);
+		};
+		try {
+			await charactersModule.renderDetail('#Works_NumberTales', sharedScene);
+		} finally {
+			globalThis.fetch = originalFetch;
+		}
+		const text = document.querySelector('#detail')?.textContent || '';
+		const first = text.indexOf('テストA：いちばんめの台詞');
+		const masked = text.indexOf('fixture-mask');
+		const second = text.indexOf('テストB：にばんめの台詞');
+		expect(first).toBeGreaterThan(-1);
+		expect(masked).toBeGreaterThan(first);
+		expect(second).toBeGreaterThan(masked);
+		expect(getSectionNode('登場する会話シーン')).toBeNull();
 	});
 });

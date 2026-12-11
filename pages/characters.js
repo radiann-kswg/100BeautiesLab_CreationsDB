@@ -54,10 +54,11 @@ import '../lib/basic-renders/def-object-common.js';
 import '../lib/basic-renders/faction.js?v=2026.12.09.3';
 import '../lib/basic-renders/baseArea.js';
 import '../lib/basic-renders/termOrigin.js?v=2026.12.09.3';
-import '../lib/basic-renders/keyedDialogue.js';
+import '../lib/basic-renders/keyedDialogue.js?v=2026.12.11.1';
 import '../lib/section-renders/appearanceDetail.js';
 import '../lib/section-renders/colorPalette.js';
 import '../lib/section-renders/thisMasters.js';
+import '../lib/section-renders/scene-backlinks.js';
 import '../lib/section-renders/specStatsHelpers.js';
 import '../lib/section-renders/abilityStats.js';
 import '../lib/section-renders/streamingActivity.js';
@@ -5155,6 +5156,7 @@ function getUiCopyByLanguage(lang) {
 			profile: 'Profile',
 			specSection: 'Specs / Abilities',
 			relatedInfo: 'Related Info',
+			sceneAppearances: 'Scenes',
 			detail: 'Details',
 			privateTitle: 'Private',
 			privateBody: 'This character is private.',
@@ -5193,6 +5195,7 @@ function getUiCopyByLanguage(lang) {
 		profile: 'プロフィール/テキスト',
 		specSection: 'スペック/能力',
 		relatedInfo: '関連情報',
+		sceneAppearances: '登場する会話シーン',
 		detail: '詳細',
 		privateTitle: '非公開',
 		privateBody: 'このキャラクターは非公開です。',
@@ -7446,6 +7449,29 @@ export async function renderDetail(workId, rec) {
 		const toDisplayNode = (k, v, schemaType = null, schemaDisplay = null) => {
 			if (v instanceof Node) return v;
 
+			// トップレベルの台詞リスト（例: 会話シーンの `Lines`）も、子要素の台詞リストと同じ
+			// keyedDialogue 整形で 1 行ずつ出す（話し手・キーの接頭辞を落とさないため）
+			if (Array.isArray(v)) {
+				const keyedDialogue = globalThis.KeyedDialogueRenderer;
+				const rawType = fieldTypeMap?.[k] ?? schemaType;
+				const lookup = { workMeta: metaForLookup, globalDefType };
+				if (keyedDialogue?.isKeyedDialogueListType?.(rawType, lookup)) {
+					const formatItem = (item) => formatValueForDisplay(item, fieldLabelMap, metaForLookup, globalDefType, {
+						schemaType, display: schemaDisplay, fieldKey: k, recordContext: rec
+					});
+					const lines = v
+						.map((item) => isMaskedValue(item) ? formatItem(item) : keyedDialogue.formatKeyedDialogueItem(item, {
+							...lookup,
+							pageLang: getCurrentPageLanguage(),
+							schemaType: rawType,
+							fallbackFormat: formatItem
+						}))
+						.map((text) => String(text ?? '').trim())
+						.filter(Boolean);
+					if (lines.length) return preWrapText(lines.join('\n'));
+				}
+			}
+
 			// typedef 上で「子フィールド定義が存在するobject」は、子ごとに表示（[object Object]回避 + 分離表示）
 			if (
 				isPlainObject(v)
@@ -8181,6 +8207,7 @@ export async function renderDetail(workId, rec) {
 			metaForLookup,
 			globalDefType
 		);
+		const sceneBacklinksSlot = el('span', { hidden: '' });
 
 		// クイックステータス（キャラ紹介ページ風ヒーロー帯の要約タイル）
 		// - 既存の基本情報テーブル/各セクションは一切変更せず、名前見出し直下に「加算」で要約タイルを表示する
@@ -8218,6 +8245,7 @@ export async function renderDetail(workId, rec) {
 			specSection,
 			profileSection,
 			referenceConnectionsSection,
+			sceneBacklinksSlot,
 			...subFieldSections,
 			!renderedSubFieldKeySet.has('Relation') && rec.Relation && (rec.Relation.Related || rec.Relation.Commented)
 				? renderRelations(rec.Relation, fieldLabelMap, metaForLookup, globalDefType, fieldDisplayMap, { containerKey: 'Relation', fieldTypeMap })
@@ -8235,6 +8263,17 @@ export async function renderDetail(workId, rec) {
 		const content = el('div', { class: 'detail-hero__content', tabindex: 0, role: 'region', 'aria-label': ui().detail }, [heroMain, body]);
 		const hero = el('div', { class: 'detail-hero detail-hero__frame' }, [media, content]);
 		mount.appendChild(el('div', { class: 'detail' }, [hero]));
+		// キャラ本体を先に表示し、シーンはこの詳細の枠にだけ反映する。
+		const sceneBacklinks = getCharacterSectionRendererRegistry()?.renderNamedSectionRenderer('sceneBacklinksSection', rec, {
+			workId, dbName,
+			helpers: { sceneApi: { listWorkDBs, fetchDB, normalizeWorkKey, isPublicCharacterRecord, getCurrentPageLanguage,
+				buildViewerNavigationHref, openViewerNavigation, el, createDetailTagGrid, title: ui().sceneAppearances } }
+		});
+		void Promise.resolve(sceneBacklinks).then((section) => {
+			if (!sceneBacklinksSlot.isConnected) return;
+			if (section) sceneBacklinksSlot.replaceWith(section);
+			else sceneBacklinksSlot.remove();
+		});
 
 		// デバッグ: 画面内に「生コード（例: FemaleNeutral）」が残っている箇所を自動検出
 		// - 辞書解決自体は成功しているのに表示が変わらない場合、どのDOMノードが raw を出しているかを特定する
