@@ -20,6 +20,7 @@ import {
 	collectEnrichLinkFields,
 	collectDeclaredTopLevelKeys,
 	enrichRecordFromLinks,
+	findThinDialogueWarning,
 } from '../tools/build-roleplay-prompts.mjs';
 import { mergeByHeadings } from '../tools/roleplay/sections.mjs';
 // 符号化フィールドのデコードを Node 側で有効化（UI と同一ロジック）
@@ -309,5 +310,29 @@ describe('関係キャラへの一言（@RelationComments）', () => {
 		};
 		const vars = buildVars(record, { config: {}, lang: 'jp', pathRoles: { fileKey: 'Num' } });
 		expect(vars.RelationComments.map((c) => c.value_JP)).toEqual(['「同DB」', '「別DB」', '「原作」']);
+	});
+});
+
+describe('台詞例不足の警告（#72）', () => {
+	const prompt = (tone, n) => [
+		'## 「A」の口調', '', `- ${tone}`, '',
+		'## 「A」の趣味趣向', '', '- 機械いじり。', '',
+		'### 「A」の口調の例', '', ...Array.from({ length: n }, (_, i) => `- 「台詞${i}」`), '',
+		'台詞例は口調の目安です。', '',
+		'### 「A」がほかのキャラクターに向けた一言', '', '- 「一言」', '- 「一言」', '- 「一言」', '',
+	].join('\n');
+
+	it('台詞例 2 件以下は口調の語にかかわらず警告する', () => {
+		expect(findThinDialogueWarning(prompt('明るい。', 2))).toEqual({ dialogues: 2, words: [] });
+	});
+	it('4 件以下で口調に誇張されやすい語があれば警告する', () => {
+		expect(findThinDialogueWarning(prompt('少し訛っていて語尾が崩れる。', 4))).toEqual({ dialogues: 4, words: ['訛', '語尾', '崩'] });
+	});
+	it('3〜4 件で該当語が無い、または 5 件以上なら警告しない', () => {
+		expect(findThinDialogueWarning(prompt('明るい。', 3))).toBeNull();
+		expect(findThinDialogueWarning(prompt('方言で話す。', 5))).toBeNull();
+	});
+	it('ほかの節の箇条書きや CRLF に左右されない', () => {
+		expect(findThinDialogueWarning(prompt('明るい。', 3).replace(/\n/g, '\r\n'))).toBeNull();
 	});
 });
