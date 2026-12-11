@@ -533,7 +533,8 @@
 - 1 レコードの形: `SceneId`（作品内で一意。`$IndexDef_Scene` で直リンク `?c=NumberTales/Scene/SceneId:<id>` になる）、`Title_JP` / `Title_EN`、`Summary_JP` / `Summary_EN`（共有 References typedef の項目）、`Participants_DBLink`（`$Def_DBLinkRef[]`）、`Lines`（`$Def_SceneLine[]`）
 - `Participants_DBLink` の各参照は `_DB` が必須（場面は References レイヤーにあり、既定の DB が無いため）。`_Work` を省くと場面と同じ作品を指す。参照の非メタキー（`Num` など）がすべて一致したレコードを登場人物とみなす
 - `Lines[]` は `{ Speaker, value_JP, value_EN, about_JP, about_EN }`。`Speaker` は登場人物と同じ形の `$Def_DBLinkRef` で、`label_JP` / `label_EN` が台詞の接頭辞になる（`$display.role: "dialogueSpeaker"`、`keyedDialogueSummary`）
-- キャラシートは、表示中のレコードが登場する公開場面を「登場する会話シーン」に並べる（`pages/characters.js` の `findScenesForRecord()`）。同じ作品の Scene DB だけを見る。Scene DB が非公開のあいだは取得もしない
+- キャラシートは、詳細本体の描画後に、表示中のレコードが登場する公開場面を「登場する会話シーン」に並べる（`lib/section-renders/scene-backlinks.js`）。同じ作品の Scene DB だけを見る。Scene DB が非公開のあいだは取得もしない
+- 登場人物は参照先レコードが異なる 2 人以上を登録する。各発言には、登場人物を指す `Speaker` と日本語・英語どちらかの本文が必要。表示言語の本文がない行は収録済みの本文を表示する
 - 入力の整合（ID の重複、登場人物の一致、話し手が登場人物にいるか）は `tests/data.scenes.test.js` が確かめる
 
 `DB_Layer` が作品の物理ディレクトリ名（`Works_Dir` オーバーライド解決後）自身と一致する場合、SW/Workers/migrateの各実装はレイヤーセグメントをパスから畳み込みます（`docs/api-sw-spec.md` §5.5参照）。これは共通資料の疑似作品（`Works_Dir: "References"` + `DB_Layer: "References"`）のように、`DataBases/`のような追加サブフォルダを持たないフラットなレイアウトの作品を扱うための規則で、通常の作品（`DB_Layer`が`Works_<Name>`と一致することはない）には影響しません。

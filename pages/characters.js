@@ -54,10 +54,11 @@ import '../lib/basic-renders/def-object-common.js';
 import '../lib/basic-renders/faction.js?v=2026.12.09.3';
 import '../lib/basic-renders/baseArea.js';
 import '../lib/basic-renders/termOrigin.js?v=2026.12.09.3';
-import '../lib/basic-renders/keyedDialogue.js';
+import '../lib/basic-renders/keyedDialogue.js?v=2026.12.11.1';
 import '../lib/section-renders/appearanceDetail.js';
 import '../lib/section-renders/colorPalette.js';
 import '../lib/section-renders/thisMasters.js';
+import '../lib/section-renders/scene-backlinks.js';
 import '../lib/section-renders/specStatsHelpers.js';
 import '../lib/section-renders/abilityStats.js';
 import '../lib/section-renders/streamingActivity.js';
@@ -7455,14 +7456,15 @@ export async function renderDetail(workId, rec) {
 				const rawType = fieldTypeMap?.[k] ?? schemaType;
 				const lookup = { workMeta: metaForLookup, globalDefType };
 				if (keyedDialogue?.isKeyedDialogueListType?.(rawType, lookup)) {
+					const formatItem = (item) => formatValueForDisplay(item, fieldLabelMap, metaForLookup, globalDefType, {
+						schemaType, display: schemaDisplay, fieldKey: k, recordContext: rec
+					});
 					const lines = v
-						.map((item) => keyedDialogue.formatKeyedDialogueItem(item, {
+						.map((item) => isMaskedValue(item) ? formatItem(item) : keyedDialogue.formatKeyedDialogueItem(item, {
 							...lookup,
 							pageLang: getCurrentPageLanguage(),
 							schemaType: rawType,
-							fallbackFormat: (fitem) => formatValueForDisplay(fitem, fieldLabelMap, metaForLookup, globalDefType, {
-								schemaType, display: schemaDisplay, fieldKey: k, recordContext: rec
-							})
+							fallbackFormat: formatItem
 						}))
 						.map((text) => String(text ?? '').trim())
 						.filter(Boolean);
@@ -8205,7 +8207,7 @@ export async function renderDetail(workId, rec) {
 			metaForLookup,
 			globalDefType
 		);
-		const sceneBacklinksSection = await renderSceneBacklinksSection(rec, workId, dbName);
+		const sceneBacklinksSlot = el('span', { hidden: '' });
 
 		// クイックステータス（キャラ紹介ページ風ヒーロー帯の要約タイル）
 		// - 既存の基本情報テーブル/各セクションは一切変更せず、名前見出し直下に「加算」で要約タイルを表示する
@@ -8243,7 +8245,7 @@ export async function renderDetail(workId, rec) {
 			specSection,
 			profileSection,
 			referenceConnectionsSection,
-			sceneBacklinksSection,
+			sceneBacklinksSlot,
 			...subFieldSections,
 			!renderedSubFieldKeySet.has('Relation') && rec.Relation && (rec.Relation.Related || rec.Relation.Commented)
 				? renderRelations(rec.Relation, fieldLabelMap, metaForLookup, globalDefType, fieldDisplayMap, { containerKey: 'Relation', fieldTypeMap })
@@ -8261,6 +8263,17 @@ export async function renderDetail(workId, rec) {
 		const content = el('div', { class: 'detail-hero__content', tabindex: 0, role: 'region', 'aria-label': ui().detail }, [heroMain, body]);
 		const hero = el('div', { class: 'detail-hero detail-hero__frame' }, [media, content]);
 		mount.appendChild(el('div', { class: 'detail' }, [hero]));
+		// キャラ本体を先に表示し、シーンはこの詳細の枠にだけ反映する。
+		const sceneBacklinks = getCharacterSectionRendererRegistry()?.renderNamedSectionRenderer('sceneBacklinksSection', rec, {
+			workId, dbName,
+			helpers: { sceneApi: { listWorkDBs, fetchDB, normalizeWorkKey, isPublicCharacterRecord, getCurrentPageLanguage,
+				buildViewerNavigationHref, openViewerNavigation, el, createDetailTagGrid, title: ui().sceneAppearances } }
+		});
+		void Promise.resolve(sceneBacklinks).then((section) => {
+			if (!sceneBacklinksSlot.isConnected) return;
+			if (section) sceneBacklinksSlot.replaceWith(section);
+			else sceneBacklinksSlot.remove();
+		});
 
 		// デバッグ: 画面内に「生コード（例: FemaleNeutral）」が残っている箇所を自動検出
 		// - 辞書解決自体は成功しているのに表示が変わらない場合、どのDOMノードが raw を出しているかを特定する
@@ -8540,91 +8553,6 @@ function renderReferenceConnectionsSection(rec, workId, workMeta, globalMeta, fi
 		el('h3', {}, [ui().relatedInfo]),
 		el('div', {}, blocks)
 	]);
-}
-
-/** 会話シーンの DB 名（References レイヤーの `#Ref_Scene`） */
-const SCENE_DB_NAME = 'Scene';
-/** `$Def_DBLinkRef` のうち参照先を指すメタキー（レコードとの照合には使わない） */
-const SCENE_LINK_META_KEYS = new Set(['_DB', '_Work', 'label_JP', 'label_EN']);
-
-/** 参照の値がレコードの値と一致するか（オブジェクトは参照側のキーだけで部分一致） */
-function sceneLinkValueMatches(recordValue, refValue) {
-	if (refValue && typeof refValue === 'object') {
-		return !!recordValue && typeof recordValue === 'object'
-			&& Object.keys(refValue).every((key) => sceneLinkValueMatches(recordValue[key], refValue[key]));
-	}
-	return recordValue !== undefined && recordValue !== null && String(recordValue) === String(refValue);
-}
-
-/**
- * 会話シーンの中から、このレコードが登場人物（`Participants_DBLink`）に入っている公開シーンを選ぶ
- * - 参照の `_Work` が無ければシーンと同じ作品、`_DB` は必須（シーンは References レイヤーにあるため）
- * - 参照の非メタキー（`Num` など）がすべてレコードと一致したときに登場とみなす
- * @param {Array} scenes - Scene DB のレコード
- * @param {Object} rec - 表示中のレコード
- * @param {string} workId - 表示中の作品キー
- * @param {string} dbName - 表示中の DB 名
- * @returns {Array} 登場するシーン（元の並び順）
- */
-export function findScenesForRecord(scenes, rec, workId, dbName) {
-	const work = normalizeWorkKey(workId || '');
-	const db = String(dbName || '').trim();
-	if (!Array.isArray(scenes) || !rec || typeof rec !== 'object' || !db || db === SCENE_DB_NAME) return [];
-	return scenes.filter((scene) => {
-		if (!scene || typeof scene !== 'object' || !isPublicCharacterRecord(scene)) return false;
-		const refs = Array.isArray(scene.Participants_DBLink) ? scene.Participants_DBLink : [];
-		return refs.some((ref) => {
-			if (!ref || typeof ref !== 'object' || Array.isArray(ref)) return false;
-			if (normalizeWorkKey(ref._Work || work) !== work) return false;
-			if (String(ref._DB || '').trim() !== db) return false;
-			const keys = Object.keys(ref).filter((key) => !SCENE_LINK_META_KEYS.has(key));
-			return keys.length > 0 && keys.every((key) => sceneLinkValueMatches(rec[key], ref[key]));
-		});
-	});
-}
-
-/**
- * 「登場する会話シーン」セクション（#51）。作品に公開中の Scene DB が無ければ何も取得しない
- * @param {Object} rec - 表示中のレコード
- * @param {string} workId - 作品キー
- * @param {string} dbName - DB 名
- * @returns {Promise<HTMLElement|null>}
- */
-async function renderSceneBacklinksSection(rec, workId, dbName) {
-	if (String(dbName || '').trim() === SCENE_DB_NAME) return null;
-	try {
-		const dbs = await listWorkDBs(workId);
-		if (!dbs.some((entry) => entry?.key === SCENE_DB_NAME)) return null;
-		const res = await fetchDB(workId, SCENE_DB_NAME, { resolve: false });
-		const scenes = findScenesForRecord(res?.records, rec, workId, dbName);
-		const lang = getCurrentPageLanguage();
-		const nodes = scenes.map((scene) => {
-			const sceneId = String(scene.SceneId ?? '').trim();
-			if (!sceneId) return null;
-			const title = String((lang === 'en'
-				? (scene.Title_EN || scene.Title_JP)
-				: (scene.Title_JP || scene.Title_EN)) || sceneId).trim();
-			const options = { idx: sceneId, idxKey: 'SceneId', q: '' };
-			return el('div', { class: 'tag' }, [
-				el('a', {
-					href: buildViewerNavigationHref(workId, SCENE_DB_NAME, options),
-					onclick: async (event) => {
-						event.preventDefault();
-						event.stopPropagation();
-						await openViewerNavigation(workId, SCENE_DB_NAME, options);
-					}
-				}, [title])
-			]);
-		}).filter(Boolean);
-		if (!nodes.length) return null;
-		return el('div', { class: 'section' }, [
-			el('h3', {}, [ui().sceneAppearances]),
-			createDetailTagGrid(nodes)
-		]);
-	} catch (error) {
-		console.warn('会話シーンの取得に失敗しました', error);
-		return null;
-	}
 }
 
 /**

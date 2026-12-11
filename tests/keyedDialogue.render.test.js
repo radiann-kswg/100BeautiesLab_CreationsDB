@@ -259,4 +259,11 @@ describe('keyedDialogue: 会話シーンの台詞（$Def_SceneLine, #51）', () 
 	it('話し手が無い台詞は接頭辞を付けない', () => {
 		expect(format({ value_JP: '（静寂）' }, LINES_TYPE, 'jp')).toBe('（静寂）');
 	});
+
+	it('未訳の台詞も表示し、複合インデックスしかない話し手を識別する', () => {
+		const speaker = { _DB: 'PrimaryDealer', Card: { Suit: 'Major', SuitNum: 0 } };
+		expect(format({ Speaker: speaker, value_EN: 'fixture' }, LINES_TYPE, 'jp')).toBe('Major/0：fixture');
+		expect(format({ Speaker: { _DB: 'Primary', Num: 8 }, value_JP: 'fixture' }, LINES_TYPE, 'jp')).toBe('8：fixture');
+		expect(format({ Speaker: speakerA, value_JP: 'fixture' }, LINES_TYPE, 'en')).toBe('Test A: fixture');
+	});
 });

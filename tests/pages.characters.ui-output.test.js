@@ -4,11 +4,13 @@
  * jsdom 上で renderDetail() を直接実行し、
  * キャラシートの基本情報テーブルが期待どおりの文言を出力するかを検証する。
  */
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { JSDOM } from 'jsdom';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { findScenesForRecord } from '../lib/section-renders/scene-backlinks.js';
+import { workKeyForURL } from '../lib/viewer-locator.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -2238,6 +2240,7 @@ describe('pages/characters.js scene backlinks (#51)', () => {
 		Participants_DBLink: [refA, refB],
 		Lines: [
 			{ Speaker: { ...refA, label_JP: 'テストA' }, value_JP: 'いちばんめの台詞' },
+			{ hideText: 'fixture-mask' },
 			{ Speaker: { ...refB, label_JP: 'テストB' }, value_JP: 'にばんめの台詞' }
 		]
 	};
@@ -2253,7 +2256,10 @@ describe('pages/characters.js scene backlinks (#51)', () => {
 	});
 
 	it('finds the same scene from both participants and skips private, other-DB and other-work scenes', () => {
-		const find = charactersModule.findScenesForRecord;
+		const find = (rows, record, work, db) => findScenesForRecord(rows, record, work, db, {
+			normalizeWorkKey: workKeyForURL,
+			isPublicCharacterRecord: (row) => row.isPrivate !== true
+		});
 		expect(find(scenes, sceneTestA, '#Works_NumberTales', 'Primary').map((s) => s.SceneId)).toEqual(['scene-test-1']);
 		expect(find(scenes, sceneTestB, '#Works_NumberTales', 'Primary').map((s) => s.SceneId)).toEqual(['scene-test-1']);
 		expect(find(scenes, sceneTestA, '#Works_NumberTales', 'Secondary').map((s) => s.SceneId)).toEqual(['scene-test-other-db']);
@@ -2273,6 +2279,7 @@ describe('pages/characters.js scene backlinks (#51)', () => {
 		};
 		try {
 			await charactersModule.renderDetail('#Works_NumberTales', sceneTestA);
+			await vi.waitFor(() => expect(getSectionNode('登場する会話シーン')).not.toBeNull());
 		} finally {
 			globalThis.fetch = originalFetch;
 		}
@@ -2286,6 +2293,33 @@ describe('pages/characters.js scene backlinks (#51)', () => {
 		const sceneIndexDef = numberTalesReferencesTypeDef.$IndexDef_Scene;
 		expect(charactersModule.__recordMatchesIndexQueryForTest(sharedScene, sceneIndexDef, 'scene-test-1', 'SceneId')).toBe(true);
 		expect(requested.filter((url) => url.includes('/db/Scene'))).toHaveLength(1);
+	});
+
+	it('renders the current character before Scene responds and ignores a detached detail', async () => {
+		setSceneState('Primary', ['Primary', 'Scene']);
+		const pending = [];
+		const originalFetch = globalThis.fetch;
+		globalThis.fetch = (input) => String(input).includes('/db/Scene')
+			? new Promise((resolve) => pending.push(resolve))
+			: originalFetch(input);
+		try {
+			await charactersModule.renderDetail('#Works_NumberTales', sceneTestA);
+			const previous = document.querySelector('#detail .detail');
+			await charactersModule.renderDetail('#Works_NumberTales', sceneTestB);
+			const current = document.querySelector('#detail .detail');
+			expect(current).not.toBe(previous);
+			expect(current.textContent).toContain('テストB');
+			expect(previous.isConnected).toBe(false);
+			await vi.waitFor(() => expect(pending).toHaveLength(2));
+			pending[1](jsonResponse({ records: [{ ...sharedScene, Title_JP: 'fixture-current' }] }));
+			await vi.waitFor(() => expect(getSectionNode('登場する会話シーン')?.textContent).toContain('fixture-current'));
+			pending[0](jsonResponse({ records: scenes }));
+			await new Promise(setImmediate);
+			expect(document.querySelectorAll('#detail .detail')).toHaveLength(1);
+			expect(current.textContent).not.toContain('テストの場面');
+		} finally {
+			globalThis.fetch = originalFetch;
+		}
 	});
 
 	it('fetches nothing and shows no section while the Scene DB is hidden', async () => {
@@ -2326,9 +2360,11 @@ describe('pages/characters.js scene backlinks (#51)', () => {
 		}
 		const text = document.querySelector('#detail')?.textContent || '';
 		const first = text.indexOf('テストA：いちばんめの台詞');
+		const masked = text.indexOf('fixture-mask');
 		const second = text.indexOf('テストB：にばんめの台詞');
 		expect(first).toBeGreaterThan(-1);
-		expect(second).toBeGreaterThan(first);
+		expect(masked).toBeGreaterThan(first);
+		expect(second).toBeGreaterThan(masked);
 		expect(getSectionNode('登場する会話シーン')).toBeNull();
 	});
 });

@@ -4,7 +4,7 @@
 
 - ナンバーテールズの References に `#Ref_Scene`（`ref_Scene.json`、いまは 0 件）を追加した。場面が入るまで `DB_Hidden: true`・`AI_Optout: true`。
 - 1 場面 1 レコードで、`SceneId`・`Participants_DBLink`・`Lines`（`$Def_SceneLine[]`）を持つ。台詞は話し手の `label_JP` / `label_EN` を接頭辞にして 1 行ずつ出す。
-- キャラシートに「登場する会話シーン」を追加した。表示中のキャラが登場する同じ作品の公開場面へリンクする。Scene DB が非公開のあいだは取得しない。
+- キャラシートの詳細を先に表示し、表示中のキャラが登場する同じ作品の公開場面へ「登場する会話シーン」からリンクする。Scene DB が非公開のあいだは取得しない。表示言語の訳がない発言は収録済み本文を表示する。
 - 入力の整合は `tests/data.scenes.test.js` が確かめる。詳しくは `docs/schema-meta-processing.md`「会話シーン」。
 - 下流への申し送り: フレームワークだけ取り込む場合も `lib/basic-renders/keyedDialogue.js` と `pages/characters.js` を一緒に更新すること（片方だけだと話し手の接頭辞が出ない）。
 
