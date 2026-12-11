@@ -23,13 +23,15 @@ export function candidates(state) {
 
 /**
  * 1 回の応答を状態へ反映する。`accept` だけが話題を一度だけ消費し、`hold`・`confirm` は状態を変えない。
- * 未知の ID と、受理済みの話題を再び選ぶ操作は拒否する。
+ * 話題をまだ選べない場合も、ID を省いて保留・確認できる。指定された未知の ID と、受理済みの話題の再受理は拒否する。
  */
 export function applyTurn(state, { kind, topicId }) {
-	if (!state.topics.some(t => t.id === topicId)) throw new Error(`未知の話題: ${topicId}`);
-	if (kind === 'hold' || kind === 'confirm') return state;
-	if (kind !== 'accept') throw new Error(`未知の操作: ${kind}`);
-	if (state.accepted.includes(topicId)) throw new Error(`選択済みの話題: ${topicId}`);
+	const deferred = kind === 'hold' || kind === 'confirm';
+	if (deferred && topicId === undefined) return state;
+	if (!state.topics.some(t => t.id === topicId)) throw new Error('未知の話題');
+	if (deferred) return state;
+	if (kind !== 'accept') throw new Error('未知の操作');
+	if (state.accepted.includes(topicId)) throw new Error('選択済みの話題');
 	return Object.freeze({ topics: state.topics, accepted: Object.freeze([...state.accepted, topicId]) });
 }
 

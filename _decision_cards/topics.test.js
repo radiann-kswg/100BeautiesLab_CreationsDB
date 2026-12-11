@@ -26,9 +26,12 @@ test.each(orders)('順序 %s → %s → %s で候補が 3→2→1→0 と減り�
 
 test('選択済み・未知の ID を拒否し、状態は変わらない', () => {
 	const state = applyTurn(createTopicTrial(topics), { kind: 'accept', topicId: 'lamp' });
-	expect(() => applyTurn(state, { kind: 'accept', topicId: 'lamp' })).toThrow('選択済み');
-	expect(() => applyTurn(state, { kind: 'accept', topicId: 'nope' })).toThrow('未知の話題');
-	expect(() => applyTurn(state, { kind: 'hold', topicId: 'nope' })).toThrow('未知の話題');
+	expect(() => applyTurn(state, { kind: 'accept', topicId: 'lamp' })).toThrow(/^選択済みの話題$/);
+	expect(() => applyTurn(state, { kind: 'accept', topicId: 'nope' })).toThrow(/^未知の話題$/);
+	expect(() => applyTurn(state, { kind: 'hold', topicId: 'nope' })).toThrow(/^未知の話題$/);
+	expect(() => applyTurn(state, { kind: 'confirm', topicId: 'nope' })).toThrow(/^未知の話題$/);
+	expect(() => applyTurn(state, { kind: 'accept' })).toThrow(/^未知の話題$/);
+	expect(() => applyTurn(state, { kind: 'nope', topicId: 'wire' })).toThrow(/^未知の操作$/);
 	expect(state.accepted).toEqual(['lamp']);
 });
 
@@ -37,6 +40,13 @@ test('保留・確認は話題を消費しない', () => {
 	expect(applyTurn(state, { kind: 'hold', topicId: 'wire' })).toBe(state);
 	expect(applyTurn(state, { kind: 'confirm', topicId: 'wire' })).toBe(state);
 	expect(ids(state)).toEqual(['lamp', 'wire', 'card']);
+});
+
+test.each(['hold', 'confirm'])('話題を指定しなくても %s は状態を変えない', (kind) => {
+	const start = createTopicTrial(topics);
+	expect(applyTurn(start, { kind })).toBe(start);
+	const done = orders[0].reduce((state, topicId) => applyTurn(state, { kind: 'accept', topicId }), start);
+	expect(applyTurn(done, { kind })).toBe(done);
 });
 
 test('リセットで同じ話題の最初に戻り、元の状態は書き換わらない', () => {
