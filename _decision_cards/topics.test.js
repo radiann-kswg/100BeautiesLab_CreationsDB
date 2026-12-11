@@ -1,0 +1,64 @@
+import { expect, test } from 'vitest';
+import { applyTurn, candidates, createTopicTrial, resetTrial } from './topics.mjs';
+
+// 架空の 3 話題（実キャラ・実設定は使わない）
+const topics = [
+	{ id: 'lamp', label: 'ランプ' },
+	{ id: 'wire', label: '配線' },
+	{ id: 'card', label: '札' },
+];
+const orders = [
+	['lamp', 'wire', 'card'], ['lamp', 'card', 'wire'], ['wire', 'lamp', 'card'],
+	['wire', 'card', 'lamp'], ['card', 'lamp', 'wire'], ['card', 'wire', 'lamp'],
+];
+const ids = state => candidates(state).map(t => t.id);
+
+test.each(orders)('順序 %s → %s → %s で候補が 3→2→1→0 と減り、受理順が残る', (...order) => {
+	let state = createTopicTrial(topics);
+	expect(ids(state)).toHaveLength(3);
+	for (const [i, id] of order.entries()) {
+		state = applyTurn(state, { kind: 'accept', topicId: id });
+		expect(ids(state)).toHaveLength(2 - i);
+		expect(ids(state)).not.toContain(id);
+	}
+	expect(state.accepted).toEqual(order);
+});
+
+test('選択済み・未知の ID を拒否し、状態は変わらない', () => {
+	const state = applyTurn(createTopicTrial(topics), { kind: 'accept', topicId: 'lamp' });
+	expect(() => applyTurn(state, { kind: 'accept', topicId: 'lamp' })).toThrow(/^選択済みの話題$/);
+	expect(() => applyTurn(state, { kind: 'accept', topicId: 'nope' })).toThrow(/^未知の話題$/);
+	expect(() => applyTurn(state, { kind: 'hold', topicId: 'nope' })).toThrow(/^未知の話題$/);
+	expect(() => applyTurn(state, { kind: 'confirm', topicId: 'nope' })).toThrow(/^未知の話題$/);
+	expect(() => applyTurn(state, { kind: 'accept' })).toThrow(/^未知の話題$/);
+	expect(() => applyTurn(state, { kind: 'nope', topicId: 'wire' })).toThrow(/^未知の操作$/);
+	expect(state.accepted).toEqual(['lamp']);
+});
+
+test('保留・確認は話題を消費しない', () => {
+	const state = createTopicTrial(topics);
+	expect(applyTurn(state, { kind: 'hold', topicId: 'wire' })).toBe(state);
+	expect(applyTurn(state, { kind: 'confirm', topicId: 'wire' })).toBe(state);
+	expect(ids(state)).toEqual(['lamp', 'wire', 'card']);
+});
+
+test.each(['hold', 'confirm'])('話題を指定しなくても %s は状態を変えない', (kind) => {
+	const start = createTopicTrial(topics);
+	expect(applyTurn(start, { kind })).toBe(start);
+	const done = orders[0].reduce((state, topicId) => applyTurn(state, { kind: 'accept', topicId }), start);
+	expect(applyTurn(done, { kind })).toBe(done);
+});
+
+test('リセットで同じ話題の最初に戻り、元の状態は書き換わらない', () => {
+	const done = orders[0].reduce((s, id) => applyTurn(s, { kind: 'accept', topicId: id }), createTopicTrial(topics));
+	const fresh = resetTrial(done);
+	expect(ids(fresh)).toEqual(['lamp', 'wire', 'card']);
+	expect(done.accepted).toEqual(orders[0]);
+	expect(Object.isFrozen(fresh.accepted)).toBe(true);
+});
+
+test('話題の重複 ID・空のラベル・空の一覧を拒否する', () => {
+	expect(() => createTopicTrial([])).toThrow('topics');
+	expect(() => createTopicTrial([topics[0], topics[0]])).toThrow('topics[1]');
+	expect(() => createTopicTrial([{ id: 'x', label: ' ' }])).toThrow('topics[0]');
+});
