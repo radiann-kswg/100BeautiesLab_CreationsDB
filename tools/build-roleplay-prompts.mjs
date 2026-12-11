@@ -33,8 +33,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import CreationsDBClient from '../pkg/nodejs/index.mjs';
-import { renderTemplate, hasUnresolvedPlaceholders, applyFilter, normalizeEol, unwrapValueLike } from './roleplay/render.mjs';
-import { mergeByHeadings, diffSections } from './roleplay/sections.mjs';
+import { renderTemplate, hasUnresolvedPlaceholders, applyFilter, normalizeEol, unwrapValueLike, formatDialogueItem } from './roleplay/render.mjs';
+import { mergeByHeadings, diffSections, splitSections } from './roleplay/sections.mjs';
 // 符号化フィールドのデコードを Node 側でも使えるよう globalThis へ登録（UI と同一ロジック）
 import '../lib/wrapper-common.js';
 import '../lib/section-wrapper-common.js';
@@ -228,16 +228,18 @@ const TONE_AMPLIFY_WORDS = ['方言', '訛', 'なまり', '語尾', '口癖', '�
 
 /**
  * 生成済みプロンプト（jp）の台詞例が少なく、口調が誇張されやすいかを判定する（#72）。
- * AI が実際に読む生成物で数える。台詞例 0〜2 件、または 4 件以下で口調の説明に
+ * 補完済みの台詞例を 1 要素 1 件で数える。台詞例 0〜2 件、または 4 件以下で口調の説明に
  * `TONE_AMPLIFY_WORDS` があるときに警告内容を返す。警告だけで生成は止めない。
- * @param {string} text - 生成済みプロンプト
+ * @param {string} text - テンプレート展開直後のプロンプト
+ * @param {unknown} dialogueExamples - 生成に使った `ConversationPattern.DialogueExamples`
  * @returns {{dialogues:number, words:string[]}|null}
  */
-export function findThinDialogueWarning(text) {
-	const sections = normalizeEol(text).split(/^(?=#{2,3} )/m);
-	const tone = sections.find((s) => /^## 「.*」の口調\n/.test(s)) || '';
-	const examples = sections.find((s) => /^### 「.*」の口調の例\n/.test(s)) || '';
-	const dialogues = examples.split('\n').filter((line) => line.startsWith('- ')).length;
+export function findThinDialogueWarning(text, dialogueExamples) {
+	const { sections } = splitSections(text);
+	const tone = sections.find(({ heading }) => /^## 「.*」の口調$/.test(heading))?.body ?? '';
+	const dialogues = Array.isArray(dialogueExamples)
+		? dialogueExamples.filter((item) => formatDialogueItem(item, 'jp')).length
+		: 0;
 	const words = TONE_AMPLIFY_WORDS.filter((w) => tone.includes(w));
 	if (dialogues <= 2 || (dialogues <= 4 && words.length)) return { dialogues, words };
 	return null;
@@ -639,7 +641,7 @@ async function main() {
 					continue;
 				}
 				if (lang === 'jp') {
-					const thin = findThinDialogueWarning(gen.text);
+					const thin = findThinDialogueWarning(gen.text, rec.ConversationPattern?.DialogueExamples);
 					if (thin) report.warnings.push({ work: workShort, db: dbShort, id: String(idVal), type: 'dialogue', path: relOut, ...thin });
 				}
 

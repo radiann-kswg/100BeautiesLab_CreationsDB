@@ -314,25 +314,33 @@ describe('関係キャラへの一言（@RelationComments）', () => {
 });
 
 describe('台詞例不足の警告（#72）', () => {
-	const prompt = (tone, n) => [
+	const examples = (n) => Array.from({ length: n }, (_, i) => `「台詞${i}」`);
+	const prompt = (tone) => [
 		'## 「A」の口調', '', `- ${tone}`, '',
 		'## 「A」の趣味趣向', '', '- 機械いじり。', '',
-		'### 「A」の口調の例', '', ...Array.from({ length: n }, (_, i) => `- 「台詞${i}」`), '',
+		'### 「A」の口調の例', '',
 		'台詞例は口調の目安です。', '',
 		'### 「A」がほかのキャラクターに向けた一言', '', '- 「一言」', '- 「一言」', '- 「一言」', '',
 	].join('\n');
 
 	it('台詞例 2 件以下は口調の語にかかわらず警告する', () => {
-		expect(findThinDialogueWarning(prompt('明るい。', 2))).toEqual({ dialogues: 2, words: [] });
+		expect(findThinDialogueWarning(prompt('明るい。'), examples(2))).toEqual({ dialogues: 2, words: [] });
 	});
 	it('4 件以下で口調に誇張されやすい語があれば警告する', () => {
-		expect(findThinDialogueWarning(prompt('少し訛っていて語尾が崩れる。', 4))).toEqual({ dialogues: 4, words: ['訛', '語尾', '崩'] });
+		expect(findThinDialogueWarning(prompt('少し訛っていて語尾が崩れる。'), examples(4))).toEqual({ dialogues: 4, words: ['訛', '語尾', '崩'] });
 	});
 	it('3〜4 件で該当語が無い、または 5 件以上なら警告しない', () => {
-		expect(findThinDialogueWarning(prompt('明るい。', 3))).toBeNull();
-		expect(findThinDialogueWarning(prompt('方言で話す。', 5))).toBeNull();
+		expect(findThinDialogueWarning(prompt('明るい。'), examples(3))).toBeNull();
+		expect(findThinDialogueWarning(prompt('方言で話す。'), examples(5))).toBeNull();
 	});
-	it('ほかの節の箇条書きや CRLF に左右されない', () => {
-		expect(findThinDialogueWarning(prompt('明るい。', 3).replace(/\n/g, '\r\n'))).toBeNull();
+	it('台詞本文の箇条書き、本文のない要素、別の節を件数に含めない', () => {
+		const dialogue = { value_JP: '一行目\n- 二行目\n- 三行目' };
+		const text = prompt('明るい。').replace('台詞例は口調の目安です。', `- ${dialogue.value_JP}\n\n台詞例は口調の目安です。`);
+		expect(findThinDialogueWarning(text, [dialogue, { about_JP: '補足' }, ' '])).toEqual({ dialogues: 1, words: [] });
+	});
+	it('コード例や他階層の見出しを口調の説明と混同しない', () => {
+		const text = ['```md', '## 「A」の口調', '- 方言で話す。', '```',
+			'## 「A」の口調', '- 明るい。', '#### 別の節', '- 方言を話す例。', ''].join('\r\n');
+		expect(findThinDialogueWarning(text, examples(4))).toBeNull();
 	});
 });
