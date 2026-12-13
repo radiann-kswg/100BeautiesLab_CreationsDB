@@ -993,7 +993,7 @@
     "GenderType": "Female",
     "Belonging": [
       { "Faction": "カレイドスコウプ教団" },
-      { "Faction": "アーヴァントガーデン学芸学会" }
+      { "Faction": "エクソシスター特政市国民" }
     ],
     "FromArea": {
       "Area": "英皇国",
@@ -1006,8 +1006,24 @@
     "BustSize": "J",
     "Age": 38,
     "BirthDay": { "Day": { "Month": 2, "DayOfMonth": 24 } },
-    "Summary_JP": "雄志結国から国際教師として、神皇国のアーヴァントガーデン学芸学会に異動した修道女。\nすべての人を平等に愛し、すべての人を対等に導く「慈愛」深い彼女の教えは本物……なのだが、「雄志結国の軍事改造人間計画である『プロジェクト・クィーン』に強く関与した重要危険人物として亡命したのではないか」と神皇国内で噂されており、彼女がなぜこの学芸学会に教えを説いているのかは謎に包まれている。",
-    "Summary_EN": "A nun who transferred from United.Heroic.Nation to the ArvantGarden Academic Society in SaintPapis as an international teacher.\nHer teachings, deep with a 'Kindness' that loves all people equally and guides all people as equals, are genuine... and yet, rumors within SaintPapis whisper that \"she may have defected as a key dangerous figure deeply involved in 'Project.Queen', United.Heroic.Nation's military program for modified humans\", and why she preaches at this Academic Society remains shrouded in mystery."
+    "FirstPersonCalling_JP": "私(わたくし)",
+    "FirstPersonCalling_EN": "I (formal fem.)",
+    "SecondPersonCalling_JP": "貴方様\nあなた",
+    "SecondPersonCalling_EN": "you (very polite)\nyou (neutral/polite)",
+    "ThirdPersonCalling_JP": "*ちら;~様\n[※名前呼び]",
+    "ThirdPersonCalling_EN": "that/this person (*chira, formal); Mr/Ms.~ (~sama)\n[*by name]",
+    "Character_JP": "博愛的で誰にも分け隔てなく接するが、独裁的な態度へは一切の容赦がない",
+    "Character_EN": "Loving and impartial, treating everyone without discrimination, yet shows absolutely no mercy toward dictatorial attitudes",
+    "Hobby_JP": "カモミールティーを淹れること",
+    "Hobby_EN": "Brewing chamomile tea",
+    "SpecialSkill_JP": "ロングアイランドアイスティーを淹れること",
+    "SpecialSkill_EN": "Mixing Long Island Iced Tea",
+    "Favor_JP": "孤児を保護し育むこと\nアネフォラール思想(=\"万人のための思想\")",
+    "Favor_EN": "Protecting and nurturing orphans\nOneforall ideology(= 'for everyone ideology')",
+    "Unlike_JP": "アルフォーロン思想(=\"一人のための思想\")",
+    "Unlike_EN": "Allforone ideology(= 'for only one ideology')",
+    "Summary_JP": "雄志結国から国際教師として、南英州諸国のエクソシスター特政市民の協会に異動した修道女。\nすべての人を平等に愛し、すべての人を対等に導く「慈愛」深い彼女の教えは本物……なのだが、「雄志結国の軍事改造人間計画である『プロジェクト・クィーン』に強く関与した重要危険人物として亡命したのではないか」と南英州諸国内で噂されており、彼女がなぜこの協会に教えを説いているのかは謎に包まれている。",
+    "Summary_EN": "A nun who transferred from United.Heroic.Nation to the Exorcister Super Citizens Association in South Internations as an international teacher.\nHer teachings, deep with a 'Kindness' that loves all people equally and guides all people as equals, are genuine... and yet, rumors within South Internations whisper that \"she may have defected as a key dangerous figure deeply involved in 'Project.Queen', United.Heroic.Nation's military program for modified humans\", and why she preaches at this Association remains shrouded in mystery."
   },
   {
     "Drc": "WNW",

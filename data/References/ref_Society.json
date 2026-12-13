@@ -132,5 +132,51 @@
     ],
     "Aliases": ["『第8の世界破壊』"],
     "Links": []
+  },
+  {
+    "Term_JP": "アネフォラール思想",
+    "Term_JPReading": "アネフォラールしそう",
+    "Term_EN": "Oneforall ideology",
+    "TermType": null,
+    "Category": "Culture",
+    "Summary_JP": "\"万人のための思想\"を表現するこの創作世界の（現実世界で言う「資本主義」に類する）社会思想について",
+    "Summary_EN": "About the social ideology in this fictional world that expresses the 'for everyone' philosophy(, equivalent to 'capitalism' in the real world).",
+    "BodyBlocks_JP": [
+      "二大思想に属する一つで、こちらは\"万人のための思想\"を表現する。",
+      "発祥は古代の南英州諸国にて育った、第1の世界破壊を経て絶大なる伝承を残した第1創世紀の創始者にあるとされる。",
+      "主に第８界の西部で信仰する宗教が多く存在し、特に発祥地である南英州諸国は「エクソシスター特政市国」と呼ばれる狭い領土ながらも絶大な除霊能力を持つ特殊な協会エリアが数ヵ国存在する。",
+      "反面「多様化恐慌」が第7の世界破壊として社会問題となったことを機に、この思想と対となる「アルフォーロン思想」提唱国に対し弾圧をもくろむ暴徒と化した宗教が出現し、中でも紅雪連邦と龍天国に強い攻撃的姿勢を示す雄志結国の「カレイドスコウプ教団」はその代表ともいえる。"
+    ],
+    "BodyBlocks_EN": [
+      "One of the two major ideologies, this one expresses the 'for everyone' philosophy.",
+      "It is said to have originated with the founder of the 'WDCE.I', who grew up in the ancient South Internations; ze left a tremendous legend after going through 'WDP.I'.",
+      "Many religions holding this ideology exist mainly in the western part of '#REGION.8'; in particular, its birthplace, the South Internations, contains several special ecclesiastical areas known as the 'Exorcister Super City', which are small in territory yet possess immense exorcism abilities.",
+      "On the other hand, after 'the Diversification Crisis' became a social problem as 'WDP.VII', religions emerged that turned into mobs seeking to suppress the nations advocating the opposing 'Allforone ideology'; among them, the 'Kaleidoscope Cult' of United.Heroic.Nation, which shows a strongly aggressive stance toward United.SnowRed.Republic and LóngTiān's.Republic, can be called a representative example."
+    ],
+    "Aliases": [],
+    "Links": []
+  },
+  {
+    "Term_JP": "アルフォーロン思想",
+    "Term_JPReading": "アルフォーロンしそう",
+    "Term_EN": "Allforone ideology",
+    "TermType": null,
+    "Category": "Culture",
+    "Summary_JP": "\"一人のための思想\"を表現するこの創作世界の（現実世界で言う「共産主義」に類する）社会思想について",
+    "Summary_EN": "About the social ideology in this fictional world that expresses the 'for only one' philosophy(, equivalent to 'communism' in the real world).",
+    "BodyBlocks_JP": [
+      "二大思想に属する一つで、こちらは\"一人のための思想\"を表現する。",
+      "発祥は明確でなく、古代の龍天国や技術を手にしたころ以降の紅雪連邦周辺など、第８界の東部や北部に各所にこの思想を提唱するエリアが存在する。",
+      "英州諸国でも第5創世紀末期の『第5恐慌黒薔薇国内戦』などを経たエリア領土問題にて、この思想を掲げ独裁的な権利を握っていた元祖の「シンフォニー.XVI(ゼクズィン)」を巡る歴史は民法的に深く刻まれている。",
+      "現在こと第7創世紀以降でも「多様化恐慌」による新人類の発祥を機に民法的課題が残り、なかでも龍天国や紅雪連邦ではこの思想を提唱する政治でエリア内の解決を試みているが、この思想と対となる「アネフォラール思想」を掲げる雄志結国などといったエリア勢力からの強い反対や対立など、第８界北東部を巡る社会問題が依然として続いている。"
+    ],
+    "BodyBlocks_EN": [
+      "One of the two major ideologies, this one expresses the 'for only one' philosophy.",
+      "Its origin is unclear, and areas advocating this ideology exist in various places in the eastern and northern parts of '#REGION.8', such as ancient LóngTiān's.Republic and the surroundings of United.SnowRed.Republic since it acquired technology.",
+      "In the Internation States as well, through the territorial disputes that followed events such as the '5th Panic SchwarzeRoseland Civil War' at the end of the 'WDCE.V', the history surrounding the original 'Symphony.XVI(Sechzehn)', which upheld this ideology and held dictatorial power, has left a deep legal mark.",
+      "Even now, since the 'WDCE.VII', legal issues remain following the emergence of new humans caused by 'the Diversification Crisis'; in particular, LóngTiān's.Republic and United.SnowRed.Republic are attempting to resolve them within their areas through politics advocating this ideology, but social problems surrounding the northeastern part of '#REGION.8' persist, including strong opposition and confrontation from area powers such as United.Heroic.Nation, which upholds the opposing 'Oneforall ideology'."
+    ],
+    "Aliases": [],
+    "Links": []
   }
 ]
