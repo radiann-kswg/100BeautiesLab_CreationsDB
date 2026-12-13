@@ -30,7 +30,7 @@
 - 大きな変更は `./_work_in_progress/` に進捗レポートを残す。完了ログは User の依頼がある場合に `.completed/` へ退避する。
 - 一時ファイルは `./.cache/` 配下（`data/` 等へ直接書き出さない）。
 - 重要な仕様変更は `CHANGELOG.md` を更新する。
-- 作業は `develop`（AIHints 関連は `addon-ai-tag`）で行う。`addon-ai-tag` から `develop` へ逆マージしない。
+- 作業は `develop`（AIHints 関連は `addon-ai-tag`、AI エージェント用スキルの新規実装は暫定で `roleplay-feat`）で行う。拡張ブランチ（`addon-ai-tag` / `roleplay-feat`）から `develop` へ逆マージしない。指示書の変更は `develop` で行う。
 - `guideline.md` / `guideline.en.md` の本文と、生成物（`.github/copilot-instructions.md` / `.claude/skills/`）は直接編集しない。
 
 ---

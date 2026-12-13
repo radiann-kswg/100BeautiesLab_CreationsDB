@@ -278,6 +278,16 @@
     "isAcademic": false
   },
   {
+    "Faction": "エクソシスター特政市国民",
+    "Faction_EN": "Exorcister Super Citizens",
+    "Faction_Code": "At.ESC",
+    "FactionsBaseArea": { "Area": "南英州諸国" },
+    "RegionstyleWithin": { "Regioministration": "Z" },
+    "isForSecondary": null,
+    "isMaker": false,
+    "isAcademic": null
+  },
+  {
     "Faction": "スターダスト財団",
     "Faction_EN": "Stardusts Foundation",
     "Faction_Code": "SDFnd",
