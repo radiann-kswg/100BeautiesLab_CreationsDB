@@ -16,7 +16,7 @@
     "CodeName_JP": "感謝の未明",
     "CodeName_EN": "Gratitude o'clock in Early",
     "RaceType": "Human(genderless)",
-    "GenderType": "FemaleNeutral",
+    "GenderType": "Neutral",
     "Belonging": [{ "Faction": "シンフォニー.XI" }, { "Faction": "夜月機関" }],
     "FromArea": { "Area": "黒薔薇国" },
     "Class": [],

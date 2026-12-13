@@ -975,7 +975,7 @@
   {
     "Drc": "WSW",
     "Drc_Alt": "USW",
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "AnotherRegions_DBLink": [
       {
         "_Work": "StardustVsKaleidoscope",

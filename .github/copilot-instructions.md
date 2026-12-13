@@ -161,7 +161,7 @@
 ### 作業の引き継ぎ
 
 1. **「前の作業の続き」「Claude から引き継ぎ」**では、[`_work_in_progress/README.md`](./_work_in_progress/README.md) から残タスク台帳と関連ログをたどり、対象クローンの現行差分と Git 履歴で最後に反映された変更を照合します。Issue／PR が関係する場合は、対象ブランチと最新のレビュー・CI を確認します。別の作業中クローンに変更があれば、「サブローカル並行作業運用」に従います。
-2. **`develop` と `addon-ai-tag` をまたぐ作業**では「ブランチ運用方針」、**中流・下流へ流す作業**では [`docs/fork-sync.md`](./docs/fork-sync.md)、**画像から外見・配色を補う作業**では「最近の実装運用ルール」の画像観察・AI 除外と [`docs/appearance-detail-tools.md`](./docs/appearance-detail-tools.md) を開きます。
+2. **`develop` と拡張ブランチ（`addon-ai-tag` / `roleplay-feat`）をまたぐ作業**では「ブランチ運用方針」、**中流・下流へ流す作業**では [`docs/fork-sync.md`](./docs/fork-sync.md)、**画像から外見・配色を補う作業**では「最近の実装運用ルール」の画像観察・AI 除外と [`docs/appearance-detail-tools.md`](./docs/appearance-detail-tools.md) を開きます。
 3. **共同作業の再開点を残す**ときは、既存または今回の進捗ログに、作業場所／ブランチ、確認したコミット・Issue／PR、変更範囲、実行結果、残作業・User 判断待ちを記録します。次のエージェントが、反映済みの変更と未反映の差分をリポジトリから確認できる状態にします。
 
 ---
@@ -318,6 +318,15 @@
 - **`addon-ai-tag` → `develop` への逆マージは行わない**。
 - 対象: `pkg/cloudflare/schema/d1-aihints.sql`、AIHints エンドポイント（Worker）、`migrate-aihints.mjs`、`cf-api-sync.yml` の AIHints 投入ステップ、`docs/aihints-spec.md`。
 - `develop` ブランチで作業中に AIHints 関連の要件に触れた場合、実装は `addon-ai-tag` に委ね、`develop` 側では「仕様上 `addon-ai-tag` で実装」という旨の注記にとどめる。
+
+### `roleplay-feat` ブランチ（AI エージェント用スキル・暫定の拡張ブランチ）
+
+- 2026-12-13 から**暫定で** `addon-ai-tag` と同じ「拡張ブランチ」として扱います。`develop` を定期的にマージしながら機能を提供し、`develop` → `roleplay-feat` の一方向マージのみとします。
+- **`roleplay-feat` → `develop` への逆マージ（PR を含む）は当面行わない**。解除するかどうかは User が判断し、解除するときは本節を更新します。
+- 対象: AI エージェント用スキルの新規実装全般（`.agents/skills/` の新しいスキルと、その生成ミラー）と、ロールプレイプロンプト以外のテキスト生成・試演の機能。現時点では `_decision_cards/`（判断カード・役ごとの入力・話題の状態）、スキル `persona-rehearsal`、#51 B・#135 の試演です。
+- 対象外（`develop` のまま）: ロールプレイプロンプト本体（原本、テンプレート、`tools/build-roleplay-prompts.mjs`、配布用プロンプト、`roleplay:plan/write/check`）、`data/`・`pages/`・`lib/` 等のコア（#51 A の公開閲覧・#72 の口調データを含む）、既存スキル（`grilling` / `grill-me` / `localize-*`）の保守。
+- **指示書（本ファイル・`CLAUDE.md`・`.github/instructions/`）の変更は `develop` で行い**、`roleplay-feat` へはマージで取り込みます。逆マージしないため、`roleplay-feat` で書いたルールは他のローカル・エージェントへ届きません。
+- `develop` ブランチで作業中に上記の対象に触れた場合、実装は `roleplay-feat` に委ね、`develop` 側では「仕様上 `roleplay-feat` で実装」という旨の注記にとどめる。
 
 ## サブローカル並行作業運用（予備作業場）
 

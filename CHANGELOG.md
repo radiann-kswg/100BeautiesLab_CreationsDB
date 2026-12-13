@@ -7,6 +7,11 @@
 - `render.mjs` の CLI 境界（`.private/decision-cards/` → `.cache/decision-cards/`、CI では拒否）を `runLocal` / `runIfMain` として共有した。挙動は変えていない。
 - 合成ケースは CHOICE（カード C、第三者の有無）と KNOWLEDGE（`knowledge.json`）。公開 DB・Pages・API・配布プロンプトには接続しない。`_decision_cards/` と `.agents/` は下流の同期対象外。
 
+### `roleplay-feat` を暫定の拡張ブランチにする（2026-12-13、運用ルール）
+
+- `AGENTS.md`「ブランチ運用方針」に `roleplay-feat` の節を追加した。AI エージェント用スキルの新規実装と、ロールプレイプロンプト以外のテキスト生成・試演（`_decision_cards/`、スキル `persona-rehearsal`、#51 B・#135）は `roleplay-feat` で扱う。`addon-ai-tag` と同じく `develop` → `roleplay-feat` の一方向マージのみで、逆マージ（PR を含む）は当面行わない。
+- ロールプレイプロンプト本体・`data/`・`pages/`・`lib/` と既存スキルの保守は `develop` のまま。指示書の変更も `develop` で行い、マージで `roleplay-feat` へ取り込む。`CLAUDE.md` の最小要点と生成物（`.github/copilot-instructions.md`）も更新した。
+
 ### GitHub Pages の表示不具合をまとめて修正（2026-12-13）
 
 - エイリアス Index（例: 豹変系女子の `Drc_Alt`）が自前の辞書を持たないときは、主 Index から継いだ `$dict` で引き直す。「方角(別義): UN」が「北天 / Celestial-North」になる。データは変更していない。
