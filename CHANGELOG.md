@@ -1,5 +1,33 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### GitHub Pages の表示不具合をまとめて修正（2026-12-13）
+
+- エイリアス Index（例: 豹変系女子の `Drc_Alt`）が自前の辞書を持たないときは、主 Index から継いだ `$dict` で引き直す。「方角(別義): UN」が「北天 / Celestial-North」になる。データは変更していない。
+- References レイヤーの DB では、作品 DataBases の `$IndexDef` よりレイヤー側の `$IndexDef` を優先する（`mergeWorkAndLayerTypeDef`）。作品別の語彙辞書のカードがリンクになり、直リンク（`?c=NumberTales/Vocabulary/Term_JP:…`）で詳細が開く。
+- `*_DBLink` の参照先が 404（非公開作品・存在しない DB）を返したら、そのタグを隠し、全部隠れたらセクションも隠す。非公開作品の名前が「⇒ …（作品名）」の形で出ていた。通信失敗は従来どおり残す。
+- References の詳細で「概要」が 2 回出ていたのを 1 回にした。DB 代表画像は `Works_ImagesDir` を読み終えてから解決する（第８界の地域文化辞書が 404 だった）。
+- 一覧カード右上の Index バッジを廃止し、Index は下部のチップだけに出す。
+- 相関図の区画ラベルが重なるときは、人数の多い区画のラベルを残して他を隠す（`pickVisibleLabels`、class `label-culled`）。隠れた区画名はホバーラベルと凡例で引ける。
+- モバイル: `:hover` を `@media (hover: hover) and (pointer: fine)` に限定し、タップ時のハイライトを消し、タッチ環境の入力欄を 16px にした（iOS のフォーカス時拡大対策）。呼称の平文トークンは折り返す。
+- スタイル: ギャラリー画像が `opacity: 0.7` のまま残る指定（存在しない疑似クラス `:loaded`）を削除し、画像の拡大を既存トークン（`--dur-base` / `--ease-out`）にそろえた。`0b078167` で途中まで欠けていた `.calling-tok--ref` / `.calling-tok--demo` の装飾を復元した。
+- 3 ページに公式サイトの favicon（Google S2 経由）を設定した。`pages/characters.html` / `pages/relations.html` の `asset-version` を `2026.12.13.1` に上げ、`dblink.js` / `graph-layout.js` の import にもバージョンを付けた。
+- 下流への申し送り: `pages/relations.js` は `lib/graph/graph-layout.js` の `pickVisibleLabels` を import する。片方だけ取り込むと相関図が開かないので、両方を一緒に更新すること。
+- 創作基本資料（Reference DB）に `$IndexDef_Reference`（`Title_JP`）を追加した。カードがリンクになり、直リンク（`?c=NumberTales/Reference/Title_JP:…`）で詳細が開く。スカラー Index に `$alt`（主キーが空なら代替キーで識別）と `$langPair`（ピルに対訳を併記）を新設し、「資料名: ナンバーテールズ / NumberTales」のように出す。言語なしの `Title` で書かれた UnibyteLive の資料や、`Term_*` で書かれた FLI の資料も同じ Index で開ける。一覧と詳細の名前は、言語なしの `Title` を JP 側の最後の候補として扱う（UnibyteLive の資料が日本語表示でも英題になっていた）。`pages/characters.html` の `asset-version` は `2026.12.13.3`。
+- 下流への申し送り: `data/References/db_type.json` の `$IndexDef_Reference` は、`$alt` / `$langPair` を読む `pages/characters.js` と一緒に取り込むこと。古い `characters.js` では FLI の資料がリンクにならず、対訳も出ない。
+
+### 会話シーン DB の器を追加（2026-12-11、#51）
+
+- ナンバーテールズの References に `#Ref_Scene`（`ref_Scene.json`、いまは 0 件）を追加した。場面が入るまで `DB_Hidden: true`・`AI_Optout: true`。
+- 1 場面 1 レコードで、`SceneId`・`Participants_DBLink`・`Lines`（`$Def_SceneLine[]`）を持つ。台詞は話し手の `label_JP` / `label_EN` を接頭辞にして 1 行ずつ出す。
+- キャラシートの詳細を先に表示し、表示中のキャラが登場する同じ作品の公開場面へ「登場する会話シーン」からリンクする。Scene DB が非公開のあいだは取得しない。表示言語の訳がない発言は収録済み本文を表示する。
+- 入力の整合は `tests/data.scenes.test.js` が確かめる。詳しくは `docs/schema-meta-processing.md`「会話シーン」。
+- 下流への申し送り: フレームワークだけ取り込む場合も `lib/basic-renders/keyedDialogue.js` と `pages/characters.js` を一緒に更新すること（片方だけだと話し手の接頭辞が出ない）。
+
+### ロールプレイプロンプトで方言・語尾の誇張を抑える（2026-12-11、#72）
+
+- 4 作品のテンプレートの「口調の例」の直後に、方言・訛り・語尾・口癖を口調の説明と台詞例の範囲にとどめるよう促す一文を追加した。
+- `roleplay:plan` / `write` / `check` が、台詞例が 0〜2 件、または 4 件以下で口調に方言・訛・語尾などの語があるキャラを `WARN[dialogue]` で知らせる。複数行の台詞も 1 要素 1 件で数える。警告だけで終了コードは変えない。
+
 ### 陣営・クラス・キャラクター名の原綴りを詳細に表示（2026-12-09）
 
 - 陣営とクラスの `Origin`、キャラクターの `NameOrigin` と `FormalNameOrigin` を対応する名前に添える。クラスは所属で絞り込んだ辞書行から取得する。

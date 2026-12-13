@@ -4,11 +4,13 @@
  * jsdom 上で renderDetail() を直接実行し、
  * キャラシートの基本情報テーブルが期待どおりの文言を出力するかを検証する。
  */
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { JSDOM } from 'jsdom';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { findScenesForRecord } from '../lib/section-renders/scene-backlinks.js';
+import { workKeyForURL } from '../lib/viewer-locator.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -699,6 +701,53 @@ describe('pages/characters.js UI output', () => {
 		expect(pillTexts.some((text) => text === '番号: 1')).toBe(true);
 	});
 
+	// エイリアス Index（`Drc_Alt`）は主 Index（`Drc`）の `$dict: "Directions"` を継ぐ。
+	// 自前の `$dict` が無くても、主 Index の辞書で「方角(別義): UN」→「北天」へ解決されること
+	it('resolves alias index pills through the primary index dictionary', async () => {
+		const scgRecords = loadJson('data/Works_SinisterChangingGirls/DataBases/db_PrimaryStabilities.json');
+		charactersModule.__setCharactersTestState({
+			charState: {
+				db: 'PrimaryStabilities',
+				workId: '#Works_SinisterChangingGirls',
+				records: scgRecords,
+				workTypeDef: loadJson('data/Works_SinisterChangingGirls/DataBases/db_type.json'),
+				globalTypeDef,
+				workMeta: buildWorkMetaFixture('Works_SinisterChangingGirls'),
+				imageFields: []
+			}
+		});
+
+		await charactersModule.renderDetail('#Works_SinisterChangingGirls', scgRecords.find((r) => r?.Drc_Alt === 'UN'));
+
+		const pillTexts = Array.from(document.querySelectorAll('.pill')).map((node) => node.textContent?.trim() || '');
+		const altPill = pillTexts.find((text) => text.startsWith('方角(別義)'));
+		expect(altPill).toContain('北天');
+		expect(altPill).not.toMatch(/:\s*UN$/);
+	});
+
+	// 創作基本資料（Reference）は `$IndexDef_Reference`（Title_JP）で識別し、`$langPair` で Title_EN を併記する。
+	// 直リンクの値は Title_JP のまま。対訳が無いレコードは併記しない
+	it('pairs the Title_EN translation on the Reference index pill while linking by Title_JP', () => {
+		const indexDef = sharedReferencesTypeDef.$IndexDef_Reference;
+		const [entry] = charactersModule.__collectIndexEntriesForTest({ Title_JP: '資料A', Title_EN: 'Doc A' }, indexDef);
+		expect(entry.value).toBe('資料A');
+		expect(entry.text).toBe('資料名: 資料A / Doc A');
+
+		const [jpOnly] = charactersModule.__collectIndexEntriesForTest({ Title_JP: '資料A' }, indexDef);
+		expect(jpOnly.text).toBe('資料名: 資料A');
+
+		// Term_* で書かれた資料（FLI）は `$alt` / `$langPair` の候補で識別・併記し、直リンクでも引ける
+		const termRecord = { Term_JP: '用語B', Term_EN: 'Term B' };
+		const [termEntry] = charactersModule.__collectIndexEntriesForTest(termRecord, indexDef);
+		expect(termEntry.keyPath).toBe('Title_JP');
+		expect(termEntry.text).toBe('資料名: 用語B / Term B');
+		expect(charactersModule.__recordMatchesIndexQueryForTest(termRecord, indexDef, '用語B', 'Title_JP')).toBe(true);
+
+		// 言語なしの Title で書かれた資料（UnibyteLive）も同じく識別できる
+		const [titleEntry] = charactersModule.__collectIndexEntriesForTest({ Title: '資料C', Title_EN: 'Doc C' }, indexDef);
+		expect(titleEntry.text).toBe('資料名: 資料C / Doc C');
+	});
+
 	it('renders secondary metadata fields in a dedicated detail section', async () => {
 		charactersModule.__setCharactersTestState({
 			charState: {
@@ -1259,6 +1308,43 @@ describe('pages/characters.js UI output', () => {
 		expect(beastSection?.textContent || '').toContain('心獣状態に関する概要');
 	});
 
+	// 非公開作品（Works_Hidden）への `*_DBLink` は SW が 404 を返す。作品名つきの「⇒ …」を残さず隠すこと。
+	// 通信失敗とは区別する（404 以外は判断不能として残す）
+	it('hides DBLink tags whose target work answers 404 and keeps the others', async () => {
+		const scgPrimary = loadJson('data/Works_SinisterChangingGirls/DataBases/db_Primary.json');
+		const pastDiversSemiPrimary = loadJson('data/Works_PastDivers/DataBases/db_SemiPrimary.json');
+		charactersModule.__setCharactersTestState({
+			charState: {
+				db: 'Primary',
+				workId: '#Works_SinisterChangingGirls',
+				records: scgPrimary,
+				workTypeDef: loadJson('data/Works_SinisterChangingGirls/DataBases/db_type.json'),
+				globalTypeDef,
+				workMeta: buildWorkMetaFixture('Works_SinisterChangingGirls'),
+				imageFields: []
+			}
+		});
+		const originalFetch = globalThis.fetch;
+		globalThis.fetch = async (input) => {
+			const url = String(input);
+			if (url.includes('Works_StardustVsKaleidoscope')) return new Response('{}', { status: 404, statusText: 'Not Found' });
+			if (url.includes('Works_PastDivers') && url.includes('SemiPrimary')) {
+				return new Response(JSON.stringify({ records: pastDiversSemiPrimary }), { status: 200 });
+			}
+			throw new Error(`Unexpected fetch in dblink 404 test: ${url}`);
+		};
+
+		try {
+			await charactersModule.renderDetail('#Works_SinisterChangingGirls', scgPrimary.find((r) => r?.Drc === 'E'));
+			const workTags = () => Array.from(document.querySelectorAll('.dblink-work')).map((node) => node.closest('.tag'));
+			const hiddenWork = () => workTags().find((tag) => tag?.textContent?.includes('星屑'));
+			await vi.waitFor(() => expect(hiddenWork()?.style.display).toBe('none'));
+			expect(workTags().some((tag) => tag && tag !== hiddenWork() && tag.style.display !== 'none')).toBe(true);
+		} finally {
+			globalThis.fetch = originalFetch;
+		}
+	});
+
 	it('does not render private records in detail view', async () => {
 		await charactersModule.renderDetail('#Works_PastDivers', {
 			...yayoiRecord,
@@ -1306,6 +1392,11 @@ describe('pages/characters.js UI output', () => {
 		};
 
 		try {
+			// 和名を言語なしの `Title` に持つ資料（UnibyteLive）も、JP 表示の見出しは和名になる
+			const { Title_JP: _jp, ...neutralTitleRecord } = numberTalesReferenceRecord;
+			await charactersModule.renderDetail('#Works_NumberTales', { ...neutralTitleRecord, Title: '和名だけの資料' });
+			expect(document.querySelector('#detail-title')?.textContent?.trim()).toBe('和名だけの資料');
+
 			await charactersModule.renderDetail('#Works_NumberTales', numberTalesReferenceRecord);
 		} finally {
 			globalThis.fetch = originalFetch;
@@ -1316,6 +1407,10 @@ describe('pages/characters.js UI output', () => {
 		expect(getBasicFieldValue('分類')).toBe('基本情報 / Basic Reference');
 		const profileSectionText = getSectionText('プロフィール/テキスト');
 		expect(profileSectionText).toContain('概要');
+		// Summary（共有）と Summary_JP / Summary_EN を 1 行の「概要」にまとめ、二重に出さない
+		const profileLabels = Array.from(getSectionNode('プロフィール/テキスト')?.querySelectorAll('.tag') || [])
+			.map((node) => node.textContent?.trim() || '');
+		expect(profileLabels.filter((label) => label === '概要')).toHaveLength(1);
 		expect(profileSectionText).toContain('本文ブロック');
 		expect(profileSectionText).toContain('普段人類がなんの違和感もなく数える数字だが');
 	});
@@ -1472,6 +1567,30 @@ describe('pages/characters.js UI output', () => {
 		await charactersModule.__renderListForTest(numberTalesReferenceRecords, '#Works_NumberTales', { imageFields: [] });
 		expect(getListTitles()).toContain('ナンバーテールズ');
 		expect(getListSubtitles()).toContain('NumberTales');
+	});
+
+	// 作品 DataBases の `$IndexDef`（Num）が References レイヤーの `$IndexDef`（Term_JP）を上書きすると、
+	// 語彙辞書のカードがリンクにならず直リンクも解決できない。レイヤー側の Index を優先すること
+	it('links references list cards by the layer index even when the work typedef declares its own index', async () => {
+		const layeredTypeDef = charactersModule.__mergeWorkAndLayerTypeDefForTest(numberTalesWorkTypeDef, sharedReferencesTypeDef);
+		expect(layeredTypeDef.$IndexDef?.hashTag).toBe('Term_JP');
+		charactersModule.__setCharactersTestState({
+			charState: {
+				db: 'Vocabulary',
+				workId: '#Works_NumberTales',
+				workTypeDef: layeredTypeDef,
+				globalTypeDef,
+				workMeta: numberTalesWorkMeta,
+				imageFields: []
+			}
+		});
+
+		await charactersModule.__renderListForTest(numberTalesVocabularyRecords, '#Works_NumberTales', { imageFields: [] });
+
+		const hrefs = Array.from(document.querySelectorAll('#list a[href]')).map((a) => a.getAttribute('href') || '');
+		expect(hrefs.some((href) => parseViewerHref(href).idxKey === 'Term_JP')).toBe(true);
+		// 一覧カードの Index は下部のチップだけに出す（右上バッジとの二重表示をやめた）
+		expect(document.querySelector('#list .grid-item__badge')).toBeNull();
 	});
 
 	it('renders NumberTales list headings using only the character name', async () => {
@@ -2222,5 +2341,147 @@ describe('pages/characters.js UI output', () => {
 		expect(countOccurrences(text, 'For Master Calling')).toBe(1);
 		expect(squashSpaces(text)).toContain(squashSpaces(thirdNumberTalesPrimaryRecord.ForMasterCalling_EN));
 		expect(squashSpaces(text)).not.toContain(squashSpaces(thirdNumberTalesPrimaryRecord.ForMasterCalling_JP));
+	});
+});
+
+// 会話シーン（#51）。公開 DB のキャラクターではなく、架空の 2 人と場面だけの合成フィクスチャで確かめる
+describe('pages/characters.js scene backlinks (#51)', () => {
+	const sceneTestA = { Num: 'scene-test-a', Name_JP: 'テストA' };
+	const sceneTestB = { Num: 'scene-test-b', Name_JP: 'テストB' };
+	const refA = { _DB: 'Primary', Num: 'scene-test-a' };
+	const refB = { _DB: 'Primary', Num: 'scene-test-b' };
+	const sharedScene = {
+		SceneId: 'scene-test-1',
+		Title_JP: 'テストの場面',
+		Title_EN: 'Test Scene',
+		Participants_DBLink: [refA, refB],
+		Lines: [
+			{ Speaker: { ...refA, label_JP: 'テストA' }, value_JP: 'いちばんめの台詞' },
+			{ hideText: 'fixture-mask' },
+			{ Speaker: { ...refB, label_JP: 'テストB' }, value_JP: 'にばんめの台詞' }
+		]
+	};
+	const privateScene = { SceneId: 'scene-test-private', isPrivate: true, Participants_DBLink: [refA] };
+	const otherDbScene = { SceneId: 'scene-test-other-db', Participants_DBLink: [{ _DB: 'Secondary', Num: 'scene-test-a' }] };
+	const otherWorkScene = { SceneId: 'scene-test-other-work', Participants_DBLink: [{ _Work: 'PastDivers', _DB: 'Primary', Num: 'scene-test-a' }] };
+	const scenes = [sharedScene, privateScene, otherDbScene, otherWorkScene];
+
+	const jsonResponse = (body) => new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
+	const setSceneState = (db, catalog, workMeta = numberTalesWorkMeta) => charactersModule.__setCharactersTestState({
+		workDbCatalogs: { Works_NumberTales: catalog.map((key) => ({ key })) },
+		charState: { db, workTypeDef: numberTalesWorkTypeDef, globalTypeDef, workMeta, imageFields: [] }
+	});
+
+	it('finds the same scene from both participants and skips private, other-DB and other-work scenes', () => {
+		const find = (rows, record, work, db) => findScenesForRecord(rows, record, work, db, {
+			normalizeWorkKey: workKeyForURL,
+			isPublicCharacterRecord: (row) => row.isPrivate !== true
+		});
+		expect(find(scenes, sceneTestA, '#Works_NumberTales', 'Primary').map((s) => s.SceneId)).toEqual(['scene-test-1']);
+		expect(find(scenes, sceneTestB, '#Works_NumberTales', 'Primary').map((s) => s.SceneId)).toEqual(['scene-test-1']);
+		expect(find(scenes, sceneTestA, '#Works_NumberTales', 'Secondary').map((s) => s.SceneId)).toEqual(['scene-test-other-db']);
+		expect(find(scenes, { Num: 'nobody' }, '#Works_NumberTales', 'Primary')).toEqual([]);
+		expect(find(scenes, sharedScene, '#Works_NumberTales', 'Scene')).toEqual([]);
+	});
+
+	it('shows a scene link on the character sheet when the Scene DB is public', async () => {
+		setSceneState('Primary', ['Primary', 'Scene']);
+		const requested = [];
+		const originalFetch = globalThis.fetch;
+		globalThis.fetch = async (input) => {
+			const url = String(input);
+			requested.push(url);
+			if (url.includes('/db/Scene')) return jsonResponse({ records: scenes });
+			throw new Error(`Unexpected fetch in scene backlinks test: ${url}`);
+		};
+		try {
+			await charactersModule.renderDetail('#Works_NumberTales', sceneTestA);
+			await vi.waitFor(() => expect(getSectionNode('登場する会話シーン')).not.toBeNull());
+		} finally {
+			globalThis.fetch = originalFetch;
+		}
+
+		const section = getSectionNode('登場する会話シーン');
+		expect(section).not.toBeNull();
+		const links = Array.from(section.querySelectorAll('a'));
+		expect(links.map((a) => a.textContent.trim())).toEqual(['テストの場面']);
+		const href = new URL(links[0].getAttribute('href'), 'http://127.0.0.1');
+		expect(href.searchParams.get('c')).toBe('NumberTales/Scene/SceneId:scene-test-1');
+		const sceneIndexDef = numberTalesReferencesTypeDef.$IndexDef_Scene;
+		expect(charactersModule.__recordMatchesIndexQueryForTest(sharedScene, sceneIndexDef, 'scene-test-1', 'SceneId')).toBe(true);
+		expect(requested.filter((url) => url.includes('/db/Scene'))).toHaveLength(1);
+	});
+
+	it('renders the current character before Scene responds and ignores a detached detail', async () => {
+		setSceneState('Primary', ['Primary', 'Scene']);
+		const pending = [];
+		const originalFetch = globalThis.fetch;
+		globalThis.fetch = (input) => String(input).includes('/db/Scene')
+			? new Promise((resolve) => pending.push(resolve))
+			: originalFetch(input);
+		try {
+			await charactersModule.renderDetail('#Works_NumberTales', sceneTestA);
+			const previous = document.querySelector('#detail .detail');
+			await charactersModule.renderDetail('#Works_NumberTales', sceneTestB);
+			const current = document.querySelector('#detail .detail');
+			expect(current).not.toBe(previous);
+			expect(current.textContent).toContain('テストB');
+			expect(previous.isConnected).toBe(false);
+			await vi.waitFor(() => expect(pending).toHaveLength(2));
+			pending[1](jsonResponse({ records: [{ ...sharedScene, Title_JP: 'fixture-current' }] }));
+			await vi.waitFor(() => expect(getSectionNode('登場する会話シーン')?.textContent).toContain('fixture-current'));
+			pending[0](jsonResponse({ records: scenes }));
+			await new Promise(setImmediate);
+			expect(document.querySelectorAll('#detail .detail')).toHaveLength(1);
+			expect(current.textContent).not.toContain('テストの場面');
+		} finally {
+			globalThis.fetch = originalFetch;
+		}
+	});
+
+	it('fetches nothing and shows no section while the Scene DB is hidden', async () => {
+		setSceneState('Primary', ['Primary']);
+		const requested = [];
+		const originalFetch = globalThis.fetch;
+		globalThis.fetch = async (input) => {
+			requested.push(String(input));
+			throw new Error(`Unexpected fetch in hidden scene test: ${input}`);
+		};
+		try {
+			await charactersModule.renderDetail('#Works_NumberTales', sceneTestA);
+		} finally {
+			globalThis.fetch = originalFetch;
+		}
+		expect(getSectionNode('登場する会話シーン')).toBeNull();
+		expect(requested.filter((url) => url.includes('/db/Scene'))).toEqual([]);
+	});
+
+	it('renders scene lines in order with the speaker label', async () => {
+		const sceneWorkMeta = {
+			...numberTalesWorkMeta,
+			Databases: { ...numberTalesWorkMeta.Databases, ...loadJson('data/Works_NumberTales/References/db_meta.json').Databases }
+		};
+		setSceneState('Scene', ['Primary', 'Scene'], sceneWorkMeta);
+		const originalFetch = globalThis.fetch;
+		globalThis.fetch = async (input) => {
+			const url = String(input);
+			if (url.includes('/data/Works_NumberTales/References/db_type.json')) return jsonResponse(numberTalesReferencesTypeDef);
+			if (url.includes('/data/References/db_type.json')) return jsonResponse(sharedReferencesTypeDef);
+			if (url.includes('/data/References/db_meta.json')) return jsonResponse(sharedReferencesMeta);
+			throw new Error(`Unexpected fetch in scene lines test: ${url}`);
+		};
+		try {
+			await charactersModule.renderDetail('#Works_NumberTales', sharedScene);
+		} finally {
+			globalThis.fetch = originalFetch;
+		}
+		const text = document.querySelector('#detail')?.textContent || '';
+		const first = text.indexOf('テストA：いちばんめの台詞');
+		const masked = text.indexOf('fixture-mask');
+		const second = text.indexOf('テストB：にばんめの台詞');
+		expect(first).toBeGreaterThan(-1);
+		expect(masked).toBeGreaterThan(first);
+		expect(second).toBeGreaterThan(masked);
+		expect(getSectionNode('登場する会話シーン')).toBeNull();
 	});
 });

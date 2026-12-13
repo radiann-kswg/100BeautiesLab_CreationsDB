@@ -228,6 +228,7 @@
   - 保留 4 枚の扱い（`2alt` 用エントリ追加 / `earingBack` の複数画像対応 / `halo99` 用エントリ追加 / `tag/` の正式化）
 
 - **追加の外見確認**: #87・#114 はクローズ。#61 は既存外見パッチで作者確認済みの観察を1件から収録する案。#63 は参考用画像3人分の割当を作者確認し、画像対応表と衣装別選定は `addon-ai-tag` と CreationsAI で追う。#88 は日英原典・配布・清書の対象2点が確認済みで OPEN。着衣差分は #77 で継続する。 [AIヒント品質の検討](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/addon-ai-tag/_work_in_progress/2026-12-09_progress_ai-hint-quality.md)
+- **分節尾とヘイロー**: フジ・トレッド・トリニティアの原典、部位図の配布、VisionReviewの計測と合同の採否を照合し、4組のPRブランチをローカルで統合した。 [調査・統合ログ](./2026-12-09_progress_scorpion-tail-halo-quality.md)・[ドラフトPR 5件の日本語概要](./2026-12-09_pr-summary-tail-halo-ja.md)
 - **#67 の入力待ち**: SemiPrimary `216-cub`、SelfSecondary の 148・216 は外見原本の入力後に AIHints を再評価する。対象 30 件の補完と公開 manifest の検証は完了。詳細は README の退避記録を参照。
 
 ### T-24 🟡 Localization の入力（Summary 残 7 件ほか）— **2 ログに跨るタスク**

@@ -15,6 +15,15 @@
       "DB_Layer": "References",
       "DB_Summary": "ナンバーテールズの世界観に関する基本資料。",
       "DB_Summary_EN": "Basic reference materials for the NumberTales world setting."
+    },
+    "#Ref_Scene": {
+      "AI_Optout": true,
+      "DB_Hidden": true,
+      "DB_Label_JP": "会話シーン",
+      "DB_Label_EN": "Scenes",
+      "DB_Layer": "References",
+      "DB_Summary": "複数のキャラクターが登場する会話の場面をまとめた資料。",
+      "DB_Summary_EN": "Conversation scenes featuring more than one character."
     }
   }
 }

@@ -54,17 +54,18 @@ import '../lib/basic-renders/def-object-common.js';
 import '../lib/basic-renders/faction.js?v=2026.12.09.3';
 import '../lib/basic-renders/baseArea.js';
 import '../lib/basic-renders/termOrigin.js?v=2026.12.09.3';
-import '../lib/basic-renders/keyedDialogue.js';
+import '../lib/basic-renders/keyedDialogue.js?v=2026.12.11.1';
 import '../lib/section-renders/appearanceDetail.js';
 import '../lib/section-renders/colorPalette.js';
 import '../lib/section-renders/thisMasters.js';
+import '../lib/section-renders/scene-backlinks.js';
 import '../lib/section-renders/specStatsHelpers.js';
 import '../lib/section-renders/abilityStats.js';
 import '../lib/section-renders/streamingActivity.js';
 import '../lib/section-renders/specStats.js';
 import '../lib/section-renders/arcanumSpec.js';
 import '../lib/section-renders/relation.js';
-import '../lib/section-renders/dblink.js';
+import '../lib/section-renders/dblink.js?v=2026.12.13.1';
 // 下の 2 本は本 PR で公開 API が増えた（resolveDBCrossLinkPathAll / AI 生成バッジの helper）。
 // characters.html の asset-version と同じ値をクエリに付け、古いモジュールのキャッシュと組み合わさらないようにする。
 import '../lib/section-renders/dbcrosslinkpath.js?v=2026.12.03.3';
@@ -235,6 +236,10 @@ export function __collectIndexEntriesForTest(source, indexDef, metaForLookup = n
 	return collectIndexEntries(source, indexDef, metaForLookup, globalDefType, options);
 }
 
+export function __mergeWorkAndLayerTypeDefForTest(workTypeDef, layeredTypeDef) {
+	return mergeWorkAndLayerTypeDef(workTypeDef, layeredTypeDef);
+}
+
 export function __buildIndexIdentifierForTest(entries, rootKey = '') {
 	return buildIndexIdentifier(entries, rootKey);
 }
@@ -347,10 +352,11 @@ function mapDbNameToImageDir(dbName, layer = '') {
 
 function getRecordTitleKey(rec, secondary = false) {
 	const english = ['Name_EN', 'FormalName_EN', 'Title_EN', 'Term_EN'];
-	const japanese = ['Name_JP', 'FormalName_JP', 'ModelName_JP', 'Title_JP', 'Term_JP'];
+	// 言語なしの `Title`（References の和英共通項目。和名が入る）は JP 側の最後に置く
+	const japanese = ['Name_JP', 'FormalName_JP', 'ModelName_JP', 'Title_JP', 'Term_JP', 'Title'];
 	const en = getCurrentPageLanguage() === 'en';
 	const order = secondary
-		? (en ? ['Name_JP', 'FormalName_JP', 'Term_JP', 'Title_JP', 'Name_EN', 'FormalName_EN', 'Term_EN', 'Title_EN', 'ModelNumber']
+		? (en ? ['Name_JP', 'FormalName_JP', 'Term_JP', 'Title_JP', 'Title', 'Name_EN', 'FormalName_EN', 'Term_EN', 'Title_EN', 'ModelNumber']
 			: ['Name_EN', 'FormalName_EN', 'Term_EN', 'Title_EN', 'ModelNumber'])
 		: (en ? [...english, ...japanese] : [...japanese, ...english]);
 	return order.find(key => typeof rec?.[key] === 'string' && rec[key].trim());
@@ -464,6 +470,20 @@ function mergeTypeDefSources(primaryTypeDef, secondaryTypeDef) {
 			? { $VarsDef: { ...secondaryVars, ...primaryVars } }
 			: {})
 	};
+}
+
+/**
+ * 作品 DataBases の typedef に DB レイヤー（References 等）の typedef を重ねる
+ * - 基本は作品側優先（`mergeTypeDefSources`）だが、`$IndexDef` だけはレイヤー側を採る。
+ *   作品の `$IndexDef`（Num 等）が残ると、References の DB（Term_JP）がカードのリンクも直リンクも解決できない
+ * @param {Object} workTypeDef - 作品 DataBases の typedef
+ * @param {Object} layeredTypeDef - 作品レイヤー + 共有レイヤーを合成した typedef
+ * @returns {Object}
+ */
+function mergeWorkAndLayerTypeDef(workTypeDef, layeredTypeDef) {
+	const merged = mergeTypeDefSources(workTypeDef, layeredTypeDef);
+	if (layeredTypeDef?.$IndexDef) merged.$IndexDef = layeredTypeDef.$IndexDef;
+	return merged;
 }
 
 function inferImageFolderHint(fieldName) {
@@ -2108,16 +2128,30 @@ function collectIndexEntries(source, indexDef, metaForLookup = null, globalDefTy
 		return sortEntries([...entries, ...collectAliasEntries()]);
 	}
 
+	const isBlank = (v) => v === null || v === undefined || v === '';
+	// `$alt`（例: Term_JP）: 主キーが空のレコードは代替キーで識別する。SW は References レイヤーの
+	// field `$alt` を穴埋めしないため、Index 側で宣言して一覧・直リンク照合の両方に効かせる
+	const firstFilled = (keys) => keys.map((k) => source?.[k]).find((v) => !isBlank(v));
+	const toKeys = (raw) => (Array.isArray(raw) ? raw : [raw]).filter((k) => typeof k === 'string' && k.trim()).map((k) => k.trim());
+	const ownValue = firstFilled([rootKey, ...toKeys(indexDef.$alt)]);
 	const rawValue = context === 'value'
-		? (source?.[rootKey] === null || source?.[rootKey] === undefined || source?.[rootKey] === '' ? source : source?.[rootKey])
-		: (source?.[rootKey] === null || source?.[rootKey] === undefined || source?.[rootKey] === '' ? source?.Num : source?.[rootKey]);
-	const formatted = formatValueForDisplay(rawValue, {}, metaForLookup, globalDefType, {
+		? (isBlank(ownValue) ? source : ownValue)
+		: (isBlank(ownValue) ? source?.Num : ownValue);
+	const formatIndexValue = (fieldKey) => String(formatValueForDisplay(rawValue, {}, metaForLookup, globalDefType, {
 		schemaType: rootType,
-		fieldKey: rootKey
-	});
-	const text = String(formatted ?? '').trim();
+		fieldKey
+	}) ?? '').trim();
 	const rawIndexValue = (rawValue === null || rawValue === undefined) ? '' : String(rawValue).trim();
+	let text = formatIndexValue(rootKey);
+	// エイリアス Index（例: Drc_Alt）は自前の辞書を持たず、主 Index の `$dict`（Directions）を継ぐ。
+	// 自キーで引けず生値のままなら、継いだ辞書名で 1 回だけ引き直す
+	const dictName = typeof indexDef.$dict === 'string' ? indexDef.$dict.trim() : '';
+	if (dictName && dictName !== rootKey && text === rawIndexValue) text = formatIndexValue(dictName);
 	if (!text || !rawIndexValue) return sortEntries(collectAliasEntries());
+	// `$langPair`（例: ["Title_EN", "Term_EN"]）を宣言した Index は、ピルに最初に値のある対訳を併記する。
+	// 識別値（value）は主キーのまま
+	const pairText = context === 'record' ? String(firstFilled(toKeys(indexDef.$langPair)) ?? '').trim() : '';
+	if (pairText && pairText !== text) text = getCurrentPageLanguage() === 'en' ? `${pairText} / ${text}` : `${text} / ${pairText}`;
 
 	const label = getIndexLabel(indexDef) || '';
 	return sortEntries([{
@@ -5155,6 +5189,7 @@ function getUiCopyByLanguage(lang) {
 			profile: 'Profile',
 			specSection: 'Specs / Abilities',
 			relatedInfo: 'Related Info',
+			sceneAppearances: 'Scenes',
 			detail: 'Details',
 			privateTitle: 'Private',
 			privateBody: 'This character is private.',
@@ -5193,6 +5228,7 @@ function getUiCopyByLanguage(lang) {
 		profile: 'プロフィール/テキスト',
 		specSection: 'スペック/能力',
 		relatedInfo: '関連情報',
+		sceneAppearances: '登場する会話シーン',
 		detail: '詳細',
 		privateTitle: '非公開',
 		privateBody: 'このキャラクターは非公開です。',
@@ -5294,9 +5330,12 @@ async function renderSelectionMeta(workKey, dbKey) {
 	const root = $('#meta-overview');
 	if (!root) return;
 
+	// 代表画像の解決（resolveImagesRootOverride）は globalMetaCache の Works_ImagesDir を読むため、
+	// 先に読み終えておく（直リンク初回で `Works_CommonReferences/Images` へ誤って取りに行っていた）
 	const [works, dbs] = await Promise.all([
 		listWorks(),
-		listWorkDBs(workKey)
+		listWorkDBs(workKey),
+		fetchGlobalMeta()
 	]);
 
 	const work = Array.isArray(works)
@@ -6022,8 +6061,6 @@ async function renderList(records, workId, onOpen, imageFields = null) {
 		// Index chip (schema-driven via typedef $IndexDef)
 		const indexChipItems = buildIndexChipItems(r, indexDef, metaForLookup, globalDefType, 'list');
 		const mainRootKey = String(indexDef?.hashTag || '').trim();
-		// カード角のバッジ: 主Index のテキスト（無ければ先頭チップ）。チップ側の表示はそのまま残す
-		const badgeText = (indexChipItems.find(it => String(it?.rootKey || '') === mainRootKey) || indexChipItems[0])?.text || '';
 		if (indexChipItems.length) {
 			const cur = getQS();
 			const db = window?.__CHAR_STATE__?.db || cur.db || 'Primary';
@@ -6070,7 +6107,6 @@ async function renderList(records, workId, onOpen, imageFields = null) {
 			},
 			onclick: (ev) => onOpen(r, ev)
 		}, [
-			badgeText ? el('span', { class: 'grid-item__badge' }, [badgeText]) : null,
 			img ? el('img', {
 				class: 'thumb',
 				alt: `${title} thumbnail`,
@@ -6172,7 +6208,7 @@ async function loadDetailRenderContext(workId, dbName, cached = {}) {
 		])
 		: [{}, {}, {}];
 	const layeredTypeDef = mergeTypeDefSources(workLayerTypeDef, sharedLayerTypeDef);
-	const workTypeDef = mergeTypeDefSources(rawWorkTypeDef, layeredTypeDef);
+	const workTypeDef = mergeWorkAndLayerTypeDef(rawWorkTypeDef, layeredTypeDef);
 
 	// workMeta / globalMeta の $VarsDef を統合（EnumLink / ListLink の共通辞書を参照しやすくする）
 	// shared layer の db_meta.json.$VarsDef も合流する（例: References の $EnumDef_Category）
@@ -7351,7 +7387,9 @@ export async function renderDetail(workId, rec) {
 
 			// profile/relations/DBLinkResolved は個別表示する
 			if (rec.Summary_JP && !isPromotedSubFieldKey('Summary_JP')) s.add('Summary_JP');
-			if (rec.Summary && !isPromotedSubFieldKey('Summary')) s.add('Summary');
+			// 概要はプロフィール節の先頭に出す。typedef が base キー `Summary` だけを宣言していても
+			// （References）、`Summary_JP` / `_EN` しか持たないレコードを汎用行で再表示しない
+			if ((rec.Summary || rec.Summary_JP || rec.Summary_EN) && !isPromotedSubFieldKey('Summary')) s.add('Summary');
 			if (rec.Relation && !isPromotedSubFieldKey('Relation')) s.add('Relation');
 			for (const k of Object.keys(rec || {})) {
 				if (!/^Relation(?:Original)?To_/.test(k)) continue;
@@ -7445,6 +7483,29 @@ export async function renderDetail(workId, rec) {
 
 		const toDisplayNode = (k, v, schemaType = null, schemaDisplay = null) => {
 			if (v instanceof Node) return v;
+
+			// トップレベルの台詞リスト（例: 会話シーンの `Lines`）も、子要素の台詞リストと同じ
+			// keyedDialogue 整形で 1 行ずつ出す（話し手・キーの接頭辞を落とさないため）
+			if (Array.isArray(v)) {
+				const keyedDialogue = globalThis.KeyedDialogueRenderer;
+				const rawType = fieldTypeMap?.[k] ?? schemaType;
+				const lookup = { workMeta: metaForLookup, globalDefType };
+				if (keyedDialogue?.isKeyedDialogueListType?.(rawType, lookup)) {
+					const formatItem = (item) => formatValueForDisplay(item, fieldLabelMap, metaForLookup, globalDefType, {
+						schemaType, display: schemaDisplay, fieldKey: k, recordContext: rec
+					});
+					const lines = v
+						.map((item) => isMaskedValue(item) ? formatItem(item) : keyedDialogue.formatKeyedDialogueItem(item, {
+							...lookup,
+							pageLang: getCurrentPageLanguage(),
+							schemaType: rawType,
+							fallbackFormat: formatItem
+						}))
+						.map((text) => String(text ?? '').trim())
+						.filter(Boolean);
+					if (lines.length) return preWrapText(lines.join('\n'));
+				}
+			}
 
 			// typedef 上で「子フィールド定義が存在するobject」は、子ごとに表示（[object Object]回避 + 分離表示）
 			if (
@@ -8181,6 +8242,7 @@ export async function renderDetail(workId, rec) {
 			metaForLookup,
 			globalDefType
 		);
+		const sceneBacklinksSlot = el('span', { hidden: '' });
 
 		// クイックステータス（キャラ紹介ページ風ヒーロー帯の要約タイル）
 		// - 既存の基本情報テーブル/各セクションは一切変更せず、名前見出し直下に「加算」で要約タイルを表示する
@@ -8218,6 +8280,7 @@ export async function renderDetail(workId, rec) {
 			specSection,
 			profileSection,
 			referenceConnectionsSection,
+			sceneBacklinksSlot,
 			...subFieldSections,
 			!renderedSubFieldKeySet.has('Relation') && rec.Relation && (rec.Relation.Related || rec.Relation.Commented)
 				? renderRelations(rec.Relation, fieldLabelMap, metaForLookup, globalDefType, fieldDisplayMap, { containerKey: 'Relation', fieldTypeMap })
@@ -8235,6 +8298,17 @@ export async function renderDetail(workId, rec) {
 		const content = el('div', { class: 'detail-hero__content', tabindex: 0, role: 'region', 'aria-label': ui().detail }, [heroMain, body]);
 		const hero = el('div', { class: 'detail-hero detail-hero__frame' }, [media, content]);
 		mount.appendChild(el('div', { class: 'detail' }, [hero]));
+		// キャラ本体を先に表示し、シーンはこの詳細の枠にだけ反映する。
+		const sceneBacklinks = getCharacterSectionRendererRegistry()?.renderNamedSectionRenderer('sceneBacklinksSection', rec, {
+			workId, dbName,
+			helpers: { sceneApi: { listWorkDBs, fetchDB, normalizeWorkKey, isPublicCharacterRecord, getCurrentPageLanguage,
+				buildViewerNavigationHref, openViewerNavigation, el, createDetailTagGrid, title: ui().sceneAppearances } }
+		});
+		void Promise.resolve(sceneBacklinks).then((section) => {
+			if (!sceneBacklinksSlot.isConnected) return;
+			if (section) sceneBacklinksSlot.replaceWith(section);
+			else sceneBacklinksSlot.remove();
+		});
 
 		// デバッグ: 画面内に「生コード（例: FemaleNeutral）」が残っている箇所を自動検出
 		// - 辞書解決自体は成功しているのに表示が変わらない場合、どのDOMノードが raw を出しているかを特定する
@@ -9383,7 +9457,7 @@ async function reloadInternal(showLoading = true) {
 			])
 			: [{}, {}];
 		const layeredTypeDef = mergeTypeDefSources(workLayerTypeDef, sharedLayerTypeDef);
-		const effectiveWorkTypeDef = mergeTypeDefSources(workTypeDef, layeredTypeDef);
+		const effectiveWorkTypeDef = mergeWorkAndLayerTypeDef(workTypeDef, layeredTypeDef);
 
 		const imageExtractStart = performance.now();
 		const imageFields = extractImageFields(effectiveWorkTypeDef, globalTypeDef);

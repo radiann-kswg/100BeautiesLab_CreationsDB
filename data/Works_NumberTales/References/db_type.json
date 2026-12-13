@@ -1,4 +1,5 @@
 {
+  "$IndexDef_Scene": { "hashTag": "SceneId", "$type": "#String", "hashTag_JP": "場面ID", "hashTag_EN": "Scene ID" },
   "$DefType": [
     {
       "hashTag": "Images",
@@ -25,6 +26,26 @@
       "$display": { "section": "images", "tagSpace": "internal" },
       "hashTag_JP": "画像",
       "hashTag_EN": "Images"
+    },
+    {
+      "hashTag": "SceneId",
+      "$type": "#Index",
+      "hashTag_JP": "場面ID",
+      "hashTag_EN": "Scene ID",
+      "$display": { "section": "basic" }
+    },
+    {
+      "hashTag": "Participants_DBLink",
+      "$type": "$Def_DBLinkRef[]|#Null",
+      "hashTag_JP": "登場人物",
+      "hashTag_EN": "Participants"
+    },
+    {
+      "hashTag": "Lines",
+      "$type": "$Def_SceneLine[]|#Null",
+      "hashTag_JP": "会話",
+      "hashTag_EN": "Lines",
+      "$display": { "section": "profile" }
     }
   ]
 }
