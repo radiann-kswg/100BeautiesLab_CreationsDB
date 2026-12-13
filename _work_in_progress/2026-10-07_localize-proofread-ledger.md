@@ -102,6 +102,7 @@
 | 2026-12-09 | NTS-22 の光輪属性3件（A） | PR #129 の日英差分、設定画・コアフォルダ公式画 | fix 0 / suggest 0。大小・配色・前後の対応を照合 | 扇一春 / codex/fix-numbertales-fruit-tread |
 | 2026-12-09 | NTS-22 の光輪属性3件の改訂（A） | 作者の構成説明（2円2線）、コアフォルダ公式画1〜3の GPT 観察 | fix 1（関係代名詞の係り先を明確化）/ suggest 0。太陽・月・惑星軌道・衛星軌道の位置と色を照合 | 扇一春 / codex/fix-numbertales-fruit-tread |
 | 2026-12-10 | NTS-22 の光輪属性の再改訂（Overview・Color・Shape） | 作者の回答（円と軌道を太陽・月ごとに分ける、橙と金の二重円、満月・月食で月、日食で太陽が変化） | fix 0 / suggest 0。日英の対応と既存の Position との整合を照合 | 扇一春 / codex/fix-numbertales-fruit-tread |
+| 2026-12-13 | SCG-WSW の外見と配色の追加分44組（A） | 5e4781c1・設定画と作者の形態指定・DeepL 未使用 | fix 0 / suggest 0。釈放前後と豹変前後の対応、本人基準の左右、色の適用部位を照合 | Codex（扇一春）/ main・develop |
 
 ## 台帳の更新
 
