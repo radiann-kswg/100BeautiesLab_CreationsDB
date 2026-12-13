@@ -362,6 +362,23 @@
 - `resolveIndexDefForDb(ctx, dbName)` は `enrichRecords()` / `searchRecords()` / `normalizeRecordByTypeDef()` の `#Index` 正規化・整形すべてで共通に使われます。
 - UI側 `getWorkIndexField(workKey, globalMeta, dbName)` も同じ規則で `state.workTypeDef` からDB固有Indexを解決します。
 
+スカラー型の `$IndexDef` には、次の 2 つのキーを任意で書けます（2026-12-13 新設。UI の `collectIndexEntries()` だけが読みます）。
+
+- `$alt`（文字列または配列）: 主キーが空のレコードを、代替キーの値で識別します。一覧のリンクと直リンクの照合の両方に効きます。直リンクのキー名は主キーのままです（例: `Title_JP:<Term_JP の値>`）。
+- `$langPair`（文字列または配列）: ピルに対訳を `JP / EN` で併記します（EN 表示では `EN / JP`）。候補のうち最初に値があるキーを使います。識別値は変わりません。
+
+```jsonc
+// data/References/db_type.json（創作基本資料 DB）
+"$IndexDef_Reference": {
+  "hashTag": "Title_JP", "$type": "#String",
+  "$alt": ["Title", "Term_JP"],             // 言語なしの Title（UnibyteLive）や Term_*（FLI）の資料も識別できる
+  "$langPair": ["Title_EN", "Term_EN"],
+  "hashTag_JP": "資料名", "hashTag_EN": "Reference Title"
+}
+```
+
+field 側の `$alt`（`$DefType`）と別に Index へ書くのは、SW が References レイヤーの typedef を読まず、field 側の `$alt` の穴埋めがこの DB では起きないためです。
+
 #### 3.5.2 エイリアスIndex（複数Index、2026-07-13 新設）
 
 1レコードが主Indexに加えて互換番号・別体系の識別子を持つ場合（例: アンオースドロジカの `LogicAlt`）、`$DefType` のトップレベルで `#Index` 型を宣言した field は、現在のDBで解決された `$IndexDef` の rootKey **以外**であれば自動的に「エイリアスIndex」として扱われます。専用の宣言キーは不要です。

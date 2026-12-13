@@ -136,9 +136,11 @@
   color: var(--muted);
   background: transparent;
 }
-.relmap__preset:hover:not(:disabled) {
-  border-color: var(--border-strong);
-  color: var(--fg);
+@media (hover: hover) and (pointer: fine) {
+  .relmap__preset:hover:not(:disabled) {
+    border-color: var(--border-strong);
+    color: var(--fg);
+  }
 }
 .relmap__preset.is-active {
   border-color: var(--accent);
@@ -536,8 +538,10 @@
   line-height: 1;
   transition: transform 0.2s ease, color 0.2s ease;
 }
-.relmap__aux summary:hover::after {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .relmap__aux summary:hover::after {
+    color: var(--accent);
+  }
 }
 .relmap__aux summary:focus-visible {
   outline: 2px solid var(--accent);

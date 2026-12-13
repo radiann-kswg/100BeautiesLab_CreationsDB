@@ -701,6 +701,53 @@ describe('pages/characters.js UI output', () => {
 		expect(pillTexts.some((text) => text === '番号: 1')).toBe(true);
 	});
 
+	// エイリアス Index（`Drc_Alt`）は主 Index（`Drc`）の `$dict: "Directions"` を継ぐ。
+	// 自前の `$dict` が無くても、主 Index の辞書で「方角(別義): UN」→「北天」へ解決されること
+	it('resolves alias index pills through the primary index dictionary', async () => {
+		const scgRecords = loadJson('data/Works_SinisterChangingGirls/DataBases/db_PrimaryStabilities.json');
+		charactersModule.__setCharactersTestState({
+			charState: {
+				db: 'PrimaryStabilities',
+				workId: '#Works_SinisterChangingGirls',
+				records: scgRecords,
+				workTypeDef: loadJson('data/Works_SinisterChangingGirls/DataBases/db_type.json'),
+				globalTypeDef,
+				workMeta: buildWorkMetaFixture('Works_SinisterChangingGirls'),
+				imageFields: []
+			}
+		});
+
+		await charactersModule.renderDetail('#Works_SinisterChangingGirls', scgRecords.find((r) => r?.Drc_Alt === 'UN'));
+
+		const pillTexts = Array.from(document.querySelectorAll('.pill')).map((node) => node.textContent?.trim() || '');
+		const altPill = pillTexts.find((text) => text.startsWith('方角(別義)'));
+		expect(altPill).toContain('北天');
+		expect(altPill).not.toMatch(/:\s*UN$/);
+	});
+
+	// 創作基本資料（Reference）は `$IndexDef_Reference`（Title_JP）で識別し、`$langPair` で Title_EN を併記する。
+	// 直リンクの値は Title_JP のまま。対訳が無いレコードは併記しない
+	it('pairs the Title_EN translation on the Reference index pill while linking by Title_JP', () => {
+		const indexDef = sharedReferencesTypeDef.$IndexDef_Reference;
+		const [entry] = charactersModule.__collectIndexEntriesForTest({ Title_JP: '資料A', Title_EN: 'Doc A' }, indexDef);
+		expect(entry.value).toBe('資料A');
+		expect(entry.text).toBe('資料名: 資料A / Doc A');
+
+		const [jpOnly] = charactersModule.__collectIndexEntriesForTest({ Title_JP: '資料A' }, indexDef);
+		expect(jpOnly.text).toBe('資料名: 資料A');
+
+		// Term_* で書かれた資料（FLI）は `$alt` / `$langPair` の候補で識別・併記し、直リンクでも引ける
+		const termRecord = { Term_JP: '用語B', Term_EN: 'Term B' };
+		const [termEntry] = charactersModule.__collectIndexEntriesForTest(termRecord, indexDef);
+		expect(termEntry.keyPath).toBe('Title_JP');
+		expect(termEntry.text).toBe('資料名: 用語B / Term B');
+		expect(charactersModule.__recordMatchesIndexQueryForTest(termRecord, indexDef, '用語B', 'Title_JP')).toBe(true);
+
+		// 言語なしの Title で書かれた資料（UnibyteLive）も同じく識別できる
+		const [titleEntry] = charactersModule.__collectIndexEntriesForTest({ Title: '資料C', Title_EN: 'Doc C' }, indexDef);
+		expect(titleEntry.text).toBe('資料名: 資料C / Doc C');
+	});
+
 	it('renders secondary metadata fields in a dedicated detail section', async () => {
 		charactersModule.__setCharactersTestState({
 			charState: {
@@ -1261,6 +1308,43 @@ describe('pages/characters.js UI output', () => {
 		expect(beastSection?.textContent || '').toContain('心獣状態に関する概要');
 	});
 
+	// 非公開作品（Works_Hidden）への `*_DBLink` は SW が 404 を返す。作品名つきの「⇒ …」を残さず隠すこと。
+	// 通信失敗とは区別する（404 以外は判断不能として残す）
+	it('hides DBLink tags whose target work answers 404 and keeps the others', async () => {
+		const scgPrimary = loadJson('data/Works_SinisterChangingGirls/DataBases/db_Primary.json');
+		const pastDiversSemiPrimary = loadJson('data/Works_PastDivers/DataBases/db_SemiPrimary.json');
+		charactersModule.__setCharactersTestState({
+			charState: {
+				db: 'Primary',
+				workId: '#Works_SinisterChangingGirls',
+				records: scgPrimary,
+				workTypeDef: loadJson('data/Works_SinisterChangingGirls/DataBases/db_type.json'),
+				globalTypeDef,
+				workMeta: buildWorkMetaFixture('Works_SinisterChangingGirls'),
+				imageFields: []
+			}
+		});
+		const originalFetch = globalThis.fetch;
+		globalThis.fetch = async (input) => {
+			const url = String(input);
+			if (url.includes('Works_StardustVsKaleidoscope')) return new Response('{}', { status: 404, statusText: 'Not Found' });
+			if (url.includes('Works_PastDivers') && url.includes('SemiPrimary')) {
+				return new Response(JSON.stringify({ records: pastDiversSemiPrimary }), { status: 200 });
+			}
+			throw new Error(`Unexpected fetch in dblink 404 test: ${url}`);
+		};
+
+		try {
+			await charactersModule.renderDetail('#Works_SinisterChangingGirls', scgPrimary.find((r) => r?.Drc === 'E'));
+			const workTags = () => Array.from(document.querySelectorAll('.dblink-work')).map((node) => node.closest('.tag'));
+			const hiddenWork = () => workTags().find((tag) => tag?.textContent?.includes('星屑'));
+			await vi.waitFor(() => expect(hiddenWork()?.style.display).toBe('none'));
+			expect(workTags().some((tag) => tag && tag !== hiddenWork() && tag.style.display !== 'none')).toBe(true);
+		} finally {
+			globalThis.fetch = originalFetch;
+		}
+	});
+
 	it('does not render private records in detail view', async () => {
 		await charactersModule.renderDetail('#Works_PastDivers', {
 			...yayoiRecord,
@@ -1308,6 +1392,11 @@ describe('pages/characters.js UI output', () => {
 		};
 
 		try {
+			// 和名を言語なしの `Title` に持つ資料（UnibyteLive）も、JP 表示の見出しは和名になる
+			const { Title_JP: _jp, ...neutralTitleRecord } = numberTalesReferenceRecord;
+			await charactersModule.renderDetail('#Works_NumberTales', { ...neutralTitleRecord, Title: '和名だけの資料' });
+			expect(document.querySelector('#detail-title')?.textContent?.trim()).toBe('和名だけの資料');
+
 			await charactersModule.renderDetail('#Works_NumberTales', numberTalesReferenceRecord);
 		} finally {
 			globalThis.fetch = originalFetch;
@@ -1318,6 +1407,10 @@ describe('pages/characters.js UI output', () => {
 		expect(getBasicFieldValue('分類')).toBe('基本情報 / Basic Reference');
 		const profileSectionText = getSectionText('プロフィール/テキスト');
 		expect(profileSectionText).toContain('概要');
+		// Summary（共有）と Summary_JP / Summary_EN を 1 行の「概要」にまとめ、二重に出さない
+		const profileLabels = Array.from(getSectionNode('プロフィール/テキスト')?.querySelectorAll('.tag') || [])
+			.map((node) => node.textContent?.trim() || '');
+		expect(profileLabels.filter((label) => label === '概要')).toHaveLength(1);
 		expect(profileSectionText).toContain('本文ブロック');
 		expect(profileSectionText).toContain('普段人類がなんの違和感もなく数える数字だが');
 	});
@@ -1474,6 +1567,30 @@ describe('pages/characters.js UI output', () => {
 		await charactersModule.__renderListForTest(numberTalesReferenceRecords, '#Works_NumberTales', { imageFields: [] });
 		expect(getListTitles()).toContain('ナンバーテールズ');
 		expect(getListSubtitles()).toContain('NumberTales');
+	});
+
+	// 作品 DataBases の `$IndexDef`（Num）が References レイヤーの `$IndexDef`（Term_JP）を上書きすると、
+	// 語彙辞書のカードがリンクにならず直リンクも解決できない。レイヤー側の Index を優先すること
+	it('links references list cards by the layer index even when the work typedef declares its own index', async () => {
+		const layeredTypeDef = charactersModule.__mergeWorkAndLayerTypeDefForTest(numberTalesWorkTypeDef, sharedReferencesTypeDef);
+		expect(layeredTypeDef.$IndexDef?.hashTag).toBe('Term_JP');
+		charactersModule.__setCharactersTestState({
+			charState: {
+				db: 'Vocabulary',
+				workId: '#Works_NumberTales',
+				workTypeDef: layeredTypeDef,
+				globalTypeDef,
+				workMeta: numberTalesWorkMeta,
+				imageFields: []
+			}
+		});
+
+		await charactersModule.__renderListForTest(numberTalesVocabularyRecords, '#Works_NumberTales', { imageFields: [] });
+
+		const hrefs = Array.from(document.querySelectorAll('#list a[href]')).map((a) => a.getAttribute('href') || '');
+		expect(hrefs.some((href) => parseViewerHref(href).idxKey === 'Term_JP')).toBe(true);
+		// 一覧カードの Index は下部のチップだけに出す（右上バッジとの二重表示をやめた）
+		expect(document.querySelector('#list .grid-item__badge')).toBeNull();
 	});
 
 	it('renders NumberTales list headings using only the character name', async () => {

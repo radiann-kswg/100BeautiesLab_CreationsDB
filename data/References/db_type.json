@@ -1,5 +1,17 @@
 {
-  "$IndexDef": { "hashTag": "Term_JP", "hashTag_JP": "用語", "hashTag_EN": "Term" },
+  "$IndexDef": {
+    "hashTag": "Term_JP",
+    "hashTag_JP": "用語",
+    "hashTag_EN": "Term"
+  },
+  "$IndexDef_Reference": {
+    "hashTag": "Title_JP",
+    "$type": "#String",
+    "$alt": ["Title", "Term_JP"],
+    "$langPair": ["Title_EN", "Term_EN"],
+    "hashTag_JP": "資料名",
+    "hashTag_EN": "Reference Title"
+  },
   "$DefType": [
     {
       "hashTag": "Term",

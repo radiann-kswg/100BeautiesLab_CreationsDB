@@ -156,9 +156,10 @@
 	color: var(--muted)
 	background: transparent
 
-	&:hover:not(:disabled)
-		border-color: var(--border-strong)
-		color: var(--fg)
+	@media (hover: hover) and (pointer: fine)
+		&:hover:not(:disabled)
+			border-color: var(--border-strong)
+			color: var(--fg)
 
 	// 選択中: 色相は変えず accent で点灯させる
 	&.is-active
@@ -566,8 +567,9 @@
 			line-height: 1
 			transition: transform 0.2s ease, color 0.2s ease
 
-		&:hover::after
-			color: var(--accent)
+		@media (hover: hover) and (pointer: fine)
+			&:hover::after
+				color: var(--accent)
 
 		&:focus-visible
 			outline: 2px solid var(--accent)

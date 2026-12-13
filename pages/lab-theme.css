@@ -139,8 +139,10 @@ body.lab-page .site-header h1 {
   color: var(--lab-fg);
   transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
-.lab-home__access a:hover {
-  background: #193347;
+@media (hover: hover) and (pointer: fine) {
+  .lab-home__access a:hover {
+    background: #193347;
+  }
 }
 .lab-home__access a:active {
   transform: scale(0.98);
@@ -149,8 +151,10 @@ body.lab-page .site-header h1 {
   background: var(--lab-accent);
   color: var(--lab-bg);
 }
-.lab-home__access .lab-home__primary:hover {
-  background: var(--accent-bright);
+@media (hover: hover) and (pointer: fine) {
+  .lab-home__access .lab-home__primary:hover {
+    background: var(--accent-bright);
+  }
 }
 
 .lab-home__api ul {
@@ -239,9 +243,11 @@ body.lab-page .site-header h1 {
   font-weight: 700;
   cursor: pointer;
 }
-.db-tabs:not([hidden]) button:hover {
-  border-color: var(--lab-accent);
-  color: var(--lab-fg);
+@media (hover: hover) and (pointer: fine) {
+  .db-tabs:not([hidden]) button:hover {
+    border-color: var(--lab-accent);
+    color: var(--lab-fg);
+  }
 }
 .db-tabs:not([hidden]) button[aria-pressed=true] {
   border-color: rgba(98, 230, 238, 0.3137254902);
@@ -275,11 +281,6 @@ body.lab-page .site-header h1 {
   background: radial-gradient(ellipse at 50% 65%, #1c3448, var(--bg-deep));
   border: 1px solid var(--lab-line);
   border-radius: 3px;
-}
-.lab-characters #list .grid-item__badge {
-  top: 0.95rem;
-  right: 0.95rem;
-  background: rgba(8, 15, 25, 0.9333333333);
 }
 .lab-characters #list .fade-in {
   animation-delay: calc(min(var(--i, 0), 3) * 18ms);

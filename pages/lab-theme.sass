@@ -137,8 +137,9 @@ body.lab-page
 		color: var(--lab-fg)
 		transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out)
 
-		&:hover
-			background: #193347
+		@media (hover: hover) and (pointer: fine)
+			&:hover
+				background: #193347
 
 		&:active
 			transform: scale(.98)
@@ -147,8 +148,9 @@ body.lab-page
 		background: var(--lab-accent)
 		color: var(--lab-bg)
 
-		&:hover
-			background: var(--accent-bright)
+		@media (hover: hover) and (pointer: fine)
+			&:hover
+				background: var(--accent-bright)
 
 .lab-home__api
 	ul
@@ -230,9 +232,10 @@ body.lab-page
 		font-weight: 700
 		cursor: pointer
 
-		&:hover
-			border-color: var(--lab-accent)
-			color: var(--lab-fg)
+		@media (hover: hover) and (pointer: fine)
+			&:hover
+				border-color: var(--lab-accent)
+				color: var(--lab-fg)
 
 		&[aria-pressed="true"]
 			border-color: #62e6ee50
@@ -263,11 +266,6 @@ body.lab-page
 		background: radial-gradient(ellipse at 50% 65%, #1c3448, var(--bg-deep))
 		border: 1px solid var(--lab-line)
 		border-radius: 3px
-
-	.grid-item__badge
-		top: .95rem
-		right: .95rem
-		background: #080f19ee
 
 	.fade-in
 		animation-delay: calc(min(var(--i, 0), 3) * 18ms)
