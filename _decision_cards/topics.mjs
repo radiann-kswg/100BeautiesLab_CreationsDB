@@ -39,3 +39,21 @@ export function applyTurn(state, { kind, topicId }) {
 export function resetTrial(state) {
 	return Object.freeze({ topics: state.topics, accepted: Object.freeze([]) });
 }
+
+/**
+ * モデル応答の最後の行から、操作と話題ID（`{"kind":"accept","topicId":"…"}`）だけを取り出す（#135）。
+ * 行動・発言・理由は作者が読んで比較表に書くため解析しない。取り出した値は `applyTurn` で検証する。
+ */
+export function parseTurnLine(text) {
+	const last = String(text ?? '').trim().split(/\r?\n/u).at(-1).trim();
+	let turn;
+	try {
+		turn = JSON.parse(last);
+	} catch {
+		throw new Error('操作行がない');
+	}
+	const ok = turn && typeof turn === 'object' && !Array.isArray(turn) && typeof turn.kind === 'string' &&
+		(turn.topicId === undefined || typeof turn.topicId === 'string');
+	if (!ok) throw new Error('操作行の形式');
+	return { kind: turn.kind, topicId: turn.topicId };
+}

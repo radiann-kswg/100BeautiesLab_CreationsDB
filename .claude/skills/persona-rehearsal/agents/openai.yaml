@@ -1,0 +1,5 @@
+interface:
+  display_name: "Persona Rehearsal"
+  short_description: "Compare how a persona chooses, using role-scoped synthetic inputs; explicit invocation only"
+policy:
+  allow_implicit_invocation: false

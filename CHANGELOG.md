@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### ペルソナ試演スキル v0 を追加（2026-12-13、#135）
+
+- スキル `persona-rehearsal`（`.agents/skills/` と生成ミラー）を追加した。明示起動だけで動く（Claude Code は `disable-model-invocation: true`、Codex は `agents/openai.yaml` の `allow_implicit_invocation: false`）。
+- `_decision_cards/facts.mjs`: 事実表から、ある役がそのターンに知り得る事実だけを「見た／聞いた」に分けて出す。知らない事実は入力に入れない。`topics.mjs` に `parseTurnLine`（応答末尾の操作行の取り出し）を追加した。
+- `render.mjs` の CLI 境界（`.private/decision-cards/` → `.cache/decision-cards/`、CI では拒否）を `runLocal` / `runIfMain` として共有した。挙動は変えていない。
+- 合成ケースは CHOICE（カード C、第三者の有無）と KNOWLEDGE（`knowledge.json`）。公開 DB・Pages・API・配布プロンプトには接続しない。`_decision_cards/` と `.agents/` は下流の同期対象外。
+
 ### GitHub Pages の表示不具合をまとめて修正（2026-12-13）
 
 - エイリアス Index（例: 豹変系女子の `Drc_Alt`）が自前の辞書を持たないときは、主 Index から継いだ `$dict` で引き直す。「方角(別義): UN」が「北天 / Celestial-North」になる。データは変更していない。

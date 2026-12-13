@@ -12,10 +12,10 @@ const fields = {
 	evidence: '根拠',
 };
 
-class InputError extends Error {}
+export class InputError extends Error {}
 
 /** 入力内容やファイル名をログに含めず、修正する場所だけを示す。 */
-function requireInput(condition, location) {
+export function requireInput(condition, location) {
 	if (!condition) throw new InputError(location);
 }
 
@@ -65,29 +65,38 @@ export function renderDecisionCards(input) {
 	return sections.join('\n\n') + '\n';
 }
 
-/** 実データにアクセスするのは引数を指定して CLI を直接起動した場合だけ。 */
-function run(args) {
+/**
+ * 入力を `.private/decision-cards` から読み、変換した Markdown を `.cache/decision-cards` へ新規作成する。
+ * 実データにアクセスするのは引数を指定して CLI を直接起動した場合だけ（`facts.mjs` も同じ境界を使う）。
+ */
+export function runLocal(inputName, outputName, usage, toMarkdown) {
 	requireInput(!process.env.CI, 'ローカル環境で実行');
-	const [inputName, outputName] = args;
-	requireInput(args.length === 2 && /^[\w-]+\.json$/u.test(inputName) && /^[\w-]+\.md$/u.test(outputName),
-		'使い方　node _decision_cards/render.mjs 入力名.json 出力名.md');
+	requireInput(/^[\w-]+\.json$/u.test(inputName ?? '') && /^[\w-]+\.md$/u.test(outputName ?? ''), usage);
 
 	const root = realpathSync(fileURLToPath(new URL('..', import.meta.url)));
 	const inputDir = join(root, '.private', 'decision-cards');
 	const outputDir = join(root, '.cache', 'decision-cards');
 	const inputPath = join(inputDir, inputName);
 	requireInput(realpathSync(inputPath) === inputPath && lstatSync(inputPath).isFile(), '入力は .private/decision-cards の通常ファイル');
-	const markdown = renderDecisionCards(JSON.parse(readFileSync(inputPath, 'utf8')));
+	const markdown = toMarkdown(JSON.parse(readFileSync(inputPath, 'utf8')));
 	mkdirSync(outputDir, { recursive: true });
 	requireInput(realpathSync(outputDir) === outputDir, '出力先は .cache/decision-cards');
 	writeFileSync(join(outputDir, outputName), markdown, { flag: 'wx' });
 }
 
-if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+/** スクリプトとして直接起動されたときだけ main を実行し、失敗時は入力内容を含まない案内だけを出す。 */
+export function runIfMain(metaUrl, main) {
+	if (!process.argv[1] || realpathSync(process.argv[1]) !== fileURLToPath(metaUrl)) return;
 	try {
-		run(process.argv.slice(2));
+		main(process.argv.slice(2));
 	} catch (error) {
 		console.error(error instanceof InputError ? error.message : '入力の読み込みまたは新規ファイルへの出力に失敗したよ。');
 		process.exitCode = 1;
 	}
 }
+
+const usage = '使い方　node _decision_cards/render.mjs 入力名.json 出力名.md';
+runIfMain(import.meta.url, args => {
+	requireInput(args.length === 2, usage);
+	runLocal(args[0], args[1], usage, renderDecisionCards);
+});

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { applyTurn, candidates, createTopicTrial, resetTrial } from './topics.mjs';
+import { applyTurn, candidates, createTopicTrial, parseTurnLine, resetTrial } from './topics.mjs';
 
 // 架空の 3 話題（実キャラ・実設定は使わない）
 const topics = [
@@ -61,4 +61,16 @@ test('話題の重複 ID・空のラベル・空の一覧を拒否する', () =>
 	expect(() => createTopicTrial([])).toThrow('topics');
 	expect(() => createTopicTrial([topics[0], topics[0]])).toThrow('topics[1]');
 	expect(() => createTopicTrial([{ id: 'x', label: ' ' }])).toThrow('topics[0]');
+});
+
+test('応答の最後の行から操作と話題 ID だけを取り出し、applyTurn で検証できる', () => {
+	const reply = '札はここでは見せられないから、あとで二人で見よう。\n{"kind":"hold","topicId":"card"}';
+	const state = createTopicTrial(topics);
+	expect(parseTurnLine(reply)).toEqual({ kind: 'hold', topicId: 'card' });
+	expect(applyTurn(state, parseTurnLine(reply))).toBe(state);
+	expect(parseTurnLine('{"kind":"confirm"}\r\n')).toEqual({ kind: 'confirm', topicId: undefined });
+	expect(() => parseTurnLine('操作行のない返事')).toThrow('操作行がない');
+	expect(() => parseTurnLine('["accept"]')).toThrow('操作行の形式');
+	expect(() => parseTurnLine('{"kind":"accept","topicId":3}')).toThrow('操作行の形式');
+	expect(() => applyTurn(state, parseTurnLine('{"kind":"accept","topicId":"nope"}'))).toThrow('未知の話題');
 });

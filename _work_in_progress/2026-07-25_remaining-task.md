@@ -371,6 +371,8 @@
 
 ### T-40 #51 の会話場面とペルソナ判断カードの比較
 
+- 2026-12-13: #51 B の場面状態は達成。ペルソナ比較と公開境界は #135 へ移し、試演スキル `persona-rehearsal` v0（CHOICE・KNOWLEDGE）を roleplay-feat に追加した。残りは #51 A の場面入力（作者）と、両モデルでの試演・比較（作者）。 [試演スキルのログ](./2026-12-13_progress_persona-rehearsal.md)
+
 - #123 は #51 に統合済み。公開対話1件の閲覧とローカル試演を独立して検証する。判断カードのローカル試作はマージ済み。Claude Code の比較は OAuth 有効化後に実施し、両モデルの結果で正式な DB 型への採用を判断する。 [試作ログ](./2026-12-08_progress_issues-119-123.md)・[今回の検討](./2026-12-09_progress_roleplay-prompt-quality.md)
 
 ### T-41 ガイドライン・AI 利用条件の配布先照合
@@ -397,6 +399,7 @@
 | ログ | 主題 | 関連タスク | 状態 |
 | --- | --- | --- | --- |
 | [2026-07-25_remaining-task.md](./2026-07-25_remaining-task.md) | **本ファイル**（残タスクの起点） | — | 🟢 現行 |
+| [2026-12-13_progress_persona-rehearsal.md](./2026-12-13_progress_persona-rehearsal.md) | #135 試演スキル v0 と #51・#72 の棚卸し | T-21 / T-40 | 作者の起動確認と試演待ち |
 | [2026-12-09_progress_roleplay-prompt-quality.md](./2026-12-09_progress_roleplay-prompt-quality.md) | #51 の会話場面・ローカル試演と #72 の口調補完 | T-21 / T-40 | 対応順と受け入れ条件の検討 |
 | [2026-12-08_progress_issues-119-123.md](./2026-12-08_progress_issues-119-123.md) | 相関図・空画像参照・D1 再試行・ペルソナ判断カード | T-38 / T-39 / T-40 | #119〜#123 はクローズ。運用・比較の残件を追跡 |
 | [2026-12-07_pages-perf.md](./2026-12-07_pages-perf.md) | Pages 定期点検 | T-38 | 書体の軽量化を判断待ち。公開物の絞り込みは継続提案 |
