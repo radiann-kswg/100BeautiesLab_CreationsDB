@@ -65,6 +65,11 @@
           "Category_JP": "医術・技術",
           "Category_EN": "Medical & Technical"
         },
+        "#Reference_Culture": {
+          "Category": "Culture",
+          "Category_JP": "社会的文化・慣習",
+          "Category_EN": "Social Culture & Customs"
+        },
         "#Reference_Race": {
           "Category": "Race",
           "Category_JP": "分類・種族",
@@ -104,6 +109,11 @@
           "Category": "Abnormality",
           "Category_JP": "異常・社会問題",
           "Category_EN": "Abnormality & Social Issues"
+        },
+        "#Reference_Myth": {
+          "Category": "Myth",
+          "Category_JP": "伝承（この創作世界における）",
+          "Category_EN": "Myth (in This Fictional World)"
         },
         "#Reference_OtherPropers": {
           "Category": "OtherPropers",
