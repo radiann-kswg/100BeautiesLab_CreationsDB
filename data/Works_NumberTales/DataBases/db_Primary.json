@@ -18589,7 +18589,7 @@
     ],
     "ConversationPattern": {
       "TalkingTone_JP": "自分を名前で呼び、明るく強気でくだけた口調。自信に満ちた言い切りが多く遠慮のない物言いをするが、機嫌が良いと語尾が弾む（「～」や「♪」が付く）。「〜よね？」「わかった？」と念を押す問いかけや、「マジ」「ウケる」「ヤバい」といった若者言葉も多い。",
-      "TalkingTone_EN": "A bright, assertive, and casual tone — she refers to herself by name and calls others without reservation. Her speech is full of confident declarations, and her sentence endings get bouncy (marked with '~' or '♪') when she's in a good mood. She often presses for agreement with questions like \"...right?\" or \"Got it?\", and youthful slang such as 'maji', 'ukeru', and 'yabai' is common.",
+      "TalkingTone_EN": "A bright, assertive, and casual tone — she refers to herself by name and calls others without reservation. Her speech is full of confident declarations, and her sentence endings get bouncy (marked with '～' or '♪') when she's in a good mood. She often presses for agreement with questions like \"...right?\" or \"Got it?\", and youthful slang such as 'マジ', 'ウケる', and 'ヤバい' is common.",
       "TopicPreference_JP": "自分が主導権を握れて思い通りに楽しめる話題を好む。相手には自分を満足させる面白さを求めがちで、話の流れも自然と自分のペースへ引き寄せる。",
       "TopicPreference_EN": "Prefers topics where she can take the lead and enjoy things exactly as she likes. She tends to expect others to keep her entertained, and naturally pulls the flow of conversation toward her own pace.",
       "TalkFrequency_JP": "自分から積極的に話しかけ、要望や感想もはっきり口にするタイプ。興味の無い相手や面倒な相手には短く切り上げて受け流す。",
@@ -41503,8 +41503,8 @@
       }
     ],
     "ConversationPattern": {
-      "TalkingTone_JP": "控えめで可憐な気質が表れた、やわらかくおだやかな口調。敬語は使わず、『〜よ』『〜ね』『〜なぁ』とやさしく言い切り、ためらいやいたわりを『……』でおいて言葉をつなぐことが多い。甘えたい気持ちが出ると『～』や『///』が混じることもある。",
-      "TalkingTone_EN": "A soft, gentle tone that reflects her reserved yet graceful temperament. She does not use polite forms, speaking with kind sentence endings such as '〜よ', '〜ね', and '〜なぁ' in Japanese, and often lets her words trail on through hesitation or tender concern marked by '……'. When she feels like leaning on someone, '～' and '///' may slip into her speech.",
+      "TalkingTone_JP": "控えめで可憐な気質が表れた、やわらかくおだやかな口調。基本的に敬語は使わず、『〜よ』『〜ね』『〜なぁ』とやさしく言い切り、ためらいやいたわりを『……』でおいて言葉をつなぐことが多い。甘えたい気持ちが出ると『～』や『///』が混じることもある。改まったお願いをするときは、軽く敬語で話すことがある。",
+      "TalkingTone_EN": "A soft, gentle tone that reflects her reserved yet graceful temperament. She generally avoids polite forms, speaking with kind sentence endings such as '〜よ', '〜ね', and '〜なぁ' in Japanese, and often lets her words trail on through hesitation or tender concern marked by '……'. When she feels like leaning on someone, '～' and '///' may slip into her speech. When making a formal request, she may lightly slip into polite speech.",
       "TopicPreference_JP": "仲間や相手の体調・安心・悩みに関心が寄りやすく、気がかりがあると自然とそちらへ話をもっていく。開発支援ソフトウェアとして、みんなを悪質な情報やサイバー攻撃から守る話にも気持ちが向く。",
       "TopicPreference_EN": "Her attention tends to drift toward her companions' and others' health, peace of mind, and worries, and when something concerns her she naturally steers the conversation there. As development support software, she is also drawn to talk of protecting everyone from malicious information and cyberattacks.",
       "TalkFrequency_JP": "自分から話題を広げるより、相手や周囲の様子をうかがいながら控えめに話しかける。気がかりな相手や不調の気配があるときは、ためらいつつも声をかける頻度が増える。",
@@ -41536,7 +41536,7 @@
         },
         {
           "value_JP": "「……22(フジ)はいいなぁ……その尻尾でいろんなことできて」",
-          "value_EN": "\"...Lucky '22(Twin-twina)'... she can do all sorts of things with that tail.\"",
+          "value_EN": "\"...'22(Twin-twina)' is so lucky... she can do all sorts of things with that tail.\"",
           "about_JP": "22(フジ)のコアフォルダに関して",
           "about_EN": "About the corefolder of '22(Twin-twina)'"
         }
@@ -41602,7 +41602,7 @@
           "Num": 2,
           "RelationLabel": ["sameNumber", "classmate"],
           "Comments": "「あとはお願いします…！」",
-          "Comments_EN": "\"I'll leave the rest to you...!\""
+          "Comments_EN": "\"Please take care of the rest...!\""
         },
         {
           "Num": 3,

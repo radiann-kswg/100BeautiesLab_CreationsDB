@@ -105,7 +105,7 @@
 | `npm run data:order:check` | 0/1472 |
 | `tests/data.sanity` / `data.shape` / `data.field-order` / `data.roleplay-prompts` | 4 ファイル・153 件 成功 |
 | `npm test` 全体、`roleplay:check`、キャラシートのブラウザ確認 | 未実施 |
-| `localize-proofread`（今回のバイナの JP/EN 差分） | 未実施。実施したら [校正判断台帳](./2026-10-07_localize-proofread-ledger.md) へ追記する |
+| `localize-proofread`（今回のバイナの JP/EN 差分） | 実施済み（2026-12-14）。fix 0 / suggest 4。[校正判断台帳](./2026-10-07_localize-proofread-ledger.md)の W-NTS-01〜04 に追記し、4 件とも反映済み（01 は 42 側、04 は口調に敬語の例外を追記） |
 
 ## 未完了・作者判断待ち
 
