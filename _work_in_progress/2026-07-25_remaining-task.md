@@ -205,6 +205,7 @@
 
 - **関連ログ**: [引き継ぎ](./2026-06-28_progress_conversationpattern-handoff.md)、[#72 の台詞例優先度](./2026-11-24_progress_issue72-dialogue-priority.md)、[12/02 の推敲](./2026-12-02_progress_conversation-pattern-review.md)、[12/03 の仮入力](./2026-12-03_progress_conversation-pattern-rough.md)。
 - **2026-12-09**: #72 は OPEN。ワカツの改善は作者確認済み。ヤソ・トリィレブンを先に作者入力し、錦野姉妹の参照先と配布プロンプトの共通文言を照合する。[今回の検討](./2026-12-09_progress_roleplay-prompt-quality.md)
+- **2026-12-14**: バイナ（2-alt）の 6 項目と台詞の英訳を仮入力し、`roleplay-prompt-2-alt.md` を生成（`c3ed2325`）。NumberTales の 52 件は、完了 5・台詞例のみ残り 36・本文の欠け 2・本文が未入力 9。[今回のログ](./2026-12-14_progress-of-roleplay-prompt-for-numbertales.md)
 - **手順（2026-07-10 に変更・こちらが正）**:
   1. **User が先に `DialogueExamples[].value_JP` / `about_JP` を入力**
   2. その `DialogueExamples` と既存フィールドのみを根拠に、エージェントが 6 項目（`TalkingTone` / `TopicPreference` /
@@ -398,6 +399,7 @@
 | --- | --- | --- | --- |
 | [2026-07-25_remaining-task.md](./2026-07-25_remaining-task.md) | **本ファイル**（残タスクの起点） | — | 🟢 現行 |
 | [2026-12-09_progress_roleplay-prompt-quality.md](./2026-12-09_progress_roleplay-prompt-quality.md) | #51 の会話場面・ローカル試演と #72 の口調補完 | T-21 / T-40 | 対応順と受け入れ条件の検討 |
+| [2026-12-14_progress-of-roleplay-prompt-for-numbertales.md](./2026-12-14_progress-of-roleplay-prompt-for-numbertales.md) | NumberTales の `ConversationPattern` 入力状況の一覧と、バイナ（2-alt）の仮入力 | T-21 | バイナは作者の確認待ち。台詞例の入力待ち 36 件ほど |
 | [2026-12-08_progress_issues-119-123.md](./2026-12-08_progress_issues-119-123.md) | 相関図・空画像参照・D1 再試行・ペルソナ判断カード | T-38 / T-39 / T-40 | #119〜#123 はクローズ。運用・比較の残件を追跡 |
 | [2026-12-07_pages-perf.md](./2026-12-07_pages-perf.md) | Pages 定期点検 | T-38 | 書体の軽量化を判断待ち。公開物の絞り込みは継続提案 |
 | [2026-12-06_progress_issues-88-114.md](./2026-12-06_progress_issues-88-114.md) | NTS-333 の光輪・ブローチと NTS-78 の尾 | T-23 | #114 は配布・本番プレビュー確認済み。#88 は OPEN |
