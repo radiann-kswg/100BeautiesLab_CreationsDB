@@ -66,6 +66,18 @@ describe('AppearanceDetail の状態・衣装指定', () => {
     expect(jacketless.every((entry) => entry.Costume === 'jacketless' && entry.Formation === null)).toBe(true);
   });
 
+  it.each([
+    ['釈放後', 'beforeChange', '#DBA0B6'],
+    ['釈放前', 'afterChanged', '#8D4E6A'],
+  ])('カモミールの「%s」の毛先を外見と配色で同じ形態に割り当てる', (caption, formation, hex) => {
+    const record = load('Works_SinisterChangingGirls/DataBases/db_PrimaryStabilities.json').find(r => r.Drc === 'WSW');
+    const tips = record.AppearanceDetail.find(e => e.Note_JP?.includes(caption) && e.BodyPart.includes('#BodyPart_Hair'));
+    expect(tips?.Formation).toBe(formation);
+    const color = record.ColorPalette.find(c => c.Hex === hex);
+    expect(color?.Formation).toBe(formation);
+    expect(color.AppliesTo).toContain('#BodyPart_Hair');
+  });
+
   it('カミツの獣化時は頭部を共有し、通常時の腕・帯を引き継がない', () => {
     const entries = sarRecord('Snake').AppearanceDetail;
     const common = entries.filter((entry) => entry.Formation == null);
