@@ -78,6 +78,10 @@
 | G-33 | UAL `db_PrimaryMobs.json` アリス（`UAL-74x181`） | C | `Arith` の作中銘板 `Ариф` を誤記として記録し、`Name_RU` に `Арит` を登録 | 反映済 | 作者コミット `13ede3b5`。画像は[作者の作業待ち](#作者の作業待ち) |
 | S-01 / R-42 | ref_Faction.json シンフォニー.X / XVI Term_EN | B | 陣営辞書の `Symphony.X(Zehn)` / `Symphony.XVI(Sechzehn)` に統一 | 反映済 | `aaef3f7b`。陣営辞書と既存 `Origin` を照合 |
 | S-02 / R-38 | 夜月機関の辞書・資料見出しと概要・経歴 | B | 正式名は `Yadzuki Organization`、長文の略称は `Yadzuki Org.` に統一 | 反映済 | `aaef3f7b`。長文33箇所と英訳ルールに反映 |
+| W-NTS-01 | NT db_Primary 42 CP.TalkingTone_EN | A | 和文の語尾・記号の表記ゆれ。バイナ側（JP 原文の表記を引用符で残す）に 42 を寄せる（'~' → '～'、'maji' 'ukeru' 'yabai' → 'マジ' 'ウケる' 'ヤバい'） | 反映済 | User 判断。2026-12-14 に反映（バイナ側は現行維持） |
+| W-NTS-04 | NT db_Primary 2-alt CP.TalkingTone_JP/_EN | D | 「敬語は使わず」を「基本的に敬語は使わず」に緩め、「改まったお願いをするときは、軽く敬語で話すことがある」を追記（EN: 'generally avoids polite forms' ＋ 追記文） | 反映済 | User 指示。2026-12-14 に反映 |
+| W-NTS-02 | NT db_Primary 2-alt DialogueExamples[3].value_EN | A/D | "Lucky '22(Twin-twina)'..." → "'22(Twin-twina)' is so lucky..."（通称に読まれる） | 反映済 | User 採用。2026-12-14 に反映 |
+| W-NTS-03 | NT db_Primary 2-alt Relation[2].Comments_EN | A/D | "I'll leave the rest to you...!" → "Please take care of the rest...!"（敬語の丁寧さを残す） | 反映済 | User 採用。2026-12-14 に反映 |
 
 ## 見送り
 
@@ -102,6 +106,8 @@
 | 2026-12-09 | NTS-22 の光輪属性3件（A） | PR #129 の日英差分、設定画・コアフォルダ公式画 | fix 0 / suggest 0。大小・配色・前後の対応を照合 | 扇一春 / codex/fix-numbertales-fruit-tread |
 | 2026-12-09 | NTS-22 の光輪属性3件の改訂（A） | 作者の構成説明（2円2線）、コアフォルダ公式画1〜3の GPT 観察 | fix 1（関係代名詞の係り先を明確化）/ suggest 0。太陽・月・惑星軌道・衛星軌道の位置と色を照合 | 扇一春 / codex/fix-numbertales-fruit-tread |
 | 2026-12-10 | NTS-22 の光輪属性の再改訂（Overview・Color・Shape） | 作者の回答（円と軌道を太陽・月ごとに分ける、橙と金の二重円、満月・月食で月、日食で太陽が変化） | fix 0 / suggest 0。日英の対応と既存の Position との整合を照合 | 扇一春 / codex/fix-numbertales-fruit-tread |
+| 2026-12-13 | SCG-WSW の外見と配色の追加分44組（A） | 5e4781c1・設定画と作者の形態指定・DeepL 未使用 | fix 0 / suggest 0。釈放前後と豹変前後の対応、本人基準の左右、色の適用部位を照合 | Codex（扇一春）/ main・develop |
+| 2026-12-14 | NTS-2B バイナの ConversationPattern 6組・台詞例4件・Relation コメント5件の英訳（A/D） | c3ed2325・DeepL 未使用 | fix 0 / suggest 4（W-NTS-01〜04）。固有名詞・代名詞・引用符は辞書と規則に適合 | 扇一春 / sub2・develop |
 
 ## 台帳の更新
 

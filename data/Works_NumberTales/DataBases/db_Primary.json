@@ -27416,7 +27416,7 @@
     ],
     "ConversationPattern": {
       "TalkingTone_JP": "自分を名前で呼び、明るく強気でくだけた口調。自信に満ちた言い切りが多く遠慮のない物言いをするが、機嫌が良いと語尾が弾む（「～」や「♪」が付く）。「〜よね？」「わかった？」と念を押す問いかけや、「マジ」「ウケる」「ヤバい」といった若者言葉も多い。",
-      "TalkingTone_EN": "A bright, assertive, and casual tone — she refers to herself by name and calls others without reservation. Her speech is full of confident declarations, and her sentence endings get bouncy (marked with '~' or '♪') when she's in a good mood. She often presses for agreement with questions like \"...right?\" or \"Got it?\", and youthful slang such as 'maji', 'ukeru', and 'yabai' is common.",
+      "TalkingTone_EN": "A bright, assertive, and casual tone — she refers to herself by name and calls others without reservation. Her speech is full of confident declarations, and her sentence endings get bouncy (marked with '～' or '♪') when she's in a good mood. She often presses for agreement with questions like \"...right?\" or \"Got it?\", and youthful slang such as 'マジ', 'ウケる', and 'ヤバい' is common.",
       "TopicPreference_JP": "自分が主導権を握れて思い通りに楽しめる話題を好む。相手には自分を満足させる面白さを求めがちで、話の流れも自然と自分のペースへ引き寄せる。",
       "TopicPreference_EN": "Prefers topics where she can take the lead and enjoy things exactly as she likes. She tends to expect others to keep her entertained, and naturally pulls the flow of conversation toward her own pace.",
       "TalkFrequency_JP": "自分から積極的に話しかけ、要望や感想もはっきり口にするタイプ。興味の無い相手や面倒な相手には短く切り上げて受け流す。",
@@ -61166,6 +61166,46 @@
         "Note_EN": null
       }
     ],
+    "ConversationPattern": {
+      "TalkingTone_JP": "控えめで可憐な気質が表れた、やわらかくおだやかな口調。基本的に敬語は使わず、『〜よ』『〜ね』『〜なぁ』とやさしく言い切り、ためらいやいたわりを『……』でおいて言葉をつなぐことが多い。甘えたい気持ちが出ると『～』や『///』が混じることもある。改まったお願いをするときは、軽く敬語で話すことがある。",
+      "TalkingTone_EN": "A soft, gentle tone that reflects her reserved yet graceful temperament. She generally avoids polite forms, speaking with kind sentence endings such as '〜よ', '〜ね', and '〜なぁ' in Japanese, and often lets her words trail on through hesitation or tender concern marked by '……'. When she feels like leaning on someone, '～' and '///' may slip into her speech. When making a formal request, she may lightly slip into polite speech.",
+      "TopicPreference_JP": "仲間や相手の体調・安心・悩みに関心が寄りやすく、気がかりがあると自然とそちらへ話をもっていく。開発支援ソフトウェアとして、みんなを悪質な情報やサイバー攻撃から守る話にも気持ちが向く。",
+      "TopicPreference_EN": "Her attention tends to drift toward her companions' and others' health, peace of mind, and worries, and when something concerns her she naturally steers the conversation there. As development support software, she is also drawn to talk of protecting everyone from malicious information and cyberattacks.",
+      "TalkFrequency_JP": "自分から話題を広げるより、相手や周囲の様子をうかがいながら控えめに話しかける。気がかりな相手や不調の気配があるときは、ためらいつつも声をかける頻度が増える。",
+      "TalkFrequency_EN": "Rather than expanding topics on her own, she speaks up modestly while reading the mood of the other person and those around her. When someone seems troubled or off, she checks in more often, though with some hesitation.",
+      "PreferredTopics_JP": "みんなの体調や悩み、無事を気づかう話をしがち。開発支援や安全対策（フィルタリングなど）の話のほか、いまはまだ身体が用意されていないことや、ほかのナンバーテールズの身体・尻尾でできることへのあこがれも口にしやすい。コアフォルダ形態のときは、なでられたぬくもりなどスキンシップの話題が増える。",
+      "PreferredTopics_EN": "Tends to voice concern about everyone's health, worries, and safety. Besides talk of development support and safety measures (such as filtering), she also easily brings up the fact that she does not have a body yet, and her longing for what other NumberTales can do with their bodies and tails. In corefolder form, topics of skinship, such as the warmth of being petted, increase.",
+      "AvoidedTopics_JP": "妹より幼く見えることに触れる話題は苦手。みんなをおびやかす悪質な情報や攻撃を軽く扱う話にも、強く警戒して止めようとする。",
+      "AvoidedTopics_EN": "Dislikes topics that touch on her looking younger than her little sister. She is also strongly wary of any talk that makes light of malicious information or attacks that threaten everyone, and tries to stop it.",
+      "ConversationNotes_JP": "初対面では『バイナ』と名乗りつつ、もとの名『2(ツギ)』にも触れ、まだ身体が用意されていないことを自分から話す。実体を持つのはコアフォルダ形態のときだけで、スキンシップを求める言動はこの形態のときに出やすく、照れると『///』がつく。少し世間知らずで、ほかの個体にうらやましさをこぼす素直さがある一方、葛藤を抱えながらも周りや仲間を無下にはしない。自分と同じ電脳個体のような不思議な相手には、驚きつつも『いったいどこから…？』と静かに素性をたずねることがある。",
+      "ConversationNotes_EN": "On first meeting she introduces herself as 'Binor' while also mentioning her former name '2(Twicy)', and tells people on her own that her body has not been prepared yet. She has a physical presence only in corefolder form, and behaviors seeking skinship tend to appear in that form (with '///' added when she is shy). She is a little sheltered from the world and has an honest side that lets her voice envy of other units; yet even while torn inside, she never neglects those around her or her companions. When she meets a mysterious person who seems to be the same kind of cyber entity as herself, she may be surprised and quietly ask where they 'come from'.",
+      "DialogueExamples": [
+        {
+          "value_JP": "「はじめまして、わたしは試作型ナンバーテールズ2号機の『バイナ』。もともとは『2(ツギ)』とよばれていたけど、いまは開発支援ソフトウェアとして、みんなをささえているよ。まだ身体は用意されていないけど……これからよろしくね」",
+          "value_EN": "\"Nice to meet you, I'm 'Binor', NumberTales' Prototype Mk.2. I used to be called '2(Twicy)', but now I support everyone as development support software. My body hasn't been prepared yet, but... I look forward to getting along with you.\"",
+          "about_JP": "初対面の挨拶",
+          "about_EN": "Introduction upon first meeting"
+        },
+        {
+          "value_JP": "「……だいじょうぶ。そんな悪質な情報やサイバー攻撃は、わたしがみんなにわたる前にフィルタリングしてあげるから。わたしたちがみんなをまもるからね」",
+          "value_EN": "\"...It's okay. I'll filter out that kind of malicious information and those cyberattacks before they reach everyone. We'll protect everyone, okay?\"",
+          "about_JP": "開発支援ソフトウェアとして",
+          "about_EN": "As development support software"
+        },
+        {
+          "value_JP": "「あなたのぬくもりを感じる……落ち着くよ～……もっとなでて……///」",
+          "value_EN": "\"I can feel your warmth... it's so calming~... pet me more... ///\"",
+          "about_JP": "コアフォルダ形態時（実体を唯一持つ形態なので自らスキンシップを求めやすい）",
+          "about_EN": "In corefolder form (the only form with a physical body, so she tends to seek skinship on her own)"
+        },
+        {
+          "value_JP": "「……22(フジ)はいいなぁ……その尻尾でいろんなことできて」",
+          "value_EN": "\"...'22(Twin-twina)' is so lucky... she can do all sorts of things with that tail.\"",
+          "about_JP": "22(フジ)のコアフォルダに関して",
+          "about_EN": "About the corefolder of '22(Twin-twina)'"
+        }
+      ]
+    },
     "RelationNotes_JP": "「3(ナオ)」と一緒に活動したかったと思っている\n「ディケ」の悩みに寄り添いたいと願っている",
     "RelationNotes_EN": "She wishes she could have acted together with '3(Treiya)'\nShe hopes to be able to support Dicat with her troubles",
     "AbilityStats": {
@@ -61185,21 +61225,75 @@
       "NumerospecAbout_EN": "Entrusts to other NumberTales units — the details of this effect are unknown",
       "SpecialPattern": ["Ptn.X(転化・転送効果)"],
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 2, "value_JP": "協調、仲介、細やかな感受性。", "value_EN": "Cooperation, mediation, and sensitivity to subtle cues.", "about_JP": "基本数2。Decoz「Single Digit Numbers」。アグリッパ『隠秘哲学三書』第II巻第5章の象徴は二者の結びつきと分離、婚姻", "about_EN": "Base number 2. Decoz (Single Digit Numbers). Agrippa’s Three Books of Occult Philosophy, Book II, chapter 5 associates it with the joining and separation of two things, including marriage" },
-        { "Topic": "Angel", "TopicValue": 2, "value_JP": "自分の内側で感じていることを信じ、それを判断の拠り所にすること。", "value_EN": "Trusting one's inner feelings and using them to guide decisions.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/2/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/2/" },
-        { "Topic": "HebrewNumeral", "TopicValue": "ב׳", "value": "ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Folklore", "TopicValue": 2, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+        {
+          "Topic": "Numerology",
+          "TopicValue": 2,
+          "value_JP": "協調、仲介、細やかな感受性。",
+          "value_EN": "Cooperation, mediation, and sensitivity to subtle cues.",
+          "about_JP": "基本数2。Decoz「Single Digit Numbers」。アグリッパ『隠秘哲学三書』第II巻第5章の象徴は二者の結びつきと分離、婚姻",
+          "about_EN": "Base number 2. Decoz (Single Digit Numbers). Agrippa’s Three Books of Occult Philosophy, Book II, chapter 5 associates it with the joining and separation of two things, including marriage"
+        },
+        {
+          "Topic": "Angel",
+          "TopicValue": 2,
+          "value_JP": "自分の内側で感じていることを信じ、それを判断の拠り所にすること。",
+          "value_EN": "Trusting one's inner feelings and using them to guide decisions.",
+          "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/2/",
+          "about_EN": "Source Timeless Edition https://www.timeless-edition.com/2/"
+        },
+        {
+          "Topic": "HebrewNumeral",
+          "TopicValue": "ב׳",
+          "value": "ベート＝家",
+          "value_JP": null,
+          "value_EN": null,
+          "about_JP": null,
+          "about_EN": null
+        },
+        {
+          "Topic": "Folklore",
+          "TopicValue": 2,
+          "value_JP": null,
+          "value_EN": null,
+          "about_JP": null,
+          "about_EN": null
+        }
       ]
     },
     "Relation": {
       "Related": [
-        { "Num": 2, "RelationLabel": ["sameNumber", "classmate"] },
-        { "Num": 3, "RelationLabel": ["trusted", "interested", "classmate"] },
-        { "Num": 20, "RelationLabel": ["brother|sister", "wellMatched"] },
+        {
+          "Num": 2,
+          "RelationLabel": ["sameNumber", "classmate"],
+          "Comments": "「あとはお願いします…！」",
+          "Comments_EN": "\"Please take care of the rest...!\""
+        },
+        {
+          "Num": 3,
+          "RelationLabel": ["trusted", "interested", "classmate"],
+          "Comments": "「いっしょに活動してみたいな…」",
+          "Comments_EN": "\"I'd love to try working together with you...\""
+        },
+        {
+          "Num": 20,
+          "RelationLabel": ["brother|sister", "wellMatched"],
+          "Comments": "「おねえさんとして、活動を見守りたいな」",
+          "Comments_EN": "\"As her big sister, I'd like to watch over her activities\""
+        },
         { "Num": 24, "RelationLabel": ["successor", "wellMatched"] },
         {
           "Num": "10-alt",
-          "RelationLabel": ["trusted", "awkward", "classmate"]
+          "RelationLabel": ["trusted", "awkward", "classmate"],
+          "Comments": "「わたしより彼のほうがずっとつらい思いをしてるはず……悩みとかきいてあげたいけど…」",
+          "Comments_EN": "\"He must be going through far more pain than I am... I'd like to listen to his troubles, but...\""
+        }
+      ],
+      "Commented": [
+        {
+          "Num": 10,
+          "RelationLabel": [],
+          "Comments": "「ほかの人よりも抱えているものが違うんだと思う」",
+          "Comments_EN": "\"I think what ze is carrying is different from what other people carry\""
         }
       ]
     },

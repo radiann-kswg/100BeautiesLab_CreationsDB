@@ -1282,7 +1282,7 @@
   {
     "Drc": "WSW",
     "Drc_Alt": "USW",
-    "Progress": "nowCreating",
+    "Progress": "unreleased",
     "AnotherRegions_DBLink": [
       {
         "_Work": "StardustVsKaleidoscope",
@@ -1292,6 +1292,7 @@
     ],
     "Name_JP": "カモミール・エクヴィス",
     "Name_EN": "Chamomile.Exvis",
+    "Images": { "concept_PNGName": "cnsp_imgSCG-WSW" },
     "FormalName_JP": "カモミール・エクヴィス",
     "FormalName_EN": "Chamomile.Exvis",
     "CodeName_JP": "慈愛の午後",
@@ -1329,6 +1330,476 @@
     "Favor_EN": "Protecting and nurturing orphans\nOneforall ideology(= 'for everyone ideology')",
     "Unlike_JP": "アルフォーロン思想(=\"一人のための思想\")",
     "Unlike_EN": "Allforone ideology(= 'for only one ideology')",
+    "AppearanceDetail": [
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Hair"],
+        "Laterality": null,
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "左目にかかる前髪と、顔の両脇に垂れる細い毛束。後ろ髪は肩の後ろで左右に大きく膨らむ",
+            "value_EN": "bangs sweeping over her left eye, thin locks framing her face and full, rounded sections of hair behind each shoulder"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "濃いローズピンク",
+            "value_EN": "deep rose pink"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Ear"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_Ear",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "左右に張り出し、先の尖った耳",
+            "value_EN": "pointed ears extending out to either side"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "左の瞳はオリーブ色で、下部は金色",
+            "value_EN": "olive left iris with gold along the lower edge"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": [
+          "#BodyPart_Neck",
+          "#BodyPart_Shoulder",
+          "#BodyPart_Chest",
+          "#BodyPart_Waist",
+          "#BodyPart_Leg"
+        ],
+        "Laterality": null,
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "先の尖った襟と丸い肩が特徴のカルト風修道服",
+            "value_EN": "cult-style monastic robe with a pointed collar and rounded shoulders"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "胸元に先の丸い十字架。腰から広がるスカートの正面には、十字と輪を組み合わせた飾りが左右に並ぶ",
+            "value_EN": "a cross with rounded ends at the chest and a flared skirt with a cross and loop on each side of the front panel"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "紫褐色の地に薄い灰色の襟と縁取り。胸元の十字架は金色、スカート正面の中央はローズピンク、裾の飾りは白",
+            "value_EN": "purplish brown with a light gray collar and trim, a gold cross at the chest, a rose-pink front panel on the skirt and white ornaments at the hem"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Hand"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "両手にオリーブ色の手袋",
+            "value_EN": "olive gloves on both hands"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "オリーブ色のタイツと編み上げブーツ",
+            "value_EN": "olive tights and lace-up boots"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "紫褐色のブーツにローズピンクの靴ひも。甲はオリーブ色、靴底の縁は金色",
+            "value_EN": "purplish brown boots with rose-pink laces, olive insteps and gold trim along the soles"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "beforeChange",
+        "BodyPart": ["#BodyPart_Hair"],
+        "Laterality": null,
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "後ろ髪の毛先は淡い桃色",
+            "value_EN": "pale pink tips at the back of her hair"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "設定画左の「釈放後」。",
+        "Note_EN": "After release, shown on the left of the design sheet."
+      },
+      {
+        "Formation": "beforeChange",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "頭の両側から前方へ曲がり、先が下を向く一対の角",
+            "value_EN": "a pair of horns curving forward on either side of her head, with the tips pointing down"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "オリーブ色に紫褐色の先端",
+            "value_EN": "olive with purplish brown tips"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "beforeChange",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Right",
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "右の瞳は薄い灰色で、下部は白に近い",
+            "value_EN": "light gray right iris, nearly white at the bottom"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "全身図では両目を閉じている。瞳の色は開眼時の別図による。",
+        "Note_EN": "Both eyes are closed in the full-body view. The iris color is shown in the separate face sketch."
+      },
+      {
+        "Formation": "beforeChange",
+        "BodyPart": ["#BodyPart_Cheek"],
+        "Laterality": "#Lat_Right",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "右頬の紋様は中央の王冠がなく、両脇の曲線だけが残る",
+            "value_EN": "a mark on her right cheek with only the outer curves remaining and no central crown"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "肌色に近いごく淡い色",
+            "value_EN": "very pale, close to her skin tone"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "beforeChange",
+        "BodyPart": ["#BodyPart_Arm", "#BodyPart_Hand"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "胸の前で合わせた両手を固定する拘束具。手首に二重の金色の帯と鍵穴のある錠",
+            "value_EN": "a restraint holding her hands together in front of her chest, with two gold bands around the wrists and a lock with a keyhole"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "両腕の外側から白い幅広の帯が足元近くまで垂れる",
+            "value_EN": "broad white strips hanging from the outside of both arms almost to her feet"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "afterChanged",
+        "BodyPart": ["#BodyPart_Hair"],
+        "Laterality": null,
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "後ろ髪の毛先は暗い赤紫色で、細かな点が散る",
+            "value_EN": "dark reddish-purple tips with fine speckles at the back of her hair"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "設定画右の「釈放前」。",
+        "Note_EN": "Before release, shown on the right of the design sheet."
+      },
+      {
+        "Formation": "afterChanged",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "頭の両側から後方へ曲がり、先が上を向く一対の角",
+            "value_EN": "a pair of horns curving backward on either side of her head, with the tips pointing up"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "オリーブ色に紫褐色の先端",
+            "value_EN": "olive with purplish brown tips"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "afterChanged",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Right",
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "右の瞳はくすんだ紫褐色",
+            "value_EN": "muted purplish brown right iris"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "瞳孔とハイライトのない右目",
+            "value_EN": "right eye with no visible pupil or highlight"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "afterChanged",
+        "BodyPart": ["#BodyPart_Cheek"],
+        "Laterality": "#Lat_Right",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "右頬の紋様は、十字を頂く王冠とその両脇の曲線を組み合わせた形",
+            "value_EN": "a mark on her right cheek with curved lines flanking a crown topped by a cross"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "くすんだ紫褐色",
+            "value_EN": "muted purplish brown"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "afterChanged",
+        "BodyPart": ["#BodyPart_Arm", "#BodyPart_Hand"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "両上腕に白い短い袖と灰色の帯。手首に金色の縁取りがあり、両手は拘束されていない",
+            "value_EN": "short white sleeves with gray bands on both upper arms, gold trim at the wrists and no hand restraint"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "afterChanged",
+        "BodyPart": ["#BodyPart_Waist"],
+        "Laterality": null,
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "灰色のベルトの中央に金色の十字飾り",
+            "value_EN": "gray belt with a gold cross at the center"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      }
+    ],
+    "ColorPalette": [
+      {
+        "Role": "#ColorRole_Primary",
+        "Hex": "#B8507C",
+        "ColorName_JP": "主色",
+        "ColorName_EN": "Primary Color",
+        "AppliesTo": [
+          "#BodyPart_Hair",
+          "#BodyPart_Waist",
+          "#BodyPart_Leg",
+          "#BodyPart_Foot"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Primary",
+        "Hex": "#625159",
+        "ColorName_JP": "主色(衣装)",
+        "ColorName_EN": "Primary Color (Costume)",
+        "AppliesTo": [
+          "#BodyPart_Head",
+          "#BodyPart_Eye",
+          "#BodyPart_Cheek",
+          "#BodyPart_Shoulder",
+          "#BodyPart_Chest",
+          "#BodyPart_Waist",
+          "#BodyPart_Leg",
+          "#BodyPart_Foot"
+        ],
+        "Formation": null,
+        "Note_JP": "右目と右頬の紋様に使うのは豹変後のみ。",
+        "Note_EN": "Used for the right iris and the mark on the right cheek only after the change."
+      },
+      {
+        "Role": "#ColorRole_Secondary",
+        "Hex": "#DBA0B6",
+        "ColorName_JP": "副色",
+        "ColorName_EN": "Secondary Color",
+        "AppliesTo": ["#BodyPart_Hair"],
+        "Formation": "beforeChange",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Secondary",
+        "Hex": "#8D4E6A",
+        "ColorName_JP": "副色",
+        "ColorName_EN": "Secondary Color",
+        "AppliesTo": ["#BodyPart_Hair"],
+        "Formation": "afterChanged",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Accent",
+        "Hex": "#615C44",
+        "ColorName_JP": "メインアクセントカラー（瞳, アクセサリー）",
+        "ColorName_EN": "Main Accent Color (Eye Color, Accessory Color)",
+        "AppliesTo": [
+          "#BodyPart_Head",
+          "#BodyPart_Eye",
+          "#BodyPart_Waist",
+          "#BodyPart_Hand",
+          "#BodyPart_Leg",
+          "#BodyPart_Foot"
+        ],
+        "Formation": null,
+        "Note_JP": "左目の虹彩と左右の角に共通。",
+        "Note_EN": "Shared by the left iris and both horns."
+      },
+      {
+        "Role": "#ColorRole_Accent",
+        "Hex": "#A28A4E",
+        "ColorName_JP": "サブアクセントカラー（瞳, アクセサリー）",
+        "ColorName_EN": "Sub Accent Color (Eye Color, Accessory Color)",
+        "AppliesTo": [
+          "#BodyPart_Eye",
+          "#BodyPart_Neck",
+          "#BodyPart_Chest",
+          "#BodyPart_Waist",
+          "#BodyPart_Arm",
+          "#BodyPart_Hand",
+          "#BodyPart_Foot"
+        ],
+        "Formation": null,
+        "Note_JP": "左の瞳の下部と胸元の十字架に共通。",
+        "Note_EN": "Shared by the lower part of the left iris and the cross at the chest."
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#CECCC6",
+        "ColorName_JP": "副色（衣装）",
+        "ColorName_EN": "Secondary Color (Costume)",
+        "AppliesTo": [
+          "#BodyPart_Eye",
+          "#BodyPart_Neck",
+          "#BodyPart_Chest",
+          "#BodyPart_Arm",
+          "#BodyPart_Waist",
+          "#BodyPart_Leg",
+          "#BodyPart_Foot"
+        ],
+        "Formation": null,
+        "Note_JP": "豹変前の右目の虹彩の上部にも使う。",
+        "Note_EN": "Also used for the upper part of the right iris before the change."
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#E7E9E3",
+        "ColorName_JP": "副色（衣装）",
+        "ColorName_EN": "Secondary Color (Costume)",
+        "AppliesTo": [
+          "#BodyPart_Eye",
+          "#BodyPart_Arm",
+          "#BodyPart_Waist",
+          "#BodyPart_Leg"
+        ],
+        "Formation": null,
+        "Note_JP": "豹変前の右目の虹彩の下部と両腕から垂れる帯にも使う。",
+        "Note_EN": "Also used for the lower part of the right iris and the long strips hanging from the arms before the change."
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#FFF4E6",
+        "ColorName_JP": "肌色",
+        "ColorName_EN": "Skin Color",
+        "AppliesTo": [
+          "#BodyPart_Head",
+          "#BodyPart_Ear",
+          "#BodyPart_Cheek",
+          "#BodyPart_Neck",
+          "#BodyPart_Arm"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      }
+    ],
     "Summary_JP": "雄志結国から国際教師として、南英州諸国のエクソシスター特政市民の協会に異動した修道女。\nすべての人を平等に愛し、すべての人を対等に導く「慈愛」深い彼女の教えは本物……なのだが、「雄志結国の軍事改造人間計画である『プロジェクト・クィーン』に強く関与した重要危険人物として亡命したのではないか」と南英州諸国内で噂されており、彼女がなぜこの協会に教えを説いているのかは謎に包まれている。",
     "Summary_EN": "A nun who transferred from United.Heroic.Nation to the Exorcister Super Citizens Association in South Internations as an international teacher.\nHer teachings, deep with a 'Kindness' that loves all people equally and guides all people as equals, are genuine... and yet, rumors within South Internations whisper that \"she may have defected as a key dangerous figure deeply involved in 'Project.Queen', United.Heroic.Nation's military program for modified humans\", and why she preaches at this Association remains shrouded in mystery."
   },
