@@ -152,7 +152,7 @@
   {
     "Logic": { "LogicSeries": "74x", "Num": 14 },
     "Progress": "notProceeded",
-    "Images": { "mechaWip_PNGPath": ["7274IS14/rough-standard_unarmed-20261217", "7274IS14/refined-transformation-20261217"] },
+    "Images": { "mechaWip_PNGPath": ["7274IS14/rough-standard_unarmed-20261217", "7274IS14/refined-transformation-20261217", "7274IS14/stage2-setting-20261217", "7274IS14/stage3-standard_unarmed-20261217"] },
     "Name_JP": "シュミッツ",
     "Name_EN": "Schmittz",
     "FormalName_JP": "7274オートマトン14番機：シュミッツ",
