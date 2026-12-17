@@ -2,6 +2,7 @@
   {
     "Logic": { "LogicSeries": "74x", "Num": "00" },
     "Progress": "notProceeded",
+    "Images": { "mechaWip_PNGPath": ["7274IS00/rough-standard_unarmed-20261217"] },
     "Name_JP": "ノアンド",
     "Name_EN": "InvAND",
     "FormalName_JP": "7274オートマトン00番機：ノアンド",
@@ -31,6 +32,7 @@
   {
     "Logic": { "LogicSeries": "74x", "Num": "05" },
     "Progress": "notProceeded",
+    "Images": { "mechaWip_PNGPath": ["7274IS05/rough-standard_unarmed-20261217"] },
     "Name_JP": "インベルト",
     "Name_EN": "Inverts",
     "FormalName_JP": "7274オートマトン05番機：インベルト",
@@ -60,6 +62,7 @@
   {
     "Logic": { "LogicSeries": "74x", "Num": "06" },
     "Progress": "notProceeded",
+    "Images": { "mechaWip_PNGPath": ["7274IS06/rough-standard_unarmed-20261217"] },
     "Name_JP": "インヴァ",
     "Name_EN": "Inva",
     "FormalName_JP": "7274オートマトン06番機：インヴァ",
@@ -89,6 +92,7 @@
   {
     "Logic": { "LogicSeries": "74x", "Num": "07" },
     "Progress": "notProceeded",
+    "Images": { "mechaWip_PNGPath": ["7274IS07/rough-standard_unarmed-20261217"] },
     "Name_JP": "バッファロ",
     "Name_EN": "Buffero",
     "FormalName_JP": "7274オートマトン07番機：バッファロ",
@@ -118,6 +122,7 @@
   {
     "Logic": { "LogicSeries": "74x", "Num": 11 },
     "Progress": "notProceeded",
+    "Images": { "mechaWip_PNGPath": ["7274IS11/rough-standard_unarmed-20261217"] },
     "Name_JP": "トラインアンド",
     "Name_EN": "Tri'nAND",
     "FormalName_JP": "7274オートマトン11番機：トラインアンド",
@@ -147,6 +152,7 @@
   {
     "Logic": { "LogicSeries": "74x", "Num": 14 },
     "Progress": "notProceeded",
+    "Images": { "mechaWip_PNGPath": ["7274IS14/rough-standard_unarmed-20261217"] },
     "Name_JP": "シュミッツ",
     "Name_EN": "Schmittz",
     "FormalName_JP": "7274オートマトン14番機：シュミッツ",
@@ -179,6 +185,7 @@
   {
     "Logic": { "LogicSeries": "74x", "Num": 20 },
     "Progress": "notProceeded",
+    "Images": { "mechaWip_PNGPath": ["7274IS20/rough-standard_unarmed-20261217"] },
     "Name_JP": "クオンタナ",
     "Name_EN": "QuantaNA'",
     "FormalName_JP": "7274オートマトン20番機：クオンタナ",
@@ -208,6 +215,7 @@
   {
     "Logic": { "LogicSeries": "74x", "Num": 27 },
     "Progress": "notProceeded",
+    "Images": { "mechaWip_PNGPath": ["7274IS27/rough-standard_unarmed-20261217"] },
     "Name_JP": "トリーノア",
     "Name_EN": "Tr'rieNOR",
     "FormalName_JP": "7274オートマトン27番機：トリーノア",
@@ -237,6 +245,7 @@
   {
     "Logic": { "LogicSeries": "74x", "Num": 30 },
     "Progress": "notProceeded",
+    "Images": { "mechaWip_PNGPath": ["7274IS30/rough-standard_unarmed-20261217"] },
     "Name_JP": "オクタナ",
     "Name_EN": "OctaNA'",
     "FormalName_JP": "7274オートマトン30番機：オクタナ",
@@ -266,6 +275,7 @@
   {
     "Logic": { "LogicSeries": "74x", "Num": 112 },
     "Progress": "notProceeded",
+    "Images": { "mechaWip_PNGPath": ["7274IS112/rough-standard_unarmed-20261217"] },
     "Name_JP": "フリップロ",
     "Name_EN": "Friplop",
     "FormalName_JP": "7274オートマトン112番機：フリップロ",
@@ -296,6 +306,7 @@
     "Logic": { "LogicSeries": "K1", "Num": "55ID1" },
     "LogicAlt": { "LogicSeries": "74x", "Num": 141 },
     "Progress": "notProceeded",
+    "Images": { "mechaWip_PNGPath": ["7IU55ID1/rough-standard_unarmed-20261217"] },
     "Name_JP": "ニッキー",
     "Name_EN": "Nixee",
     "Name_RU": "Никси",
@@ -417,6 +428,7 @@
   {
     "Logic": { "LogicSeries": "74x", "Num": 273 },
     "Progress": "notProceeded",
+    "Images": { "mechaWip_PNGPath": ["7274IS273/rough-standard_unarmed-20261217"] },
     "Name_JP": "オクトフリッパー",
     "Name_EN": "Octoflipper",
     "FormalName_JP": "7274オートマトン273番機：オクトフリッパー",
