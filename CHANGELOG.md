@@ -1,5 +1,13 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### DB 一覧 API の存在確認を並列化し、会話シーンの実データ検査を分離（2026-12-18、#137 の点検より）
+
+- `DataFetcher.listWorkDBs()`（`lib/sw-common.js`）の存在確認 `HEAD` を DB 間で並列にした。DB の並び順と、DB 内の候補ファイル名の優先順（`DB_File` → 既定名）は変えていない。2026-12-14 の点検で、本番の再訪時に DB 一覧 API（`/pages/v1/works/<作品>/db`）が未キャッシュの DB ごとに直列で `HEAD` を待ち 400〜440 ms かかっていた。ローカル配信で `HEAD` に 60 ms の遅延を足した計測（SW 制御下・5 回）で 461〜469 ms → 157〜164 ms。本番の効果はデプロイ後の定期点検で測る。
+- `tests/data.scenes.test.js` から実データ前提の「ナンバーテールズに ref_Scene.json がある」を `tests/data.scenes-numbertales.test.js` へ分けた（`data.ai-image-policy-numbertales.test.js` と同じ形）。整合検査と純関数テストは作品に依存しない。
+- テスト: `tests/sw.db-layer-routing.test.js` に、並列で走ることと順序・候補の優先が保たれることの検査を足した。
+- **下流への波及**: `lib/sw-common.js` と `tests/data.scenes.test.js` は通常の同期で取り込める。中流（JsonCharacterDB-Framework）は `tests/data.scenes-numbertales.test.js` を `.sync/upstream.json` の exclude に足すこと（`Works_Sample` しか持たないため）。
+- **過去の申し送りの訂正**: 2026-12-08「相関図・画像参照・D1 再試行を改善」の `tests/cloudflare-record-migration.test.js` は `pkg/cloudflare/scripts/migrate-common.mjs` を import する。中流は取り込めるが、`pkg/cloudflare` を持たない下流（RadianNs_SecondaryWorksDB）では読み込みで落ちるので、下流の exclude に足すこと。2026-12-11「会話シーン DB の器を追加」の `tests/data.scenes.test.js` が実データ前提で中流・下流で落ちる件は本項の分離で解消した。下の「命名の由来言語 `Origin`」の見出しの日付 `2026-10-07` は誤りで、実際の変更は 2026-12-09（`3fc74a4`）。
+
 ### トップページを一枚の入口ページに作り替え（2026-12-18）
 
 - `index.html` を全画面ヒーロー → 01 ENTRANCE（キャラシート・相関図・API）→ 02 WORKS → 03 API の構成にした。見出しは番号・英字・日本語の 3 段。ヒーローは画像を読み込まず、輪郭の「100」と作品略号のカードを重ねた装飾だけにした。

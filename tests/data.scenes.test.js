@@ -6,6 +6,9 @@
  * - 発言が 1 行以上あり、各行に本文と参加者を指す話し手がいる
  *
  * いまは場面が 0 件でも通る。User が場面を入れたときの入力ミスをここで止める。
+ * 作品の実データに依存する検査（ナンバーテールズに場面ファイルがあること）は
+ * `data.scenes-numbertales.test.js` に分けてある。本ファイルは `Works_Sample` しか持たない
+ * 下流（JsonCharacterDB-Framework 等）でもそのまま通る。
  * 照合規則は会話シーンの逆引きと同じ（参照の非メタキーがすべて一致）。
  */
 import { describe, it, expect } from 'vitest';
@@ -90,10 +93,6 @@ describe('会話シーンのデータ整合（#51）', () => {
 		.filter((dir) => dir.startsWith('Works_'))
 		.map((dir) => ({ workDir: dir, file: join(dataRoot, dir, 'References', 'ref_Scene.json') }))
 		.filter(({ file }) => existsSync(file));
-
-	it('ナンバーテールズに ref_Scene.json がある', () => {
-		expect(sceneFiles.map((f) => f.workDir)).toContain('Works_NumberTales');
-	});
 
 	it('実データの場面に問題が無い', () => {
 		const problems = sceneFiles.flatMap(({ workDir, file }) =>

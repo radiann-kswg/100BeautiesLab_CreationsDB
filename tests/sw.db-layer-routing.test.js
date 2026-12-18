@@ -424,4 +424,55 @@ describe('Works_Dir override (common references pseudo-work)', () => {
     const dbs = await fetcher.listWorkDBs('#Works_CommonReferences');
     expect(dbs).toEqual([{ key: 'Vocabulary', file: 'ref_Vocabulary.json', layer: 'References' }]);
   });
+  it('DataFetcher.listWorkDBs checks DBs in parallel but keeps the meta order and per-DB candidate order', async () => {
+    // 先に宣言した DB ほど HEAD を遅く返し、直列なら合計時間がかかる／並列でも順序が崩れないことを確かめる
+    const jsonByPath = {
+      '/data/Works_Test/DataBases/db_meta.json': {
+        Databases: {
+          '#DB_Primary': { DB_Label: 'A' },
+          '#DB_Secondary': { DB_Label: 'B', DB_File: 'db_SecondaryAlt.json' },
+          '#DB_Missing': { DB_Label: 'C' },
+          '#Ref_Glossary': { DB_Label: 'D', DB_Layer: 'References' }
+        }
+      },
+      '/data/Works_Test/DataBases/db_Primary.json': [],
+      '/data/Works_Test/DataBases/db_SecondaryAlt.json': [],
+      '/data/Works_Test/DataBases/db_Secondary.json': [],
+      '/data/Works_Test/References/ref_Glossary.json': []
+    };
+    const delayByPath = {
+      '/data/Works_Test/DataBases/db_Primary.json': 60,
+      '/data/Works_Test/DataBases/db_SecondaryAlt.json': 40
+    };
+    let inFlight = 0;
+    let maxInFlight = 0;
+    const fetchStub = async (url, opt = {}) => {
+      const pathname = new URL(url).pathname;
+      const body = jsonByPath[pathname];
+      if ((opt?.method || 'GET').toUpperCase() === 'HEAD') {
+        inFlight += 1;
+        maxInFlight = Math.max(maxInFlight, inFlight);
+        await new Promise((r) => setTimeout(r, delayByPath[pathname] ?? 5));
+        inFlight -= 1;
+        return new Response('', { status: body ? 200 : 404 });
+      }
+      if (!body) return new Response('not found', { status: 404 });
+      return new Response(JSON.stringify(body), {
+        status: 200,
+        headers: { 'content-type': 'application/json; charset=utf-8' }
+      });
+    };
+
+    const ctx = loadSwCommonIntoContext({ fetch: fetchStub });
+    const fetcher = new ctx.self.DataFetcher(new ctx.self.SWConfig('/pages'));
+    const dbs = await fetcher.listWorkDBs('#Works_Test');
+
+    expect(dbs.map((d) => ({ key: d.key, file: d.file }))).toEqual([
+      { key: 'Primary', file: 'db_Primary.json' },
+      // DB_File の候補が既定名より優先される（db_Secondary.json も存在する）
+      { key: 'Secondary', file: 'db_SecondaryAlt.json' },
+      { key: 'Glossary', file: 'ref_Glossary.json' }
+    ]);
+    expect(maxInFlight).toBeGreaterThan(1);
+  });
 });
