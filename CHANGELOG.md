@@ -6,6 +6,7 @@
 - `tests/data.scenes.test.js` から実データ前提の「ナンバーテールズに ref_Scene.json がある」を `tests/data.scenes-numbertales.test.js` へ分けた（`data.ai-image-policy-numbertales.test.js` と同じ形）。整合検査と純関数テストは作品に依存しない。
 - テスト: `tests/sw.db-layer-routing.test.js` に、並列で走ることと順序・候補の優先が保たれることの検査を足した。
 - **下流への波及**: `lib/sw-common.js` と `tests/data.scenes.test.js` は通常の同期で取り込める。中流（JsonCharacterDB-Framework）は `tests/data.scenes-numbertales.test.js` を `.sync/upstream.json` の exclude に足すこと（`Works_Sample` しか持たないため）。
+- **favicon の扱い（2026-12-18 User 決定）**: 2026-12-13 に入れた公式サイトの favicon（Google S2 経由の `<link rel="icon">`）は最上流だけのもので、中流以降では導入しない。`pages/characters.html` / `pages/relations.html` は同期対象なので、中流は取り込みの merge でこの `<link>` を外し、中流の固有差分として持つこと（`asset-version` は上流値を採る）。中流が外せば下流には降りない。下流が独自に導入していた場合は下流側で外す（2026-12-18 時点で中流・下流とも未導入）。
 - **過去の申し送りの訂正**: 2026-12-08「相関図・画像参照・D1 再試行を改善」の `tests/cloudflare-record-migration.test.js` は `pkg/cloudflare/scripts/migrate-common.mjs` を import する。中流は取り込めるが、`pkg/cloudflare` を持たない下流（RadianNs_SecondaryWorksDB）では読み込みで落ちるので、下流の exclude に足すこと。2026-12-11「会話シーン DB の器を追加」の `tests/data.scenes.test.js` が実データ前提で中流・下流で落ちる件は本項の分離で解消した。下の「命名の由来言語 `Origin`」の見出しの日付 `2026-10-07` は誤りで、実際の変更は 2026-12-09（`3fc74a4`）。
 
 ### トップページを一枚の入口ページに作り替え（2026-12-18）
