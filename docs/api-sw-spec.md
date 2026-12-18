@@ -163,6 +163,8 @@
 `DataFetcher.beginRequestScope()` / `endRequestScope()` で挟んで実行します。
 このスコープが有効な間、**メタ・型・辞書 JSON の取得と `HEAD` による存在確認は同一パスにつき 1 回へ合流**します。
 
+`listWorkDBs()` は DB 間で存在確認を並列に行い、応答順にかかわらずメタの宣言順で返します。各 DB 内は `DB_File`、既定名の順に調べ、最初に見つかった時点で止めます。公開候補が 0 件なら従来のファイル名も並列で探し、従来の列挙順で返します。この場合も、読み取れたメタで `DB_Hidden: true` または `#Loc_*` として除外した名前は探査しません。
+
 - **対象**: パス末尾が `db_meta.json` / `db_type.json` のもの、および `/Dictionaries/` 配下（`DataFetcher._isMemoizableJsonPath()`）
 - **非対象**: レコード本体（`db_*.json` / `ref_*.json` / `trans_*.json`）。
   `CommonsProcessor.applyCommonsToRecords()` はレコードを **in-place で書き換える**（`rec[k] = v`）ため、
