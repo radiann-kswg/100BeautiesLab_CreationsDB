@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### トップページを一枚の入口ページに作り替え（2026-12-18）
+
+- `index.html` を全画面ヒーロー → 01 ENTRANCE（キャラシート・相関図・API）→ 02 WORKS → 03 API の構成にした。見出しは番号・英字・日本語の 3 段。ヒーローは画像を読み込まず、輪郭の「100」と作品略号のカードを重ねた装飾だけにした。
+- 02 WORKS に載せるのは公式サイトのある 3 作品（ナンバーテールズ・運命線探偵78・獣爾騎兵）だけ。キャラシートの直リンクと公式サイトへのリンクを持つ。ほかの作品は出していない。
+- `pages/lab-motion.js` にトップ専用の出現アニメ（`[data-reveal]`、`prefers-reduced-motion` では動かさない）と右端ナビの現在地表示（`aria-current`）を追加した。動かすのは opacity / transform だけ。
+- フッターにライセンス（CC BY-NC 4.0）を明記した。`lab-theme.sass` の `.lab-home__*` を差し替えたので、`lab-theme.css` は VS Code で再コンパイルが必要。`index.html` の `lab-theme.css` / `lab-motion.js` は `?v=2026.12.18.1`。
+
 ### `roleplay-feat` を暫定の拡張ブランチにする（2026-12-13、運用ルール）
 
 - `AGENTS.md`「ブランチ運用方針」に `roleplay-feat` の節を追加した。AI エージェント用スキルの新規実装と、ロールプレイプロンプト以外のテキスト生成・試演（`_decision_cards/`、スキル `persona-rehearsal`、#51 B・#135）は `roleplay-feat` で扱う。`addon-ai-tag` と同じく `develop` → `roleplay-feat` の一方向マージのみで、逆マージ（PR を含む）は当面行わない。

@@ -8,36 +8,116 @@
 	<link rel="icon" href="https://www.google.com/s2/favicons?domain=www.numbertales-radiann.com&sz=64" />
 	<link rel="stylesheet" href="./pages/characters.css" />
 	<link rel="stylesheet" href="./pages/fonts/fonts.css" />
-	<link rel="stylesheet" href="./pages/lab-theme.css?v=2026.12.13.1" />
-	<script type="module" src="./pages/lab-motion.js?v=2026.12.05.1"></script>
+	<link rel="stylesheet" href="./pages/lab-theme.css?v=2026.12.18.1" />
+	<script type="module" src="./pages/lab-motion.js?v=2026.12.18.1"></script>
 </head>
 
 <body class="lab-page lab-home">
+	<!-- 一枚ページの現在地。広い画面だけ右端に固定する -->
+	<nav class="lab-home__nav" aria-label="ページ内の位置">
+		<ol>
+			<li><a href="#top"><span>00</span><span lang="en">TOP</span></a></li>
+			<li><a href="#entrance"><span>01</span><span lang="en">ENTRANCE</span></a></li>
+			<li><a href="#works"><span>02</span><span lang="en">WORKS</span></a></li>
+			<li><a href="#api"><span>03</span><span lang="en">API</span></a></li>
+		</ol>
+	</nav>
+
 	<main class="container lab-home__layout">
-		<header class="lab-home__hero">
-			<p class="lab-brand" lang="ja">百花繚乱研究所</p>
-			<h1 lang="en">100BeautiesLab. <span data-scramble>Creations DB</span></h1>
-			<p class="lead">作品とキャラクターの設定資料を閲覧できます。</p>
+		<!-- 全画面ヒーロー: 記録庫の入口として、数字と記録カードの装飾レイヤーを重ねる（画像は読み込まない） -->
+		<header class="lab-home__hero" id="top" data-section>
+			<div class="lab-home__copy">
+				<p class="lab-brand" lang="ja">百花繚乱研究所</p>
+				<h1 lang="en">100BeautiesLab. <span data-scramble>Creations DB</span></h1>
+				<p class="lead">作品とキャラクターの設定資料を閲覧できます。</p>
+				<p class="lab-home__cta">
+					<a class="lab-home__primary" href="./pages/characters.html"><span>キャラシートを開く</span><span aria-hidden="true">↗</span></a>
+					<a href="./pages/relations.html"><span>相関図</span><span aria-hidden="true">↗</span></a>
+				</p>
+			</div>
+			<div class="lab-home__visual" aria-hidden="true">
+				<span class="lab-home__numeral">100</span>
+				<span class="lab-home__record lab-home__record--a"><b>NTS</b><i>NumberTales</i></span>
+				<span class="lab-home__record lab-home__record--b"><b>FLI</b><i>FateLine Investigator 78</i></span>
+				<span class="lab-home__record lab-home__record--c"><b>SAR</b><i>Shau'er Riders</i></span>
+			</div>
+			<p class="lab-home__index" aria-hidden="true"><span>00</span> / 03</p>
 		</header>
 
-		<nav class="lab-home__access" aria-label="データベースを開く">
-			<a class="lab-home__primary" href="./pages/characters.html"><span>キャラシート</span><span aria-hidden="true">↗</span></a>
-			<a href="./pages/relations.html"><span>相関図</span><span aria-hidden="true">↗</span></a>
-			<a href="./api/"><span>API（GUI）</span><span aria-hidden="true">↗</span></a>
-		</nav>
-
-		<section class="card lab-home__api" aria-labelledby="api-links">
-			<h2 id="api-links">擬似API エンドポイント</h2>
-			<ul>
-				<li><a href="/api/v1/index"><code>/api/v1/index</code></a></li>
-				<li><a href="/api/v1/works"><code>/api/v1/works</code></a></li>
-				<li><a href="/pages/v1/works"><code>/pages/v1/works</code></a></li>
+		<section class="lab-home__section" id="entrance" aria-labelledby="entrance-title" data-section>
+			<div class="lab-home__head" data-reveal>
+				<span class="lab-home__num" aria-hidden="true">01</span>
+				<span class="lab-home__en" lang="en" aria-hidden="true">ENTRANCE</span>
+				<h2 id="entrance-title">閲覧の入口</h2>
+			</div>
+			<ul class="lab-home__cards">
+				<li class="lab-home__card" data-reveal>
+					<p class="lab-home__tags"><span>キャラクター</span><span>検索</span></p>
+					<h3><a href="./pages/characters.html">キャラシート</a></h3>
+					<p>作品・データベースごとに、キャラクターの設定を一覧と詳細で閲覧できます。</p>
+				</li>
+				<li class="lab-home__card" data-reveal>
+					<p class="lab-home__tags"><span>関係</span><span>グラフ</span></p>
+					<h3><a href="./pages/relations.html">相関図</a></h3>
+					<p>キャラクター同士の関係を、作品ごとの図でたどれます。</p>
+				</li>
+				<li class="lab-home__card" data-reveal>
+					<p class="lab-home__tags"><span>JSON</span><span>開発者向け</span></p>
+					<h3><a href="./api/">API（GUI）</a></h3>
+					<p>擬似 API の応答を、ブラウザから組み立てて確かめられます。</p>
+				</li>
 			</ul>
 		</section>
 
+		<section class="lab-home__section" id="works" aria-labelledby="works-title" data-section>
+			<div class="lab-home__head" data-reveal>
+				<span class="lab-home__num" aria-hidden="true">02</span>
+				<span class="lab-home__en" lang="en" aria-hidden="true">WORKS</span>
+				<h2 id="works-title">公式サイトのある作品</h2>
+			</div>
+			<ul class="lab-home__cards">
+				<li class="lab-home__card" data-reveal>
+					<p class="lab-home__tags"><span lang="en">NTS</span><span>一次創作</span></p>
+					<h3>ナンバーテールズ</h3>
+					<p>99以内の非負整数である数秘を、それぞれのキャラクターが有しています。</p>
+					<p class="lab-home__links"><a href="./pages/characters.html?c=NumberTales/Primary">キャラシート</a><a href="https://www.numbertales-radiann.com/" rel="noreferrer">公式サイト</a></p>
+				</li>
+				<li class="lab-home__card" data-reveal>
+					<p class="lab-home__tags"><span lang="en">FLI</span><span>一次創作</span></p>
+					<h3>運命線探偵78</h3>
+					<p>タロットカードに関連する特性を、それぞれのキャラクターが有しています。</p>
+					<p class="lab-home__links"><a href="./pages/characters.html?c=FLInvestigator78/Primary">キャラシート</a><a href="https://www.fateline-investigator78.com/" rel="noreferrer">公式サイト</a></p>
+				</li>
+				<li class="lab-home__card" data-reveal>
+					<p class="lab-home__tags"><span lang="en">SAR</span><span>一次創作</span></p>
+					<h3>獣爾騎兵</h3>
+					<p>十二支に相当する動物のモチーフを、それぞれのキャラクターが有しています。</p>
+					<p class="lab-home__links"><a href="./pages/characters.html?c=ShauErRiders/Primary">キャラシート</a><a href="https://www.shauer-riders.com/" rel="noreferrer">公式サイト</a></p>
+				</li>
+			</ul>
+		</section>
+
+		<section class="lab-home__section" id="api" aria-labelledby="api-links" data-section>
+			<div class="lab-home__head" data-reveal>
+				<span class="lab-home__num" aria-hidden="true">03</span>
+				<span class="lab-home__en" lang="en" aria-hidden="true">API</span>
+				<h2 id="api-links">擬似API エンドポイント</h2>
+			</div>
+			<div class="card lab-home__api" data-reveal>
+				<ul>
+					<li><a href="/api/v1/index"><code>/api/v1/index</code></a></li>
+					<li><a href="/api/v1/works"><code>/api/v1/works</code></a></li>
+					<li><a href="/pages/v1/works"><code>/pages/v1/works</code></a></li>
+				</ul>
+			</div>
+		</section>
+
 		<footer class="lab-home__footer">
-			<a href="https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/develop/guideline.md" rel="noreferrer">ガイドライン（JP）</a>
-			<a href="https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/develop/guideline.en.md" rel="noreferrer" lang="en">Guidelines (EN)</a>
+			<p class="lab-home__license">ライセンス: <a href="https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/develop/LICENCE" rel="license noreferrer" lang="en">CC BY-NC 4.0</a>（利用条件の詳細はガイドラインを参照）</p>
+			<p class="lab-home__footer-links">
+				<a href="https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/develop/guideline.md" rel="noreferrer">ガイドライン（JP）</a>
+				<a href="https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/develop/guideline.en.md" rel="noreferrer" lang="en">Guidelines (EN)</a>
+			</p>
 		</footer>
 	</main>
 </body>
