@@ -28,6 +28,10 @@
 > 旧 `2026-07-03_current-task-ledger.md`（台帳）と `2026-07-08_remaining-task.md`（母艦）は
 > 統合のうえ `.completed/` へ退避済みです。
 
+### 定期点検（週次・進行中）
+
+- [2026-12-14 フォーク同期＆Pages 軽量化点検](./2026-12-14_fork-sync-pages-check.md)：中流の未取り込み 25 件（試し merge はコンフリクト 4・テスト失敗 1）、下流 0 件。本番再訪の中央値はキャラシート 896 ms・相関図 1,001 ms（コンテナ計測）。点検と提案のみ。
+
 ### 系列の補足（過去フェーズは `.completed/` 参照）
 
 - **AppearanceDetail系**: `design-part-schema` → `appearance-attrs-typed-schema` → `appearance-detail-merge-integration` / `runbook` → `appearance-detail-cleanup` → `remove-nummark-identitymotif` はいずれも実装・確認完了につき `.completed/` へ退避済み。データ入力側の継続作業のみ `appearancedetail-images` で管理。
