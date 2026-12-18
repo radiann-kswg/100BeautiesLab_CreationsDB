@@ -183,7 +183,7 @@ Test Files  1 failed | 60 passed (61)
 
 | # | 内容 | 根拠 | 直す場所 |
 | --- | --- | --- | --- |
-| 1 | **`tests/data.scenes.test.js` の実データ部分を別ファイル（例: `tests/data.scenes-numbertales.test.js`）へ分ける**。CHANGELOG 12-08 の下流波及に「下流（RadianNs）は `pkg/cloudflare` を持たないので `tests/cloudflare-record-migration.test.js` を除外」と追記 | 中流・下流の試し merge で落ちるのはこの 2 件だけ（§2.2・§2.3） | 最上流（テスト分割・CHANGELOG）。分割後は中流で純関数部分だけ取り込める |
+| 1 | **`tests/data.scenes.test.js` の実データ部分を別ファイル（例: `tests/data.scenes-numbertales.test.js`）へ分ける**。CHANGELOG 12-08 の下流波及に「下流（RadianNs）は `pkg/cloudflare` を持たないので `tests/cloudflare-record-migration.test.js` を除外」と追記 | 中流・下流の試し merge で落ちるのはこの 2 件だけ（§2.2・§2.3） | 最上流（テスト分割・CHANGELOG）。分割だけでは解消しない: 中流は `tests/**` を include するので、分割先 `tests/data.scenes-numbertales.test.js` を中流の `.sync/upstream.json` の exclude に足してから `sync:update` する（2026-12-18 #140 で実施・Copilot 指摘） |
 | 2 | **`listWorkDBs()` の存在確認 `HEAD` を DB 間で並列化する**（`for … await` を `Promise.all` にし、候補ファイルの順序は DB 内で維持）。直す前に本番で同じスクリプトを再計測して効果を確かめる | 本番再訪で DB 一覧 API が 400〜440 ms（ローカル 60 ms）、SW 発 7 本が直列（§3.2） | 最上流 `lib/sw-common.js`（中流・下流へは同期で降りる） |
 | 3 | 中流の merge は §2.2 の解き方（HTML は HEAD＋上流 `asset-version`、`characters.js` は HEAD）で行い、favicon を受け入れるか決める | コンフリクトは中流の意図的な差だけ | 中流（User 判断） |
 
