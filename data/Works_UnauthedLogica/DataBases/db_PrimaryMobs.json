@@ -345,6 +345,7 @@
     "Name_EN": "Arith",
     "Name_RU": "Арит",
     "Images": {
+      "mechaWip_PNGPath": ["7274IS181/stage2-setting-20261204", "7274IS181/stage3-standard_unarmed-20261204", "7274IS181/stage3-armored-20261204"],
       "conceptWip_PNGName": "cnsp_wipUAL-74x181",
       "comics_PNGPath": ["cmc_UAL_01-001", "cmc_UAL_01-002", "cmc_UAL_01-004"]
     },
@@ -390,6 +391,7 @@
     "Name_EN": "Looka",
     "Name_RU": "Лука",
     "Images": {
+      "mechaWip_PNGPath": ["7274IS182/stage2-setting-20261204", "7274IS182/stage3-armored-20261204"],
       "comics_PNGPath": ["cmc_UAL_01-002"]
     },
     "FormalName_JP": "7274オートマトン182番機：ルッカ",
