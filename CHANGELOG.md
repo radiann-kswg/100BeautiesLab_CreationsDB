@@ -4,10 +4,10 @@
 
 - `DataFetcher.listWorkDBs()`（`lib/sw-common.js`）の存在確認 `HEAD` を DB 間で並列にした。DB の並び順と、DB 内の候補ファイル名の優先順（`DB_File` → 既定名）は変えていない。2026-12-14 の点検で、本番の再訪時に DB 一覧 API（`/pages/v1/works/<作品>/db`）が未キャッシュの DB ごとに直列で `HEAD` を待ち 400〜440 ms かかっていた。ローカル配信で `HEAD` に 60 ms の遅延を足した計測（SW 制御下・5 回）で 461〜469 ms → 157〜164 ms。本番の効果はデプロイ後の定期点検で測る。
 - `tests/data.scenes.test.js` から実データ前提の「ナンバーテールズに ref_Scene.json がある」を `tests/data.scenes-numbertales.test.js` へ分けた（`data.ai-image-policy-numbertales.test.js` と同じ形）。整合検査と純関数テストは作品に依存しない。
-- テスト: `tests/sw.db-layer-routing.test.js` に、並列で走ることと順序・候補の優先が保たれることの検査を足した。
+- 公開候補が 0 件のとき、従来名の再探索で非公開 DB や翻訳辞書が一覧に戻る不具合を修正。メタ欠損時の探索は維持した。`tests/sw.db-layer-routing.test.js` で両経路の並列性、順序、指定ファイルの通信失敗時の代替、除外対象に `HEAD` を送らないことを検証した。
 - **下流への波及**: `lib/sw-common.js` と `tests/data.scenes.test.js` は通常の同期で取り込める。中流（JsonCharacterDB-Framework）は `tests/**` を include しているため、分割先の `tests/data.scenes-numbertales.test.js` もそのままでは取り込まれ、新しい名前で同じ失敗が出る（`Works_Sample` しか持たないため）。**`.sync/upstream.json` の exclude にこのファイルを足してから `npm run sync:update` を実行すること**（順序を逆にするとベンダーブランチに入る）。
 - **favicon の扱い（2026-12-18 User 決定）**: 2026-12-13 に入れた公式サイトの favicon（Google S2 経由の `<link rel="icon">`）は最上流だけのもので、中流以降では導入しない。`pages/characters.html` / `pages/relations.html` は同期対象なので、中流は取り込みの merge でこの `<link>` を外し、中流の固有差分として持つこと（`asset-version` は上流値を採る）。中流が外せば下流には降りない。下流が独自に導入していた場合は下流側で外す（2026-12-18 時点で中流・下流とも未導入）。
-- **過去の申し送りの訂正**: 2026-12-08「相関図・画像参照・D1 再試行を改善」の `tests/cloudflare-record-migration.test.js` は `pkg/cloudflare/scripts/migrate-common.mjs` を import する。中流は取り込めるが、`pkg/cloudflare` を持たない下流（RadianNs_SecondaryWorksDB）では読み込みで落ちるので、下流の exclude に足すこと。2026-12-11「会話シーン DB の器を追加」の `tests/data.scenes.test.js` が実データ前提で中流・下流で落ちる件は本項の分離で解消した。下の「命名の由来言語 `Origin`」の見出しの日付 `2026-10-07` は誤りで、実際の変更は 2026-12-09（`3fc74a4`）。
+- 12 月 8 日・11 日の同期手順と、命名の由来言語 `Origin` の変更日（`3fc74a4`）を該当欄で訂正した。下流では `tests/cloudflare-record-migration.test.js` も同期前に除外する。
 
 ### トップページを一枚の入口ページに作り替え（2026-12-18）
 
@@ -42,6 +42,7 @@
 - 1 場面 1 レコードで、`SceneId`・`Participants_DBLink`・`Lines`（`$Def_SceneLine[]`）を持つ。台詞は話し手の `label_JP` / `label_EN` を接頭辞にして 1 行ずつ出す。
 - キャラシートの詳細を先に表示し、表示中のキャラが登場する同じ作品の公開場面へ「登場する会話シーン」からリンクする。Scene DB が非公開のあいだは取得しない。表示言語の訳がない発言は収録済み本文を表示する。
 - 入力の整合は `tests/data.scenes.test.js` が確かめる。詳しくは `docs/schema-meta-processing.md`「会話シーン」。
+- 12 月 18 日に作品固有の存在検査を分離した。中流では同期前に `tests/data.scenes-numbertales.test.js` を除外し、共通の `tests/data.scenes.test.js` は取り込む。
 - 下流への申し送り: フレームワークだけ取り込む場合も `lib/basic-renders/keyedDialogue.js` と `pages/characters.js` を一緒に更新すること（片方だけだと話し手の接頭辞が出ない）。
 
 ### ロールプレイプロンプトで方言・語尾の誇張を抑える（2026-12-11、#72）
@@ -60,7 +61,7 @@
 - 由来言語の選択肢に英語・イタリア語・ロシア語を追加した。フランス語のアクセント、ピンインの声調、ロシア語のキリル文字などは `OriginTerm` に原綴りで保持する。
 - 共通資料の英訳11件を校正し、採否と後続候補を進捗ログに記録した。
 
-### feat: 命名の由来言語 `Origin`（`$Def_TermOrigin` / `#List_OriginLang`）と `localize-proofread` の恒常運用 (2026-10-07)
+### feat: 命名の由来言語 `Origin`（`$Def_TermOrigin` / `#List_OriginLang`）と `localize-proofread` の恒常運用 (2026-12-09)
 
 - **背景**: `localize-proofread` のレーン C（命名由来）は、独語・仏語・拼音・羅語に由来する固有名詞の綴りを点検するが、由来を記録する器が無く、`Symphony.X(Zehn)` の括弧グロスや `Term_JPReading` に情報が散っていた。`_DE` のような言語サフィックスの追加は、`_JP`/`_EN` の 2 言語前提が `lib/` `pages/` `tools/` `pkg/` `tests/` に広く固定されている（`/_(JP|EN)$/` のコピー 8 箇所超・`{jp, en}` ラベルパック・UI トグル 2 値）ため 1,000 行級の改修になり、第三言語で表示するコンテンツも無いので見送った。
 - **変更**:
@@ -81,7 +82,7 @@
 - #119 相関図の bootstrap で、参照先付き `_Jump` が無いレコードの処理を軽くし、typedef 由来の解決候補と wrapper の選択を DB 内で再利用する。Node の交互計測で bootstrap の中央値は 844 → 576 ms。API 応答と相関図の件数は一致した。[ブラウザでの計測結果](./_work_in_progress/2026-12-08_progress_issues-119-123.md)
 - #121 画像名またはパスが空なら、次の有効な候補かプレースホルダーを表示する。カタログ画像が空配列の場合の例外も防ぐ。
 - #122 D1 は元データに含まれる件数まで同一行を追加する。同じ SQL の再試行で `records` と全文検索が重複する問題を修正した。スキーマ移行は不要。過去の重複は通常の `--clean` 再同期で解消できる。
-- **下流への波及**: `lib/`、`pages/`、`pkg/cloudflare/scripts/` と対応テストを通常の同期で取り込める。#123 の判断カード試作は上流のローカル検証用。
+- **下流への波及**: 中流は `lib/`、`pages/`、`pkg/cloudflare/scripts/` と対応テストを取り込める。下流（RadianNs_SecondaryWorksDB）は `pkg/cloudflare/scripts/migrate-common.mjs` がないため、同期前に `tests/cloudflare-record-migration.test.js` を `.sync/upstream.json` の exclude に加える。#123 の判断カード試作は上流のローカル検証用。
 
 ### ロールプレイ写しの同期ツールでクローンの場所をリポジトリごとに指定できるようにした（2026-12-06）
 

@@ -183,7 +183,7 @@ Test Files  1 failed | 60 passed (61)
 
 | # | 内容 | 根拠 | 直す場所 |
 | --- | --- | --- | --- |
-| 1 | **`tests/data.scenes.test.js` の実データ部分を別ファイル（例: `tests/data.scenes-numbertales.test.js`）へ分ける**。CHANGELOG 12-08 の下流波及に「下流（RadianNs）は `pkg/cloudflare` を持たないので `tests/cloudflare-record-migration.test.js` を除外」と追記 | 中流・下流の試し merge で落ちるのはこの 2 件だけ（§2.2・§2.3） | 最上流（テスト分割・CHANGELOG）。分割だけでは解消しない: 中流は `tests/**` を include するので、分割先 `tests/data.scenes-numbertales.test.js` を中流の `.sync/upstream.json` の exclude に足してから `sync:update` する（2026-12-18 #140 で実施・Copilot 指摘） |
+| 1 | **`tests/data.scenes.test.js` の実データ部分を別ファイル（例: `tests/data.scenes-numbertales.test.js`）へ分ける**。CHANGELOG 12-08 の下流波及に「下流（RadianNs）は `pkg/cloudflare` を持たないので `tests/cloudflare-record-migration.test.js` を除外」と追記 | 中流・下流の試し merge で落ちるのはこの 2 件だけ（§2.2・§2.3） | 最上流（テスト分割・CHANGELOG）。分割だけでは解消しない: 中流は `tests/**` を include するので、分割先 `tests/data.scenes-numbertales.test.js` を中流の `.sync/upstream.json` の exclude に足してから `sync:update` する（2026-12-18 #140 で上流の分離と手順の明記まで対応。中流の設定は別作業） |
 | 2 | **`listWorkDBs()` の存在確認 `HEAD` を DB 間で並列化する**（`for … await` を `Promise.all` にし、候補ファイルの順序は DB 内で維持）。直す前に本番で同じスクリプトを再計測して効果を確かめる | 本番再訪で DB 一覧 API が 400〜440 ms（ローカル 60 ms）、SW 発 7 本が直列（§3.2） | 最上流 `lib/sw-common.js`（中流・下流へは同期で降りる） |
 | 3 | 中流の merge は §2.2 の解き方（HTML は HEAD＋上流 `asset-version`、`characters.js` は HEAD）で行い、favicon を受け入れるか決める | コンフリクトは中流の意図的な差だけ | 中流（User 判断） |
 
@@ -197,3 +197,27 @@ Test Files  1 failed | 60 passed (61)
 ## 6. 次にやるべき 1 手
 
 中流で `git merge upstream/creationsdb`（ベンダーブランチはローカルの `sync:update` で上流 `aeb23ff` から作り直せる）を §2.2 の解き方で行い、`tests/data.scenes.test.js` を exclude するか上流の分割を待つかを決める。
+
+## 7. 2026-12-18 追記　[PR #140](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/140) の検証
+
+本体ローカル（main）で develop `5cfc14e1` と Claude の `claude/project-thread-h7h1hb`（`27084edd`）を比較し、提案 1・2 をレビューした。以下は §5・6 時点の状況からの更新。
+
+- Claude Code との再確認で、メタの公開候補が全て欠けると従来名の探索が非公開 DB と翻訳辞書を再掲する既存の問題を確認。`lib/sw-common.js` で除外名を再探索に引き継いだ。`docs/api-sw-spec.md` §2.1 と `CHANGELOG.md` に反映した。
+- `tests/sw.db-layer-routing.test.js` で修正前に Primary・Secondary・Mobs が返り、修正後は Mobs だけになった。メタ欠損時の並列探索、指定ファイルの HEAD 失敗後の代替、成功時に後続候補を探さないことも検証した。
+- `tests/data.scenes.test.js` を Works_Sample だけの一時環境で実行し 2 件成功。上流では `tests/data.scenes-numbertales.test.js` を含め、Node 24.16.0 で `npm test` が 97 ファイル・1,772 件成功。一時 Git クローンのテストはサンドボックスの一時パスで失敗したため、TEMP・TMP を .cache に指定して通常環境で再実行した。
+
+### 再訪性能
+
+Windows のヘッドレス Chrome で §3.2 と同じ 2 ページを各 1 回開き、SW 制御下の再訪 6 回を計測した。単位は ms、初回以外は中央値。キャラシートは初期化完了ログ、相関図は canvas の aria-busy 解除、一覧はキャラシートの Resource Timing を使用した。ローカルは遅延の追加なし。
+
+| 対象 | キャラシート 初回 / 再訪 | 相関図 初回 / 再訪 | DB 一覧 | 再訪の SW 要求数（キャラ / 相関図） |
+| --- | ---: | ---: | ---: | ---: |
+| 反映前の本番 | 15371 / 511 | 7391 / 684 | 123 | 7～97 / 20 |
+| ローカル develop | 779 / 537 | 909 / 699 | 37 | 102 / 20 |
+| ローカル修正後 | 756 / 528 | 902 / 628 | 25.5 | 102 / 20 |
+
+再訪時の HEAD は各条件でキャラシート 7 本、相関図 0 本。ローカル修正後の再訪は 511～557 ms、576～699 ms。ページ側の初回再訪の CPU プロファイルでは前後ともキャラシートは imageFromRecord、相関図は fetchJSON が自サイト内の最多サンプル。生データは .cache に保存。公開版の初回は目安の 2 秒を超過しており、反映後の本番値は別途確認する。
+
+### 同期時の残作業
+
+中流・下流の既定ブランチのマニフェストでは該当テストは未除外。同期前に中流で `tests/data.scenes-numbertales.test.js`、下流で `tests/cloudflare-record-migration.test.js` を除外する。favicon は中流以降に入れない。今回は上流の PR のみを対象にした。
