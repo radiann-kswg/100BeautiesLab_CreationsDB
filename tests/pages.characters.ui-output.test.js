@@ -11,12 +11,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { findScenesForRecord } from '../lib/section-renders/scene-backlinks.js';
 import { workKeyForURL } from '../lib/viewer-locator.js';
+import { readMetaSync } from '../pkg/nodejs/vars-def.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const repoRoot = dirname(__dirname);
 
 function loadJson(relPath) {
+	if (relPath.endsWith('/db_meta.json')) return readMetaSync(join(repoRoot, relPath));
 	return JSON.parse(readFileSync(join(repoRoot, relPath), 'utf-8'));
 }
 
@@ -585,6 +587,33 @@ describe('pages/characters.js UI output', () => {
 		const parsed = JSON.parse(id.value);
 		expect(parsed?.Alphabet).toBe('S');
 		expect(parsed?.AlphaGen).toBe('1');
+	});
+
+	it('単独の番号リンクを作るときは他のレコードを走査しない', () => {
+		const record = { Num: 1 };
+		const other = { get Num() { throw new Error('unnecessary index scan'); } };
+		const identifier = charactersModule.__getIndexIdentifierFromRecordForTest(
+			record, { hashTag: 'Num', $type: '#Number' }, [record, other]
+		);
+		expect(identifier).toMatchObject({ keyPath: 'Num', value: '1' });
+	});
+
+	it('構造型の子の列挙値は親フィールドの $EnumLink を優先し、未定義なら共通ラベルに戻る', async () => {
+		const workId = '#Works_UnauthedLogica';
+		const workMeta = structuredClone(unauthedLogicaWorkMeta);
+		const record = unauthedLogicaMobRecords.find(r => r.ExistingRarity?.Rarity === 'SSR');
+		const links = workMeta.General.$VarsDef.$EnumLink_ExistingRarity;
+		const linked = links['#Rarity1'];
+		const common = globalMeta.General.$VarsDef.$EnumDef_Rarity['#Rarity1'];
+		charactersModule.__setCharactersTestState({
+			charState: { db: 'PrimaryMobs', workId, workTypeDef: unauthedLogicaWorkTypeDef, globalTypeDef, workMeta, imageFields: [] }
+		});
+		await charactersModule.renderDetail(workId, record);
+		expect(document.querySelector('#detail').textContent).toContain(linked.ExistingRarity_JP);
+		expect(document.querySelector('#detail').textContent).toContain(linked.ExistingRarity_EN);
+		delete links['#Rarity1'];
+		await charactersModule.renderDetail(workId, record);
+		expect(document.querySelector('#detail').textContent).toContain(common.Rarity_JP);
 	});
 
 	it('groups multi-field index pills per index root in the detail hero', async () => {
@@ -1382,7 +1411,7 @@ describe('pages/characters.js UI output', () => {
 					headers: { 'Content-Type': 'application/json' }
 				});
 			}
-			if (url.includes('/data/References/db_meta.json')) {
+			if (url.includes('/v1/layers/References/meta')) {
 				return new Response(JSON.stringify(sharedReferencesMeta), {
 					status: 200,
 					headers: { 'Content-Type': 'application/json' }
@@ -1444,7 +1473,7 @@ describe('pages/characters.js UI output', () => {
 					headers: { 'Content-Type': 'application/json' }
 				});
 			}
-			if (url.includes('/data/References/db_meta.json')) {
+			if (url.includes('/v1/layers/References/meta')) {
 				return new Response(JSON.stringify(sharedReferencesMeta), {
 					status: 200,
 					headers: { 'Content-Type': 'application/json' }
@@ -1511,7 +1540,7 @@ describe('pages/characters.js UI output', () => {
 					headers: { 'Content-Type': 'application/json' }
 				});
 			}
-			if (url.includes('/data/References/db_meta.json')) {
+			if (url.includes('/v1/layers/References/meta')) {
 				return new Response(JSON.stringify(sharedReferencesMeta), {
 					status: 200,
 					headers: { 'Content-Type': 'application/json' }
@@ -1702,7 +1731,7 @@ describe('pages/characters.js UI output', () => {
 					headers: { 'Content-Type': 'application/json' }
 				});
 			}
-			if (url.includes('/data/References/db_meta.json')) {
+			if (url.includes('/v1/layers/References/meta')) {
 				return new Response(JSON.stringify(sharedReferencesMeta), {
 					status: 200,
 					headers: { 'Content-Type': 'application/json' }
@@ -2467,7 +2496,7 @@ describe('pages/characters.js scene backlinks (#51)', () => {
 			const url = String(input);
 			if (url.includes('/data/Works_NumberTales/References/db_type.json')) return jsonResponse(numberTalesReferencesTypeDef);
 			if (url.includes('/data/References/db_type.json')) return jsonResponse(sharedReferencesTypeDef);
-			if (url.includes('/data/References/db_meta.json')) return jsonResponse(sharedReferencesMeta);
+			if (url.includes('/v1/layers/References/meta')) return jsonResponse(sharedReferencesMeta);
 			throw new Error(`Unexpected fetch in scene lines test: ${url}`);
 		};
 		try {

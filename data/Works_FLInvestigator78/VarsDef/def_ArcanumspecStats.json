@@ -1,0 +1,154 @@
+{
+  "$Def_SpecType": {},
+  "$Def_EffectStats": {
+    "#ListLink_EffectText": [
+      {
+        "EffectText": "危険",
+        "EffectText_EN": "Dangerous",
+        "Rank": "ZZ"
+      },
+      {
+        "EffectText": "過剰",
+        "EffectText_EN": "Over Limited",
+        "Rank": "Z"
+      },
+      {
+        "EffectText": "極めて絶大(場合により逆効果)",
+        "EffectText_EN": "Extremely Tremendous(May Be Counterproductive)",
+        "Rank": "Z"
+      },
+      {
+        "EffectText": "強化済",
+        "EffectText_EN": "Extended",
+        "Rank": "S+"
+      },
+      {
+        "EffectText": "絶大",
+        "EffectText_EN": "Tremendous",
+        "Rank": "S"
+      },
+      { "EffectText": "期待", "EffectText_EN": "Expected", "Rank": "A" },
+      {
+        "EffectText": "期待可能",
+        "EffectText_EN": "Possible Expectation",
+        "Rank": "A"
+      },
+      { "EffectText": "特殊", "EffectText_EN": "Special", "Rank": "B+" },
+      { "EffectText": "普通", "EffectText_EN": "Normal", "Rank": "B" },
+      { "EffectText": "希薄", "EffectText_EN": "Dilute", "Rank": "C" },
+      {
+        "EffectText": "効果無",
+        "EffectText_EN": "No Benefit",
+        "Rank": "D"
+      },
+      {
+        "EffectText": "逆効果",
+        "EffectText_EN": "Counterproductive",
+        "Rank": "E"
+      },
+      {
+        "EffectText": "逆効果(仕様)",
+        "EffectText_EN": "Counterproductive(Given)",
+        "Rank": "E"
+      }
+    ]
+  },
+  "$Def_SafetyLevel": {
+    "#ListLink_SafetyLevelText": [
+      {
+        "SafetyLevelText": "危険度を有効活用可能",
+        "SafetyLevelText_EN": "Effective use can be made of hazards",
+        "Rank": "S+"
+      },
+      {
+        "SafetyLevelText": "保証可能",
+        "SafetyLevelText_EN": "Guarantee possible",
+        "Rank": "S"
+      },
+      {
+        "SafetyLevelText": "安全",
+        "SafetyLevelText_EN": "Safe",
+        "Rank": "A"
+      },
+      {
+        "SafetyLevelText": "危険だが制御可能",
+        "SafetyLevelText_EN": "Dangerous but Controllable",
+        "Rank": "A"
+      },
+      {
+        "SafetyLevelText": "恐らく安全",
+        "SafetyLevelText_EN": "Probably Safe",
+        "Rank": "B+"
+      },
+      {
+        "SafetyLevelText": "危害無",
+        "SafetyLevelText_EN": "No Harm",
+        "Rank": "B"
+      },
+      {
+        "SafetyLevelText": "注意",
+        "SafetyLevelText_EN": "Caution",
+        "Rank": "D"
+      },
+      {
+        "SafetyLevelText": "厳重注意",
+        "SafetyLevelText_EN": "Severe Caution",
+        "Rank": "E"
+      }
+    ]
+  },
+  "$Def_SpecLevel": {
+    "$EnumLink_SpecLevelText": {
+      "#Rank0": {
+        "Rank": "ZZ",
+        "SpecLevelText": "危険",
+        "SpecLevelText_EN": "Dangerous"
+      },
+      "#Rank1": {
+        "Rank": "Z",
+        "SpecLevelText": "驚異的",
+        "SpecLevelText_EN": "Incredible"
+      },
+      "#Rank2adv": {
+        "Rank": "S+",
+        "SpecLevelText": "かなり強力",
+        "SpecLevelText_EN": "Quite Powerful"
+      },
+      "#Rank2": {
+        "Rank": "S",
+        "SpecLevelText": "強力",
+        "SpecLevelText_EN": "Powerful"
+      },
+      "#Rank3": {
+        "Rank": "A",
+        "SpecLevelText": "やや強力",
+        "SpecLevelText_EN": "Somewhat Powerful"
+      },
+      "#Rank4adv": {
+        "Rank": "B+",
+        "SpecLevelText": "有力",
+        "SpecLevelText_EN": "Influential"
+      },
+      "#Rank4": {
+        "Rank": "B",
+        "SpecLevelText": "標準的",
+        "SpecLevelText_EN": "Standard"
+      },
+      "#Rank5": {
+        "Rank": "C",
+        "SpecLevelText": "やや弱力",
+        "SpecLevelText_EN": "Somewhat Weak"
+      },
+      "#Rank6": {
+        "Rank": "D",
+        "SpecLevelText": "弱力",
+        "SpecLevelText_EN": "Weak"
+      },
+      "#Rank7": {
+        "Rank": "E",
+        "SpecLevelText": "能力的強度無",
+        "SpecLevelText_EN": "No Ability Strength"
+      }
+    }
+  }
+}

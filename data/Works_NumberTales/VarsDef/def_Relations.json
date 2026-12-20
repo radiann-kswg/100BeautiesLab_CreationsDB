@@ -1,0 +1,160 @@
+{
+  "#List_RelationLabel": [
+    {
+      "RelationLabel": "brother|sister",
+      "RelationLabel_JP": "姉妹個体(兄弟姉妹)",
+      "RelationLabel_EN": "Sibling Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "cousin",
+      "RelationLabel_JP": "従姉妹個体(従姉妹)",
+      "RelationLabel_EN": "Cousin Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "cousin_nearly",
+      "RelationLabel_JP": "従姉妹個体に近しい",
+      "RelationLabel_EN": "Close to Cousin Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "pioneer",
+      "RelationLabel_JP": "先駆設計個体(昔からの先輩)",
+      "RelationLabel_EN": "Pioneer-Design Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "pioneer_nearly",
+      "RelationLabel_JP": "先駆設計の個体に近しい(かつての先輩)",
+      "RelationLabel_EN": "Close to Pioneer-Design Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "successor",
+      "RelationLabel_JP": "後継設計個体(昔からの後輩)",
+      "RelationLabel_EN": "Successor-Design Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "successor_nearly",
+      "RelationLabel_JP": "後継設計の個体に近しい(かつての後輩)",
+      "RelationLabel_EN": "Close to Successor-Design Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "alternative|redesign",
+      "RelationLabel_JP": "代替または再設計の関係にある個体",
+      "RelationLabel_EN": "Alternative/Redesign-Related Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "sameNumber",
+      "RelationLabel_JP": "同番号個体",
+      "RelationLabel_EN": "Same-Number Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "classmate",
+      "RelationLabel_JP": "同クラス個体",
+      "RelationLabel_EN": "Same-Class Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "wellMatched",
+      "RelationLabel_JP": "相性の良い個体",
+      "RelationLabel_EN": "Well-Matched Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "wellMatched_maybe",
+      "RelationLabel_JP": "おそらく相性の良い個体",
+      "RelationLabel_EN": "Possibly Well-Matched Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "unmatched",
+      "RelationLabel_JP": "相性の悪い個体",
+      "RelationLabel_EN": "Poorly-Matched Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "trusted",
+      "RelationLabel_JP": "信頼している個体",
+      "RelationLabel_EN": "Trusted Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "trusted_maybe",
+      "RelationLabel_JP": "おそらく信頼している個体",
+      "RelationLabel_EN": "Possibly Trusted Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "awkward",
+      "RelationLabel_JP": "気まずい関係にある個体",
+      "RelationLabel_EN": "Awkward-Relation Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "awkward_aBit",
+      "RelationLabel_JP": "少し気まずい関係にある個体",
+      "RelationLabel_EN": "Slightly Awkward-Relation Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "accompanying",
+      "RelationLabel_JP": "よく行動をともにする個体",
+      "RelationLabel_EN": "Frequently Accompanying Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "abusing",
+      "RelationLabel_JP": "過剰干渉しがちな個体",
+      "RelationLabel_EN": "Overly Interfering Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "interested",
+      "RelationLabel_JP": "興味を持っている個体",
+      "RelationLabel_EN": "Interested-In Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "adverselyAffected",
+      "RelationLabel_JP": "悪い影響関係にある個体",
+      "RelationLabel_EN": "Adversely Affecting/Affected Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "adverselyAffected_aBit",
+      "RelationLabel_JP": "あまり良いとは限らない影響関係にある個体",
+      "RelationLabel_EN": "Potentially Adverse-Influence Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "paired",
+      "RelationLabel_JP": "対で認識されている個体",
+      "RelationLabel_EN": "Paired-as-a-Set Unit",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "secretRelation",
+      "RelationLabel_JP": "あまり明かされない関係にある個体",
+      "RelationLabel_EN": "Unit in a Less-Disclosed Relationship",
+      "isForSecondary": false
+    },
+    {
+      "RelationLabel": "sameValue",
+      "RelationLabel_JP": "数量上は同番号に値する個体",
+      "RelationLabel_EN": "Numerically Equivalent Unit",
+      "isForSecondary": true
+    },
+    {
+      "RelationLabel": "hadInCommision",
+      "RelationLabel_JP": "契約関係にあった経験あり",
+      "RelationLabel_EN": "Has Experienced Contract Relationship",
+      "isForSecondary": true
+    }
+  ]
+}

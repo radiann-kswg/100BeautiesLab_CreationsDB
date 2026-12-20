@@ -1,0 +1,90 @@
+{
+  "$Def_EffectStats": {
+    "#ListLink_EffectText": [
+      {
+        "EffectText": "危険",
+        "EffectText_EN": "Dangerous",
+        "Rank": "ZZ"
+      },
+      {
+        "EffectText": "過剰",
+        "EffectText_EN": "Over Limited",
+        "Rank": "Z"
+      },
+      {
+        "EffectText": "増強中",
+        "EffectText_EN": "Under Enhancement",
+        "Rank": "S+"
+      },
+      {
+        "EffectText": "絶大",
+        "EffectText_EN": "Tremendous",
+        "Rank": "S"
+      },
+      { "EffectText": "強力", "EffectText_EN": "Powerful", "Rank": "A" },
+      { "EffectText": "特殊", "EffectText_EN": "Special", "Rank": "B+" },
+      { "EffectText": "標準", "EffectText_EN": "Normal", "Rank": "B" },
+      { "EffectText": "弱小", "EffectText_EN": "Weak", "Rank": "C" },
+      {
+        "EffectText": "無能力",
+        "EffectText_EN": "Powerless",
+        "Rank": "D"
+      },
+      { "EffectText": "脆弱", "EffectText_EN": "Fragile", "Rank": "E" },
+      {
+        "EffectText": "抑制中",
+        "EffectText_EN": "Under Suppression",
+        "Rank": "E"
+      }
+    ]
+  },
+  "$Def_SpecLevel": {
+    "$EnumLink_SpecLevelText": {
+      "#Rank0": {
+        "Rank": "ZZ",
+        "SpecLevelText": "危険",
+        "SpecLevelText_EN": "Dangerous"
+      },
+      "#Rank1": {
+        "Rank": "Z",
+        "SpecLevelText": "驚異的",
+        "SpecLevelText_EN": "Incredible"
+      },
+      "#Rank2adv": {
+        "Rank": "S+",
+        "SpecLevelText": "かなり強力",
+        "SpecLevelText_EN": "Quite Powerful"
+      },
+      "#Rank2": {
+        "Rank": "S",
+        "SpecLevelText": "強力",
+        "SpecLevelText_EN": "Powerful"
+      },
+      "#Rank3": {
+        "Rank": "A",
+        "SpecLevelText": "やや強力",
+        "SpecLevelText_EN": "Somewhat Powerful"
+      },
+      "#Rank4": {
+        "Rank": "B",
+        "SpecLevelText": "標準的",
+        "SpecLevelText_EN": "Standard"
+      },
+      "#Rank5": {
+        "Rank": "C",
+        "SpecLevelText": "やや弱力",
+        "SpecLevelText_EN": "Somewhat Weak"
+      },
+      "#Rank6": {
+        "Rank": "D",
+        "SpecLevelText": "弱力",
+        "SpecLevelText_EN": "Weak"
+      },
+      "#Rank7": {
+        "Rank": "E",
+        "SpecLevelText": "能力的強度無",
+        "SpecLevelText_EN": "No Ability Strength"
+      }
+    }
+  }
+}

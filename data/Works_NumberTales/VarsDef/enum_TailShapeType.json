@@ -1,0 +1,77 @@
+{
+  "#TailShapeType_Fox": {
+    "TailShapeType": "Fox",
+    "TailShapeType_JP": "キツネ型",
+    "TailShapeType_EN": "Fox-type"
+  },
+  "#TailShapeType_FoxBranched": {
+    "TailShapeType": "FoxBranched",
+    "TailShapeType_JP": "キツネ(枝分かれ)型",
+    "TailShapeType_EN": "Fox (branched)"
+  },
+  "#TailShapeType_Cat": {
+    "TailShapeType": "Cat",
+    "TailShapeType_JP": "猫型",
+    "TailShapeType_EN": "Cat-type"
+  },
+  "#TailShapeType_CatAccessory": {
+    "TailShapeType": "CatAccessory",
+    "TailShapeType_JP": "猫型(アクセサリー)",
+    "TailShapeType_EN": "Cat-type (accessory)"
+  },
+  "#TailShapeType_Nekomata": {
+    "TailShapeType": "Nekomata",
+    "TailShapeType_JP": "猫又型",
+    "TailShapeType_EN": "Nekomata-type"
+  },
+  "#TailShapeType_Scorpion": {
+    "TailShapeType": "Scorpion",
+    "TailShapeType_JP": "サソリ型",
+    "TailShapeType_EN": "Scorpion-type"
+  },
+  "#TailShapeType_Bud": {
+    "TailShapeType": "Bud",
+    "TailShapeType_JP": "つぼみ型",
+    "TailShapeType_EN": "Bud-type"
+  },
+  "#TailShapeType_Dog": {
+    "TailShapeType": "Dog",
+    "TailShapeType_JP": "犬型",
+    "TailShapeType_EN": "Dog-type"
+  },
+  "#TailShapeType_FoxSpecial": {
+    "TailShapeType": "FoxSpecial",
+    "TailShapeType_JP": "キツネ(特殊)型",
+    "TailShapeType_EN": "Fox (Special) type"
+  },
+  "#TailShapeType_NekomataSpecial": {
+    "TailShapeType": "NekomataSpecial",
+    "TailShapeType_JP": "猫又(特殊)型",
+    "TailShapeType_EN": "Nekomata (Special) type"
+  },
+  "#TailShapeType_CaudalFin": {
+    "TailShapeType": "CaudalFin",
+    "TailShapeType_JP": "尾鰭(特殊)型",
+    "TailShapeType_EN": "Caudal-Fin (Special) type"
+  },
+  "#TailShapeType_Octopus": {
+    "TailShapeType": "Octopus",
+    "TailShapeType_JP": "蛸足(特殊)型",
+    "TailShapeType_EN": "Octopus-leg (Special) type"
+  },
+  "#TailShapeType_Mixed": {
+    "TailShapeType": "Mixed",
+    "TailShapeType_JP": "多様(枝分かれ)型",
+    "TailShapeType_EN": "Mixed (branched) type"
+  },
+  "#TailShapeType_Reptile": {
+    "TailShapeType": "Reptile",
+    "TailShapeType_JP": "爬虫類型",
+    "TailShapeType_EN": "Reptile-type"
+  },
+  "#TailShapeType_BirdTailOnly": {
+    "TailShapeType": "BirdTailOnly",
+    "TailShapeType_JP": "尾羽のみ(翼部形状と併せて設計)",
+    "TailShapeType_EN": "Tail feathers only (designed in conjunction with wing shape)"
+  }
+}

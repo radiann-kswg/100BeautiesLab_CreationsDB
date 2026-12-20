@@ -84,96 +84,9 @@
   },
   "General": {
     "$VarsDef": {
-      "$Def_LogicspecStats": {},
-      "#List_MotifTopic": [
-        {
-          "MotifTopic": "SeimeiHandan",
-          "MotifTopic_JP": "姓名判断（81数理）",
-          "MotifTopic_EN": "Name Stroke Divination (81 Numbers)"
-        },
-        {
-          "MotifTopic": "Suiigaku",
-          "MotifTopic_JP": "数意学",
-          "MotifTopic_EN": "Shiuma's Numerology"
-        },
-        {
-          "MotifTopic": "Hasshin",
-          "MotifTopic_JP": "八星数字",
-          "MotifTopic_EN": "Eight Star Numbers"
-        },
-        {
-          "MotifTopic": "Cheiro",
-          "MotifTopic_JP": "ケイロー数秘術",
-          "MotifTopic_EN": "Cheiro's Numerology"
-        },
-        {
-          "MotifTopic": "KikkyoTier",
-          "MotifTopic_JP": "吉凶Tier（総合）",
-          "MotifTopic_EN": "Overall Luck Tier"
-        }
-      ],
-      "$EnumLink_ExistingRarity": {
-        "#Rarity0": {
-          "Rarity": "LU",
-          "ExistingRarity": "LegendaryNerd",
-          "ExistingRarity_JP": "レジェンダリーナード級",
-          "ExistingRarity_EN": "Legendary Nerd"
-        },
-        "#Rarity1adv": {
-          "Rarity": "UR",
-          "ExistingRarity": "VeryNerd",
-          "ExistingRarity_JP": "ベリーナード級",
-          "ExistingRarity_EN": "Very Nerd"
-        },
-        "#Rarity1": {
-          "Rarity": "SSR",
-          "ExistingRarity": "ManiacRare",
-          "ExistingRarity_JP": "マニアックレア級",
-          "ExistingRarity_EN": "Maniac Rare"
-        },
-        "#Rarity2adv": {
-          "Rarity": "SR+",
-          "ExistingRarity": "Maniac",
-          "ExistingRarity_JP": "マニア級",
-          "ExistingRarity_EN": "Maniac"
-        },
-        "#Rarity2": {
-          "Rarity": "SR",
-          "ExistingRarity": "SuperRare",
-          "ExistingRarity_JP": "スーパーレア級",
-          "ExistingRarity_EN": "Super Rare"
-        },
-        "#Rarity3adv": {
-          "Rarity": "R+",
-          "ExistingRarity": "Abolition",
-          "ExistingRarity_JP": "アボリット級",
-          "ExistingRarity_EN": "Abolition"
-        },
-        "#Rarity3": {
-          "Rarity": "R",
-          "ExistingRarity": "Rare",
-          "ExistingRarity_JP": "レア級",
-          "ExistingRarity_EN": "Rare"
-        },
-        "#Rarity4adv": {
-          "Rarity": "N+",
-          "ExistingRarity": "Normal+",
-          "ExistingRarity_JP": "ノーマル上級",
-          "ExistingRarity_EN": "Normal+"
-        },
-        "#Rarity4": {
-          "Rarity": "N",
-          "ExistingRarity": "Normal",
-          "ExistingRarity_JP": "ノーマル級",
-          "ExistingRarity_EN": "Normal"
-        },
-        "#Rarity5": {
-          "Rarity": "C",
-          "ExistingRarity": "Commons",
-          "ExistingRarity_JP": "コモンズ級",
-          "ExistingRarity_EN": "Commons"
-        }
-      }
+      "$Def_LogicspecStats": { "varsDefFile": "def_LogicspecStats.json" },
+      "#List_MotifTopic": { "varsDefFile": "dict_MotifTopic.json" },
+      "$EnumLink_ExistingRarity": { "varsDefFile": "dict_ExistingRarity.json" }
     }
   }
 }

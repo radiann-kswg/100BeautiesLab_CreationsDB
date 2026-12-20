@@ -1,0 +1,32 @@
+{
+  "#EarShapeType_Mouse": {
+    "EarShapeType": "Mouse",
+    "EarShapeType_JP": "鼠の耳",
+    "EarShapeType_EN": "Mouse"
+  },
+  "#EarShapeType_Cat": {
+    "EarShapeType": "Cat",
+    "EarShapeType_JP": "猫の耳",
+    "EarShapeType_EN": "Cat"
+  },
+  "#EarShapeType_Rabbit": {
+    "EarShapeType": "Rabbit",
+    "EarShapeType_JP": "兎の耳",
+    "EarShapeType_EN": "Rabbit"
+  },
+  "#EarShapeType_Reptile": {
+    "EarShapeType": "Reptile",
+    "EarShapeType_JP": "鱗耳",
+    "EarShapeType_EN": "Reptile"
+  },
+  "#EarShapeType_Horse": {
+    "EarShapeType": "Horse",
+    "EarShapeType_JP": "馬の耳",
+    "EarShapeType_EN": "Horse"
+  },
+  "#EarShapeType_Sheep": {
+    "EarShapeType": "Sheep",
+    "EarShapeType_JP": "羊の耳",
+    "EarShapeType_EN": "Sheep"
+  }
+}

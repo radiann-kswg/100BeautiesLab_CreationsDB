@@ -89,6 +89,8 @@ wrapper として登録しない built-in helper:
 
 現在の割り当て:
 
+以下の `db_meta.json` の `$VarsDef` は展開後の値を指します。構造型を編集するときは `varsDefFile` が参照する `VarsDef/def_*.json` を開きます。[配置と命名](./schema-meta-processing.md#34-varsdef)
+
 - `$VarsDef.$Def_Day.$display.wrapper = daySummary`
 - `$VarsDef.$Def_Faction.$display = { wrapper: "factionSummary", arrayLayout: "multiline" }`（`data/db_meta.json`）。`$DefType.Belonging.$type = "$Def_Faction[]"`（`data/db_type.json`）。`$Def_Faction` は所属 (`Belonging`) 専用ではなく、「陣営辞書 (`#Dict_Faction`) を引く構造化フィールド」全般で再利用する想定の宣言
 - `$VarsDef.$Def_BaseArea.$display.wrapper = baseAreaSummary`（`data/db_meta.json`）。`$DefType.FromArea.$type = "$Def_BaseArea"`（`data/db_type.json`）。`$Def_Faction.FactionsBaseArea` のように他の `$Def_*` の子要素としても使う
