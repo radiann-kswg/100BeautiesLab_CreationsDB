@@ -108,6 +108,7 @@
 | 2026-12-10 | NTS-22 の光輪属性の再改訂（Overview・Color・Shape） | 作者の回答（円と軌道を太陽・月ごとに分ける、橙と金の二重円、満月・月食で月、日食で太陽が変化） | fix 0 / suggest 0。日英の対応と既存の Position との整合を照合 | 扇一春 / codex/fix-numbertales-fruit-tread |
 | 2026-12-13 | SCG-WSW の外見と配色の追加分44組（A） | 5e4781c1・設定画と作者の形態指定・DeepL 未使用 | fix 0 / suggest 0。釈放前後と豹変前後の対応、本人基準の左右、色の適用部位を照合 | Codex（扇一春）/ main・develop |
 | 2026-12-14 | NTS-2B バイナの ConversationPattern 6組・台詞例4件・Relation コメント5件の英訳（A/D） | c3ed2325・DeepL 未使用 | fix 0 / suggest 4（W-NTS-01〜04）。固有名詞・代名詞・引用符は辞書と規則に適合 | 扇一春 / sub2・develop |
+| 2026-12-20 | 全10メタのフィールド別定義54件（B/C、2作品の関係ラベルを含む） | 8af8a5cc・DeepL 未使用 | fix 0 / suggest 0。格納位置をそろえて照合し、JP 365項目・EN 487項目に文言の差分なし | Codex（扇一春）/ main・develop |
 
 ## 台帳の更新
 

@@ -1,0 +1,27 @@
+{
+  "#TailShapeType_Mouse": {
+    "TailShapeType": "Mouse",
+    "TailShapeType_JP": "鼠型",
+    "TailShapeType_EN": "Mouse-type"
+  },
+  "#TailShapeType_Cat": {
+    "TailShapeType": "Cat",
+    "TailShapeType_JP": "猫型",
+    "TailShapeType_EN": "Cat-type"
+  },
+  "#TailShapeType_Rabbit": {
+    "TailShapeType": "Rabbit",
+    "TailShapeType_JP": "兎型",
+    "TailShapeType_EN": "Rabbit-type"
+  },
+  "#TailShapeType_Reptile": {
+    "TailShapeType": "Reptile",
+    "TailShapeType_JP": "爬虫類型",
+    "TailShapeType_EN": "Reptile-type"
+  },
+  "#TailShapeType_Horse": {
+    "TailShapeType": "Horse",
+    "TailShapeType_JP": "馬型",
+    "TailShapeType_EN": "Horse-type"
+  }
+}

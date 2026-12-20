@@ -38,6 +38,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readMetaSync } from '../pkg/nodejs/vars-def.mjs';
 
 import { openRecordsFile, writeRecordsFile, findValueEnd, scanArrayElements } from './extract-palette.mjs';
 
@@ -46,7 +47,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 
 /** `data/db_meta.json` の `$EnumDef_DesignBodyPart` にある部位キー（入力検証用） */
 export function readBodyPartEnum(repoRoot = REPO_ROOT) {
-    const meta = JSON.parse(fs.readFileSync(path.join(repoRoot, 'data', 'db_meta.json'), 'utf8'));
+    const meta = readMetaSync(path.join(repoRoot, 'data', 'db_meta.json'));
     return new Set(Object.keys(meta?.General?.$VarsDef?.$EnumDef_DesignBodyPart ?? {}));
 }
 

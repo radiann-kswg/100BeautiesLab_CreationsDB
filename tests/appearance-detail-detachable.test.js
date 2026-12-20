@@ -1,11 +1,13 @@
 /** 着脱タグは宣言済みの日英ラベルを使い、true のときだけ表示する。 */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { readMetaSync } from '../pkg/nodejs/vars-def.mjs';
 import { runInNewContext } from 'node:vm';
 import { JSDOM } from 'jsdom';
 
 const source = readFileSync(new URL('../lib/section-renders/appearanceDetail.js', import.meta.url), 'utf8');
-const vars = JSON.parse(readFileSync(new URL('../data/db_meta.json', import.meta.url), 'utf8')).General.$VarsDef;
+const vars = readMetaSync(fileURLToPath(new URL('../data/db_meta.json', import.meta.url))).General.$VarsDef;
 
 describe('AppearanceDetail の着脱タグ', () => {
   it.each(['jp', 'en'])('%s の schema ラベルを true の項目だけに表示する', lang => {

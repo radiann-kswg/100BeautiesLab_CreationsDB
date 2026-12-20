@@ -3,6 +3,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readMetaSync } from '../pkg/nodejs/vars-def.mjs';
 import { patchAppearanceDetails, patchAppearanceText, prepareAppearancePatch } from '../tools/patch-appearance-detail.mjs';
 import { scanTopLevelRecords } from '../tools/extract-palette.mjs';
 
@@ -19,7 +20,7 @@ const run = (options = {}) => patchAppearanceDetails({ work: 'Demo', patches, re
 beforeEach(() => {
     fs.mkdirSync(path.join(ROOT, '.cache'), { recursive: true });
     root = fs.mkdtempSync(path.join(ROOT, '.cache', 'appearance-detail-test-'));
-    const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/db_meta.json'), 'utf8'));
+    const meta = readMetaSync(path.join(ROOT, 'data/db_meta.json'));
     meta.CreationWorks = { '#Works_Demo': {} };
     save('data/db_meta.json', meta);
     save('data/db_type.json', fs.readFileSync(path.join(ROOT, 'data/db_type.json'), 'utf8'));

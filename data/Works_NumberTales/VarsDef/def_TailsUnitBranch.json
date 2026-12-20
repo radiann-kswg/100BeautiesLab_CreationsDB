@@ -1,0 +1,22 @@
+{
+  "$DefType": [
+    {
+      "hashTag": "Laterality",
+      "$type": "#ListIndex|#Null",
+      "hashTag_JP": "配置",
+      "hashTag_EN": "Laterality"
+    },
+    {
+      "hashTag": "TailCount",
+      "$type": "#Number",
+      "hashTag_JP": "本数",
+      "hashTag_EN": "Tail Count"
+    },
+    {
+      "hashTag": "ClusterCount",
+      "$type": "#Number",
+      "hashTag_JP": "束数",
+      "hashTag_EN": "Cluster Count"
+    }
+  ]
+}

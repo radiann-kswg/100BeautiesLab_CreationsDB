@@ -6,6 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readMetaSync } from '../pkg/nodejs/vars-def.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -18,6 +19,7 @@ const repoRoot = dirname(__dirname);
  */
 function load(file) {
   const p = join(repoRoot, file);
+  if (file.endsWith('/db_meta.json')) return readMetaSync(p);
   const txt = readFileSync(p, 'utf-8');
   return JSON.parse(txt);
 }

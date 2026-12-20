@@ -397,7 +397,7 @@ async function fetchSharedLayerMeta(layerName) {
 		return sharedLayerMetaCache.get(layer) || {};
 	}
 
-	const u = new URL(`../data/${encodeURIComponent(layer)}/db_meta.json`, location.href);
+	const u = new URL(api(`v1/layers/${encodeURIComponent(layer)}/meta`));
 	try {
 		const res = await fetchJSON(u.toString());
 		const meta = (res && typeof res === 'object') ? res : {};
@@ -1244,6 +1244,8 @@ async function fetchGlobalDefType() {
 	const isValid = (obj) => {
 		const vars = obj?.General?.$VarsDef;
 		if (!vars || typeof vars !== 'object' || Array.isArray(vars)) return false;
+		// 更新前の SW がフィールド別辞書を未展開のまま返した場合も復旧対象にする。
+		if (Object.values(vars).some(value => value?.varsDefFile)) return false;
 
 		// NOTE: 判定はスキーマ形状ベースで行う（特定フィールド名に依存させない）。
 		// - 「$EnumDef_ / #List_ が1つでもあればOK」だと、別のメタ（作品別 meta の #List_* だけ 等）を
@@ -1315,122 +1317,16 @@ async function fetchGlobalDefType() {
 		return res;
 	};
 
-	/**
-	 * 直 fetch 用の JSON ローダー
-	 * @param {string} relPath
-	 * @returns {Promise<Object>}
-	 */
-	const fetchDirectJson = async (relPath) => {
-		const directUrl = new URL(relPath, location.href).toString();
-		const res = await fetch(directUrl, {
-			headers: { 'Accept': 'application/json' },
-			cache: 'no-store'
-		});
-		if (!res.ok) throw new Error(`${res.status} ${res.statusText} ${directUrl}`);
-		return res.json();
-	};
-
-	/**
-	 * Dictionary ディレクトリを直 fetch し、`$VarsDef` 互換の辞書定義へ変換する
-	 * @param {string} baseRelPath
-	 * @returns {Promise<{meta: Object, vars: Object}>}
-	 */
-	const fetchDirectDictionaryBundle = async (baseRelPath) => {
-		try {
-			const [dictMeta, dictType] = await Promise.all([
-				fetchDirectJson(`${baseRelPath}/db_meta.json`),
-				fetchDirectJson(`${baseRelPath}/db_type.json`).catch(() => ({}))
-			]);
-
-			const catalogs = (dictMeta?.Dictionaries && typeof dictMeta.Dictionaries === 'object' && !Array.isArray(dictMeta.Dictionaries))
-				? dictMeta.Dictionaries
-				: {};
-			const typeVars = (dictType?.$VarsDef && typeof dictType.$VarsDef === 'object' && !Array.isArray(dictType.$VarsDef))
-				? dictType.$VarsDef
-				: {};
-			const vars = { ...typeVars };
-
-			for (const [rawDictKey, info] of Object.entries(catalogs)) {
-				if (!info || typeof info !== 'object' || Array.isArray(info)) continue;
-
-				const dictName = String(rawDictKey || '').replace(/^#Dict_/, '').trim();
-				const keyField = typeof info.keyField === 'string' ? info.keyField.trim() : '';
-				const derivedName = dictName || keyField;
-				if (!derivedName) continue;
-
-				const dictKey = String(rawDictKey || '').startsWith('#Dict_')
-					? String(rawDictKey).trim()
-					: `#Dict_${derivedName}`;
-				const compatListKey = typeof info.compatListKey === 'string' && info.compatListKey.trim()
-					? info.compatListKey.trim()
-					: `#List_${derivedName}`;
-				// dictFile 宣言（例: #Dict_DesignedBy → sec_DesignedBy.json）を尊重する。
-				// 既定名（dict_<辞書名>.json）を決め打ちすると、別名ファイルの辞書が 404 になる。
-				const fileName = typeof info.dictFile === 'string' && info.dictFile.trim()
-					? info.dictFile.trim()
-					: `dict_${derivedName}.json`;
-
-				// scopeField（例: { "Belonging": "シンフォニー.XVI" }）は辞書ファイル1本まるごとに
-				// 適用される条件のため、行ごとに手書きせず読み込み時に全行へ合成する（行側の値があれば行を優先）
-				const scopeCondition = (info.scopeField && typeof info.scopeField === 'object' && !Array.isArray(info.scopeField))
-					? info.scopeField
-					: null;
-				const applyScope = (row) => (row && typeof row === 'object')
-					? (scopeCondition ? { ...scopeCondition, ...row } : row)
-					: row;
-
-				try {
-					const rawRows = await fetchDirectJson(`${baseRelPath}/${fileName}`);
-					if (!Array.isArray(rawRows)) continue;
-					const rows = rawRows.map(applyScope);
-					vars[dictKey] = rows;
-					if (compatListKey) {
-						// 同じ compatListKey（例: #List_Class）を持つ辞書が複数ある場合は上書きせず連結する
-						if (!vars[compatListKey]) vars[compatListKey] = [];
-						if (Array.isArray(vars[compatListKey])) vars[compatListKey].push(...rawRows.map(applyScope));
-					}
-				} catch (_) {
-					// 辞書ファイル1本の欠損で他の辞書まで巻き添えにしない（lib/sw-common.js の readDictionaryBundle と同じ耐性）
-					continue;
-				}
-			}
-
-			return { meta: dictMeta, vars };
-		} catch {
-			return { meta: {}, vars: {} };
-		}
-	};
-
-	/**
-	 * API経由の辞書取得が壊れている場合の最終フォールバック:
-	 * pages/characters.html から見て ../data/db_meta.json / ../data/db_type.json を「直 fetch」する。
-	 * - SW/広告ブロッカー/キャッシュの揺れで /pages/v1/deftype/global が期待形でないケースの救済
-	 * - cache:'no-store' で古い辞書を掴みにくくする
-	 */
+	/** 古い SW やキャッシュの応答が不完全なときも通常と同じ辞書合成を使う。 */
 	const fetchDirectDbMeta = async () => {
 		try {
-			const [metaJson, typeJson, dictBundle] = await Promise.all([
-				fetchDirectJson('../data/db_meta.json'),
-				fetchDirectJson('../data/db_type.json'),
-				fetchDirectDictionaryBundle('../data/Dictionaries')
-			]);
-			const metaBase = unwrap(metaJson);
-			const mergedMeta = {
-				...metaBase,
-				...(dictBundle?.meta?.Dictionaries ? { Dictionaries: { ...(metaBase?.Dictionaries || {}), ...dictBundle.meta.Dictionaries } } : {})
-			};
-			const mergedType = {
-				...(typeJson && typeof typeJson === 'object' ? typeJson : {}),
-				$VarsDef: {
-					...((typeJson?.$VarsDef && typeof typeJson.$VarsDef === 'object' && !Array.isArray(typeJson.$VarsDef)) ? typeJson.$VarsDef : {}),
-					...((dictBundle?.vars && typeof dictBundle.vars === 'object' && !Array.isArray(dictBundle.vars)) ? dictBundle.vars : {})
-				}
-			};
-			const merged = mergeMetaAndTypeVars(mergedMeta, mergedType);
-			if (isValid(merged)) {
-				console.warn('🛟 fetchGlobalDefType: recovered via direct /data/db_meta.json + /data/db_type.json fetch');
-				return merged;
-			}
+			const version = window.__CHARACTERS_ASSET_VERSION__ || '';
+			await import(`../lib/sw-common.js?v=${encodeURIComponent(version)}`);
+			const scope = new URL('.', location.href).pathname.replace(/\/$/, '');
+			const fetcher = window.createMetaFetcher(scope);
+			const [meta, type] = await Promise.all([fetcher.readGlobalMeta(), fetcher.readGlobalType()]);
+			const merged = mergeMetaAndTypeVars(meta, type);
+			if (isValid(merged)) return merged;
 		} catch (e) {
 			console.warn('⚠️ fetchGlobalDefType: direct dictionary fetch failed:', e?.message || e);
 		}
@@ -2296,7 +2192,8 @@ function getIndexIdentifierFromRecord(rec, indexDef, records = null) {
 		return identifier || linkEntries[0] || entries[0] || null;
 	}
 
-	if (hasRecords) {
+	// 単一キーでは一意判定をしても返す識別子は変わらない。一覧の各行から全件を再走査しない。
+	if (hasRecords && (linkEntries.length > 1 || solidEntries.length > 1)) {
 		for (const entry of linkEntries) {
 			if (identifiesOnlyThisRecord(entry)) return entry;
 		}
@@ -3973,24 +3870,20 @@ function formatValueForDisplay(value, labelMap = {}, workMeta = null, globalDefT
 		if (!vars || typeof vars !== 'object') return null;
 
 		const explicitLinkKey = opt?.display?.enumLinkKey ? String(opt.display.enumLinkKey).trim() : '';
-		const simple = fk.split('.').pop();
-		const candidates = [];
-		if (explicitLinkKey) candidates.push(explicitLinkKey);
-		// 既定: フィールド末尾（ExistingRarity 等）→ enumName（Rank/Rarity）
-		if (simple) candidates.push(simple);
-		if (en) candidates.push(en);
-
-		/** @type {{suffix:string, def:any}[]} */
-		const defs = [];
+		// 親が列挙型を包む場合（ExistingRarity.Rarity）は親名がリンク先の辞書名。
+		const path = fk.split('.');
+		const leaf = path.at(-1);
+		const field = leaf === en && path.length > 1 ? path.at(-2) : leaf;
+		const candidates = new Set([explicitLinkKey, field, en].filter(Boolean));
+		let pickedSuffix, linkDef;
 		for (const suffix of candidates) {
-			const key = `$EnumLink_${suffix}`;
-			const def = findNestedKey(vars, key);
-			if (def && typeof def === 'object') defs.push({ suffix, def });
+			const def = findNestedKey(vars, `$EnumLink_${suffix}`);
+			if (!def || typeof def !== 'object') continue;
+			pickedSuffix = suffix;
+			linkDef = def;
+			break;
 		}
-		if (!defs.length) return null;
-
-		// 最初に見つかった定義を採用（enumLinkKey を指定した場合は優先される）
-		const { suffix: pickedSuffix, def: linkDef } = defs[0];
+		if (!linkDef) return null;
 
 		const makePack = (value) => ({
 			raw: (
@@ -4102,10 +3995,6 @@ function formatValueForDisplay(value, labelMap = {}, workMeta = null, globalDefT
 				const linkedPack = resolveEnumLinkLabelPack(opt.fieldKey, enumName, code);
 				if (linkedPack) {
 					const linked = formatBilingualLabel(linkedPack, code, opt?.display);
-					const fmt = normalizeEnumFormat(getEnumFormatFor(enumName));
-					// 既定: EnumLink があれば alphaLabel（コード＋ラベル）扱い
-					// - ラベル側にコードが含まれる場合もあるが、その調整は db_meta.json 側で行えるようにする
-					if (!fmt) return formatEnumWithAbout(enumName, code, linked);
 					return formatEnumWithAbout(enumName, code, linked);
 				}
 			}
