@@ -843,15 +843,56 @@
         "#Rank7": { "Rank": "E" }
       },
       "$EnumDef_Rarity": {
-        "#Rarity0": { "Rarity": "UR" },
-        "#Rarity1": { "Rarity": "SSR" },
-        "#Rarity2adv": { "Rarity": "SR+" },
-        "#Rarity2": { "Rarity": "SR" },
-        "#Rarity3adv": { "Rarity": "R+" },
-        "#Rarity3": { "Rarity": "R" },
-        "#Rarity4adv": { "Rarity": "N+" },
-        "#Rarity4": { "Rarity": "N" },
-        "#Rarity5": { "Rarity": "C" }
+        "#Rarity0": {
+          "Rarity": "LU",
+          "Rarity_JP": "レジェンド級",
+          "Rarity_EN": "Legendary"
+        },
+        "#Rarity1adv": {
+          "Rarity": "UR",
+          "Rarity_JP": "ウルトラレア級",
+          "Rarity_EN": "Ultra Rare"
+        },
+        "#Rarity1": {
+          "Rarity": "SSR",
+          "Rarity_JP": "スーパースペシャルレア級",
+          "Rarity_EN": "Super Special Rare"
+        },
+        "#Rarity2adv": {
+          "Rarity": "SR+",
+          "Rarity_JP": "スーパーレア上級",
+          "Rarity_EN": "Super Rare+"
+        },
+        "#Rarity2": {
+          "Rarity": "SR",
+          "Rarity_JP": "スーパーレア級",
+          "Rarity_EN": "Super Rare"
+        },
+        "#Rarity3adv": {
+          "Rarity": "R+",
+          "Rarity_JP": "レア上級",
+          "Rarity_EN": "Rare+"
+        },
+        "#Rarity3": {
+          "Rarity": "R",
+          "Rarity_JP": "レア級",
+          "Rarity_EN": "Rare"
+        },
+        "#Rarity4adv": {
+          "Rarity": "N+",
+          "Rarity_JP": "ノーマル上級",
+          "Rarity_EN": "Normal+"
+        },
+        "#Rarity4": {
+          "Rarity": "N",
+          "Rarity_JP": "ノーマル級",
+          "Rarity_EN": "Normal"
+        },
+        "#Rarity5": {
+          "Rarity": "C",
+          "Rarity_JP": "コモンズ級",
+          "Rarity_EN": "Commons"
+        }
       },
       "$EnumDef_Decave": {
         "#Decave0": {
