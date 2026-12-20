@@ -1,5 +1,16 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### AIHints の進捗判定を分割後の辞書に対応（2026-12-20、addon-ai-tag）
+
+- `AI_Unready` の9件の明示値を `data/VarsDef/enum_Progress.json` に移した。AIHints の付与ツール、画像許可表の作成、R2 へのメタ投入は同じ `readMetaSync` で参照を解決する。フル同期では辞書の参照を検証してから既存の許可表を無効化する。
+
+### フィールド別定義を VarsDef に分割し、辞書リンクと一覧表示を修正（2026-12-20）
+
+- 全10本の `db_meta.json` で `General.$VarsDef` の各値を `{ "varsDefFile": "enum_Rarity.json" }` のような宣言に変更した。全体・各作品・共通資料・翻訳のルートから `VarsDef/` を引く。構造型23本、列挙型24本、リストと列挙リンク7本。NumberTales と FLInvestigator78 の `$Def_Relations` は `General` 直下から `General.$VarsDef` へ移動した。`db_type.json` と行辞書の `dictFile` は従来どおり。
+- SW はカタログだけで足りる場合に辞書の取得を省く。辞書の取得は並行し、宣言順で合成したメタをリクエスト内で共有する。共通レイヤー用に `v1/layers/{References|Localization}/meta` を追加した。初回のキャラシートは取得ファイルが増えるため、[計測結果](./_work_in_progress/2026-12-20_progress_varsdef.md) に初回と再訪を分けて記録した。
+- キャラシートは入れ子の `$EnumLink` で親名を解決し、残存レア度の作品固有表記を表示する。単一キーの直リンク作成時に全件を繰り返し検索する処理を省き、番号チップの文字色を変更した。
+- **下流への影響**　SW、各クライアント、ツール、テストは新しい定義ファイルと一緒に取り込む。直接メタを読む利用者は [配置規則](./docs/schema-meta-processing.md#34-varsdef) に従って展開する。Node.js 用の `pkg/nodejs/vars-def.mjs` はクライアント・編集ツール・R2 投入にも必要。R2 へは投入時に展開したメタを従来と同じキーで保存する。
+
 ### DB 一覧 API の存在確認を並列化し、会話シーンの実データ検査を分離（2026-12-18、#137 の点検より）
 
 - `DataFetcher.listWorkDBs()`（`lib/sw-common.js`）の存在確認 `HEAD` を DB 間で並列にした。DB の並び順と、DB 内の候補ファイル名の優先順（`DB_File` → 既定名）は変えていない。2026-12-14 の点検で、本番の再訪時に DB 一覧 API（`/pages/v1/works/<作品>/db`）が未キャッシュの DB ごとに直列で `HEAD` を待ち 400〜440 ms かかっていた。ローカル配信で `HEAD` に 60 ms の遅延を足した計測（SW 制御下・5 回）で 461〜469 ms → 157〜164 ms。本番の効果はデプロイ後の定期点検で測る。

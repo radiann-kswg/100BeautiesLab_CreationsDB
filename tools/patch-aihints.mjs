@@ -41,6 +41,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 // 索引キーの解決は D1 投入（migrate-aihints.mjs）と同じ関数を使い、ログ・--records と idx_value を揃える
 import { resolveIdxKey } from '../pkg/cloudflare/scripts/migrate-common.mjs';
+import { readMetaSync } from '../pkg/nodejs/vars-def.mjs';
 import {
     collectEnrichLinkFields, collectDeclaredTopLevelKeys, enrichRecordFromLinks,
 } from './build-roleplay-prompts.mjs';
@@ -3360,17 +3361,9 @@ const varsDefCache = new Map();
  */
 export function loadMergedVarsDef(work) {
     if (varsDefCache.has(work)) return varsDefCache.get(work);
-    const readVarsDef = (p) => {
-        if (!fs.existsSync(p)) return {};
-        try {
-            const j = JSON.parse(fs.readFileSync(p, 'utf8'));
-            return (j && j.General && j.General.$VarsDef) || {};
-        } catch {
-            return {};
-        }
-    };
-    const globalVars = readVarsDef(path.join(REPO_ROOT, 'data', 'db_meta.json'));
-    const localVars = readVarsDef(path.join(REPO_ROOT, 'data', `Works_${work}`, 'DataBases', 'db_meta.json'));
+    const globalVars = readMetaSync(path.join(REPO_ROOT, 'data', 'db_meta.json')).General?.$VarsDef ?? {};
+    const localFile = path.join(REPO_ROOT, 'data', `Works_${work}`, 'DataBases', 'db_meta.json');
+    const localVars = fs.existsSync(localFile) ? readMetaSync(localFile).General?.$VarsDef ?? {} : {};
     const merged = { ...globalVars };
     for (const [k, v] of Object.entries(localVars)) {
         const g = merged[k];

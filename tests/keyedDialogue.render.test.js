@@ -12,6 +12,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readMetaSync } from '../pkg/nodejs/vars-def.mjs';
 
 import '../lib/wrapper-common.js';
 import '../lib/basic-renders/type-common.js';
@@ -21,9 +22,9 @@ import '../lib/basic-renders/keyedDialogue.js';
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const load = (relPath) => JSON.parse(readFileSync(join(repoRoot, relPath), 'utf8'));
 
-const globalMeta = load('data/db_meta.json');
+const globalMeta = readMetaSync(join(repoRoot, 'data/db_meta.json'));
 const globalType = load('data/db_type.json');
-const workMeta = load('data/Works_NumberTales/DataBases/db_meta.json');
+const workMeta = readMetaSync(join(repoRoot, 'data/Works_NumberTales/DataBases/db_meta.json'));
 const workType = load('data/Works_NumberTales/DataBases/db_type.json');
 
 /** UI の `metaForLookup` 相当（グローバル + 作品の `$VarsDef` を浅く合成した形） */

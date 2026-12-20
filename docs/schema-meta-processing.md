@@ -279,9 +279,30 @@
 
 ### 3.4 `$VarsDef`
 
-`$VarsDef` は enum/list 辞書です。`db_meta.json(General.$VarsDef)` だけでなく `db_type.json($VarsDef)` 側にも置けます。
+`$VarsDef` は列挙値・リスト・構造型の定義をまとめます。`db_meta.json` の `General.$VarsDef` は宣言順の索引です。各ファイルの最上位に、キーの値だった配列またはオブジェクトをそのまま置きます。
 
-よくある形:
+```json
+{
+  "$Def_Day": { "varsDefFile": "def_Day.json" },
+  "$EnumDef_Rarity": { "varsDefFile": "enum_Rarity.json" },
+  "#List_OriginLang": { "varsDefFile": "dict_OriginLang.json" }
+}
+```
+
+| 宣言元 | ファイルの置き場所 |
+| --- | --- |
+| `data/db_meta.json` | `data/VarsDef/` |
+| `data/Works_*/DataBases/db_meta.json` | `data/Works_*/VarsDef/` |
+| `data/References/db_meta.json` | `data/References/VarsDef/` |
+| `data/Localization/db_meta.json` | `data/Localization/VarsDef/` |
+
+`varsDefFile` は英数字・アンダースコアと拡張子 `.json` だけのファイル名です。接頭辞は `$Def_*` が `def_`、`$EnumDef_*` が `enum_`、`#List_*` と `$EnumLink_*` が `dict_` です。ローダーは宣言したファイルを各ルートの `VarsDef/` から読み、同名のファイルも作品・レイヤー別に扱います。`Dictionaries/db_meta.json` の行辞書には従来の `dictFile` を使います。
+
+SW と各クライアントのメタ取得では、読み込めない定義や型の違う定義だけを省きます。編集ツールと R2 投入前の検証には `pkg/nodejs/vars-def.mjs` の `readMetaSync()` を使い、参照不備はエラーにします。従来のインライン値も読み取れます。`db_type.json` 側の `$VarsDef` の書式と合流順は変わりません。
+
+キャラシートで `$EnumDef_Rarity,$EnumLink` のように型を宣言した子要素は、`$display.enumLinkKey` を優先します。子の名前が列挙型名と同じときは、その親のフィールド名で作品のリンク辞書を探します。たとえば `ExistingRarity.Rarity` は `$EnumLink_ExistingRarity` が対象です。該当する定義がなければ列挙型名のリンク辞書も探し、対応コードがなければ共通の列挙ラベルを使います。
+
+展開後の例を示します。
 
 ```json
 "$VarsDef": {
@@ -339,7 +360,7 @@
   ```
 - `scopeField` の値は、**対象フィールドの型に合わせた構造化形式**（`Belonging` が `$Def_Faction[]` なら `{ "Faction": "…" }`）を正とします。スカラー文字列（`"Belonging": "シンフォニー.XVI"`）も引き続き読めます（作品別 `Dictionaries/db_meta.json` の既存宣言向け）。比較時はレコード側・辞書行側の双方を配下のスカラーへ展開して突き合わせるため（`lib/basic-renders/type-common.js` の `scopeValueCandidates()`）、どちらの形式でも同じ行に解決されます。構造化値に複数のスカラーが含まれる場合は、そのすべてがレコード側に含まれることを要求します。
 - `scopeField.Belonging` に書く値は、グローバル辞書 `dict_Faction.json` の `Faction` と**同じ文字列**にしてください（表記ゆれ・異体字（例: 錬 / 練）があると一致せず、その辞書の全行が解決されません）。
-- 辞書本体（`dict_*.json`）側には行ごとにタグを書きません。`scopeField` の内容は、読み込み時（`lib/sw-common.js` の `readDictionaryBundle()` / `pages/characters.js` の `fetchDirectDictionaryBundle()` / テストの `loadDictionaryBundle()`）に辞書の全行へ自動合成されます（行が同名キーを既に持つ場合は行の値を優先）。
+- 辞書本体（`dict_*.json`）側には行ごとにタグを書きません。`lib/sw-common.js` の `readDictionaryBundle()` が `scopeField` を全行へ合成します。行が同名キーを持つ場合は行の値を優先します。キャラシートの直接取得時も同じ処理を使います。
 - `scopeField` を持たない辞書（大多数）の行は「スコープを問わない共通行」として扱われます。
 - 解決順（`pages/characters.js` の `resolveVarsDefLabelPack()`）は「同一レコードの対応フィールド値と `scopeField` が一致する辞書由来の行 → 一致が無ければ `scopeField` を持たない共通行」です。呼び出し元が `recordContext`（対象レコード自体）を渡さない場合は従来通りスコープを無視して全行から探索するため、既存の呼び出し元への後方互換があります。
 - `scopeField` は特定のフィールド名にベタ書きしない汎用の宣言なので、`Belonging` 以外のフィールドを軸にした辞書分岐にも流用できます。

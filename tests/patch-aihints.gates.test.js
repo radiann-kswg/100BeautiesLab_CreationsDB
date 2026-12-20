@@ -40,6 +40,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findSecondaryDef, loadAiUnreadyProgressValues } from '../tools/patch-aihints.mjs';
+import { readMetaSync } from '../pkg/nodejs/vars-def.mjs';
 
 const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -320,7 +321,7 @@ describe('loadAiUnreadyProgressValues: $EnumDef_Progress からの解決', () =>
         // ★ この 1 件が「どちらの網にもかからず黙って許可側へ落ちる」失敗モードの実例だった。
         //   AI_Unready の明示を外すとフォールバック（=== true）に引っかからず素通りする。
         //   網羅性そのものは tests/data.shape.test.js のガードが担保する。
-        const entry = JSON.parse(readFileSync(join(repoRoot, 'data/db_meta.json'), 'utf-8'))
+        const entry = readMetaSync(join(repoRoot, 'data/db_meta.json'))
             .General.$VarsDef.$EnumDef_Progress['#Progress_Archived'];
         expect(entry.isForSecondary).toBeNull();
         expect(entry.AI_Unready).toBe(true);

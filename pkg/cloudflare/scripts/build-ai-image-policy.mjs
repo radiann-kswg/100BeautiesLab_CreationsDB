@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { applyCommons, isPublicRecord } from '../worker.js';
+import { readMetaSync } from '../../nodejs/vars-def.mjs';
 import { findSecondaryDef } from '../../../tools/patch-aihints.mjs';
 import { canonicalAIImagePath, createImagePermissionIndex, filterAIImageReferences, filterCostumeOptouts, isAIGeneratedAsset, parseDbCrossLinkPath, resolveAssetAIOptout, validateAssetOptouts } from '../../ai-image-policy.mjs';
 import { AI_IMAGE_POLICY_KEY, imageReferenceKey } from '../ai-image-policy.js';
@@ -50,7 +51,7 @@ export function markAIImagePolicySync(repoRoot, phase, complete = false, { bucke
  */
 function progressUnreadySet(globalMeta) {
   const enumDef = globalMeta.General?.$VarsDef?.$EnumDef_Progress;
-  if (!enumDef || typeof enumDef !== 'object') throw new Error('AI画像ポリシー: $EnumDef_Progress を読めません');
+  if (!enumDef || typeof enumDef !== 'object' || !Object.keys(enumDef).length) throw new Error('AI画像ポリシー: $EnumDef_Progress を読めません');
   const values = new Set();
   for (const [key, entry] of Object.entries(enumDef)) {
     if (!entry || typeof entry !== 'object') continue;
@@ -64,7 +65,10 @@ function progressUnreadySet(globalMeta) {
 /** 元データ全体から直接宣言された画像だけを allow に加え、共有画像の deny を合成する。 */
 export function buildAIImagePolicy(repoRoot, { permittedReferencePaths } = {}) {
   const dataDir = join(repoRoot, 'data');
-  const files = new Map(policyFiles(repoRoot).map((file) => [relative(dataDir, file).replace(/\\/g, '/'), JSON.parse(readFileSync(file, 'utf8'))]));
+  const files = new Map(policyFiles(repoRoot).map((file) => {
+    const key = relative(dataDir, file).replace(/\\/g, '/');
+    return [key, key === 'db_meta.json' ? readMetaSync(file) : JSON.parse(readFileSync(file, 'utf8'))];
+  }));
   const globalMeta = files.get('db_meta.json');
   if (!globalMeta?.CreationWorks || !files.has('db_type.json')) throw new Error('AI画像ポリシー: グローバルメタ/typedefがありません');
   const unreadyProgress = progressUnreadySet(globalMeta);

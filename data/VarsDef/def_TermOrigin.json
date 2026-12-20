@@ -1,0 +1,35 @@
+{
+  "$display": { "wrapper": "termOriginSummary", "arrayLayout": "multiline" },
+  "$DefType": [
+    {
+      "hashTag": "OriginLang",
+      "$type": "#ListIndex|#Null",
+      "$dict": "OriginLang",
+      "hashTag_JP": "由来言語",
+      "hashTag_EN": "Origin Language"
+    },
+    {
+      "hashTag": "OriginTerm",
+      "$type": "#String|#Null",
+      "hashTag_JP": "原綴り",
+      "hashTag_EN": "Original Spelling"
+    },
+    {
+      "hashTag": "OriginReading_JP",
+      "$type": "#String|#Null",
+      "hashTag_JP": "原綴りの読み（カナ）"
+    },
+    {
+      "hashTag": "OriginNote_JP",
+      "$type": "#Summary|#Null",
+      "hashTag_JP": "由来の補足"
+    },
+    {
+      "hashTag": "OriginNote_EN",
+      "$type": "#Summary|#Null",
+      "hashTag_EN": "Origin Note"
+    }
+  ],
+  "hashTag_JP": "命名の由来言語",
+  "hashTag_EN": "Naming Origin"
+}

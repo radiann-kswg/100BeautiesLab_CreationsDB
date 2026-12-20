@@ -222,7 +222,7 @@ https://database.numbertales-radiann.net/data/Works_NumberTales/Images/DB_Primar
 |          | `AI_Optout: true`                                                                          | `AI_Unready: true`                                                 |
 | -------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
 | 意味     | **権利上の可否**（AI 学習・LLM 取り込みへの opt-out 表明）                                 | **進捗の成熟度**（まだ AIHints を作る段階でない）                  |
-| 宣言場所 | `db_meta.json` の `Databases.#DB_*` / `_Secondaries[]`                                     | `db_meta.json` の `$EnumDef_Progress` の各エントリ                 |
+| 宣言場所 | `db_meta.json` の `Databases.#DB_*` / `_Secondaries[]`                                     | `data/VarsDef/enum_Progress.json` の各エントリ                      |
 | 強さ     | 付与不可（hard refusal）                                                                   | 付与不要（soft skip）                                              |
 | 挙動     | DB レベルは exit 2 / カテゴリ単位はレコードスキップ。**既存 AIHints の保守モードも止める** | 新規 scaffold のみ見送り。`--resync-structural` 等の保守は妨げない |
 | バイパス | `--force-ai-optout`                                                                        | `--include-ai-unready`                                             |

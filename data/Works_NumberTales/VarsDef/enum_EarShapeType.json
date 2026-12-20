@@ -1,0 +1,17 @@
+{
+  "#EarShapeType_Fox": {
+    "EarShapeType": "Fox",
+    "EarShapeType_JP": "狐の耳",
+    "EarShapeType_EN": "Fox"
+  },
+  "#EarShapeType_Cat": {
+    "EarShapeType": "Cat",
+    "EarShapeType_JP": "猫の耳",
+    "EarShapeType_EN": "Cat"
+  },
+  "#EarShapeType_Wing": {
+    "EarShapeType": "Wing",
+    "EarShapeType_JP": "翼の形状",
+    "EarShapeType_EN": "Wing"
+  }
+}

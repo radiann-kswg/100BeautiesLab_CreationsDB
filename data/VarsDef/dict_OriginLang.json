@@ -1,0 +1,10 @@
+[
+  { "OriginLang": "de", "OriginLang_JP": "ドイツ語", "OriginLang_EN": "German" },
+  { "OriginLang": "zh", "OriginLang_JP": "中国語", "OriginLang_EN": "Chinese" },
+  { "OriginLang": "la", "OriginLang_JP": "ラテン語", "OriginLang_EN": "Latin" },
+  { "OriginLang": "fr", "OriginLang_JP": "フランス語", "OriginLang_EN": "French" },
+  { "OriginLang": "en", "OriginLang_JP": "英語", "OriginLang_EN": "English" },
+  { "OriginLang": "it", "OriginLang_JP": "イタリア語", "OriginLang_EN": "Italian" },
+  { "OriginLang": "ru", "OriginLang_JP": "ロシア語", "OriginLang_EN": "Russian" },
+  { "OriginLang": "el", "OriginLang_JP": "ギリシャ語", "OriginLang_EN": "Greek" }
+]

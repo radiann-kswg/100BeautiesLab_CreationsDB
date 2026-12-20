@@ -352,6 +352,25 @@ describe('AI API image policy', () => {
     }
   });
 
+  it('進捗辞書の欠落時は許可表の作成を止め、分割後も元の許可判定を保つ', () => {
+    const db = 'data/Works_Alpha/DataBases/db_Primary.json';
+    const initial = JSON.parse(readFileSync(join(root, db), 'utf8'));
+    const varsDefFile = 'enum_Progress.json';
+    try {
+      json(db, [{ ...record, Progress: 'nowCreating' }, { Num: 2, Progress: 'released' }]);
+      json('data/db_meta.json', { ...globalMeta, General: { $VarsDef: { $EnumDef_Progress: { varsDefFile } } } });
+      expect(() => buildAIImagePolicy(root)).toThrow(varsDefFile);
+      json('data/VarsDef/' + varsDefFile, globalMeta.General.$VarsDef.$EnumDef_Progress);
+      const split = buildAIImagePolicy(root);
+      expect(split.records['#Works_Alpha/Primary'].allowed).toEqual(['2']);
+      expect(split.paths).not.toContain(ok);
+    } finally {
+      json(db, initial);
+      json('data/db_meta.json', globalMeta);
+      rmSync(join(root, 'data/VarsDef', varsDefFile), { force: true });
+    }
+  });
+
   it('Progress の除外は参照先の画像へ伝えず、権利の拒否だけを伝える', () => {
     const betaMeta = { Databases: { '#DB_Primary': { AI_Optout: true } } };
     const beta = [{ Num: 3, AI_Optout: false, Images: { arts_PNGPath: [{ _DBCrossLinkPath: { _Work: 'Alpha', _DB: 'Primary', _Field: 'arts_PNGPath', _IsoPath: 'shared' } }] } }];

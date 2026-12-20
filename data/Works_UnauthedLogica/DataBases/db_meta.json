@@ -84,81 +84,9 @@
   },
   "General": {
     "$VarsDef": {
-      "$Def_LogicspecStats": {},
-      "#List_MotifTopic": [
-        {
-          "MotifTopic": "SeimeiHandan",
-          "MotifTopic_JP": "姓名判断（81数理）",
-          "MotifTopic_EN": "Name Stroke Divination (81 Numbers)"
-        },
-        {
-          "MotifTopic": "Suiigaku",
-          "MotifTopic_JP": "数意学",
-          "MotifTopic_EN": "Shiuma's Numerology"
-        },
-        {
-          "MotifTopic": "Hasshin",
-          "MotifTopic_JP": "八星数字",
-          "MotifTopic_EN": "Eight Star Numbers"
-        },
-        {
-          "MotifTopic": "Cheiro",
-          "MotifTopic_JP": "ケイロー数秘術",
-          "MotifTopic_EN": "Cheiro's Numerology"
-        },
-        {
-          "MotifTopic": "KikkyoTier",
-          "MotifTopic_JP": "吉凶Tier（総合）",
-          "MotifTopic_EN": "Overall Luck Tier"
-        }
-      ],
-      "$EnumLink_ExistingRarity": {
-        "#Rarity0": {
-          "Rarity": "UR",
-          "ExistingRarity": "VeryNerd",
-          "ExistingRarity_JP": "ベリーナード級"
-        },
-        "#Rarity1": {
-          "Rarity": "SSR",
-          "ExistingRarity": "ManiacRare",
-          "ExistingRarity_JP": "マニアックレア級"
-        },
-        "#Rarity2adv": {
-          "Rarity": "SR+",
-          "ExistingRarity": "Maniac",
-          "ExistingRarity_JP": "マニア級"
-        },
-        "#Rarity2": {
-          "Rarity": "SR",
-          "ExistingRarity": "SuperRare",
-          "ExistingRarity_JP": "スーパーレア級"
-        },
-        "#Rarity3adv": {
-          "Rarity": "R+",
-          "ExistingRarity": "Abolition",
-          "ExistingRarity_JP": "アボリット級"
-        },
-        "#Rarity3": {
-          "Rarity": "R",
-          "ExistingRarity": "Rare",
-          "ExistingRarity_JP": "レア級"
-        },
-        "#Rarity4adv": {
-          "Rarity": "N+",
-          "ExistingRarity": "Normal+",
-          "ExistingRarity_JP": "ノーマル上級"
-        },
-        "#Rarity4": {
-          "Rarity": "N",
-          "ExistingRarity": "Normal",
-          "ExistingRarity_JP": "ノーマル級"
-        },
-        "#Rarity5": {
-          "Rarity": "C",
-          "ExistingRarity": "Commons",
-          "ExistingRarity_JP": "コモンズ級"
-        }
-      }
+      "$Def_LogicspecStats": { "varsDefFile": "def_LogicspecStats.json" },
+      "#List_MotifTopic": { "varsDefFile": "dict_MotifTopic.json" },
+      "$EnumLink_ExistingRarity": { "varsDefFile": "dict_ExistingRarity.json" }
     }
   }
 }

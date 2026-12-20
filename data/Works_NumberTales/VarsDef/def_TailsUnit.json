@@ -1,0 +1,68 @@
+{
+  "$display": {
+    "wrapper": "tailsUnitSummary",
+    "sectionWrapper": "tailsUnitSection"
+  },
+  "$DefType": [
+    {
+      "hashTag": "TailShapeType",
+      "$type": "#ListIndex",
+      "hashTag_JP": "尻尾の形状",
+      "hashTag_EN": "Tail Shape Type"
+    },
+    {
+      "hashTag": "Count",
+      "$type": "#Number|#Null",
+      "hashTag_JP": "本数",
+      "hashTag_EN": "Tail Count"
+    },
+    {
+      "hashTag": "Segment",
+      "$type": "#Number|#Null",
+      "hashTag_JP": "節数",
+      "hashTag_EN": "Segment Count"
+    },
+    {
+      "hashTag": "Branches",
+      "$type": "$Def_TailsUnitBranch[]|#Null",
+      "hashTag_JP": "分岐配置",
+      "hashTag_EN": "Branch Layout"
+    },
+    {
+      "hashTag": "LayoutDirection",
+      "$type": [
+        {
+          "hashTag": "LayoutFrom",
+          "$type": "#ListIndex|#Null",
+          "hashTag_JP": "配置の起点",
+          "hashTag_EN": "Layout Start"
+        },
+        {
+          "hashTag": "LayoutTo",
+          "$type": "#ListIndex|#Null",
+          "hashTag_JP": "配置の終点",
+          "hashTag_EN": "Layout End"
+        }
+      ],
+      "hashTag_JP": "分岐配置の並び",
+      "hashTag_EN": "Branch Layout Direction"
+    },
+    {
+      "hashTag": "TailsUnit_PNGName",
+      "$type": "#PNGFileName|#Null",
+      "$subfolder": "attr/tailsUnit",
+      "hashTag_JP": "尻尾ユニット参考画像",
+      "hashTag_EN": "Tails Unit Reference Image"
+    },
+    {
+      "hashTag": "Note_JP",
+      "$type": "#String|#Null",
+      "hashTag_JP": "補足テキスト"
+    },
+    {
+      "hashTag": "Note_EN",
+      "$type": "#String_EN|#Null",
+      "hashTag_EN": "Note"
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import { parseArgs } from 'node:util';
 import { openRecordsFile, findValueEnd, scanArrayElements } from './extract-palette.mjs';
 import { validateImageOptouts, isImageOptedOut, parseDbCrossLinkPath } from '../pkg/ai-image-policy.mjs';
 import { applyCommons } from '../pkg/cloudflare/worker.js';
+import { readMetaSync } from '../pkg/nodejs/vars-def.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -84,9 +85,9 @@ export function patchAppearanceText(text, span, before, after, fieldOrder = []) 
 /** schema/meta 両方の変数定義を合流し、作品辞書も入力検証へ使う。 */
 function loadSchema(repoRoot, work) {
     const workDir = path.join(repoRoot, 'data', `Works_${work}`);
-    const globalMeta = read(path.join(repoRoot, 'data/db_meta.json'));
+    const globalMeta = readMetaSync(path.join(repoRoot, 'data/db_meta.json'));
     const globalType = read(path.join(repoRoot, 'data/db_type.json'));
-    const meta = read(path.join(workDir, 'DataBases/db_meta.json'));
+    const meta = readMetaSync(path.join(workDir, 'DataBases/db_meta.json'));
     const type = read(path.join(workDir, 'DataBases/db_type.json'));
     const vars = {};
     for (const source of [globalMeta.General?.$VarsDef, globalType.$VarsDef, meta.General?.$VarsDef, type.$VarsDef]) {

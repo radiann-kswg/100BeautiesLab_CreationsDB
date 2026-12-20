@@ -21,6 +21,7 @@
 
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
+import { readMetaSync } from '../pkg/nodejs/vars-def.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -400,7 +401,7 @@ describe('listImageFields / readCommonColors — スキーマ由来の宣言読�
 
     it('SAR の共通色上書き名が現在のメタの JP / EN ラベルと対応する', () => {
         const dbDir = path.join(REPO_ROOT, 'data', 'Works_ShauErRiders', 'DataBases');
-        const meta = JSON.parse(fs.readFileSync(path.join(dbDir, 'db_meta.json'), 'utf8'));
+        const meta = readMetaSync(path.join(dbDir, 'db_meta.json'));
         const commonNames = Object.values(meta.General.$VarsDef.$EnumDef_CommonColor)
             .map(color => [color.CommonColor_JP, color.CommonColor_EN]);
         const records = JSON.parse(fs.readFileSync(path.join(dbDir, 'db_Primary.json'), 'utf8'));

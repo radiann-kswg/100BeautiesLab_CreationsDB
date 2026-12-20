@@ -179,7 +179,7 @@
 
 `listWorkDBs()` は DB 間で存在確認を並列に行い、応答順にかかわらずメタの宣言順で返します。各 DB 内は `DB_File`、既定名の順に調べ、最初に見つかった時点で止めます。公開候補が 0 件なら従来のファイル名も並列で探し、従来の列挙順で返します。この場合も、読み取れたメタで `DB_Hidden: true` または `#Loc_*` として除外した名前は探査しません。
 
-- **対象**: パス末尾が `db_meta.json` / `db_type.json` のもの、および `/Dictionaries/` 配下（`DataFetcher._isMemoizableJsonPath()`）
+- **対象**は `db_meta.json` / `db_type.json` と `/Dictionaries/` / `/VarsDef/` 配下です。作品のカタログと辞書展開済みのメタも、同じリクエスト内でルート別に再利用します。一覧や公開判定などカタログだけで足りる処理では `{ catalogOnly: true }` を渡し、辞書の取得を省きます。
 - **非対象**: レコード本体（`db_*.json` / `ref_*.json` / `trans_*.json`）。
   `CommonsProcessor.applyCommonsToRecords()` はレコードを **in-place で書き換える**（`rec[k] = v`）ため、
   レコード配列を共有すると 2 番目以降の利用者が `_Commons` 適用済みの配列を受け取り、別 DB 文脈の値が混ざります
@@ -283,7 +283,7 @@ UI と enrich/search は、可能な限りこの `db_type.json($DefType)` に追
 
 - 作品別 `db_meta.json` は未整備の作品が存在します
 - そのため SW は `db_meta.json` 欠損を 500 エラーにせず、追加価値の処理だけをスキップして継続します
-- `Area` / `Belonging` のような共通辞書は `db_meta.json` 本体ではなく `Dictionaries/db_*.json` に分離でき、`DataFetcher.readGlobalMeta()` / `readWorkMeta()` が `General.$VarsDef` へ runtime 合流します
+- `DataFetcher.readGlobalMeta()` / `readWorkMeta()` は `General.$VarsDef` の `varsDefFile` を各ルートの `VarsDef/` から読み、`Dictionaries/dict_*.json` などの行辞書も合流します。各ファイルを並行取得し、同じ `compatListKey` の行は宣言順に連結します。ファイル配置は [schema/meta §3.4](./schema-meta-processing.md#34-varsdef) を参照してください。
 - `Databases.#DB_<DbName>` に `"DB_Hidden": true` を置くと、そのDB全体が API から非公開になります（後述の 5.3 を参照）
 
 ---
@@ -479,7 +479,7 @@ addon-ai-tag の AI API（Worker）は、`AI_Unready` な Progress のレコー�
 進捗段階そのものに「AIHints を作るには未成熟」という宣言を持たせ、ツール側に語彙のハードコードを置かないための仕組みです。
 
 ```jsonc
-// data/db_meta.json の General.$VarsDef.$EnumDef_Progress
+// data/VarsDef/enum_Progress.json（/meta では General.$VarsDef.$EnumDef_Progress に展開）
 "#Progress_Yet":      { "Progress": "notProceeded", "Progress_JP": "未着手",   "isForSecondary": false, "AI_Unready": true },
 "#Progress_Released": { "Progress": "released",     "Progress_JP": "公開済み", "isForSecondary": false, "AI_Unready": false }
 ```
@@ -609,7 +609,9 @@ Workers の `_Secondaries` 選択も SW / FS と同じ3軸の一致・スコア�
   - `db_meta.json` に加えて `db_type.json($VarsDef)` 側の辞書も `General.$VarsDef` へ合成して返します
   - `db_type.json($DefType)` も併せて含みます（2026-07-01 修正）。フィールド名と `$dict` 名が異なる項目（例: `Belonging` フィールド → `Faction` 辞書）は、UI 側の辞書名解決（`findDictNameInSchema()`）が `$DefType` を必要とするため、これが欠けると当該フィールドが未翻訳のまま表示される不具合があった。
 
-特に enum/list 辞書は `db_meta.json` だけでなく `db_type.json($VarsDef)` にも分散し得るため、API/UI ともに両者の合成を前提にしています。
+enum/list 辞書は `db_meta.json` と `db_type.json($VarsDef)` の合成を前提にしています。Cloudflare では R2 投入時に `varsDefFile` の参照を展開し、従来のメタの形を維持します。
+
+SW の `GET /v1/layers/{References|Localization}/meta` は、選択した共通レイヤーの `db_meta.json` を辞書展開後の形で直接返します。両方に存在する `$EnumDef_Category` は混ぜません。対象外のレイヤーとメタ欠損は 404 です。
 
 ---
 
