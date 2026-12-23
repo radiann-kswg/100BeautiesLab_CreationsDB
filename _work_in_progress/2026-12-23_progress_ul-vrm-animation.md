@@ -6,7 +6,7 @@
 
 ## したこと
 
-- `Works_UnauthedLogica` の `$DefType` に `VRMs.mechaWip_VRMPath` を追加（AI 生成・進捗の宣言つき）。`db_meta.json` の詳細レイアウトにも追加。
+- `Works_UnauthedLogica` の `$DefType` に `VRMs.normalBodyWip_VRMPath`（通常姿）と `VRMs.armedBodyWip_VRMPath`（武装姿）を追加（AI 生成・進捗の宣言つき）。`db_meta.json` の詳細レイアウトにも追加。
 - `vrmViewer.js` に glTF アニメーションの再生操作を追加（再生/一時停止、1/24 秒のコマ送り、シークバー、クリップ選択）。自動再生・ループなし。
 - SASS／CSS、テスト、docs、CHANGELOG を更新。
 
@@ -24,5 +24,5 @@
 
 ## 残り
 
-- Codex の VRM と WIP 画像が届いたら `data/Works_UnauthedLogica/VRMs/DB_PrimaryMobs/mechaWip/<機体>/` に置き、`db_PrimaryMobs.json` の各レコードへ `VRMs.mechaWip_VRMPath` を書き足す（User がコミット）。
+- Codex の VRM と WIP 画像が届いたら `data/Works_UnauthedLogica/VRMs/DB_PrimaryMobs/normalBodyWip/` と `armedBodyWip/`（User 指定 2026-12-23）に置き、`db_PrimaryMobs.json` の各レコードへ2つの欄を書き足す（User がコミット）。
 - アリス×ルッカの合体アニメーションの持ち方（1ファイルにするか）は Codex と調整中。
