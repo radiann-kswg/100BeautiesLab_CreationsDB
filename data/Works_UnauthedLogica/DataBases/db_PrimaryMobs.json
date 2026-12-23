@@ -353,21 +353,26 @@
     }
   },
   {
-    "Logic": { "LogicSeries": "K1", "Num": "55ID1" },
+    "Logic": { "LogicSeries": "K155", "Num": "ID1" },
     "LogicAlt": { "LogicSeries": "74x", "Num": 141 },
     "Progress": "notProceeded",
     "Name_JP": "ニッキー",
     "Name_EN": "Nixee",
     "Name_RU": "Никси",
-    "Images": { "mechaWip_PNGPath": ["7IU55ID1/rough-standard_unarmed-20261217", "7IU55ID1/refined-transformation-20261217"] },
-    "FormalName_JP": "7IU55[7ИУ55]オートマトンИД型1番機：ニッキー(7274オートマトン141番機互換)",
-    "FormalName_EN": "7IU55[7ИУ55]Series Automaton #ИД1: Nixee(compatible 7274Series Automaton #141)",
+    "Images": {
+      "mechaWip_PNGPath": [
+        "755IU.ID1/rough-standard_unarmed-20261217",
+        "755IU.ID1/refined-transformation-20261217"
+      ]
+    },
+    "FormalName_JP": "755IU[755ИУ]オートマトンИД型1番機：ニッキー(7274オートマトン141番機互換)",
+    "FormalName_EN": "755IU[755ИУ]Series Automaton #ИД1: Nixee(compatible 7274Series Automaton #141)",
     "CodeName_JP": "72IS141:冷陰極インディケート",
     "CodeName_EN": "72IS141:Cold-cathodeIndicate",
-    "ModelNumber": "AM-LG 7IU55ID1",
-    "ModelNumber_RU": "АМ-ЛГ 7ИУ55ИД1",
-    "ModelName_JP": "汎用オートマトン7IU55ID1(7274IS141互換)\n汎用オートマトン7ИУ55ИД1(7274IS141互換)",
-    "ModelName_EN": "General-Purpose Automaton 7IU55ID1 (7274IS141-compatible)\nGeneral-Purpose Automaton 7ИУ55ИД1 (7274IS141-compatible)",
+    "ModelNumber": "AM-LG 755IU.ID1",
+    "ModelNumber_RU": "АМ-ЛГ 755ИУ/ИД1",
+    "ModelName_JP": "汎用オートマトン755IU.ID1(7274IS141互換)\n汎用オートマトン755ИУ.ИД1(7274IS141互換)",
+    "ModelName_EN": "General-Purpose Automaton 755IU.ID1 (7274IS141-compatible)\nGeneral-Purpose Automaton 755ИУ.ИД1 (7274IS141-compatible)",
     "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
     "Class": ["キリルマトンズ"],
     "Height_cm": 65,
