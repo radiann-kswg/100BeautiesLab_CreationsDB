@@ -10,9 +10,24 @@
     "Class_Code": "LBC"
   },
   {
+    "Class": "カウンティスト",
+    "Class_EN": "Countists",
+    "Class_Code": "LCT"
+  },
+  {
     "Class": "メモリカ",
     "Class_EN": "Memoricas",
     "Class_Code": "LMR"
+  },
+  {
+    "Class": "ジャッチャー",
+    "Class_EN": "Judgers",
+    "Class_Code": "LJC"
+  },
+  {
+    "Class": "ヴォルティジア",
+    "Class_EN": "Voltigias",
+    "Class_Code": "LVT"
   },
   {
     "Class": "キリルマトンズ",

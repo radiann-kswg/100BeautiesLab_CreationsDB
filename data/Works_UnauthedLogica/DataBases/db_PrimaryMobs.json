@@ -233,6 +233,82 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 60 },
+    "Progress": "notProceeded",
+    "Name_JP": "クォンエクスト",
+    "Name_EN": "Quantexp't",
+    "FormalName_JP": "7274オートマトン60番機：クォンエクスト",
+    "FormalName_EN": "7274Series Automaton #60: Quantexp't",
+    "CodeName_JP": "72IS60:デュアルクオンタエキスパンド",
+    "CodeName_EN": "72IS60:DualQuantaExpand",
+    "ModelNumber": "AM-LG 7274IS60",
+    "ModelName_JP": "汎用オートマトン7274IS60",
+    "ModelName_EN": "General-Purpose Automaton 7274IS60",
+    "Class": ["エキスパンダ"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "入力を継ぎ足す",
+      "LogicspecAbout_EN": "Adds more inputs to others' logica"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 82 },
+    "Progress": "notProceeded",
+    "Name_JP": "ビアド",
+    "Name_EN": "Biadd",
+    "FormalName_JP": "7274オートマトン82番機：ビアド",
+    "FormalName_EN": "7274Series Automaton #82: Biadd",
+    "CodeName_JP": "72IS82:デュアルビットフルアダー",
+    "CodeName_EN": "72IS82:DualBitFullAdder",
+    "ModelNumber": "AM-LG 7274IS82",
+    "ModelName_JP": "汎用オートマトン7274IS82",
+    "ModelName_EN": "General-Purpose Automaton 7274IS82",
+    "Class": ["アリスメティカ"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "4値を加算する。桁上げを次のロジカに伝播させる",
+      "LogicspecAbout_EN": "Adds 4-VALUED inputs and propagates the carry to the next logica"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 89 },
+    "Progress": "notProceeded",
+    "Name_JP": "ラム64",
+    "Name_EN": "Ram64",
+    "FormalName_JP": "7274オートマトン89番機：ラム64",
+    "FormalName_EN": "7274Series Automaton #89: Ram64",
+    "CodeName_JP": "72IS89:64ビットRAM-オープンコレクタ",
+    "CodeName_EN": "72IS89:64BitRAM-OpenCollector",
+    "ModelNumber": "AM-LG 7274IS89",
+    "ModelName_JP": "汎用オートマトン7274IS89",
+    "ModelName_EN": "General-Purpose Automaton 7274IS89",
+    "Class": ["メモリカ"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽状態を反転して記憶する。出力の引き上げは他のロジカに委ねる",
+      "LogicspecAbout_EN": "Stores TRUE/FALSE states in inverted form, leaving the pulling up of the output to other logica"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 93 },
+    "Progress": "notProceeded",
+    "Name_JP": "カウンタフ",
+    "Name_EN": "Count-ef",
+    "FormalName_JP": "7274オートマトン93番機：カウンタフ",
+    "FormalName_EN": "7274Series Automaton #93: Count-ef",
+    "CodeName_JP": "72IS93:4ビットバイナリカウンタ",
+    "CodeName_EN": "72IS93:4BitBinaryCounter",
+    "ModelNumber": "AM-LG 7274IS93",
+    "ModelName_JP": "汎用オートマトン7274IS93",
+    "ModelName_EN": "General-Purpose Automaton 7274IS93",
+    "Class": ["カウンティスト"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "16値周期の刻みを数える",
+      "LogicspecAbout_EN": "Counts pulses in a 16-VALUED cycle"
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 112 },
     "Progress": "notProceeded",
     "Name_JP": "フリップロ",
@@ -255,6 +331,25 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽状態を設定・保存する",
       "LogicspecAbout_EN": "Sets and stores TRUE/FALSE states"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 124 },
+    "Progress": "notProceeded",
+    "Name_JP": "オシレティスト",
+    "Name_EN": "Oscillist",
+    "FormalName_JP": "7274オートマトン124番機：オシレティスト",
+    "FormalName_EN": "7274Series Automaton #124: Oscillist",
+    "CodeName_JP": "72IS124:デュアル電圧制御オシレート",
+    "CodeName_EN": "72IS124:DualVoltage-controlledOscillate",
+    "ModelNumber": "AM-LG 7274IS124",
+    "ModelName_JP": "汎用オートマトン7274IS124",
+    "ModelName_EN": "General-Purpose Automaton 7274IS124",
+    "Class": ["ヴォルティジア"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "電圧に応じた速さで真偽を刻み続ける",
+      "LogicspecAbout_EN": "Keeps alternating between TRUE and FALSE at a pace set by voltage"
     }
   },
   {
@@ -383,6 +478,44 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 189 },
+    "Progress": "notProceeded",
+    "Name_JP": "トラムス",
+    "Name_EN": "T-RamS",
+    "FormalName_JP": "7274オートマトン189番機：トラムス",
+    "FormalName_EN": "7274Series Automaton #189: T-RamS",
+    "CodeName_JP": "72IS189:64ビットRAM-トライステート",
+    "CodeName_EN": "72IS189:64BitRAM-TriState",
+    "ModelNumber": "AM-LG 7274IS189",
+    "ModelName_JP": "汎用オートマトン7274IS189",
+    "ModelName_EN": "General-Purpose Automaton 7274IS189",
+    "Class": ["メモリカ"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽状態を反転して記憶する。不要なときは出力を切り離す",
+      "LogicspecAbout_EN": "Stores TRUE/FALSE states inverted. Disconnects the output when not needed"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 225 },
+    "Progress": "notProceeded",
+    "Name_JP": "ファイフォ",
+    "Name_EN": "Fifo",
+    "FormalName_JP": "7274オートマトン225番機：ファイフォ",
+    "FormalName_EN": "7274Series Automaton #225: Fifo",
+    "CodeName_JP": "72IS225:80ビット非同期FIFO",
+    "CodeName_EN": "72IS225:80BitAsynchronousFIFO",
+    "ModelNumber": "AM-LG 7274IS225",
+    "ModelName_JP": "汎用オートマトン7274IS225",
+    "ModelName_EN": "General-Purpose Automaton 7274IS225",
+    "Class": ["メモリカ"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽状態を受け取った順に送り出す",
+      "LogicspecAbout_EN": "Sends out TRUE/FALSE states in the order received"
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 273 },
     "Progress": "notProceeded",
     "Name_JP": "オクトフリッパー",
@@ -405,6 +538,63 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽状態をより多く設定・保存する",
       "LogicspecAbout_EN": "Sets and stores more TRUE/FALSE states"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 280 },
+    "Progress": "notProceeded",
+    "Name_JP": "パリティスト512",
+    "Name_EN": "Parityist512",
+    "FormalName_JP": "7274オートマトン280番機：パリティスト512",
+    "FormalName_EN": "7274Series Automaton #280: Parityist512",
+    "CodeName_JP": "72IS280:9ビットパリティジェネレート/チェック",
+    "CodeName_EN": "72IS280:9BitParityGenerate/Check",
+    "ModelNumber": "AM-LG 7274IS280",
+    "ModelName_JP": "汎用オートマトン7274IS280",
+    "ModelName_EN": "General-Purpose Automaton 7274IS280",
+    "Class": ["ジャッチャー"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真の数の偶奇を見分ける",
+      "LogicspecAbout_EN": "Tells whether the number of TRUE states is even or odd"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 381 },
+    "Progress": "notProceeded",
+    "Name_JP": "アリス Mk.3",
+    "Name_EN": "Alice Mk.3",
+    "FormalName_JP": "7274オートマトン381番機：アリス Mk.3",
+    "FormalName_EN": "7274Series Automaton #381: Alice Mk.3",
+    "CodeName_JP": "72IS381:アリスメティカ(キャリー生成・伝播型)",
+    "CodeName_EN": "72IS381:Arithmetica(CarryGenerate/PropagateType)",
+    "ModelNumber": "AM-LG 7274IS381",
+    "ModelName_JP": "汎用オートマトン7274IS381",
+    "ModelName_EN": "General-Purpose Automaton 7274IS381",
+    "Class": ["アリスメティカ"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "論理的計算をし、桁上がりの先読みを他者に委ねる",
+      "LogicspecAbout_EN": "Performs logical calculations and leaves carry lookahead to others"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 382 },
+    "Progress": "notProceeded",
+    "Name_JP": "ルッカ Mk.3",
+    "Name_EN": "Lukka Mk.3",
+    "FormalName_JP": "7274オートマトン382番機：ルッカ Mk.3",
+    "FormalName_EN": "7274Series Automaton #382: Lukka Mk.3",
+    "CodeName_JP": "72IS382:アリスメティカ(リップルキャリー型)",
+    "CodeName_EN": "72IS382:Arithmetica(RippleCarryType)",
+    "ModelNumber": "AM-LG 7274IS382",
+    "ModelName_JP": "汎用オートマトン7274IS382",
+    "ModelName_EN": "General-Purpose Automaton 7274IS382",
+    "Class": ["アリスメティカ"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "論理的計算をし、桁上がりと桁あふれを自ら知らせる",
+      "LogicspecAbout_EN": "Performs logical calculations and reports carries and overflows by itself"
     }
   }
 ]
