@@ -7,7 +7,11 @@
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS00/rough-standard_unarmed-20261217",
-        "7274IS00/refined-transformation-20261217"
+        "7274IS00/refined-transformation-20261217",
+        "7274IS00/vrm-transformation-20261223",
+        "7274IS00/vrm-rear-deployment-20261223",
+        "7274IS00/vrm-armored-mechanism-20261223",
+        "7274IS00/vrm-armored-pose-20261223"
       ]
     },
     "FormalName_JP": "7274オートマトン00番機：ノアンド",
@@ -18,6 +22,14 @@
     "ModelName_JP": "汎用オートマトン7274IS00",
     "ModelName_EN": "General-Purpose Automaton 7274IS00",
     "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 145, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 74, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 245, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真を偽に欺く",
@@ -32,7 +44,11 @@
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS05/rough-standard_unarmed-20261217",
-        "7274IS05/refined-transformation-20261217"
+        "7274IS05/refined-transformation-20261217",
+        "7274IS05/vrm-transformation-20261223",
+        "7274IS05/vrm-rear-deployment-20261223",
+        "7274IS05/vrm-armored-mechanism-20261223",
+        "7274IS05/vrm-armored-pose-20261223"
       ]
     },
     "FormalName_JP": "7274オートマトン05番機：インベルト",
@@ -43,6 +59,14 @@
     "ModelName_JP": "汎用オートマトン7274IS05",
     "ModelName_EN": "General-Purpose Automaton 7274IS05",
     "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 150, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 78, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 255, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態を反転し、出力の引き上げを他者に委ねる",
@@ -57,7 +81,11 @@
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS06/rough-standard_unarmed-20261217",
-        "7274IS06/refined-transformation-20261217"
+        "7274IS06/refined-transformation-20261217",
+        "7274IS06/vrm-transformation-20261223",
+        "7274IS06/vrm-rear-deployment-20261223",
+        "7274IS06/vrm-armored-mechanism-20261223",
+        "7274IS06/vrm-armored-pose-20261223"
       ]
     },
     "FormalName_JP": "7274オートマトン06番機：インヴァ",
@@ -68,6 +96,14 @@
     "ModelName_JP": "汎用オートマトン7274IS06",
     "ModelName_EN": "General-Purpose Automaton 7274IS06",
     "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 146, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 74, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 236, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態を反転し、重い負荷を駆動する",
@@ -82,7 +118,11 @@
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS07/rough-standard_unarmed-20261217",
-        "7274IS07/refined-transformation-20261217"
+        "7274IS07/refined-transformation-20261217",
+        "7274IS07/vrm-transformation-20261223",
+        "7274IS07/vrm-rear-deployment-20261223",
+        "7274IS07/vrm-armored-mechanism-20261223",
+        "7274IS07/vrm-armored-pose-20261223"
       ]
     },
     "FormalName_JP": "7274オートマトン07番機：バッファロ",
@@ -93,6 +133,14 @@
     "ModelName_JP": "汎用オートマトン7274IS07",
     "ModelName_EN": "General-Purpose Automaton 7274IS07",
     "Class": ["ベーシックバッファーズ"],
+    "Height_cm": [
+      { "value": 147, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 77, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 21, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 297, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "R+" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態をそのまま保ち、重い負荷を駆動する",
@@ -107,7 +155,11 @@
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS11/rough-standard_unarmed-20261217",
-        "7274IS11/refined-transformation-20261217"
+        "7274IS11/refined-transformation-20261217",
+        "7274IS11/vrm-transformation-20261223",
+        "7274IS11/vrm-rear-deployment-20261223",
+        "7274IS11/vrm-armored-mechanism-20261223",
+        "7274IS11/vrm-armored-pose-20261223"
       ]
     },
     "FormalName_JP": "7274オートマトン11番機：トラインアンド",
@@ -118,6 +170,14 @@
     "ModelName_JP": "汎用オートマトン7274IS11",
     "ModelName_EN": "General-Purpose Automaton 7274IS11",
     "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 143, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 73, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 245, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真を検知する",
@@ -129,7 +189,18 @@
     "Progress": "notProceeded",
     "Name_JP": "シュミッツ",
     "Name_EN": "Schmittz",
-    "Images": { "mechaWip_PNGPath": ["7274IS14/rough-standard_unarmed-20261217", "7274IS14/refined-transformation-20261217", "7274IS14/stage2-setting-20261217", "7274IS14/stage3-standard_unarmed-20261217"] },
+    "Images": {
+      "mechaWip_PNGPath": [
+        "7274IS14/rough-standard_unarmed-20261217",
+        "7274IS14/refined-transformation-20261217",
+        "7274IS14/stage2-setting-20261217",
+        "7274IS14/stage3-standard_unarmed-20261217",
+        "7274IS14/vrm-transformation-20261223",
+        "7274IS14/vrm-rear-deployment-20261223",
+        "7274IS14/vrm-armored-mechanism-20261223",
+        "7274IS14/vrm-armored-pose-20261223"
+      ]
+    },
     "FormalName_JP": "7274オートマトン14番機：シュミッツ",
     "FormalName_EN": "7274Series Automaton #14: Schmittz",
     "CodeName_JP": "72IS14:シュミットトリガインバート",
@@ -139,8 +210,14 @@
     "ModelName_EN": "General-Purpose Automaton 7274IS14",
     "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ベーシックコモンズ"],
-    "Height_cm": 74,
-    "Weight_kg": 18,
+    "Height_cm": [
+      { "value": 145, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 74, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 244, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "Character_JP": "気分が\"零か百\"で、極端に元気なこともあれば極端に落ち込んでいることもある",
     "Character_EN": "Mood swings in extremes of 'zero or one hundred' — sometimes bursting with energy, other times utterly deflated",
     "Favor_JP": "秒針のチック(１秒ごとに針が断続的に動く様子)",
@@ -165,7 +242,11 @@
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS20/rough-standard_unarmed-20261217",
-        "7274IS20/refined-transformation-20261217"
+        "7274IS20/refined-transformation-20261217",
+        "7274IS20/vrm-transformation-20261223",
+        "7274IS20/vrm-rear-deployment-20261223",
+        "7274IS20/vrm-armored-mechanism-20261223",
+        "7274IS20/vrm-armored-pose-20261223"
       ]
     },
     "FormalName_JP": "7274オートマトン20番機：クオンタナ",
@@ -176,6 +257,14 @@
     "ModelName_JP": "汎用オートマトン7274IS20",
     "ModelName_EN": "General-Purpose Automaton 7274IS20",
     "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 150, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 76, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 270, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真を検出し偽に欺く",
@@ -190,7 +279,11 @@
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS27/rough-standard_unarmed-20261217",
-        "7274IS27/refined-transformation-20261217"
+        "7274IS27/refined-transformation-20261217",
+        "7274IS27/vrm-transformation-20261223",
+        "7274IS27/vrm-rear-deployment-20261223",
+        "7274IS27/vrm-armored-mechanism-20261223",
+        "7274IS27/vrm-armored-pose-20261223"
       ]
     },
     "FormalName_JP": "7274オートマトン27番機：トリーノア",
@@ -201,6 +294,14 @@
     "ModelName_JP": "汎用オートマトン7274IS27",
     "ModelName_EN": "General-Purpose Automaton 7274IS27",
     "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 148, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 76, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 225, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "偽を検知し真に欺く",
@@ -215,7 +316,11 @@
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS30/rough-standard_unarmed-20261217",
-        "7274IS30/refined-transformation-20261217"
+        "7274IS30/refined-transformation-20261217",
+        "7274IS30/vrm-transformation-20261223",
+        "7274IS30/vrm-rear-deployment-20261223",
+        "7274IS30/vrm-armored-mechanism-20261223",
+        "7274IS30/vrm-armored-pose-20261223"
       ]
     },
     "FormalName_JP": "7274オートマトン30番機：オクタナ",
@@ -226,6 +331,14 @@
     "ModelName_JP": "汎用オートマトン7274IS30",
     "ModelName_EN": "General-Purpose Automaton 7274IS30",
     "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 150, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 76, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 270, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "広範囲から真を検出し偽に欺く",
@@ -316,7 +429,11 @@
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS112/rough-standard_unarmed-20261217",
-        "7274IS112/refined-transformation-20261217"
+        "7274IS112/refined-transformation-20261217",
+        "7274IS112/vrm-transformation-20261223",
+        "7274IS112/vrm-rear-deployment-20261223",
+        "7274IS112/vrm-armored-mechanism-20261223",
+        "7274IS112/vrm-armored-pose-20261223"
       ]
     },
     "FormalName_JP": "7274オートマトン112番機：フリップロ",
@@ -327,6 +444,14 @@
     "ModelName_JP": "汎用オートマトン7274IS112",
     "ModelName_EN": "General-Purpose Automaton 7274IS112",
     "Class": ["メモリカ"],
+    "Height_cm": [
+      { "value": 142, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 252, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "R" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽状態を設定・保存する",
@@ -400,7 +525,15 @@
     "Name_EN": "Arith",
     "Name_RU": "Арит",
     "Images": {
-      "mechaWip_PNGPath": ["7274IS181/stage2-setting-20261204", "7274IS181/stage3-standard_unarmed-20261204", "7274IS181/stage3-armored-20261204"],
+      "mechaWip_PNGPath": [
+        "7274IS181/stage2-setting-20261204",
+        "7274IS181/stage3-standard_unarmed-20261204",
+        "7274IS181/stage3-armored-20261204",
+        "7274IS181/vrm-transformation-20261223",
+        "7274IS181/vrm-rear-deployment-20261223",
+        "7274IS181/vrm-armored-mechanism-20261223",
+        "7274IS181/vrm-armored-pose-20261223"
+      ],
       "conceptWip_PNGName": "cnsp_wipUAL-74x181",
       "comics_PNGPath": ["cmc_UAL_01-001", "cmc_UAL_01-002", "cmc_UAL_01-004"]
     },
@@ -446,7 +579,17 @@
     "Name_EN": "Looka",
     "Name_RU": "Лука",
     "Images": {
-      "mechaWip_PNGPath": ["7274IS182/stage2-setting-20261204", "7274IS182/stage3-armored-20261204"],
+      "mechaWip_PNGPath": [
+        "7274IS182/stage2-setting-20261204",
+        "7274IS182/stage3-armored-20261204",
+        "7274IS182/vrm-transformation-20261223",
+        "7274IS182/vrm-standard_unarmed-retake-20261223",
+        "7274IS182/vrm-rear-deployment-20261223",
+        "7274IS182/vrm-standard_unarmed-comic-20261223",
+        "7274IS182/vrm-standard_unarmed-auxlimbs-20261223",
+        "7274IS182/vrm-armored-mechanism-20261223",
+        "7274IS182/vrm-armored-pose-20261223"
+      ],
       "comics_PNGPath": ["cmc_UAL_01-002"]
     },
     "FormalName_JP": "7274オートマトン182番機：ルッカ",
@@ -528,7 +671,11 @@
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS273/rough-standard_unarmed-20261217",
-        "7274IS273/refined-transformation-20261217"
+        "7274IS273/refined-transformation-20261217",
+        "7274IS273/vrm-transformation-20261223",
+        "7274IS273/vrm-rear-deployment-20261223",
+        "7274IS273/vrm-armored-mechanism-20261223",
+        "7274IS273/vrm-armored-pose-20261223"
       ]
     },
     "FormalName_JP": "7274オートマトン273番機：オクトフリッパー",
@@ -539,6 +686,14 @@
     "ModelName_JP": "汎用オートマトン7274IS273",
     "ModelName_EN": "General-Purpose Automaton 7274IS273",
     "Class": ["メモリカ"],
+    "Height_cm": [
+      { "value": 153, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 63, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 273, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽状態をより多く設定・保存する",
