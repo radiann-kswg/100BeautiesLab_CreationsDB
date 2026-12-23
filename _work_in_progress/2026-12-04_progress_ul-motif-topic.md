@@ -50,3 +50,37 @@ User の追依頼を受け、`main` の `develop`（起点 `0291925ad`）で [�
 - 姓名系のみの22件は既存の「判定不能」表示を維持した。英訳は資料と作品別の辞書ラベルに沿った下書き。
 - `npm test` は178ファイル・3,211件が通過し、`npm run data:order:check` で整列対象は0件だった。全383項目の資料照合と既存データの差分を確認し、日英の表示処理で本文・補足・辞書ラベルを確認した。
 - キャラシートの実機目視と英訳の最終確認は引き続き未実施。
+
+## 追記（2026-12-23）7274オートマトンに元 IC の機能を入力
+
+User の依頼で、`main` の `develop` で [モブ種族のDB](../data/Works_UnauthedLogica/DataBases/db_PrimaryMobs.json) 全 45 体の `LogicspecStats.MotifCommentaries` に、元になった IC の機能を 1 項目ずつ入れた。入力後に User が値を調整し、下の形を確定した。
+
+### 入力ルール（User 確定・以後の追加もこの形で入れる）
+
+7274オートマトンの「元 IC のロジックについての語り」は、`LogicspecStats.MotifCommentaries` に次の形で入力する。別のフィールドは作らない。
+
+| キー | 入れる値 |
+| --- | --- |
+| `Topic` | `LogicFeature`（辞書 [dict_MotifTopic.json](../data/Works_UnauthedLogica/VarsDef/dict_MotifTopic.json) の「ロジック番号の機能」/「Logic Number's Features」） |
+| `TopicValue` | 実在 IC のロジック番号。7400 系は汎用表記の `74xNN`（例: `74x00`・`74x181`）、4000/4500 系は番号のまま（例: `4011`・`40106`・`4511`）、キリル系はラテン表記（例: `K155ID1`） |
+| `TopicRank` | 付けない |
+| `value_JP` / `value_EN` | その IC が何をする回路か。資料の `Description_JP` / `Description` を使う |
+| `about_JP` / `about_EN` | 通常は `null`。互換型番など補足があるときだけ入れる（例: `K155ID1` の「74x141互換」） |
+
+- 資料は User のリポジトリ `7400SeriesCollection`・`4000SeriesCollection`・`K155SeriesCollection` の `overview/*_overview.json`。型番が 1 件に定まる行だけを使う。
+- 本文に書くのは回路の機能まで。特定メーカー型番の対応先や、ファミリごとのピン配置の違いといった注記は入れない（User が `74x60`・`74x93` から削除）。
+- 資料側の `Description` が未記入の型番は `ReferenceFunction` を `value_JP` に使い、`value_EN` は JP からの下書き訳にする。現状の該当は `K155ID1`（資料側 `Verified: false`）で、資料が確定したら差し替える。
+- 機体を追加したら、同じ形で 1 項目を入れる。話題を増やすときは辞書へ行を足し、ラベルは User が決める。
+
+### 今回の結果
+
+- 辞書に `LogicFeature` を 1 行追加（文言は User 指定）。
+- 45 体（7400 系 23・K155 1・4000 系 20・4500 系 1）へ 1 項目ずつ入力。
+- 見出し「数字/ロジック番号についての語り」は User が `db_type.json` で変更済み。
+- 入力直後の検証: `npx vitest run` 97 ファイル・1,787 件通過、`npm run data:order:check` 整列 0 件。User の調整後は JSON の読み込みと 45 件の形だけ確認した。
+
+### 未完了
+
+- 見出しの表示。今の描画は「話題ラベル＋値：本文」の連結で、「ロジック番号の機能74x00：4回路2入力NANDゲート」と出る。User の希望は「ICロジック番号：74x00」の形で、ラベル変更か描画側の対応かは未決定。
+- キャラシートの実機目視。
+- コミット（`db_PrimaryMobs.json`・`dict_MotifTopic.json`・`db_type.json`・本ログ）。

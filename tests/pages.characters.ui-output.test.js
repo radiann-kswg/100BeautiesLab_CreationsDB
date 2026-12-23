@@ -351,7 +351,7 @@ const shouArRidersOxRecord = shouArRidersPrimaryRecords.find((record) => record?
 const unauthedLogicaWorkTypeDef = loadJson('data/Works_UnauthedLogica/DataBases/db_type.json');
 const unauthedLogicaWorkMeta = buildWorkMetaFixture('Works_UnauthedLogica');
 const unauthedLogicaMobRecords = loadJson('data/Works_UnauthedLogica/DataBases/db_PrimaryMobs.json');
-const nixeeRecord = unauthedLogicaMobRecords.find((record) => String(record?.Logic?.Num) === '55ID1');
+const nixeeRecord = unauthedLogicaMobRecords.find((record) => String(record?.Logic?.Num) === 'ID1');
 const sharedReferencesTypeDef = loadJson('data/References/db_type.json');
 const sharedReferencesMeta = loadJson('data/References/db_meta.json');
 const numberTalesReferencesTypeDef = loadJson('data/Works_NumberTales/References/db_type.json');
@@ -644,7 +644,7 @@ describe('pages/characters.js UI output', () => {
 		const logicItems = Array.from(logicPill.querySelectorAll('.pill__group-item')).map((node) => node.textContent?.trim() || '');
 		expect(logicItems.length).toBe(2);
 		expect(logicItems[0].startsWith('ロジック系統: キリルシリーズ')).toBe(true);
-		expect(logicItems[1]).toBe('ロジック番号: 55ID1');
+		expect(logicItems[1]).toBe('ロジック番号: ID1');
 
 		expect(logicAltPill.querySelector('.pill__group-label')?.textContent?.trim()).toBe('互換論理/互換ロジック');
 		const logicAltItems = Array.from(logicAltPill.querySelectorAll('.pill__group-item')).map((node) => node.textContent?.trim() || '');
@@ -655,10 +655,10 @@ describe('pages/characters.js UI output', () => {
 		// グループピル全体が直リンクになる。
 		// 主Index（Logic）はカテゴリキー（LogicSeries）起点のレコード識別子、
 		// エイリアスIndex（LogicAlt）は従来どおり主要サブフィールドの keyPath を使う。
-		// この DB では LogicSeries:K1 が単独で一意なので、Num は付かない。
+		// この DB では LogicSeries:K155 が単独で一意なので、Num は付かない。
 		expect(logicPill.tagName).toBe('A');
 		expect(new URL(logicPill.href).searchParams.get('c'))
-			.toBe('UnauthedLogica/PrimaryMobs/Logic.LogicSeries:K1');
+			.toBe('UnauthedLogica/PrimaryMobs/Logic.LogicSeries:K155');
 		expect(logicAltPill.tagName).toBe('A');
 		expect(parseViewerHref(logicAltPill.href).idxKey).toBe('LogicAlt.Num');
 	});

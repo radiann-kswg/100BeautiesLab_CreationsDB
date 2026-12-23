@@ -4,7 +4,16 @@
     "Progress": "notProceeded",
     "Name_JP": "ノアンド",
     "Name_EN": "InvAND",
-    "Images": { "mechaWip_PNGPath": ["7274IS00/rough-standard_unarmed-20261217", "7274IS00/refined-transformation-20261217"] },
+    "Images": {
+      "mechaWip_PNGPath": [
+        "7274IS00/rough-standard_unarmed-20261217",
+        "7274IS00/refined-transformation-20261217",
+        "7274IS00/vrm-transformation-20261223",
+        "7274IS00/vrm-rear-deployment-20261223",
+        "7274IS00/vrm-armored-mechanism-20261223",
+        "7274IS00/vrm-armored-pose-20261223"
+      ]
+    },
     "FormalName_JP": "7274オートマトン00番機：ノアンド",
     "FormalName_EN": "7274Series Automaton #00: InvAND",
     "CodeName_JP": "72IS00:NAND",
@@ -13,20 +22,32 @@
     "ModelName_JP": "汎用オートマトン7274IS00",
     "ModelName_EN": "General-Purpose Automaton 7274IS00",
     "Class": ["ベーシックコモンズ"],
-    "Character_JP": "",
-    "Character_EN": "",
-    "Favor_JP": null,
-    "Favor_EN": null,
-    "Unlike_JP": null,
-    "Unlike_EN": null,
-    "Strength_JP": null,
-    "Strength_EN": null,
-    "Weakness_JP": null,
-    "Weakness_EN": null,
+    "Height_cm": [
+      { "value": 145, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 74, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 245, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真を偽に欺く",
-      "LogicspecAbout_EN": "Deceives TRUE states into FALSE"
+      "LogicspecAbout_EN": "Deceives TRUE states into FALSE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x00",
+          "value_JP": "4回路2入力NANDゲート",
+          "value_EN": "Quad 2-input NAND gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS00/7274IS00-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS00/7274IS00-Armored-WIP"]
     }
   },
   {
@@ -34,7 +55,16 @@
     "Progress": "notProceeded",
     "Name_JP": "インベルト",
     "Name_EN": "Inverts",
-    "Images": { "mechaWip_PNGPath": ["7274IS05/rough-standard_unarmed-20261217", "7274IS05/refined-transformation-20261217"] },
+    "Images": {
+      "mechaWip_PNGPath": [
+        "7274IS05/rough-standard_unarmed-20261217",
+        "7274IS05/refined-transformation-20261217",
+        "7274IS05/vrm-transformation-20261223",
+        "7274IS05/vrm-rear-deployment-20261223",
+        "7274IS05/vrm-armored-mechanism-20261223",
+        "7274IS05/vrm-armored-pose-20261223"
+      ]
+    },
     "FormalName_JP": "7274オートマトン05番機：インベルト",
     "FormalName_EN": "7274Series Automaton #05: Inverts",
     "CodeName_JP": "72IS05:オープンコレクタインバート",
@@ -43,20 +73,32 @@
     "ModelName_JP": "汎用オートマトン7274IS05",
     "ModelName_EN": "General-Purpose Automaton 7274IS05",
     "Class": ["ベーシックコモンズ"],
-    "Character_JP": "",
-    "Character_EN": "",
-    "Favor_JP": null,
-    "Favor_EN": null,
-    "Unlike_JP": null,
-    "Unlike_EN": null,
-    "Strength_JP": null,
-    "Strength_EN": null,
-    "Weakness_JP": null,
-    "Weakness_EN": null,
+    "Height_cm": [
+      { "value": 150, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 78, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 255, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態を反転し、出力の引き上げを他者に委ねる",
-      "LogicspecAbout_EN": "Inverts states and leaves pulling up the output to others"
+      "LogicspecAbout_EN": "Inverts states and leaves pulling up the output to others",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x05",
+          "value_JP": "6回路インバータ（TTLはオープンコレクタ、HCはオープンドレイン）",
+          "value_EN": "Hex inverter, open-collector (TTL) or open-drain (HC) outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS05/7274IS05-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS05/7274IS05-Armored-WIP"]
     }
   },
   {
@@ -64,7 +106,16 @@
     "Progress": "notProceeded",
     "Name_JP": "インヴァ",
     "Name_EN": "Inva",
-    "Images": { "mechaWip_PNGPath": ["7274IS06/rough-standard_unarmed-20261217", "7274IS06/refined-transformation-20261217"] },
+    "Images": {
+      "mechaWip_PNGPath": [
+        "7274IS06/rough-standard_unarmed-20261217",
+        "7274IS06/refined-transformation-20261217",
+        "7274IS06/vrm-transformation-20261223",
+        "7274IS06/vrm-rear-deployment-20261223",
+        "7274IS06/vrm-armored-mechanism-20261223",
+        "7274IS06/vrm-armored-pose-20261223"
+      ]
+    },
     "FormalName_JP": "7274オートマトン06番機：インヴァ",
     "FormalName_EN": "7274Series Automaton #06: Inva",
     "CodeName_JP": "72IS06:オープンコレクタインバートドライブ",
@@ -73,20 +124,32 @@
     "ModelName_JP": "汎用オートマトン7274IS06",
     "ModelName_EN": "General-Purpose Automaton 7274IS06",
     "Class": ["ベーシックコモンズ"],
-    "Character_JP": "",
-    "Character_EN": "",
-    "Favor_JP": null,
-    "Favor_EN": null,
-    "Unlike_JP": null,
-    "Unlike_EN": null,
-    "Strength_JP": null,
-    "Strength_EN": null,
-    "Weakness_JP": null,
-    "Weakness_EN": null,
+    "Height_cm": [
+      { "value": 146, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 74, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 236, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態を反転し、重い負荷を駆動する",
-      "LogicspecAbout_EN": "Inverts states and drives heavy loads"
+      "LogicspecAbout_EN": "Inverts states and drives heavy loads",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x06",
+          "value_JP": "6回路インバータバッファ/ドライバ（オープンコレクタ出力）",
+          "value_EN": "Hex inverter buffer/driver with open-collector outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS06/7274IS06-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS06/7274IS06-Armored-WIP"]
     }
   },
   {
@@ -94,7 +157,16 @@
     "Progress": "notProceeded",
     "Name_JP": "バッファロ",
     "Name_EN": "Buffero",
-    "Images": { "mechaWip_PNGPath": ["7274IS07/rough-standard_unarmed-20261217", "7274IS07/refined-transformation-20261217"] },
+    "Images": {
+      "mechaWip_PNGPath": [
+        "7274IS07/rough-standard_unarmed-20261217",
+        "7274IS07/refined-transformation-20261217",
+        "7274IS07/vrm-transformation-20261223",
+        "7274IS07/vrm-rear-deployment-20261223",
+        "7274IS07/vrm-armored-mechanism-20261223",
+        "7274IS07/vrm-armored-pose-20261223"
+      ]
+    },
     "FormalName_JP": "7274オートマトン07番機：バッファロ",
     "FormalName_EN": "7274Series Automaton #07: Buffero",
     "CodeName_JP": "72IS07:オープンコレクタバッファドライブ",
@@ -103,20 +175,32 @@
     "ModelName_JP": "汎用オートマトン7274IS07",
     "ModelName_EN": "General-Purpose Automaton 7274IS07",
     "Class": ["ベーシックバッファーズ"],
-    "Character_JP": "",
-    "Character_EN": "",
-    "Favor_JP": null,
-    "Favor_EN": null,
-    "Unlike_JP": null,
-    "Unlike_EN": null,
-    "Strength_JP": null,
-    "Strength_EN": null,
-    "Weakness_JP": null,
-    "Weakness_EN": null,
+    "Height_cm": [
+      { "value": 147, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 77, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 21, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 297, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "R+" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態をそのまま保ち、重い負荷を駆動する",
-      "LogicspecAbout_EN": "Passes states through unchanged and drives heavy loads"
+      "LogicspecAbout_EN": "Passes states through unchanged and drives heavy loads",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x07",
+          "value_JP": "6回路非反転バッファ（TTLはオープンコレクタ、HCはオープンドレイン）",
+          "value_EN": "Hex buffer, open-collector (TTL) or open-drain (HC) outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS07/7274IS07-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS07/7274IS07-Armored-WIP"]
     }
   },
   {
@@ -124,7 +208,16 @@
     "Progress": "notProceeded",
     "Name_JP": "トラインアンド",
     "Name_EN": "Tri'nAND",
-    "Images": { "mechaWip_PNGPath": ["7274IS11/rough-standard_unarmed-20261217", "7274IS11/refined-transformation-20261217"] },
+    "Images": {
+      "mechaWip_PNGPath": [
+        "7274IS11/rough-standard_unarmed-20261217",
+        "7274IS11/refined-transformation-20261217",
+        "7274IS11/vrm-transformation-20261223",
+        "7274IS11/vrm-rear-deployment-20261223",
+        "7274IS11/vrm-armored-mechanism-20261223",
+        "7274IS11/vrm-armored-pose-20261223"
+      ]
+    },
     "FormalName_JP": "7274オートマトン11番機：トラインアンド",
     "FormalName_EN": "7274Series Automaton #11: Tri'nAND",
     "CodeName_JP": "72IS11:トリプルトライAND",
@@ -133,20 +226,32 @@
     "ModelName_JP": "汎用オートマトン7274IS11",
     "ModelName_EN": "General-Purpose Automaton 7274IS11",
     "Class": ["ベーシックコモンズ"],
-    "Character_JP": "",
-    "Character_EN": "",
-    "Favor_JP": null,
-    "Favor_EN": null,
-    "Unlike_JP": null,
-    "Unlike_EN": null,
-    "Strength_JP": null,
-    "Strength_EN": null,
-    "Weakness_JP": null,
-    "Weakness_EN": null,
+    "Height_cm": [
+      { "value": 143, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 73, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 245, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真を検知する",
-      "LogicspecAbout_EN": "Detects TRUE states"
+      "LogicspecAbout_EN": "Detects TRUE states",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x11",
+          "value_JP": "3回路3入力ANDゲート",
+          "value_EN": "Triple 3-input AND gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS11/7274IS11-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS11/7274IS11-Armored-WIP"]
     }
   },
   {
@@ -154,7 +259,18 @@
     "Progress": "notProceeded",
     "Name_JP": "シュミッツ",
     "Name_EN": "Schmittz",
-    "Images": { "mechaWip_PNGPath": ["7274IS14/rough-standard_unarmed-20261217", "7274IS14/refined-transformation-20261217", "7274IS14/stage2-setting-20261217", "7274IS14/stage3-standard_unarmed-20261217"] },
+    "Images": {
+      "mechaWip_PNGPath": [
+        "7274IS14/rough-standard_unarmed-20261217",
+        "7274IS14/refined-transformation-20261217",
+        "7274IS14/stage2-setting-20261217",
+        "7274IS14/stage3-standard_unarmed-20261217",
+        "7274IS14/vrm-transformation-20261223",
+        "7274IS14/vrm-rear-deployment-20261223",
+        "7274IS14/vrm-armored-mechanism-20261223",
+        "7274IS14/vrm-armored-pose-20261223"
+      ]
+    },
     "FormalName_JP": "7274オートマトン14番機：シュミッツ",
     "FormalName_EN": "7274Series Automaton #14: Schmittz",
     "CodeName_JP": "72IS14:シュミットトリガインバート",
@@ -162,10 +278,15 @@
     "ModelNumber": "AM-LG 7274IS14",
     "ModelName_JP": "汎用オートマトン7274IS14",
     "ModelName_EN": "General-Purpose Automaton 7274IS14",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ベーシックコモンズ"],
-    "Height_cm": 74,
-    "Weight_kg": 18,
+    "Height_cm": [
+      { "value": 145, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 74, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 244, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "Character_JP": "気分が\"零か百\"で、極端に元気なこともあれば極端に落ち込んでいることもある",
     "Character_EN": "Mood swings in extremes of 'zero or one hundred' — sometimes bursting with energy, other times utterly deflated",
     "Favor_JP": "秒針のチック(１秒ごとに針が断続的に動く様子)",
@@ -179,7 +300,21 @@
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態を切り下げ/切り上げする",
-      "LogicspecAbout_EN": "Cuts off / rounds up state values"
+      "LogicspecAbout_EN": "Cuts off / rounds up state values",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x14",
+          "value_JP": "6回路シュミットトリガインバータ",
+          "value_EN": "Hex Schmitt-trigger inverter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS14/7274IS14-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS14/7274IS14-Armored-WIP"]
     }
   },
   {
@@ -187,7 +322,16 @@
     "Progress": "notProceeded",
     "Name_JP": "クオンタナ",
     "Name_EN": "QuantaNA'",
-    "Images": { "mechaWip_PNGPath": ["7274IS20/rough-standard_unarmed-20261217", "7274IS20/refined-transformation-20261217"] },
+    "Images": {
+      "mechaWip_PNGPath": [
+        "7274IS20/rough-standard_unarmed-20261217",
+        "7274IS20/refined-transformation-20261217",
+        "7274IS20/vrm-transformation-20261223",
+        "7274IS20/vrm-rear-deployment-20261223",
+        "7274IS20/vrm-armored-mechanism-20261223",
+        "7274IS20/vrm-armored-pose-20261223"
+      ]
+    },
     "FormalName_JP": "7274オートマトン20番機：クオンタナ",
     "FormalName_EN": "7274Series Automaton #20: QuantaNA'",
     "CodeName_JP": "72IS20:デュアルクオンタNAND",
@@ -196,20 +340,32 @@
     "ModelName_JP": "汎用オートマトン7274IS20",
     "ModelName_EN": "General-Purpose Automaton 7274IS20",
     "Class": ["ベーシックコモンズ"],
-    "Character_JP": "",
-    "Character_EN": "",
-    "Favor_JP": null,
-    "Favor_EN": null,
-    "Unlike_JP": null,
-    "Unlike_EN": null,
-    "Strength_JP": null,
-    "Strength_EN": null,
-    "Weakness_JP": null,
-    "Weakness_EN": null,
+    "Height_cm": [
+      { "value": 150, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 76, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 270, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真を検出し偽に欺く",
-      "LogicspecAbout_EN": "Detects TRUE states and deceives them into FALSE"
+      "LogicspecAbout_EN": "Detects TRUE states and deceives them into FALSE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x20",
+          "value_JP": "2回路4入力NANDゲート",
+          "value_EN": "Dual 4-input NAND gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS20/7274IS20-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS20/7274IS20-Armored-WIP"]
     }
   },
   {
@@ -217,7 +373,16 @@
     "Progress": "notProceeded",
     "Name_JP": "トリーノア",
     "Name_EN": "Tr'rieNOR",
-    "Images": { "mechaWip_PNGPath": ["7274IS27/rough-standard_unarmed-20261217", "7274IS27/refined-transformation-20261217"] },
+    "Images": {
+      "mechaWip_PNGPath": [
+        "7274IS27/rough-standard_unarmed-20261217",
+        "7274IS27/refined-transformation-20261217",
+        "7274IS27/vrm-transformation-20261223",
+        "7274IS27/vrm-rear-deployment-20261223",
+        "7274IS27/vrm-armored-mechanism-20261223",
+        "7274IS27/vrm-armored-pose-20261223"
+      ]
+    },
     "FormalName_JP": "7274オートマトン27番機：トリーノア",
     "FormalName_EN": "7274Series Automaton #27: Tr'rieNOR",
     "CodeName_JP": "72IS27:トリプルトライNOR",
@@ -226,20 +391,32 @@
     "ModelName_JP": "汎用オートマトン7274IS27",
     "ModelName_EN": "General-Purpose Automaton 7274IS27",
     "Class": ["ベーシックコモンズ"],
-    "Character_JP": "",
-    "Character_EN": "",
-    "Favor_JP": null,
-    "Favor_EN": null,
-    "Unlike_JP": null,
-    "Unlike_EN": null,
-    "Strength_JP": null,
-    "Strength_EN": null,
-    "Weakness_JP": null,
-    "Weakness_EN": null,
+    "Height_cm": [
+      { "value": 148, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 76, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 225, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "偽を検知し真に欺く",
-      "LogicspecAbout_EN": "Detects FALSE states and deceives them into TRUE"
+      "LogicspecAbout_EN": "Detects FALSE states and deceives them into TRUE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x27",
+          "value_JP": "3回路3入力NORゲート",
+          "value_EN": "Triple 3-input NOR gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS27/7274IS27-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS27/7274IS27-Armored-WIP"]
     }
   },
   {
@@ -247,7 +424,16 @@
     "Progress": "notProceeded",
     "Name_JP": "オクタナ",
     "Name_EN": "OctaNA'",
-    "Images": { "mechaWip_PNGPath": ["7274IS30/rough-standard_unarmed-20261217", "7274IS30/refined-transformation-20261217"] },
+    "Images": {
+      "mechaWip_PNGPath": [
+        "7274IS30/rough-standard_unarmed-20261217",
+        "7274IS30/refined-transformation-20261217",
+        "7274IS30/vrm-transformation-20261223",
+        "7274IS30/vrm-rear-deployment-20261223",
+        "7274IS30/vrm-armored-mechanism-20261223",
+        "7274IS30/vrm-armored-pose-20261223"
+      ]
+    },
     "FormalName_JP": "7274オートマトン30番機：オクタナ",
     "FormalName_EN": "7274Series Automaton #30: OctaNA'",
     "CodeName_JP": "72IS30:オクタNAND",
@@ -256,20 +442,148 @@
     "ModelName_JP": "汎用オートマトン7274IS30",
     "ModelName_EN": "General-Purpose Automaton 7274IS30",
     "Class": ["ベーシックコモンズ"],
-    "Character_JP": "",
-    "Character_EN": "",
-    "Favor_JP": null,
-    "Favor_EN": null,
-    "Unlike_JP": null,
-    "Unlike_EN": null,
-    "Strength_JP": null,
-    "Strength_EN": null,
-    "Weakness_JP": null,
-    "Weakness_EN": null,
+    "Height_cm": [
+      { "value": 150, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 76, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 270, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "広範囲から真を検出し偽に欺く",
-      "LogicspecAbout_EN": "Detects TRUE states from a wide range and deceives them into FALSE"
+      "LogicspecAbout_EN": "Detects TRUE states from a wide range and deceives them into FALSE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x30",
+          "value_JP": "8入力NANDゲート",
+          "value_EN": "8-input NAND gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS30/7274IS30-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS30/7274IS30-Armored-WIP"]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 60 },
+    "Progress": "notProceeded",
+    "Name_JP": "クォンエクスト",
+    "Name_EN": "Quantexp't",
+    "FormalName_JP": "7274オートマトン60番機：クォンエクスト",
+    "FormalName_EN": "7274Series Automaton #60: Quantexp't",
+    "CodeName_JP": "72IS60:デュアルクオンタエキスパンド",
+    "CodeName_EN": "72IS60:DualQuantaExpand",
+    "ModelNumber": "AM-LG 7274IS60",
+    "ModelName_JP": "汎用オートマトン7274IS60",
+    "ModelName_EN": "General-Purpose Automaton 7274IS60",
+    "Class": ["エキスパンダ"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "入力を継ぎ足す",
+      "LogicspecAbout_EN": "Adds more inputs to others' logica",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x60",
+          "value_JP": "4入力エキスパンダ2回路",
+          "value_EN": "Dual 4-input expander",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 82 },
+    "Progress": "notProceeded",
+    "Name_JP": "ビアド",
+    "Name_EN": "Biadd",
+    "FormalName_JP": "7274オートマトン82番機：ビアド",
+    "FormalName_EN": "7274Series Automaton #82: Biadd",
+    "CodeName_JP": "72IS82:デュアルビットフルアダー",
+    "CodeName_EN": "72IS82:DualBitFullAdder",
+    "ModelNumber": "AM-LG 7274IS82",
+    "ModelName_JP": "汎用オートマトン7274IS82",
+    "ModelName_EN": "General-Purpose Automaton 7274IS82",
+    "Class": ["アリスメティカ"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "4値を加算する。桁上げを次のロジカに伝播させる",
+      "LogicspecAbout_EN": "Adds 4-VALUED inputs and propagates the carry to the next logica",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x82",
+          "value_JP": "2ビット並列全加算器",
+          "value_EN": "2-bit binary full adder",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 89 },
+    "Progress": "notProceeded",
+    "Name_JP": "ラム64",
+    "Name_EN": "Ram64",
+    "FormalName_JP": "7274オートマトン89番機：ラム64",
+    "FormalName_EN": "7274Series Automaton #89: Ram64",
+    "CodeName_JP": "72IS89:64ビットRAM-オープンコレクタ",
+    "CodeName_EN": "72IS89:64BitRAM-OpenCollector",
+    "ModelNumber": "AM-LG 7274IS89",
+    "ModelName_JP": "汎用オートマトン7274IS89",
+    "ModelName_EN": "General-Purpose Automaton 7274IS89",
+    "Class": ["メモリカ"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽状態を反転して記憶する。出力の引き上げは他のロジカに委ねる",
+      "LogicspecAbout_EN": "Stores TRUE/FALSE states in inverted form, leaving the pulling up of the output to other logica",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x89",
+          "value_JP": "64ビットRAM（16×4、反転データ出力、オープンコレクタ）",
+          "value_EN": "64-bit RAM (16x4), inverted data outputs, open-collector",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 93 },
+    "Progress": "notProceeded",
+    "Name_JP": "カウンタフ",
+    "Name_EN": "Count-ef",
+    "FormalName_JP": "7274オートマトン93番機：カウンタフ",
+    "FormalName_EN": "7274Series Automaton #93: Count-ef",
+    "CodeName_JP": "72IS93:4ビットバイナリカウンタ",
+    "CodeName_EN": "72IS93:4BitBinaryCounter",
+    "ModelNumber": "AM-LG 7274IS93",
+    "ModelName_JP": "汎用オートマトン7274IS93",
+    "ModelName_EN": "General-Purpose Automaton 7274IS93",
+    "Class": ["カウンティスト"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "16値周期の刻みを数える",
+      "LogicspecAbout_EN": "Counts pulses in a 16-VALUED cycle",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x93",
+          "value_JP": "4ビットバイナリカウンタ（2剰余と8剰余でセクションを区切る）",
+          "value_EN": "4-bit binary counter (separate divide-by-2 and divide-by-8 sections)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -277,7 +591,16 @@
     "Progress": "notProceeded",
     "Name_JP": "フリップロ",
     "Name_EN": "Friplop",
-    "Images": { "mechaWip_PNGPath": ["7274IS112/rough-standard_unarmed-20261217", "7274IS112/refined-transformation-20261217"] },
+    "Images": {
+      "mechaWip_PNGPath": [
+        "7274IS112/rough-standard_unarmed-20261217",
+        "7274IS112/refined-transformation-20261217",
+        "7274IS112/vrm-transformation-20261223",
+        "7274IS112/vrm-rear-deployment-20261223",
+        "7274IS112/vrm-armored-mechanism-20261223",
+        "7274IS112/vrm-armored-pose-20261223"
+      ]
+    },
     "FormalName_JP": "7274オートマトン112番機：フリップロ",
     "FormalName_EN": "7274Series Automaton #112: Friplop",
     "CodeName_JP": "72IS112:JKフリップフロップ-ネガティブエッヂ",
@@ -286,56 +609,61 @@
     "ModelName_JP": "汎用オートマトン7274IS112",
     "ModelName_EN": "General-Purpose Automaton 7274IS112",
     "Class": ["メモリカ"],
-    "Character_JP": "",
-    "Character_EN": "",
-    "Favor_JP": null,
-    "Favor_EN": null,
-    "Unlike_JP": null,
-    "Unlike_EN": null,
-    "Strength_JP": null,
-    "Strength_EN": null,
-    "Weakness_JP": null,
-    "Weakness_EN": null,
+    "Height_cm": [
+      { "value": 142, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 252, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "R" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽状態を設定・保存する",
-      "LogicspecAbout_EN": "Sets and stores TRUE/FALSE states"
+      "LogicspecAbout_EN": "Sets and stores TRUE/FALSE states",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x112",
+          "value_JP": "2回路JKフリップフロップ（負論理エッジトリガ、プリセット・クリア付き）",
+          "value_EN": "Dual JK flip-flop, negative-edge-triggered, preset and clear",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS112/7274IS112-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS112/7274IS112-Armored-WIP"]
     }
   },
   {
-    "Logic": { "LogicSeries": "K1", "Num": "55ID1" },
-    "LogicAlt": { "LogicSeries": "74x", "Num": 141 },
+    "Logic": { "LogicSeries": "74x", "Num": 124 },
     "Progress": "notProceeded",
-    "Name_JP": "ニッキー",
-    "Name_EN": "Nixee",
-    "Name_RU": "Никси",
-    "Images": { "mechaWip_PNGPath": ["7IU55ID1/rough-standard_unarmed-20261217", "7IU55ID1/refined-transformation-20261217"] },
-    "FormalName_JP": "7IU55[7ИУ55]オートマトンИД型1番機：ニッキー(7274オートマトン141番機互換)",
-    "FormalName_EN": "7IU55[7ИУ55]Series Automaton #ИД1: Nixee(compatible 7274Series Automaton #141)",
-    "CodeName_JP": "72IS141:冷陰極インディケート",
-    "CodeName_EN": "72IS141:Cold-cathodeIndicate",
-    "ModelNumber": "AM-LG 7IU55ID1",
-    "ModelNumber_RU": "АМ-ЛГ 7ИУ55ИД1",
-    "ModelName_JP": "汎用オートマトン7IU55ID1(7274IS141互換)\n汎用オートマトン7ИУ55ИД1(7274IS141互換)",
-    "ModelName_EN": "General-Purpose Automaton 7IU55ID1 (7274IS141-compatible)\nGeneral-Purpose Automaton 7ИУ55ИД1 (7274IS141-compatible)",
-    "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
-    "Class": ["キリルマトンズ"],
-    "Height_cm": 65,
-    "Weight_kg": 19,
-    "Character_JP": "癇癪を起こしやすく、物へのこだわりが強い",
-    "Character_EN": "Prone to tantrums and has strong attachments to objects",
-    "Favor_JP": "電熱燈",
-    "Favor_EN": "Incandescent lights",
-    "Unlike_JP": "最新技術",
-    "Unlike_EN": "Latest technology",
-    "Strength_JP": "過圧に耐久できる",
-    "Strength_EN": "Can withstand overvoltage",
-    "Weakness_JP": "我が強い",
-    "Weakness_EN": "Stubborn-willed",
-    "ExistingRarity": { "Rarity": "SR+" },
+    "Name_JP": "オシレティスト",
+    "Name_EN": "Oscillist",
+    "FormalName_JP": "7274オートマトン124番機：オシレティスト",
+    "FormalName_EN": "7274Series Automaton #124: Oscillist",
+    "CodeName_JP": "72IS124:デュアル電圧制御オシレート",
+    "CodeName_EN": "72IS124:DualVoltage-controlledOscillate",
+    "ModelNumber": "AM-LG 7274IS124",
+    "ModelName_JP": "汎用オートマトン7274IS124",
+    "ModelName_EN": "General-Purpose Automaton 7274IS124",
+    "Class": ["ヴォルティジア"],
+    "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
-      "LogicspecAbout_JP": "電熱燈を点灯させる",
-      "LogicspecAbout_EN": "Illuminates incandescent lights"
+      "LogicspecAbout_JP": "電圧に応じた速さで真偽を刻み続ける",
+      "LogicspecAbout_EN": "Keeps alternating between TRUE and FALSE at a pace set by voltage",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x124",
+          "value_JP": "2回路電圧制御発振器",
+          "value_EN": "Dual voltage-controlled oscillator",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -345,7 +673,15 @@
     "Name_EN": "Arith",
     "Name_RU": "Арит",
     "Images": {
-      "mechaWip_PNGPath": ["7274IS181/stage2-setting-20261204", "7274IS181/stage3-standard_unarmed-20261204", "7274IS181/stage3-armored-20261204"],
+      "mechaWip_PNGPath": [
+        "7274IS181/stage2-setting-20261204",
+        "7274IS181/stage3-standard_unarmed-20261204",
+        "7274IS181/stage3-armored-20261204",
+        "7274IS181/vrm-transformation-20261223",
+        "7274IS181/vrm-rear-deployment-20261223",
+        "7274IS181/vrm-armored-mechanism-20261223",
+        "7274IS181/vrm-armored-pose-20261223"
+      ],
       "conceptWip_PNGName": "cnsp_wipUAL-74x181",
       "comics_PNGPath": ["cmc_UAL_01-001", "cmc_UAL_01-002", "cmc_UAL_01-004"]
     },
@@ -381,7 +717,21 @@
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "論理的計算をする",
-      "LogicspecAbout_EN": "Performs logical calculations"
+      "LogicspecAbout_EN": "Performs logical calculations",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x181",
+          "value_JP": "4ビット算術論理演算装置（ALU）",
+          "value_EN": "4-bit arithmetic logic unit (ALU)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS181/7274IS181-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS181/7274IS181-Armored-WIP", "7274IS181/181-182-dock.glb"]
     }
   },
   {
@@ -391,7 +741,17 @@
     "Name_EN": "Looka",
     "Name_RU": "Лука",
     "Images": {
-      "mechaWip_PNGPath": ["7274IS182/stage2-setting-20261204", "7274IS182/stage3-armored-20261204"],
+      "mechaWip_PNGPath": [
+        "7274IS182/stage2-setting-20261204",
+        "7274IS182/stage3-armored-20261204",
+        "7274IS182/vrm-transformation-20261223",
+        "7274IS182/vrm-standard_unarmed-retake-20261223",
+        "7274IS182/vrm-rear-deployment-20261223",
+        "7274IS182/vrm-standard_unarmed-comic-20261223",
+        "7274IS182/vrm-standard_unarmed-auxlimbs-20261223",
+        "7274IS182/vrm-armored-mechanism-20261223",
+        "7274IS182/vrm-armored-pose-20261223"
+      ],
       "comics_PNGPath": ["cmc_UAL_01-002"]
     },
     "FormalName_JP": "7274オートマトン182番機：ルッカ",
@@ -409,7 +769,7 @@
     ],
     "Weight_kg": [
       { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
-      { "value": 272, "about_JP": "武装", "about_EN": "armament unit" }
+      { "value": 262, "about_JP": "武装", "about_EN": "armament unit" }
     ],
     "Character_JP": "とても礼儀正しく、躾にとても従順",
     "Character_EN": "Extremely polite and highly obedient to training",
@@ -424,7 +784,79 @@
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "アリスメティアの能力を拡張する",
-      "LogicspecAbout_EN": "Extends the capabilities of the Arithmetica series"
+      "LogicspecAbout_EN": "Extends the capabilities of the Arithmetica series",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x182",
+          "value_JP": "ルック・アヘッド・キャリー・ジェネレータ",
+          "value_EN": "Lookahead carry generator",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS182/7274IS182-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS182/7274IS182-Armored-WIP", "7274IS181/181-182-dock.glb"]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 189 },
+    "Progress": "notProceeded",
+    "Name_JP": "トラムス",
+    "Name_EN": "T-RamS",
+    "FormalName_JP": "7274オートマトン189番機：トラムス",
+    "FormalName_EN": "7274Series Automaton #189: T-RamS",
+    "CodeName_JP": "72IS189:64ビットRAM-トライステート",
+    "CodeName_EN": "72IS189:64BitRAM-TriState",
+    "ModelNumber": "AM-LG 7274IS189",
+    "ModelName_JP": "汎用オートマトン7274IS189",
+    "ModelName_EN": "General-Purpose Automaton 7274IS189",
+    "Class": ["メモリカ"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽状態を反転して記憶する。不要なときは出力を切り離す",
+      "LogicspecAbout_EN": "Stores TRUE/FALSE states inverted. Disconnects the output when not needed",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x189",
+          "value_JP": "64ビットランダムアクセスメモリ（RAM）",
+          "value_EN": "64-bit random access memory (RAM)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 225 },
+    "Progress": "notProceeded",
+    "Name_JP": "ファイフォ",
+    "Name_EN": "Fifo",
+    "FormalName_JP": "7274オートマトン225番機：ファイフォ",
+    "FormalName_EN": "7274Series Automaton #225: Fifo",
+    "CodeName_JP": "72IS225:80ビット非同期FIFO",
+    "CodeName_EN": "72IS225:80BitAsynchronousFIFO",
+    "ModelNumber": "AM-LG 7274IS225",
+    "ModelName_JP": "汎用オートマトン7274IS225",
+    "ModelName_EN": "General-Purpose Automaton 7274IS225",
+    "Class": ["メモリカ"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽状態を受け取った順に送り出す",
+      "LogicspecAbout_EN": "Sends out TRUE/FALSE states in the order received",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x225",
+          "value_JP": "80ビットFIFO（16×5、非同期）",
+          "value_EN": "80-bit FIFO memory (16x5), asynchronous",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -432,7 +864,16 @@
     "Progress": "notProceeded",
     "Name_JP": "オクトフリッパー",
     "Name_EN": "Octoflipper",
-    "Images": { "mechaWip_PNGPath": ["7274IS273/rough-standard_unarmed-20261217", "7274IS273/refined-transformation-20261217"] },
+    "Images": {
+      "mechaWip_PNGPath": [
+        "7274IS273/rough-standard_unarmed-20261217",
+        "7274IS273/refined-transformation-20261217",
+        "7274IS273/vrm-transformation-20261223",
+        "7274IS273/vrm-rear-deployment-20261223",
+        "7274IS273/vrm-armored-mechanism-20261223",
+        "7274IS273/vrm-armored-pose-20261223"
+      ]
+    },
     "FormalName_JP": "7274オートマトン273番機：オクトフリッパー",
     "FormalName_EN": "7274Series Automaton #273: Octoflipper",
     "CodeName_JP": "72IS273:オクタルDフリップフロップ",
@@ -441,20 +882,716 @@
     "ModelName_JP": "汎用オートマトン7274IS273",
     "ModelName_EN": "General-Purpose Automaton 7274IS273",
     "Class": ["メモリカ"],
-    "Character_JP": "",
-    "Character_EN": "",
-    "Favor_JP": null,
-    "Favor_EN": null,
-    "Unlike_JP": null,
-    "Unlike_EN": null,
-    "Strength_JP": null,
-    "Strength_EN": null,
-    "Weakness_JP": null,
-    "Weakness_EN": null,
+    "Height_cm": [
+      { "value": 153, "about_JP": "武装時", "about_EN": "armed" },
+      { "value": 63, "about_JP": "非武装時", "about_EN": "unarmed" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 273, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽状態をより多く設定・保存する",
-      "LogicspecAbout_EN": "Sets and stores more TRUE/FALSE states"
+      "LogicspecAbout_EN": "Sets and stores more TRUE/FALSE states",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x273",
+          "value_JP": "8ビットD型フリップフロップ（クリア付き）",
+          "value_EN": "Octal D-type flip-flop with clear",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS273/7274IS273-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS273/7274IS273-Armored-WIP"]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 280 },
+    "Progress": "notProceeded",
+    "Name_JP": "パリティスト512",
+    "Name_EN": "Parityist512",
+    "FormalName_JP": "7274オートマトン280番機：パリティスト512",
+    "FormalName_EN": "7274Series Automaton #280: Parityist512",
+    "CodeName_JP": "72IS280:9ビットパリティジェネレート/チェック",
+    "CodeName_EN": "72IS280:9BitParityGenerate/Check",
+    "ModelNumber": "AM-LG 7274IS280",
+    "ModelName_JP": "汎用オートマトン7274IS280",
+    "ModelName_EN": "General-Purpose Automaton 7274IS280",
+    "Class": ["ジャッチャー"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真の数の偶奇を見分ける",
+      "LogicspecAbout_EN": "Tells whether the number of TRUE states is even or odd",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x280",
+          "value_JP": "9ビットパリティジェネレータ/チェッカ",
+          "value_EN": "9-bit parity generator/checker",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 381 },
+    "Progress": "notProceeded",
+    "Name_JP": "アリス Mk.3",
+    "Name_EN": "Alice Mk.3",
+    "FormalName_JP": "7274オートマトン381番機：アリス Mk.3",
+    "FormalName_EN": "7274Series Automaton #381: Alice Mk.3",
+    "CodeName_JP": "72IS381:アリスメティカ(キャリー生成・伝播型)",
+    "CodeName_EN": "72IS381:Arithmetica(CarryGenerate/PropagateType)",
+    "ModelNumber": "AM-LG 7274IS381",
+    "ModelName_JP": "汎用オートマトン7274IS381",
+    "ModelName_EN": "General-Purpose Automaton 7274IS381",
+    "Class": ["アリスメティカ"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "論理的計算をし、桁上がりの先読みを他者に委ねる",
+      "LogicspecAbout_EN": "Performs logical calculations and leaves carry lookahead to others",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x381",
+          "value_JP": "4ビット算術論理演算装置（ALU、生成・伝播出力付き）",
+          "value_EN": "4-bit arithmetic logic unit(ALU), generate and propagate outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 382 },
+    "Progress": "notProceeded",
+    "Name_JP": "ルッカ Mk.3",
+    "Name_EN": "Lukka Mk.3",
+    "FormalName_JP": "7274オートマトン382番機：ルッカ Mk.3",
+    "FormalName_EN": "7274Series Automaton #382: Lukka Mk.3",
+    "CodeName_JP": "72IS382:アリスメティカ(リップルキャリー型)",
+    "CodeName_EN": "72IS382:Arithmetica(RippleCarryType)",
+    "ModelNumber": "AM-LG 7274IS382",
+    "ModelName_JP": "汎用オートマトン7274IS382",
+    "ModelName_EN": "General-Purpose Automaton 7274IS382",
+    "Class": ["アリスメティカ"],
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "論理的計算をし、桁上がりと桁あふれを自ら知らせる",
+      "LogicspecAbout_EN": "Performs logical calculations and reports carries and overflows by itself",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x382",
+          "value_JP": "4ビット算術論理演算装置（ALU、リップルキャリー・オーバーフロー出力付き）",
+          "value_EN": "4-bit arithmetic logic unit(ALU), ripple carry and overflow outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4001 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4001:NOR",
+    "CodeName_EN": "72TS4001:NOR",
+    "ModelNumber": "AM-LG 72TS4001",
+    "ModelName_JP": "汎用オートマトン72TS4001",
+    "ModelName_EN": "General-Purpose Automaton 72TS4001",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "偽が揃ったときだけ真を示す",
+      "LogicspecAbout_EN": "Shows TRUE only when all states are FALSE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4001",
+          "value_JP": "4回路2入力NORゲート",
+          "value_EN": "Quad 2-input NOR gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4011 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4011:NAND",
+    "CodeName_EN": "72TS4011:NAND",
+    "ModelNumber": "AM-LG 72TS4011",
+    "ModelName_JP": "汎用オートマトン72TS4011",
+    "ModelName_EN": "General-Purpose Automaton 72TS4011",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真が揃ったときだけ偽を示す",
+      "LogicspecAbout_EN": "Shows FALSE only when all states are TRUE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4011",
+          "value_JP": "4回路2入力NANDゲート",
+          "value_EN": "Quad 2-input NAND gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4013 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4013:デュアルDフリップフロップ",
+    "CodeName_EN": "72TS4013:DualD-FlipFlop",
+    "ModelNumber": "AM-LG 72TS4013",
+    "ModelName_JP": "汎用オートマトン72TS4013",
+    "ModelName_EN": "General-Purpose Automaton 72TS4013",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "メモリカ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽状態を合図に合わせて保存する",
+      "LogicspecAbout_EN": "Stores TRUE/FALSE states on cue",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4013",
+          "value_JP": "2回路Dフリップフロップ（セット・リセット付き）",
+          "value_EN": "Dual D-type flip-flop with set and reset",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4017 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4017:10進ジョンソンカウンタ",
+    "CodeName_EN": "72TS4017:DecadeJohnsonCounter",
+    "ModelNumber": "AM-LG 72TS4017",
+    "ModelName_JP": "汎用オートマトン72TS4017",
+    "ModelName_EN": "General-Purpose Automaton 72TS4017",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "カウンティスト"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "10値周期の刻みを数え、10の出力をひとつずつ順に真にする",
+      "LogicspecAbout_EN": "Counts pulses in a 10-VALUED cycle, turning ten outputs TRUE one at a time",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4017",
+          "value_JP": "10進ジョンソンカウンタ（10本のデコード出力）",
+          "value_EN": "Decade (Johnson) counter with 10 decoded outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4020 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4020:14ビットバイナリカウンタ",
+    "CodeName_EN": "72TS4020:14BitBinaryCounter",
+    "ModelNumber": "AM-LG 72TS4020",
+    "ModelName_JP": "汎用オートマトン72TS4020",
+    "ModelName_EN": "General-Purpose Automaton 72TS4020",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "カウンティスト"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "16384値周期の刻みを数える",
+      "LogicspecAbout_EN": "Counts pulses in a 16384-VALUED cycle",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4020",
+          "value_JP": "14段2進リップルカウンタ",
+          "value_EN": "14-stage binary ripple counter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4046 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4046:フェーズロックループ",
+    "CodeName_EN": "72TS4046:Phase-LockedLoop",
+    "ModelNumber": "AM-LG 72TS4046",
+    "ModelName_JP": "汎用オートマトン72TS4046",
+    "ModelName_EN": "General-Purpose Automaton 72TS4046",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "ヴォルティジア"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "自ら真偽を刻み、相手の刻みに歩調を合わせる",
+      "LogicspecAbout_EN": "Alternates between TRUE and FALSE by itself and locks in step with another's pulses",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4046",
+          "value_JP": "低消費電力PLL（VCO内蔵）",
+          "value_EN": "Micropower phase-locked loop with VCO",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4047 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4047:単安定/無安定マルチバイブレート",
+    "CodeName_EN": "72TS4047:Monostable/AstableMultivibrate",
+    "ModelNumber": "AM-LG 72TS4047",
+    "ModelName_JP": "汎用オートマトン72TS4047",
+    "ModelName_EN": "General-Purpose Automaton 72TS4047",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "ヴォルティジア"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽を一度だけ、または絶えず刻む",
+      "LogicspecAbout_EN": "Pulses between TRUE and FALSE just once or continuously",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4047",
+          "value_JP": "低消費電力単安定/無安定マルチバイブレータ",
+          "value_EN": "Low-power monostable/astable multivibrator",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4049 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4049:インバートバッファ/レベルコンバート",
+    "CodeName_EN": "72TS4049:InvertBuffer/LevelConvert",
+    "ModelNumber": "AM-LG 72TS4049",
+    "ModelName_JP": "汎用オートマトン72TS4049",
+    "ModelName_EN": "General-Purpose Automaton 72TS4049",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "ベーシックバッファーズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "状態を反転し、高い電圧を低い電圧へ橋渡しする",
+      "LogicspecAbout_EN": "Inverts states and bridges high voltage down to low voltage",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4049",
+          "value_JP": "6回路反転バッファ/レベル変換（アンバッファ）",
+          "value_EN": "Hex inverting buffer/converter (unbuffered)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4050 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4050:バッファ/レベルコンバート",
+    "CodeName_EN": "72TS4050:Buffer/LevelConvert",
+    "ModelNumber": "AM-LG 72TS4050",
+    "ModelName_JP": "汎用オートマトン72TS4050",
+    "ModelName_EN": "General-Purpose Automaton 72TS4050",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "ベーシックバッファーズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "状態をそのまま保ち、高い電圧を低い電圧へ橋渡しする",
+      "LogicspecAbout_EN": "Passes states through unchanged and bridges high voltage down to low voltage",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4050",
+          "value_JP": "6回路非反転バッファ/レベル変換",
+          "value_EN": "Hex non-inverting buffer/converter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4051 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4051:オクタルアナログマルチプレクス/デマルチプレクス",
+    "CodeName_EN": "72TS4051:OctalAnalogMultiplex/Demultiplex",
+    "ModelNumber": "AM-LG 72TS4051",
+    "ModelName_JP": "汎用オートマトン72TS4051",
+    "ModelName_EN": "General-Purpose Automaton 72TS4051",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "8つの経路からひとつを選んでつなぐ",
+      "LogicspecAbout_EN": "Selects and connects one of eight paths",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4051",
+          "value_JP": "8チャネルアナログマルチプレクサ/デマルチプレクサ",
+          "value_EN": "Single 8-channel analog multiplexer/demultiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4052 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4052:デュアルクオンタアナログマルチプレクス/デマルチプレクス",
+    "CodeName_EN": "72TS4052:DualQuantaAnalogMultiplex/Demultiplex",
+    "ModelNumber": "AM-LG 72TS4052",
+    "ModelName_JP": "汎用オートマトン72TS4052",
+    "ModelName_EN": "General-Purpose Automaton 72TS4052",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "4組の経路からひとつを選び、対のままつなぐ",
+      "LogicspecAbout_EN": "Selects one of four pairs of paths and connects it as a pair",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4052",
+          "value_JP": "差動4チャネルアナログマルチプレクサ/デマルチプレクサ",
+          "value_EN": "Differential 4-channel analog multiplexer/demultiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4053 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4053:トリプルデュアルアナログマルチプレクス/デマルチプレクス",
+    "CodeName_EN": "72TS4053:TripleDualAnalogMultiplex/Demultiplex",
+    "ModelNumber": "AM-LG 72TS4053",
+    "ModelName_JP": "汎用オートマトン72TS4053",
+    "ModelName_EN": "General-Purpose Automaton 72TS4053",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "2つの経路の片方を選んでつなぐ。3組を別々に切り替えられる",
+      "LogicspecAbout_EN": "Selects and connects one of two paths. Switches three sets independently",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4053",
+          "value_JP": "3回路2チャネルアナログマルチプレクサ/デマルチプレクサ",
+          "value_EN": "Triple 2-channel analog multiplexer/demultiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4060 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4060:14ビットバイナリカウンタ-オシレート",
+    "CodeName_EN": "72TS4060:14BitBinaryCounter-Oscillate",
+    "ModelNumber": "AM-LG 72TS4060",
+    "ModelName_JP": "汎用オートマトン72TS4060",
+    "ModelName_EN": "General-Purpose Automaton 72TS4060",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "カウンティスト"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "自ら刻みを生み出し、16384値周期で数える",
+      "LogicspecAbout_EN": "Generates its own pulses and counts them in a 16384-VALUED cycle",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4060",
+          "value_JP": "発振回路付き14段2進リップルカウンタ",
+          "value_EN": "14-stage ripple-carry binary counter/divider with oscillator",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4066 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4066:クアッドアナログスイッチ",
+    "CodeName_EN": "72TS4066:QuadAnalogSwitch",
+    "ModelNumber": "AM-LG 72TS4066",
+    "ModelName_JP": "汎用オートマトン72TS4066",
+    "ModelName_EN": "General-Purpose Automaton 72TS4066",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "アナロガー"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "経路を開閉し、信号を双方向に通す",
+      "LogicspecAbout_EN": "Opens and closes paths, passing signals in both directions",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4066",
+          "value_JP": "4回路双方向アナログスイッチ",
+          "value_EN": "Quad bilateral analog switch",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4069 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4069:インバート",
+    "CodeName_EN": "72TS4069:Invert",
+    "ModelNumber": "AM-LG 72TS4069",
+    "ModelName_JP": "汎用オートマトン72TS4069",
+    "ModelName_EN": "General-Purpose Automaton 72TS4069",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "状態を反転する",
+      "LogicspecAbout_EN": "Inverts states",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4069",
+          "value_JP": "6回路インバータ（アンバッファ）",
+          "value_EN": "Hex inverter (unbuffered)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4070 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4070:XOR",
+    "CodeName_EN": "72TS4070:XOR",
+    "ModelNumber": "AM-LG 72TS4070",
+    "ModelName_JP": "汎用オートマトン72TS4070",
+    "ModelName_EN": "General-Purpose Automaton 72TS4070",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽が食い違ったときだけ真を示す",
+      "LogicspecAbout_EN": "Shows TRUE only when two states differ",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4070",
+          "value_JP": "4回路XORゲート",
+          "value_EN": "Quad exclusive-OR gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4071 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4071:OR",
+    "CodeName_EN": "72TS4071:OR",
+    "ModelNumber": "AM-LG 72TS4071",
+    "ModelName_JP": "汎用オートマトン72TS4071",
+    "ModelName_EN": "General-Purpose Automaton 72TS4071",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "ひとつでも真があれば真を示す",
+      "LogicspecAbout_EN": "Shows TRUE when at least one state is TRUE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4071",
+          "value_JP": "4回路2入力ORゲート",
+          "value_EN": "Quad 2-input OR gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4081 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4081:AND",
+    "CodeName_EN": "72TS4081:AND",
+    "ModelNumber": "AM-LG 72TS4081",
+    "ModelName_JP": "汎用オートマトン72TS4081",
+    "ModelName_EN": "General-Purpose Automaton 72TS4081",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真が揃ったときだけ真を示す",
+      "LogicspecAbout_EN": "Shows TRUE only when all states are TRUE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4081",
+          "value_JP": "4回路2入力ANDゲート",
+          "value_EN": "Quad 2-input AND gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4094 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4094:8ビットシフト/ストアレジスタ-トライステート",
+    "CodeName_EN": "72TS4094:8BitShift/StoreRegister-TriState",
+    "ModelNumber": "AM-LG 72TS4094",
+    "ModelName_JP": "汎用オートマトン72TS4094",
+    "ModelName_EN": "General-Purpose Automaton 72TS4094",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "メモリカ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽状態を順に受け取って保存し、まとめて示す。不要なときは出力を切り離す",
+      "LogicspecAbout_EN": "Takes in and stores TRUE/FALSE states one by one, then shows them all at once. Disconnects the output when not needed",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4094",
+          "value_JP": "8段シフト＆ストアバスレジスタ（3状態出力）",
+          "value_EN": "8-stage shift-and-store bus register with 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 40106 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS40106:シュミットトリガインバート",
+    "CodeName_EN": "72TS40106:Schmitt-triggerInvert",
+    "ModelNumber": "AM-LG 72TS40106",
+    "ModelName_JP": "汎用オートマトン72TS40106",
+    "ModelName_EN": "General-Purpose Automaton 72TS40106",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "状態を切り下げ/切り上げし、反転する",
+      "LogicspecAbout_EN": "Cuts off / rounds up state values and inverts them",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "40106",
+          "value_JP": "6回路シュミットトリガインバータ",
+          "value_EN": "Hex Schmitt-trigger inverter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "45", "Num": 4511 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4511:BCD-7セグメントラッチ/デコード/ドライブ",
+    "CodeName_EN": "72TS4511:BCD-to-7SegmentLatch/Decode/Drive",
+    "ModelNumber": "AM-LG 72TS4511",
+    "ModelName_JP": "汎用オートマトン72TS4511",
+    "ModelName_EN": "General-Purpose Automaton 72TS4511",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
+    "Class": ["ジェネラマトンズ", "ディスプレイスト"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "10値を保存し、数字の形に点灯させる",
+      "LogicspecAbout_EN": "Stores a 10-VALUED state and lights it up in the shape of a digit",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4511",
+          "value_JP": "BCD→7セグメントラッチ/デコーダ/ドライバ",
+          "value_EN": "BCD-to-7-segment latch/decoder/driver",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "K155", "Num": "ID1" },
+    "LogicAlt": { "LogicSeries": "74x", "Num": 141 },
+    "Progress": "notProceeded",
+    "Name_JP": "ニッキー",
+    "Name_EN": "Nixee",
+    "Name_RU": "Никси",
+    "Images": {
+      "mechaWip_PNGPath": [
+        "755IU.ID1/rough-standard_unarmed-20261217",
+        "755IU.ID1/refined-transformation-20261217"
+      ]
+    },
+    "FormalName_JP": "755IU[755ИУ]オートマトンИД型1番機：ニッキー(7274オートマトン141番機互換)",
+    "FormalName_EN": "755IU[755ИУ]Series Automaton #ИД1: Nixee(compatible 7274Series Automaton #141)",
+    "CodeName_JP": "72IS141:冷陰極インディケート",
+    "CodeName_EN": "72IS141:Cold-cathodeIndicate",
+    "ModelNumber": "AM-LG 755IU.ID1",
+    "ModelNumber_RU": "АМ-ЛГ 755ИУ/ИД1",
+    "ModelName_JP": "汎用オートマトン755IU.ID1(7274IS141互換)\n汎用オートマトン755ИУ.ИД1(7274IS141互換)",
+    "ModelName_EN": "General-Purpose Automaton 755IU.ID1 (7274IS141-compatible)\nGeneral-Purpose Automaton 755ИУ.ИД1 (7274IS141-compatible)",
+    "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
+    "Class": ["キリルマトンズ", "ディスプレイスト", "ヴォルティジア"],
+    "Height_cm": 65,
+    "Weight_kg": 19,
+    "Character_JP": "癇癪を起こしやすく、物へのこだわりが強い",
+    "Character_EN": "Prone to tantrums and has strong attachments to objects",
+    "Favor_JP": "電熱燈",
+    "Favor_EN": "Incandescent lights",
+    "Unlike_JP": "最新技術",
+    "Unlike_EN": "Latest technology",
+    "Strength_JP": "過圧に耐久できる",
+    "Strength_EN": "Can withstand overvoltage",
+    "Weakness_JP": "我が強い",
+    "Weakness_EN": "Stubborn-willed",
+    "ExistingRarity": { "Rarity": "SR+" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "電熱燈を点灯させる",
+      "LogicspecAbout_EN": "Illuminates incandescent lights",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "K155ID1",
+          "value_JP": "BCDデコーダ・ニキシー管ドライバ",
+          "value_EN": "BCD decoder and Nixie tube driver",
+          "about_JP": "74x141互換",
+          "about_EN": "Compatible with 74x141"
+        }
+      ]
     }
   }
 ]

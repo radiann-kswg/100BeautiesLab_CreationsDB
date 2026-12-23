@@ -10,8 +10,23 @@
     "LogicSeries_EN": "Generic-4000 Series"
   },
   {
-    "LogicSeries": "K1",
-    "LogicSeries_JP": "キリルシリーズ",
-    "LogicSeries_EN": "Kiril Series"
+    "LogicSeries": "45",
+    "LogicSeries_JP": "汎用4500シリーズ",
+    "LogicSeries_EN": "Generic-4500 Series"
+  },
+  {
+    "LogicSeries": "K155",
+    "LogicSeries_JP": "キリルシリーズ(K155系列)",
+    "LogicSeries_EN": "Kiril-K155 Series"
+  },
+  {
+    "LogicSeries": "K555",
+    "LogicSeries_JP": "キリルシリーズ(K555系列)",
+    "LogicSeries_EN": "Kiril-K555 Series"
+  },
+  {
+    "LogicSeries": "KM55",
+    "LogicSeries_JP": "キリルシリーズ(KM55系列)",
+    "LogicSeries_EN": "Kiril-KM55 Series"
   }
 ]

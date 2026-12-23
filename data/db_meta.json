@@ -294,6 +294,7 @@
           "ExistingRarity",
           "LogicspecStats",
           "ConversationPattern",
+          "VRMs",
           "AnotherVersions_DBLink",
           "AnotherRegions_DBLink"
         ]
