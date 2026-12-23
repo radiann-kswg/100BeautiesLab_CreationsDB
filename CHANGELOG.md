@@ -6,6 +6,8 @@
 - SW はカタログだけで足りる場合に辞書の取得を省く。辞書の取得は並行し、宣言順で合成したメタをリクエスト内で共有する。共通レイヤー用に `v1/layers/{References|Localization}/meta` を追加した。初回のキャラシートは取得ファイルが増えるため、[計測結果](./_work_in_progress/2026-12-20_progress_varsdef.md) に初回と再訪を分けて記録した。
 - キャラシートは入れ子の `$EnumLink` で親名を解決し、残存レア度の作品固有表記を表示する。単一キーの直リンク作成時に全件を繰り返し検索する処理を省き、番号チップの文字色を変更した。
 - **下流への影響**　SW、各クライアント、ツール、テストは新しい定義ファイルと一緒に取り込む。直接メタを読む利用者は [配置規則](./docs/schema-meta-processing.md#34-varsdef) に従って展開する。Node.js 用の `pkg/nodejs/vars-def.mjs` はクライアント・編集ツール・R2 投入にも必要。R2 へは投入時に展開したメタを従来と同じキーで保存する。
+  - `pkg/**` を同期しない下流でも、`pkg/nodejs/vars-def.mjs` だけは `.sync/upstream.json` の `include` に足す。`tools/extract-palette.mjs` と複数のテストが `readMetaSync()` を import するため（`node:` 組み込みだけに依存する単独モジュール）。
+  - `tests/sw.deftype.merge.test.js` は `pkg/nodejs/index.mjs`（`CreationsDBClient`）も import する。Node クライアントを持たない下流はこのテストを `exclude` し、クライアントとの照合だけを外した自前版を維持する。
 
 ### DB 一覧 API の存在確認を並列化し、会話シーンの実データ検査を分離（2026-12-18、#137 の点検より）
 

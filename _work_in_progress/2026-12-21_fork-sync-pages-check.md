@@ -59,7 +59,7 @@
 | --- | --- | --- |
 | 最上流 | #141 dev-minor-patch 3 件（12-21） | 本日作成。前回の #136 は処理済み |
 | 中流 | **#35 dev-minor-patch 3 件（12-14・7 日経過）** | CI（test・CodeQL・review）すべて success、mergeable `clean`。**放置気味** |
-| 下流 | #16 playwright 1.66.0→1.66.1（12-21）・#17 glob 14.0.6→15.0.8（12-21・メジャー） | 前回の #13（jsdom 31）は merge、**#11（glob 15）・#12 は 12-20 に merge せず close**。#17 は #11 と同じメジャー更新の再提案なので、見送るなら同じ判断になる |
+| 下流 | #16 playwright 1.66.0→1.66.1（12-21）・#17 glob 14.0.6→15.0.8（12-21・メジャー） | 前回の #13（jsdom 31）は merge、#11（glob 15）・#12 は 12-20 に **Dependabot が自動で close**（User が見送ったものではない。12-23 訂正）。#17 は #11 と同じメジャー更新の再提案 |
 
 ## 3. GitHub Pages 軽量化
 
@@ -128,10 +128,24 @@
 ## 5. User への依頼・判断事項
 
 - 中流 Dependabot **#35**（12-14・CI green・clean）の merge。
-- 下流 Dependabot **#17**（glob 15・メジャー）は 12-20 に close した #11 と同じ更新。見送るなら下流の `dependabot.yml` で glob のメジャーを ignore するかも含めて判断してほしい。#16（playwright パッチ）は通常どおり。
+- 下流 Dependabot **#17**（glob 15・メジャー）の merge（#11 は Dependabot の自動 close で、見送りの判断は出ていない。検証結果は §7。12-23 訂正）。#16（playwright パッチ）は通常どおり。
 - 提案 1・2 を最上流で採るか。
 - 実機（Windows Chrome）で本番の初回訪問と SW 制御下の再訪を 1 回ずつ測ってほしい（コンテナでは初回が過大に出る）。
 
 ## 6. 次にやるべき 1 手
 
 実機で本番のキャラシート（`?c=NumberTales/Primary`）と相関図（`?r=NTS`）の**初回訪問**を 1 回ずつ測る。再訪は前回より速くなっていて予算内なので、残る確認は `$VarsDef` 分割後の初回だけ。
+
+## 7. 追記: PR #142 への対応（2026-12-23）
+
+- **提案 1 は対応済み**: CHANGELOG 12-20 の「下流への影響」に、`pkg/nodejs/vars-def.mjs` の `include` と `tests/sw.deftype.merge.test.js` の `exclude` を追記した。
+- **訂正**: 下流 #11・#12 の close は Dependabot の自動処理だった（§2.5・§5 を修正）。最上流・中流はすでに glob 15 系で、下流だけが 14 系に残っている。
+- **依存更新の検証**（各 `develop` に PR を重ねて `npx vitest run`。いずれも失敗 0）:
+
+| 対象 | 結果 |
+| --- | --- |
+| 中流 `eb0db7f` ＋ #35 | 61 ファイル / 867 passed・1 skipped |
+| 下流 `77718b4` ＋ #16 ＋ #17 | 34 ファイル / 295 passed・1 skipped |
+
+  中流は `trit-logic` を取得できない環境のため `bb7257e` を `npm pack` した `file:` 指定に置き換えた。1 回目は取得漏れで `tests/ai-image-policy.test.js` だけ読み込めず、用意し直してこの 1 ファイル（29 件）を再実行した。上の件数は両方の合計。
+- **残り（User）**: 中流 #35・下流 #16 / #17 の merge、提案 2（読み取り側とデータ移行のコミットを分ける）を運用ルールにするか、実機での初回訪問の計測。
