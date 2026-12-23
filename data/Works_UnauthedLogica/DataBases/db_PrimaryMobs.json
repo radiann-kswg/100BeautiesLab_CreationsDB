@@ -44,6 +44,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS00/7274IS00-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS00/7274IS00-Armored-WIP"]
     }
   },
   {
@@ -91,6 +95,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS05/7274IS05-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS05/7274IS05-Armored-WIP"]
     }
   },
   {
@@ -138,6 +146,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS06/7274IS06-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS06/7274IS06-Armored-WIP"]
     }
   },
   {
@@ -185,6 +197,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS07/7274IS07-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS07/7274IS07-Armored-WIP"]
     }
   },
   {
@@ -232,6 +248,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS11/7274IS11-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS11/7274IS11-Armored-WIP"]
     }
   },
   {
@@ -291,6 +311,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS14/7274IS14-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS14/7274IS14-Armored-WIP"]
     }
   },
   {
@@ -338,6 +362,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS20/7274IS20-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS20/7274IS20-Armored-WIP"]
     }
   },
   {
@@ -385,6 +413,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS27/7274IS27-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS27/7274IS27-Armored-WIP"]
     }
   },
   {
@@ -432,6 +464,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS30/7274IS30-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS30/7274IS30-Armored-WIP"]
     }
   },
   {
@@ -595,6 +631,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS112/7274IS112-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS112/7274IS112-Armored-WIP"]
     }
   },
   {
@@ -688,6 +728,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS181/7274IS181-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS181/7274IS181-Armored-WIP", "7274IS181/181-182-dock.glb"]
     }
   },
   {
@@ -751,6 +795,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS182/7274IS182-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS182/7274IS182-Armored-WIP", "7274IS181/181-182-dock.glb"]
     }
   },
   {
@@ -856,6 +904,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS273/7274IS273-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS273/7274IS273-Armored-WIP"]
     }
   },
   {
