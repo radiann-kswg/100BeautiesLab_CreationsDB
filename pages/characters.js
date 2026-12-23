@@ -73,7 +73,7 @@ import '../lib/section-renders/calling.js';
 import '../lib/section-renders/storyEra.js';
 import '../lib/section-renders/day.js';
 import '../lib/section-renders/tailsUnit.js';
-import '../lib/section-renders/vrmViewer.js?v=2026.12.03.3';
+import '../lib/section-renders/vrmViewer.js?v=2026.12.23.1';
 
 // Characters page: fetch from /api/v1 and render list/detail
 

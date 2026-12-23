@@ -180,3 +180,46 @@ describe('vrmViewerSection', () => {
     expect(card?.props?.class).toBe('model-viewer');
   });
 });
+
+describe('vrmViewer playback helpers (glTF アニメーションの再生位置)', () => {
+  const internals = () => globalThis.CharacterVrmViewerInternals;
+
+  it('advances within the clip without ending', () => {
+    expect(internals().advancePlaybackTime(1, 0.5, 4)).toEqual({ time: 1.5, ended: false });
+  });
+
+  it('stops at the end instead of looping', () => {
+    expect(internals().advancePlaybackTime(3.9, 0.5, 4)).toEqual({ time: 4, ended: true });
+  });
+
+  it('clamps at the start when stepping backwards', () => {
+    expect(internals().advancePlaybackTime(0.01, -1 / 24, 4)).toEqual({ time: 0, ended: true });
+  });
+
+  it('treats a broken duration as zero length', () => {
+    expect(internals().advancePlaybackTime(0, 0.1, NaN)).toEqual({ time: 0, ended: true });
+  });
+
+  it('steps one frame at 24fps', () => {
+    expect(internals().FRAME_STEP_SECONDS).toBeCloseTo(1 / 24);
+  });
+
+  it('formats the time readout', () => {
+    expect(internals().formatPlaybackTime(3.44, 8.5)).toBe('3.4 / 8.5 s');
+    expect(internals().formatPlaybackTime(NaN, -1)).toBe('0.0 / 0.0 s');
+  });
+});
+
+describe('Works_UnauthedLogica の VRMs 宣言', () => {
+  it('mechaWip_VRMPath は AI 生成・進捗として宣言され、vrmViewerSection で表示される', async () => {
+    const { readFileSync } = await import('node:fs');
+    const typeDef = JSON.parse(readFileSync(join(repoRoot, 'data/Works_UnauthedLogica/DataBases/db_type.json'), 'utf8'));
+    const vrms = typeDef.$DefType.find((f) => f.hashTag === 'VRMs');
+    expect(vrms.$display.sectionWrapper).toBe('vrmViewerSection');
+    const field = vrms.$type.find((f) => f.hashTag === 'mechaWip_VRMPath');
+    expect(field).toMatchObject({ $type: '#VRMFilePath[]', AI_Optout: null, isAIGeneration: true, isWIP: true });
+    const meta = JSON.parse(readFileSync(join(repoRoot, 'data/db_meta.json'), 'utf8'));
+    const layout = meta.CreationWorks['#Works_UnauthedLogica'].$DetailLayout;
+    expect(layout.subFields).toContain('VRMs');
+  });
+});
