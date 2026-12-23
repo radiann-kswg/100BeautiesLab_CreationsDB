@@ -1,5 +1,10 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 番号バッジに `whenNotPrefixOf` を追加（2026-12-23）
+
+- `$IndexDef.$badge` の `keys` 要素に `whenNotPrefixOf` を追加した。指定サブキーの値がその要素の値で始まるときは要素を省く。アンオースドロジカの4000系・4500系オートマトン（系統 `40` / `45`）のバッジと短縮リンクが、`404001` ではなく `4001` になる。`74x181` など既存のバッジは変わらない。
+- **下流への影響**　`lib/graph/graph-badge.js` と `data/Works_UnauthedLogica/DataBases/db_type.json` を一緒に取り込む。古い `graph-badge.js` では宣言が無視され、`404001` のまま表示される。
+
 ### フィールド別定義を VarsDef に分割し、辞書リンクと一覧表示を修正（2026-12-20）
 
 - 全10本の `db_meta.json` で `General.$VarsDef` の各値を `{ "varsDefFile": "enum_Rarity.json" }` のような宣言に変更した。全体・各作品・共通資料・翻訳のルートから `VarsDef/` を引く。構造型23本、列挙型24本、リストと列挙リンク7本。NumberTales と FLInvestigator78 の `$Def_Relations` は `General` 直下から `General.$VarsDef` へ移動した。`db_type.json` と行辞書の `dictFile` は従来どおり。

@@ -53,7 +53,7 @@
         "hashTag_EN": "Logic Number"
       }
     ],
-    "$badge": { "keys": ["LogicSeries", "Num"], "separator": "" }
+    "$badge": { "keys": [{ "key": "LogicSeries", "whenNotPrefixOf": "Num" }, "Num"], "separator": "" }
   },
   "$DefType": [
     {

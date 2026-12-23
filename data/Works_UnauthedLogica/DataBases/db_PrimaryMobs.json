@@ -374,7 +374,7 @@
     "ModelName_JP": "汎用オートマトン755IU.ID1(7274IS141互換)\n汎用オートマトン755ИУ.ИД1(7274IS141互換)",
     "ModelName_EN": "General-Purpose Automaton 755IU.ID1 (7274IS141-compatible)\nGeneral-Purpose Automaton 755ИУ.ИД1 (7274IS141-compatible)",
     "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
-    "Class": ["キリルマトンズ"],
+    "Class": ["キリルマトンズ", "ディスプレイスト", "ヴォルティジア"],
     "Height_cm": 65,
     "Weight_kg": 19,
     "Character_JP": "癇癪を起こしやすく、物へのこだわりが強い",
@@ -464,7 +464,7 @@
     ],
     "Weight_kg": [
       { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
-      { "value": 272, "about_JP": "武装", "about_EN": "armament unit" }
+      { "value": 262, "about_JP": "武装", "about_EN": "armament unit" }
     ],
     "Character_JP": "とても礼儀正しく、躾にとても従順",
     "Character_EN": "Extremely polite and highly obedient to training",
@@ -600,6 +600,321 @@
     "LogicspecStats": {
       "LogicspecAbout_JP": "論理的計算をし、桁上がりと桁あふれを自ら知らせる",
       "LogicspecAbout_EN": "Performs logical calculations and reports carries and overflows by itself"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4001 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4001:NOR",
+    "CodeName_EN": "72TS4001:NOR",
+    "ModelNumber": "AM-LG 72TS4001",
+    "ModelName_JP": "汎用オートマトン72TS4001",
+    "ModelName_EN": "General-Purpose Automaton 72TS4001",
+    "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "偽が揃ったときだけ真を示す",
+      "LogicspecAbout_EN": "Shows TRUE only when all states are FALSE"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4011 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4011:NAND",
+    "CodeName_EN": "72TS4011:NAND",
+    "ModelNumber": "AM-LG 72TS4011",
+    "ModelName_JP": "汎用オートマトン72TS4011",
+    "ModelName_EN": "General-Purpose Automaton 72TS4011",
+    "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真が揃ったときだけ偽を示す",
+      "LogicspecAbout_EN": "Shows FALSE only when all states are TRUE"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4013 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4013:デュアルDフリップフロップ",
+    "CodeName_EN": "72TS4013:DualD-FlipFlop",
+    "ModelNumber": "AM-LG 72TS4013",
+    "ModelName_JP": "汎用オートマトン72TS4013",
+    "ModelName_EN": "General-Purpose Automaton 72TS4013",
+    "Class": ["ジェネラマトンズ", "メモリカ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽状態を合図に合わせて保存する",
+      "LogicspecAbout_EN": "Stores TRUE/FALSE states on cue"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4017 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4017:10進ジョンソンカウンタ",
+    "CodeName_EN": "72TS4017:DecadeJohnsonCounter",
+    "ModelNumber": "AM-LG 72TS4017",
+    "ModelName_JP": "汎用オートマトン72TS4017",
+    "ModelName_EN": "General-Purpose Automaton 72TS4017",
+    "Class": ["ジェネラマトンズ", "カウンティスト"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "10値周期の刻みを数え、10の出力をひとつずつ順に真にする",
+      "LogicspecAbout_EN": "Counts pulses in a 10-VALUED cycle, turning ten outputs TRUE one at a time"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4020 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4020:14ビットバイナリカウンタ",
+    "CodeName_EN": "72TS4020:14BitBinaryCounter",
+    "ModelNumber": "AM-LG 72TS4020",
+    "ModelName_JP": "汎用オートマトン72TS4020",
+    "ModelName_EN": "General-Purpose Automaton 72TS4020",
+    "Class": ["ジェネラマトンズ", "カウンティスト"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "16384値周期の刻みを数える",
+      "LogicspecAbout_EN": "Counts pulses in a 16384-VALUED cycle"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4046 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4046:フェーズロックループ",
+    "CodeName_EN": "72TS4046:Phase-LockedLoop",
+    "ModelNumber": "AM-LG 72TS4046",
+    "ModelName_JP": "汎用オートマトン72TS4046",
+    "ModelName_EN": "General-Purpose Automaton 72TS4046",
+    "Class": ["ジェネラマトンズ", "ヴォルティジア"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "自ら真偽を刻み、相手の刻みに歩調を合わせる",
+      "LogicspecAbout_EN": "Alternates between TRUE and FALSE by itself and locks in step with another's pulses"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4047 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4047:単安定/無安定マルチバイブレート",
+    "CodeName_EN": "72TS4047:Monostable/AstableMultivibrate",
+    "ModelNumber": "AM-LG 72TS4047",
+    "ModelName_JP": "汎用オートマトン72TS4047",
+    "ModelName_EN": "General-Purpose Automaton 72TS4047",
+    "Class": ["ジェネラマトンズ", "ヴォルティジア"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽を一度だけ、または絶えず刻む",
+      "LogicspecAbout_EN": "Pulses between TRUE and FALSE just once or continuously"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4049 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4049:インバートバッファ/レベルコンバート",
+    "CodeName_EN": "72TS4049:InvertBuffer/LevelConvert",
+    "ModelNumber": "AM-LG 72TS4049",
+    "ModelName_JP": "汎用オートマトン72TS4049",
+    "ModelName_EN": "General-Purpose Automaton 72TS4049",
+    "Class": ["ジェネラマトンズ", "ベーシックバッファーズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "状態を反転し、高い電圧を低い電圧へ橋渡しする",
+      "LogicspecAbout_EN": "Inverts states and bridges high voltage down to low voltage"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4050 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4050:バッファ/レベルコンバート",
+    "CodeName_EN": "72TS4050:Buffer/LevelConvert",
+    "ModelNumber": "AM-LG 72TS4050",
+    "ModelName_JP": "汎用オートマトン72TS4050",
+    "ModelName_EN": "General-Purpose Automaton 72TS4050",
+    "Class": ["ジェネラマトンズ", "ベーシックバッファーズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "状態をそのまま保ち、高い電圧を低い電圧へ橋渡しする",
+      "LogicspecAbout_EN": "Passes states through unchanged and bridges high voltage down to low voltage"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4051 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4051:オクタルアナログマルチプレクス/デマルチプレクス",
+    "CodeName_EN": "72TS4051:OctalAnalogMultiplex/Demultiplex",
+    "ModelNumber": "AM-LG 72TS4051",
+    "ModelName_JP": "汎用オートマトン72TS4051",
+    "ModelName_EN": "General-Purpose Automaton 72TS4051",
+    "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "8つの経路からひとつを選んでつなぐ",
+      "LogicspecAbout_EN": "Selects and connects one of eight paths"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4052 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4052:デュアルクオンタアナログマルチプレクス/デマルチプレクス",
+    "CodeName_EN": "72TS4052:DualQuantaAnalogMultiplex/Demultiplex",
+    "ModelNumber": "AM-LG 72TS4052",
+    "ModelName_JP": "汎用オートマトン72TS4052",
+    "ModelName_EN": "General-Purpose Automaton 72TS4052",
+    "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "4組の経路からひとつを選び、対のままつなぐ",
+      "LogicspecAbout_EN": "Selects one of four pairs of paths and connects it as a pair"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4053 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4053:トリプルデュアルアナログマルチプレクス/デマルチプレクス",
+    "CodeName_EN": "72TS4053:TripleDualAnalogMultiplex/Demultiplex",
+    "ModelNumber": "AM-LG 72TS4053",
+    "ModelName_JP": "汎用オートマトン72TS4053",
+    "ModelName_EN": "General-Purpose Automaton 72TS4053",
+    "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "2つの経路の片方を選んでつなぐ。3組を別々に切り替えられる",
+      "LogicspecAbout_EN": "Selects and connects one of two paths. Switches three sets independently"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4060 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4060:14ビットバイナリカウンタ-オシレート",
+    "CodeName_EN": "72TS4060:14BitBinaryCounter-Oscillate",
+    "ModelNumber": "AM-LG 72TS4060",
+    "ModelName_JP": "汎用オートマトン72TS4060",
+    "ModelName_EN": "General-Purpose Automaton 72TS4060",
+    "Class": ["ジェネラマトンズ", "カウンティスト"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "自ら刻みを生み出し、16384値周期で数える",
+      "LogicspecAbout_EN": "Generates its own pulses and counts them in a 16384-VALUED cycle"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4066 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4066:クアッドアナログスイッチ",
+    "CodeName_EN": "72TS4066:QuadAnalogSwitch",
+    "ModelNumber": "AM-LG 72TS4066",
+    "ModelName_JP": "汎用オートマトン72TS4066",
+    "ModelName_EN": "General-Purpose Automaton 72TS4066",
+    "Class": ["ジェネラマトンズ", "アナロガー"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "経路を開閉し、信号を双方向に通す",
+      "LogicspecAbout_EN": "Opens and closes paths, passing signals in both directions"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4069 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4069:インバート",
+    "CodeName_EN": "72TS4069:Invert",
+    "ModelNumber": "AM-LG 72TS4069",
+    "ModelName_JP": "汎用オートマトン72TS4069",
+    "ModelName_EN": "General-Purpose Automaton 72TS4069",
+    "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "状態を反転する",
+      "LogicspecAbout_EN": "Inverts states"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4070 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4070:XOR",
+    "CodeName_EN": "72TS4070:XOR",
+    "ModelNumber": "AM-LG 72TS4070",
+    "ModelName_JP": "汎用オートマトン72TS4070",
+    "ModelName_EN": "General-Purpose Automaton 72TS4070",
+    "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽が食い違ったときだけ真を示す",
+      "LogicspecAbout_EN": "Shows TRUE only when two states differ"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4071 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4071:OR",
+    "CodeName_EN": "72TS4071:OR",
+    "ModelNumber": "AM-LG 72TS4071",
+    "ModelName_JP": "汎用オートマトン72TS4071",
+    "ModelName_EN": "General-Purpose Automaton 72TS4071",
+    "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "ひとつでも真があれば真を示す",
+      "LogicspecAbout_EN": "Shows TRUE when at least one state is TRUE"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4081 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4081:AND",
+    "CodeName_EN": "72TS4081:AND",
+    "ModelNumber": "AM-LG 72TS4081",
+    "ModelName_JP": "汎用オートマトン72TS4081",
+    "ModelName_EN": "General-Purpose Automaton 72TS4081",
+    "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真が揃ったときだけ真を示す",
+      "LogicspecAbout_EN": "Shows TRUE only when all states are TRUE"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 4094 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4094:8ビットシフト/ストアレジスタ-トライステート",
+    "CodeName_EN": "72TS4094:8BitShift/StoreRegister-TriState",
+    "ModelNumber": "AM-LG 72TS4094",
+    "ModelName_JP": "汎用オートマトン72TS4094",
+    "ModelName_EN": "General-Purpose Automaton 72TS4094",
+    "Class": ["ジェネラマトンズ", "メモリカ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽状態を順に受け取って保存し、まとめて示す。不要なときは出力を切り離す",
+      "LogicspecAbout_EN": "Takes in and stores TRUE/FALSE states one by one, then shows them all at once. Disconnects the output when not needed"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "40", "Num": 40106 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS40106:シュミットトリガインバート",
+    "CodeName_EN": "72TS40106:Schmitt-triggerInvert",
+    "ModelNumber": "AM-LG 72TS40106",
+    "ModelName_JP": "汎用オートマトン72TS40106",
+    "ModelName_EN": "General-Purpose Automaton 72TS40106",
+    "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "状態を切り下げ/切り上げし、反転する",
+      "LogicspecAbout_EN": "Cuts off / rounds up state values and inverts them"
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "45", "Num": 4511 },
+    "Progress": "notProceeded",
+    "CodeName_JP": "72TS4511:BCD-7セグメントラッチ/デコード/ドライブ",
+    "CodeName_EN": "72TS4511:BCD-to-7SegmentLatch/Decode/Drive",
+    "ModelNumber": "AM-LG 72TS4511",
+    "ModelName_JP": "汎用オートマトン72TS4511",
+    "ModelName_EN": "General-Purpose Automaton 72TS4511",
+    "Class": ["ジェネラマトンズ", "ディスプレイスト"],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "10値を保存し、数字の形に点灯させる",
+      "LogicspecAbout_EN": "Stores a 10-VALUED state and lights it up in the shape of a digit"
     }
   }
 ]

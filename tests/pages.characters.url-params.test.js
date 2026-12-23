@@ -360,7 +360,7 @@ describe('root を省いたキー指定の解決（主Index / サブIndex）', (
 	const workTypeDef = loadJson('data/Works_UnauthedLogica/DataBases/db_type.json');
 	const records = loadJson('data/Works_UnauthedLogica/DataBases/db_PrimaryMobs.json');
 	const indexDef = workTypeDef.$IndexDef_PrimaryMobs;
-	const nixee = records.find((r) => r?.Logic?.LogicSeries === 'K1');
+	const nixee = records.find((r) => r?.Logic?.LogicSeries === 'K155');
 
 	beforeAll(() => {
 		setLocation('');
@@ -390,8 +390,8 @@ describe('root を省いたキー指定の解決（主Index / サブIndex）', (
 	};
 
 	it('主Index は root 抜きでも引ける（単一キー / 複合の両方）', () => {
-		expect(hitsFor('LogicSeries:K1')).toEqual([nixee]);
-		expect(hitsFor('LogicSeries:K1,Num:55ID1')).toEqual([nixee]);
+		expect(hitsFor('LogicSeries:K155')).toEqual([nixee]);
+		expect(hitsFor('LogicSeries:K155,Num:ID1')).toEqual([nixee]);
 	});
 
 	it('サブIndex（LogicAlt）も root 抜きで引ける', () => {
@@ -401,7 +401,7 @@ describe('root を省いたキー指定の解決（主Index / サブIndex）', (
 	});
 
 	it('root 付きの指定は主Index / サブIndex とも従来どおり引ける', () => {
-		expect(hitsFor('Logic.LogicSeries:K1')).toEqual([nixee]);
+		expect(hitsFor('Logic.LogicSeries:K155')).toEqual([nixee]);
 		expect(hitsFor('LogicAlt.Num:141')).toEqual([nixee]);
 		expect(hitsFor('LogicAlt.LogicSeries:74x,LogicAlt.Num:141')).toEqual([nixee]);
 	});

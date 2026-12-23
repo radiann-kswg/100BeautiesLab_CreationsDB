@@ -123,6 +123,17 @@ describe('buildBadgeBody', () => {
 		expect(buildBadgeBody({ Suit: 'Dealer', Num: '80' }, cardIndexDef, suitLookup)).toBe('D80');
 	});
 
+	it('`whenNotPrefixOf` は相手の値がその値で始まるときだけ省かれる', () => {
+		// アンオースドロジカ（汎用オートマトン）の実宣言で確かめる
+		const def = resolveIndexDef(readJson('data/Works_UnauthedLogica/DataBases/db_type.json'), 'PrimaryMobs');
+		expect(buildBadgeBody({ LogicSeries: '40', Num: 4001 }, def)).toBe('4001');
+		expect(buildBadgeBody({ LogicSeries: '40', Num: '40106' }, def)).toBe('40106');
+		expect(buildBadgeBody({ LogicSeries: '45', Num: '4511' }, def)).toBe('4511');
+		expect(buildBadgeBody({ LogicSeries: '74x', Num: '181' }, def)).toBe('74x181');
+		expect(buildBadgeBody({ LogicSeries: 'K155', Num: 'ID1' }, def)).toBe('K155ID1');
+		expect(buildBadgeBody({ LogicSeries: '40' }, def)).toBe('40');
+	});
+
 	it('辞書行が無い値は生値へフォールバックする', () => {
 		expect(buildBadgeBody({ Suit: 'FireWands', SuitNum: '1' }, cardIndexDef, suitLookup)).toBe('FireWands1');
 	});
