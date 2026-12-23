@@ -210,6 +210,30 @@ describe('vrmViewer playback helpers (glTF アニメーションの再生位置)
   });
 });
 
+describe('vrmViewerSection の .glb 要素', () => {
+  it('値が .glb で終わる要素は .glb を読み、サムネイルは同名の .png', () => {
+    const calls = [];
+    const registry = globalThis.CharacterSectionRendererRegistry;
+    registry.renderWithRegisteredSectionRenderer(
+      { key: 'VRMs', value: { mechaWip_VRMPath: ['7274IS181/181-182-dock.glb', '7274IS181/7274IS181-WIP'] }, display: { sectionWrapper: 'vrmViewerSection' } },
+      {
+        lang: 'jp',
+        helpers: {
+          el,
+          buildVrmAssetUrl: (relPath, ext, folderHint) => { calls.push(`${folderHint}/${relPath}${ext}`); return `/mock/${folderHint}/${relPath}${ext}`; },
+          wrapStandaloneSection: (item, children) => ({ wrapped: item.key, children })
+        }
+      }
+    );
+    expect(calls).toEqual([
+      'mechaWip/7274IS181/181-182-dock.glb',
+      'mechaWip/7274IS181/181-182-dock.png',
+      'mechaWip/7274IS181/7274IS181-WIP.vrm',
+      'mechaWip/7274IS181/7274IS181-WIP.png'
+    ]);
+  });
+});
+
 describe('Works_UnauthedLogica の VRMs 宣言', () => {
   it('mechaWip_VRMPath は AI 生成・進捗として宣言され、vrmViewerSection で表示される', async () => {
     const { readFileSync } = await import('node:fs');

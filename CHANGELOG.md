@@ -3,7 +3,7 @@
 ### アンオースドロジカに 3D モデルの欄を追加し、3D ビューアで変形アニメーションを再生できるようにした（2026-12-23）
 
 - `data/Works_UnauthedLogica/DataBases/db_type.json` に `VRMs.mechaWip_VRMPath`（`#VRMFilePath[]`、`isAIGeneration: true`、`isWIP: true`、`AI_Optout: null`）を追加し、`data/db_meta.json` の `#Works_UnauthedLogica.$DetailLayout.subFields` に `VRMs` を足した。ファイルの置き場所は `data/Works_UnauthedLogica/VRMs/DB_<DbName>/mechaWip/<相対パス>.vrm` と同名の `.png`。この変更ではレコードとファイルは足していない。
-- `lib/section-renders/vrmViewer.js`（1.2.0）は、読み込んだファイルに glTF のアニメーションがあるときだけ、ステージの下に再生操作（クリップ選択・1コマ戻す・再生/一時停止・1コマ進める・時間表示・シークバー）を出す。自動再生とループはしない。コマ送りは 1/24 秒。アニメーションの無い既存のモデル（ナンバーテールズのコアフォルダ）の表示は変わらない。
+- `lib/section-renders/vrmViewer.js`（1.2.0）は、読み込んだファイルに glTF のアニメーションがあるときだけ、ステージの下に再生操作（クリップ選択・1コマ戻す・再生/一時停止・1コマ進める・時間表示・シークバー）を出す。自動再生とループはしない。コマ送りは 1/24 秒。アニメーションの無い既存のモデル（ナンバーテールズのコアフォルダ）の表示は変わらない。値が `.glb` で終わる要素は VRM ではなく glTF バイナリとして読む（合体モーション用。サムネイルは同名の `.png`）。
 - `pages/characters.sass` に `.model-viewer__transport` ほかを追加した。`characters.css` には同じ規則を手で足してある（`characters.css.map` は未更新。次に VS Code で再コンパイルすれば揃う）。`asset-version` と `vrmViewer.js` の import クエリは `2026.12.23.1`。
 - **下流への影響**　`lib/section-renders/vrmViewer.js`・`pages/characters.{sass,css,js,html}`・`tests/section-renders.vrmViewer.test.js` は通常の同期で取り込める。追加したテストのうち「Works_UnauthedLogica の VRMs 宣言」は実データ前提なので、`Works_UnauthedLogica` を持たない下流はこの describe を外す。
 
