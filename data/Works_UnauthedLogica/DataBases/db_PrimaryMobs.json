@@ -33,7 +33,17 @@
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真を偽に欺く",
-      "LogicspecAbout_EN": "Deceives TRUE states into FALSE"
+      "LogicspecAbout_EN": "Deceives TRUE states into FALSE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x00",
+          "value_JP": "4回路2入力NANDゲート",
+          "value_EN": "Quad 2-input NAND gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -70,7 +80,17 @@
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態を反転し、出力の引き上げを他者に委ねる",
-      "LogicspecAbout_EN": "Inverts states and leaves pulling up the output to others"
+      "LogicspecAbout_EN": "Inverts states and leaves pulling up the output to others",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x05",
+          "value_JP": "6回路インバータ（TTLはオープンコレクタ、HCはオープンドレイン）",
+          "value_EN": "Hex inverter, open-collector (TTL) or open-drain (HC) outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -107,7 +127,17 @@
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態を反転し、重い負荷を駆動する",
-      "LogicspecAbout_EN": "Inverts states and drives heavy loads"
+      "LogicspecAbout_EN": "Inverts states and drives heavy loads",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x06",
+          "value_JP": "6回路インバータバッファ/ドライバ（オープンコレクタ出力）",
+          "value_EN": "Hex inverter buffer/driver with open-collector outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -144,7 +174,17 @@
     "ExistingRarity": { "Rarity": "R+" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態をそのまま保ち、重い負荷を駆動する",
-      "LogicspecAbout_EN": "Passes states through unchanged and drives heavy loads"
+      "LogicspecAbout_EN": "Passes states through unchanged and drives heavy loads",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x07",
+          "value_JP": "6回路非反転バッファ（TTLはオープンコレクタ、HCはオープンドレイン）",
+          "value_EN": "Hex buffer, open-collector (TTL) or open-drain (HC) outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -181,7 +221,17 @@
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真を検知する",
-      "LogicspecAbout_EN": "Detects TRUE states"
+      "LogicspecAbout_EN": "Detects TRUE states",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x11",
+          "value_JP": "3回路3入力ANDゲート",
+          "value_EN": "Triple 3-input AND gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -208,7 +258,6 @@
     "ModelNumber": "AM-LG 7274IS14",
     "ModelName_JP": "汎用オートマトン7274IS14",
     "ModelName_EN": "General-Purpose Automaton 7274IS14",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ベーシックコモンズ"],
     "Height_cm": [
       { "value": 145, "about_JP": "武装時", "about_EN": "armed" },
@@ -231,7 +280,17 @@
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態を切り下げ/切り上げする",
-      "LogicspecAbout_EN": "Cuts off / rounds up state values"
+      "LogicspecAbout_EN": "Cuts off / rounds up state values",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x14",
+          "value_JP": "6回路シュミットトリガインバータ",
+          "value_EN": "Hex Schmitt-trigger inverter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -268,7 +327,17 @@
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真を検出し偽に欺く",
-      "LogicspecAbout_EN": "Detects TRUE states and deceives them into FALSE"
+      "LogicspecAbout_EN": "Detects TRUE states and deceives them into FALSE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x20",
+          "value_JP": "2回路4入力NANDゲート",
+          "value_EN": "Dual 4-input NAND gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -305,7 +374,17 @@
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "偽を検知し真に欺く",
-      "LogicspecAbout_EN": "Detects FALSE states and deceives them into TRUE"
+      "LogicspecAbout_EN": "Detects FALSE states and deceives them into TRUE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x27",
+          "value_JP": "3回路3入力NORゲート",
+          "value_EN": "Triple 3-input NOR gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -342,7 +421,17 @@
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "広範囲から真を検出し偽に欺く",
-      "LogicspecAbout_EN": "Detects TRUE states from a wide range and deceives them into FALSE"
+      "LogicspecAbout_EN": "Detects TRUE states from a wide range and deceives them into FALSE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x30",
+          "value_JP": "8入力NANDゲート",
+          "value_EN": "8-input NAND gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -361,7 +450,17 @@
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "入力を継ぎ足す",
-      "LogicspecAbout_EN": "Adds more inputs to others' logica"
+      "LogicspecAbout_EN": "Adds more inputs to others' logica",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x60",
+          "value_JP": "4入力エキスパンダ2回路",
+          "value_EN": "Dual 4-input expander",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -380,7 +479,17 @@
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "4値を加算する。桁上げを次のロジカに伝播させる",
-      "LogicspecAbout_EN": "Adds 4-VALUED inputs and propagates the carry to the next logica"
+      "LogicspecAbout_EN": "Adds 4-VALUED inputs and propagates the carry to the next logica",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x82",
+          "value_JP": "2ビット並列全加算器",
+          "value_EN": "2-bit binary full adder",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -399,7 +508,17 @@
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽状態を反転して記憶する。出力の引き上げは他のロジカに委ねる",
-      "LogicspecAbout_EN": "Stores TRUE/FALSE states in inverted form, leaving the pulling up of the output to other logica"
+      "LogicspecAbout_EN": "Stores TRUE/FALSE states in inverted form, leaving the pulling up of the output to other logica",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x89",
+          "value_JP": "64ビットRAM（16×4、反転データ出力、オープンコレクタ）",
+          "value_EN": "64-bit RAM (16x4), inverted data outputs, open-collector",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -418,7 +537,17 @@
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "16値周期の刻みを数える",
-      "LogicspecAbout_EN": "Counts pulses in a 16-VALUED cycle"
+      "LogicspecAbout_EN": "Counts pulses in a 16-VALUED cycle",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x93",
+          "value_JP": "4ビットバイナリカウンタ（2剰余と8剰余でセクションを区切る）",
+          "value_EN": "4-bit binary counter (separate divide-by-2 and divide-by-8 sections)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -455,7 +584,17 @@
     "ExistingRarity": { "Rarity": "R" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽状態を設定・保存する",
-      "LogicspecAbout_EN": "Sets and stores TRUE/FALSE states"
+      "LogicspecAbout_EN": "Sets and stores TRUE/FALSE states",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x112",
+          "value_JP": "2回路JKフリップフロップ（負論理エッジトリガ、プリセット・クリア付き）",
+          "value_EN": "Dual JK flip-flop, negative-edge-triggered, preset and clear",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -474,48 +613,17 @@
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "電圧に応じた速さで真偽を刻み続ける",
-      "LogicspecAbout_EN": "Keeps alternating between TRUE and FALSE at a pace set by voltage"
-    }
-  },
-  {
-    "Logic": { "LogicSeries": "K155", "Num": "ID1" },
-    "LogicAlt": { "LogicSeries": "74x", "Num": 141 },
-    "Progress": "notProceeded",
-    "Name_JP": "ニッキー",
-    "Name_EN": "Nixee",
-    "Name_RU": "Никси",
-    "Images": {
-      "mechaWip_PNGPath": [
-        "755IU.ID1/rough-standard_unarmed-20261217",
-        "755IU.ID1/refined-transformation-20261217"
+      "LogicspecAbout_EN": "Keeps alternating between TRUE and FALSE at a pace set by voltage",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x124",
+          "value_JP": "2回路電圧制御発振器",
+          "value_EN": "Dual voltage-controlled oscillator",
+          "about_JP": null,
+          "about_EN": null
+        }
       ]
-    },
-    "FormalName_JP": "755IU[755ИУ]オートマトンИД型1番機：ニッキー(7274オートマトン141番機互換)",
-    "FormalName_EN": "755IU[755ИУ]Series Automaton #ИД1: Nixee(compatible 7274Series Automaton #141)",
-    "CodeName_JP": "72IS141:冷陰極インディケート",
-    "CodeName_EN": "72IS141:Cold-cathodeIndicate",
-    "ModelNumber": "AM-LG 755IU.ID1",
-    "ModelNumber_RU": "АМ-ЛГ 755ИУ/ИД1",
-    "ModelName_JP": "汎用オートマトン755IU.ID1(7274IS141互換)\n汎用オートマトン755ИУ.ИД1(7274IS141互換)",
-    "ModelName_EN": "General-Purpose Automaton 755IU.ID1 (7274IS141-compatible)\nGeneral-Purpose Automaton 755ИУ.ИД1 (7274IS141-compatible)",
-    "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
-    "Class": ["キリルマトンズ", "ディスプレイスト", "ヴォルティジア"],
-    "Height_cm": 65,
-    "Weight_kg": 19,
-    "Character_JP": "癇癪を起こしやすく、物へのこだわりが強い",
-    "Character_EN": "Prone to tantrums and has strong attachments to objects",
-    "Favor_JP": "電熱燈",
-    "Favor_EN": "Incandescent lights",
-    "Unlike_JP": "最新技術",
-    "Unlike_EN": "Latest technology",
-    "Strength_JP": "過圧に耐久できる",
-    "Strength_EN": "Can withstand overvoltage",
-    "Weakness_JP": "我が強い",
-    "Weakness_EN": "Stubborn-willed",
-    "ExistingRarity": { "Rarity": "SR+" },
-    "LogicspecStats": {
-      "LogicspecAbout_JP": "電熱燈を点灯させる",
-      "LogicspecAbout_EN": "Illuminates incandescent lights"
     }
   },
   {
@@ -569,7 +677,17 @@
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "論理的計算をする",
-      "LogicspecAbout_EN": "Performs logical calculations"
+      "LogicspecAbout_EN": "Performs logical calculations",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x181",
+          "value_JP": "4ビット算術論理演算装置（ALU）",
+          "value_EN": "4-bit arithmetic logic unit (ALU)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -622,7 +740,17 @@
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "アリスメティアの能力を拡張する",
-      "LogicspecAbout_EN": "Extends the capabilities of the Arithmetica series"
+      "LogicspecAbout_EN": "Extends the capabilities of the Arithmetica series",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x182",
+          "value_JP": "ルック・アヘッド・キャリー・ジェネレータ",
+          "value_EN": "Lookahead carry generator",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -641,7 +769,17 @@
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽状態を反転して記憶する。不要なときは出力を切り離す",
-      "LogicspecAbout_EN": "Stores TRUE/FALSE states inverted. Disconnects the output when not needed"
+      "LogicspecAbout_EN": "Stores TRUE/FALSE states inverted. Disconnects the output when not needed",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x189",
+          "value_JP": "64ビットランダムアクセスメモリ（RAM）",
+          "value_EN": "64-bit random access memory (RAM)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -660,7 +798,17 @@
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽状態を受け取った順に送り出す",
-      "LogicspecAbout_EN": "Sends out TRUE/FALSE states in the order received"
+      "LogicspecAbout_EN": "Sends out TRUE/FALSE states in the order received",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x225",
+          "value_JP": "80ビットFIFO（16×5、非同期）",
+          "value_EN": "80-bit FIFO memory (16x5), asynchronous",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -697,7 +845,17 @@
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽状態をより多く設定・保存する",
-      "LogicspecAbout_EN": "Sets and stores more TRUE/FALSE states"
+      "LogicspecAbout_EN": "Sets and stores more TRUE/FALSE states",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x273",
+          "value_JP": "8ビットD型フリップフロップ（クリア付き）",
+          "value_EN": "Octal D-type flip-flop with clear",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -716,7 +874,17 @@
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真の数の偶奇を見分ける",
-      "LogicspecAbout_EN": "Tells whether the number of TRUE states is even or odd"
+      "LogicspecAbout_EN": "Tells whether the number of TRUE states is even or odd",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x280",
+          "value_JP": "9ビットパリティジェネレータ/チェッカ",
+          "value_EN": "9-bit parity generator/checker",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -735,7 +903,17 @@
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "論理的計算をし、桁上がりの先読みを他者に委ねる",
-      "LogicspecAbout_EN": "Performs logical calculations and leaves carry lookahead to others"
+      "LogicspecAbout_EN": "Performs logical calculations and leaves carry lookahead to others",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x381",
+          "value_JP": "4ビット算術論理演算装置（ALU、生成・伝播出力付き）",
+          "value_EN": "4-bit arithmetic logic unit(ALU), generate and propagate outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -754,7 +932,17 @@
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "論理的計算をし、桁上がりと桁あふれを自ら知らせる",
-      "LogicspecAbout_EN": "Performs logical calculations and reports carries and overflows by itself"
+      "LogicspecAbout_EN": "Performs logical calculations and reports carries and overflows by itself",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x382",
+          "value_JP": "4ビット算術論理演算装置（ALU、リップルキャリー・オーバーフロー出力付き）",
+          "value_EN": "4-bit arithmetic logic unit(ALU), ripple carry and overflow outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -765,11 +953,22 @@
     "ModelNumber": "AM-LG 72TS4001",
     "ModelName_JP": "汎用オートマトン72TS4001",
     "ModelName_EN": "General-Purpose Automaton 72TS4001",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "偽が揃ったときだけ真を示す",
-      "LogicspecAbout_EN": "Shows TRUE only when all states are FALSE"
+      "LogicspecAbout_EN": "Shows TRUE only when all states are FALSE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4001",
+          "value_JP": "4回路2入力NORゲート",
+          "value_EN": "Quad 2-input NOR gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -780,11 +979,22 @@
     "ModelNumber": "AM-LG 72TS4011",
     "ModelName_JP": "汎用オートマトン72TS4011",
     "ModelName_EN": "General-Purpose Automaton 72TS4011",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真が揃ったときだけ偽を示す",
-      "LogicspecAbout_EN": "Shows FALSE only when all states are TRUE"
+      "LogicspecAbout_EN": "Shows FALSE only when all states are TRUE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4011",
+          "value_JP": "4回路2入力NANDゲート",
+          "value_EN": "Quad 2-input NAND gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -795,11 +1005,22 @@
     "ModelNumber": "AM-LG 72TS4013",
     "ModelName_JP": "汎用オートマトン72TS4013",
     "ModelName_EN": "General-Purpose Automaton 72TS4013",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "メモリカ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽状態を合図に合わせて保存する",
-      "LogicspecAbout_EN": "Stores TRUE/FALSE states on cue"
+      "LogicspecAbout_EN": "Stores TRUE/FALSE states on cue",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4013",
+          "value_JP": "2回路Dフリップフロップ（セット・リセット付き）",
+          "value_EN": "Dual D-type flip-flop with set and reset",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -810,11 +1031,22 @@
     "ModelNumber": "AM-LG 72TS4017",
     "ModelName_JP": "汎用オートマトン72TS4017",
     "ModelName_EN": "General-Purpose Automaton 72TS4017",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "カウンティスト"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "10値周期の刻みを数え、10の出力をひとつずつ順に真にする",
-      "LogicspecAbout_EN": "Counts pulses in a 10-VALUED cycle, turning ten outputs TRUE one at a time"
+      "LogicspecAbout_EN": "Counts pulses in a 10-VALUED cycle, turning ten outputs TRUE one at a time",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4017",
+          "value_JP": "10進ジョンソンカウンタ（10本のデコード出力）",
+          "value_EN": "Decade (Johnson) counter with 10 decoded outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -825,11 +1057,22 @@
     "ModelNumber": "AM-LG 72TS4020",
     "ModelName_JP": "汎用オートマトン72TS4020",
     "ModelName_EN": "General-Purpose Automaton 72TS4020",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "カウンティスト"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "16384値周期の刻みを数える",
-      "LogicspecAbout_EN": "Counts pulses in a 16384-VALUED cycle"
+      "LogicspecAbout_EN": "Counts pulses in a 16384-VALUED cycle",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4020",
+          "value_JP": "14段2進リップルカウンタ",
+          "value_EN": "14-stage binary ripple counter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -840,11 +1083,22 @@
     "ModelNumber": "AM-LG 72TS4046",
     "ModelName_JP": "汎用オートマトン72TS4046",
     "ModelName_EN": "General-Purpose Automaton 72TS4046",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ヴォルティジア"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "自ら真偽を刻み、相手の刻みに歩調を合わせる",
-      "LogicspecAbout_EN": "Alternates between TRUE and FALSE by itself and locks in step with another's pulses"
+      "LogicspecAbout_EN": "Alternates between TRUE and FALSE by itself and locks in step with another's pulses",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4046",
+          "value_JP": "低消費電力PLL（VCO内蔵）",
+          "value_EN": "Micropower phase-locked loop with VCO",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -855,11 +1109,22 @@
     "ModelNumber": "AM-LG 72TS4047",
     "ModelName_JP": "汎用オートマトン72TS4047",
     "ModelName_EN": "General-Purpose Automaton 72TS4047",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ヴォルティジア"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽を一度だけ、または絶えず刻む",
-      "LogicspecAbout_EN": "Pulses between TRUE and FALSE just once or continuously"
+      "LogicspecAbout_EN": "Pulses between TRUE and FALSE just once or continuously",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4047",
+          "value_JP": "低消費電力単安定/無安定マルチバイブレータ",
+          "value_EN": "Low-power monostable/astable multivibrator",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -870,11 +1135,22 @@
     "ModelNumber": "AM-LG 72TS4049",
     "ModelName_JP": "汎用オートマトン72TS4049",
     "ModelName_EN": "General-Purpose Automaton 72TS4049",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックバッファーズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態を反転し、高い電圧を低い電圧へ橋渡しする",
-      "LogicspecAbout_EN": "Inverts states and bridges high voltage down to low voltage"
+      "LogicspecAbout_EN": "Inverts states and bridges high voltage down to low voltage",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4049",
+          "value_JP": "6回路反転バッファ/レベル変換（アンバッファ）",
+          "value_EN": "Hex inverting buffer/converter (unbuffered)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -885,11 +1161,22 @@
     "ModelNumber": "AM-LG 72TS4050",
     "ModelName_JP": "汎用オートマトン72TS4050",
     "ModelName_EN": "General-Purpose Automaton 72TS4050",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックバッファーズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態をそのまま保ち、高い電圧を低い電圧へ橋渡しする",
-      "LogicspecAbout_EN": "Passes states through unchanged and bridges high voltage down to low voltage"
+      "LogicspecAbout_EN": "Passes states through unchanged and bridges high voltage down to low voltage",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4050",
+          "value_JP": "6回路非反転バッファ/レベル変換",
+          "value_EN": "Hex non-inverting buffer/converter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -900,11 +1187,22 @@
     "ModelNumber": "AM-LG 72TS4051",
     "ModelName_JP": "汎用オートマトン72TS4051",
     "ModelName_EN": "General-Purpose Automaton 72TS4051",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "8つの経路からひとつを選んでつなぐ",
-      "LogicspecAbout_EN": "Selects and connects one of eight paths"
+      "LogicspecAbout_EN": "Selects and connects one of eight paths",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4051",
+          "value_JP": "8チャネルアナログマルチプレクサ/デマルチプレクサ",
+          "value_EN": "Single 8-channel analog multiplexer/demultiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -915,11 +1213,22 @@
     "ModelNumber": "AM-LG 72TS4052",
     "ModelName_JP": "汎用オートマトン72TS4052",
     "ModelName_EN": "General-Purpose Automaton 72TS4052",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "4組の経路からひとつを選び、対のままつなぐ",
-      "LogicspecAbout_EN": "Selects one of four pairs of paths and connects it as a pair"
+      "LogicspecAbout_EN": "Selects one of four pairs of paths and connects it as a pair",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4052",
+          "value_JP": "差動4チャネルアナログマルチプレクサ/デマルチプレクサ",
+          "value_EN": "Differential 4-channel analog multiplexer/demultiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -930,11 +1239,22 @@
     "ModelNumber": "AM-LG 72TS4053",
     "ModelName_JP": "汎用オートマトン72TS4053",
     "ModelName_EN": "General-Purpose Automaton 72TS4053",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "2つの経路の片方を選んでつなぐ。3組を別々に切り替えられる",
-      "LogicspecAbout_EN": "Selects and connects one of two paths. Switches three sets independently"
+      "LogicspecAbout_EN": "Selects and connects one of two paths. Switches three sets independently",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4053",
+          "value_JP": "3回路2チャネルアナログマルチプレクサ/デマルチプレクサ",
+          "value_EN": "Triple 2-channel analog multiplexer/demultiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -945,11 +1265,22 @@
     "ModelNumber": "AM-LG 72TS4060",
     "ModelName_JP": "汎用オートマトン72TS4060",
     "ModelName_EN": "General-Purpose Automaton 72TS4060",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "カウンティスト"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "自ら刻みを生み出し、16384値周期で数える",
-      "LogicspecAbout_EN": "Generates its own pulses and counts them in a 16384-VALUED cycle"
+      "LogicspecAbout_EN": "Generates its own pulses and counts them in a 16384-VALUED cycle",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4060",
+          "value_JP": "発振回路付き14段2進リップルカウンタ",
+          "value_EN": "14-stage ripple-carry binary counter/divider with oscillator",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -960,11 +1291,22 @@
     "ModelNumber": "AM-LG 72TS4066",
     "ModelName_JP": "汎用オートマトン72TS4066",
     "ModelName_EN": "General-Purpose Automaton 72TS4066",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "アナロガー"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "経路を開閉し、信号を双方向に通す",
-      "LogicspecAbout_EN": "Opens and closes paths, passing signals in both directions"
+      "LogicspecAbout_EN": "Opens and closes paths, passing signals in both directions",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4066",
+          "value_JP": "4回路双方向アナログスイッチ",
+          "value_EN": "Quad bilateral analog switch",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -975,11 +1317,22 @@
     "ModelNumber": "AM-LG 72TS4069",
     "ModelName_JP": "汎用オートマトン72TS4069",
     "ModelName_EN": "General-Purpose Automaton 72TS4069",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態を反転する",
-      "LogicspecAbout_EN": "Inverts states"
+      "LogicspecAbout_EN": "Inverts states",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4069",
+          "value_JP": "6回路インバータ（アンバッファ）",
+          "value_EN": "Hex inverter (unbuffered)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -990,11 +1343,22 @@
     "ModelNumber": "AM-LG 72TS4070",
     "ModelName_JP": "汎用オートマトン72TS4070",
     "ModelName_EN": "General-Purpose Automaton 72TS4070",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽が食い違ったときだけ真を示す",
-      "LogicspecAbout_EN": "Shows TRUE only when two states differ"
+      "LogicspecAbout_EN": "Shows TRUE only when two states differ",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4070",
+          "value_JP": "4回路XORゲート",
+          "value_EN": "Quad exclusive-OR gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -1005,11 +1369,22 @@
     "ModelNumber": "AM-LG 72TS4071",
     "ModelName_JP": "汎用オートマトン72TS4071",
     "ModelName_EN": "General-Purpose Automaton 72TS4071",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "ひとつでも真があれば真を示す",
-      "LogicspecAbout_EN": "Shows TRUE when at least one state is TRUE"
+      "LogicspecAbout_EN": "Shows TRUE when at least one state is TRUE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4071",
+          "value_JP": "4回路2入力ORゲート",
+          "value_EN": "Quad 2-input OR gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -1020,11 +1395,22 @@
     "ModelNumber": "AM-LG 72TS4081",
     "ModelName_JP": "汎用オートマトン72TS4081",
     "ModelName_EN": "General-Purpose Automaton 72TS4081",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真が揃ったときだけ真を示す",
-      "LogicspecAbout_EN": "Shows TRUE only when all states are TRUE"
+      "LogicspecAbout_EN": "Shows TRUE only when all states are TRUE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4081",
+          "value_JP": "4回路2入力ANDゲート",
+          "value_EN": "Quad 2-input AND gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -1035,11 +1421,22 @@
     "ModelNumber": "AM-LG 72TS4094",
     "ModelName_JP": "汎用オートマトン72TS4094",
     "ModelName_EN": "General-Purpose Automaton 72TS4094",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "メモリカ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真偽状態を順に受け取って保存し、まとめて示す。不要なときは出力を切り離す",
-      "LogicspecAbout_EN": "Takes in and stores TRUE/FALSE states one by one, then shows them all at once. Disconnects the output when not needed"
+      "LogicspecAbout_EN": "Takes in and stores TRUE/FALSE states one by one, then shows them all at once. Disconnects the output when not needed",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4094",
+          "value_JP": "8段シフト＆ストアバスレジスタ（3状態出力）",
+          "value_EN": "8-stage shift-and-store bus register with 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -1050,11 +1447,22 @@
     "ModelNumber": "AM-LG 72TS40106",
     "ModelName_JP": "汎用オートマトン72TS40106",
     "ModelName_EN": "General-Purpose Automaton 72TS40106",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態を切り下げ/切り上げし、反転する",
-      "LogicspecAbout_EN": "Cuts off / rounds up state values and inverts them"
+      "LogicspecAbout_EN": "Cuts off / rounds up state values and inverts them",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "40106",
+          "value_JP": "6回路シュミットトリガインバータ",
+          "value_EN": "Hex Schmitt-trigger inverter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
     }
   },
   {
@@ -1065,11 +1473,73 @@
     "ModelNumber": "AM-LG 72TS4511",
     "ModelName_JP": "汎用オートマトン72TS4511",
     "ModelName_EN": "General-Purpose Automaton 72TS4511",
+    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ディスプレイスト"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "10値を保存し、数字の形に点灯させる",
-      "LogicspecAbout_EN": "Stores a 10-VALUED state and lights it up in the shape of a digit"
+      "LogicspecAbout_EN": "Stores a 10-VALUED state and lights it up in the shape of a digit",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4511",
+          "value_JP": "BCD→7セグメントラッチ/デコーダ/ドライバ",
+          "value_EN": "BCD-to-7-segment latch/decoder/driver",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "K155", "Num": "ID1" },
+    "LogicAlt": { "LogicSeries": "74x", "Num": 141 },
+    "Progress": "notProceeded",
+    "Name_JP": "ニッキー",
+    "Name_EN": "Nixee",
+    "Name_RU": "Никси",
+    "Images": {
+      "mechaWip_PNGPath": [
+        "755IU.ID1/rough-standard_unarmed-20261217",
+        "755IU.ID1/refined-transformation-20261217"
+      ]
+    },
+    "FormalName_JP": "755IU[755ИУ]オートマトンИД型1番機：ニッキー(7274オートマトン141番機互換)",
+    "FormalName_EN": "755IU[755ИУ]Series Automaton #ИД1: Nixee(compatible 7274Series Automaton #141)",
+    "CodeName_JP": "72IS141:冷陰極インディケート",
+    "CodeName_EN": "72IS141:Cold-cathodeIndicate",
+    "ModelNumber": "AM-LG 755IU.ID1",
+    "ModelNumber_RU": "АМ-ЛГ 755ИУ/ИД1",
+    "ModelName_JP": "汎用オートマトン755IU.ID1(7274IS141互換)\n汎用オートマトン755ИУ.ИД1(7274IS141互換)",
+    "ModelName_EN": "General-Purpose Automaton 755IU.ID1 (7274IS141-compatible)\nGeneral-Purpose Automaton 755ИУ.ИД1 (7274IS141-compatible)",
+    "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
+    "Class": ["キリルマトンズ", "ディスプレイスト", "ヴォルティジア"],
+    "Height_cm": 65,
+    "Weight_kg": 19,
+    "Character_JP": "癇癪を起こしやすく、物へのこだわりが強い",
+    "Character_EN": "Prone to tantrums and has strong attachments to objects",
+    "Favor_JP": "電熱燈",
+    "Favor_EN": "Incandescent lights",
+    "Unlike_JP": "最新技術",
+    "Unlike_EN": "Latest technology",
+    "Strength_JP": "過圧に耐久できる",
+    "Strength_EN": "Can withstand overvoltage",
+    "Weakness_JP": "我が強い",
+    "Weakness_EN": "Stubborn-willed",
+    "ExistingRarity": { "Rarity": "SR+" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "電熱燈を点灯させる",
+      "LogicspecAbout_EN": "Illuminates incandescent lights",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "K155ID1",
+          "value_JP": "BCDデコーダ・ニキシー管ドライバ",
+          "value_EN": "BCD decoder and Nixie tube driver",
+          "about_JP": "74x141互換",
+          "about_EN": "Compatible with 74x141"
+        }
+      ]
     }
   }
 ]

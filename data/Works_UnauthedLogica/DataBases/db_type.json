@@ -206,8 +206,8 @@
         {
           "hashTag": "MotifCommentaries",
           "$type": "$Def_MotifCommentary[]|#Null",
-          "hashTag_JP": "数字についての語り",
-          "hashTag_EN": "Number Commentaries"
+          "hashTag_JP": "数字/ロジック番号についての語り",
+          "hashTag_EN": "Number/Logic Commentaries"
         }
       ],
       "isForMobs": null,
