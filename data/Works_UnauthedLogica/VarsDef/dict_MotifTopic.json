@@ -23,5 +23,10 @@
     "MotifTopic": "KikkyoTier",
     "MotifTopic_JP": "吉凶Tier（総合）",
     "MotifTopic_EN": "Overall Luck Tier"
+  },
+  {
+    "MotifTopic": "LogicFeature",
+    "MotifTopic_JP": "ロジック番号の機能",
+    "MotifTopic_EN": "Logic Number's Features"
   }
 ]

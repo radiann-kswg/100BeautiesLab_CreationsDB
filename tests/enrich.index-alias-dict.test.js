@@ -207,11 +207,11 @@ describe('enrichRecords() 統合（実データ: Works_UnauthedLogica）', () =>
 
 		// 二重ネストしない（rec.Logic.Logic が存在しない）
 		expect(nixee.Logic.Logic).toBeUndefined();
-		expect(nixee.Logic.LogicSeries).toBe('K1');
-		expect(String(nixee.Logic.Num)).toBe('55ID1');
+		expect(nixee.Logic.LogicSeries).toBe('K155');
+		expect(String(nixee.Logic.Num)).toBe('ID1');
 
 		// 主Index の辞書補完（#List_LogicSeries 由来）
-		expect(nixee.Logic.LogicSeries_JP).toBe('キリルシリーズ');
+		expect(nixee.Logic.LogicSeries_JP).toBe('キリルシリーズ(K155系列)');
 
 		// エイリアスIndex（LogicAlt）も同構造として正規化・辞書補完される
 		expect(nixee.LogicAlt.Logic).toBeUndefined();

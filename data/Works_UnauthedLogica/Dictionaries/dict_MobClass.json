@@ -10,14 +10,29 @@
     "Class_Code": "LBC"
   },
   {
+    "Class": "カウンティスト",
+    "Class_EN": "Countists",
+    "Class_Code": "LCT"
+  },
+  {
     "Class": "メモリカ",
     "Class_EN": "Memoricas",
     "Class_Code": "LMR"
   },
   {
-    "Class": "キリルマトンズ",
-    "Class_EN": "CyrillicMatons",
-    "Class_Code": "LCM"
+    "Class": "ジャッチャー",
+    "Class_EN": "Judgers",
+    "Class_Code": "LJC"
+  },
+  {
+    "Class": "セレクティスト",
+    "Class_EN": "Selectists",
+    "Class_Code": "LST"
+  },
+  {
+    "Class": "ディスプレイスト",
+    "Class_EN": "Displayists",
+    "Class_Code": "LDS"
   },
   {
     "Class": "アリスメティカ",
@@ -28,5 +43,25 @@
     "Class": "エキスパンダ",
     "Class_EN": "Expanders",
     "Class_Code": "LXP"
+  },
+  {
+    "Class": "アナロガー",
+    "Class_EN": "Analogers",
+    "Class_Code": "LAG"
+  },
+  {
+    "Class": "ヴォルティジア",
+    "Class_EN": "Voltigias",
+    "Class_Code": "LVT"
+  },
+  {
+    "Class": "ジェネラマトンズ",
+    "Class_EN": "GeneralMatons",
+    "Class_Code": "LGM"
+  },
+  {
+    "Class": "キリルマトンズ",
+    "Class_EN": "CyrillicMatons",
+    "Class_Code": "LCM"
   }
 ]

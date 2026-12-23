@@ -1,5 +1,17 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### アンオースドロジカに 3D モデルの欄を追加し、3D ビューアで変形アニメーションを再生できるようにした（2026-12-23）
+
+- `data/Works_UnauthedLogica/DataBases/db_type.json` に `VRMs.normalBodyWip_VRMPath`（通常姿）と `VRMs.armedBodyWip_VRMPath`（武装姿）（どちらも `#VRMFilePath[]`、`isAIGeneration: true`、`isWIP: true`、`AI_Optout: null`）を追加し、`data/db_meta.json` の `#Works_UnauthedLogica.$DetailLayout.subFields` に `VRMs` を足した。ファイルの置き場所は `data/Works_UnauthedLogica/VRMs/DB_<DbName>/normalBodyWip/<相対パス>.vrm` と `armedBodyWip/<相対パス>.vrm` と同名の `.png`。この変更ではレコードとファイルは足していない。
+- `lib/section-renders/vrmViewer.js`（1.2.0）は、読み込んだファイルに glTF のアニメーションがあるときだけ、ステージの下に再生操作（クリップ選択・1コマ戻す・再生/一時停止・1コマ進める・時間表示・シークバー）を出す。自動再生とループはしない。コマ送りは 1/24 秒。アニメーションの無い既存のモデル（ナンバーテールズのコアフォルダ）の表示は変わらない。値が `.glb` で終わる要素は VRM ではなく glTF バイナリとして読む（合体モーション用。サムネイルは同名の `.png`）。
+- `pages/characters.sass` に `.model-viewer__transport` ほかを追加した。`characters.css` には同じ規則を手で足してある（`characters.css.map` は未更新。次に VS Code で再コンパイルすれば揃う）。`asset-version` と `vrmViewer.js` の import クエリは `2026.12.23.1`。
+- **下流への影響**　`lib/section-renders/vrmViewer.js`・`pages/characters.{sass,css,js,html}`・`tests/section-renders.vrmViewer.test.js` は通常の同期で取り込める。追加したテストのうち「Works_UnauthedLogica の VRMs 宣言」は実データ前提なので、`Works_UnauthedLogica` を持たない下流はこの describe を外す。
+
+### 番号バッジに `whenNotPrefixOf` を追加（2026-12-23）
+
+- `$IndexDef.$badge` の `keys` 要素に `whenNotPrefixOf` を追加した。指定サブキーの値がその要素の値で始まるときは要素を省く。アンオースドロジカの4000系・4500系オートマトン（系統 `40` / `45`）のバッジと短縮リンクが、`404001` ではなく `4001` になる。`74x181` など既存のバッジは変わらない。
+- **下流への影響**　`lib/graph/graph-badge.js` と `data/Works_UnauthedLogica/DataBases/db_type.json` を一緒に取り込む。古い `graph-badge.js` では宣言が無視され、`404001` のまま表示される。
+
 ### AIHints の進捗判定を分割後の辞書に対応（2026-12-20、addon-ai-tag）
 
 - `AI_Unready` の9件の明示値を `data/VarsDef/enum_Progress.json` に移した。AIHints の付与ツール、画像許可表の作成、R2 へのメタ投入は同じ `readMetaSync` で参照を解決する。フル同期では辞書の参照を検証してから既存の許可表を無効化する。
@@ -10,6 +22,8 @@
 - SW はカタログだけで足りる場合に辞書の取得を省く。辞書の取得は並行し、宣言順で合成したメタをリクエスト内で共有する。共通レイヤー用に `v1/layers/{References|Localization}/meta` を追加した。初回のキャラシートは取得ファイルが増えるため、[計測結果](./_work_in_progress/2026-12-20_progress_varsdef.md) に初回と再訪を分けて記録した。
 - キャラシートは入れ子の `$EnumLink` で親名を解決し、残存レア度の作品固有表記を表示する。単一キーの直リンク作成時に全件を繰り返し検索する処理を省き、番号チップの文字色を変更した。
 - **下流への影響**　SW、各クライアント、ツール、テストは新しい定義ファイルと一緒に取り込む。直接メタを読む利用者は [配置規則](./docs/schema-meta-processing.md#34-varsdef) に従って展開する。Node.js 用の `pkg/nodejs/vars-def.mjs` はクライアント・編集ツール・R2 投入にも必要。R2 へは投入時に展開したメタを従来と同じキーで保存する。
+  - `pkg/**` を同期しない下流でも、`pkg/nodejs/vars-def.mjs` だけは `.sync/upstream.json` の `include` に足す。`tools/extract-palette.mjs` と複数のテストが `readMetaSync()` を import するため（`node:` 組み込みだけに依存する単独モジュール）。
+  - `tests/sw.deftype.merge.test.js` は `pkg/nodejs/index.mjs`（`CreationsDBClient`）も import する。Node クライアントを持たない下流はこのテストを `exclude` し、クライアントとの照合だけを外した自前版を維持する。
 
 ### DB 一覧 API の存在確認を並列化し、会話シーンの実データ検査を分離（2026-12-18、#137 の点検より）
 

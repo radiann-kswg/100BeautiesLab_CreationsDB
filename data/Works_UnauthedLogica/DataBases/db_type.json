@@ -53,7 +53,7 @@
         "hashTag_EN": "Logic Number"
       }
     ],
-    "$badge": { "keys": ["LogicSeries", "Num"], "separator": "" }
+    "$badge": { "keys": [{ "key": "LogicSeries", "whenNotPrefixOf": "Num" }, "Num"], "separator": "" }
   },
   "$DefType": [
     {
@@ -142,6 +142,39 @@
       "hashTag_EN": "Images"
     },
     {
+      "hashTag": "VRMs",
+      "$type": [
+        {
+          "hashTag": "normalBodyWip_VRMPath",
+          "$type": "#VRMFilePath[]",
+          "AI_Optout": null,
+          "isAIGeneration": true,
+          "isWIP": true,
+          "hashTag_JP": "通常姿3Dアバター（制作途中）",
+          "hashTag_EN": "Normal Body 3D Avatar (WIP)",
+          "isForMobs": null
+        },
+        {
+          "hashTag": "armedBodyWip_VRMPath",
+          "$type": "#VRMFilePath[]",
+          "AI_Optout": null,
+          "isAIGeneration": true,
+          "isWIP": true,
+          "hashTag_JP": "武装姿3Dアバター（制作途中）",
+          "hashTag_EN": "Armed Body 3D Avatar (WIP)",
+          "isForMobs": true
+        }
+      ],
+      "$display": {
+        "section": "other",
+        "sectionWrapper": "vrmViewerSection",
+        "tagSpace": "internal"
+      },
+      "hashTag_JP": "3Dモデル",
+      "hashTag_EN": "3D Models",
+      "searchable": false
+    },
+    {
       "hashTag": "ForMasterCalling_JP",
       "$type": "#String|#Summary",
       "isForMobs": false,
@@ -173,8 +206,8 @@
         {
           "hashTag": "MotifCommentaries",
           "$type": "$Def_MotifCommentary[]|#Null",
-          "hashTag_JP": "数字についての語り",
-          "hashTag_EN": "Number Commentaries"
+          "hashTag_JP": "数字/ロジック番号についての語り",
+          "hashTag_EN": "Number/Logic Commentaries"
         }
       ],
       "isForMobs": null,
