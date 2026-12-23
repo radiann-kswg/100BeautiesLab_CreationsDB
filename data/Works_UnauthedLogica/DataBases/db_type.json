@@ -142,6 +142,37 @@
       "hashTag_EN": "Images"
     },
     {
+      "hashTag": "VRMs",
+      "$type": [
+        {
+          "hashTag": "normalBodyWip_VRMPath",
+          "$type": "#VRMFilePath[]",
+          "AI_Optout": null,
+          "isAIGeneration": true,
+          "isWIP": true,
+          "hashTag_JP": "通常姿3Dモデル(WIP・AI生成)",
+          "hashTag_EN": "Normal Body 3D Model (WIP, AI-generated)"
+        },
+        {
+          "hashTag": "armedBodyWip_VRMPath",
+          "$type": "#VRMFilePath[]",
+          "AI_Optout": null,
+          "isAIGeneration": true,
+          "isWIP": true,
+          "hashTag_JP": "武装姿3Dモデル(WIP・AI生成)",
+          "hashTag_EN": "Armed Body 3D Model (WIP, AI-generated)"
+        }
+      ],
+      "$display": {
+        "section": "other",
+        "sectionWrapper": "vrmViewerSection",
+        "tagSpace": "internal"
+      },
+      "hashTag_JP": "3Dモデル",
+      "hashTag_EN": "3D Models",
+      "searchable": false
+    },
+    {
       "hashTag": "ForMasterCalling_JP",
       "$type": "#String|#Summary",
       "isForMobs": false,

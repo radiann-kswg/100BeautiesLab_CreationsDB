@@ -2514,6 +2514,61 @@ th
 	canvas
 		display: block
 
+// 変形モーション等の再生操作（アニメーション入りのモデルでだけ出る）
+.model-viewer__transport
+	display: flex
+	flex-direction: column
+	gap: var(--spacing-xs)
+
+.model-viewer__transport-row
+	display: flex
+	align-items: center
+	gap: var(--spacing-xs)
+
+.model-viewer__transport-btn
+	min-width: 2.5rem
+	min-height: 2.25rem
+	padding: var(--spacing-xs) var(--spacing-sm)
+	border: 1px solid var(--border-strong)
+	border-radius: var(--border-radius-md)
+	background: var(--panel)
+	color: var(--fg)
+	font-size: var(--font-size-sm)
+	font-weight: 600
+	cursor: pointer
+	transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out)
+
+	@media (hover: hover) and (pointer: fine)
+		&:hover
+			border-color: var(--accent)
+			color: var(--accent-bright)
+
+	&:active
+		transform: scale(0.97)
+
+.model-viewer__transport-btn--play
+	flex: 0 0 auto
+	min-width: 5.5rem
+
+.model-viewer__time
+	margin-left: auto
+	font-size: var(--font-size-xs)
+	font-variant-numeric: tabular-nums
+	color: var(--muted)
+
+.model-viewer__seek
+	width: 100%
+	accent-color: var(--accent)
+
+.model-viewer__clip
+	width: 100%
+	padding: var(--spacing-xs) var(--spacing-sm)
+	border: 1px solid var(--border-strong)
+	border-radius: var(--border-radius-md)
+	background: var(--panel)
+	color: var(--fg)
+	font-size: var(--font-size-sm)
+
 .model-viewer__hint
 	font-size: var(--font-size-xs)
 	color: var(--muted)
