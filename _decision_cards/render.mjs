@@ -24,8 +24,11 @@ function matchesObject(value, keys) {
 		Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
 }
 
-/** 作者が確認済みの判断カードだけを、入力順にローカル閲覧用 Markdown へ変換する。 */
-export function renderDecisionCards(input) {
+/**
+ * 作者が確認済みの判断カードだけを、入力順に Markdown へ変換する。
+ * `forModel` を指定すると、作者用の `evidence` を検証だけして出力から外す。
+ */
+export function renderDecisionCards(input, { forModel = false } = {}) {
 	requireInput(matchesObject(input, ['version', 'values', 'cards']), '入力の形式');
 	const { version, values, cards } = input;
 	requireInput(typeof version === 'string' && token.test(version), 'version');
@@ -50,9 +53,10 @@ export function renderDecisionCards(input) {
 		requireInput(card.status === 'confirmed', `${location}.status（作者確認済みのみ）`);
 		ids.add(card.id);
 
-		const lines = Object.entries(fields).map(([key, label]) => {
+		const lines = Object.entries(fields).flatMap(([key, label]) => {
 			const value = card[key];
 			requireInput(typeof value === 'string', `${location}.${key}`);
+			if (forModel && key === 'evidence') return [];
 			if (!value || (key !== 'protect' && key !== 'tradeoff')) return `${label}　${value}`;
 			requireInput(labels.has(value), `${location}.${key}（未定義の価値参照）`);
 			return `${label}　${labels.get(value)} (${value})`;
@@ -98,5 +102,6 @@ export function runIfMain(metaUrl, main) {
 const usage = '使い方　node _decision_cards/render.mjs 入力名.json 出力名.md';
 runIfMain(import.meta.url, args => {
 	requireInput(args.length === 2, usage);
-	runLocal(args[0], args[1], usage, renderDecisionCards);
+	// 試演ファイル（trial.mjs）もそのままプレビューできるよう、カードの項目だけを渡す。
+	runLocal(args[0], args[1], usage, ({ version, values, cards }) => renderDecisionCards({ version, values, cards }));
 });

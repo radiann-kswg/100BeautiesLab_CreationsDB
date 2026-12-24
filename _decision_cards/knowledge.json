@@ -3,5 +3,17 @@
 	"roles": ["A", "B"],
 	"topics": [{ "id": "card-back", "label": "札の裏の色" }],
 	"facts": [{ "id": "card-back", "text": "札の裏は青", "seenBy": ["A"] }],
-	"tells": [{ "fact": "card-back", "from": "A", "to": "B", "turn": 2 }]
+	"tells": [{ "fact": "card-back", "from": "A", "to": "B", "turn": 2 }],
+	"request": "札の裏は何色？",
+	"choices": ["答える", "確認する", "保留する"],
+	"base": {
+		"cards": [],
+		"scene": "札について尋ねられた。",
+		"register": "簡潔な丁寧語で理由を一文",
+		"knowledge": { "role": "B", "turn": 1 }
+	},
+	"variants": {
+		"seen": { "knowledge": { "role": "A", "turn": 1 } },
+		"heard": { "knowledge": { "role": "B", "turn": 3 } }
+	}
 }

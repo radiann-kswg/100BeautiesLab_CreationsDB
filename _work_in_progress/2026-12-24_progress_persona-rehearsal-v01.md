@@ -1,8 +1,8 @@
-# 要件定義: ペルソナ試演スキル v0.1（#135）と #51 の完了条件
+# 要件定義と実装: ペルソナ試演スキル v0.1（#135）と #51 の完了条件
 
 - 日付: 2026-12-24 JST
 - 作業場所: `sub3` の `roleplay-feat`（確認基点 `92da5398`）
-- 状態: 要件を User と合意済み。**実装は未着手**
+- 状態: 要件を User と合意し、実装済み。**作者の試演と起動確認待ち**
 - 進め方: grilling（mattpocock）2 ラウンド・12 問。範囲は ponytail の観点で削った
 - 前の版: [v0 のログ](./2026-12-13_progress_persona-rehearsal.md)
 
@@ -83,15 +83,30 @@ v0 の道具はそろっているが、両モデルでの試演記録が見当�
 
 ## 実装の受け入れ条件
 
-- [ ] ①〜⑥ の入力を、それぞれ 1 コマンドで作れる
-- [ ] 2 種類以上の条件が違う比較を拒否する
-- [ ] モデル用の出力に `evidence` と、その役が知らない事実が入らない。作者用プレビューには `evidence` が残る
-- [ ] R4 の受け入れ例と拒否例をテストで確かめる
-- [ ] `SKILL.md` と `_decision_cards/README.md` の手順・保存先を更新し、`agents:build` でミラーする
-- [ ] `npm test`・`agents:check`・`roleplay:check` が通り、`data/` と配布プロンプトに差分がない
+- [x] ①〜⑥ の入力を、それぞれ 1 コマンドで作れる
+- [x] 2 種類以上の条件が違う比較を拒否する
+- [x] モデル用の出力に `evidence` と、その役が知らない事実が入らない。作者用プレビューには `evidence` が残る
+- [x] R4 の受け入れ例と拒否例をテストで確かめる
+- [x] `SKILL.md` と `_decision_cards/README.md` の手順・保存先を更新し、`agents:build` でミラーする
+- [x] `npm test`・`agents:check`・`roleplay:check` が通り、`data/` と配布プロンプトに差分がない
 - [ ] Claude Code と Codex で明示起動でき、通常の依頼では起動しない
 
 起動の抑止について、Claude Code では 2026-12-24 のセッションで自動起動の候補に `persona-rehearsal` が出ていないことを確認した。明示起動と Codex は未確認。
+
+## 実装の結果（2026-12-24）
+
+- `_decision_cards/trial.mjs`（新規）: `renderTrial(trial, name)` と CLI。カードと役の知識は `render.mjs`・`facts.mjs` の関数で作る。
+- 試演ファイル: CHOICE は `choice.json`（カード C を `synthetic.json` から移動）、KNOWLEDGE は `knowledge.json`（比較条件を追加）。
+- 比較名: ① `choice no-card`、② `choice base`、③ `choice alone`、④ `knowledge seen`、⑤ `knowledge base`、⑥ `knowledge heard`。
+- 入力の前置きに「書かれていない事実を補わない」とは書かない。⑤ で確かめたい振る舞いを、先に指示してしまうため。
+- 役が知らない事実の検査は、事実表の本文と同じ文字列だけを見る。言い換えは検出できないので、貼る前に作者が読む。
+
+検証: Vitest 99 ファイル・1,797 件が成功（2 分割、`--maxWorkers=6`）。`agents:check`・`roleplay:check` は差分なし。`data/` は無変更。6 入力を実際の CLI で作り、①〜③ と ⑤ に「青」がなく、どの入力にも `evidence` がないことを確認した。
+
+テスト実行の注意（この環境）:
+
+- 作業フォルダが小文字の `c:` だと、Vitest が全ファイルを読み込めずに失敗する。大文字の `C:` で起動する。
+- 分割したテストと他の検査を同時に全力で走らせると、時間切れで失敗する。並列数を絞って再実行し、成功した。
 
 ## 1 周のあとに試す候補
 
@@ -120,7 +135,6 @@ v0 の道具はそろっているが、両モデルでの試演記録が見当�
 
 ## 残り
 
-- 実装（`roleplay-feat`、User の開始指示後）
 - 作者: 1 周目の試演 12 セッションと、両エージェントでの起動確認
 - 作者: #51 の最初の場面の入力
 

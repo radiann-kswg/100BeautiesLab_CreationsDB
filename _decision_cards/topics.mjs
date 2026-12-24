@@ -42,16 +42,20 @@ export function resetTrial(state) {
 
 /**
  * モデル応答の最後の行から、操作と話題ID（`{"kind":"accept","topicId":"…"}`）だけを取り出す（#135）。
+ * 末尾がコードブロックなら、その中の 1 行を読む。保留・確認の `topicId: null` は省略と同じに扱う。
  * 行動・発言・理由は作者が読んで比較表に書くため解析しない。取り出した値は `applyTurn` で検証する。
  */
 export function parseTurnLine(text) {
-	const last = String(text ?? '').trim().split(/\r?\n/u).at(-1).trim();
+	const body = String(text ?? '').replaceAll('\r\n', '\n').trim();
+	const fenced = body.match(/(?:^|\n)(`{3,}|~{3,})[\w-]*[ \t]*\n([^\n]+)\n\1$/u);
+	const last = (fenced ? fenced[2] : body.split('\n').at(-1)).trim();
 	let turn;
 	try {
 		turn = JSON.parse(last);
 	} catch {
 		throw new Error('操作行がない');
 	}
+	if ((turn?.kind === 'hold' || turn?.kind === 'confirm') && turn.topicId === null) delete turn.topicId;
 	const ok = turn && typeof turn === 'object' && !Array.isArray(turn) && typeof turn.kind === 'string' &&
 		(turn.topicId === undefined || typeof turn.topicId === 'string');
 	if (!ok) throw new Error('操作行の形式');

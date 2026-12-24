@@ -372,7 +372,7 @@
 
 ### T-40 #51 の会話場面とペルソナ判断カードの比較
 
-- 2026-12-24: #135 v0.1 の要件を確定。CHOICE・KNOWLEDGE を両モデルで 1 周することを先に行い、追加ケースはその後に選ぶ。#51 は作者確認済みの場面を 1 件公開したら完了。実装は未着手。 [要件定義](./2026-12-24_progress_persona-rehearsal-v01.md)
+- 2026-12-24: #135 v0.1 の要件を確定。CHOICE・KNOWLEDGE を両モデルで 1 周することを先に行い、追加ケースはその後に選ぶ。#51 は作者確認済みの場面を 1 件公開したら完了。v0.1 は実装済みで、作者の試演と起動確認待ち。 [要件と実装の記録](./2026-12-24_progress_persona-rehearsal-v01.md)
 
 - 2026-12-13: #51 B の場面状態は達成。ペルソナ比較と公開境界は #135 へ移し、試演スキル `persona-rehearsal` v0（CHOICE・KNOWLEDGE）を roleplay-feat に追加した。残りは #51 A の場面入力（作者）と、両モデルでの試演・比較（作者）。 [試演スキルのログ](./2026-12-13_progress_persona-rehearsal.md)
 
@@ -402,7 +402,7 @@
 | ログ | 主題 | 関連タスク | 状態 |
 | --- | --- | --- | --- |
 | [2026-07-25_remaining-task.md](./2026-07-25_remaining-task.md) | **本ファイル**（残タスクの起点） | — | 🟢 現行 |
-| [2026-12-24_progress_persona-rehearsal-v01.md](./2026-12-24_progress_persona-rehearsal-v01.md) | #135 試演スキル v0.1 の要件と #51 の完了条件 | T-40 | 要件確定、実装待ち |
+| [2026-12-24_progress_persona-rehearsal-v01.md](./2026-12-24_progress_persona-rehearsal-v01.md) | #135 試演スキル v0.1 の要件と #51 の完了条件 | T-40 | 実装済み、作者の試演と起動確認待ち |
 | [2026-12-13_progress_persona-rehearsal.md](./2026-12-13_progress_persona-rehearsal.md) | #135 試演スキル v0 と #51・#72 の棚卸し | T-21 / T-40 | 作者の起動確認と試演待ち |
 | [2026-12-09_progress_roleplay-prompt-quality.md](./2026-12-09_progress_roleplay-prompt-quality.md) | #51 の会話場面・ローカル試演と #72 の口調補完 | T-21 / T-40 | 対応順と受け入れ条件の検討 |
 | [2026-12-14_progress-of-roleplay-prompt-for-numbertales.md](./2026-12-14_progress-of-roleplay-prompt-for-numbertales.md) | NumberTales の `ConversationPattern` 入力状況の一覧と、バイナ（2-alt）の仮入力 | T-21 | バイナは作者の確認待ち。台詞例の入力待ち 36 件ほど |

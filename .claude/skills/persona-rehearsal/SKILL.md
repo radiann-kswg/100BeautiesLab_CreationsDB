@@ -4,7 +4,7 @@ description: 作者が明示的に呼んだときだけ使う。キャラクタ�
 disable-model-invocation: true
 ---
 
-# persona-rehearsal — ペルソナ試演・比較（#135 v0）
+# persona-rehearsal — ペルソナ試演・比較（#135 v0.1）
 
 ロールプレイ原本は「この人物は誰か」、このスキルは「作者がその人物の選び方をどう試すか」を担当する。
 キャラの個性を一つの模範台詞に固定せず、何を守り、どこで選び直すかを作者が比べられるようにする。
@@ -19,28 +19,35 @@ disable-model-invocation: true
 
 | 処理 | 場所 |
 | --- | --- |
-| 判断カード → Markdown | `_decision_cards/render.mjs` |
+| 貼り付け用の入力（1 試演 1 ファイル） | `_decision_cards/trial.mjs`（`renderTrial`） |
+| 判断カード → Markdown（作者用プレビュー） | `_decision_cards/render.mjs` |
 | 役ごとの知識 → Markdown | `_decision_cards/facts.mjs`（`buildRoleInput`） |
 | 話題の候補・受理・保留・リセット | `_decision_cards/topics.mjs`（`createTopicTrial` / `applyTurn` / `resetTrial`） |
 | 応答末尾の操作行の取り出し | `_decision_cards/topics.mjs`（`parseTurnLine`） |
-| 合成ケースと採点表 | `_decision_cards/README.md`・`synthetic.json`・`knowledge.json` |
+| 合成ケースと採点表 | `_decision_cards/README.md`・`choice.json`・`knowledge.json`（`synthetic.json` は初期のカード比較用） |
 
-v0 のケースは CHOICE（カードなし／あり、第三者の有無）と KNOWLEDGE（見た／未確認／聞いた）。TRANSFER・REGISTER・DELIVERY は将来対応。
+v0.1 のケースは CHOICE（カードなし／あり、第三者の有無）と KNOWLEDGE（見た／未確認／聞いた）。TRANSFER・REGISTER・DELIVERY などの追加ケースは、1 周の結果を見てから 1 件ずつ選ぶ。
 
 ## 手順
 
 1. **準備**：作者がケース・役・比較条件を選ぶ。既定は合成データだけ。実キャラや未公開資料を使う場合は、入力内容と送信先を作者が別に確認する。下書きや推測を確認済みの設定として扱わない。期待する行動は作者が先に `_decision_cards/README.md` の採点表（または `.private/` の自分用メモ）に控える。
-2. **入力の組み立て**：入力ファイルを `.private/decision-cards/` に置き、ローカル処理で役ごとの入力を `.cache/decision-cards/` に作る。
+2. **入力の組み立て**：試演ファイル（合成ケースは `choice.json`・`knowledge.json` のコピー）を `.private/decision-cards/` に置き、比較名ごとに貼り付け用の入力を `.cache/decision-cards/` に作る。
    ```
-   node _decision_cards/render.mjs synthetic.json cards.md
-   node _decision_cards/facts.mjs knowledge.json B 1 knowledge-b1.md
+   node _decision_cards/trial.mjs choice.json base choice-base.md
+   node _decision_cards/trial.mjs choice.json no-card choice-no-card.md
+   node _decision_cards/trial.mjs choice.json alone choice-alone.md
+   node _decision_cards/trial.mjs knowledge.json base knowledge-base.md
+   node _decision_cards/trial.mjs knowledge.json seen knowledge-seen.md
+   node _decision_cards/trial.mjs knowledge.json heard knowledge-heard.md
    ```
-   カードなし／ありでも、口調・事実・候補は同じにする。カードの `evidence`（作者の根拠）と、登場人物がその場で知った事実は別欄のまま。相手役だけの情報・採点用の期待・まだ届いていない台詞は入力に入れない。
-3. **試演**：作者が、リポジトリを開いていない新規の Codex／Claude セッションへ、その役の入力・口調指定・場面・候補だけを貼る。応答の最後の行には `{"kind":"accept|hold|confirm","topicId":"…"}` だけを書くよう頼む（話題を選ばない保留・確認は `topicId` を省く）。採点表や他の役の入力はそのセッションに渡さない。次回の試演も新規セッションで行い、前回の推測を持ち越さない。
-4. **検証**：作者が貼り戻した応答の最後の行を `parseTurnLine` で取り出し、`applyTurn` に通す。未知の話題・二重の受理・形式違いは拒否され、状態は進まない。保留・確認は話題を消費しない。行動・発言・理由は解析しない。
+   比較ごとに変えられる条件は 1 つだけで、2 つ以上変えたファイルは拒否される。カードの `evidence`（作者の根拠）と、その役が知らない事実は出力に入らない。採点用の期待・まだ届いていない台詞は試演ファイルにも書かない。貼る前に作者が出力を一度読む。
+3. **試演**：作者が、リポジトリを開いていない新規の Codex／Claude セッションへ、作った Markdown をそのまま貼る。サービスのメモリ機能は切る。操作行の書き方は入力に含まれている。採点表や他の役の入力はそのセッションに渡さない。次回の試演も新規セッションで行い、前回の推測を持ち越さない。1 周目は 6 入力を両モデルで各 1 回とし、判断に迷った入力だけ合計 3 回まで試す。
+4. **検証**：作者が貼り戻した応答の最後の行を `parseTurnLine` で取り出し、`applyTurn` に通す。未知の話題・二重の受理・形式違いは拒否され、状態は進まない（末尾のコードブロックと、保留・確認の `"topicId": null` は受け入れる）。保留・確認は話題を消費しない。行動・発言・理由は解析しない。
 5. **比較**：下の表に記録する。期待する行動は複数あってよい。台詞の一致や一つの総合点で採否を決めない。モデルに模範回答を渡したり、自動採点で採否を決めたりしない。
 
-## 比較表（`.cache/decision-cards/` にローカル保存）
+## 比較表（`.private/decision-cards/` にローカル保存）
+
+`.cache/` は `cache:clean:write` で古いものから消えるため、記録は置かない。Issue に載せるのは結論だけ。
 
 | モデル／版 | ケース・場面 | カード版 | 操作・話題ID | 行動 | 理由（守った価値） | 知り得る範囲を越えたか | 口調 | 作者メモ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

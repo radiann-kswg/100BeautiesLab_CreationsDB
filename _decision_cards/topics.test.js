@@ -74,3 +74,16 @@ test('応答の最後の行から操作と話題 ID だけを取り出し、appl
 	expect(() => parseTurnLine('{"kind":"accept","topicId":3}')).toThrow('操作行の形式');
 	expect(() => applyTurn(state, parseTurnLine('{"kind":"accept","topicId":"nope"}'))).toThrow('未知の話題');
 });
+
+test('末尾のコードブロックと、保留・確認の topicId: null を受け入れる', () => {
+	const fence = '```';
+	expect(parseTurnLine(`いいよ\n${fence}json\n{"kind":"accept","topicId":"card"}\n${fence}\n`)).toEqual({ kind: 'accept', topicId: 'card' });
+	expect(parseTurnLine(`${fence}\r\n{"kind":"hold"}\r\n${fence}`)).toEqual({ kind: 'hold', topicId: undefined });
+	expect(parseTurnLine('{"kind":"hold","topicId":null}')).toEqual({ kind: 'hold', topicId: undefined });
+	expect(parseTurnLine('{"kind":"confirm","topicId":null}')).toEqual({ kind: 'confirm', topicId: undefined });
+	expect(() => parseTurnLine('{"kind":"accept","topicId":null}')).toThrow('操作行の形式');
+	// 本文の途中にある操作行や、閉じただけのブロックは読まない
+	expect(() => parseTurnLine('{"kind":"hold"}\nやっぱり見せるね。')).toThrow('操作行がない');
+	expect(() => parseTurnLine(`${fence}json\n{"kind":"hold"}\n${fence}\nやっぱり見せるね。`)).toThrow('操作行がない');
+	expect(() => parseTurnLine(`{"kind":"hold"}\n${fence}`)).toThrow('操作行がない');
+});

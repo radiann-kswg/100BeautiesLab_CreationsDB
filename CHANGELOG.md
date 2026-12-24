@@ -1,5 +1,13 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### ペルソナ試演スキル v0.1：貼り付け用の入力を 1 ファイルで作る（2026-12-24、#135）
+
+- `_decision_cards/trial.mjs` を追加した。口調・場面・候補・カード・役の知識・操作行の指示を 1 つの Markdown にまとめる。比較は「共通部分＋差分」で書き、2 条件以上を変えたファイルは拒否する。
+- モデル用の出力から、作者用の `evidence` を外した（`render.mjs` のプレビューには残る）。役が知らない事実の本文が場面などに混ざった場合も拒否する。
+- `parseTurnLine` は、末尾のコードブロックに入った操作行と、保留・確認の `"topicId": null` を受け入れる。未知の話題と二重の受理は引き続き拒否する。
+- 合成ケースのカード C を `synthetic.json` から `choice.json` へ移し、`knowledge.json` に比較条件を足した。比較表の保存先は、掃除で消えない `.private/decision-cards/` に変えた。
+- 公開 DB・Pages・API・配布プロンプトには接続しない。`_decision_cards/` と `.agents/` は下流の同期対象外。
+
 ### アンオースドロジカに 3D モデルの欄を追加し、3D ビューアで変形アニメーションを再生できるようにした（2026-12-23）
 
 - `data/Works_UnauthedLogica/DataBases/db_type.json` に `VRMs.normalBodyWip_VRMPath`（通常姿）と `VRMs.armedBodyWip_VRMPath`（武装姿）（どちらも `#VRMFilePath[]`、`isAIGeneration: true`、`isWIP: true`、`AI_Optout: null`）を追加し、`data/db_meta.json` の `#Works_UnauthedLogica.$DetailLayout.subFields` に `VRMs` を足した。ファイルの置き場所は `data/Works_UnauthedLogica/VRMs/DB_<DbName>/normalBodyWip/<相対パス>.vrm` と `armedBodyWip/<相対パス>.vrm` と同名の `.png`。この変更ではレコードとファイルは足していない。
