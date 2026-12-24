@@ -6,12 +6,12 @@
     "Name_EN": "InvAND",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS00/rough-standard_unarmed-20261217",
-        "7274IS00/refined-transformation-20261217",
-        "7274IS00/vrm-transformation-20261223",
-        "7274IS00/vrm-rear-deployment-20261223",
-        "7274IS00/vrm-armored-mechanism-20261223",
-        "7274IS00/vrm-armored-pose-20261223"
+        "7274IS00/rough-standard_unarmed",
+        "7274IS00/refined-transformation",
+        "7274IS00/vrm-transformation",
+        "7274IS00/vrm-rear-deployment",
+        "7274IS00/vrm-armored-mechanism",
+        "7274IS00/vrm-armored-pose"
       ]
     },
     "FormalName_JP": "7274オートマトン00番機：ノアンド",
@@ -57,12 +57,12 @@
     "Name_EN": "Inverts",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS05/rough-standard_unarmed-20261217",
-        "7274IS05/refined-transformation-20261217",
-        "7274IS05/vrm-transformation-20261223",
-        "7274IS05/vrm-rear-deployment-20261223",
-        "7274IS05/vrm-armored-mechanism-20261223",
-        "7274IS05/vrm-armored-pose-20261223"
+        "7274IS05/rough-standard_unarmed",
+        "7274IS05/refined-transformation",
+        "7274IS05/vrm-transformation",
+        "7274IS05/vrm-rear-deployment",
+        "7274IS05/vrm-armored-mechanism",
+        "7274IS05/vrm-armored-pose"
       ]
     },
     "FormalName_JP": "7274オートマトン05番機：インベルト",
@@ -108,12 +108,12 @@
     "Name_EN": "Inva",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS06/rough-standard_unarmed-20261217",
-        "7274IS06/refined-transformation-20261217",
-        "7274IS06/vrm-transformation-20261223",
-        "7274IS06/vrm-rear-deployment-20261223",
-        "7274IS06/vrm-armored-mechanism-20261223",
-        "7274IS06/vrm-armored-pose-20261223"
+        "7274IS06/rough-standard_unarmed",
+        "7274IS06/refined-transformation",
+        "7274IS06/vrm-transformation",
+        "7274IS06/vrm-rear-deployment",
+        "7274IS06/vrm-armored-mechanism",
+        "7274IS06/vrm-armored-pose"
       ]
     },
     "FormalName_JP": "7274オートマトン06番機：インヴァ",
@@ -159,12 +159,12 @@
     "Name_EN": "Buffero",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS07/rough-standard_unarmed-20261217",
-        "7274IS07/refined-transformation-20261217",
-        "7274IS07/vrm-transformation-20261223",
-        "7274IS07/vrm-rear-deployment-20261223",
-        "7274IS07/vrm-armored-mechanism-20261223",
-        "7274IS07/vrm-armored-pose-20261223"
+        "7274IS07/rough-standard_unarmed",
+        "7274IS07/refined-transformation",
+        "7274IS07/vrm-transformation",
+        "7274IS07/vrm-rear-deployment",
+        "7274IS07/vrm-armored-mechanism",
+        "7274IS07/vrm-armored-pose"
       ]
     },
     "FormalName_JP": "7274オートマトン07番機：バッファロ",
@@ -210,12 +210,12 @@
     "Name_EN": "Tri'nAND",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS11/rough-standard_unarmed-20261217",
-        "7274IS11/refined-transformation-20261217",
-        "7274IS11/vrm-transformation-20261223",
-        "7274IS11/vrm-rear-deployment-20261223",
-        "7274IS11/vrm-armored-mechanism-20261223",
-        "7274IS11/vrm-armored-pose-20261223"
+        "7274IS11/rough-standard_unarmed",
+        "7274IS11/refined-transformation",
+        "7274IS11/vrm-transformation",
+        "7274IS11/vrm-rear-deployment",
+        "7274IS11/vrm-armored-mechanism",
+        "7274IS11/vrm-armored-pose"
       ]
     },
     "FormalName_JP": "7274オートマトン11番機：トラインアンド",
@@ -261,14 +261,14 @@
     "Name_EN": "Schmittz",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS14/rough-standard_unarmed-20261217",
-        "7274IS14/refined-transformation-20261217",
-        "7274IS14/stage2-setting-20261217",
-        "7274IS14/stage3-standard_unarmed-20261217",
-        "7274IS14/vrm-transformation-20261223",
-        "7274IS14/vrm-rear-deployment-20261223",
-        "7274IS14/vrm-armored-mechanism-20261223",
-        "7274IS14/vrm-armored-pose-20261223"
+        "7274IS14/rough-standard_unarmed",
+        "7274IS14/refined-transformation",
+        "7274IS14/stage2-setting",
+        "7274IS14/stage3-standard_unarmed",
+        "7274IS14/vrm-transformation",
+        "7274IS14/vrm-rear-deployment",
+        "7274IS14/vrm-armored-mechanism",
+        "7274IS14/vrm-armored-pose"
       ]
     },
     "FormalName_JP": "7274オートマトン14番機：シュミッツ",
@@ -324,12 +324,12 @@
     "Name_EN": "QuantaNA'",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS20/rough-standard_unarmed-20261217",
-        "7274IS20/refined-transformation-20261217",
-        "7274IS20/vrm-transformation-20261223",
-        "7274IS20/vrm-rear-deployment-20261223",
-        "7274IS20/vrm-armored-mechanism-20261223",
-        "7274IS20/vrm-armored-pose-20261223"
+        "7274IS20/rough-standard_unarmed",
+        "7274IS20/refined-transformation",
+        "7274IS20/vrm-transformation",
+        "7274IS20/vrm-rear-deployment",
+        "7274IS20/vrm-armored-mechanism",
+        "7274IS20/vrm-armored-pose"
       ]
     },
     "FormalName_JP": "7274オートマトン20番機：クオンタナ",
@@ -375,12 +375,12 @@
     "Name_EN": "Tr'rieNOR",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS27/rough-standard_unarmed-20261217",
-        "7274IS27/refined-transformation-20261217",
-        "7274IS27/vrm-transformation-20261223",
-        "7274IS27/vrm-rear-deployment-20261223",
-        "7274IS27/vrm-armored-mechanism-20261223",
-        "7274IS27/vrm-armored-pose-20261223"
+        "7274IS27/rough-standard_unarmed",
+        "7274IS27/refined-transformation",
+        "7274IS27/vrm-transformation",
+        "7274IS27/vrm-rear-deployment",
+        "7274IS27/vrm-armored-mechanism",
+        "7274IS27/vrm-armored-pose"
       ]
     },
     "FormalName_JP": "7274オートマトン27番機：トリーノア",
@@ -426,12 +426,12 @@
     "Name_EN": "OctaNA'",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS30/rough-standard_unarmed-20261217",
-        "7274IS30/refined-transformation-20261217",
-        "7274IS30/vrm-transformation-20261223",
-        "7274IS30/vrm-rear-deployment-20261223",
-        "7274IS30/vrm-armored-mechanism-20261223",
-        "7274IS30/vrm-armored-pose-20261223"
+        "7274IS30/rough-standard_unarmed",
+        "7274IS30/refined-transformation",
+        "7274IS30/vrm-transformation",
+        "7274IS30/vrm-rear-deployment",
+        "7274IS30/vrm-armored-mechanism",
+        "7274IS30/vrm-armored-pose"
       ]
     },
     "FormalName_JP": "7274オートマトン30番機：オクタナ",
@@ -593,12 +593,12 @@
     "Name_EN": "Friplop",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS112/rough-standard_unarmed-20261217",
-        "7274IS112/refined-transformation-20261217",
-        "7274IS112/vrm-transformation-20261223",
-        "7274IS112/vrm-rear-deployment-20261223",
-        "7274IS112/vrm-armored-mechanism-20261223",
-        "7274IS112/vrm-armored-pose-20261223"
+        "7274IS112/rough-standard_unarmed",
+        "7274IS112/refined-transformation",
+        "7274IS112/vrm-transformation",
+        "7274IS112/vrm-rear-deployment",
+        "7274IS112/vrm-armored-mechanism",
+        "7274IS112/vrm-armored-pose"
       ]
     },
     "FormalName_JP": "7274オートマトン112番機：フリップロ",
@@ -677,10 +677,10 @@
         "7274IS181/stage2-setting-20261204",
         "7274IS181/stage3-standard_unarmed-20261204",
         "7274IS181/stage3-armored-20261204",
-        "7274IS181/vrm-transformation-20261223",
-        "7274IS181/vrm-rear-deployment-20261223",
-        "7274IS181/vrm-armored-mechanism-20261223",
-        "7274IS181/vrm-armored-pose-20261223"
+        "7274IS181/vrm-transformation",
+        "7274IS181/vrm-rear-deployment",
+        "7274IS181/vrm-armored-mechanism",
+        "7274IS181/vrm-armored-pose"
       ],
       "conceptWip_PNGName": "cnsp_wipUAL-74x181",
       "comics_PNGPath": ["cmc_UAL_01-001", "cmc_UAL_01-002", "cmc_UAL_01-004"]
@@ -744,13 +744,13 @@
       "mechaWip_PNGPath": [
         "7274IS182/stage2-setting-20261204",
         "7274IS182/stage3-armored-20261204",
-        "7274IS182/vrm-transformation-20261223",
-        "7274IS182/vrm-standard_unarmed-retake-20261223",
-        "7274IS182/vrm-rear-deployment-20261223",
-        "7274IS182/vrm-standard_unarmed-comic-20261223",
-        "7274IS182/vrm-standard_unarmed-auxlimbs-20261223",
-        "7274IS182/vrm-armored-mechanism-20261223",
-        "7274IS182/vrm-armored-pose-20261223"
+        "7274IS182/vrm-transformation",
+        "7274IS182/vrm-standard_unarmed-retake",
+        "7274IS182/vrm-rear-deployment",
+        "7274IS182/vrm-standard_unarmed-comic",
+        "7274IS182/vrm-standard_unarmed-auxlimbs",
+        "7274IS182/vrm-armored-mechanism",
+        "7274IS182/vrm-armored-pose"
       ],
       "comics_PNGPath": ["cmc_UAL_01-002"]
     },
@@ -866,12 +866,12 @@
     "Name_EN": "Octoflipper",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS273/rough-standard_unarmed-20261217",
-        "7274IS273/refined-transformation-20261217",
-        "7274IS273/vrm-transformation-20261223",
-        "7274IS273/vrm-rear-deployment-20261223",
-        "7274IS273/vrm-armored-mechanism-20261223",
-        "7274IS273/vrm-armored-pose-20261223"
+        "7274IS273/rough-standard_unarmed",
+        "7274IS273/refined-transformation",
+        "7274IS273/vrm-transformation",
+        "7274IS273/vrm-rear-deployment",
+        "7274IS273/vrm-armored-mechanism",
+        "7274IS273/vrm-armored-pose"
       ]
     },
     "FormalName_JP": "7274オートマトン273番機：オクトフリッパー",
@@ -1551,10 +1551,7 @@
     "Name_EN": "Nixee",
     "Name_RU": "Никси",
     "Images": {
-      "mechaWip_PNGPath": [
-        "755IU.ID1/rough-standard_unarmed-20261217",
-        "755IU.ID1/refined-transformation-20261217"
-      ]
+      "mechaWip_PNGPath": ["755IU.ID1/rough-standard_unarmed", "755IU.ID1/refined-transformation"]
     },
     "FormalName_JP": "755IU[755ИУ]オートマトンИД型1番機：ニッキー(7274オートマトン141番機互換)",
     "FormalName_EN": "755IU[755ИУ]Series Automaton #ИД1: Nixee(compatible 7274Series Automaton #141)",

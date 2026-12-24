@@ -1,0 +1,17 @@
+[
+  {
+    "Formation": "normalBody",
+    "Formation_JP": "通常姿",
+    "Formation_EN": "Normal Body"
+  },
+  {
+    "Formation": "coreMode",
+    "Formation_JP": "コアモード",
+    "Formation_EN": "Core Mode"
+  },
+  {
+    "Formation": "armedBody",
+    "Formation_JP": "武装姿",
+    "Formation_EN": "Armed Body"
+  }
+]
