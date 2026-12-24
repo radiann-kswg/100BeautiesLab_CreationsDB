@@ -16837,6 +16837,7 @@
     "Progress": "nowCreating",
     "Name_JP": "38(サタハ)",
     "Name_EN": "38(Threighas)",
+	"Images": {"conceptWip_PNGName": "cnspWip_imgNTS-38"},
     "FormalName_JP": "ナンバーテールズ38番機",
     "FormalName_EN": "NumberTales #38",
     "CodeName_JP": "三八",
@@ -16885,7 +16886,423 @@
     "Favor_EN": "Sake (Far Eastern alcohol drink)",
     "Unlike_JP": "形式だけの人間関係",
     "Unlike_EN": "Superficial human relationships",
-    "AppearanceDetail": [],
+    "AppearanceDetail": [
+      {
+        "Formation": "corefolder",
+        "BodyPart": [
+          "#BodyPart_Chest"
+        ],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "ネクタイの左側、白い胸部の上端付近に小さく",
+            "value_EN": "Small, near the top of the white chest area to the left of the tie"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "淡いオレンジ",
+            "value_EN": "pale orange"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「38」",
+            "value_EN": "Arabic numeral '38'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "humanoid",
+        "BodyPart": [
+          "#BodyPart_Chest"
+        ],
+        "Laterality": null,
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "胸元中央のネクタイの上に小さく",
+            "value_EN": "Small, on the tie at the center of the chest"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "淡いオレンジ",
+            "value_EN": "pale orange"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「38」",
+            "value_EN": "Arabic numeral '38'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": [
+          "#BodyPart_Hair"
+        ],
+        "Laterality": null,
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "淡いピーチ色の差しが入ったサーモンオレンジの髪",
+            "value_EN": "salmon orange hair with pale peach accents"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "頭頂から額にかけてのクリーム色の丸い斑",
+            "value_EN": "rounded cream patch from the crown to the forehead"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "右へ流れ、毛先が外へ跳ねる前髪",
+            "value_EN": "bangs sweeping to the right with outward-flicked tips"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": [
+          "#BodyPart_Hair"
+        ],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "顎の高さでまとめた左側の編み込みの毛束",
+            "value_EN": "braided lock on the left, gathered at about jaw level"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": [
+          "#BodyPart_Ear"
+        ],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_Ear",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Ear",
+            "vdict_EarShapeType": "#EarShapeType_Cat",
+            "about_JP": "オレンジとクリーム色の塗り分けで、両耳とも立っている",
+            "about_EN": "orange and cream, both ears upright"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": [
+          "#BodyPart_Eye"
+        ],
+        "Laterality": null,
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "黄橙色の瞳",
+            "value_EN": "golden orange eyes"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "humanoid",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_Expression",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "口を開けた明るい笑顔",
+            "value_EN": "bright open-mouthed smile"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "corefolder",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_Expression",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "穏やかな微笑み",
+            "value_EN": "gentle smile"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": [
+          "#BodyPart_Tail"
+        ],
+        "Laterality": null,
+        "DesignElement": "#Element_Motif",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "クリーム色の尖った毛先を持つサーモンオレンジの尻尾",
+            "value_EN": "salmon orange tails with pointed cream tips"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": [
+          "#BodyPart_Neck"
+        ],
+        "Laterality": null,
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "クリーム色の折り襟",
+            "value_EN": "cream folded collar"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "淡いピーチ色のネクタイ",
+            "value_EN": "pale peach tie"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "humanoid",
+        "BodyPart": [
+          "#BodyPart_Shoulder",
+          "#BodyPart_Arm"
+        ],
+        "Laterality": null,
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "袖口が広がるクリーム色の半袖",
+            "value_EN": "cream short sleeves with flared cuffs"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "humanoid",
+        "BodyPart": [
+          "#BodyPart_Chest",
+          "#BodyPart_Waist"
+        ],
+        "Laterality": null,
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "裾が腰まで広がる黄橙色のベスト",
+            "value_EN": "yellow-orange vest flaring to the hips"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "V 字の胸元と明るい黄色の折り返し",
+            "value_EN": "V-shaped neckline with light yellow lapels"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "前中央に淡い黄色の縦の切り替え",
+            "value_EN": "pale yellow vertical panel down the center front"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "humanoid",
+        "BodyPart": [
+          "#BodyPart_Leg"
+        ],
+        "Laterality": null,
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "裾に向かって広がる淡いベージュオレンジの長ズボン",
+            "value_EN": "pale beige-orange trousers flaring toward the hems"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "humanoid",
+        "BodyPart": [
+          "#BodyPart_Foot"
+        ],
+        "Laterality": null,
+        "DesignElement": "#Element_CostumeItem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "淡いピーチ色の靴底のサーモンオレンジの靴",
+            "value_EN": "salmon orange shoes with pale peach soles"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "humanoid",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "手脚の長い中性的な体形",
+            "value_EN": "long-limbed androgynous stature"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "corefolder",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "横幅のある丸いぬいぐるみ状の体形",
+            "value_EN": "broad, rounded plush-like body"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      }],
+    "ColorPalette": [
+      {
+        "Role": "#ColorRole_Primary",
+        "Hex": "#FF9E68",
+        "ColorName_JP": "主色",
+        "ColorName_EN": "Primary Color",
+        "AppliesTo": [
+          "#BodyPart_Hair",
+          "#BodyPart_Ear",
+          "#BodyPart_Tail",
+          "#BodyPart_Foot"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Primary",
+        "Hex": "#FFA634",
+        "ColorName_JP": "主色(衣装)",
+        "ColorName_EN": "Primary Color (Costume)",
+        "AppliesTo": [
+          "#BodyPart_Chest",
+          "#BodyPart_Waist",
+          "#BodyPart_Eye"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Secondary",
+        "Hex": "#F3F1E5",
+        "ColorName_JP": "副色",
+        "ColorName_EN": "Secondary Color",
+        "AppliesTo": [
+          "#BodyPart_Hair",
+          "#BodyPart_Ear",
+          "#BodyPart_Tail",
+          "#BodyPart_Neck",
+          "#BodyPart_Shoulder",
+          "#BodyPart_Arm"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Accent",
+        "Hex": "#FFBC9E",
+        "ColorName_JP": "サブアクセントカラー（アクセサリー）",
+        "ColorName_EN": "Sub Accent Color (Accessory Color)",
+        "AppliesTo": [
+          "#BodyPart_Hair",
+          "#BodyPart_Tail",
+          "#BodyPart_Neck",
+          "#BodyPart_Foot"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#F3C895",
+        "ColorName_JP": "副色（衣装）",
+        "ColorName_EN": "Secondary Color (Costume)",
+        "AppliesTo": [
+          "#BodyPart_Leg"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Role": "#ColorRole_Sub",
+        "Hex": "#FFD07D",
+        "ColorName_JP": "補助色",
+        "ColorName_EN": "Auxiliary Color",
+        "AppliesTo": [
+          "#BodyPart_Chest",
+          "#BodyPart_Waist"
+        ],
+        "Formation": null,
+        "Note_JP": null,
+        "Note_EN": null
+      }
+    ],
     "NumerospecStats": {
       "NumerospecAbout_JP": "幸運を味方にする\nこの効果は社会的な物にも物質的なものにも大いに影響される",
       "NumerospecAbout_EN": "Draws luck to one's side\nThis effect is also greatly influenced by social and material factors",
