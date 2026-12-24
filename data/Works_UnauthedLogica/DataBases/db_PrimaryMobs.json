@@ -6,8 +6,6 @@
     "Name_EN": "InvAND",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS00/rough-standard_unarmed",
-        "7274IS00/refined-transformation",
         "7274IS00/vrm-transformation",
         "7274IS00/vrm-rear-deployment",
         "7274IS00/vrm-armored-mechanism",
@@ -29,6 +27,187 @@
     "Weight_kg": [
       { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 245, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "角に丸みのある白い箱形",
+            "value_EN": "White box shape with rounded corners"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に収まる円形の単眼",
+            "value_EN": "Single round eye set in a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "青緑色",
+            "value_EN": "Cyan"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "2入力NANDゲートの記号4つ",
+            "value_EN": "Four 2-input NAND gate symbols"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-74x00-circuit",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Count",
+            "value_Num": 4
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "各脚に2本の入力線と反転出力の意匠",
+            "value_EN": "Two input lines and an inverted-output motif on each leg"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 7274IS00」",
+            "value_EN": "Model number 'AM-LG 7274IS00' in Latin letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x00-model",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面",
+            "value_EN": "Top of the head; top of the sphere in Core Mode"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「00」",
+            "value_EN": "Arabic numerals '00'"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x00-number",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面。武装姿の外装には入らない",
+            "value_EN": "Top of the head; top of the sphere in Core Mode. Absent from the Armed Body exterior"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ラストラステクニカ-インストゥルメントのロゴ",
+            "value_EN": "Logo of LustrousTechnica Instrument"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-LTI",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "装甲がそのまま球面になる、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter whose armor itself forms the surface"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "キリル文字の型番「АМ-ЛГ 7274ИС00」",
+            "value_EN": "Model number 'АМ-ЛГ 7274ИС00' in Cyrillic letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x00-modelRU",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「74」を小さく組み、右に大きく「00」を並べた番号",
+            "value_EN": "Small '72' stacked over '74', followed by a large '00' on the right"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x00-stack",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -57,8 +236,6 @@
     "Name_EN": "Inverts",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS05/rough-standard_unarmed",
-        "7274IS05/refined-transformation",
         "7274IS05/vrm-transformation",
         "7274IS05/vrm-rear-deployment",
         "7274IS05/vrm-armored-mechanism",
@@ -80,6 +257,187 @@
     "Weight_kg": [
       { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 255, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "角に丸みのある白い箱形",
+            "value_EN": "White box shape with rounded corners"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に収まる円形の単眼",
+            "value_EN": "Single round eye set in a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "青緑色",
+            "value_EN": "Cyan"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "インバータの記号6つと、オープンコレクタ出力を示す菱形の記号",
+            "value_EN": "Six inverter symbols with diamond marks for open-collector outputs"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-74x05-circuit",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Count",
+            "value_Num": 2
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "ばねを備えた脚に、靴形の足",
+            "value_EN": "Spring-fitted legs with shoe-shaped feet"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 7274IS05」",
+            "value_EN": "Model number 'AM-LG 7274IS05' in Latin letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x05-model",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面",
+            "value_EN": "Top of the head; top of the sphere in Core Mode"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「05」",
+            "value_EN": "Arabic numerals '05'"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x05-number",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面。武装姿の外装には入らない",
+            "value_EN": "Top of the head; top of the sphere in Core Mode. Absent from the Armed Body exterior"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ラストラステクニカ-インストゥルメントのロゴ",
+            "value_EN": "Logo of LustrousTechnica Instrument"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-LTI",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "装甲がそのまま球面になる、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter whose armor itself forms the surface"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "キリル文字の型番「АМ-ЛГ 7274ИС05」",
+            "value_EN": "Model number 'АМ-ЛГ 7274ИС05' in Cyrillic letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x05-modelRU",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「74」を小さく組み、右に大きく「05」を並べた番号",
+            "value_EN": "Small '72' stacked over '74', followed by a large '05' on the right"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x05-stack",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
@@ -108,8 +466,6 @@
     "Name_EN": "Inva",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS06/rough-standard_unarmed",
-        "7274IS06/refined-transformation",
         "7274IS06/vrm-transformation",
         "7274IS06/vrm-rear-deployment",
         "7274IS06/vrm-armored-mechanism",
@@ -131,6 +487,187 @@
     "Weight_kg": [
       { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 236, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "角に丸みのある白い箱形",
+            "value_EN": "White box shape with rounded corners"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に並ぶ6つの円形センサー",
+            "value_EN": "6 round sensors in a row inside a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "青緑色",
+            "value_EN": "Cyan"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "インバータの記号6つと、オープンコレクタ出力を示す菱形の記号",
+            "value_EN": "Six inverter symbols with diamond marks for open-collector outputs"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-74x06-circuit",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Count",
+            "value_Num": 2
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "左右の足に3輪ずつの車輪",
+            "value_EN": "Three wheels on each foot"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 7274IS06」",
+            "value_EN": "Model number 'AM-LG 7274IS06' in Latin letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x06-model",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面",
+            "value_EN": "Top of the head; top of the sphere in Core Mode"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「06」",
+            "value_EN": "Arabic numerals '06'"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x06-number",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面。武装姿の外装には入らない",
+            "value_EN": "Top of the head; top of the sphere in Core Mode. Absent from the Armed Body exterior"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ラストラステクニカ-インストゥルメントのロゴ",
+            "value_EN": "Logo of LustrousTechnica Instrument"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-LTI",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "装甲がそのまま球面になる、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter whose armor itself forms the surface"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "キリル文字の型番「АМ-ЛГ 7274ИС06」",
+            "value_EN": "Model number 'АМ-ЛГ 7274ИС06' in Cyrillic letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x06-modelRU",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「74」を小さく組み、右に大きく「06」を並べた番号",
+            "value_EN": "Small '72' stacked over '74', followed by a large '06' on the right"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x06-stack",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
@@ -159,8 +696,6 @@
     "Name_EN": "Buffero",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS07/rough-standard_unarmed",
-        "7274IS07/refined-transformation",
         "7274IS07/vrm-transformation",
         "7274IS07/vrm-rear-deployment",
         "7274IS07/vrm-armored-mechanism",
@@ -182,6 +717,187 @@
     "Weight_kg": [
       { "value": 21, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 297, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "角に丸みのある白い箱形",
+            "value_EN": "White box shape with rounded corners"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に収まる円形の単眼",
+            "value_EN": "Single round eye set in a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "青緑色",
+            "value_EN": "Cyan"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "非反転バッファの記号6つと、オープンコレクタ出力を示す菱形の記号",
+            "value_EN": "Six non-inverting buffer symbols with diamond marks for open-collector outputs"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-74x07-circuit",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Count",
+            "value_Num": 2
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "底の平たい幅広の足",
+            "value_EN": "Wide, flat-soled feet"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 7274IS07」",
+            "value_EN": "Model number 'AM-LG 7274IS07' in Latin letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x07-model",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面",
+            "value_EN": "Top of the head; top of the sphere in Core Mode"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「07」",
+            "value_EN": "Arabic numerals '07'"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x07-number",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面。武装姿の外装には入らない",
+            "value_EN": "Top of the head; top of the sphere in Core Mode. Absent from the Armed Body exterior"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ラストラステクニカ-インストゥルメントのロゴ",
+            "value_EN": "Logo of LustrousTechnica Instrument"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-LTI",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "装甲がそのまま球面になる、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter whose armor itself forms the surface"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "キリル文字の型番「АМ-ЛГ 7274ИС07」",
+            "value_EN": "Model number 'АМ-ЛГ 7274ИС07' in Cyrillic letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x07-modelRU",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「74」を小さく組み、右に大きく「07」を並べた番号",
+            "value_EN": "Small '72' stacked over '74', followed by a large '07' on the right"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x07-stack",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "R+" },
     "LogicspecStats": {
@@ -210,8 +926,6 @@
     "Name_EN": "Tri'nAND",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS11/rough-standard_unarmed",
-        "7274IS11/refined-transformation",
         "7274IS11/vrm-transformation",
         "7274IS11/vrm-rear-deployment",
         "7274IS11/vrm-armored-mechanism",
@@ -233,6 +947,187 @@
     "Weight_kg": [
       { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 245, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "角に丸みのある白い箱形",
+            "value_EN": "White box shape with rounded corners"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い窓の中で青緑色に光る単眼",
+            "value_EN": "Single eye glowing inside a black visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "青緑色",
+            "value_EN": "Cyan"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "3入力ANDゲートの記号3つ",
+            "value_EN": "Three 3-input AND gate symbols"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-74x11-circuit",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Count",
+            "value_Num": 3
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "各脚の先に全方向へ転がる車輪",
+            "value_EN": "An omnidirectional wheel at the end of each leg"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 7274IS11」",
+            "value_EN": "Model number 'AM-LG 7274IS11' in Latin letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x11-model",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面",
+            "value_EN": "Top of the head; top of the sphere in Core Mode"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「11」",
+            "value_EN": "Arabic numerals '11'"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x11-number",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面。武装姿の外装には入らない",
+            "value_EN": "Top of the head; top of the sphere in Core Mode. Absent from the Armed Body exterior"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ラストラステクニカ-インストゥルメントのロゴ",
+            "value_EN": "Logo of LustrousTechnica Instrument"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-LTI",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "装甲がそのまま球面になる、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter whose armor itself forms the surface"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "キリル文字の型番「АМ-ЛГ 7274ИС11」",
+            "value_EN": "Model number 'АМ-ЛГ 7274ИС11' in Cyrillic letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x11-modelRU",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「74」を小さく組み、右に大きく「11」を並べた番号",
+            "value_EN": "Small '72' stacked over '74', followed by a large '11' on the right"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x11-stack",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
@@ -261,10 +1156,6 @@
     "Name_EN": "Schmittz",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS14/rough-standard_unarmed",
-        "7274IS14/refined-transformation",
-        "7274IS14/stage2-setting",
-        "7274IS14/stage3-standard_unarmed",
         "7274IS14/vrm-transformation",
         "7274IS14/vrm-rear-deployment",
         "7274IS14/vrm-armored-mechanism",
@@ -297,6 +1188,187 @@
     "Strength_EN": "Completely without a hidden side",
     "Weakness_JP": "気分の振れ幅が激しい",
     "Weakness_EN": "Mood swings are extremely wide-ranging",
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "角に丸みのある白い箱形",
+            "value_EN": "White box shape with rounded corners"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "正面の大きな円形レンズに収まる単眼",
+            "value_EN": "Single eye set in a large round lens on the front"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "青緑色",
+            "value_EN": "Cyan"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ヒステリシス記号入りのインバータの記号6つ",
+            "value_EN": "Six inverter symbols, each with a hysteresis mark"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-74x14-circuit",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Count",
+            "value_Num": 2
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "つま先のある足と、踵の車輪",
+            "value_EN": "Feet with toes and a wheel at each heel"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 7274IS14」",
+            "value_EN": "Model number 'AM-LG 7274IS14' in Latin letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x14-model",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面",
+            "value_EN": "Top of the head; top of the sphere in Core Mode"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「14」",
+            "value_EN": "Arabic numerals '14'"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x14-number",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面。武装姿の外装には入らない",
+            "value_EN": "Top of the head; top of the sphere in Core Mode. Absent from the Armed Body exterior"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ラストラステクニカ-インストゥルメントのロゴ",
+            "value_EN": "Logo of LustrousTechnica Instrument"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-LTI",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "装甲がそのまま球面になる、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter whose armor itself forms the surface"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "キリル文字の型番「АМ-ЛГ 7274ИС14」",
+            "value_EN": "Model number 'АМ-ЛГ 7274ИС14' in Cyrillic letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x14-modelRU",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「74」を小さく組み、右に大きく「14」を並べた番号",
+            "value_EN": "Small '72' stacked over '74', followed by a large '14' on the right"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x14-stack",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      }
+    ],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "状態を切り下げ/切り上げする",
@@ -324,8 +1396,6 @@
     "Name_EN": "QuantaNA'",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS20/rough-standard_unarmed",
-        "7274IS20/refined-transformation",
         "7274IS20/vrm-transformation",
         "7274IS20/vrm-rear-deployment",
         "7274IS20/vrm-armored-mechanism",
@@ -347,6 +1417,187 @@
     "Weight_kg": [
       { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 270, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "角に丸みのある白い箱形",
+            "value_EN": "White box shape with rounded corners"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に収まる円形の単眼",
+            "value_EN": "Single round eye set in a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "青緑色",
+            "value_EN": "Cyan"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "4入力NANDゲートの記号2つ",
+            "value_EN": "Two 4-input NAND gate symbols"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-74x20-circuit",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Count",
+            "value_Num": 2
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "底の平たい足",
+            "value_EN": "Flat-soled feet"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 7274IS20」",
+            "value_EN": "Model number 'AM-LG 7274IS20' in Latin letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x20-model",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面",
+            "value_EN": "Top of the head; top of the sphere in Core Mode"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「20」",
+            "value_EN": "Arabic numerals '20'"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x20-number",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面。武装姿の外装には入らない",
+            "value_EN": "Top of the head; top of the sphere in Core Mode. Absent from the Armed Body exterior"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ラストラステクニカ-インストゥルメントのロゴ",
+            "value_EN": "Logo of LustrousTechnica Instrument"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-LTI",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "装甲がそのまま球面になる、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter whose armor itself forms the surface"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "キリル文字の型番「АМ-ЛГ 7274ИС20」",
+            "value_EN": "Model number 'АМ-ЛГ 7274ИС20' in Cyrillic letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x20-modelRU",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「74」を小さく組み、右に大きく「20」を並べた番号",
+            "value_EN": "Small '72' stacked over '74', followed by a large '20' on the right"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x20-stack",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
@@ -375,8 +1626,6 @@
     "Name_EN": "Tr'rieNOR",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS27/rough-standard_unarmed",
-        "7274IS27/refined-transformation",
         "7274IS27/vrm-transformation",
         "7274IS27/vrm-rear-deployment",
         "7274IS27/vrm-armored-mechanism",
@@ -398,6 +1647,187 @@
     "Weight_kg": [
       { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 225, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "角に丸みのある白い箱形",
+            "value_EN": "White box shape with rounded corners"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に並ぶ3つの円形センサー",
+            "value_EN": "3 round sensors in a row inside a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "青緑色",
+            "value_EN": "Cyan"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "3入力NORゲートの記号3つ",
+            "value_EN": "Three 3-input NOR gate symbols"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-74x27-circuit",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Count",
+            "value_Num": 3
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "各脚の先に輪形のホバー装置",
+            "value_EN": "A ring-shaped hover unit at the end of each leg"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 7274IS27」",
+            "value_EN": "Model number 'AM-LG 7274IS27' in Latin letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x27-model",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面",
+            "value_EN": "Top of the head; top of the sphere in Core Mode"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「27」",
+            "value_EN": "Arabic numerals '27'"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x27-number",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面。武装姿の外装には入らない",
+            "value_EN": "Top of the head; top of the sphere in Core Mode. Absent from the Armed Body exterior"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ラストラステクニカ-インストゥルメントのロゴ",
+            "value_EN": "Logo of LustrousTechnica Instrument"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-LTI",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "装甲がそのまま球面になる、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter whose armor itself forms the surface"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "キリル文字の型番「АМ-ЛГ 7274ИС27」",
+            "value_EN": "Model number 'АМ-ЛГ 7274ИС27' in Cyrillic letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x27-modelRU",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「74」を小さく組み、右に大きく「27」を並べた番号",
+            "value_EN": "Small '72' stacked over '74', followed by a large '27' on the right"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x27-stack",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
@@ -426,8 +1856,6 @@
     "Name_EN": "OctaNA'",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS30/rough-standard_unarmed",
-        "7274IS30/refined-transformation",
         "7274IS30/vrm-transformation",
         "7274IS30/vrm-rear-deployment",
         "7274IS30/vrm-armored-mechanism",
@@ -449,6 +1877,187 @@
     "Weight_kg": [
       { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 270, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "八角形の白い箱形",
+            "value_EN": "White octagonal box shape"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に収まる円形の単眼",
+            "value_EN": "Single round eye set in a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "青緑色",
+            "value_EN": "Cyan"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "8入力NANDゲートの記号1つ",
+            "value_EN": "One 8-input NAND gate symbol"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-74x30-circuit",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Count",
+            "value_Num": 2
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "左右の足に4輪ずつと、後ろに1輪の車輪",
+            "value_EN": "Four wheels on each foot, plus one wheel at the rear"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 7274IS30」",
+            "value_EN": "Model number 'AM-LG 7274IS30' in Latin letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x30-model",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面",
+            "value_EN": "Top of the head; top of the sphere in Core Mode"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「30」",
+            "value_EN": "Arabic numerals '30'"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x30-number",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面。武装姿の外装には入らない",
+            "value_EN": "Top of the head; top of the sphere in Core Mode. Absent from the Armed Body exterior"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ラストラステクニカ-インストゥルメントのロゴ",
+            "value_EN": "Logo of LustrousTechnica Instrument"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-LTI",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "装甲がそのまま球面になる、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter whose armor itself forms the surface"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "キリル文字の型番「АМ-ЛГ 7274ИС30」",
+            "value_EN": "Model number 'АМ-ЛГ 7274ИС30' in Cyrillic letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x30-modelRU",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「74」を小さく組み、右に大きく「30」を並べた番号",
+            "value_EN": "Small '72' stacked over '74', followed by a large '30' on the right"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x30-stack",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
@@ -593,8 +2202,6 @@
     "Name_EN": "Friplop",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS112/rough-standard_unarmed",
-        "7274IS112/refined-transformation",
         "7274IS112/vrm-transformation",
         "7274IS112/vrm-rear-deployment",
         "7274IS112/vrm-armored-mechanism",
@@ -616,6 +2223,187 @@
     "Weight_kg": [
       { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 252, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "角に丸みのある白い箱形",
+            "value_EN": "White box shape with rounded corners"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に並ぶ2つの円形センサー",
+            "value_EN": "2 round sensors in a row inside a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "右が橙色、左が青緑色",
+            "value_EN": "Amber on the right, cyan on the left"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "JKフリップフロップの記号2つ",
+            "value_EN": "Two JK flip-flop symbols"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-74x112-circuit",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Count",
+            "value_Num": 4
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "各脚に導線と2つの出力の意匠",
+            "value_EN": "A trace and a two-output motif on each leg"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 7274IS112」",
+            "value_EN": "Model number 'AM-LG 7274IS112' in Latin letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x112-model",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面",
+            "value_EN": "Top of the head; top of the sphere in Core Mode"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「112」",
+            "value_EN": "Arabic numerals '112'"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x112-number",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面。武装姿の外装には入らない",
+            "value_EN": "Top of the head; top of the sphere in Core Mode. Absent from the Armed Body exterior"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ラストラステクニカ-インストゥルメントのロゴ",
+            "value_EN": "Logo of LustrousTechnica Instrument"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-LTI",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "装甲がそのまま球面になる、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter whose armor itself forms the surface"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "キリル文字の型番「АМ-ЛГ 7274ИС112」",
+            "value_EN": "Model number 'АМ-ЛГ 7274ИС112' in Cyrillic letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x112-modelRU",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「74」を小さく組み、右に大きく「112」を並べた番号",
+            "value_EN": "Small '72' stacked over '74', followed by a large '112' on the right"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x112-stack",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "R" },
     "LogicspecStats": {
@@ -674,9 +2462,6 @@
     "Name_RU": "Арит",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS181/stage2-setting-20261204",
-        "7274IS181/stage3-standard_unarmed-20261204",
-        "7274IS181/stage3-armored-20261204",
         "7274IS181/vrm-transformation",
         "7274IS181/vrm-rear-deployment",
         "7274IS181/vrm-armored-mechanism",
@@ -712,6 +2497,223 @@
     "Strength_EN": "Intellectually capable",
     "Weakness_JP": "指示をするための制約が多い",
     "Weakness_EN": "Many constraints for giving instructions",
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "角に丸みのある白い箱形",
+            "value_EN": "White box shape with rounded corners"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に収まる円形の単眼",
+            "value_EN": "Single round eye set in a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "青緑色",
+            "value_EN": "Cyan"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "4つの出力ランプと、その下を通る桁上げの線",
+            "value_EN": "Four output lamps with a carry line running beneath them"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-74x181-circuit",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Arm", "#BodyPart_Leg"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "2本の腕を持ち、脚の代わりに左右の側面へ大型ホイールを1輪ずつ備える",
+            "value_EN": "Two arms, with one large wheel on each side of the body in place of legs"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 7274IS181」",
+            "value_EN": "Model number 'AM-LG 7274IS181' in Latin letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x181-model",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面",
+            "value_EN": "Top of the head; top of the sphere in Core Mode"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「181」",
+            "value_EN": "Arabic numerals '181'"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x181-number",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面。武装姿の外装には入らない",
+            "value_EN": "Top of the head; top of the sphere in Core Mode. Absent from the Armed Body exterior"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ラストラステクニカ-インストゥルメントのロゴ",
+            "value_EN": "Logo of LustrousTechnica Instrument"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-LTI",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "装甲がそのまま球面になる、直径約35cmの球体。左右の側面の大半を大型ホイールが占める",
+            "value_EN": "Sphere about 35 cm in diameter whose armor itself forms the surface; the large wheels take up most of its left and right sides"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "キリル文字の型番「АМ-ЛГ 7274ИС181」",
+            "value_EN": "Model number 'АМ-ЛГ 7274ИС181' in Cyrillic letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x181-modelRU",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Arm"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Count",
+            "value_Num": 2
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "前腕がガトリング砲になった腕",
+            "value_EN": "Arms whose forearms are Gatling guns"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Count",
+            "value_Num": 2
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "下腿が履帯になった脚",
+            "value_EN": "Legs whose lower halves are caterpillar tracks"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「74」を小さく組み、右に大きく「181」を並べた番号",
+            "value_EN": "Small '72' stacked over '74', followed by a large '181' on the right"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x181-stack",
+        "Note_JP": null,
+        "Note_EN": null
+      }
+    ],
     "Summary_JP": "（補足：現在公開している公式漫画で登場する当キャラクターのキリル銘板では「Ариф」と呼称名が表記されているが、これは誤植で正しくは「Арит」である。）",
     "Summary_EN": "(Note: In the official manga currently published, the Cyrillic nameplate of this character shows \"Ариф\", which is a typographical error. Because this English name is \"Arith\", the corresponding Cyrillic name should be \"Арит\")",
     "ExistingRarity": { "Rarity": "SSR" },
@@ -731,7 +2733,10 @@
     },
     "VRMs": {
       "normalBodyWip_VRMPath": ["7274IS181/7274IS181-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS181/7274IS181-Armored-WIP", "7274IS181/181-182-dock.glb"]
+      "armedBodyWip_VRMPath": [
+        "7274IS181/7274IS181-Armored-WIP",
+        "7274IS181/181-182-dock.glb"
+      ]
     }
   },
   {
@@ -742,13 +2747,8 @@
     "Name_RU": "Лука",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS182/stage2-setting-20261204",
-        "7274IS182/stage3-armored-20261204",
         "7274IS182/vrm-transformation",
-        "7274IS182/vrm-standard_unarmed-retake",
         "7274IS182/vrm-rear-deployment",
-        "7274IS182/vrm-standard_unarmed-comic",
-        "7274IS182/vrm-standard_unarmed-auxlimbs",
         "7274IS182/vrm-armored-mechanism",
         "7274IS182/vrm-armored-pose"
       ],
@@ -781,6 +2781,187 @@
     "Strength_EN": "Skilled at organizing",
     "Weakness_JP": "単体行動や自己判断が苦手",
     "Weakness_EN": "Poor at acting alone or making independent judgments",
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "角に丸みのある白い箱形",
+            "value_EN": "White box shape with rounded corners"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に収まる円形の単眼",
+            "value_EN": "Single round eye set in a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "青緑色",
+            "value_EN": "Cyan"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "2本・3本・4本の縦線を1組ずつ並べ、それぞれの下に横線を引いた桁上げの表示",
+            "value_EN": "Carry display with groups of two, three, and four vertical bars, each underlined by a horizontal bar"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-74x182-circuit",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Count",
+            "value_Num": 4
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "四脚で移動する",
+            "value_EN": "Moves on four legs"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 7274IS182」",
+            "value_EN": "Model number 'AM-LG 7274IS182' in Latin letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x182-model",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面",
+            "value_EN": "Top of the head; top of the sphere in Core Mode"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「182」",
+            "value_EN": "Arabic numerals '182'"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x182-number",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面。武装姿の外装には入らない",
+            "value_EN": "Top of the head; top of the sphere in Core Mode. Absent from the Armed Body exterior"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ラストラステクニカ-インストゥルメントのロゴ",
+            "value_EN": "Logo of LustrousTechnica Instrument"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-LTI",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "装甲がそのまま球面になる、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter whose armor itself forms the surface"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "キリル文字の型番「АМ-ЛГ 7274ИС182」",
+            "value_EN": "Model number 'АМ-ЛГ 7274ИС182' in Cyrillic letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x182-modelRU",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「74」を小さく組み、右に大きく「182」を並べた番号",
+            "value_EN": "Small '72' stacked over '74', followed by a large '182' on the right"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x182-stack",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      }
+    ],
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "アリスメティアの能力を拡張する",
@@ -798,7 +2979,10 @@
     },
     "VRMs": {
       "normalBodyWip_VRMPath": ["7274IS182/7274IS182-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS182/7274IS182-Armored-WIP", "7274IS181/181-182-dock.glb"]
+      "armedBodyWip_VRMPath": [
+        "7274IS182/7274IS182-Armored-WIP",
+        "7274IS181/181-182-dock.glb"
+      ]
     }
   },
   {
@@ -866,8 +3050,6 @@
     "Name_EN": "Octoflipper",
     "Images": {
       "mechaWip_PNGPath": [
-        "7274IS273/rough-standard_unarmed",
-        "7274IS273/refined-transformation",
         "7274IS273/vrm-transformation",
         "7274IS273/vrm-rear-deployment",
         "7274IS273/vrm-armored-mechanism",
@@ -889,6 +3071,187 @@
     "Weight_kg": [
       { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 273, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "角に丸みのある白い箱形",
+            "value_EN": "White box shape with rounded corners"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に並ぶ4つの円形センサー",
+            "value_EN": "4 round sensors in a row inside a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "青緑色",
+            "value_EN": "Cyan"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "D型フリップフロップ8つと、共通のクロック線・クリア線",
+            "value_EN": "Eight D-type flip-flops with shared clock and clear lines"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-74x273-circuit",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Count",
+            "value_Num": 4
+          },
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "各脚に2輪ずつの車輪",
+            "value_EN": "Two wheels on each leg"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 7274IS273」",
+            "value_EN": "Model number 'AM-LG 7274IS273' in Latin letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x273-model",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面",
+            "value_EN": "Top of the head; top of the sphere in Core Mode"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「273」",
+            "value_EN": "Arabic numerals '273'"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x273-number",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面。武装姿の外装には入らない",
+            "value_EN": "Top of the head; top of the sphere in Core Mode. Absent from the Armed Body exterior"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ラストラステクニカ-インストゥルメントのロゴ",
+            "value_EN": "Logo of LustrousTechnica Instrument"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-LTI",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "装甲がそのまま球面になる、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter whose armor itself forms the surface"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "キリル文字の型番「АМ-ЛГ 7274ИС273」",
+            "value_EN": "Model number 'АМ-ЛГ 7274ИС273' in Cyrillic letters"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x273-modelRU",
+        "Note_JP": null,
+        "Note_EN": null
+      },
+      {
+        "Formation": "armedBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「74」を小さく組み、右に大きく「273」を並べた番号",
+            "value_EN": "Small '72' stacked over '74', followed by a large '273' on the right"
+          }
+        ],
+        "img_PNGName": "attr_tagUAL-74x273-stack",
+        "Note_JP": "制作途中の3Dモデルに準拠",
+        "Note_EN": "Based on the work-in-progress 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
@@ -1551,7 +3914,10 @@
     "Name_EN": "Nixee",
     "Name_RU": "Никси",
     "Images": {
-      "mechaWip_PNGPath": ["755IU.ID1/rough-standard_unarmed", "755IU.ID1/refined-transformation"]
+      "mechaWip_PNGPath": [
+        "7IU55-ID1/rough-standard_unarmed",
+        "7IU55-ID1/refined-transformation"
+      ]
     },
     "FormalName_JP": "755IU[755ИУ]オートマトンИД型1番機：ニッキー(7274オートマトン141番機互換)",
     "FormalName_EN": "755IU[755ИУ]Series Automaton #ИД1: Nixee(compatible 7274Series Automaton #141)",

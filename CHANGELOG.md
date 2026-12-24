@@ -1,5 +1,13 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 7274オートマトンに外見詳細・刻印の画像・共通配色を追加した（2026-12-25）
+
+- `data/Works_UnauthedLogica/VarsDef/enum_CommonColor.json` に共通配色 15 色を置き、作品の `db_meta.json` の `General.$VarsDef.$EnumDef_CommonColor` から読むようにした。対象は 7400 シリーズの IC がモチーフの 7274オートマトン（`LogicSeries` が `74x`）だけで、色名に「（7274オートマトン・7400シリーズ）」と書いて範囲を示す。4000系・4500系、キリルシリーズ、人形兵ゼロイドには当てない。色は制作途中の VRM の材質色から取った。
+- `dict_Formation.json` と `#Dict_Formation` を追加した。形態は `normalBody`（通常姿）・`coreMode`（コアモード）・`armedBody`（武装姿）の 3 つ。
+- 74x の 13 機に `AppearanceDetail` を入力し、キャラシートに出すため `data/db_meta.json` の `#Works_UnauthedLogica.$DetailLayout.subFields` へ `AppearanceDetail` を足した。
+- 番号・型番（ラテン文字／キリル文字）・72／74 を 2 段に組んだ番号・ロゴ・胸の回路記号の PNG を `Images/DB_PrimaryMobs/attr/{emblem,tag}/` に 66 枚置いた。番号と型番の字形は PenchantManufacture（RadianN_kswg、CC BY 4.0）。
+- **下流への影響**　`tools/patch-colorpalette.mjs` と `tools/extract-palette.mjs` は `$EnumDef_CommonColor` を作品単位で読むため、アンオースドロジカの全 DB で、この 15 色に一致する色が個別配色の候補から外れる。
+
 ### アンオースドロジカに 3D モデルの欄を追加し、3D ビューアで変形アニメーションを再生できるようにした（2026-12-23）
 
 - `data/Works_UnauthedLogica/DataBases/db_type.json` に `VRMs.normalBodyWip_VRMPath`（通常姿）と `VRMs.armedBodyWip_VRMPath`（武装姿）（どちらも `#VRMFilePath[]`、`isAIGeneration: true`、`isWIP: true`、`AI_Optout: null`）を追加し、`data/db_meta.json` の `#Works_UnauthedLogica.$DetailLayout.subFields` に `VRMs` を足した。ファイルの置き場所は `data/Works_UnauthedLogica/VRMs/DB_<DbName>/normalBodyWip/<相対パス>.vrm` と `armedBodyWip/<相対パス>.vrm` と同名の `.png`。この変更ではレコードとファイルは足していない。
