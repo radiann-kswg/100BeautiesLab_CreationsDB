@@ -19,6 +19,8 @@
 
 ## 残り
 
-- 13 機の変形シーケンスは登録済み（User 依頼 2026-12-25「個体別に書き出す」。登録済みの `normalBodyWip` の VRM から、`.cache/7274-transform/render.py` で GPU 描画）。181 は旧版の VRM からの動画なので、新版の VRM が入ったら描き直す。ほかの機体も VRM を差し替えたら描き直す。
-- 武装姿の動作も登録済み（User 依頼 2026-12-25。`.cache/7274-transform/arm.py`）。登録済みの武装姿 VRM からの動画なので、新版の VRM が入ったら描き直す。
+- 13 機の変形シーケンスは登録済み（User 依頼 2026-12-25「個体別に書き出す」。登録済みの `normalBodyWip` の VRM から、`.cache/7274-transform/render.py` で GPU 描画）。VRM を差し替えたら描き直す。
+- 武装姿の動作も登録済み（User 依頼 2026-12-25。`.cache/7274-transform/arm.py`）。VRM を差し替えたら描き直す。
+- Codex の WIP16（CharacterVRMs `codex-training` 8a6c974、未 push）から、181 の通常姿と武装姿 13 機の VRM を差し替え、サムネイル 14 枚と動画 14 本を描き直した（User 承認 2026-12-25）。
+- 合体の `181-182-dock.glb`・png・mp4 も、差し替えた 181・182 の武装姿 VRM から作り直した（User 依頼 2026-12-25。`.cache/7274-transform/dock.py`。動きは CharacterVRMs の `WIP10/dock07.py`、新しい腕への読み替えは `ArmedKit/tools/dockmotion.py`）。181 と 182 の部品の交差は 6 コマおき 35 コマで 0 組。182 の中では、130 コマ付近で肩の箱が後ろ脚の付け根を通る（ArmedKit の README に記録済みの課題）。
 - `characters.css.map` は VS Code の Live Sass Compiler で再生成する。
