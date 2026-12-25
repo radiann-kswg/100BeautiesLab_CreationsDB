@@ -293,6 +293,7 @@
         "subFields": [
           "ExistingRarity",
           "LogicspecStats",
+          "AppearanceDetail",
           "ConversationPattern",
           "VRMs",
           "AnotherVersions_DBLink",
