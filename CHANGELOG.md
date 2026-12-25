@@ -1,5 +1,11 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### キャラシートの直リンクと Git 履歴のテストを修正した（2026-12-25）
+
+- アンオースドロジカの `K155` が複数件になったため、系統だけで識別できる場合と番号も要る場合の両方で、直リンクの生成と照合を検証する。
+- Git の履歴と浅いクローンを使う `notify` のテストだけ、Windows での実行時間を考慮して上限を 20 秒にした。
+- **下流への影響**　変更はテストと記録に限る。画面・API・データの更新は不要。
+
 ### キャラシートに動画（MP4）の欄を追加し、ループ再生の有無を指定できるようにした（2026-12-25）
 
 - 型 `#MP4FilePath` とコンテナ `MP4s.<category>_MP4Path` を追加した。`data/Works_UnauthedLogica/DataBases/db_type.json` に `MP4s.transformWip_MP4Path`（変形シーケンス）と `MP4s.armedMotionWip_MP4Path`（コアモード格納・合体など武装姿の動作）を宣言し、`data/db_meta.json` の `#Works_UnauthedLogica.$DetailLayout.subFields` に `MP4s` を足した。ファイルの置き場所は `data/Works_UnauthedLogica/MP4s/DB_<DbName>/transformWip/<相対パス>.mp4` と `armedMotionWip/<相対パス>.mp4`。どちらも配列で複数本を並べられる。7274オートマトン 13 機のレコードへ、変形シーケンスの動画を 1 本ずつ登録した（登録済みの通常姿 VRM から描き出した 1080×1080・24fps・8.5 秒。`armedMotionWip_MP4Path` には、コアモードの出し入れを 13 機に 1 本ずつ、181 と 182 の合体を両方のレコードに登録した。どちらも登録済みの武装姿 VRM と `181-182-dock.glb` から描き出した）。
