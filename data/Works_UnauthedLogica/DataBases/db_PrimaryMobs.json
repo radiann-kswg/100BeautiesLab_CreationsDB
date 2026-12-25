@@ -4,6 +4,7 @@
     "Progress": "stillTentative",
     "Name_JP": "ノアンド",
     "Name_EN": "InvAND",
+    "Name_RU": "Инванд",
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS00/vrm-transformation",
@@ -17,6 +18,7 @@
     "CodeName_JP": "72IS00:NAND",
     "CodeName_EN": "72IS00:NAND",
     "ModelNumber": "AM-LG 7274IS00",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС00",
     "ModelName_JP": "汎用オートマトン7274IS00",
     "ModelName_EN": "General-Purpose Automaton 7274IS00",
     "Class": ["ベーシックコモンズ"],
@@ -234,6 +236,7 @@
     "Progress": "stillTentative",
     "Name_JP": "インベルト",
     "Name_EN": "Inverts",
+    "Name_RU": "Инвертс",
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS05/vrm-transformation",
@@ -247,6 +250,7 @@
     "CodeName_JP": "72IS05:オープンコレクタインバート",
     "CodeName_EN": "72IS05:OpenCollectorInvert",
     "ModelNumber": "AM-LG 7274IS05",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС05",
     "ModelName_JP": "汎用オートマトン7274IS05",
     "ModelName_EN": "General-Purpose Automaton 7274IS05",
     "Class": ["ベーシックコモンズ"],
@@ -464,6 +468,7 @@
     "Progress": "stillTentative",
     "Name_JP": "インヴァ",
     "Name_EN": "Inva",
+    "Name_RU": "Инва",
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS06/vrm-transformation",
@@ -477,6 +482,7 @@
     "CodeName_JP": "72IS06:オープンコレクタインバートドライブ",
     "CodeName_EN": "72IS06:OpenCollectorInvertDrive",
     "ModelNumber": "AM-LG 7274IS06",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС06",
     "ModelName_JP": "汎用オートマトン7274IS06",
     "ModelName_EN": "General-Purpose Automaton 7274IS06",
     "Class": ["ベーシックコモンズ"],
@@ -694,6 +700,7 @@
     "Progress": "stillTentative",
     "Name_JP": "バッファロ",
     "Name_EN": "Buffero",
+    "Name_RU": "Буфферо",
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS07/vrm-transformation",
@@ -707,6 +714,7 @@
     "CodeName_JP": "72IS07:オープンコレクタバッファドライブ",
     "CodeName_EN": "72IS07:OpenCollectorBufferDrive",
     "ModelNumber": "AM-LG 7274IS07",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС07",
     "ModelName_JP": "汎用オートマトン7274IS07",
     "ModelName_EN": "General-Purpose Automaton 7274IS07",
     "Class": ["ベーシックバッファーズ"],
@@ -924,6 +932,7 @@
     "Progress": "stillTentative",
     "Name_JP": "トラインアンド",
     "Name_EN": "Tri'nAND",
+    "Name_RU": "Трайнанд",
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS11/vrm-transformation",
@@ -937,6 +946,7 @@
     "CodeName_JP": "72IS11:トリプルトライAND",
     "CodeName_EN": "72IS11:TripleTriAND",
     "ModelNumber": "AM-LG 7274IS11",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС11",
     "ModelName_JP": "汎用オートマトン7274IS11",
     "ModelName_EN": "General-Purpose Automaton 7274IS11",
     "Class": ["ベーシックコモンズ"],
@@ -1154,6 +1164,7 @@
     "Progress": "stillTentative",
     "Name_JP": "シュミッツ",
     "Name_EN": "Schmittz",
+    "Name_RU": "Шмитц",
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS14/vrm-transformation",
@@ -1167,6 +1178,7 @@
     "CodeName_JP": "72IS14:シュミットトリガインバート",
     "CodeName_EN": "72IS14:Schmitt-triggerInvert",
     "ModelNumber": "AM-LG 7274IS14",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС14",
     "ModelName_JP": "汎用オートマトン7274IS14",
     "ModelName_EN": "General-Purpose Automaton 7274IS14",
     "Class": ["ベーシックコモンズ"],
@@ -1394,6 +1406,7 @@
     "Progress": "stillTentative",
     "Name_JP": "クオンタナ",
     "Name_EN": "QuantaNA'",
+    "Name_RU": "Квантана",
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS20/vrm-transformation",
@@ -1407,6 +1420,7 @@
     "CodeName_JP": "72IS20:デュアルクオンタNAND",
     "CodeName_EN": "72IS20:DualQuantaNAND",
     "ModelNumber": "AM-LG 7274IS20",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС20",
     "ModelName_JP": "汎用オートマトン7274IS20",
     "ModelName_EN": "General-Purpose Automaton 7274IS20",
     "Class": ["ベーシックコモンズ"],
@@ -1624,6 +1638,7 @@
     "Progress": "stillTentative",
     "Name_JP": "トリーノア",
     "Name_EN": "Tr'rieNOR",
+    "Name_RU": "Тринор",
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS27/vrm-transformation",
@@ -1637,6 +1652,7 @@
     "CodeName_JP": "72IS27:トリプルトライNOR",
     "CodeName_EN": "72IS27:TripleTriNOR",
     "ModelNumber": "AM-LG 7274IS27",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС27",
     "ModelName_JP": "汎用オートマトン7274IS27",
     "ModelName_EN": "General-Purpose Automaton 7274IS27",
     "Class": ["ベーシックコモンズ"],
@@ -1854,6 +1870,7 @@
     "Progress": "stillTentative",
     "Name_JP": "オクタナ",
     "Name_EN": "OctaNA'",
+    "Name_RU": "Октана",
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS30/vrm-transformation",
@@ -1867,6 +1884,7 @@
     "CodeName_JP": "72IS30:オクタNAND",
     "CodeName_EN": "72IS30:OctaNAND",
     "ModelNumber": "AM-LG 7274IS30",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС30",
     "ModelName_JP": "汎用オートマトン7274IS30",
     "ModelName_EN": "General-Purpose Automaton 7274IS30",
     "Class": ["ベーシックコモンズ"],
@@ -2200,6 +2218,7 @@
     "Progress": "stillTentative",
     "Name_JP": "フリップロ",
     "Name_EN": "Friplop",
+    "Name_RU": "Фриплоп",
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS112/vrm-transformation",
@@ -2213,6 +2232,7 @@
     "CodeName_JP": "72IS112:JKフリップフロップ-ネガティブエッヂ",
     "CodeName_EN": "72IS112:JK-FlipFlop-NegativeEdge",
     "ModelNumber": "AM-LG 7274IS112",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС112",
     "ModelName_JP": "汎用オートマトン7274IS112",
     "ModelName_EN": "General-Purpose Automaton 7274IS112",
     "Class": ["メモリカ"],
@@ -3048,6 +3068,7 @@
     "Progress": "stillTentative",
     "Name_JP": "オクトフリッパー",
     "Name_EN": "Octoflipper",
+    "Name_RU": "Октофлиппер",
     "Images": {
       "mechaWip_PNGPath": [
         "7274IS273/vrm-transformation",
@@ -3061,6 +3082,7 @@
     "CodeName_JP": "72IS273:オクタルDフリップフロップ",
     "CodeName_EN": "72IS273:OctalD-FlipFlop",
     "ModelNumber": "AM-LG 7274IS273",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС273",
     "ModelName_JP": "汎用オートマトン7274IS273",
     "ModelName_EN": "General-Purpose Automaton 7274IS273",
     "Class": ["メモリカ"],
