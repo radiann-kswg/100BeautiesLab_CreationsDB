@@ -3411,10 +3411,10 @@
   {
     "Logic": { "LogicSeries": "74x", "Num": 381 },
     "Progress": "notProceeded",
-    "Name_JP": "アリス Mk.3",
-    "Name_EN": "Alice Mk.3",
-    "FormalName_JP": "7274オートマトン381番機：アリス Mk.3",
-    "FormalName_EN": "7274Series Automaton #381: Alice Mk.3",
+    "Name_JP": "アリス Mk.2",
+    "Name_EN": "Alice Mk.2",
+    "FormalName_JP": "7274オートマトン381番機：アリス Mk.2",
+    "FormalName_EN": "7274Series Automaton #381: Alice Mk.2",
     "CodeName_JP": "72IS381:アリスメティカ(キャリー生成・伝播型)",
     "CodeName_EN": "72IS381:Arithmetica(CarryGenerate/PropagateType)",
     "ModelNumber": "AM-LG 7274IS381",
@@ -3448,10 +3448,10 @@
   {
     "Logic": { "LogicSeries": "74x", "Num": 382 },
     "Progress": "notProceeded",
-    "Name_JP": "ルッカ Mk.3",
-    "Name_EN": "Lukka Mk.3",
-    "FormalName_JP": "7274オートマトン382番機：ルッカ Mk.3",
-    "FormalName_EN": "7274Series Automaton #382: Lukka Mk.3",
+    "Name_JP": "ルッカ Mk.2",
+    "Name_EN": "Lukka Mk.2",
+    "FormalName_JP": "7274オートマトン382番機：ルッカ Mk.2",
+    "FormalName_EN": "7274Series Automaton #382: Lukka Mk.2",
     "CodeName_JP": "72IS382:アリスメティカ(リップルキャリー型)",
     "CodeName_EN": "72IS382:Arithmetica(RippleCarryType)",
     "ModelNumber": "AM-LG 7274IS382",
@@ -4036,14 +4036,14 @@
     "Name_EN": "ChetyrNor",
     "Name_RU": "ЧетырНор",
     "Images": {},
-    "FormalName_JP": "755IU[755ИУ]オートマトンЛЕ型2番機：チェティルノール(7274オートマトン50番機互換)",
-    "FormalName_EN": "755IU[755ИУ]Series Automaton #ЛЕ2: ChetyrNor(compatible 7274Series Automaton #50)",
-    "CodeName_JP": "72IS50:デュアルAND-ORインバート",
-    "CodeName_EN": "72IS50:QuadDualAND-OR-Invert",
+    "FormalName_JP": "755IU[755ИУ]オートマトンЛЕ型2番機：チェティルノール(7274オートマトン23番機互換)",
+    "FormalName_EN": "755IU[755ИУ]Series Automaton #ЛЕ2: ChetyrNor(compatible 7274Series Automaton #23)",
+    "CodeName_JP": "72IS23:デュアルクオンタNOR",
+    "CodeName_EN": "72IS23:DualQuantaNOR",
     "ModelNumber": "AM-LG 755IU.LE2",
     "ModelNumber_RU": "АМ-ЛГ 755ИУ.ЛЕ2",
-    "ModelName_JP": "汎用オートマトン755IU.LE2(7274IS50互換)\n汎用オートマトン755ИУ.ЛЕ2(7274IS50互換)",
-    "ModelName_EN": "General-Purpose Automaton 755IU.LE2 (7274IS50-compatible)\nGeneral-Purpose Automaton 755ИУ.ЛЕ2 (7274IS50-compatible)",
+    "ModelName_JP": "汎用オートマトン755IU.LE2(7274IS23互換)\n汎用オートマトン755ИУ.ЛЕ2",
+    "ModelName_EN": "General-Purpose Automaton 755IU.LE2 (7274IS23-compatible)\nGeneral-Purpose Automaton 755ИУ.ЛЕ2",
     "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
     "Class": ["キリルマトンズ", "コンプレクスロジカ"],
     "Height_cm": [
@@ -4056,14 +4056,15 @@
     ],
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
-      "LogicspecAbout_JP": "真を検知し偽に欺く。チェティラッシレ(ЛР型1番機)と合体可能",
+      "LogicspecAbout_JP": "真を検知し偽に欺く。チェティラッシレ(ЛД型1番機)と合体可能",
       "LogicspecAbout_EN": "Detects TRUE and deceives FALSE; can combine with ChetyRasshire(#ЛД1)",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
-          "TopicValue": "K155ЛР3",
-          "value_JP": "拡張可能NORゲート",
-          "value_EN": "Expandable NOR gate",
+          "TopicValue": "K155LE2",
+          "TopicValue_RU": "К155ЛЕ2",
+          "value_JP": "拡張可能4入力NORゲート2回路（ストローブ付き）",
+          "value_EN": "Expandable dual 4-input NOR gate with strobe",
           "about_JP": "74x23互換",
           "about_EN": "Compatible with 74x23"
         }
@@ -4074,18 +4075,18 @@
     "Logic": { "LogicSeries": "K155", "Num": "LR1" },
     "LogicAlt": { "LogicSeries": "74x", "Num": 50 },
     "Progress": "notProceeded",
-    "Name_JP": "ナノア",
-    "Name_EN": "NAn-or",
-    "Name_RU": "Нанор",
+    "Name_JP": "ナノール",
+    "Name_EN": "NAnOr",
+    "Name_RU": "НАнОр",
     "Images": {},
-    "FormalName_JP": "7IU55[7ИУ55]オートマトンЛР型1番機：ナノア(7274オートマトン50番機互換)",
-    "FormalName_EN": "7IU55[7ИУ55]Series Automaton #ЛР1: NAn-or(compatible 7274Series Automaton #50)",
+    "FormalName_JP": "755IU[755ИУ]オートマトンЛР型1番機：ナノール(7274オートマトン50番機互換)",
+    "FormalName_EN": "755IU[755ИУ]Series Automaton #ЛР1: NAnOr(compatible 7274Series Automaton #50)",
     "CodeName_JP": "72IS50:デュアルAND-ORインバート",
-    "CodeName_EN": "72IS50:QuadDualAND-OR-Invert",
-    "ModelNumber": "AM-LG 7IU55.LR1",
-    "ModelNumber_RU": "АМ-ЛГ 7ИУ55.ЛР1",
-    "ModelName_JP": "汎用オートマトン7IU55.LR1(7274IS50互換)\n汎用オートマトン7ИУ55.ЛР1(7274IS50互換)",
-    "ModelName_EN": "General-Purpose Automaton 7IU55.LR1 (7274IS50-compatible)\nGeneral-Purpose Automaton 7ИУ55.ЛР1 (7274IS50-compatible)",
+    "CodeName_EN": "72IS50:DualAND-OR-Invert",
+    "ModelNumber": "AM-LG 755IU.LR1",
+    "ModelNumber_RU": "АМ-ЛГ 755ИУ.ЛР1",
+    "ModelName_JP": "汎用オートマトン755IU.LR1(7274IS50互換)\n汎用オートマトン755ИУ.ЛР1",
+    "ModelName_EN": "General-Purpose Automaton 755IU.LR1 (7274IS50-compatible)\nGeneral-Purpose Automaton 755ИУ.ЛР1",
     "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
     "Class": ["キリルマトンズ", "コンプレクスロジカ"],
     "Height_cm": [
@@ -4098,16 +4099,17 @@
     ],
     "ExistingRarity": { "Rarity": "SR+" },
     "LogicspecStats": {
-      "LogicspecAbout_JP": "反転統括する。チェティラッシレ(ЛР型1番機)と合体可能",
+      "LogicspecAbout_JP": "反転統括する。チェティラッシレ(ЛД型1番機)と合体可能",
       "LogicspecAbout_EN": "Integrates with inversion; can combine with ChetyRasshire(#ЛД1)",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
-          "TopicValue": "K155ЛР3",
+          "TopicValue": "K1LR551",
+          "TopicValue_RU": "К1ЛР551",
           "value_JP": "拡張可能AND-ORインバータ",
           "value_EN": "Expandable AND-OR inverter",
-          "about_JP": "74x53互換",
-          "about_EN": "Compatible with 74x53"
+          "about_JP": "74x50互換",
+          "about_EN": "Compatible with 74x50"
         }
       ]
     }
@@ -4126,8 +4128,8 @@
     "CodeName_EN": "72IS53:QuadDualNAND-AND",
     "ModelNumber": "AM-LG 755IU.LR3",
     "ModelNumber_RU": "АМ-ЛГ 755ИУ.ЛР3",
-    "ModelName_JP": "汎用オートマトン755IU.LR3(7274IS53互換)\n汎用オートマトン755ИУ.ЛР3(7274IS53互換)",
-    "ModelName_EN": "General-Purpose Automaton 755IU.LR3 (7274IS53-compatible)\nGeneral-Purpose Automaton 755ИУ.ЛР3 (7274IS53-compatible)",
+    "ModelName_JP": "汎用オートマトン755IU.LR3(7274IS53互換)\n汎用オートマトン755ИУ.ЛР3",
+    "ModelName_EN": "General-Purpose Automaton 755IU.LR3 (7274IS53-compatible)\nGeneral-Purpose Automaton 755ИУ.ЛР3",
     "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
     "Class": ["キリルマトンズ", "コンプレクスロジカ"],
     "Height_cm": [
@@ -4140,12 +4142,13 @@
     ],
     "ExistingRarity": { "Rarity": "SR+" },
     "LogicspecStats": {
-      "LogicspecAbout_JP": "真を偽に統括する。チェティラッシレ(ЛР型1番機)と合体可能",
+      "LogicspecAbout_JP": "真を偽に統括する。チェティラッシレ(ЛД型1番機)と合体可能",
       "LogicspecAbout_EN": "Integrates TRUE into FALSE; can combine with ChetyRasshire(#ЛД1)",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
-          "TopicValue": "K155ЛР3",
+          "TopicValue": "K155LR3/K131LR3",
+          "TopicValue_RU": "К155ЛР3/К131ЛР3",
           "value_JP": "拡張可能NAND-ANDゲート",
           "value_EN": "Expandable NAND-AND gate",
           "about_JP": "74x53互換",
@@ -4167,8 +4170,8 @@
     "CodeName_EN": "72IS60:DualQuantaExpand",
     "ModelNumber": "AM-LG 755IU.LD1",
     "ModelNumber_RU": "АМ-ЛГ 755ИУ.ЛД1",
-    "ModelName_JP": "汎用オートマトン755IU.LD1(7274IS60互換)\n汎用オートマトン755ИУ.ЛД1(7274IS60互換)",
-    "ModelName_EN": "General-Purpose Automaton 755IU.LD1 (7274IS60-compatible)\nGeneral-Purpose Automaton 755ИУ.ЛД1 (7274IS60-compatible)",
+    "ModelName_JP": "汎用オートマトン755IU.LD1(7274IS60互換)\n汎用オートマトン755ИУ.ЛД1",
+    "ModelName_EN": "General-Purpose Automaton 755IU.LD1 (7274IS60-compatible)\nGeneral-Purpose Automaton 755ИУ.ЛД1",
     "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
     "Class": ["キリルマトンズ", "エキスパンダ"],
     "Height_cm": [
@@ -4210,6 +4213,7 @@
         {
           "Topic": "LogicFeature",
           "TopicValue": "K155LD1",
+          "TopicValue_RU": "К155ЛД1",
           "value_JP": "4入力エキスパンダ2回路",
           "value_EN": "Dual 4-input expander",
           "about_JP": "74x60互換",
@@ -4237,8 +4241,8 @@
     "CodeName_EN": "72IS141:Cold-cathodeIndicate",
     "ModelNumber": "AM-LG 755IU.ID1",
     "ModelNumber_RU": "АМ-ЛГ 755ИУ.ИД1",
-    "ModelName_JP": "汎用オートマトン755IU.ID1(7274IS141互換)\n汎用オートマトン755ИУ.ИД1(7274IS141互換)",
-    "ModelName_EN": "General-Purpose Automaton 755IU.ID1 (7274IS141-compatible)\nGeneral-Purpose Automaton 755ИУ.ИД1 (7274IS141-compatible)",
+    "ModelName_JP": "汎用オートマトン755IU.ID1(7274IS141互換)\n汎用オートマトン755ИУ.ИД1",
+    "ModelName_EN": "General-Purpose Automaton 755IU.ID1 (7274IS141-compatible)\nGeneral-Purpose Automaton 755ИУ.ИД1",
     "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
     "Class": ["キリルマトンズ", "ディスプレイスト", "ヴォルティジア"],
     "Height_cm": [
@@ -4267,6 +4271,7 @@
         {
           "Topic": "LogicFeature",
           "TopicValue": "K155ID1",
+          "TopicValue_RU": "К155ИД1",
           "value_JP": "BCDデコーダ・ニキシー管ドライバ",
           "value_EN": "BCD decoder and Nixie tube driver",
           "about_JP": "74x141互換",
