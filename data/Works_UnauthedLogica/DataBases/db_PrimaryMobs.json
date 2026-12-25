@@ -231,7 +231,8 @@
       "armedBodyWip_VRMPath": ["7274IS00/7274IS00-Armored-WIP"]
     },
     "MP4s": {
-      "transformWip_MP4Path": ["7274IS00/7274IS00-transform"]
+      "transformWip_MP4Path": ["7274IS00/7274IS00-transform"],
+      "armedMotionWip_MP4Path": ["7274IS00/7274IS00-coremode-bay"]
     }
   },
   {
@@ -466,7 +467,8 @@
       "armedBodyWip_VRMPath": ["7274IS05/7274IS05-Armored-WIP"]
     },
     "MP4s": {
-      "transformWip_MP4Path": ["7274IS05/7274IS05-transform"]
+      "transformWip_MP4Path": ["7274IS05/7274IS05-transform"],
+      "armedMotionWip_MP4Path": ["7274IS05/7274IS05-coremode-bay"]
     }
   },
   {
@@ -701,7 +703,8 @@
       "armedBodyWip_VRMPath": ["7274IS06/7274IS06-Armored-WIP"]
     },
     "MP4s": {
-      "transformWip_MP4Path": ["7274IS06/7274IS06-transform"]
+      "transformWip_MP4Path": ["7274IS06/7274IS06-transform"],
+      "armedMotionWip_MP4Path": ["7274IS06/7274IS06-coremode-bay"]
     }
   },
   {
@@ -936,7 +939,8 @@
       "armedBodyWip_VRMPath": ["7274IS07/7274IS07-Armored-WIP"]
     },
     "MP4s": {
-      "transformWip_MP4Path": ["7274IS07/7274IS07-transform"]
+      "transformWip_MP4Path": ["7274IS07/7274IS07-transform"],
+      "armedMotionWip_MP4Path": ["7274IS07/7274IS07-coremode-bay"]
     }
   },
   {
@@ -1171,7 +1175,8 @@
       "armedBodyWip_VRMPath": ["7274IS11/7274IS11-Armored-WIP"]
     },
     "MP4s": {
-      "transformWip_MP4Path": ["7274IS11/7274IS11-transform"]
+      "transformWip_MP4Path": ["7274IS11/7274IS11-transform"],
+      "armedMotionWip_MP4Path": ["7274IS11/7274IS11-coremode-bay"]
     }
   },
   {
@@ -1416,7 +1421,8 @@
       "armedBodyWip_VRMPath": ["7274IS14/7274IS14-Armored-WIP"]
     },
     "MP4s": {
-      "transformWip_MP4Path": ["7274IS14/7274IS14-transform"]
+      "transformWip_MP4Path": ["7274IS14/7274IS14-transform"],
+      "armedMotionWip_MP4Path": ["7274IS14/7274IS14-coremode-bay"]
     }
   },
   {
@@ -1651,7 +1657,8 @@
       "armedBodyWip_VRMPath": ["7274IS20/7274IS20-Armored-WIP"]
     },
     "MP4s": {
-      "transformWip_MP4Path": ["7274IS20/7274IS20-transform"]
+      "transformWip_MP4Path": ["7274IS20/7274IS20-transform"],
+      "armedMotionWip_MP4Path": ["7274IS20/7274IS20-coremode-bay"]
     }
   },
   {
@@ -1886,7 +1893,8 @@
       "armedBodyWip_VRMPath": ["7274IS27/7274IS27-Armored-WIP"]
     },
     "MP4s": {
-      "transformWip_MP4Path": ["7274IS27/7274IS27-transform"]
+      "transformWip_MP4Path": ["7274IS27/7274IS27-transform"],
+      "armedMotionWip_MP4Path": ["7274IS27/7274IS27-coremode-bay"]
     }
   },
   {
@@ -2121,7 +2129,8 @@
       "armedBodyWip_VRMPath": ["7274IS30/7274IS30-Armored-WIP"]
     },
     "MP4s": {
-      "transformWip_MP4Path": ["7274IS30/7274IS30-transform"]
+      "transformWip_MP4Path": ["7274IS30/7274IS30-transform"],
+      "armedMotionWip_MP4Path": ["7274IS30/7274IS30-coremode-bay"]
     }
   },
   {
@@ -2472,7 +2481,8 @@
       "armedBodyWip_VRMPath": ["7274IS112/7274IS112-Armored-WIP"]
     },
     "MP4s": {
-      "transformWip_MP4Path": ["7274IS112/7274IS112-transform"]
+      "transformWip_MP4Path": ["7274IS112/7274IS112-transform"],
+      "armedMotionWip_MP4Path": ["7274IS112/7274IS112-coremode-bay"]
     }
   },
   {
@@ -2517,7 +2527,6 @@
         "7274IS181/vrm-armored-mechanism",
         "7274IS181/vrm-armored-pose"
       ],
-      "conceptWip_PNGName": "cnsp_wipUAL-74x181",
       "comics_PNGPath": ["cmc_UAL_01-001", "cmc_UAL_01-002", "cmc_UAL_01-004"]
     },
     "FormalName_JP": "7274オートマトン181番機：アリス",
@@ -2789,7 +2798,11 @@
       ]
     },
     "MP4s": {
-      "transformWip_MP4Path": ["7274IS181/7274IS181-transform"]
+      "transformWip_MP4Path": ["7274IS181/7274IS181-transform"],
+      "armedMotionWip_MP4Path": [
+        "7274IS181/7274IS181-coremode-bay",
+        "7274IS182/181-182-dock"
+      ]
     }
   },
   {
@@ -3038,7 +3051,11 @@
       ]
     },
     "MP4s": {
-      "transformWip_MP4Path": ["7274IS182/7274IS182-transform"]
+      "transformWip_MP4Path": ["7274IS182/7274IS182-transform"],
+      "armedMotionWip_MP4Path": [
+        "7274IS182/7274IS182-coremode-bay",
+        "7274IS182/181-182-dock"
+      ]
     }
   },
   {
@@ -3331,7 +3348,8 @@
       "armedBodyWip_VRMPath": ["7274IS273/7274IS273-Armored-WIP"]
     },
     "MP4s": {
-      "transformWip_MP4Path": ["7274IS273/7274IS273-transform"]
+      "transformWip_MP4Path": ["7274IS273/7274IS273-transform"],
+      "armedMotionWip_MP4Path": ["7274IS273/7274IS273-coremode-bay"]
     }
   },
   {

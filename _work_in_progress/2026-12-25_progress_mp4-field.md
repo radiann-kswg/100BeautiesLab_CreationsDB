@@ -20,5 +20,5 @@
 ## 残り
 
 - 13 機の変形シーケンスは登録済み（User 依頼 2026-12-25「個体別に書き出す」。登録済みの `normalBodyWip` の VRM から、`.cache/7274-transform/render.py` で GPU 描画）。181 は旧版の VRM からの動画なので、新版の VRM が入ったら描き直す。ほかの機体も VRM を差し替えたら描き直す。
-- 武装姿の動作（`armedMotionWip_MP4Path`）の動画は未登録。
+- 武装姿の動作も登録済み（User 依頼 2026-12-25。`.cache/7274-transform/arm.py`）。登録済みの武装姿 VRM からの動画なので、新版の VRM が入ったら描き直す。
 - `characters.css.map` は VS Code の Live Sass Compiler で再生成する。
