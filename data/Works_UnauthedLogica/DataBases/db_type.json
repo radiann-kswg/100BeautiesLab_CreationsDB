@@ -168,6 +168,7 @@
       "$display": {
         "section": "other",
         "sectionWrapper": "vrmViewerSection",
+        "placement": "images",
         "tagSpace": "internal"
       },
       "hashTag_JP": "3Dモデル",

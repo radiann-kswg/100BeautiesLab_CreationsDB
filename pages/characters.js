@@ -74,6 +74,7 @@ import '../lib/section-renders/storyEra.js';
 import '../lib/section-renders/day.js';
 import '../lib/section-renders/tailsUnit.js';
 import '../lib/section-renders/vrmViewer.js?v=2026.12.23.1';
+import '../lib/section-renders/mp4Player.js?v=2026.12.25.2';
 
 // Characters page: fetch from /api/v1 and render list/detail
 
@@ -7784,8 +7785,10 @@ export async function renderDetail(workId, rec) {
 			return false;
 		};
 
+		const isPlacedWithImages = (it) => it?.display?.placement === 'images';
 		const shouldUseCollapsibleSubFieldShell = (it) => {
-			if (!it || !detailSubFieldKeySet.has(it.key)) return false;
+			// 画像欄に並べる項目（`$display.placement: "images"`）は、画像と同じく畳まずに見せる
+			if (!it || isPlacedWithImages(it) || !detailSubFieldKeySet.has(it.key)) return false;
 			return !isStringLikeStandaloneSubField(it);
 		};
 
@@ -7861,6 +7864,22 @@ export async function renderDetail(workId, rec) {
 		// 進捗（WIP）判定も同じ規則で、宣言の `isWIP` とレコードの `VRMs_WIP` を照合する
 		const isWIPVrmAsset = (fieldName, rawValue) =>
 			isWIPAssetWithTypeDefs(rec, 'VRMs', fieldName, rawValue, workTypeDef, globalTypeDef);
+
+		// MP4s.<category>_MP4Path（動画）の URL・欄の名前・表示用の印をまとめて解決する。
+		// 値は `MP4s/DB_<DbName>/<category>/` からの拡張子なし相対パス（例: "7274IS05/7274IS05-transform"）。
+		// 印は宣言（`isAIGeneration` / `isWIP`）とレコードの `MP4s_AIGeneration` / `MP4s_WIP` を照合する。`display` は欄の `$display`（`$loop` を持つ）
+		const resolveMp4Asset = (fieldName, rawValue, lang) => {
+			const decl = pickAssetFieldDecl(getAssetContainerFieldDefs('MP4s', workTypeDef, globalTypeDef), fieldName);
+			const category = fieldName.replace(/_MP4Path$/, '');
+			const rel = rawValue.trim().replace(/\.mp4$/i, '');
+			return {
+				url: `/data/${resolveWorkDirName(workId)}/MP4s/${mapDbNameToImageDir(dbName)}/${category}/${rel}.mp4`,
+				label: (lang === 'en' ? decl?.hashTag_EN : decl?.hashTag_JP) || '',
+				aiGenerated: isAIGeneratedAssetValue(rec, 'MP4s', fieldName, rawValue, decl),
+				wip: isWIPAssetValue(rec, 'MP4s', fieldName, rawValue, decl),
+				display: decl?.$display
+			};
+		};
 
 		/**
 		 * AppearanceDetail.img_PNGName 専用のURL構築ヘルパー。
@@ -7949,6 +7968,7 @@ export async function renderDetail(workId, rec) {
 					buildVrmAssetUrl,
 					isAIGeneratedVrmAsset,
 					isWIPVrmAsset,
+					resolveMp4Asset,
 					createAIGenerationBadge,
 					createWIPBadge,
 					createGalleryImageItem
@@ -8038,8 +8058,23 @@ export async function renderDetail(workId, rec) {
 
 		orderedSubFieldItems.push(...subFieldItemMap.values());
 		const subFieldSections = orderedSubFieldItems
+			.filter((it) => !isPlacedWithImages(it))
 			.map((it) => renderStandaloneFieldSection(it))
 			.filter(Boolean);
+		// 3Dモデル・動画は、左の画像欄でギャラリーの下に続ける
+		const mediaSections = orderedSubFieldItems
+			.filter(isPlacedWithImages)
+			.map((it) => renderStandaloneFieldSection(it))
+			.filter(Boolean);
+		if (mediaSections.length) {
+			media.append(...mediaSections);
+			// 画像が 1 枚も無いレコードでも、この欄をキーボードでスクロールできるようにする
+			if (!media.hasAttribute('tabindex')) {
+				media.setAttribute('tabindex', '0');
+				media.setAttribute('role', 'region');
+				media.setAttribute('aria-label', ui().gallery);
+			}
+		}
 		const renderedSubFieldKeySet = new Set(orderedSubFieldItems.map((it) => it.key));
 		for (const [primaryKey, altKeys] of Object.entries(topLevelAltMap || {})) {
 			if (!Array.isArray(altKeys)) continue;

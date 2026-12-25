@@ -1992,6 +1992,17 @@ describe('pages/characters.js UI output', () => {
 		});
 	}
 
+	it('puts sections with $display.placement "images" in the media pane, uncollapsed', async () => {
+		setNumberTalesPrimaryDetailState();
+		const record = numberTalesPrimaryRecords.find((item) => item.VRMs);
+		await charactersModule.renderDetail('#Works_NumberTales', record);
+
+		const section = document.querySelector('.detail-hero__media [data-subfield-key="VRMs"]');
+		expect(section?.tagName).toBe('DIV');
+		expect(section.querySelector('.model-viewer')).toBeTruthy();
+		expect(document.querySelector('.detail-body [data-subfield-key="VRMs"]')).toBeNull();
+	});
+
 	it('keeps the poster and additional gallery images in the media pane', async () => {
 		setNumberTalesPrimaryDetailState();
 		const record = numberTalesPrimaryRecords.find((item) => Number(item.Num) === 24);

@@ -225,6 +225,7 @@
 - `#PNGFilePath` / `#PNGFileName` フィールドの値としてDB/Work横断で他の画像フォルダを参照したい場合は、`$Def_DBCrossLinkPath`（2026-07-11 新設、`data/db_type.json` グローバル宣言）を使います。従来の `../../DB_SemiPrimary/...` のような手書き相対パス（ブラウザのURL正規化に依存した非公式な回避策）を廃止し、`{ "_DBCrossLinkPath": { "_DB": "SemiPrimary", "_IsoPath": "..." } }` の形で宣言的に参照します。`_DBLink`（レコード参照機構）とは異なり対象レコードの検索を行わない、パス参照専用の軽量な機構です。`_IsoPath` は配列でも書け（`#PNGFilePath|#PNGFilePath[]`）、`_DB` を省略して `_Work` だけを書くと現在作品の DB 名として読みます（`_DB` の `$fallbackFrom: "_Work"`。`Works_` 始まりの値は読み替えない）。この読み方は typedef の宣言を正とし、クライアント（`lib/section-renders/dbcrosslinkpath.js`）・SW（`lib/data-common.js`）・Node（`pkg/ai-image-policy.mjs` の `parseDbCrossLinkPath`）が同じ規則で実装しています（一致は `tests/enrich.dbcrosslinkpath.test.js` が守る）。詳細は `docs/api-sw-spec.md` §8.3 を参照してください。
 - `#VRMFilePath` は VRM 3D モデルを指す型です。値の形式は `#PNGFilePath` と同じで、`VRMs.<category>_VRMPath` には `VRMs/DB_<DbName>/<category>/` からの相対パスを拡張子なしで指定します。同じ場所に `.vrm` 本体と同名の `.png` サムネイルを置きます。`lib/section-renders/vrmViewer.js`（`$display.sectionWrapper: "vrmViewerSection"`）がフィールド名からカテゴリを取り出し、`helpers.buildVrmAssetUrl`（`pages/characters.js`）でパスを解決します。`ImageProcessor` / `TypeDefUtils.looksImageType()` / `_enrichment.images` を経由せず、専用型・セクションレンダラー・URL ヘルパーで表示します。`.vrm` に glTF のアニメーションが入っていれば、ビューアが再生操作を出します（データ側の宣言は不要）。VRM にできないモデル（複数機体の合体モーションなど）は、値の末尾に `.glb` を付けると glTF バイナリとして読みます（サムネイルは同名の `.png`）。詳細は `docs/wrapper-summary-registry.md` の `vrmViewerSection` を参照してください。
   - NumberTales では `corefolder_VRMPath` が `corefolder/`、`corefolderWip_VRMPath` が `corefolderWip/` を参照します。たとえば Primary DB の `corefolderWip_VRMPath` に `"5/vrm_NTS-5-corefolder-wip"` を入れると、`VRMs/DB_Primary/corefolderWip/5/` の本体とサムネイルを参照します。制作途中のカテゴリには `isWIP: true`、`isAIGeneration: true`、`AI_Optout: null` を宣言しています。
+- `#MP4FilePath`（2026-12-25 新設）は動画（MP4）を指す型です。`MP4s.<category>_MP4Path` に `MP4s/DB_<DbName>/<category>/` からの相対パスを拡張子なしで書きます（例: `transformWip_MP4Path` の `"7274IS05/7274IS05-transform"` → `MP4s/DB_PrimaryMobs/transformWip/7274IS05/7274IS05-transform.mp4`）。`lib/section-renders/mp4Player.js`（`$display.sectionWrapper: "mp4PlayerSection"`）がブラウザ標準のプレーヤーで表示します。サムネイル画像は不要です。ループ再生の指定は §4.5 の「動画のループ再生」を参照してください。
 
 ### 3.3 `$display`
 
@@ -234,6 +235,8 @@
 
 - `section`
   - `basic/profile/spec/images/other`
+- `placement`
+  - `"images"` のとき、`$DetailLayout.subFields` の項目を右の本文ではなく左の画像欄（ギャラリーの下）に、畳まずに表示する。現在は `VRMs` / `MP4s` が宣言。`section: "images"` は `$slot: "#Images"` に拾われてフィールド順が変わるため、置き場所だけを変えるときはこちらを使う
 - `unit`
   - 単位表示
 - `role`
@@ -729,6 +732,21 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 ```
 
 `Images_WIP` はグローバル `data/db_type.json`、`VRMs_WIP` は `Works_NumberTales` の typedef で宣言し、どちらも `$enrich: false` / `$display.auto: false` です。サイトは `isWIPAssetValue()` で判定し、ギャラリー・詳細ヒーローのポスター・3D アバターに「進捗」/「WIP」バッジ（`.wip-badge`）を付けます。AI 生成物でもあるときは「AI生成」バッジの後ろに並べ、説明文の注記は「（AI生成・進捗）」/「(AI-generated, WIP)」とまとめます。既存の画像に推測で印を付けません。
+
+#### 動画のループ再生（`$display.$loop`）
+
+動画をループ再生するかどうかは、欄の `$display` に `"$loop": true | false` で指定します。
+
+```json
+{ "hashTag": "transformWip_MP4Path", "$type": "#MP4FilePath[]", "$display": { "$loop": true, "$loopWait": 1.25 } }
+```
+
+- `"$loopWait"` は、ループの折り返しで終わりのコマを見せたまま待つ秒数です（小数可、未指定は `0`）。`$loop` が `true` のときだけ効きます。
+- `MP4s` 自身の `$display` に書くと、配下の欄の既定値になります。子の欄の指定が優先です。
+- 未指定は `false`（1 回再生して止まる）です。どちらの場合も自動再生はしません。
+- 指定は欄ごとです。ループする動画としない動画は別の欄に分けます。
+
+「AI生成」「進捗」の印（`isAIGeneration` / `isWIP`）は `MP4s` にも同じ規則で効きます。
 
 #### 依頼イラスト欄と画像別クレジット（`commissioned_PNGPath` / `Images_Credits`）
 
