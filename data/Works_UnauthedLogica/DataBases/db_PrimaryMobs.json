@@ -2168,6 +2168,9 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS82/7274IS82-WIP"]
     }
   },
   {
@@ -2205,6 +2208,9 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS89/7274IS89-WIP"]
     }
   },
   {
@@ -2242,6 +2248,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS93/7274IS93-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS93/7274IS93-Armored-WIP"]
     }
   },
   {
@@ -2515,6 +2525,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS124/7274IS124-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS124/7274IS124-Armored-WIP"]
     }
   },
   {
@@ -3096,6 +3110,9 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS189/7274IS189-WIP"]
     }
   },
   {
@@ -3133,6 +3150,9 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS225/7274IS225-WIP"]
     }
   },
   {
@@ -3406,6 +3426,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS280/7274IS280-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS280/7274IS280-Armored-WIP"]
     }
   },
   {
@@ -3443,6 +3467,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS381/7274IS381-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS381/7274IS381-Armored-WIP"]
     }
   },
   {
@@ -3480,6 +3508,10 @@
           "about_EN": null
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS382/7274IS382-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS382/7274IS382-Armored-WIP"]
     }
   },
   {
@@ -4069,6 +4101,9 @@
           "about_EN": "Compatible with 74x23"
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["755IU-LE2/755IU-LE2-WIP"]
     }
   },
   {
@@ -4112,6 +4147,9 @@
           "about_EN": "Compatible with 74x50"
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["755IU-LR1/755IU-LR1-WIP"]
     }
   },
   {
@@ -4155,6 +4193,10 @@
           "about_EN": "Compatible with 74x53"
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["755IU-LR3/755IU-LR3-WIP"],
+      "armedBodyWip_VRMPath": ["755IU-LR3/755IU-LR3-Armored-WIP"]
     }
   },
   {
@@ -4220,6 +4262,9 @@
           "about_EN": "Compatible with 74x60"
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["755IU-LD1/755IU-LD1-WIP"]
     }
   },
   {
@@ -4278,6 +4323,10 @@
           "about_EN": "Compatible with 74x141"
         }
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["755IU-ID1/755IU-ID1-WIP"],
+      "armedBodyWip_VRMPath": ["755IU-ID1/755IU-ID1-Armored-WIP"]
     }
   }
 ]
