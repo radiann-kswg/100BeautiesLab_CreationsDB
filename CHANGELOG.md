@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 画像・3Dモデル欄の印を見直し、`isWIP: null` を使えるようにした（2026-12-26）
+
+- `pkg/ai-image-policy.mjs` `validateWIPMarks()` は、フィールド宣言の `isWIP: null` を受け付ける。完成品と進捗が混ざりうる欄を表し、進捗かどうかはファイル単位の `Images_WIP` だけで決まる。判定結果は `false`・未指定と同じで、`isAIGeneration` の `null` は従来どおり拒否する。
+- ナンバーテールズの typedef: 画像・3Dモデルの各欄に `isAIGeneration` / `isWIP` を明示し、`VRMs.corefolderAIGen_VRMPath` を足した。`corefolderWip_VRMPath` は `AI_Optout` を `null` から `true` にし、AI 利用から除外した。使っていない `VRMs_AIGeneration` / `VRMs_WIP` の宣言は外した。
+- アンオースドロジカの typedef: 各欄に印を明示し、完成版の欄（`mecha_PNGPath` / `normalBody_VRMPath` / `armedBody_VRMPath` / `transform_MP4Path` / `armedMotion_MP4Path`）を足した。
+- **下流への影響**　typedef で `isWIP: null` を使うなら `pkg/ai-image-policy.mjs` を先に取り込む。`lib/` と `pages/` の変更は無い。
+
 ### 3Dモデル（VRMs）と動画（MP4s）のキー順を画像の直後にした（2026-12-26）
 
 - `VRMs` / `MP4s` は画像と同じ表示枠に出すようになったため、レコードのキー順も `Images`（と `Images_*`）の直後にそろえた。`data/db_type.json` の `$DefType` に `$slot: "#ImagesMedia"`（`$display.placement: "images"` を拾う）を足し、`Works_NumberTales` の `VRMs_AIGeneration` / `VRMs_WIP` は `$slot` の明示で同じ場所に入れた。

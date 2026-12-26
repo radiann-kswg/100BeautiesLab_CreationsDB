@@ -224,7 +224,7 @@
 - `#PNGFileName` / `#PNGFilePath` 系フィールドは `$subfolder`（2026-07-10 新設）で画像フォルダの相対パスを明示宣言できます（例: `"$subfolder": "attr/tailsUnit"` → `Images/DB_<DbName>/attr/tailsUnit/`）。未指定の場合は従来通り `TypeDefUtils.inferFolderHintFromKey()` がフィールド名の `_PNG` 接頭辞から推測しますが、`$subfolder` を宣言すればそちらが優先されます。同じ親フォルダ配下を参照フィールドごとにサブフォルダで分けたい場合（`attr/tailsUnit`, `attr/earShape` のように）に使います。
 - `#PNGFilePath` / `#PNGFileName` フィールドの値としてDB/Work横断で他の画像フォルダを参照したい場合は、`$Def_DBCrossLinkPath`（2026-07-11 新設、`data/db_type.json` グローバル宣言）を使います。従来の `../../DB_SemiPrimary/...` のような手書き相対パス（ブラウザのURL正規化に依存した非公式な回避策）を廃止し、`{ "_DBCrossLinkPath": { "_DB": "SemiPrimary", "_IsoPath": "..." } }` の形で宣言的に参照します。`_DBLink`（レコード参照機構）とは異なり対象レコードの検索を行わない、パス参照専用の軽量な機構です。`_IsoPath` は配列でも書け（`#PNGFilePath|#PNGFilePath[]`）、`_DB` を省略して `_Work` だけを書くと現在作品の DB 名として読みます（`_DB` の `$fallbackFrom: "_Work"`。`Works_` 始まりの値は読み替えない）。この読み方は typedef の宣言を正とし、クライアント（`lib/section-renders/dbcrosslinkpath.js`）・SW（`lib/data-common.js`）・Node（`pkg/ai-image-policy.mjs` の `parseDbCrossLinkPath`）が同じ規則で実装しています（一致は `tests/enrich.dbcrosslinkpath.test.js` が守る）。詳細は `docs/api-sw-spec.md` §8.3 を参照してください。
 - `#VRMFilePath` は VRM 3D モデルを指す型です。値の形式は `#PNGFilePath` と同じで、`VRMs.<category>_VRMPath` には `VRMs/DB_<DbName>/<category>/` からの相対パスを拡張子なしで指定します。同じ場所に `.vrm` 本体と同名の `.png` サムネイルを置きます。`lib/section-renders/vrmViewer.js`（`$display.sectionWrapper: "vrmViewerSection"`）がフィールド名からカテゴリを取り出し、`helpers.buildVrmAssetUrl`（`pages/characters.js`）でパスを解決します。`ImageProcessor` / `TypeDefUtils.looksImageType()` / `_enrichment.images` を経由せず、専用型・セクションレンダラー・URL ヘルパーで表示します。`.vrm` に glTF のアニメーションが入っていれば、ビューアが再生操作を出します（データ側の宣言は不要）。VRM にできないモデル（複数機体の合体モーションなど）は、値の末尾に `.glb` を付けると glTF バイナリとして読みます（サムネイルは同名の `.png`）。詳細は `docs/wrapper-summary-registry.md` の `vrmViewerSection` を参照してください。
-  - NumberTales では `corefolder_VRMPath` が `corefolder/`、`corefolderWip_VRMPath` が `corefolderWip/` を参照します。たとえば Primary DB の `corefolderWip_VRMPath` に `"5/vrm_NTS-5-corefolder-wip"` を入れると、`VRMs/DB_Primary/corefolderWip/5/` の本体とサムネイルを参照します。制作途中のカテゴリには `isWIP: true`、`isAIGeneration: true`、`AI_Optout: null` を宣言しています。
+  - NumberTales では `corefolder_VRMPath` が `corefolder/`、`corefolderWip_VRMPath` が `corefolderWip/` を参照します。たとえば Primary DB の `corefolderWip_VRMPath` に `"5/vrm_NTS-5-corefolder-wip"` を入れると、`VRMs/DB_Primary/corefolderWip/5/` の本体とサムネイルを参照します。制作途中のカテゴリには `isWIP: true`、`isAIGeneration: true`、`AI_Optout: true`（AI 利用から除外）を宣言しています。
 - `#MP4FilePath`（2026-12-25 新設）は動画（MP4）を指す型です。`MP4s.<category>_MP4Path` に `MP4s/DB_<DbName>/<category>/` からの相対パスを拡張子なしで書きます（例: `transformWip_MP4Path` の `"7274IS05/7274IS05-transform"` → `MP4s/DB_PrimaryMobs/transformWip/7274IS05/7274IS05-transform.mp4`）。`lib/section-renders/mp4Player.js`（`$display.sectionWrapper: "mp4PlayerSection"`）がブラウザ標準のプレーヤーで表示します。サムネイル画像は不要です。ループ再生の指定は §4.5 の「動画のループ再生」を参照してください。
 
 ### 3.3 `$display`
@@ -713,7 +713,7 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 }
 ```
 
-`Images_AIGeneration` はグローバル `data/db_type.json`、`VRMs_AIGeneration` は `VRMs` を持つ作品の typedef（現状 `Works_NumberTales`）で宣言し、どちらも `$enrich: false` / `$display.auto: false` で、詳細表の項目としても出しません。印だけを別レコードから継承することはありませんが、同じ DB のルート `_DBLink` で `Images` / `VRMs` を参照先から穴埋めしたときは、参照先の `Images_AIGeneration` / `VRMs_AIGeneration` も一緒に引き継ぎます（`EnrichmentProcessor.mergeFromLinkedRecord()`。継承した画像の値と印が同じレコードのものなので照合が崩れません）。参照元の印が中身の無いオブジェクト（`{}`）でも「印なし」とみなして引き継ぎます。参照元が自分の `Images` を持つときは、参照先の印を持ち込みません。未宣言フィールド、元の値にない値、文字列配列でない値、非 boolean の `isAIGeneration` は `pkg/ai-image-policy.mjs` の `validateAIGenerationMarks()` で拒否し、判定は `isAIGeneratedAsset()` が返します（`tests/ai-image-policy.test.js` が実データを検証）。`isAIGeneratedAsset()` に `resolveTargetFields`（参照先 DB の合流済み `<container>.$type` を返す関数）を渡すと、`_DBCrossLinkPath` の参照先フィールドの宣言も見ます。
+`Images_AIGeneration` はグローバル `data/db_type.json`、`VRMs_AIGeneration` はファイル単位の印を使う作品の typedef で宣言し（現状は使う作品が無く、フィールド単位の宣言だけ）、どちらも `$enrich: false` / `$display.auto: false` で、詳細表の項目としても出しません。印だけを別レコードから継承することはありませんが、同じ DB のルート `_DBLink` で `Images` / `VRMs` を参照先から穴埋めしたときは、参照先の `Images_AIGeneration` / `VRMs_AIGeneration` も一緒に引き継ぎます（`EnrichmentProcessor.mergeFromLinkedRecord()`。継承した画像の値と印が同じレコードのものなので照合が崩れません）。参照元の印が中身の無いオブジェクト（`{}`）でも「印なし」とみなして引き継ぎます。参照元が自分の `Images` を持つときは、参照先の印を持ち込みません。未宣言フィールド、元の値にない値、文字列配列でない値、非 boolean の `isAIGeneration` は `pkg/ai-image-policy.mjs` の `validateAIGenerationMarks()` で拒否し、判定は `isAIGeneratedAsset()` が返します（`tests/ai-image-policy.test.js` が実データを検証）。`isAIGeneratedAsset()` に `resolveTargetFields`（参照先 DB の合流済み `<container>.$type` を返す関数）を渡すと、`_DBCrossLinkPath` の参照先フィールドの宣言も見ます。
 
 サイト（`pages/characters.js`）は同じ規則を `isAIGeneratedAssetValue()` で持ち（ページは `pkg/` を読み込まないため）、ギャラリーの画像・詳細ヒーローのポスター・3D アバター（`vrmViewerSection`）に「AI生成」/「AI-generated」バッジを付けます。拡大表示の説明文と読み上げ名にも「（AI生成）」を添えます。一覧のサムネイルと、AppearanceDetail・TailsUnit の部位図は対象外です。CreationsAI と GeneratorsAI は、AI 生成物を公式の設定画として参照画像に使いません（[第三者運用方針](third-party-policy.md) §3.2）。
 
@@ -721,7 +721,7 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 
 制作途中の画像・3D モデル（進捗絵）は、AI 生成物と同じ形で宣言します。進捗の印だけでも、公式デザイン参照の自動選定で非推奨になります。
 
-- **フィールド単位**: `Images` / `VRMs` の子フィールド宣言へ `"isWIP": true`（boolean）を付けると、そのフィールドの全ファイルが進捗画像です。`_DBCrossLinkPath` の参照先フィールドの宣言も読みます。
+- **フィールド単位**: `Images` / `VRMs` の子フィールド宣言へ `"isWIP": true` を付けると、そのフィールドの全ファイルが進捗画像です。`null` は完成品と進捗が混ざりうる欄で、欄では決めずファイル単位の印に任せます（判定は `false`・未指定と同じ。`isAIGeneration` には使えません）。`_DBCrossLinkPath` の参照先フィールドの宣言も読みます。
 - **ファイル単位**: レコードの `Images_WIP` / `VRMs_WIP`（`#Object|#Null`）に、フィールドごとに元の文字列と完全一致する値を列挙します。
 - 未指定・未宣言のフィールド・`_DBCrossLinkPath` の限界・同じ DB のルート `_DBLink` での印の継承は、上の `isAIGeneration` / `*_AIGeneration` と同じです。検証は `pkg/ai-image-policy.mjs` の `validateWIPMarks()`、判定は `isWIPAsset()` です（`isAIGeneration` と共通の `validateFlagMarks()` / `isFlaggedAsset()` を使う）。
 
@@ -731,7 +731,7 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 }
 ```
 
-`Images_WIP` はグローバル `data/db_type.json`、`VRMs_WIP` は `Works_NumberTales` の typedef で宣言し、どちらも `$enrich: false` / `$display.auto: false` です。サイトは `isWIPAssetValue()` で判定し、ギャラリー・詳細ヒーローのポスター・3D アバターに「進捗」/「WIP」バッジ（`.wip-badge`）を付けます。AI 生成物でもあるときは「AI生成」バッジの後ろに並べ、説明文の注記は「（AI生成・進捗）」/「(AI-generated, WIP)」とまとめます。既存の画像に推測で印を付けません。
+`Images_WIP` はグローバル `data/db_type.json`、`VRMs_WIP` はファイル単位の印を使う作品の typedef で宣言し（現状は使う作品なし）、どちらも `$enrich: false` / `$display.auto: false` です。サイトは `isWIPAssetValue()` で判定し、ギャラリー・詳細ヒーローのポスター・3D アバターに「進捗」/「WIP」バッジ（`.wip-badge`）を付けます。AI 生成物でもあるときは「AI生成」バッジの後ろに並べ、説明文の注記は「（AI生成・進捗）」/「(AI-generated, WIP)」とまとめます。既存の画像に推測で印を付けません。
 
 #### 動画のループ再生（`$display.$loop`）
 
@@ -998,7 +998,7 @@ UI の typedef 抽出と `_DBLink` の enrich マージは同じ判定を使い�
 | `#SecondaryMeta` | `$slotExpand: "$MetaType.$Def_SecondaryMeta"`             | `sec_SeriesTitle` / `sec_Category` など                                                                                                                |
 | `#WorkDBLinkRef` | `$typeIncludes: "$Def_DBLinkRef"`                         | `SameModels_DBLink` / `ThisPerformer_DBLink`                                                                                                           |
 | `#Images`        | `$display: { section: "images" }`                         | `Images`（画像を持たない作品では空になる）                                                                                                             |
-| `#ImagesMedia`   | `$display: { placement: "images" }`                       | `VRMs` / `MP4s`（画像と同じ表示枠に出すもの。`Images_*` の直後）。`VRMs_AIGeneration` / `VRMs_WIP` は作品側の `$slot` 明示で同じ場所に入る |
+| `#ImagesMedia`   | `$display: { placement: "images" }`                       | `VRMs` / `MP4s`（画像と同じ表示枠に出すもの。`Images_*` の直後）。`VRMs_AIGeneration` / `VRMs_WIP` を宣言するときは、作品側の `$slot` 明示で同じ場所に入れる |
 | `#WorkBasic`     | `$inLayout: "basicFields"` + `$slotAnchor: "basicFields"` | `TailsUnit` / `Generation` / `ForMasterCalling` / `For79thDealerCalling` / `For80thDealerCalling`（**マーカー位置ではなく basicFields 上の隣へ散る**） |
 | `#WorkRest`      | `"*"` + `$slotOrder: "subFields"`                         | 残りすべて（`$DetailLayout.subFields` 順）                                                                                                             |
 

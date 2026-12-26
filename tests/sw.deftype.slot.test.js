@@ -233,7 +233,7 @@ describe('TypeDefUtils.mergeDefTypes() — $slot マーカー宣言時', () => {
       );
       return merged.slice(merged.indexOf('Images_Credits') + 1, merged.indexOf('AI_Optout'));
     };
-    expect(after('NumberTales')).toEqual(['VRMs', 'VRMs_AIGeneration', 'VRMs_WIP']);
+    expect(after('NumberTales')).toEqual(['VRMs']);
     expect(after('UnauthedLogica')).toEqual(['VRMs', 'MP4s']);
   });
 
