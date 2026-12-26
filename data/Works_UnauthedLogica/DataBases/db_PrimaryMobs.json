@@ -2135,7 +2135,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 82 },
-    "Progress": "notProceeded",
+    "Progress": "stillTentative",
     "Name_JP": "ビアド",
     "Name_EN": "Biadd",
     "VRMs": {
@@ -2175,7 +2175,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 89 },
-    "Progress": "notProceeded",
+    "Progress": "stillTentative",
     "Name_JP": "ラム64",
     "Name_EN": "Ram64",
     "VRMs": {
@@ -2215,7 +2215,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 93 },
-    "Progress": "notProceeded",
+    "Progress": "stillTentative",
     "Name_JP": "カウンタフ",
     "Name_EN": "Count-ef",
     "VRMs": {
@@ -2492,7 +2492,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 124 },
-    "Progress": "notProceeded",
+    "Progress": "stillTentative",
     "Name_JP": "オシレティスト",
     "Name_EN": "Oscillist",
     "VRMs": {
@@ -3077,7 +3077,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 189 },
-    "Progress": "notProceeded",
+    "Progress": "stillTentative",
     "Name_JP": "トラムス",
     "Name_EN": "T-RamS",
     "VRMs": {
@@ -3117,7 +3117,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 225 },
-    "Progress": "notProceeded",
+    "Progress": "stillTentative",
     "Name_JP": "ファイフォ",
     "Name_EN": "Fifo",
     "VRMs": {
@@ -3393,7 +3393,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 280 },
-    "Progress": "notProceeded",
+    "Progress": "stillTentative",
     "Name_JP": "パリティスト512",
     "Name_EN": "Parityist512",
     "VRMs": {
@@ -3434,15 +3434,15 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 381 },
-    "Progress": "notProceeded",
+    "Progress": "stillTentative",
     "Name_JP": "アリス Mk.2",
-    "Name_EN": "Alice Mk.2",
+    "Name_EN": "Arith Mk.2",
     "VRMs": {
       "normalBodyWip_VRMPath": ["7274IS381/7274IS381-WIP"],
       "armedBodyWip_VRMPath": ["7274IS381/7274IS381-Armored-WIP"]
     },
     "FormalName_JP": "7274オートマトン381番機：アリス Mk.2",
-    "FormalName_EN": "7274Series Automaton #381: Alice Mk.2",
+    "FormalName_EN": "7274Series Automaton #381: Arith Mk.2",
     "CodeName_JP": "72IS381:アリスメティカ(キャリー生成・伝播型)",
     "CodeName_EN": "72IS381:Arithmetica(CarryGenerate/PropagateType)",
     "ModelNumber": "AM-LG 7274IS381",
@@ -3475,7 +3475,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 382 },
-    "Progress": "notProceeded",
+    "Progress": "stillTentative",
     "Name_JP": "ルッカ Mk.2",
     "Name_EN": "Lukka Mk.2",
     "VRMs": {
@@ -4063,7 +4063,7 @@
   {
     "Logic": { "LogicSeries": "K155", "Num": "LE2" },
     "LogicAlt": { "LogicSeries": "74x", "Num": 23 },
-    "Progress": "notProceeded",
+    "Progress": "stillTentative",
     "Name_JP": "チェティルノール",
     "Name_EN": "ChetyrNor",
     "Name_RU": "ЧетырНор",
@@ -4109,7 +4109,7 @@
   {
     "Logic": { "LogicSeries": "K155", "Num": "LR1" },
     "LogicAlt": { "LogicSeries": "74x", "Num": 50 },
-    "Progress": "notProceeded",
+    "Progress": "stillTentative",
     "Name_JP": "ナノール",
     "Name_EN": "NAnOr",
     "Name_RU": "НАнОр",
@@ -4155,7 +4155,7 @@
   {
     "Logic": { "LogicSeries": "K155", "Num": "LR3" },
     "LogicAlt": { "LogicSeries": "74x", "Num": 53 },
-    "Progress": "notProceeded",
+    "Progress": "stillTentative",
     "Name_JP": "アンナ",
     "Name_EN": "AN-NA",
     "Name_RU": "Анна",
@@ -4202,7 +4202,7 @@
   {
     "Logic": { "LogicSeries": "K155", "Num": "LD1" },
     "LogicAlt": { "LogicSeries": "74x", "Num": 60 },
-    "Progress": "notProceeded",
+    "Progress": "stillTentative",
     "Name_JP": "チェティラッシレ",
     "Name_EN": "ChetyRasshire",
     "Name_RU": "ЧетыРасшире",
@@ -4270,7 +4270,7 @@
   {
     "Logic": { "LogicSeries": "K155", "Num": "ID1" },
     "LogicAlt": { "LogicSeries": "74x", "Num": 141 },
-    "Progress": "notProceeded",
+    "Progress": "stillTentative",
     "Name_JP": "ニッキー",
     "Name_EN": "Nixee",
     "Name_RU": "Никси",
