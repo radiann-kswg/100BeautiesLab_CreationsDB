@@ -557,7 +557,8 @@ describe("run の notify", () => {
     git(["commit", "-q", "-m", file]);
   };
 
-  it("正本の更新が写しより新しければ要確認、浅いクローンでは判定できない", () => {
+  // 実際の Git で複数のコミットと浅いクローンを作るため、Windows の並列実行では既定の 5 秒を超える。
+  it("正本の更新が写しより新しければ要確認、浅いクローンでは判定できない", { timeout: 20_000 }, () => {
     const root = mkdtempSync(join(tmpdir(), "rp-consumers-"));
     try {
       const dbRoot = join(root, "db");

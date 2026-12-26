@@ -10,8 +10,7 @@
     "Progress": "stillTentative",
     "Progress_JP": "現状は仮公開(アルファリリース)",
     "isForSecondary": false,
-    "isListTop": null,
-    "listOrderNum": 5,
+    "isListTop": true,
     "AI_Unready": true
   },
   "#Progress_Unprofiled": {
@@ -89,7 +88,7 @@
     "Progress_JP": "更新停止",
     "isForSecondary": null,
     "isListTop": null,
-    "listOrderNum": 6,
+    "listOrderNum": 5,
     "AI_Unready": true
   }
 }

@@ -168,10 +168,47 @@
       "$display": {
         "section": "other",
         "sectionWrapper": "vrmViewerSection",
+        "placement": "images",
         "tagSpace": "internal"
       },
       "hashTag_JP": "3Dモデル",
       "hashTag_EN": "3D Models",
+      "searchable": false
+    },
+    {
+      "hashTag": "MP4s",
+      "$type": [
+        {
+          "hashTag": "transformWip_MP4Path",
+          "$type": "#MP4FilePath[]",
+          "AI_Optout": null,
+          "isAIGeneration": true,
+          "isWIP": true,
+          "hashTag_JP": "変形シーケンス（制作途中）",
+          "hashTag_EN": "Transformation Sequence (WIP)",
+          "isForMobs": true,
+          "$display": { "$loop": true, "$loopWait": 1.5 }
+        },
+        {
+          "hashTag": "armedMotionWip_MP4Path",
+          "$type": "#MP4FilePath[]",
+          "AI_Optout": null,
+          "isAIGeneration": true,
+          "isWIP": true,
+          "hashTag_JP": "武装姿の動作（制作途中）",
+          "hashTag_EN": "Armed Body Motion (WIP)",
+          "isForMobs": true,
+          "$display": { "$loop": false }
+        }
+      ],
+      "$display": {
+        "section": "other",
+        "sectionWrapper": "mp4PlayerSection",
+        "placement": "images",
+        "tagSpace": "internal"
+      },
+      "hashTag_JP": "動画",
+      "hashTag_EN": "Videos",
       "searchable": false
     },
     {

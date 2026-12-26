@@ -1,5 +1,21 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### キャラシートの直リンクと Git 履歴のテストを修正した（2026-12-25）
+
+- アンオースドロジカの `K155` が複数件になったため、系統だけで識別できる場合と番号も要る場合の両方で、直リンクの生成と照合を検証する。
+- Git の履歴と浅いクローンを使う `notify` のテストだけ、Windows での実行時間を考慮して上限を 20 秒にした。
+- **下流への影響**　変更はテストと記録に限る。画面・API・データの更新は不要。
+
+### キャラシートに動画（MP4）の欄を追加し、ループ再生の有無を指定できるようにした（2026-12-25）
+
+- 型 `#MP4FilePath` とコンテナ `MP4s.<category>_MP4Path` を追加した。`data/Works_UnauthedLogica/DataBases/db_type.json` に `MP4s.transformWip_MP4Path`（変形シーケンス）と `MP4s.armedMotionWip_MP4Path`（コアモード格納・合体など武装姿の動作）を宣言し、`data/db_meta.json` の `#Works_UnauthedLogica.$DetailLayout.subFields` に `MP4s` を足した。ファイルの置き場所は `data/Works_UnauthedLogica/MP4s/DB_<DbName>/transformWip/<相対パス>.mp4` と `armedMotionWip/<相対パス>.mp4`。どちらも配列で複数本を並べられる。7274オートマトン 13 機のレコードへ、変形シーケンスの動画を 1 本ずつ登録した（登録済みの通常姿 VRM から描き出した 1080×1080・24fps・8.5 秒。`armedMotionWip_MP4Path` には、コアモードの出し入れを 13 機に 1 本ずつ、181 と 182 の合体を両方のレコードに登録した。どちらも登録済みの武装姿 VRM と `181-182-dock.glb` から描き出した）。
+- ループ再生の有無は、欄の `$display.$loop`（`true` / `false`）で指定する。`MP4s` 自身の `$display` に書くと配下の既定値になる。未指定は 1 回で止まる。`transformWip_MP4Path` は `true`、`armedMotionWip_MP4Path` は `false`。自動再生はしない。
+- ループの折り返しで待つ秒数は `$display.$loopWait` で指定する（未指定は 0）。`transformWip_MP4Path` は、立ち姿の静止と同じ 1.25 秒をコアモードで待つ。
+- 3Dモデル（`VRMs`。ナンバーテールズ・アンオースドロジカ）と動画（`MP4s`）を、右の本文の折りたたみから左の画像欄（ギャラリーの下）へ移した。`$display.placement: "images"` で指定する。ファイルの置き場所は変えていない。
+- 表示は `lib/section-renders/mp4Player.js`（`mp4PlayerSection`）。ブラウザ標準のプレーヤーを使い、外部ライブラリは足していない。
+- `characters.css` には `characters.sass` と同じ規則を手で足してある（`characters.css.map` は未更新。次に VS Code で再コンパイルすれば揃う）。`asset-version` は `2026.12.25.2`。
+- **下流への影響**　`lib/section-renders/mp4Player.js`・`pages/characters.{sass,css,js,html}`・`tests/section-renders.mp4Player.test.js` は一緒に取り込む。`VRMs` も `MP4s` も宣言しない作品の表示は変わらない。
+
 ### 7274オートマトンに外見詳細・刻印の画像・共通配色を追加した（2026-12-25）
 
 - `data/Works_UnauthedLogica/VarsDef/enum_CommonColor.json` に共通配色 15 色を置き、作品の `db_meta.json` の `General.$VarsDef.$EnumDef_CommonColor` から読むようにした。対象は 7400 シリーズの IC がモチーフの 7274オートマトン（`LogicSeries` が `74x`）だけで、色名に「（7274オートマトン・7400シリーズ）」と書いて範囲を示す。4000系・4500系、キリルシリーズ、人形兵ゼロイドには当てない。色は制作途中の VRM の材質色から取った。
