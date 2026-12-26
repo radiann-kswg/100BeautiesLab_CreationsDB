@@ -29,16 +29,31 @@
         {
           "hashTag": "concept_PNGName",
           "$type": "#PNGFileName",
+          "$alt": "conceptWip_PNGName",
           "$palette": { "source": "swatch" },
           "AI_Optout": false,
+          "isAIGeneration": false,
+          "isWIP": null,
           "hashTag_JP": "設定原画",
           "hashTag_EN": "Concept Art"
+        },
+        {
+          "hashTag": "conceptWip_PNGName",
+          "$type": "#PNGFileName",
+          "$palette": { "source": "swatch" },
+          "AI_Optout": null,
+          "isAIGeneration": false,
+          "isWIP": true,
+          "hashTag_JP": "設定原画（制作途中）",
+          "hashTag_EN": "Concept Art (WIP)"
         },
         {
           "hashTag": "catalog_PNGName",
           "$type": "#PNGFileName",
           "$palette": { "source": "swatch" },
           "AI_Optout": false,
+          "isAIGeneration": false,
+          "isWIP": false,
           "hashTag_JP": "設定資料",
           "hashTag_EN": "Catalog Art"
         },
@@ -47,6 +62,8 @@
           "$type": "#PNGFileName[]",
           "$palette": { "source": "swatch" },
           "AI_Optout": false,
+          "isAIGeneration": false,
+          "isWIP": null,
           "hashTag_JP": "設定原画差分",
           "hashTag_EN": "Concept Art Variations"
         },
@@ -55,6 +72,8 @@
           "$type": "#PNGFilePath[]",
           "$palette": { "source": "artwork" },
           "AI_Optout": false,
+          "isAIGeneration": false,
+          "isWIP": false,
           "hashTag_JP": "コアフォルダ画像",
           "hashTag_EN": "corefolder Images"
         },
@@ -62,6 +81,8 @@
           "hashTag": "designAlt_PNGPath",
           "$type": "#PNGFilePath[]",
           "AI_Optout": null,
+          "isAIGeneration": false,
+          "isWIP": null,
           "hashTag_JP": "衣装差分など",
           "hashTag_EN": "Design Variations"
         },
@@ -69,6 +90,8 @@
           "hashTag": "arts_PNGPath",
           "$type": "#PNGFilePath[]",
           "AI_Optout": false,
+          "isAIGeneration": false,
+          "isWIP": false,
           "$palette": { "source": "illustration" },
           "hashTag_JP": "イラスト作品",
           "hashTag_EN": "Illustration Works"
@@ -77,6 +100,8 @@
           "hashTag": "commissioned_PNGPath",
           "$type": "#PNGFilePath[]",
           "AI_Optout": true,
+          "isAIGeneration": false,
+          "isWIP": false,
           "hashTag_JP": "依頼イラスト（他作家）",
           "hashTag_EN": "Commissioned Artwork (by other artists)"
         }
@@ -92,13 +117,24 @@
           "hashTag": "corefolder_VRMPath",
           "$type": "#VRMFilePath[]",
           "AI_Optout": null,
+          "isAIGeneration": false,
+          "isWIP": false,
+          "hashTag_JP": "コアフォルダ3Dアバター",
+          "hashTag_EN": "corefolder 3D Avatar"
+        },
+        {
+          "hashTag": "corefolderAIGen_VRMPath",
+          "$type": "#VRMFilePath[]",
+          "AI_Optout": null,
+          "isAIGeneration": true,
+          "isWIP": false,
           "hashTag_JP": "コアフォルダ3Dアバター",
           "hashTag_EN": "corefolder 3D Avatar"
         },
         {
           "hashTag": "corefolderWip_VRMPath",
           "$type": "#VRMFilePath[]",
-          "AI_Optout": null,
+          "AI_Optout": true,
           "isAIGeneration": true,
           "isWIP": true,
           "hashTag_JP": "コアフォルダ3Dアバター（制作途中）",
@@ -108,27 +144,12 @@
       "$display": {
         "section": "other",
         "sectionWrapper": "vrmViewerSection",
+        "placement": "images",
         "tagSpace": "internal"
       },
       "hashTag_JP": "3Dアバター",
       "hashTag_EN": "3D Avatars",
       "searchable": false
-    },
-    {
-      "hashTag": "VRMs_AIGeneration",
-      "$type": "#Object|#Null",
-      "hashTag_JP": "3Dアバター別AI生成物",
-      "hashTag_EN": "AI-generated 3D Avatars",
-      "$enrich": false,
-      "$display": { "auto": false }
-    },
-    {
-      "hashTag": "VRMs_WIP",
-      "$type": "#Object|#Null",
-      "hashTag_JP": "3Dアバター別進捗",
-      "hashTag_EN": "WIP 3D Avatars",
-      "$enrich": false,
-      "$display": { "auto": false }
     },
     {
       "hashTag": "SameModels_DBLink",

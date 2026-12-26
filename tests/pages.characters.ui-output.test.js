@@ -351,7 +351,9 @@ const shouArRidersOxRecord = shouArRidersPrimaryRecords.find((record) => record?
 const unauthedLogicaWorkTypeDef = loadJson('data/Works_UnauthedLogica/DataBases/db_type.json');
 const unauthedLogicaWorkMeta = buildWorkMetaFixture('Works_UnauthedLogica');
 const unauthedLogicaMobRecords = loadJson('data/Works_UnauthedLogica/DataBases/db_PrimaryMobs.json');
-const nixeeRecord = unauthedLogicaMobRecords.find((record) => String(record?.Logic?.Num) === 'ID1');
+const nixeeRecord = unauthedLogicaMobRecords.find(
+	(record) => record?.Logic?.LogicSeries === 'K155' && record.Logic.Num === 'ID1'
+);
 const sharedReferencesTypeDef = loadJson('data/References/db_type.json');
 const sharedReferencesMeta = loadJson('data/References/db_meta.json');
 const numberTalesReferencesTypeDef = loadJson('data/Works_NumberTales/References/db_type.json');
@@ -616,12 +618,20 @@ describe('pages/characters.js UI output', () => {
 		expect(document.querySelector('#detail').textContent).toContain(common.Rarity_JP);
 	});
 
-	it('groups multi-field index pills per index root in the detail hero', async () => {
+	it.each([
+		{
+			// 他の系統は残し、K155 だけが 1 件だったときのリンクも検証する。
+			records: unauthedLogicaMobRecords.filter((r) => r?.Logic?.LogicSeries !== 'K155' || r === nixeeRecord),
+			token: 'Logic.LogicSeries:K155'
+		},
+		{ records: unauthedLogicaMobRecords, token: 'LogicSeries:K155,Num:ID1' }
+	])('groups multi-field index pills per index root in the detail hero ($token)', async ({ records, token }) => {
 		charactersModule.__setCharactersTestState({
+			workDbCatalogs: { Works_UnauthedLogica: [{ key: 'PrimaryMobs' }] },
 			charState: {
 				db: 'PrimaryMobs',
 				workId: '#Works_UnauthedLogica',
-				records: unauthedLogicaMobRecords,
+				records,
 				workTypeDef: unauthedLogicaWorkTypeDef,
 				globalTypeDef,
 				workMeta: unauthedLogicaWorkMeta,
@@ -655,12 +665,12 @@ describe('pages/characters.js UI output', () => {
 		// グループピル全体が直リンクになる。
 		// 主Index（Logic）はカテゴリキー（LogicSeries）起点のレコード識別子、
 		// エイリアスIndex（LogicAlt）は従来どおり主要サブフィールドの keyPath を使う。
-		// この DB では LogicSeries:K155 が単独で一意なので、Num は付かない。
+		// 同じ系統が複数ある場合だけ、root を省いて Num を加える。
 		expect(logicPill.tagName).toBe('A');
 		expect(new URL(logicPill.href).searchParams.get('c'))
-			.toBe('UnauthedLogica/PrimaryMobs/Logic.LogicSeries:K155');
+			.toBe(`UnauthedLogica/PrimaryMobs/${token}`);
 		expect(logicAltPill.tagName).toBe('A');
-		expect(parseViewerHref(logicAltPill.href).idxKey).toBe('LogicAlt.Num');
+		expect(parseViewerHref(logicAltPill.href)).toMatchObject({ idxKey: 'LogicAlt.Num', idx: '141' });
 	});
 
 	it.each(['jp', 'en', 'mix'])('shows name supplements beside the corresponding names in %s', async (pageLang) => {
@@ -1991,6 +2001,17 @@ describe('pages/characters.js UI output', () => {
 			}
 		});
 	}
+
+	it('puts sections with $display.placement "images" in the media pane, uncollapsed', async () => {
+		setNumberTalesPrimaryDetailState();
+		const record = numberTalesPrimaryRecords.find((item) => item.VRMs);
+		await charactersModule.renderDetail('#Works_NumberTales', record);
+
+		const section = document.querySelector('.detail-hero__media [data-subfield-key="VRMs"]');
+		expect(section?.tagName).toBe('DIV');
+		expect(section.querySelector('.model-viewer')).toBeTruthy();
+		expect(document.querySelector('.detail-body [data-subfield-key="VRMs"]')).toBeNull();
+	});
 
 	it('keeps the poster and additional gallery images in the media pane', async () => {
 		setNumberTalesPrimaryDetailState();

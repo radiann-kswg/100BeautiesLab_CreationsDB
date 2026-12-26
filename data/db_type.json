@@ -105,6 +105,11 @@
       "$display": { "auto": false }
     },
     {
+      "$slot": "#ImagesMedia",
+      "$slotMatch": { "$display": { "placement": "images" } },
+      "$slotNote": "画像と同じ表示枠に出す3Dモデル・動画(VRMs/MP4s)。Images と Images_* の直後へ置く。並びは作品別 $DefType の宣言順。付随フラグ(VRMs_WIP 等)は placement を持たないため、作品側で $slot を明示する"
+    },
+    {
       "hashTag": "AI_Optout",
       "$type": "#Boolean",
       "hashTag_JP": "AI利用除外",

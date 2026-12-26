@@ -51,6 +51,7 @@ function setLocation(search) {
 }
 
 beforeAll(async () => {
+	globalThis.__CHARACTERS_TEST_MODE__ = true;
 	setLocation('');
 	globalThis.fetch = async () => {
 		throw new Error('Unexpected fetch in pages.characters.url-params.test.js');
@@ -59,6 +60,7 @@ beforeAll(async () => {
 });
 
 afterAll(() => {
+	delete globalThis.__CHARACTERS_TEST_MODE__;
 	dom?.window?.close();
 });
 
@@ -360,7 +362,8 @@ describe('root を省いたキー指定の解決（主Index / サブIndex）', (
 	const workTypeDef = loadJson('data/Works_UnauthedLogica/DataBases/db_type.json');
 	const records = loadJson('data/Works_UnauthedLogica/DataBases/db_PrimaryMobs.json');
 	const indexDef = workTypeDef.$IndexDef_PrimaryMobs;
-	const nixee = records.find((r) => r?.Logic?.LogicSeries === 'K155');
+	const k155Records = records.filter((r) => r?.Logic?.LogicSeries === 'K155');
+	const nixee = k155Records.find((r) => r.Logic.Num === 'ID1');
 
 	beforeAll(() => {
 		setLocation('');
@@ -390,7 +393,8 @@ describe('root を省いたキー指定の解決（主Index / サブIndex）', (
 	};
 
 	it('主Index は root 抜きでも引ける（単一キー / 複合の両方）', () => {
-		expect(hitsFor('LogicSeries:K155')).toEqual([nixee]);
+		expect(k155Records.length).toBeGreaterThan(1);
+		expect(hitsFor('LogicSeries:K155')).toEqual(k155Records);
 		expect(hitsFor('LogicSeries:K155,Num:ID1')).toEqual([nixee]);
 	});
 
@@ -401,7 +405,8 @@ describe('root を省いたキー指定の解決（主Index / サブIndex）', (
 	});
 
 	it('root 付きの指定は主Index / サブIndex とも従来どおり引ける', () => {
-		expect(hitsFor('Logic.LogicSeries:K155')).toEqual([nixee]);
+		expect(hitsFor('Logic.LogicSeries:K155')).toEqual(k155Records);
+		expect(hitsFor('Logic.LogicSeries:K155,Logic.Num:ID1')).toEqual([nixee]);
 		expect(hitsFor('LogicAlt.Num:141')).toEqual([nixee]);
 		expect(hitsFor('LogicAlt.LogicSeries:74x,LogicAlt.Num:141')).toEqual([nixee]);
 	});

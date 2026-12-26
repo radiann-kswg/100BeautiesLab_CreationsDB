@@ -27,6 +27,12 @@
       "compatListKey": "#List_Class",
       "scopeField": { "isMobs": true }
     },
+    "#Dict_Formation": {
+      "DB_Label_JP": "形態辞書",
+      "DB_Label_EN": "Formation Dictionary",
+      "keyField": "Formation",
+      "compatListKey": "#List_Formation"
+    },
     "#Dict_ModelSeries": {
       "DB_Label_JP": "モデル系統辞書",
       "DB_Label_EN": "Model Series Dictionary",

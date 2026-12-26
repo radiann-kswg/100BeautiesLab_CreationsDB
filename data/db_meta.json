@@ -293,8 +293,10 @@
         "subFields": [
           "ExistingRarity",
           "LogicspecStats",
+          "AppearanceDetail",
           "ConversationPattern",
           "VRMs",
+          "MP4s",
           "AnotherVersions_DBLink",
           "AnotherRegions_DBLink"
         ]

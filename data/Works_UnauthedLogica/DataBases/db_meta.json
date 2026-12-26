@@ -86,7 +86,8 @@
     "$VarsDef": {
       "$Def_LogicspecStats": { "varsDefFile": "def_LogicspecStats.json" },
       "#List_MotifTopic": { "varsDefFile": "dict_MotifTopic.json" },
-      "$EnumLink_ExistingRarity": { "varsDefFile": "dict_ExistingRarity.json" }
+      "$EnumLink_ExistingRarity": { "varsDefFile": "dict_ExistingRarity.json" },
+      "$EnumDef_CommonColor": { "varsDefFile": "enum_CommonColor.json" }
     }
   }
 }

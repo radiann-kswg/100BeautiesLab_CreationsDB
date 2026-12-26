@@ -428,7 +428,7 @@ describe('TailsUnit schema', () => {
     expect(field?.$type).toBe('#VRMFilePath[]');
     expect(field?.isWIP ?? false).toBe(wip);
     expect(field?.isAIGeneration ?? false).toBe(wip);
-    if (wip) expect(field?.AI_Optout).toBeNull();
+    expect(field?.AI_Optout).toBe(wip ? true : null);
 
     const records = load('data/Works_NumberTales/DataBases/db_Primary.json');
     const suffix = wip ? '-wip' : '';

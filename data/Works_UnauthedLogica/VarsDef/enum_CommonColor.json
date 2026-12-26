@@ -1,0 +1,92 @@
+{
+  "#CommonColor_ArmorIvory": {
+    "CommonColor": "ArmorIvory",
+    "Hex": "#E9E4D6",
+    "CommonColor_JP": "通常姿の装甲（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Normal Body Armor (7274 Automatons, 7400 Series)"
+  },
+  "#CommonColor_FrameDark": {
+    "CommonColor": "FrameDark",
+    "Hex": "#3B4049",
+    "CommonColor_JP": "通常姿の骨格（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Normal Body Frame (7274 Automatons, 7400 Series)"
+  },
+  "#CommonColor_JointGray": {
+    "CommonColor": "JointGray",
+    "Hex": "#5C626C",
+    "CommonColor_JP": "通常姿の関節（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Normal Body Joints (7274 Automatons, 7400 Series)"
+  },
+  "#CommonColor_PartsSteel": {
+    "CommonColor": "PartsSteel",
+    "Hex": "#8F98A3",
+    "CommonColor_JP": "通常姿の金属部品（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Normal Body Metal Parts (7274 Automatons, 7400 Series)"
+  },
+  "#CommonColor_TerminalBrass": {
+    "CommonColor": "TerminalBrass",
+    "Hex": "#B98A3D",
+    "CommonColor_JP": "通常姿の端子・導線（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Normal Body Terminals and Traces (7274 Automatons, 7400 Series)"
+  },
+  "#CommonColor_OpticCyan": {
+    "CommonColor": "OpticCyan",
+    "Hex": "#35D3E6",
+    "CommonColor_JP": "通常姿の眼・発光部（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Normal Body Eyes and Lights (7274 Automatons, 7400 Series)"
+  },
+  "#CommonColor_LampAmber": {
+    "CommonColor": "LampAmber",
+    "Hex": "#FF9A3D",
+    "CommonColor_JP": "通常姿の表示灯（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Normal Body Indicator Lamps (7274 Automatons, 7400 Series)"
+  },
+  "#CommonColor_PanelBlack": {
+    "CommonColor": "PanelBlack",
+    "Hex": "#16161C",
+    "CommonColor_JP": "通常姿の表示面（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Normal Body Display Panels (7274 Automatons, 7400 Series)"
+  },
+  "#CommonColor_BrandUmber": {
+    "CommonColor": "BrandUmber",
+    "Hex": "#251F1A",
+    "CommonColor_JP": "番号・型番・ロゴの烙印（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Number, Model Number, and Logo Brands (7274 Automatons, 7400 Series)"
+  },
+  "#CommonColor_ArmedCeramic": {
+    "CommonColor": "ArmedCeramic",
+    "Hex": "#F5F0E6",
+    "CommonColor_JP": "武装姿の装甲（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Armed Body Armor (7274 Automatons, 7400 Series)"
+  },
+  "#CommonColor_ArmedAccent": {
+    "CommonColor": "ArmedAccent",
+    "Hex": "#C8D3D7",
+    "CommonColor_JP": "武装姿の装甲の差し色（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Armed Body Armor Accents (7274 Automatons, 7400 Series)"
+  },
+  "#CommonColor_ArmedSteel": {
+    "CommonColor": "ArmedSteel",
+    "Hex": "#7A949F",
+    "CommonColor_JP": "武装姿の金属部品（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Armed Body Metal Parts (7274 Automatons, 7400 Series)"
+  },
+  "#CommonColor_ArmedCharcoal": {
+    "CommonColor": "ArmedCharcoal",
+    "Hex": "#27333F",
+    "CommonColor_JP": "武装姿の骨格（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Armed Body Frame (7274 Automatons, 7400 Series)"
+  },
+  "#CommonColor_ArmedBrass": {
+    "CommonColor": "ArmedBrass",
+    "Hex": "#E8B358",
+    "CommonColor_JP": "武装姿の端子（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Armed Body Terminals (7274 Automatons, 7400 Series)"
+  },
+  "#CommonColor_ArmedCyan": {
+    "CommonColor": "ArmedCyan",
+    "Hex": "#48CED3",
+    "CommonColor_JP": "武装姿の発光部（7274オートマトン・7400シリーズ）",
+    "CommonColor_EN": "Armed Body Lights (7274 Automatons, 7400 Series)"
+  }
+}
