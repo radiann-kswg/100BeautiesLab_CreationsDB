@@ -13,6 +13,14 @@
         "7274IS00/vrm-armored-pose"
       ]
     },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS00/7274IS00-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS00/7274IS00-Armored-WIP"]
+    },
+    "MP4s": {
+      "transformWip_MP4Path": ["7274IS00/7274IS00-transform"],
+      "armedMotionWip_MP4Path": ["7274IS00/7274IS00-coremode-bay"]
+    },
     "FormalName_JP": "7274オートマトン00番機：ノアンド",
     "FormalName_EN": "7274Series Automaton #00: InvAND",
     "CodeName_JP": "72IS00:NAND",
@@ -225,14 +233,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS00/7274IS00-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS00/7274IS00-Armored-WIP"]
-    },
-    "MP4s": {
-      "transformWip_MP4Path": ["7274IS00/7274IS00-transform"],
-      "armedMotionWip_MP4Path": ["7274IS00/7274IS00-coremode-bay"]
     }
   },
   {
@@ -248,6 +248,14 @@
         "7274IS05/vrm-armored-mechanism",
         "7274IS05/vrm-armored-pose"
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS05/7274IS05-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS05/7274IS05-Armored-WIP"]
+    },
+    "MP4s": {
+      "transformWip_MP4Path": ["7274IS05/7274IS05-transform"],
+      "armedMotionWip_MP4Path": ["7274IS05/7274IS05-coremode-bay"]
     },
     "FormalName_JP": "7274オートマトン05番機：インベルト",
     "FormalName_EN": "7274Series Automaton #05: Inverts",
@@ -461,14 +469,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS05/7274IS05-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS05/7274IS05-Armored-WIP"]
-    },
-    "MP4s": {
-      "transformWip_MP4Path": ["7274IS05/7274IS05-transform"],
-      "armedMotionWip_MP4Path": ["7274IS05/7274IS05-coremode-bay"]
     }
   },
   {
@@ -484,6 +484,14 @@
         "7274IS06/vrm-armored-mechanism",
         "7274IS06/vrm-armored-pose"
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS06/7274IS06-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS06/7274IS06-Armored-WIP"]
+    },
+    "MP4s": {
+      "transformWip_MP4Path": ["7274IS06/7274IS06-transform"],
+      "armedMotionWip_MP4Path": ["7274IS06/7274IS06-coremode-bay"]
     },
     "FormalName_JP": "7274オートマトン06番機：インヴァ",
     "FormalName_EN": "7274Series Automaton #06: Inva",
@@ -697,14 +705,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS06/7274IS06-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS06/7274IS06-Armored-WIP"]
-    },
-    "MP4s": {
-      "transformWip_MP4Path": ["7274IS06/7274IS06-transform"],
-      "armedMotionWip_MP4Path": ["7274IS06/7274IS06-coremode-bay"]
     }
   },
   {
@@ -720,6 +720,14 @@
         "7274IS07/vrm-armored-mechanism",
         "7274IS07/vrm-armored-pose"
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS07/7274IS07-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS07/7274IS07-Armored-WIP"]
+    },
+    "MP4s": {
+      "transformWip_MP4Path": ["7274IS07/7274IS07-transform"],
+      "armedMotionWip_MP4Path": ["7274IS07/7274IS07-coremode-bay"]
     },
     "FormalName_JP": "7274オートマトン07番機：バッファロ",
     "FormalName_EN": "7274Series Automaton #07: Buffero",
@@ -933,14 +941,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS07/7274IS07-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS07/7274IS07-Armored-WIP"]
-    },
-    "MP4s": {
-      "transformWip_MP4Path": ["7274IS07/7274IS07-transform"],
-      "armedMotionWip_MP4Path": ["7274IS07/7274IS07-coremode-bay"]
     }
   },
   {
@@ -956,6 +956,14 @@
         "7274IS11/vrm-armored-mechanism",
         "7274IS11/vrm-armored-pose"
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS11/7274IS11-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS11/7274IS11-Armored-WIP"]
+    },
+    "MP4s": {
+      "transformWip_MP4Path": ["7274IS11/7274IS11-transform"],
+      "armedMotionWip_MP4Path": ["7274IS11/7274IS11-coremode-bay"]
     },
     "FormalName_JP": "7274オートマトン11番機：トラインアンド",
     "FormalName_EN": "7274Series Automaton #11: Tri'nAND",
@@ -1169,14 +1177,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS11/7274IS11-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS11/7274IS11-Armored-WIP"]
-    },
-    "MP4s": {
-      "transformWip_MP4Path": ["7274IS11/7274IS11-transform"],
-      "armedMotionWip_MP4Path": ["7274IS11/7274IS11-coremode-bay"]
     }
   },
   {
@@ -1192,6 +1192,14 @@
         "7274IS14/vrm-armored-mechanism",
         "7274IS14/vrm-armored-pose"
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS14/7274IS14-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS14/7274IS14-Armored-WIP"]
+    },
+    "MP4s": {
+      "transformWip_MP4Path": ["7274IS14/7274IS14-transform"],
+      "armedMotionWip_MP4Path": ["7274IS14/7274IS14-coremode-bay"]
     },
     "FormalName_JP": "7274オートマトン14番機：シュミッツ",
     "FormalName_EN": "7274Series Automaton #14: Schmittz",
@@ -1415,14 +1423,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS14/7274IS14-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS14/7274IS14-Armored-WIP"]
-    },
-    "MP4s": {
-      "transformWip_MP4Path": ["7274IS14/7274IS14-transform"],
-      "armedMotionWip_MP4Path": ["7274IS14/7274IS14-coremode-bay"]
     }
   },
   {
@@ -1438,6 +1438,14 @@
         "7274IS20/vrm-armored-mechanism",
         "7274IS20/vrm-armored-pose"
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS20/7274IS20-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS20/7274IS20-Armored-WIP"]
+    },
+    "MP4s": {
+      "transformWip_MP4Path": ["7274IS20/7274IS20-transform"],
+      "armedMotionWip_MP4Path": ["7274IS20/7274IS20-coremode-bay"]
     },
     "FormalName_JP": "7274オートマトン20番機：クオンタナ",
     "FormalName_EN": "7274Series Automaton #20: QuantaNA'",
@@ -1651,14 +1659,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS20/7274IS20-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS20/7274IS20-Armored-WIP"]
-    },
-    "MP4s": {
-      "transformWip_MP4Path": ["7274IS20/7274IS20-transform"],
-      "armedMotionWip_MP4Path": ["7274IS20/7274IS20-coremode-bay"]
     }
   },
   {
@@ -1674,6 +1674,14 @@
         "7274IS27/vrm-armored-mechanism",
         "7274IS27/vrm-armored-pose"
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS27/7274IS27-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS27/7274IS27-Armored-WIP"]
+    },
+    "MP4s": {
+      "transformWip_MP4Path": ["7274IS27/7274IS27-transform"],
+      "armedMotionWip_MP4Path": ["7274IS27/7274IS27-coremode-bay"]
     },
     "FormalName_JP": "7274オートマトン27番機：トリーノア",
     "FormalName_EN": "7274Series Automaton #27: Tr'rieNOR",
@@ -1887,14 +1895,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS27/7274IS27-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS27/7274IS27-Armored-WIP"]
-    },
-    "MP4s": {
-      "transformWip_MP4Path": ["7274IS27/7274IS27-transform"],
-      "armedMotionWip_MP4Path": ["7274IS27/7274IS27-coremode-bay"]
     }
   },
   {
@@ -1910,6 +1910,14 @@
         "7274IS30/vrm-armored-mechanism",
         "7274IS30/vrm-armored-pose"
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS30/7274IS30-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS30/7274IS30-Armored-WIP"]
+    },
+    "MP4s": {
+      "transformWip_MP4Path": ["7274IS30/7274IS30-transform"],
+      "armedMotionWip_MP4Path": ["7274IS30/7274IS30-coremode-bay"]
     },
     "FormalName_JP": "7274オートマトン30番機：オクタナ",
     "FormalName_EN": "7274Series Automaton #30: OctaNA'",
@@ -2123,14 +2131,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS30/7274IS30-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS30/7274IS30-Armored-WIP"]
-    },
-    "MP4s": {
-      "transformWip_MP4Path": ["7274IS30/7274IS30-transform"],
-      "armedMotionWip_MP4Path": ["7274IS30/7274IS30-coremode-bay"]
     }
   },
   {
@@ -2138,6 +2138,9 @@
     "Progress": "notProceeded",
     "Name_JP": "ビアド",
     "Name_EN": "Biadd",
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS82/7274IS82-WIP"]
+    },
     "FormalName_JP": "7274オートマトン82番機：ビアド",
     "FormalName_EN": "7274Series Automaton #82: Biadd",
     "CodeName_JP": "72IS82:デュアルビットフルアダー",
@@ -2168,9 +2171,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS82/7274IS82-WIP"]
     }
   },
   {
@@ -2178,6 +2178,9 @@
     "Progress": "notProceeded",
     "Name_JP": "ラム64",
     "Name_EN": "Ram64",
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS89/7274IS89-WIP"]
+    },
     "FormalName_JP": "7274オートマトン89番機：ラム64",
     "FormalName_EN": "7274Series Automaton #89: Ram64",
     "CodeName_JP": "72IS89:64ビットRAM-オープンコレクタ",
@@ -2208,9 +2211,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS89/7274IS89-WIP"]
     }
   },
   {
@@ -2218,6 +2218,10 @@
     "Progress": "notProceeded",
     "Name_JP": "カウンタフ",
     "Name_EN": "Count-ef",
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS93/7274IS93-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS93/7274IS93-Armored-WIP"]
+    },
     "FormalName_JP": "7274オートマトン93番機：カウンタフ",
     "FormalName_EN": "7274Series Automaton #93: Count-ef",
     "CodeName_JP": "72IS93:4ビットバイナリカウンタ",
@@ -2248,10 +2252,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS93/7274IS93-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS93/7274IS93-Armored-WIP"]
     }
   },
   {
@@ -2267,6 +2267,14 @@
         "7274IS112/vrm-armored-mechanism",
         "7274IS112/vrm-armored-pose"
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS112/7274IS112-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS112/7274IS112-Armored-WIP"]
+    },
+    "MP4s": {
+      "transformWip_MP4Path": ["7274IS112/7274IS112-transform"],
+      "armedMotionWip_MP4Path": ["7274IS112/7274IS112-coremode-bay"]
     },
     "FormalName_JP": "7274オートマトン112番機：フリップロ",
     "FormalName_EN": "7274Series Automaton #112: Friplop",
@@ -2480,14 +2488,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS112/7274IS112-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS112/7274IS112-Armored-WIP"]
-    },
-    "MP4s": {
-      "transformWip_MP4Path": ["7274IS112/7274IS112-transform"],
-      "armedMotionWip_MP4Path": ["7274IS112/7274IS112-coremode-bay"]
     }
   },
   {
@@ -2495,6 +2495,10 @@
     "Progress": "notProceeded",
     "Name_JP": "オシレティスト",
     "Name_EN": "Oscillist",
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS124/7274IS124-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS124/7274IS124-Armored-WIP"]
+    },
     "FormalName_JP": "7274オートマトン124番機：オシレティスト",
     "FormalName_EN": "7274Series Automaton #124: Oscillist",
     "CodeName_JP": "72IS124:デュアル電圧制御オシレート",
@@ -2525,10 +2529,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS124/7274IS124-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS124/7274IS124-Armored-WIP"]
     }
   },
   {
@@ -2545,6 +2545,20 @@
         "7274IS181/vrm-armored-pose"
       ],
       "comics_PNGPath": ["cmc_UAL_01-001", "cmc_UAL_01-002", "cmc_UAL_01-004"]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS181/7274IS181-WIP"],
+      "armedBodyWip_VRMPath": [
+        "7274IS181/7274IS181-Armored-WIP",
+        "7274IS181/181-182-dock.glb"
+      ]
+    },
+    "MP4s": {
+      "transformWip_MP4Path": ["7274IS181/7274IS181-transform"],
+      "armedMotionWip_MP4Path": [
+        "7274IS181/7274IS181-coremode-bay",
+        "7274IS182/181-182-dock"
+      ]
     },
     "FormalName_JP": "7274オートマトン181番機：アリス",
     "FormalName_EN": "7274Series Automaton #181: Arith",
@@ -2806,20 +2820,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS181/7274IS181-WIP"],
-      "armedBodyWip_VRMPath": [
-        "7274IS181/7274IS181-Armored-WIP",
-        "7274IS181/181-182-dock.glb"
-      ]
-    },
-    "MP4s": {
-      "transformWip_MP4Path": ["7274IS181/7274IS181-transform"],
-      "armedMotionWip_MP4Path": [
-        "7274IS181/7274IS181-coremode-bay",
-        "7274IS182/181-182-dock"
-      ]
     }
   },
   {
@@ -2836,6 +2836,20 @@
         "7274IS182/vrm-armored-pose"
       ],
       "comics_PNGPath": ["cmc_UAL_01-002"]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS182/7274IS182-WIP"],
+      "armedBodyWip_VRMPath": [
+        "7274IS182/7274IS182-Armored-WIP",
+        "7274IS181/181-182-dock.glb"
+      ]
+    },
+    "MP4s": {
+      "transformWip_MP4Path": ["7274IS182/7274IS182-transform"],
+      "armedMotionWip_MP4Path": [
+        "7274IS182/7274IS182-coremode-bay",
+        "7274IS182/181-182-dock"
+      ]
     },
     "FormalName_JP": "7274オートマトン182番機：ルッカ",
     "FormalName_EN": "7274Series Automaton #182: Looka",
@@ -3059,20 +3073,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS182/7274IS182-WIP"],
-      "armedBodyWip_VRMPath": [
-        "7274IS182/7274IS182-Armored-WIP",
-        "7274IS181/181-182-dock.glb"
-      ]
-    },
-    "MP4s": {
-      "transformWip_MP4Path": ["7274IS182/7274IS182-transform"],
-      "armedMotionWip_MP4Path": [
-        "7274IS182/7274IS182-coremode-bay",
-        "7274IS182/181-182-dock"
-      ]
     }
   },
   {
@@ -3080,6 +3080,9 @@
     "Progress": "notProceeded",
     "Name_JP": "トラムス",
     "Name_EN": "T-RamS",
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS189/7274IS189-WIP"]
+    },
     "FormalName_JP": "7274オートマトン189番機：トラムス",
     "FormalName_EN": "7274Series Automaton #189: T-RamS",
     "CodeName_JP": "72IS189:64ビットRAM-トライステート",
@@ -3110,9 +3113,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS189/7274IS189-WIP"]
     }
   },
   {
@@ -3120,6 +3120,9 @@
     "Progress": "notProceeded",
     "Name_JP": "ファイフォ",
     "Name_EN": "Fifo",
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS225/7274IS225-WIP"]
+    },
     "FormalName_JP": "7274オートマトン225番機：ファイフォ",
     "FormalName_EN": "7274Series Automaton #225: Fifo",
     "CodeName_JP": "72IS225:80ビット非同期FIFO",
@@ -3150,9 +3153,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS225/7274IS225-WIP"]
     }
   },
   {
@@ -3168,6 +3168,14 @@
         "7274IS273/vrm-armored-mechanism",
         "7274IS273/vrm-armored-pose"
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS273/7274IS273-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS273/7274IS273-Armored-WIP"]
+    },
+    "MP4s": {
+      "transformWip_MP4Path": ["7274IS273/7274IS273-transform"],
+      "armedMotionWip_MP4Path": ["7274IS273/7274IS273-coremode-bay"]
     },
     "FormalName_JP": "7274オートマトン273番機：オクトフリッパー",
     "FormalName_EN": "7274Series Automaton #273: Octoflipper",
@@ -3381,14 +3389,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS273/7274IS273-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS273/7274IS273-Armored-WIP"]
-    },
-    "MP4s": {
-      "transformWip_MP4Path": ["7274IS273/7274IS273-transform"],
-      "armedMotionWip_MP4Path": ["7274IS273/7274IS273-coremode-bay"]
     }
   },
   {
@@ -3396,6 +3396,10 @@
     "Progress": "notProceeded",
     "Name_JP": "パリティスト512",
     "Name_EN": "Parityist512",
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS280/7274IS280-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS280/7274IS280-Armored-WIP"]
+    },
     "FormalName_JP": "7274オートマトン280番機：パリティスト512",
     "FormalName_EN": "7274Series Automaton #280: Parityist512",
     "CodeName_JP": "72IS280:9ビットパリティジェネレート/チェック",
@@ -3426,10 +3430,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS280/7274IS280-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS280/7274IS280-Armored-WIP"]
     }
   },
   {
@@ -3437,6 +3437,10 @@
     "Progress": "notProceeded",
     "Name_JP": "アリス Mk.2",
     "Name_EN": "Alice Mk.2",
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS381/7274IS381-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS381/7274IS381-Armored-WIP"]
+    },
     "FormalName_JP": "7274オートマトン381番機：アリス Mk.2",
     "FormalName_EN": "7274Series Automaton #381: Alice Mk.2",
     "CodeName_JP": "72IS381:アリスメティカ(キャリー生成・伝播型)",
@@ -3467,10 +3471,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS381/7274IS381-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS381/7274IS381-Armored-WIP"]
     }
   },
   {
@@ -3478,6 +3478,10 @@
     "Progress": "notProceeded",
     "Name_JP": "ルッカ Mk.2",
     "Name_EN": "Lukka Mk.2",
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["7274IS382/7274IS382-WIP"],
+      "armedBodyWip_VRMPath": ["7274IS382/7274IS382-Armored-WIP"]
+    },
     "FormalName_JP": "7274オートマトン382番機：ルッカ Mk.2",
     "FormalName_EN": "7274Series Automaton #382: Lukka Mk.2",
     "CodeName_JP": "72IS382:アリスメティカ(リップルキャリー型)",
@@ -3508,10 +3512,6 @@
           "about_EN": null
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["7274IS382/7274IS382-WIP"],
-      "armedBodyWip_VRMPath": ["7274IS382/7274IS382-Armored-WIP"]
     }
   },
   {
@@ -4068,6 +4068,9 @@
     "Name_EN": "ChetyrNor",
     "Name_RU": "ЧетырНор",
     "Images": {},
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["755IU-LE2/755IU-LE2-WIP"]
+    },
     "FormalName_JP": "755IU[755ИУ]オートマトンЛЕ型2番機：チェティルノール(7274オートマトン23番機互換)",
     "FormalName_EN": "755IU[755ИУ]Series Automaton #ЛЕ2: ChetyrNor(compatible 7274Series Automaton #23)",
     "CodeName_JP": "72IS23:デュアルクオンタNOR",
@@ -4101,9 +4104,6 @@
           "about_EN": "Compatible with 74x23"
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["755IU-LE2/755IU-LE2-WIP"]
     }
   },
   {
@@ -4114,6 +4114,9 @@
     "Name_EN": "NAnOr",
     "Name_RU": "НАнОр",
     "Images": {},
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["755IU-LR1/755IU-LR1-WIP"]
+    },
     "FormalName_JP": "755IU[755ИУ]オートマトンЛР型1番機：ナノール(7274オートマトン50番機互換)",
     "FormalName_EN": "755IU[755ИУ]Series Automaton #ЛР1: NAnOr(compatible 7274Series Automaton #50)",
     "CodeName_JP": "72IS50:デュアルAND-ORインバート",
@@ -4147,9 +4150,6 @@
           "about_EN": "Compatible with 74x50"
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["755IU-LR1/755IU-LR1-WIP"]
     }
   },
   {
@@ -4160,6 +4160,10 @@
     "Name_EN": "AN-NA",
     "Name_RU": "Анна",
     "Images": {},
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["755IU-LR3/755IU-LR3-WIP"],
+      "armedBodyWip_VRMPath": ["755IU-LR3/755IU-LR3-Armored-WIP"]
+    },
     "FormalName_JP": "755IU[755ИУ]オートマトンЛР型3番機：アンナ(7274オートマトン53番機互換)",
     "FormalName_EN": "755IU[755ИУ]Series Automaton #ЛР3: AN-NA(compatible 7274Series Automaton #53)",
     "CodeName_JP": "72IS53:クァッドデュアルNAND-AND",
@@ -4193,10 +4197,6 @@
           "about_EN": "Compatible with 74x53"
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["755IU-LR3/755IU-LR3-WIP"],
-      "armedBodyWip_VRMPath": ["755IU-LR3/755IU-LR3-Armored-WIP"]
     }
   },
   {
@@ -4206,6 +4206,9 @@
     "Name_JP": "チェティラッシレ",
     "Name_EN": "ChetyRasshire",
     "Name_RU": "ЧетыРасшире",
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["755IU-LD1/755IU-LD1-WIP"]
+    },
     "FormalName_JP": "755IU[755ИУ]オートマトンЛД型1番機：チェティラッシレ(7274オートマトン60番機互換)",
     "FormalName_EN": "755IU[755ИУ]Series Automaton #ЛД1: ChetyRasshire[ЧетыРасшире](compatible 7274Series Automaton #60)",
     "CodeName_JP": "72IS60:デュアルクオンタエキスパンド",
@@ -4262,9 +4265,6 @@
           "about_EN": "Compatible with 74x60"
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["755IU-LD1/755IU-LD1-WIP"]
     }
   },
   {
@@ -4279,6 +4279,10 @@
         "7IU55-ID1/rough-standard_unarmed",
         "7IU55-ID1/refined-transformation"
       ]
+    },
+    "VRMs": {
+      "normalBodyWip_VRMPath": ["755IU-ID1/755IU-ID1-WIP"],
+      "armedBodyWip_VRMPath": ["755IU-ID1/755IU-ID1-Armored-WIP"]
     },
     "FormalName_JP": "755IU[755ИУ]オートマトンИД型1番機：ニッキー(7274オートマトン141番機互換)",
     "FormalName_EN": "755IU[755ИУ]Series Automaton #ИД1: Nixee(compatible 7274Series Automaton #141)",
@@ -4323,10 +4327,6 @@
           "about_EN": "Compatible with 74x141"
         }
       ]
-    },
-    "VRMs": {
-      "normalBodyWip_VRMPath": ["755IU-ID1/755IU-ID1-WIP"],
-      "armedBodyWip_VRMPath": ["755IU-ID1/755IU-ID1-Armored-WIP"]
     }
   }
 ]

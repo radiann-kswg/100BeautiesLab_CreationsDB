@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 3Dモデル（VRMs）と動画（MP4s）のキー順を画像の直後にした（2026-12-26）
+
+- `VRMs` / `MP4s` は画像と同じ表示枠に出すようになったため、レコードのキー順も `Images`（と `Images_*`）の直後にそろえた。`data/db_type.json` の `$DefType` に `$slot: "#ImagesMedia"`（`$display.placement: "images"` を拾う）を足し、`Works_NumberTales` の `VRMs_AIGeneration` / `VRMs_WIP` は `$slot` の明示で同じ場所に入れた。
+- `npm run data:order:write` で 41 レコードを整列した（ナンバーテールズ Primary 14、アンオースドロジカ PrimaryMobs 27）。値は変えていない。
+- 画像欄の中の並びは、これまでと同じ `VRMs` → `MP4s` のまま。
+- **下流への影響**　`data/db_type.json` の `$slot` 宣言を取り込んだら、`VRMs` / `MP4s` を持つデータに `npm run data:order:write` をかける。`lib/` の変更は無い。
+
 ### キャラシートの直リンクと Git 履歴のテストを修正した（2026-12-25）
 
 - アンオースドロジカの `K155` が複数件になったため、系統だけで識別できる場合と番号も要る場合の両方で、直リンクの生成と照合を検証する。

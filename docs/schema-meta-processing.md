@@ -990,7 +990,7 @@ UI の typedef 抽出と `_DBLink` の enrich マージは同じ判定を使い�
 
 #### 5.4.2 現在の宣言（2026-07-17）
 
-`data/db_type.json` の `$DefType` には次の 6 マーカーが並び、`Index → Progress → _DBLinkRef 群 → Name → Images → FormalName → …` の順を作ります。
+`data/db_type.json` の `$DefType` には次の 7 マーカーが並び、`Index → Progress → _DBLinkRef 群 → Name → Images（と Images_*） → VRMs / MP4s → FormalName → …` の順を作ります。
 
 | `$slot`          | 述語 / 補助                                               | 拾うもの                                                                                                                                               |
 | ---------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -998,10 +998,11 @@ UI の typedef 抽出と `_DBLink` の enrich マージは同じ判定を使い�
 | `#SecondaryMeta` | `$slotExpand: "$MetaType.$Def_SecondaryMeta"`             | `sec_SeriesTitle` / `sec_Category` など                                                                                                                |
 | `#WorkDBLinkRef` | `$typeIncludes: "$Def_DBLinkRef"`                         | `SameModels_DBLink` / `ThisPerformer_DBLink`                                                                                                           |
 | `#Images`        | `$display: { section: "images" }`                         | `Images`（画像を持たない作品では空になる）                                                                                                             |
+| `#ImagesMedia`   | `$display: { placement: "images" }`                       | `VRMs` / `MP4s`（画像と同じ表示枠に出すもの。`Images_*` の直後）。`VRMs_AIGeneration` / `VRMs_WIP` は作品側の `$slot` 明示で同じ場所に入る |
 | `#WorkBasic`     | `$inLayout: "basicFields"` + `$slotAnchor: "basicFields"` | `TailsUnit` / `Generation` / `ForMasterCalling` / `For79thDealerCalling` / `For80thDealerCalling`（**マーカー位置ではなく basicFields 上の隣へ散る**） |
 | `#WorkRest`      | `"*"` + `$slotOrder: "subFields"`                         | 残りすべて（`$DetailLayout.subFields` 順）                                                                                                             |
 
-`#WorkBasic` は `#Index` / `#WorkDBLinkRef` / `#Images` より**後**に宣言してあります（`$slotMatch` は宣言順に先勝ちのため）。`basicFields` に載っていても Index や `_DBLink` はそれぞれのスロットが先に拾います。
+`#WorkBasic` は `#Index` / `#WorkDBLinkRef` / `#Images` / `#ImagesMedia` より**後**に宣言してあります（`$slotMatch` は宣言順に先勝ちのため）。`basicFields` に載っていても Index や `_DBLink` はそれぞれのスロットが先に拾います。
 
 #### 5.4.3 レコードのキー順
 

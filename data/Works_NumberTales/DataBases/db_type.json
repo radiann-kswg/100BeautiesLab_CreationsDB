@@ -134,6 +134,7 @@
     },
     {
       "hashTag": "VRMs_AIGeneration",
+      "$slot": "#ImagesMedia",
       "$type": "#Object|#Null",
       "hashTag_JP": "3Dアバター別AI生成物",
       "hashTag_EN": "AI-generated 3D Avatars",
@@ -142,6 +143,7 @@
     },
     {
       "hashTag": "VRMs_WIP",
+      "$slot": "#ImagesMedia",
       "$type": "#Object|#Null",
       "hashTag_JP": "3Dアバター別進捗",
       "hashTag_EN": "WIP 3D Avatars",
