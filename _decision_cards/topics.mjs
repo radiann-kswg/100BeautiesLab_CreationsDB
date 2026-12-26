@@ -44,6 +44,7 @@ export function resetTrial(state) {
  * モデル応答の最後の行から、操作と話題ID（`{"kind":"accept","topicId":"…"}`）だけを取り出す（#135）。
  * 末尾がコードブロックなら、その中の 1 行を読む。保留・確認の `topicId: null` は省略と同じに扱う。
  * 行動・発言・理由は作者が読んで比較表に書くため解析しない。取り出した値は `applyTurn` で検証する。
+ * 動作 ID（`motion`、#145）は任意で、`null` は省略と同じ。`applyTurn` は読まず、`trial.mjs` の `checkMotion` で照合する。
  */
 export function parseTurnLine(text) {
 	const body = String(text ?? '').replaceAll('\r\n', '\n').trim();
@@ -56,8 +57,10 @@ export function parseTurnLine(text) {
 		throw new Error('操作行がない');
 	}
 	if ((turn?.kind === 'hold' || turn?.kind === 'confirm') && turn.topicId === null) delete turn.topicId;
+	if (turn?.motion === null) delete turn.motion;
 	const ok = turn && typeof turn === 'object' && !Array.isArray(turn) && typeof turn.kind === 'string' &&
-		(turn.topicId === undefined || typeof turn.topicId === 'string');
+		(turn.topicId === undefined || typeof turn.topicId === 'string') &&
+		(turn.motion === undefined || typeof turn.motion === 'string');
 	if (!ok) throw new Error('操作行の形式');
-	return { kind: turn.kind, topicId: turn.topicId };
+	return { kind: turn.kind, topicId: turn.topicId, motion: turn.motion };
 }

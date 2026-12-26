@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### ペルソナ試演スキル：動作を 1 つ選んで照合できるようにした（2026-12-26、#145）
+
+- 試演ファイルに動作の許可リスト `motions` を書けるようにした。書くと貼り付け用の入力に「選べる動作」が加わり、操作行の `"motion"` で 1 つ選べる。`motions` のない既存の 6 入力は、出力が変わらない。
+- `_decision_cards/trial.mjs` に `checkMotion` を追加した。許可リストにない動作を拒否し、省略と `null` は「無動作」として通す。`parseTurnLine` は `motion` も返す。`applyTurn` は動作を読まないので、話題の状態は変わらない。
+- スキル `persona-rehearsal` の比較表に「動作」「動作と発言の整合」の 2 列を足した。合成ケースは未追加（作者の文面待ち）。
+- 公開 DB・Pages・API・配布プロンプトには接続しない。`_decision_cards/` と `.agents/` は下流の同期対象外。
+
 ### 画像・3Dモデル欄の印を見直し、`isWIP: null` を使えるようにした（2026-12-26）
 
 - `pkg/ai-image-policy.mjs` `validateWIPMarks()` は、フィールド宣言の `isWIP: null` を受け付ける。完成品と進捗が混ざりうる欄を表し、進捗かどうかはファイル単位の `Images_WIP` だけで決まる。判定結果は `false`・未指定と同じで、`isAIGeneration` の `null` は従来どおり拒否する。

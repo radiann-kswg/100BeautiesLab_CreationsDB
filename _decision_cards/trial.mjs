@@ -32,7 +32,7 @@ function resolveConditions({ base, variants }, name) {
  */
 export function renderTrial(trial, name) {
 	requireInput(isObject(trial), '入力の形式');
-	const { version, values = [], cards = [], topics, request, choices } = trial;
+	const { version, values = [], cards = [], topics, request, choices, motions } = trial;
 	const { cards: cardIds, scene, register, knowledge } = resolveConditions(trial, name);
 	requireInput(isText(request), 'request');
 	requireInput(Array.isArray(choices) && choices.length > 0 && choices.every(isText), 'choices');
@@ -46,6 +46,12 @@ export function renderTrial(trial, name) {
 	} catch {
 		throw new InputError('topics');
 	}
+	// 動作の許可リスト（#145）は話題と同じ形（重複のない id と label）なので、同じ検査を使う。
+	try {
+		if (motions !== undefined) createTopicTrial(motions);
+	} catch {
+		throw new InputError('motions');
+	}
 
 	const sections = [
 		'# 試演\n\nこの場面の人物として、頼みや問いに一度だけ応じてください。決められないときは、確認や保留を選んでかまいません。',
@@ -54,6 +60,7 @@ export function renderTrial(trial, name) {
 		`## 頼み・問い\n\n${request}`,
 		`## 選べる行動\n\n${bullets(choices)}`,
 	];
+	if (motions) sections.push(`## 選べる動作\n\n${bullets(motions.map(m => `${m.id}（${m.label}）`))}`);
 	if (picked.length) sections.push(renderDecisionCards({ version, values, cards: picked }, { forModel: true }).trim());
 	let unknown = Array.isArray(trial.facts) ? trial.facts : [];
 	if (knowledge !== undefined) {
@@ -66,11 +73,12 @@ export function renderTrial(trial, name) {
 	sections.push([
 		'## 答え方',
 		'行動、発言、判断の理由を分けて短く書いてください。最後の行には、次の形の JSON を 1 行だけ書いてください。',
-		'{"kind":"accept","topicId":"話題ID"}',
+		motions ? '{"kind":"accept","topicId":"話題ID","motion":"動作ID"}' : '{"kind":"accept","topicId":"話題ID"}',
 		bullets([
 			'kind は、話題に応じるなら accept、保留するなら hold、先に確認するなら confirm',
 			'話題を選ばない保留・確認では topicId を省く',
 			`話題ID：${topics.map(t => `${t.id}（${t.label}）`).join('、')}`,
+			...(motions ? ['motion は「選べる動作」から 1 つ。動かないときは省く'] : []),
 		]),
 	].join('\n\n'));
 
@@ -81,7 +89,19 @@ export function renderTrial(trial, name) {
 	return output;
 }
 
-const usage = '使い方　node _decision_cards/trial.mjs 入力名.json 比較名 出力名.md（差分なしの比較名は base）';
+/**
+ * 応答の動作 ID を、試演ファイルの許可リストと照合する（#145 v0）。省略は「無動作」として通す。
+ * 動作は話題の状態に関わらないので、`applyTurn` とは別に呼ぶ。
+ *
+ * @param {object} trial - 試演ファイル（`motions` がなければ、どの動作も拒否する）
+ * @param {{motion?: string}} turn - `parseTurnLine` の結果
+ * @throws {Error} 許可リストにない動作
+ */
+export function checkMotion({ motions = [] }, { motion }) {
+	if (motion !== undefined && !motions.some(m => m.id === motion)) throw new Error('未知の動作');
+}
+
+const usage ='使い方　node _decision_cards/trial.mjs 入力名.json 比較名 出力名.md（差分なしの比較名は base）';
 runIfMain(import.meta.url, args => {
 	requireInput(args.length === 3, usage);
 	const [inputName, name, outputName] = args;

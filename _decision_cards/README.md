@@ -35,10 +35,13 @@ node _decision_cards/trial.mjs choice.json base choice-base.md
 | `version`・`values`・`cards` | 判断カード。`render.mjs` と同じ形で、使わない場合は省ける |
 | `roles`・`facts`・`tells` | 事実表。`facts.mjs` と同じ形で、使わない場合は省ける |
 | `topics`・`request`・`choices` | 話題、頼み・問い、選べる行動。全入力で共通 |
+| `motions` | 動作の許可リスト（#145 v0）。`topics` と同じ `id`・`label` の一覧で、全入力で共通。省くと動作の欄は出ない |
 | `base` | 基準の条件。`cards`（使うカードの ID の一覧）、`scene`、`register`（口調）、`knowledge`（`role` と `turn`。省略可） |
 | `variants` | 比較名ごとの差分。`base` の条件を **1 つだけ** 差し替える |
 
 2 条件以上の差分があるファイルは、どの比較名でも拒否する。話題 ID は「何の話か」を指す。「見せる／伏せる」などの選び方は、作者が応答を読んで記録する。
+
+`motions` を書くと、モデルは操作行の `"motion"` で動作を 1 つ選べる。動かないときは省く。応答は `parseTurnLine` で取り出し、`checkMotion(試演ファイル, 結果)` で照合する。一覧にない ID は拒否する。動作は `applyTurn` に渡らないので、話題の状態は変わらない。向ける相手を分けたいときは、相手ごとに項目を書く。
 
 カードの `evidence` と比較名はモデル用に出さない。`evidence` を確かめるときは `render.mjs` で同じファイルをプレビューする。役が知らない事実の本文が場面などに混ざった場合も拒否するが、言い換えは検出できないため、貼る前に作者が一度読む。
 

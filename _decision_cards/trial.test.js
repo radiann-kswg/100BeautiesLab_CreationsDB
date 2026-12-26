@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { expect, test } from 'vitest';
 import { renderDecisionCards } from './render.mjs';
 import { applyTurn, createTopicTrial, parseTurnLine } from './topics.mjs';
-import { renderTrial } from './trial.mjs';
+import { checkMotion, renderTrial } from './trial.mjs';
 
 const load = name => JSON.parse(readFileSync(new URL(`./${name}`, import.meta.url)));
 const choice = load('choice.json');
@@ -69,6 +69,28 @@ test.each([choice, knowledge])('合成ケースの話題 ID で受理を検証�
 	const state = applyTurn(createTopicTrial(trial.topics), parseTurnLine(`{"kind":"accept","topicId":"${id}"}`));
 	expect(state.accepted).toEqual([id]);
 	expect(renderTrial(trial, 'base')).toContain(`${id}（`);
+});
+
+test('動作は許可リストの ID だけを通し、話題の状態を変えない（#145）', () => {
+	// ID とラベルは意味を持たない仮の値。合成ケースの文面は作者が書く。
+	const trial = { ...knowledge, motions: [{ id: 'm1', label: '動作1' }, { id: 'm2', label: '動作2' }] };
+	const output = renderTrial(trial, 'base');
+	expect(output).toContain('## 選べる動作\n\n- m1（動作1）\n- m2（動作2）');
+	expect(output).toContain('"motion":"動作ID"');
+	expect(renderTrial(knowledge, 'base')).not.toMatch(/motion|動作/u);
+
+	const state = createTopicTrial(trial.topics);
+	const turn = parseTurnLine('{"kind":"hold","motion":"m1"}');
+	expect(() => checkMotion(trial, turn)).not.toThrow();
+	expect(applyTurn(state, turn)).toBe(state);
+	for (const line of ['{"kind":"hold"}', '{"kind":"confirm","motion":null}']) {
+		expect(() => checkMotion(trial, parseTurnLine(line))).not.toThrow();
+	}
+	expect(() => checkMotion(trial, parseTurnLine('{"kind":"hold","motion":"m9"}'))).toThrow('未知の動作');
+	expect(() => checkMotion(knowledge, turn)).toThrow('未知の動作');
+	expect(() => parseTurnLine('{"kind":"hold","motion":["m1","m2"]}')).toThrow('操作行の形式');
+	expect(() => renderTrial({ ...trial, motions: [...trial.motions, { id: 'm1', label: '重複' }] }, 'base')).toThrow('motions');
+	expect(() => renderTrial({ ...trial, motions: [] }, 'base')).toThrow('motions');
 });
 
 test('CLI で貼り付け用の入力と作者用プレビューを作り、拒否したときは何も書かない', () => {
