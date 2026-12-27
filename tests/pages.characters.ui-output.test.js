@@ -350,7 +350,9 @@ const shouArRidersPrimaryRecords = loadJson('data/Works_ShauErRiders/DataBases/d
 const shouArRidersOxRecord = shouArRidersPrimaryRecords.find((record) => record?.BeastType?.Beast === 'Ox');
 const unauthedLogicaWorkTypeDef = loadJson('data/Works_UnauthedLogica/DataBases/db_type.json');
 const unauthedLogicaWorkMeta = buildWorkMetaFixture('Works_UnauthedLogica');
-const unauthedLogicaMobRecords = loadJson('data/Works_UnauthedLogica/DataBases/db_PrimaryMobs.json');
+const unauthedLogicaMobRecords = ['7274', '72TS', '755'].flatMap(
+	(series) => loadJson(`data/Works_UnauthedLogica/DataBases/db_PrimaryMobs${series}.json`)
+);
 const nixeeRecord = unauthedLogicaMobRecords.find(
 	(record) => record?.Logic?.LogicSeries === 'K155' && record.Logic.Num === 'ID1'
 );
@@ -608,7 +610,7 @@ describe('pages/characters.js UI output', () => {
 		const linked = links['#Rarity1'];
 		const common = globalMeta.General.$VarsDef.$EnumDef_Rarity['#Rarity1'];
 		charactersModule.__setCharactersTestState({
-			charState: { db: 'PrimaryMobs', workId, workTypeDef: unauthedLogicaWorkTypeDef, globalTypeDef, workMeta, imageFields: [] }
+			charState: { db: 'PrimaryMobs7274', workId, workTypeDef: unauthedLogicaWorkTypeDef, globalTypeDef, workMeta, imageFields: [] }
 		});
 		await charactersModule.renderDetail(workId, record);
 		expect(document.querySelector('#detail').textContent).toContain(linked.ExistingRarity_JP);
@@ -627,9 +629,9 @@ describe('pages/characters.js UI output', () => {
 		{ records: unauthedLogicaMobRecords, token: 'LogicSeries:K155,Num:ID1' }
 	])('groups multi-field index pills per index root in the detail hero ($token)', async ({ records, token }) => {
 		charactersModule.__setCharactersTestState({
-			workDbCatalogs: { Works_UnauthedLogica: [{ key: 'PrimaryMobs' }] },
+			workDbCatalogs: { Works_UnauthedLogica: [{ key: 'PrimaryMobs755' }] },
 			charState: {
-				db: 'PrimaryMobs',
+				db: 'PrimaryMobs755',
 				workId: '#Works_UnauthedLogica',
 				records,
 				workTypeDef: unauthedLogicaWorkTypeDef,
@@ -668,7 +670,7 @@ describe('pages/characters.js UI output', () => {
 		// 同じ系統が複数ある場合だけ、root を省いて Num を加える。
 		expect(logicPill.tagName).toBe('A');
 		expect(new URL(logicPill.href).searchParams.get('c'))
-			.toBe(`UnauthedLogica/PrimaryMobs/${token}`);
+			.toBe(`UnauthedLogica/PrimaryMobs755/${token}`);
 		expect(logicAltPill.tagName).toBe('A');
 		expect(parseViewerHref(logicAltPill.href)).toMatchObject({ idxKey: 'LogicAlt.Num', idx: '141' });
 	});

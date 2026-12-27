@@ -36,7 +36,51 @@
       "separator": ""
     }
   },
-  "$IndexDef_PrimaryMobs": {
+  "$IndexDef_PrimaryMobs7274": {
+    "hashTag": "Logic",
+    "$type": [
+      {
+        "hashTag": "LogicSeries",
+        "$type": "#IndexListKey|#Null",
+        "hashTag_JP": "ロジック系統",
+        "hashTag_EN": "Logic Series",
+        "$display": { "langMode": "shared" }
+      },
+      {
+        "hashTag": "Num",
+        "$type": "#Number|#String|#Null",
+        "hashTag_JP": "ロジック番号",
+        "hashTag_EN": "Logic Number"
+      }
+    ],
+    "$badge": {
+      "keys": [{ "key": "LogicSeries", "whenNotPrefixOf": "Num" }, "Num"],
+      "separator": ""
+    }
+  },
+  "$IndexDef_PrimaryMobs72TS": {
+    "hashTag": "Logic",
+    "$type": [
+      {
+        "hashTag": "LogicSeries",
+        "$type": "#IndexListKey|#Null",
+        "hashTag_JP": "ロジック系統",
+        "hashTag_EN": "Logic Series",
+        "$display": { "langMode": "shared" }
+      },
+      {
+        "hashTag": "Num",
+        "$type": "#Number|#String|#Null",
+        "hashTag_JP": "ロジック番号",
+        "hashTag_EN": "Logic Number"
+      }
+    ],
+    "$badge": {
+      "keys": [{ "key": "LogicSeries", "whenNotPrefixOf": "Num" }, "Num"],
+      "separator": ""
+    }
+  },
+  "$IndexDef_PrimaryMobs755": {
     "hashTag": "Logic",
     "$type": [
       {

@@ -1,5 +1,15 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### アンオースドロジカの `DB_PrimaryMobs` を3つに分けた（2026-12-27）
+
+- `Logic.LogicSeries` を基準に、`DB_PrimaryMobs7274`（7400 シリーズ、22 件）・`DB_PrimaryMobs72TS`（4000／4500 シリーズ、21 件）・`DB_PrimaryMobs755`（キリル型番、5 件）へ分けた。レコードの値と並び順は変えていない。
+- 画像・VRM・動画の 399 ファイルを、`DB_PrimaryMobs7274/` と `DB_PrimaryMobs755/` へ移した。ファイルの中身は変えていない。
+- `_Commons.Belonging` を DB ごとに置いた（ラストラステクニカ・インストゥルメント／照梅テクノロジー／ロジケスキーロマンティカ産業）。`$IndexDef_PrimaryMobs` も DB ごとの宣言に分けた。
+- 所属の登録名を「ラストラステクニカ-インストゥルメント」から「ラストラステクニカ・インストゥルメント」に改め、`data/Dictionaries/dict_Faction.json`・`_Commons`・7274 の 22 件のロゴの説明をそろえた。英語名とコード（`LT.Ins`）は変えていない。旧い表記で所属を照合しているところは直す。
+- 共通配色を DB ごとに置けるようにした（`$EnumDef_CommonColor_<DB名>`）。7274 は従来の 15 色、755 は 5 機に共通する 9 色。72TS は配色が決まるまで置かない。`tools/extract-palette.mjs` の `readCommonColors()` は DB の宣言を先に読み、無ければ従来の `$EnumDef_CommonColor` を読む。
+- 古い直リンク（`?c=UnauthedLogica/PrimaryMobs/…`）は、対象のキャラクターがいる DB へ読み替えて開く。
+- **下流への影響**　`db_PrimaryMobs.json`・`enum_CommonColor.json`（アンオースドロジカ）と、`Images`・`VRMs`・`MP4s` の `DB_PrimaryMobs/` は無くなった。API の `/works/Works_UnauthedLogica/db/PrimaryMobs` と、メディアの直接の URL も変わり、転送は無い。これらを直書きしているリポジトリは DB 名を直す。`lib/` の変更は無く、`pages/characters.js` と `tools/` の変更はほかの作品の動作を変えない。
+
 ### VRM・GLB・MP4 を Cloudflare R2 から配信するようにした（2026-12-27）
 
 - 実 API の Worker（`creationsdb-api`）に `pkg/cloudflare/media.js` を足し、`/data/Works_NumberTales/VRMs/*`・`/data/Works_UnauthedLogica/VRMs/*`・`/data/Works_UnauthedLogica/MP4s/*` を R2（`creationsdb-data`）から返す。R2 に無いものとサムネイルは GitHub Pages へ渡す。URL・ページ・JSON は変えていない。

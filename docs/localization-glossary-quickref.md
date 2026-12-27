@@ -12,7 +12,7 @@
 - **インライン補完（ゴーストテキスト）**: 補完はカスタム指示ファイルを読み込みません。英訳作業中は本ファイルを隣のタブで開いておくと、近傍文脈として対訳が補完に反映されやすくなります。
 - **正典はあくまで辞書本体**。表に無い語・揺れがある語は `data/**/trans_*.json` 等の辞書と `docs/localization-en-rules.md` を確認してください。最終採否は User 判断です。
 
-- 収録: **217 対訳**（延べ抽出。生成日時: 2026-12-09T01:07:35.827Z）
+- 収録: **220 対訳**（延べ抽出。生成日時: 2026-12-27T12:20:35.723Z）
 
 ## 人名（姓・代理）
 
@@ -207,6 +207,8 @@
 | 『第7の世界破壊』 | WDP.VII |
 | 『第8の世界創造』 | WDC.VIII |
 | 『第8の世界破壊』 | WDP.VIII |
+| アネフォラール思想 | Oneforall ideology |
+| アルフォーロン思想 | Allforone ideology |
 | 世界第7恐慌大戦 | WP7W |
 | 創世紀 | WDCE. |
 
@@ -267,6 +269,7 @@
 | アルベッツ被害者の会 | Victims Association against ALPBETS |
 | アローナ工業 | Athrɶna Industries |
 | エイゼルベットの観測世界 | ∀sellbuet's Observational World |
+| エクソシスター特政市国民 | Exorcister Super Citizens |
 | ガスコニール重工 | Gascogneal Heavy Industries |
 | カレイドスコウプ教団 | Kaleidoscope Cult |
 | シンフォニー.X(ツェーン) | Symphony.X |
@@ -280,7 +283,7 @@
 | ティーポットベリー・コンピューティング | Teapot-Berry Computing |
 | デウスマキナ | DeusMakhina |
 | フィジカル9 | PHYSICAL.9 |
-| ラストラステクニカ-インストゥルメント | LustrousTechnica Instrument |
+| ラストラステクニカ・インストゥルメント | LustrousTechnica Instrument |
 | ロジケスキーロマンティカ産業 | Logicheskiy Romantika Industry |
 | 王家英皇学会 | IK.Royal Society |
 | 界座 | JièZuò |

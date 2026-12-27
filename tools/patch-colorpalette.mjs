@@ -930,7 +930,7 @@ export function patchColorPalette(opts) {
 
     // 共通造形色（肌・舌・コアフォルダの毛など）は透過イラスト抽出でだけ除外する。
     // 宣言が無い作品では空配列になり、除外は行われない。
-    const commonColors = opts.fromArtwork ? readCommonColors(workDir) : [];
+    const commonColors = opts.fromArtwork ? readCommonColors(workDir, opts.db) : [];
 
     const { original, records: db, spans } = openRecordsFile(dbPath);
 
@@ -1048,7 +1048,7 @@ export function addColorsToPalette(opts) {
     const { workDir, dbPath } = resolveDbPaths(opts.work, opts.db);
     const { original, records: db, spans } = openRecordsFile(dbPath);
     const minDistance = opts.minDistance ?? 10;
-    const commonColors = readCommonColors(workDir);
+    const commonColors = readCommonColors(workDir, opts.db);
 
     /** レコードごとにまとめる（1 レコード 1 回の書き換えで済ませる） */
     const byNum = new Map();
@@ -1466,7 +1466,7 @@ export function verifyArtworkAgainstChips(opts) {
     const { workDir, dbPath, imagesRoot } = resolveDbPaths(opts.work, opts.db);
     if (!fs.existsSync(dbPath)) throw new Error(`DB が見つかりません: ${dbPath}`);
     const db = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
-    const commonColors = readCommonColors(workDir);
+    const commonColors = readCommonColors(workDir, opts.db);
 
     /** @type {Array<any>} */
     const records = [];
@@ -1745,7 +1745,7 @@ function printColorMap(opts) {
 function printFigureBands(opts) {
     const { workDir, dbPath, imagesRoot } = resolveDbPaths(opts.work, opts.db);
     const db = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
-    const common = readCommonColors(workDir);
+    const common = readCommonColors(workDir, opts.db);
 
     console.log(`[人姿の帯分布] ${opts.work} / ${opts.db}`);
     for (const record of db) {

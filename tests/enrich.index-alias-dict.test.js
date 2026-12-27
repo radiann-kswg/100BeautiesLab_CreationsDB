@@ -196,11 +196,11 @@ describe('enrichRecords() 統合（実データ: Works_UnauthedLogica）', () =>
 		}
 	}
 
-	it('PrimaryMobs: ネストIndexが二重ネストせず、辞書補完とエイリアス(LogicAlt)補完が効く', async () => {
+	it('PrimaryMobs755: ネストIndexが二重ネストせず、辞書補完とエイリアス(LogicAlt)補完が効く', async () => {
 		const dataFetcher = new UnauthedLogicaDataFetcher();
 		const proc = new globalThis.EnrichmentProcessor(dataFetcher, testConfig);
-		const records = await dataFetcher.readDB('#Works_UnauthedLogica', 'PrimaryMobs');
-		const out = await proc.enrichRecords(records, '#Works_UnauthedLogica', 'PrimaryMobs');
+		const records = await dataFetcher.readDB('#Works_UnauthedLogica', 'PrimaryMobs755');
+		const out = await proc.enrichRecords(records, '#Works_UnauthedLogica', 'PrimaryMobs755');
 
 		const nixee = out.find(r => r?.Name_EN === 'Nixee');
 		expect(nixee).toBeTruthy();
