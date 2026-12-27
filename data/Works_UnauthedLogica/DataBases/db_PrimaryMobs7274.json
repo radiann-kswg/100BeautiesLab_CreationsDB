@@ -3872,7 +3872,7 @@
       "normalBody_VRMPath": ["7274IS181/vrm_normalBodyUAL-74x181"],
       "armoredBody_VRMPath": [
         "7274IS181/vrm_armoredBodyUAL-74x181",
-        "7274IS182/vrm_armoredBodyUAL-74x181,UAL-74x182-dock.glb"
+        "7274IS182/vrm_armoredBodyUAL-74x181,UAL-74x182-dock"
       ]
     },
     "MP4s": {
@@ -4197,7 +4197,7 @@
       "normalBody_VRMPath": ["7274IS182/vrm_normalBodyUAL-74x182"],
       "armoredBody_VRMPath": [
         "7274IS182/vrm_armoredBodyUAL-74x182",
-        "7274IS182/vrm_armoredBodyUAL-74x181,UAL-74x182-dock.glb"
+        "7274IS182/vrm_armoredBodyUAL-74x181,UAL-74x182-dock"
       ]
     },
     "MP4s": {
