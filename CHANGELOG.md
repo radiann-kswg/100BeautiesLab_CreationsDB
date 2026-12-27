@@ -1,5 +1,13 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### VRM・GLB・MP4 を Cloudflare R2 から配信するようにした（2026-12-27）
+
+- 実 API の Worker（`creationsdb-api`）に `pkg/cloudflare/media.js` を足し、`/data/Works_NumberTales/VRMs/*`・`/data/Works_UnauthedLogica/VRMs/*`・`/data/Works_UnauthedLogica/MP4s/*` を R2（`creationsdb-data`）から返す。R2 に無いものとサムネイルは GitHub Pages へ渡す。URL・ページ・JSON は変えていない。
+- VRM・GLB は gzip 済みで R2 に置く（124 ファイル 622 MB が、R2 では約 284 MB）。MP4 は無圧縮で、途中再生（Range）に対応する。
+- `pkg/cloudflare/scripts/sync-media.mjs` を足した。`jekyll-gh-pages.yml` の `media-sync` が変わったファイルだけを送って全件を照合し、`media-prune` が公開後に、Git から消えたファイルを R2 からも消す。
+- GitHub Pages の公開物には、まだ同じファイルが残っている。R2 からの表示を確かめたあとに外す。
+- **下流への影響**　この配信を使わないフォークは、`jekyll-gh-pages.yml` の `media-sync` / `media-prune` と `wrangler.toml` の `/data/` のルート 3 本を取り込まない。`addon-ai-tag` は `wrangler.toml` のルート 3 本を取り込まない（`tests/cloudflare-media.test.js` が検査する）。`lib/` と `pages/` の変更は無い。
+
 ### 7274／755IU オートマトン 27 機の画像・VRM・動画を正式欄へ移した（2026-12-27）
 
 - アンオースドロジカ `db_PrimaryMobs.json` の `normalBodyWip_VRMPath` / `armedBodyWip_VRMPath` / `transformWip_MP4Path` / `armedMotionWip_MP4Path` / `mechaWip_PNGPath` の値を、`normalBody_VRMPath` / `armoredBody_VRMPath` / `transform_MP4Path` / `armoredMotion_MP4Path` / `mecha_PNGPath` へ移した。755IU ID1 の初期スケッチ 2 枚だけは `mechaWip_PNGPath` に残した。

@@ -37,6 +37,21 @@
 | GET      | `/api/v1/:work/:db/search?q=`    | D1 FTS5      | DB 内全文検索                                                      |
 | GET      | `/api/v1/:work/search?q=`        | D1 FTS5      | 作品横断全文検索                                                   |
 
+### VRM / GLB / MP4 の配信（`pkg/cloudflare/media.js`）
+
+同じ Worker が `/data/Works_<作品>/VRMs/*` と `/data/Works_<作品>/MP4s/*`（`wrangler.toml` の `routes`）も受け持つ。URL は GitHub Pages のときと同じで、ページ・Service Worker・JSON の変更は要らない。
+
+| 対象 | 応答 |
+| --- | --- |
+| `.vrm` / `.glb` | R2 に gzip 済みで置いた中身を `Content-Encoding: gzip` で返す。Range は扱わない |
+| `.mp4` | R2 から無圧縮で返す。単一範囲の Range（206 / 416）と `If-Range` に対応する |
+| R2 に無いもの・サムネイル（`.png`） | GitHub Pages へ渡す |
+| R2 の障害時 | GitHub Pages の版を返す。Pages にも無ければ 503 |
+
+- `Cache-Control: public, max-age=600`。`If-None-Match` が一致すれば 304 を返す。
+- R2 から返すのは、この 2 フォルダの 3 種類の拡張子だけ。同じバケットの JSON（非公開レコードを含む）と AI 許可表は、このルートからは読めない。
+- CORS のヘッダーは付けない（GitHub Pages で配信していたときと同じ）。
+
 ### D1 スキーマ概要
 
 - `works`: 作品メタ（`key`, `title`, `title_en`, `summary`, `is_hidden`, `meta_json`）

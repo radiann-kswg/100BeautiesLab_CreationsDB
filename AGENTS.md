@@ -546,6 +546,7 @@ UI → Service Worker (`/pages/v1/`) → 静的 JSON 読み込み + `_DBLink`/`_
 
 - **エンドポイント**: `database.numbertales-radiann.net/api/v1/`
 - **データソース**: R2 (`creationsdb-data`) で JSON 静的ミラー、D1 (`creationsdb-d1`) で FTS5 検索インデックス
+- **VRM・GLB・MP4 の配信**: 同じ Worker の `media.js` が `/data/Works_<作品>/VRMs/*`・`/MP4s/*` を受け、R2 から返す（無いものは GitHub Pages へ渡す）。R2 への同期は `jekyll-gh-pages.yml` の `media-sync` が行う。作品に VRM・動画を初めて足すときは `wrangler.toml` の `routes` にも足す（漏れは `tests/cloudflare-media.test.js` が検出する）。詳細は `docs/deploy-howto.md` §8。
 - **初回セットアップ**: `schema/d1-init.sql` を D1 に適用 → `scripts/migrate.mjs` でデータ投入 → `wrangler deploy`
 - **データ更新**: `data/` を変更したら `scripts/migrate.mjs` を再実行して R2/D1 を同期
 - **同期先の組み合わせ**: D1 を更新する場合は本番 D1 と本番 R2 を対にする。検証時は `--db-id` と `--bucket` で検証先を両方指定する。`--d1-only` も対象 R2 の AI 許可表を先に無効化する。詳細は `docs/deploy-howto.md` §2。

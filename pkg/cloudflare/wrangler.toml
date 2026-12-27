@@ -15,12 +15,17 @@ routes = [
   #   /dashboard       … HTML 本体（完全一致）
   #   /dashboard/*     … /dashboard/data 等の配下
   { pattern = "database.numbertales-radiann.net/dashboard", zone_name = "numbertales-radiann.net" },
-  { pattern = "database.numbertales-radiann.net/dashboard/*", zone_name = "numbertales-radiann.net" }
+  { pattern = "database.numbertales-radiann.net/dashboard/*", zone_name = "numbertales-radiann.net" },
+  # VRM / GLB / MP4 の配信（media.js）。R2 に無いものは GitHub Pages へ渡す
+  #   途中に * は書けないため作品ごとに書く（漏れは tests/cloudflare-media.test.js が検出する）
+  { pattern = "database.numbertales-radiann.net/data/Works_NumberTales/VRMs/*", zone_name = "numbertales-radiann.net" },
+  { pattern = "database.numbertales-radiann.net/data/Works_UnauthedLogica/VRMs/*", zone_name = "numbertales-radiann.net" },
+  { pattern = "database.numbertales-radiann.net/data/Works_UnauthedLogica/MP4s/*", zone_name = "numbertales-radiann.net" }
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────
 # R2 バインディング
-#   creationsdb-data: data/** の JSON を格納する静的ミラーバケット
+#   creationsdb-data: data/** の JSON（静的ミラー）と VRM / GLB / MP4（配信用）を格納するバケット
 # ─────────────────────────────────────────────────────────────────────────────
 
 [[r2_buckets]]

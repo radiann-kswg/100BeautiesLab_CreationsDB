@@ -13,7 +13,9 @@
 | 変更パス | 実行されるジョブ |
 |---------|----------------|
 | `data/**` | R2/D1 データ同期（`--clean` 付きで全件再投入） |
-| `pkg/cloudflare/worker.js` / `wrangler.toml` / `schema/**` / `scripts/**` | Worker デプロイ |
+| `pkg/cloudflare/worker.js` / `media.js` / `wrangler.toml` / `schema/**` / `scripts/**` | Worker デプロイ |
+
+VRM・GLB・MP4 の R2 同期は、公開サイトのワークフロー（`jekyll-gh-pages.yml`）が `develop` への push のたびに行う（§8）。
 
 ### 初回セットアップ: GitHub Secrets の登録
 
@@ -258,6 +260,28 @@ gcloud run deploy numbertales-imagegen \
 ```
 
 詳細は `_work_in_progress/2026-06-21_progress_cloudflare-api-adr2-gcloud.md` を参照。
+
+---
+
+## 8. VRM・GLB・MP4 の R2 同期（sync-media.mjs）
+
+`data/Works_<作品>/VRMs/`・`MP4s/` の `.vrm` / `.glb` / `.mp4` を、リポジトリと同じパスをキーにして `creationsdb-data` へ置く。配信は `pkg/cloudflare/media.js`（`docs/api-sw-spec.md` §0）。
+
+| ジョブ（`jekyll-gh-pages.yml`） | 内容 |
+| --- | --- |
+| `media-sync` | 中身が違うファイルだけを送り、全件の MD5 を照合する。1 件でも合わなければ失敗する |
+| `media-prune` | 公開が終わったあと、Git から消えたファイルを R2 からも消す |
+
+どちらも `develop` でだけ動く。JSON・D1・AI 許可表には触れないので、この同期で AI 向け本文 API が 503 になることはない。
+
+手元で差だけを見る（書き込まない。環境変数 `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` が要る）:
+
+```bash
+node pkg/cloudflare/scripts/sync-media.mjs --dry-run
+node pkg/cloudflare/scripts/sync-media.mjs --prune --dry-run
+```
+
+VRM・動画を持つ作品が増えたら、`pkg/cloudflare/wrangler.toml` の `routes` に `/data/Works_<作品>/VRMs/*` か `/MP4s/*` を足す（ルートの途中に `*` は書けない）。書き忘れは `tests/cloudflare-media.test.js` が検出する。`addon-ai-tag` の Worker（`creationsdb-api-ai`）にはこのルートを入れない。同じルートの取り合いになる。
 
 ---
 

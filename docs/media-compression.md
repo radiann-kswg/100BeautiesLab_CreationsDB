@@ -44,6 +44,6 @@
 公開対象の合計が **850 MB** を超えたら、User に相談する。候補は次の順。
 
 1. meshopt 圧縮を足す（2026-12-26 の試作で、VRM・GLB 401 MB → 177 MB）。デコーダーの同梱と `vrmViewer.js` の変更、表示の確認が要る。
-2. VRM を Cloudflare R2 などの外の置き場へ移す。外部への書き込みなので User の承認が要る。
+2. VRM・GLB・MP4 を公開サイトから外し、Cloudflare R2 だけから配信する。R2 への同期と配信は 2026-12-27 に用意した（`docs/deploy-howto.md` §8）。R2 からの表示を確かめたあとに外す。
 
 Git LFS は GitHub Pages では使えない（[GitHub の説明](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage)）。
