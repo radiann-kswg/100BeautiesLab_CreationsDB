@@ -2055,6 +2055,7 @@
         }
       ]
     },
+    "VRMs": { "corefolder_VRMPath": ["4/vrm_NTS-4-corefolder"] },
     "FormalName_JP": "ナンバーテールズ4番機",
     "FormalName_EN": "NumberTales #4",
     "CodeName_JP": "四",
@@ -2457,7 +2458,6 @@
         }
       ]
     },
-    "VRMs": { "corefolder_VRMPath": ["4/vrm_NTS-4-corefolder"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -2690,6 +2690,7 @@
         }
       ]
     },
+    "VRMs": { "corefolderWip_VRMPath": ["5/vrm_NTS-5-corefolder-wip"] },
     "FormalName_JP": "ナンバーテールズ5番機",
     "FormalName_EN": "NumberTales #5",
     "CodeName_JP": "五",
@@ -3185,7 +3186,6 @@
         "value_EN": "Cinqlair/Squad.Blans (Team.78 the Special Investigators SlashSwords Branch Cinque-r)"
       }
     ],
-    "VRMs": { "corefolderWip_VRMPath": ["5/vrm_NTS-5-corefolder-wip"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -3454,6 +3454,7 @@
         }
       }
     },
+    "VRMs": { "corefolderWip_VRMPath": ["6/vrm_NTS-6-corefolder-wip"] },
     "FormalName_JP": "ナンバーテールズ6番機",
     "FormalName_EN": "NumberTales #6",
     "CodeName_JP": "六",
@@ -3826,7 +3827,6 @@
         }
       ]
     },
-    "VRMs": { "corefolderWip_VRMPath": ["6/vrm_NTS-6-corefolder-wip"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -9970,6 +9970,7 @@
         }
       ]
     },
+    "VRMs": { "corefolder_VRMPath": ["16/vrm_NTS-16-corefolder"] },
     "FormalName_JP": "ナンバーテールズ16番機",
     "FormalName_EN": "NumberTales #16",
     "CodeName_JP": "一六",
@@ -10385,7 +10386,6 @@
         }
       }
     ],
-    "VRMs": { "corefolder_VRMPath": ["16/vrm_NTS-16-corefolder"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -12426,6 +12426,7 @@
         }
       ]
     },
+    "VRMs": { "corefolder_VRMPath": ["20/vrm_NTS-20-corefolder"] },
     "FormalName_JP": "ナンバーテールズ20番機",
     "FormalName_EN": "NumberTales #20",
     "CodeName_JP": "(二〇)",
@@ -12929,7 +12930,6 @@
         }
       }
     ],
-    "VRMs": { "corefolder_VRMPath": ["20/vrm_NTS-20-corefolder"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -13746,6 +13746,7 @@
         }
       ]
     },
+    "VRMs": { "corefolder_VRMPath": ["22/vrm_NTS-22-corefolder"] },
     "FormalName_JP": "ナンバーテールズ22番機",
     "FormalName_EN": "NumberTales #22",
     "CodeName_JP": "二二",
@@ -14287,7 +14288,6 @@
         "value_EN": "Emmy Edogawa (Team.78 the Special Investigators PentacleObjects Branch Deuce-r)"
       }
     ],
-    "VRMs": { "corefolder_VRMPath": ["22/vrm_NTS-22-corefolder"] },
     "AIHints": {
         "common": {
             "identity_tags": [
@@ -14578,6 +14578,7 @@
         }
       ]
     },
+    "VRMs": { "corefolderWip_VRMPath": ["23/vrm_NTS-23-corefolder-wip"] },
     "FormalName_JP": "ナンバーテールズ23番機",
     "FormalName_EN": "NumberTales #23",
     "CodeName_JP": "二三",
@@ -15013,7 +15014,6 @@
         }
       ]
     },
-    "VRMs": { "corefolderWip_VRMPath": ["23/vrm_NTS-23-corefolder-wip"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -15958,6 +15958,7 @@
         }
       ]
     },
+    "VRMs": { "corefolder_VRMPath": ["25/vrm_NTS-25-corefolder"] },
     "FormalName_JP": "ナンバーテールズ25番機",
     "FormalName_EN": "NumberTales #25",
     "CodeName_JP": "二五",
@@ -16439,7 +16440,6 @@
         "value_EN": "Thœfran Adaka (Team.78 the Special Investigators WaterCups Branch Seven-ist)"
       }
     ],
-    "VRMs": { "corefolder_VRMPath": ["25/vrm_NTS-25-corefolder"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -31948,6 +31948,7 @@
         }
       ]
     },
+    "VRMs": { "corefolderWip_VRMPath": ["49/vrm_NTS-49-corefolder-wip"] },
     "FormalName_JP": "ナンバーテールズ49番機",
     "FormalName_EN": "NumberTales #49",
     "CodeName_JP": "四九",
@@ -32383,7 +32384,6 @@
         }
       }
     ],
-    "VRMs": { "corefolderWip_VRMPath": ["49/vrm_NTS-49-corefolder-wip"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -36543,6 +36543,7 @@
         }
       }
     },
+    "VRMs": { "corefolderWip_VRMPath": ["57/vrm_NTS-57-corefolder-wip"] },
     "FormalName_JP": "ナンバーテールズ57番機",
     "FormalName_EN": "NumberTales #57",
     "CodeName_JP": "五七",
@@ -37000,7 +37001,6 @@
         }
       ]
     },
-    "VRMs": { "corefolderWip_VRMPath": ["57/vrm_NTS-57-corefolder-wip"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -37239,6 +37239,7 @@
         }
       ]
     },
+    "VRMs": { "corefolderWip_VRMPath": ["58/vrm_NTS-58-corefolder-wip"] },
     "FormalName_JP": "ナンバーテールズ58番機",
     "FormalName_EN": "NumberTales #58",
     "CodeName_JP": "五八",
@@ -37635,7 +37636,6 @@
         }
       ]
     },
-    "VRMs": { "corefolderWip_VRMPath": ["58/vrm_NTS-58-corefolder-wip"] },
     "AIHints": {
       "common": {
         "identity_tags": ["Fox", "long brown hair", "light blue eyes"],
@@ -48236,6 +48236,7 @@
         }
       ]
     },
+    "VRMs": { "corefolderWip_VRMPath": ["75/vrm_NTS-75-corefolder-wip"] },
     "FormalName_JP": "ナンバーテールズ75番機",
     "FormalName_EN": "NumberTales #75",
     "CodeName_JP": "七五",
@@ -48639,7 +48640,6 @@
         }
       ]
     },
-    "VRMs": { "corefolderWip_VRMPath": ["75/vrm_NTS-75-corefolder-wip"] },
     "AIHints": {
       "common": {
         "identity_tags": [
@@ -53023,6 +53023,7 @@
         }
       ]
     },
+    "VRMs": { "corefolderWip_VRMPath": ["85/vrm_NTS-85-corefolder-wip"] },
     "FormalName_JP": "ナンバーテールズ85番機",
     "FormalName_EN": "NumberTales #85",
     "CodeName_JP": "八五",
@@ -53429,7 +53430,6 @@
         "value_EN": "Leiche.Elizabeth / Rachel (Team.78 the Special Investigators PentacleObjects Branch Queen)"
       }
     ],
-    "VRMs": { "corefolderWip_VRMPath": ["85/vrm_NTS-85-corefolder-wip"] },
     "RelationTo_PrimaryHuman": {
       "Related": [
         {
@@ -56881,6 +56881,7 @@
         }
       ]
     },
+    "VRMs": { "corefolder_VRMPath": ["93/vrm_NTS-93-corefolder"] },
     "FormalName_JP": "ナンバーテールズ93番機",
     "FormalName_EN": "NumberTales #93",
     "CodeName_JP": "九三",
@@ -57333,7 +57334,6 @@
         }
       }
     ],
-    "VRMs": { "corefolder_VRMPath": ["93/vrm_NTS-93-corefolder"] },
     "AIHints": {
       "common": {
         "identity_tags": [

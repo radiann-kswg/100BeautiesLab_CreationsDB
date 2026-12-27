@@ -26,7 +26,7 @@
  *     AI_ACCESS_TOKEN は Cloudflare Secret で設定する。未設定時は wrangler dev 向けにバイパス。
  *
  *   バインディング（wrangler.toml）:
- *     BUCKET  — R2 バケット (creationsdb-data): data/** の JSON 静的ミラー
+ *     BUCKET  — R2 バケット (creationsdb-data): data/** の JSON 静的ミラーと VRM / GLB / MP4
  *     DB      — D1 データベース (creationsdb-d1): メタ・FTS インデックス
  *
  *   注: _DBLink / _Jump 解決 (EnrichmentProcessor 移植) は次フェーズ実装予定。
@@ -35,6 +35,8 @@
  * @author 100BeautiesLab.
  * @version 2.0.0
  */
+
+import { handleMediaRequest } from "./media.js";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // セキュリティユーティリティ
@@ -1380,6 +1382,9 @@ const DASHBOARD_HTML = `<!doctype html>
 async function handleRequest(request, env) {
   const url      = new URL(request.url);
   const pathname = url.pathname;
+
+  // VRM / GLB / MP4（wrangler.toml の /data/... ルート）
+  if (pathname.startsWith("/data/")) return handleMediaRequest(request, env);
 
   // CORS プリフライト
   if (request.method === "OPTIONS") {

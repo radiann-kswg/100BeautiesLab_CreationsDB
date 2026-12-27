@@ -20,6 +20,7 @@ Cloudflare Workers 上で動作し、データを **R2（静的 JSON ミラー�
 Cloudflare Workers (worker.js)
     ├─ メタ取得・レコード一覧 ──── R2 (creationsdb-data)
     │                              └─ data/**/*.json の静的ミラー
+    ├─ VRM / GLB / MP4 の配信 ──── R2（同じバケット。無ければ GitHub Pages）
     └─ 検索・インデックス参照 ─── D1 (creationsdb-d1)
                                    ├─ works テーブル（作品メタ）
                                    ├─ dbs テーブル（DB メタ）
@@ -200,13 +201,15 @@ npx wrangler deploy
 ```
 pkg/cloudflare/
 ├── worker.js                    # Workers エントリーポイント（/api/ai/* ルーティング）
+├── media.js                     # VRM / GLB / MP4 の配信（ルートは本体 creationsdb-api だけが持つ）
 ├── wrangler.toml                # デプロイ設定（creationsdb-api-ai / /api/ai/* ルート）
 ├── schema/
 │   ├── d1-init.sql              # D1 テーブル定義・FTS5・トリガー
 │   └── d1-aihints.sql           # AIHints テーブル定義
 └── scripts/
-    ├── migrate.mjs              # R2/D1 マイグレーションスクリプト
-    └── migrate-aihints.mjs      # AIHints D1 マイグレーションスクリプト
+    ├── migrate.mjs              # R2/D1 マイグレーションスクリプト（JSON）
+    ├── migrate-aihints.mjs      # AIHints D1 マイグレーションスクリプト
+    └── sync-media.mjs           # VRM / GLB / MP4 の R2 同期（docs/deploy-howto.md §8）
 ```
 
 ---

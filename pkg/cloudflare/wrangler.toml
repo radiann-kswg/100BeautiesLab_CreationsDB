@@ -13,11 +13,12 @@ routes = [
   { pattern = "database.numbertales-radiann.net/api/ai/*", zone_name = "numbertales-radiann.net" }
   # /dashboard ルートは develop ブランチの creationsdb-api worker が保持。
   # addon-ai-tag では api/ai/* のみを担当し、ルート競合を避ける。
+  # VRM / GLB / MP4 の配信ルート（/data/Works_*/VRMs/*・MP4s/*）も本体の creationsdb-api だけが持つ。
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────
 # R2 バインディング
-#   creationsdb-data: data/** の JSON を格納する静的ミラーバケット
+#   creationsdb-data: data/** の JSON（静的ミラー）と VRM / GLB / MP4（配信用）を格納するバケット
 # ─────────────────────────────────────────────────────────────────────────────
 
 [[r2_buckets]]

@@ -399,6 +399,14 @@ describe('listImageFields / readCommonColors — スキーマ由来の宣言読�
         expect(readCommonColors(path.join(REPO_ROOT, 'data', 'Works_SinisterChangingGirls'))).toEqual([]);
     });
 
+    it('DB ごとの共通配色は、その DB の宣言だけを読む', () => {
+        const work = path.join(REPO_ROOT, 'data', 'Works_UnauthedLogica');
+        expect(readCommonColors(work, 'PrimaryMobs7274')).toHaveLength(15);
+        expect(readCommonColors(work, 'PrimaryMobs755')).toHaveLength(9);
+        expect(readCommonColors(work, 'PrimaryMobs72TS')).toEqual([]);
+        expect(readCommonColors(NTS_WORK, 'Primary')).toEqual(readCommonColors(NTS_WORK));
+    });
+
     it('SAR の共通色上書き名が現在のメタの JP / EN ラベルと対応する', () => {
         const dbDir = path.join(REPO_ROOT, 'data', 'Works_ShauErRiders', 'DataBases');
         const meta = readMetaSync(path.join(dbDir, 'db_meta.json'));

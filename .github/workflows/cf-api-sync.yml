@@ -3,6 +3,7 @@ name: Cloudflare API 自動更新
 # develop / addon-ai-tag ブランチへの push（下の paths のいずれかが変わったとき）で、Worker をデプロイしてから
 # （同期の要る変更があるときだけ）R2/D1 を同期する。
 # 手動実行（workflow_dispatch）でも強制的に再同期・再デプロイできる。
+# VRM / GLB / MP4 の R2 同期は jekyll-gh-pages.yml の media-sync が行う（ここでは JSON だけを扱う）。
 on:
   push:
     branches:
@@ -13,6 +14,7 @@ on:
       - "pkg/cloudflare/worker.js"
       - "pkg/cloudflare/ai-image-policy.js"
       - "pkg/ai-image-policy.mjs"
+      - "pkg/cloudflare/media.js"
       - "pkg/cloudflare/wrangler.toml"
       - "pkg/cloudflare/schema/**"
       - "pkg/cloudflare/scripts/**"
@@ -89,7 +91,7 @@ jobs:
           done
           # data/**、migrate（scripts/ schema/）、worker.js（migrate が applyCommons / isPublicRecord を import し
           # is_private の算出が変わる）、AI 許可表の判定（ai-image-policy.js / pkg/ai-image-policy.mjs。
-          # addon-ai-tag の許可表の生成と照合が使う）の変更で同期する。wrangler.toml だけの変更では同期しない
+          # addon-ai-tag の許可表の生成と照合が使う）の変更で同期する。wrangler.toml・media.js だけの変更では同期しない
           # （migrate.mjs が AI 許可表を無効化し、addon-ai-tag の再公開まで AI 本文 API が 503 になるため）。
           if git diff --name-only "$base" "$GITHUB_SHA" | grep -Eq '^(data/|pkg/cloudflare/scripts/|pkg/cloudflare/schema/|pkg/cloudflare/worker\.js$|pkg/cloudflare/ai-image-policy\.js$|pkg/ai-image-policy\.mjs$)'; then
             echo "sync=true" >> "$GITHUB_OUTPUT"
