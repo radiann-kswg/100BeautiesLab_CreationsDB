@@ -1,5 +1,19 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 7274／755IU オートマトン 27 機の画像・VRM・動画を正式欄へ移した（2026-12-27）
+
+- アンオースドロジカ `db_PrimaryMobs.json` の `normalBodyWip_VRMPath` / `armedBodyWip_VRMPath` / `transformWip_MP4Path` / `armedMotionWip_MP4Path` / `mechaWip_PNGPath` の値を、`normalBody_VRMPath` / `armoredBody_VRMPath` / `transform_MP4Path` / `armoredMotion_MP4Path` / `mecha_PNGPath` へ移した。755IU ID1 の初期スケッチ 2 枚だけは `mechaWip_PNGPath` に残した。
+- 武装姿の識別子を `armed*` から `armored*` に改めた（`armoredBody_VRMPath` / `armoredMotion_MP4Path` と各 `Wip` 欄、`dict_Formation.json` の `armoredBody`）。
+- メカ図を最新の VRM から撮り直し、`Images/DB_PrimaryMobs/mecha/<ID>/ss_mechaUAL-<Badge>-<図の種類>.png` に置いた。14 機はメカ図を新しく登録した。
+- 旧い形のまま残っていた動画 10 本（`mv_transformUAL-74x182` と、05・11・20・27・30・112・181・182・273 の `mv_armoredMotionUAL-74x*-coremodeBay`）を最新の VRM から撮り直した。181・182 の合体の素材は変えていない。
+- 27 機の `AppearanceDetail` を最新の VRM に合わせた。14 機は新しく入れ、13 機は頭・眼の形と、武装姿の番号札の位置（右肩）を直し、武装姿の全体の形を足した。`Note_JP` は「3Dモデルに準拠」に改めた。
+- `db_meta.json` の `#Works_UnauthedLogica.$DetailLayout.subFields` に `ColorPalette` を足し、755IU 5 機と、機体固有の色を持つ 74x 4 機（14・124・181・381）に配色を入れた。残りの 74x は共通配色だけなので、各機には入れていない。作品の typedef で `$enrich: false` を指定し、別作品の参照先の配色は引き継がない。
+- 共通配色 `enum_CommonColor.json` の武装姿 6 色を、最新の VRM の材質色に合わせた。「3Dモデルに準拠」とした外見と、この 6 色は正式な設定とする。
+- 武装姿の刻印を登録し直した。`72／74` を組んだ番号は `#Element_NumberMark`（`attr/numberMark/attr_numberMarkUAL-<Badge>.png`、74x 22 機）、ロジケスキーロマンティカ産業のロゴを添えたキリル文字の型番は `#Element_Emblem`（`attr/emblem/attr_emblemUAL-<Badge>-modelRU.png`、74x 22 機と 755IU の LE2・LR1・LR3・LD1）。画像は最新の VRM の刻印の形から描いた。旧い `attr_tagUAL-*-stack.png` / `*-modelRU.png` 26 枚は外した。
+- 755IU の武装姿の番号（LE2・LR1・LR3 の額と右肩、LD1 の右腰）も `#Element_NumberMark` で、ロゴと型番が離れている ID1 はロゴを `#Element_Emblem`（`attr_emblemUAL-LRInd.png`）、型番を `#Element_Tag`（`attr_tagUAL-K155ID1-modelRU.png`）で登録した。
+- `#Element_NumberMark` をアンオースドロジカでも使うため、`VarsDef/enum_DesignElement.json` を足して作品の `db_meta.json` に登録した。
+- **下流への影響**　旧パスと `armed*` の名前は無くなった。正式欄は `isWIP: false` / `AI_Optout: false` なので、AI 利用の判定が「非推奨・利用可」から「許可」に変わる。アンオースドロジカのキャラシートと API に `ColorPalette` が加わる。`lib/` と `pages/` の変更は無い。
+
 ### VRM・動画を軽くする手順とツールを追加した（2026-12-26）
 
 - `tools/compress-media.mjs`（`npm run media:plan` / `media:write`）を追加した。typedef で `isAIGeneration: true` と宣言した VRM / GLB / MP4 だけを軽くし、検査に合格したものを置き換える。変更前のファイルは `.cache/compress-media/` に控える。

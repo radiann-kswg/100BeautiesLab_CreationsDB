@@ -53,7 +53,10 @@
         "hashTag_EN": "Logic Number"
       }
     ],
-    "$badge": { "keys": [{ "key": "LogicSeries", "whenNotPrefixOf": "Num" }, "Num"], "separator": "" }
+    "$badge": {
+      "keys": [{ "key": "LogicSeries", "whenNotPrefixOf": "Num" }, "Num"],
+      "separator": ""
+    }
   },
   "$DefType": [
     {
@@ -186,17 +189,17 @@
           "isForMobs": null
         },
         {
-          "hashTag": "armedBody_VRMPath",
+          "hashTag": "armoredBody_VRMPath",
           "$type": "#VRMFilePath[]",
           "AI_Optout": false,
           "isAIGeneration": true,
           "isWIP": false,
           "hashTag_JP": "武装姿3Dアバター",
-          "hashTag_EN": "Armed Body 3D Avatar",
+          "hashTag_EN": "Armored Body 3D Avatar",
           "isForMobs": true
         },
         {
-          "hashTag": "armedBodyWip_VRMPath",
+          "hashTag": "armoredBodyWip_VRMPath",
           "$type": "#VRMFilePath[]",
           "AI_Optout": null,
           "isAIGeneration": true,
@@ -242,24 +245,24 @@
           "$display": { "$loop": true, "$loopWait": 1.5 }
         },
         {
-          "hashTag": "armedMotion_MP4Path",
+          "hashTag": "armoredMotion_MP4Path",
           "$type": "#MP4FilePath[]",
           "AI_Optout": false,
           "isAIGeneration": true,
           "isWIP": false,
           "hashTag_JP": "武装姿の動作",
-          "hashTag_EN": "Armed Body Motion",
+          "hashTag_EN": "Armored Body Motion",
           "isForMobs": true,
           "$display": { "$loop": false }
         },
         {
-          "hashTag": "armedMotionWip_MP4Path",
+          "hashTag": "armoredMotionWip_MP4Path",
           "$type": "#MP4FilePath[]",
           "AI_Optout": null,
           "isAIGeneration": true,
           "isWIP": true,
           "hashTag_JP": "武装姿の動作（制作途中）",
-          "hashTag_EN": "Armed Body Motion (WIP)",
+          "hashTag_EN": "Armored Body Motion (WIP)",
           "isForMobs": true,
           "$display": { "$loop": false }
         }
@@ -326,6 +329,15 @@
         "rarityFormat": "alphaLabel"
       },
       "isForMobs": true
+    },
+    {
+      "hashTag": "ColorPalette",
+      "$type": "$Def_ColorPalette[]|#Null",
+      "hashTag_JP": "配色",
+      "hashTag_EN": "Color Palette",
+      "$enrich": false,
+      "searchable": false,
+      "$display": { "section": "profile" }
     }
   ],
   "$VarsDef": {}
