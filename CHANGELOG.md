@@ -1,5 +1,11 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### VRM・動画を軽くする手順とツールを追加した（2026-12-26）
+
+- `tools/compress-media.mjs`（`npm run media:plan` / `media:write`）を追加した。typedef で `isAIGeneration: true` と宣言した VRM / GLB / MP4 だけを軽くし、検査に合格したものを置き換える。変更前のファイルは `.cache/compress-media/` に控える。
+- 手順の正典は `docs/media-compression.md`。`AGENTS.md` に、VRM・動画を追加・差し替えるたびにコミット前に行う決まりを足した。
+- **下流への影響**　任意。VRM・動画を持つ作品で使うなら、ツール・テスト・手順書と `package.json` の 2 行を一緒に取り込む。画面と API の変更は無い。
+
 ### 画像・3Dモデル欄の印を見直し、`isWIP: null` を使えるようにした（2026-12-26）
 
 - `pkg/ai-image-policy.mjs` `validateWIPMarks()` は、フィールド宣言の `isWIP: null` を受け付ける。完成品と進捗が混ざりうる欄を表し、進捗かどうかはファイル単位の `Images_WIP` だけで決まる。判定結果は `false`・未指定と同じで、`isAIGeneration` の `null` は従来どおり拒否する。
