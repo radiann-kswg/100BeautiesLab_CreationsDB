@@ -1,4 +1,4 @@
-# VRM・動画を R2 から配信する（1 回目の反映待ち）
+# VRM・動画を R2 から配信する（2 回目の反映待ち）
 
 ## 目的
 
@@ -8,9 +8,11 @@ GitHub Pages の公開容量（上限 1 GB）を空けるため、VRM・GLB・MP
 ## 進み具合
 
 - [x] Worker の配信（`pkg/cloudflare/media.js`）、R2 への同期（`sync-media.mjs`）、ワークフロー、テスト、文書
-- [ ] User がコミット・push する（1 回目の反映。ここで初めて Cloudflare が変わる）
-- [ ] 公開ページで確かめる（下の「1 回目の反映後に見ること」）
-- [ ] 2 回目の反映（下の「2 回目の変更」）
+- [x] User がコミット・push する（1 回目の反映。`01946d85`）
+- [x] 公開ページで確かめる（下の「1 回目の反映後に確かめたこと」）
+- [x] 2 回目の変更をローカルに用意する（下の「2 回目の変更」）
+- [ ] User がコミット・push する（2 回目の反映）
+- [ ] 公開ページの表示と、公開容量が減ったことを確かめる
 
 ### 案から変えた点
 
@@ -24,7 +26,15 @@ GitHub Pages の公開容量（上限 1 GB）を空けるため、VRM・GLB・MP
 - `wrangler dev`（手元の模擬 R2。本番には接続していない）：VRM の中身の一致、304、MP4 の中身の一致と Range、ブラウザでの VRM の取得と動画の途中再生。
 - 確かめていないこと：本番の R2 への送信（API トークンが要る）と、gzip に対応しないクライアントへの応答（手元の模擬環境では再現できない。Cloudflare の文書では自動で展開される）。
 
-### 1 回目の反映後に見ること
+### 1 回目の反映後に確かめたこと（2026-12-27 21 時ごろ）
+
+- `media-sync` は 124 件を送信し、全件の照合に成功した。Worker の更新も成功した。
+- 公開 URL から 124 件をすべて取得し、Git の中身と一致した。どれも R2 から返っている（ETag が MD5）。
+- 圧縮に対応しないクライアントには、展開済みの中身が返る（VRM と GLB で確認）。
+- MP4 の Range（206 / 416）と 304 が正しい。
+- Chrome で公開ページを開き、NumberTales の 16 の VRM と、アンオースドロジカのアリスの VRM 2 件・GLB 1 件・動画 3 本を表示した。動画は途中の位置からも再生できた。
+
+### 1 回目の反映後に見る項目
 
 1. Actions の `media-sync` が成功し、「送信 124 件」と出ている。
 2. 公開ページで VRM・GLB・動画が表示され、動画の途中再生ができる。
@@ -50,7 +60,7 @@ GitHub Pages の公開容量（上限 1 GB）を空けるため、VRM・GLB・MP
           \( -name '*.vrm' -o -name '*.glb' -o -name '*.mp4' \) -delete
 ```
 
-あわせて、`tools/compress-media.mjs` の公開容量の計算から 3 種類を除き、`docs/media-compression.md`・`AGENTS.md`・`CHANGELOG.md` を直す。
+あわせて、`tools/compress-media.mjs` の公開容量の計算から 3 種類を除き、`docs/media-compression.md`・`docs/deploy-howto.md`・`docs/api-sw-spec.md`・`AGENTS.md`・`CHANGELOG.md` を直した。戻し方は `docs/deploy-howto.md` §8。
 
 ## 現状（2026-12-27 に計測。コミット `71e3b884` の Git 管理ファイル）
 

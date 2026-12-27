@@ -1,6 +1,6 @@
 # VRM・動画の軽量化
 
-`data/` に置く AI 生成 VRM と動画（MP4）を、公開用に軽くする手順。GitHub Pages の公開サイトは 1 GB が上限なので、モデルや動画を足すたびに行う。
+`data/` に置く AI 生成 VRM と動画（MP4）を、公開用に軽くする手順。配信は Cloudflare R2 から行い、GitHub Pages の公開サイト（上限 1 GB）には載せない（`docs/deploy-howto.md` §8）。それでも読み込みの待ち時間とリポジトリの容量に効くので、モデルや動画を足すたびに行う。
 
 ## いつ行うか
 
@@ -41,9 +41,8 @@
 
 ## 容量が増えてきたら
 
-公開対象の合計が **850 MB** を超えたら、User に相談する。候補は次の順。
+公開サイトの合計（R2 から配信する VRM・GLB・MP4 を除く）が **850 MB** を超えたら、User に相談する。
 
-1. meshopt 圧縮を足す（2026-12-26 の試作で、VRM・GLB 401 MB → 177 MB）。デコーダーの同梱と `vrmViewer.js` の変更、表示の確認が要る。
-2. VRM・GLB・MP4 を公開サイトから外し、Cloudflare R2 だけから配信する。R2 への同期と配信は 2026-12-27 に用意した（`docs/deploy-howto.md` §8）。R2 からの表示を確かめたあとに外す。
+VRM・GLB・MP4 をさらに軽くしたいときの候補は meshopt 圧縮（2026-12-26 の試作で、VRM・GLB 401 MB → 177 MB）。デコーダーの同梱と `vrmViewer.js` の変更、表示の確認が要る。
 
 Git LFS は GitHub Pages では使えない（[GitHub の説明](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage)）。

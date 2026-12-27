@@ -2,7 +2,7 @@
  * compress-media - 公開用の AI 生成 VRM / GLB と動画（MP4）を軽くするツール
  *
  * @description
- * GitHub Pages の公開サイトは 1 GB が上限なので、`data/` へ置く AI 生成モデルと動画を軽くします。
+ * 読み込みの待ち時間とリポジトリの容量を抑えるため、`data/` へ置く AI 生成モデルと動画を軽くします。
  * 対象は typedef で `isAIGeneration: true` と宣言した `<category>_VRMPath` / `<category>_MP4Path` のファイルだけです。
  * 基準 VRM（`corefolder`）・静止画・宣言の無い欄は対象になりません。手順の正典は `docs/media-compression.md`。
  *
@@ -29,6 +29,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { mediaTypeOf } from "../pkg/cloudflare/media.js";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const QUANTIZATION = "KHR_mesh_quantization";
@@ -340,7 +341,8 @@ function main(argv) {
   const git = (...args) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 1 << 28 }).split("\0").filter(Boolean);
   const files = [...new Set(git("ls-files", "-z", "-co", "--exclude-standard"))].filter((f) => fs.existsSync(f));
   const uncommitted = new Set([...git("diff", "--name-only", "-z", "HEAD"), ...git("ls-files", "-z", "-o", "--exclude-standard")]);
-  const totalMB = () => files.reduce((sum, f) => sum + fs.statSync(f).size, 0) / 1e6;
+  // VRM・GLB・MP4 は R2 から配信し、公開サイトには載せない
+  const totalMB = () => files.filter((f) => !mediaTypeOf(f)).reduce((sum, f) => sum + fs.statSync(f).size, 0) / 1e6;
   const typedefs = new Map();
   const readTypedef = (work) => {
     if (!typedefs.has(work)) typedefs.set(work, JSON.parse(fs.readFileSync(`data/${work}/DataBases/db_type.json`, "utf8")));
@@ -399,7 +401,7 @@ function main(argv) {
   }
 
   const total = totalMB();
-  console.log(`[compress-media] 対象 ${targets.length} 件${failed ? ` / 失敗 ${failed} 件` : ""}。公開対象の合計 ${total.toFixed(1)} MB（上限 ${LIMIT_MB} MB）`);
+  console.log(`[compress-media] 対象 ${targets.length} 件${failed ? ` / 失敗 ${failed} 件` : ""}。公開サイトの合計（R2 配信分を除く） ${total.toFixed(1)} MB（上限 ${LIMIT_MB} MB）`);
   if (total >= REVIEW_MB) console.log(`[compress-media] ${REVIEW_MB} MB を超えたので、置き場の見直しを User に相談してね（docs/media-compression.md）。`);
   if (!write && targets.length) console.log("[compress-media] 実行するなら --write を付けてね。");
   if (write && targets.length > failed) console.log(`[compress-media] 変更前のファイルは ${backupRoot} にあるよ。`);

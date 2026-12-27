@@ -54,7 +54,7 @@ jobs:
 
   # Build job
   build:
-    needs: test
+    needs: [test, media-sync] # R2 に全件揃ったことを確かめてから公開物を作る
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -74,6 +74,11 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      # VRM・GLB・MP4 は R2 から配信する（pkg/cloudflare/media.js）ので、公開物から外す
+      - name: Remove media served from R2
+        run: >-
+          sudo find _site/data -type f \( -path '*/VRMs/*' -o -path '*/MP4s/*' \)
+          \( -name '*.vrm' -o -name '*.glb' -o -name '*.mp4' \) -delete
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
 

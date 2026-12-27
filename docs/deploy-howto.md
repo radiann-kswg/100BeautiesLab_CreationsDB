@@ -269,7 +269,8 @@ gcloud run deploy numbertales-imagegen \
 
 | ジョブ（`jekyll-gh-pages.yml`） | 内容 |
 | --- | --- |
-| `media-sync` | 中身が違うファイルだけを送り、全件の MD5 を照合する。1 件でも合わなければ失敗する |
+| `media-sync` | 中身が違うファイルだけを送り、全件の MD5 を照合する。1 件でも合わなければ失敗し、公開も止まる |
+| `build` | Jekyll のビルド後に、3 種類のファイルを公開物から外す（サムネイルは残す） |
 | `media-prune` | 公開が終わったあと、Git から消えたファイルを R2 からも消す |
 
 どちらも `develop` でだけ動く。JSON・D1・AI 許可表には触れないので、この同期で AI 向け本文 API が 503 になることはない。
@@ -280,6 +281,8 @@ gcloud run deploy numbertales-imagegen \
 node pkg/cloudflare/scripts/sync-media.mjs --dry-run
 node pkg/cloudflare/scripts/sync-media.mjs --prune --dry-run
 ```
+
+R2 からの配信に問題が出たら、`build` の「Remove media served from R2」の手順を消して push する。公開サイトに同じ URL でファイルが戻り、Worker は R2 に無いものと R2 の障害時にそちらを返す（公開容量が 1 GB を超えないか、先に確かめる）。
 
 VRM・動画を持つ作品が増えたら、`pkg/cloudflare/wrangler.toml` の `routes` に `/data/Works_<作品>/VRMs/*` か `/MP4s/*` を足す（ルートの途中に `*` は書けない）。書き忘れは `tests/cloudflare-media.test.js` が検出する。`addon-ai-tag` の Worker（`creationsdb-api-ai`）にはこのルートを入れない。同じルートの取り合いになる。
 

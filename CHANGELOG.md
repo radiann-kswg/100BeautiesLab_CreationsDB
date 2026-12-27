@@ -5,8 +5,9 @@
 - 実 API の Worker（`creationsdb-api`）に `pkg/cloudflare/media.js` を足し、`/data/Works_NumberTales/VRMs/*`・`/data/Works_UnauthedLogica/VRMs/*`・`/data/Works_UnauthedLogica/MP4s/*` を R2（`creationsdb-data`）から返す。R2 に無いものとサムネイルは GitHub Pages へ渡す。URL・ページ・JSON は変えていない。
 - VRM・GLB は gzip 済みで R2 に置く（124 ファイル 622 MB が、R2 では約 284 MB）。MP4 は無圧縮で、途中再生（Range）に対応する。
 - `pkg/cloudflare/scripts/sync-media.mjs` を足した。`jekyll-gh-pages.yml` の `media-sync` が変わったファイルだけを送って全件を照合し、`media-prune` が公開後に、Git から消えたファイルを R2 からも消す。
-- GitHub Pages の公開物には、まだ同じファイルが残っている。R2 からの表示を確かめたあとに外す。
-- **下流への影響**　この配信を使わないフォークは、`jekyll-gh-pages.yml` の `media-sync` / `media-prune` と `wrangler.toml` の `/data/` のルート 3 本を取り込まない。`addon-ai-tag` は `wrangler.toml` のルート 3 本を取り込まない（`tests/cloudflare-media.test.js` が検査する）。`lib/` と `pages/` の変更は無い。
+- GitHub Pages の公開物から、VRM・GLB・MP4 を外した（約 850 MB から約 228 MB になる）。R2 への同期と照合が失敗したときは、公開も止まる。正本は今までどおり Git に置く。
+- `npm run media:plan` が示す公開容量は、R2 から配信する分を除いた値にした。
+- **下流への影響**　この配信を使わないフォークは、`jekyll-gh-pages.yml` の `media-sync` / `media-prune` と、`build` の `media-sync` への依存・「Remove media served from R2」の手順、`wrangler.toml` の `/data/` のルート 3 本を取り込まない。`addon-ai-tag` は `wrangler.toml` のルート 3 本を取り込まない（`tests/cloudflare-media.test.js` が検査する）。`lib/` と `pages/` の変更は無い。
 
 ### 7274／755IU オートマトン 27 機の画像・VRM・動画を正式欄へ移した（2026-12-27）
 

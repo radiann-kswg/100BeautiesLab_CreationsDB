@@ -46,7 +46,7 @@
 | `.vrm` / `.glb` | R2 に gzip 済みで置いた中身を `Content-Encoding: gzip` で返す。Range は扱わない |
 | `.mp4` | R2 から無圧縮で返す。単一範囲の Range（206 / 416）と `If-Range` に対応する |
 | R2 に無いもの・サムネイル（`.png`） | GitHub Pages へ渡す |
-| R2 の障害時 | GitHub Pages の版を返す。Pages にも無ければ 503 |
+| R2 の障害時 | 503（GitHub Pages に同じファイルがあれば、それを返す） |
 
 - `Cache-Control: public, max-age=600`。`If-None-Match` が一致すれば 304 を返す。
 - R2 から返すのは、この 2 フォルダの 3 種類の拡張子だけ。同じバケットの JSON（非公開レコードを含む）と AI 許可表は、このルートからは読めない。
