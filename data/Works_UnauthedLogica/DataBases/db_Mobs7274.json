@@ -100,10 +100,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 4
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 4 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚に2本の入力線と反転出力の意匠",
@@ -359,10 +356,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "ばねを備えた脚に、靴形の足",
@@ -618,10 +612,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "左右の足に3輪ずつの車輪",
@@ -877,10 +868,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "底の平たい幅広の足",
@@ -1036,10 +1024,42 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 10 },
+    "Progress": "notProceeded",
+    "Name_JP": "トラナン",
+    "Name_EN": "TreNan",
+    "Name_RU": "Тренан",
+    "FormalName_JP": "7274オートマトン10番機：トラナン",
+    "FormalName_EN": "7274Series Automaton #10: TreNan",
+    "CodeName_JP": "72IS10:トライNAND",
+    "CodeName_EN": "72IS10:TriNAND",
+    "ModelNumber": "AM-LG 7274IS10",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС10",
+    "ModelName_JP": "汎用オートマトン7274IS10",
+    "ModelName_EN": "General-Purpose Automaton 7274IS10",
+    "Class": ["ベーシックコモンズ"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x10",
+          "value_JP": "3回路3入力NANDゲート",
+          "value_EN": "Triple 3-input NAND gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 11 },
     "Progress": "stillTentative",
-    "Name_JP": "トラインアンド",
-    "Name_EN": "Tri'nAND",
+    "Name_JP": "トライアンド",
+    "Name_EN": "TriAND",
     "Name_RU": "Трайнанд",
     "Images": {
       "mecha_PNGPath": [
@@ -1059,10 +1079,10 @@
         "7274IS11/mv_armoredMotionUAL-74x11-coremodeBay"
       ]
     },
-    "FormalName_JP": "7274オートマトン11番機：トラインアンド",
-    "FormalName_EN": "7274Series Automaton #11: Tri'nAND",
-    "CodeName_JP": "72IS11:トリプルトライAND",
-    "CodeName_EN": "72IS11:TripleTriAND",
+    "FormalName_JP": "7274オートマトン11番機：トライアンド",
+    "FormalName_EN": "7274Series Automaton #11: TriAND",
+    "CodeName_JP": "72IS11:トライAND",
+    "CodeName_EN": "72IS11:TriAND",
     "ModelNumber": "AM-LG 7274IS11",
     "ModelNumber_RU": "АМ-ЛГ 7274ИС11",
     "ModelName_JP": "汎用オートマトン7274IS11",
@@ -1136,10 +1156,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 3
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 3 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚の先に全方向へ転がる車輪",
@@ -1395,10 +1412,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "つま先のある足と、踵の車輪",
@@ -1569,8 +1583,8 @@
     "Logic": { "LogicSeries": "74x", "Num": 20 },
     "Progress": "stillTentative",
     "Name_JP": "クオンタナ",
-    "Name_EN": "QuantaNA'",
-    "Name_RU": "Квантана",
+    "Name_EN": "QuadNA'",
+    "Name_RU": "КвадНА",
     "Images": {
       "mecha_PNGPath": [
         "7274IS20/ss_mechaUAL-74x20-transformation",
@@ -1590,9 +1604,9 @@
       ]
     },
     "FormalName_JP": "7274オートマトン20番機：クオンタナ",
-    "FormalName_EN": "7274Series Automaton #20: QuantaNA'",
-    "CodeName_JP": "72IS20:デュアルクオンタNAND",
-    "CodeName_EN": "72IS20:DualQuantaNAND",
+    "FormalName_EN": "7274Series Automaton #20: QuadNA'",
+    "CodeName_JP": "72IS20:クァッドNAND",
+    "CodeName_EN": "72IS20:QuadNAND",
     "ModelNumber": "AM-LG 7274IS20",
     "ModelNumber_RU": "АМ-ЛГ 7274ИС20",
     "ModelName_JP": "汎用オートマトン7274IS20",
@@ -1666,10 +1680,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "底の平たい足",
@@ -1850,8 +1861,8 @@
     },
     "FormalName_JP": "7274オートマトン27番機：トリーノア",
     "FormalName_EN": "7274Series Automaton #27: Tr'rieNOR",
-    "CodeName_JP": "72IS27:トリプルトライNOR",
-    "CodeName_EN": "72IS27:TripleTriNOR",
+    "CodeName_JP": "72IS27:トライNOR",
+    "CodeName_EN": "72IS27:TriNOR",
     "ModelNumber": "AM-LG 7274IS27",
     "ModelNumber_RU": "АМ-ЛГ 7274ИС27",
     "ModelName_JP": "汎用オートマトン7274IS27",
@@ -1925,10 +1936,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 3
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 3 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚の先に輪形のホバー装置",
@@ -2109,8 +2117,8 @@
     },
     "FormalName_JP": "7274オートマトン30番機：オクタナ",
     "FormalName_EN": "7274Series Automaton #30: OctaNA'",
-    "CodeName_JP": "72IS30:オクタNAND",
-    "CodeName_EN": "72IS30:OctaNAND",
+    "CodeName_JP": "72IS30:オクトNAND",
+    "CodeName_EN": "72IS30:OctoNAND",
     "ModelNumber": "AM-LG 7274IS30",
     "ModelNumber_RU": "АМ-ЛГ 7274ИС30",
     "ModelName_JP": "汎用オートマトン7274IS30",
@@ -2184,10 +2192,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "左右の足に4輪ずつと、後ろに1輪の車輪",
@@ -2343,6 +2348,134 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 32 },
+    "Progress": "notProceeded",
+    "Name_JP": "ディロア",
+    "Name_EN": "DiOR",
+    "Name_RU": "Диор",
+    "FormalName_JP": "7274オートマトン32番機：ディロア",
+    "FormalName_EN": "7274Series Automaton #32: DiOR",
+    "CodeName_JP": "72IS32:ビットOR",
+    "CodeName_EN": "72IS32:BitOR",
+    "ModelNumber": "AM-LG 7274IS32",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС32",
+    "ModelName_JP": "汎用オートマトン7274IS32",
+    "ModelName_EN": "General-Purpose Automaton 7274IS32",
+    "Class": ["ベーシックコモンズ"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x32",
+          "value_JP": "4回路2入力ORゲート",
+          "value_EN": "Quad 2-input OR gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 60 },
+    "Progress": "notProceeded",
+    "SameLogica_DBLink": [
+      { "_DB": "Mobs755", "Logic": { "LogicSeries": "K155", "Num": "LD1" } }
+    ],
+    "Name_JP": "クォンテンド",
+    "Name_EN": "Quant'end",
+    "Name_RU": "Квантэнд",
+    "FormalName_JP": "7274オートマトン60番機：クォンテンド",
+    "FormalName_EN": "7274Series Automaton #60: Quant'end",
+    "ModelNumber": "AM-LG 7274IS60",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС60",
+    "ModelName_JP": "汎用オートマトン7274IS60",
+    "ModelName_EN": "General-Purpose Automaton 7274IS60",
+    "Class": ["エキスパンダ"],
+    "Height_cm": [
+      {
+        "value": 130,
+        "about_JP": "武装時（通常形態時）",
+        "about_EN": "armored (normal form)"
+      },
+      {
+        "value": 110,
+        "about_JP": "武装時（1丁型武器形態時, 全長）",
+        "about_EN": "armored (1-gun weapon form, full length)"
+      },
+      {
+        "value": 80,
+        "about_JP": "武装時（2丁分割型形態時, 1丁の全長）",
+        "about_EN": "armored (2-gun split form, full length of one gun)"
+      },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
+      {
+        "value": 206,
+        "about_JP": "武装（通常または1丁型武器形態時）",
+        "about_EN": "armament unit (normal or 1-gun weapon form)"
+      },
+      {
+        "value": 103,
+        "about_JP": "武装（2丁分割型武器形態時1丁分, コアは装備側へ格納）",
+        "about_EN": "armament unit (2-gun split form, one gun, core stored on the equipment side)"
+      }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "拡張入力に変形する",
+      "LogicspecAbout_EN": "Transforms into extended input",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x60",
+          "value_JP": "4入力エキスパンダ2回路",
+          "value_EN": "Dual 4-input expander",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 74 },
+    "Progress": "notProceeded",
+    "Name_JP": "ディフリップ",
+    "Name_EN": "D-Frip",
+    "Name_RU": "Д-Фрип",
+    "FormalName_JP": "7274オートマトン74番機：ディフリップ",
+    "FormalName_EN": "7274Series Automaton #74: D-Frip",
+    "CodeName_JP": "72IS74:Dフリップフロップ(ベーシックタイプ)",
+    "CodeName_EN": "72IS74:DFlip-Flop (BasicType)",
+    "ModelNumber": "AM-LG 7274IS74",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС74",
+    "ModelName_JP": "汎用オートマトン7274IS74",
+    "ModelName_EN": "General-Purpose Automaton 7274IS74",
+    "Class": ["ベーシックコモンズ", "メモリカ"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x74",
+          "value_JP": "2回路D型フリップフロップ（正論理エッジトリガ、セット・リセット付き）",
+          "value_EN": "Dual D flip-flop, positive-edge-triggered, set and reset",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 82 },
     "Progress": "stillTentative",
     "Name_JP": "ビアド",
@@ -2441,10 +2574,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "裾の広がった脚に、底の平たい足",
@@ -2698,10 +2828,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 4
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 4 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "つま先のある足",
@@ -2881,8 +3008,8 @@
     },
     "FormalName_JP": "7274オートマトン93番機：カウンタフ",
     "FormalName_EN": "7274Series Automaton #93: Count-ef",
-    "CodeName_JP": "72IS93:4ビットバイナリカウンタ",
-    "CodeName_EN": "72IS93:4BitBinaryCounter",
+    "CodeName_JP": "72IS93:ハーフバイトカウンタ Mk.1",
+    "CodeName_EN": "72IS93:HalfByteCounter Mk.1",
     "ModelNumber": "AM-LG 7274IS93",
     "ModelName_JP": "汎用オートマトン7274IS93",
     "ModelName_EN": "General-Purpose Automaton 7274IS93",
@@ -2955,10 +3082,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 3
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 3 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚の先に全方向へ転がる車輪",
@@ -3114,6 +3238,38 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 109 },
+    "Progress": "notProceeded",
+    "Name_JP": "ジェクリップ",
+    "Name_EN": "JK'lop",
+    "Name_RU": "Джеклип",
+    "FormalName_JP": "7274オートマトン109番機：ジェクリップ",
+    "FormalName_EN": "7274Series Automaton #109: JK'lop",
+    "CodeName_JP": "72IS109:JKフリップフロップ(K反転,ポジティブエッヂ)",
+    "CodeName_EN": "72IS109:JK-FlipFlop-PositiveEdge(K-Inverted)",
+    "ModelNumber": "AM-LG 7274IS109",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС109",
+    "ModelName_JP": "汎用オートマトン7274IS109",
+    "ModelName_EN": "General-Purpose Automaton 7274IS109",
+    "Class": ["メモリカ"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "R" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x109",
+          "value_JP": "2回路JKフリップフロップ（正論理エッジトリガ、セット・リセット付き）",
+          "value_EN": "Dual JK flip-flop, positive-edge-triggered, set and reset",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 112 },
     "Progress": "stillTentative",
     "Name_JP": "フリップロ",
@@ -3139,7 +3295,7 @@
     },
     "FormalName_JP": "7274オートマトン112番機：フリップロ",
     "FormalName_EN": "7274Series Automaton #112: Friplop",
-    "CodeName_JP": "72IS112:JKフリップフロップ-ネガティブエッヂ",
+    "CodeName_JP": "72IS112:JKフリップフロップ(ネガティブエッヂ)",
     "CodeName_EN": "72IS112:JK-FlipFlop-NegativeEdge",
     "ModelNumber": "AM-LG 7274IS112",
     "ModelNumber_RU": "АМ-ЛГ 7274ИС112",
@@ -3214,10 +3370,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 4
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 4 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚に導線と2つの出力の意匠",
@@ -3471,10 +3624,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "つま先のある足と、踵の車輪",
@@ -3635,6 +3785,333 @@
           "TopicValue": "74x124",
           "value_JP": "2回路電圧制御発振器",
           "value_EN": "Dual voltage-controlled oscillator",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 132 },
+    "Progress": "notProceeded",
+    "Name_JP": "シュミットナン",
+    "Name_EN": "SchmitteNan",
+    "Name_RU": "Шмиттенан",
+    "FormalName_JP": "7274オートマトン132番機：シュミットナン",
+    "FormalName_EN": "7274Series Automaton #132: SchmitteNan",
+    "CodeName_JP": "72IS132:シュミットゲートNAND",
+    "CodeName_EN": "72IS132:SchmittGateNAND",
+    "ModelNumber": "AM-LG 7274IS132",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС132",
+    "ModelName_JP": "汎用オートマトン7274IS132",
+    "ModelName_EN": "General-Purpose Automaton 7274IS132",
+    "Class": ["ベーシックコモンズ"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x132",
+          "value_JP": "4回路2入力NANDゲート（シュミットトリガ入力）",
+          "value_EN": "Quad 2-input NAND gate with Schmitt-trigger inputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 138 },
+    "Progress": "notProceeded",
+    "Name_JP": "デコ.3",
+    "Name_EN": "Dec.3",
+    "Name_RU": "Дек.3",
+    "FormalName_JP": "7274オートマトン138番機：デコ.3",
+    "FormalName_EN": "7274Series Automaton #138: Dec.3",
+    "CodeName_JP": "72IS138:3by8デコーダ",
+    "CodeName_EN": "72IS138:3by8Decoder",
+    "ModelNumber": "AM-LG 7274IS138",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС138",
+    "ModelName_JP": "汎用オートマトン7274IS138",
+    "ModelName_EN": "General-Purpose Automaton 7274IS138",
+    "Class": ["デコーディスト"],
+    "Height_cm": ["デコーディスト"],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x138",
+          "value_JP": "3入力8出力デコーダ/デマルチプレクサ",
+          "value_EN": "3-to-8 line decoder/demultiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 139 },
+    "Progress": "notProceeded",
+    "Name_JP": "デコ.2",
+    "Name_EN": "Dec.2",
+    "Name_RU": "Дек.2",
+    "FormalName_JP": "7274オートマトン139番機：デコ.2",
+    "FormalName_EN": "7274Series Automaton #139: Dec.2",
+    "CodeName_JP": "72IS139:2by4デコーダ",
+    "CodeName_EN": "72IS139:2by4Decoder",
+    "ModelNumber": "AM-LG 7274IS139",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС139",
+    "ModelName_JP": "汎用オートマトン7274IS139",
+    "ModelName_EN": "General-Purpose Automaton 7274IS139",
+    "Class": ["デコーディスト"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x139",
+          "value_JP": "2回路2入力4出力デコーダ/デマルチプレクサ",
+          "value_EN": "Dual 2-to-4 line decoder/demultiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": "141" },
+    "Progress": "notProceeded",
+    "SameLogica_DBLink": [
+      { "_DB": "Mobs755", "Logic": { "LogicSeries": "K155", "Num": "ID1" } }
+    ],
+    "Name_JP": "ニッキー (ラストラステクニカ産)",
+    "Name_EN": "Nixee (from LastrousTechnica)",
+    "Name_RU": "Никси",
+    "FormalName_JP": "7274ISオートマトン141番機：ニッキー (755IU[755ИУ]オートマトンID1[ИД1]番機互換)",
+    "FormalName_EN": "7274IS Series Automaton #141: Nixee(compatible 755IU[755ИУ]Series Automaton #ИД1)",
+    "ModelNumber": "AM-LG 7274IS141",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС141",
+    "ModelName_JP": "汎用オートマトン7274IS141",
+    "ModelName_EN": "General-Purpose Automaton 7274IS141",
+    "Class": ["ディスプレイスト", "ヴォルティジア"],
+    "Height_cm": [
+      { "value": 151, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 65, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 271, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "SR+" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "電熱燈を点灯させる",
+      "LogicspecAbout_EN": "Illuminates incandescent lights",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x141",
+          "value_JP": "BCDデコーダ・ニキシー管ドライバ",
+          "value_EN": "BCD decoder and Nixie tube driver",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 151 },
+    "Progress": "notProceeded",
+    "Name_JP": "セレクティスト8",
+    "Name_EN": "Selectist8",
+    "Name_RU": "Селективист8",
+    "FormalName_JP": "7274オートマトン151番機：セレクティスト8",
+    "FormalName_EN": "7274Series Automaton #151: Selectist8",
+    "CodeName_JP": "72IS151:8択セレクト",
+    "CodeName_EN": "72IS151:EightSelector",
+    "ModelNumber": "AM-LG 7274IS151",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС151",
+    "ModelName_JP": "汎用オートマトン7274IS151",
+    "ModelName_EN": "General-Purpose Automaton 7274IS151",
+    "Class": ["セレクティスト"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x151",
+          "value_JP": "8入力マルチプレクサ",
+          "value_EN": "8-input multiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 153 },
+    "Progress": "notProceeded",
+    "Name_JP": "セレクティスト4",
+    "Name_EN": "Selectist4",
+    "Name_RU": "Селективист4",
+    "FormalName_JP": "7274オートマトン153番機：セレクティスト4",
+    "FormalName_EN": "7274Series Automaton #153: Selectist4",
+    "CodeName_JP": "72IS153:4択セレクト",
+    "CodeName_EN": "72IS153:FourSelector",
+    "ModelNumber": "AM-LG 7274IS153",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС153",
+    "ModelName_JP": "汎用オートマトン7274IS153",
+    "ModelName_EN": "General-Purpose Automaton 7274IS153",
+    "Class": ["セレクティスト"],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x153",
+          "value_JP": "2回路4入力マルチプレクサ",
+          "value_EN": "Dual 4-input multiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 154 },
+    "Progress": "notProceeded",
+    "Name_JP": "デコ.4",
+    "Name_EN": "Dec.4",
+    "Name_RU": "Дек.4",
+    "FormalName_JP": "7274オートマトン154番機：デコ.4",
+    "FormalName_EN": "7274Series Automaton #154: Dec.4",
+    "CodeName_JP": "72IS154:4by16デコーダ",
+    "CodeName_EN": "72IS154:4by16Decoder",
+    "ModelNumber": "AM-LG 7274IS154",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС154",
+    "ModelName_JP": "汎用オートマトン7274IS154",
+    "ModelName_EN": "General-Purpose Automaton 7274IS154",
+    "Class": ["デコーディスト"],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "R+" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x154",
+          "value_JP": "4入力16出力デコーダ/デマルチプレクサ",
+          "value_EN": "4-to-16 line decoder/demultiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 156 },
+    "Progress": "notProceeded",
+    "Name_JP": "デコープン2",
+    "Name_EN": "Decopen.2",
+    "Name_RU": "Декопен.2",
+    "FormalName_JP": "7274オートマトン156番機：デコープン2",
+    "FormalName_EN": "7274Series Automaton #156: Decopen.2",
+    "CodeName_JP": "72IS156:2by4デコーダ(オープンコレクタ)",
+    "CodeName_EN": "72IS156:2by4Decoder(OpenCollector)",
+    "ModelNumber": "AM-LG 7274IS156",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС156",
+    "ModelName_JP": "汎用オートマトン7274IS156",
+    "ModelName_EN": "General-Purpose Automaton 7274IS156",
+    "Class": ["デコーディスト"],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x156",
+          "value_JP": "2回路2入力4出力デコーダ／デマルチプレクサ（負論理オープンコレクタ出力）",
+          "value_EN": "Dual 2-to-4 decoder/demultiplexer, active-low open-collector outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 157 },
+    "Progress": "notProceeded",
+    "Name_JP": "ビッツセレク",
+    "Name_EN": "BitSelecs",
+    "Name_RU": "БитСелекс",
+    "FormalName_JP": "7274オートマトン157番機：ビッツセレク",
+    "FormalName_EN": "7274Series Automaton #157: BitSelecs",
+    "CodeName_JP": "72IS157:2→1選択",
+    "CodeName_EN": "72IS157:2→1Selector",
+    "ModelNumber": "AM-LG 7274IS157",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС157",
+    "ModelName_JP": "汎用オートマトン7274IS157",
+    "ModelName_EN": "General-Purpose Automaton 7274IS157",
+    "Class": ["セレクティスト"],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x157",
+          "value_JP": "4回路2入力マルチプレクサ",
+          "value_EN": "Quad 2-to-1 multiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 161 },
+    "Progress": "notProceeded",
+    "Name_JP": "シンクロウント",
+    "Name_EN": "Sync(r)ount",
+    "Name_RU": "Синкроунт",
+    "FormalName_JP": "7274オートマトン161番機：シンクロウント",
+    "FormalName_EN": "7274Series Automaton #161: Sync(r)ount",
+    "CodeName_JP": "72IS161:ハーフバイトシンクロカウンタ",
+    "CodeName_EN": "72IS161:HalfByteSyncCounter",
+    "ModelNumber": "AM-LG 7274IS161",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС161",
+    "ModelName_JP": "汎用オートマトン7274IS161",
+    "ModelName_EN": "General-Purpose Automaton 7274IS161",
+    "Class": ["カウンティスト"],
+    "Height_cm": [
+      { "value": 146, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 61, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 253, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x161",
+          "value_JP": "4ビットバイナリカウンタ（同期式、クリア・ロード付き）",
+          "value_EN": "4-bit binary counter, synchronous, with clear and load",
           "about_JP": null,
           "about_EN": null
         }
@@ -3858,10 +4335,7 @@
         "Laterality": "#Lat_Both",
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "前腕がガトリング砲になった腕",
@@ -3878,10 +4352,7 @@
         "Laterality": "#Lat_Both",
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "下腿が履帯になった脚",
@@ -4050,10 +4521,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 4
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 4 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "四脚で移動する",
@@ -4307,10 +4775,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 4
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 4 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚に2輪ずつの車輪",
@@ -4466,6 +4931,76 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 193 },
+    "Progress": "notProceeded",
+    "Name_JP": "エッヂクロウント",
+    "Name_EN": "EdgeCrount",
+    "Name_RU": "ЭджКроунт",
+    "FormalName_JP": "7274オートマトン193番機：エッヂクロウント",
+    "FormalName_EN": "7274Series Automaton #193: EdgeCrount",
+    "CodeName_JP": "72IS193:エッヂシンクロカウンタ",
+    "CodeName_EN": "72IS193:EdgeSyncCounter",
+    "ModelNumber": "AM-LG 7274IS193",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС193",
+    "ModelName_JP": "汎用オートマトン7274IS193",
+    "ModelName_EN": "General-Purpose Automaton 7274IS193",
+    "Class": ["カウンティスト"],
+    "Height_cm": [
+      { "value": 146, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 61, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 253, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "R" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x193",
+          "value_JP": "同期式アップ/ダウンバイナリカウンタ",
+          "value_EN": "Synchronous up/down binary counter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 221 },
+    "Progress": "notProceeded",
+    "Name_JP": "バイヴ",
+    "Name_EN": "Biv",
+    "Name_RU": "Бив",
+    "FormalName_JP": "7274オートマトン221番機：バイヴ",
+    "FormalName_EN": "7274Series Automaton #221: Biv",
+    "CodeName_JP": "72IS221:単安定マルチバイブレータ",
+    "CodeName_EN": "72IS221:MonostableMultivibrator",
+    "ModelNumber": "AM-LG 7274IS221",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС221",
+    "ModelName_JP": "汎用オートマトン7274IS221",
+    "ModelName_EN": "General-Purpose Automaton 7274IS221",
+    "Class": ["ヴォルティジア"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "R" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x221",
+          "value_JP": "2回路単安定マルチバイブレータ",
+          "value_EN": "Dual monostable multivibrator",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 225 },
     "Progress": "stillTentative",
     "Name_JP": "ファイフォ",
@@ -4564,10 +5099,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "左右の足の車輪と、後ろに1輪の車輪",
@@ -4723,6 +5255,134 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 240 },
+    "Progress": "notProceeded",
+    "Name_JP": "インバッファライン",
+    "Name_EN": "InvufferLine",
+    "Name_RU": "Инвуфферлайн",
+    "FormalName_JP": "7274オートマトン240番機：インバッファライン",
+    "FormalName_EN": "7274Series Automaton #240: InvufferLine",
+    "CodeName_JP": "72IS240:バッファライン(インバーテッドトライステート)",
+    "CodeName_EN": "72IS240:BufferLine (Inverted Tri-State)",
+    "ModelNumber": "AM-LG 7274IS240",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС240",
+    "ModelName_JP": "汎用オートマトン7274IS240",
+    "ModelName_EN": "General-Purpose Automaton 7274IS240",
+    "Class": ["ベーシックバッファーズ"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x240",
+          "value_JP": "8回路バッファ/ラインドライバ（反転、3状態出力）",
+          "value_EN": "Octal buffer/line driver, inverting, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 241 },
+    "Progress": "notProceeded",
+    "Name_JP": "バッファライン Mk.1",
+    "Name_EN": "BufferLine Mk.1",
+    "Name_RU": "Буфферлайн Мк.1",
+    "FormalName_JP": "7274オートマトン241番機：バッファライン Mk.1",
+    "FormalName_EN": "7274Series Automaton #241: BufferLine Mk.1",
+    "CodeName_JP": "72IS241:バッファライン(アンインバーテッドトライステート) Mk.1",
+    "CodeName_EN": "72IS241:BufferLine (Uninverted Tri-State) Mk.1",
+    "ModelNumber": "AM-LG 7274IS241",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС241",
+    "ModelName_JP": "汎用オートマトン7274IS241",
+    "ModelName_EN": "General-Purpose Automaton 7274IS241",
+    "Class": ["ベーシックバッファーズ"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x241",
+          "value_JP": "8回路バッファ/ラインドライバ（非反転、3状態出力）",
+          "value_EN": "Octal buffer/line driver, non-inverting, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 244 },
+    "Progress": "notProceeded",
+    "Name_JP": "バッファライン Mk.2",
+    "Name_EN": "BufferLine Mk.2",
+    "Name_RU": "Буфферлайн Мк.2",
+    "FormalName_JP": "7274オートマトン244番機：バッファライン Mk.2",
+    "FormalName_EN": "7274Series Automaton #244: BufferLine Mk.2",
+    "CodeName_JP": "72IS244:バッファライン(アンインバーテッドトライステート) Mk.2",
+    "CodeName_EN": "72IS244:BufferLine (Uninverted Tri-State) Mk.2",
+    "ModelNumber": "AM-LG 7274IS244",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС244",
+    "ModelName_JP": "汎用オートマトン7274IS244",
+    "ModelName_EN": "General-Purpose Automaton 7274IS244",
+    "Class": ["ベーシックバッファーズ"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x244",
+          "value_JP": "8回路バッファ/ラインドライバ（非反転、3状態出力）",
+          "value_EN": "Octal buffer/line driver, non-inverting, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 257 },
+    "Progress": "notProceeded",
+    "Name_JP": "マルプレク",
+    "Name_EN": "Mul'plex",
+    "Name_RU": "Малплекс",
+    "FormalName_JP": "7274オートマトン257番機：マルプレク",
+    "FormalName_EN": "7274Series Automaton #257: Multiplex",
+    "CodeName_JP": "72IS257:デュアルマルチプレクサ(トライステート)",
+    "CodeName_EN": "72IS257:DualMultiplexer(Tri-State)",
+    "ModelNumber": "AM-LG 7274IS257",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС257",
+    "ModelName_JP": "汎用オートマトン7274IS257",
+    "ModelName_EN": "General-Purpose Automaton 7274IS257",
+    "Class": ["セレクティスト"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N+" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x257",
+          "value_JP": "4回路2入力マルチプレクサ（3状態出力）",
+          "value_EN": "Quad 2-to-1 multiplexer with 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 273 },
     "Progress": "stillTentative",
     "Name_JP": "オクトフリッパー",
@@ -4823,10 +5483,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 4
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 4 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚に2輪ずつの車輪",
@@ -5080,10 +5737,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 3
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 3 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚の先に輪形のホバー装置",
@@ -5232,6 +5886,98 @@
           "TopicValue": "74x280",
           "value_JP": "9ビットパリティジェネレータ/チェッカ",
           "value_EN": "9-bit parity generator/checker",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 284 },
+    "Progress": "notProceeded",
+    "Name_JP": "アップマルタ",
+    "Name_EN": "UpMulter",
+    "Name_RU": "Апмалтер",
+    "FormalName_JP": "7274オートマトン284番機：アップマルタ",
+    "FormalName_EN": "7274Series Automaton #284: UpMulter",
+    "CodeName_JP": "72IS284:アッパーマルティプル",
+    "CodeName_EN": "72IS284:UpperMultiplication",
+    "ModelNumber": "AM-LG 7274IS284",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС284",
+    "ModelName_JP": "汎用オートマトン7274IS284",
+    "ModelName_EN": "General-Purpose Automaton 7274IS284",
+    "Class": ["アリスメティカ"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "UR" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x284",
+          "value_JP": "4×4並列バイナリ乗算器（積の上位4ビット）",
+          "value_EN": "4x4 parallel binary multiplier (high 4 bits)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 285 },
+    "Progress": "notProceeded",
+    "Name_JP": "ロマルタ",
+    "Name_EN": "LowMulter",
+    "Name_RU": "Лоумалтер",
+    "FormalName_JP": "7274オートマトン285番機：ロマルタ",
+    "FormalName_EN": "7274Series Automaton #285: LowMulter",
+    "CodeName_JP": "72IS285:ロウワーマルティプル",
+    "CodeName_EN": "72IS285:LowerMultiplication",
+    "ModelNumber": "AM-LG 7274IS285",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС285",
+    "ModelName_JP": "汎用オートマトン7274IS285",
+    "ModelName_EN": "General-Purpose Automaton 7274IS285",
+    "Class": ["アリスメティカ"],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "UR" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x285",
+          "value_JP": "4×4並列バイナリ乗算器（積の下位4ビット）",
+          "value_EN": "4x4 parallel binary multiplier (low 4 bits)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 374 },
+    "Progress": "notProceeded",
+    "Name_JP": "トロップ",
+    "Name_EN": "Trlop",
+    "Name_RU": "Трлоп",
+    "FormalName_JP": "7274オートマトン374番機：トロップ",
+    "FormalName_EN": "7274Series Automaton #374: Trlop",
+    "CodeName_JP": "72IS374:トライステートフリップフロップ(ポジティブエッヂ)",
+    "CodeName_EN": "72IS374:Tri-StateFlipFlop(PositiveEdge)",
+    "ModelNumber": "AM-LG 7274IS374",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС374",
+    "ModelName_JP": "汎用オートマトン7274IS374",
+    "ModelName_EN": "General-Purpose Automaton 7274IS374",
+    "Class": ["ベーシックコモンズ", "メモリカ"],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x374",
+          "value_JP": "8ビットD型フリップフロップ（3状態出力）",
+          "value_EN": "Octal D-type flip-flop, 3-state outputs",
           "about_JP": null,
           "about_EN": null
         }
@@ -5464,10 +6210,7 @@
         "Laterality": "#Lat_Both",
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "前腕がガトリング砲になった腕",
@@ -5484,10 +6227,7 @@
         "Laterality": "#Lat_Both",
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "下腿が履帯になった脚",
@@ -5631,10 +6371,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 4
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 4 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "四脚で移動する",
@@ -5783,6 +6520,197 @@
           "TopicValue": "74x382",
           "value_JP": "4ビット算術論理演算装置（ALU、リップルキャリー・オーバーフロー出力付き）",
           "value_EN": "4-bit arithmetic logic unit(ALU), ripple carry and overflow outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 393 },
+    "Progress": "notProceeded",
+    "Name_JP": "リップ",
+    "Name_EN": "Riples",
+    "Name_RU": "Риплес",
+    "FormalName_JP": "7274オートマトン393番機：リップ",
+    "FormalName_EN": "7274Series Automaton #393: Riples",
+    "CodeName_JP": "72IS393:ハーフバイトカウンター Mk.2",
+    "CodeName_EN": "72IS393:HalfByteCounter Mk.2",
+    "ModelNumber": "AM-LG 7274IS393",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС393",
+    "ModelName_JP": "汎用オートマトン7274IS393",
+    "ModelName_EN": "General-Purpose Automaton 7274IS393",
+    "Class": ["ベーシックコモンズ", "カウンティスト"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x393",
+          "value_JP": "2回路4ビットバイナリカウンタ",
+          "value_EN": "Dual 4-bit binary counter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 521 },
+    "Progress": "notProceeded",
+    "Name_JP": "マッチコンプ",
+    "Name_EN": "MatchComps",
+    "Name_RU": "МатчКомпс",
+    "FormalName_JP": "7274オートマトン521番機：マッチコンプ",
+    "FormalName_EN": "7274Series Automaton #521: MatchComps",
+    "CodeName_JP": "72IS521:バイトマッチコンペア",
+    "CodeName_EN": "72IS521:ByteMatchCompare",
+    "ModelNumber": "AM-LG 7274IS521",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС521",
+    "ModelName_JP": "汎用オートマトン7274IS521",
+    "ModelName_EN": "General-Purpose Automaton 7274IS521",
+    "Class": ["ジャッチャー"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "R" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x521",
+          "value_JP": "8ビット一致比較器（一致でL、トーテムポール出力、Q入力にプルアップなし）",
+          "value_EN": "8-bit equality comparator, active-low totem-pole match output, no Q-input pull-ups",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 541 },
+    "Progress": "notProceeded",
+    "Name_JP": "バッファライン Mk.3",
+    "Name_EN": "BufferLine Mk.3",
+    "Name_RU": "Буфферлайн Мк.3",
+    "FormalName_JP": "7274オートマトン541番機：バッファライン Mk.3",
+    "FormalName_EN": "7274Series Automaton #541: BufferLine Mk.3",
+    "CodeName_JP": "72IS541:バッファライン(アンインバーテッドトライステート) Mk.3",
+    "CodeName_EN": "72IS541:BufferLine (Uninverted Tri-State) Mk.3",
+    "ModelNumber": "AM-LG 7274IS541",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС541",
+    "ModelName_JP": "汎用オートマトン7274IS541",
+    "ModelName_EN": "General-Purpose Automaton 7274IS541",
+    "Class": ["ベーシックバッファーズ"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N+" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x541",
+          "value_JP": "8回路バッファ/ラインドライバ（非反転、3状態出力）",
+          "value_EN": "Octal buffer/line driver, non-inverting, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 573 },
+    "Progress": "notProceeded",
+    "Name_JP": "トランスパラッチ",
+    "Name_EN": "Transparlatch",
+    "Name_RU": "Транспаралэтч",
+    "FormalName_JP": "7274オートマトン573番機：トランスパラッチ",
+    "FormalName_EN": "7274Series Automaton #573: Transparlatch",
+    "CodeName_JP": "72IS573:トライステート透過ラッチ",
+    "CodeName_EN": "72IS573:TriStateTransparentLatch",
+    "ModelNumber": "AM-LG 7274IS573",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС573",
+    "ModelName_JP": "汎用オートマトン7274IS573",
+    "ModelName_EN": "General-Purpose Automaton 7274IS573",
+    "Class": ["ベーシックコモンズ"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x573",
+          "value_JP": "8ビットトランスペアレントラッチ（3状態出力）",
+          "value_EN": "Octal transparent latch, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 574 },
+    "Progress": "notProceeded",
+    "Name_JP": "トラバディップ",
+    "Name_EN": "TreByDFFlip",
+    "Name_RU": "ТреБайДФФлип",
+    "FormalName_JP": "7274オートマトン574番機：トラバディップ",
+    "FormalName_EN": "7274Series Automaton #574: TreByDFFlip",
+    "CodeName_JP": "72IS574:トライステートオクタルDフリップフロップ(ポジティブエッジ)",
+    "CodeName_EN": "72IS574:TriStateOctalDFlipFlop-PositiveEdge",
+    "ModelNumber": "AM-LG 7274IS574",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС574",
+    "ModelName_JP": "汎用オートマトン7274IS574",
+    "ModelName_EN": "General-Purpose Automaton 7274IS574",
+    "Class": ["ベーシックコモンズ", "メモリカ"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x574",
+          "value_JP": "8ビットD型フリップフロップ（3状態出力）",
+          "value_EN": "Octal D-type flip-flop, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 760 },
+    "Progress": "notProceeded",
+    "Name_JP": "バイトライン",
+    "Name_EN": "ByteLine",
+    "Name_RU": "Байтлайн",
+    "FormalName_JP": "7274オートマトン760番機：バイトライン",
+    "FormalName_EN": "7274Series Automaton #760: ByteLine",
+    "CodeName_JP": "72IS760:バイトラインドライバ",
+    "CodeName_EN": "72IS760:UninvertedQuadOC",
+    "ModelNumber": "AM-LG 7274IS760",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС760",
+    "ModelName_JP": "汎用オートマトン7274IS760",
+    "ModelName_EN": "General-Purpose Automaton 7274IS760",
+    "Class": ["ベーシックバッファーズ"],
+    "Height_cm": [],
+    "Weight_kg": [],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "R" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x760",
+          "value_JP": "8ビット バッファ/ラインドライバ（非反転、オープンコレクタ）",
+          "value_EN": "Octal buffer/line driver, non-inverting, open-collector",
           "about_JP": null,
           "about_EN": null
         }

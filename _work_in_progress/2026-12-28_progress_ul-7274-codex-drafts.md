@@ -33,3 +33,24 @@ Codex（GPT）がまとめた 7274 の仮メカデザイン 41 機（監修前�
 - 公開範囲: `Mobs7274` は公開 DB で、`notProceeded` もサイト・実 API に出る。隠す場合は `isPrivate: true`。CreationsAI では `notProceeded` / `stillTentative` とも `AI_Unready` で除外される。
 - 28 機の名前・型番などの設定、英訳、`localize-proofread` の差分校正は未実施。
 - 60 と 141 の `SameLogica_DBLink` の `_DB` が `Mobs7274`（相手の K155 は `Mobs755`）。未修正。
+
+## 追記（2026-12-28 夜）: 新規 28 機のモチーフ情報とレア度
+
+User が 28 機へ名前などを仮入力したあと、依頼を受けて次を入れた。
+
+- `ExistingRarity`: `7400SeriesCollection`（`main` の `91b0f4b0`）の `overview/7400_series_ic_overview.json` の `Rarity` を、`dict_ExistingRarity.json` の記号へ置き換えて入力（C 8・N 9・N+ 2・R 5・R+ 1・UR 2）。
+- `LogicspecStats.MotifCommentaries`: `value_JP` を Codex の IC 欄の文から資料の `Description_JP` へ差し替え、`value_EN` に `Description` を入れた。2026-12-04 の入力ルールに合わせ、74x521 のメーカー型番の例示だけ外した。
+- 74x154 の `AppearanceDetail` が名前より前にあり `tests/data.field-order.test.js` が 2 件失敗していたので、キーの位置だけ正準順へ移した（値は不変）。
+- 名前の変更（11・20・27・30・93・112）: 旧名は `data/`・`docs/`・`lib/`・`pages/`・`tests/`・`tools/` に残っていなかった。74 の `CodeName` だけ旧 11 番機と同じ「トリプルトライAND」のまま（User に確認中、未変更）。
+
+検証: `prettier --check` 通過、`npm run data:order:check` 整列 0/1536 件、`npm test` 100 ファイル・1,855 件通過。
+
+## 追記（2026-12-28 夜 その2）: クラスとキリル名の仮埋め
+
+User の依頼で、新規 28 機の空欄だけを仮埋めした（入力済みの値は不変。スキーマに仮の印が無いので、ここの一覧で見分ける。監修前）。
+
+- `Class`（同じ種類の既存機に合わせた）: 10・32・132 ＝ ベーシックコモンズ、109 ＝ メモリカ、374 ＝ ベーシックコモンズ＋メモリカ（574 と同じ）、521 ＝ ジャッチャー、760 ＝ ベーシックバッファーズ。
+- `Name_RU`（`Name_EN` の音写）: 161 Синкроунт、193 ЭджКроунт、221 Бив、240 Инвуфферлайн、241/244/541 Буфферлайн Мк.1/Мк.2/Мк.3、257 Малплекс、284 Апмалтер、285 Лоумалтер、374 Трлоп、574 ТреБайДФФлип。
+- `ModelNumber_RU`: 221・257 ＝ `АМ-ЛГ 7274ИС<番号>`。
+
+検証: `prettier --check` 通過、`data:order:check` 0/1536 件、`npm test` 1,855 件通過。既存機（82・89・93・124・189・225・280・381・382）のキリル名は空のまま。

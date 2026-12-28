@@ -42,7 +42,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
  * `db_type.json` / `db_meta.json` / `db_temp.json` はレコード配列ではないため除外する。
  * NOTE: 否定先読みは拡張子まで含めること。`(?!type$)` は "type.json" に一致せず素通りする
  */
-const RECORD_DB_RE = /^db_(?!type\.json$|meta\.json$|temp\.json$)[A-Za-z]+\.json$/;
+const RECORD_DB_RE = /^db_(?!type\.json$|meta\.json$|temp\.json$)[A-Za-z0-9]+\.json$/;
 
 const LANG_SUFFIX_RE = /_(JP|JPReading|EN)$/;
 
@@ -276,7 +276,7 @@ const toPosix = (p) => p.replace(/\\/g, '/');
  * @param {{work?: string, db?: string}} filter
  * @returns {Array<{file: string, rel: string, work: string, db: string}>}
  */
-function enumerateDbFiles(filter = {}) {
+export function enumerateDbFiles(filter = {}) {
     const out = [];
     for (const abs of fs.globSync(path.join(REPO_ROOT, 'data/Works_*/DataBases/db_*.json').replace(/\\/g, '/'))) {
         const rel = toPosix(path.relative(REPO_ROOT, abs));

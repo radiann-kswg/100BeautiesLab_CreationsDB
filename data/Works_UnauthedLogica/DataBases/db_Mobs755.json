@@ -1,7 +1,6 @@
 [
   {
     "Logic": { "LogicSeries": "K155", "Num": "LE2" },
-    "LogicAlt": { "LogicSeries": "74x", "Num": 23 },
     "Progress": "stillTentative",
     "Name_JP": "チェティルノール",
     "Name_EN": "ChetyrNor",
@@ -277,7 +276,6 @@
   },
   {
     "Logic": { "LogicSeries": "K155", "Num": "LR1" },
-    "LogicAlt": { "LogicSeries": "74x", "Num": 50 },
     "Progress": "stillTentative",
     "Name_JP": "ナノール",
     "Name_EN": "NAnOr",
@@ -553,7 +551,6 @@
   },
   {
     "Logic": { "LogicSeries": "K155", "Num": "LR3" },
-    "LogicAlt": { "LogicSeries": "74x", "Num": 53 },
     "Progress": "stillTentative",
     "Name_JP": "アンナ",
     "Name_EN": "AN-NA",
@@ -829,8 +826,10 @@
   },
   {
     "Logic": { "LogicSeries": "K155", "Num": "LD1" },
-    "LogicAlt": { "LogicSeries": "74x", "Num": 60 },
     "Progress": "stillTentative",
+    "SameLogica_DBLink": [
+      { "_DB": "Mobs7274", "Logic": { "LogicSeries": "74x", "Num": 60 } }
+    ],
     "Name_JP": "チェティラッシレ",
     "Name_EN": "ChetyRasshire",
     "Name_RU": "ЧетыРасшире",
@@ -1118,8 +1117,10 @@
   },
   {
     "Logic": { "LogicSeries": "K155", "Num": "ID1" },
-    "LogicAlt": { "LogicSeries": "74x", "Num": 141 },
     "Progress": "stillTentative",
+    "SameLogica_DBLink": [
+      { "_DB": "Mobs7274", "Logic": { "LogicSeries": "74x", "Num": "141" } }
+    ],
     "Name_JP": "ニッキー",
     "Name_EN": "Nixee",
     "Name_RU": "Никси",

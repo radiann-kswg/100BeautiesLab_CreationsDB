@@ -350,10 +350,12 @@ const shouArRidersPrimaryRecords = loadJson('data/Works_ShauErRiders/DataBases/d
 const shouArRidersOxRecord = shouArRidersPrimaryRecords.find((record) => record?.BeastType?.Beast === 'Ox');
 const unauthedLogicaWorkTypeDef = loadJson('data/Works_UnauthedLogica/DataBases/db_type.json');
 const unauthedLogicaWorkMeta = buildWorkMetaFixture('Works_UnauthedLogica');
-const unauthedLogicaMobRecords = ['7274', '72TS', '755'].flatMap(
-	(series) => loadJson(`data/Works_UnauthedLogica/DataBases/db_Mobs${series}.json`)
-);
-const nixeeRecord = unauthedLogicaMobRecords.find(
+const mobs7274 = loadJson('data/Works_UnauthedLogica/DataBases/db_Mobs7274.json');
+const mobs755 = loadJson('data/Works_UnauthedLogica/DataBases/db_Mobs755.json');
+const unauthedLogicaMobRecords = [
+	...mobs7274, ...loadJson('data/Works_UnauthedLogica/DataBases/db_Mobs72TS.json'), ...mobs755
+];
+const nixeeRecord = mobs755.find(
 	(record) => record?.Logic?.LogicSeries === 'K155' && record.Logic.Num === 'ID1'
 );
 const sharedReferencesTypeDef = loadJson('data/References/db_type.json');
@@ -620,16 +622,10 @@ describe('pages/characters.js UI output', () => {
 		expect(document.querySelector('#detail').textContent).toContain(common.Rarity_JP);
 	});
 
-	it.each([
-		{
-			// 他の系統は残し、K155 だけが 1 件だったときのリンクも検証する。
-			records: unauthedLogicaMobRecords.filter((r) => r?.Logic?.LogicSeries !== 'K155' || r === nixeeRecord),
-			token: 'Logic.LogicSeries:K155'
-		},
-		{ records: unauthedLogicaMobRecords, token: 'LogicSeries:K155,Num:ID1' }
-	])('groups multi-field index pills per index root in the detail hero ($token)', async ({ records, token }) => {
+	/** 755 の詳細画面を指定したレコード集合で描画する。 */
+	async function renderMob755(record, records) {
 		charactersModule.__setCharactersTestState({
-			workDbCatalogs: { Works_UnauthedLogica: [{ key: 'Mobs755' }] },
+			workDbCatalogs: { Works_UnauthedLogica: [{ key: 'Mobs755' }, { key: 'Mobs7274' }] },
 			charState: {
 				db: 'Mobs755',
 				workId: '#Works_UnauthedLogica',
@@ -641,7 +637,45 @@ describe('pages/characters.js UI output', () => {
 			}
 		});
 
-		await charactersModule.renderDetail('#Works_UnauthedLogica', nixeeRecord);
+		await charactersModule.renderDetail('#Works_UnauthedLogica', record);
+	}
+
+	it('shows one index pill and a SameLogica_DBLink to the other unit', async () => {
+		const target = mobs7274.find(r => r.Logic?.LogicSeries === '74x' && String(r.Logic.Num) === '141');
+		const originalFetch = globalThis.fetch;
+		globalThis.fetch = async (input) => {
+			if (String(input).includes('Mobs7274')) return Response.json({ records: mobs7274 });
+			return originalFetch(input);
+		};
+		try {
+			await renderMob755(nixeeRecord, mobs755);
+			const pills = document.querySelectorAll('.pill--index-group');
+			expect(pills).toHaveLength(1);
+			expect(new URL(pills[0].href).searchParams.get('c')).toBe('UnauthedLogica/Mobs755/LogicSeries:K155,Num:ID1');
+			const link = getSubFieldSectionNode('SameLogica_DBLink')?.querySelector('.tag a');
+			expect(link).toBeTruthy();
+			await vi.waitFor(() => expect(link.textContent).toBe(target.Name_JP));
+			const parsed = charactersModule.__parseViewerLocatorForTest(new URL(link.href).searchParams.get('c'));
+			expect(parsed.db).toBe('Mobs7274');
+			const hits = mobs7274.filter(r => charactersModule.__recordMatchesIndexQueryForTest(
+				r, unauthedLogicaWorkTypeDef.$IndexDef_Mobs7274, parsed.idx, parsed.idxKey, ''
+			));
+			expect(hits).toEqual([target]);
+		} finally {
+			globalThis.fetch = originalFetch;
+		}
+	});
+
+	// 実データに LogicAlt がなくても、エイリアスを持つ場合の表示とリンクを検証する。
+	const withAlias = {
+		Logic: { LogicSeries: 'K155', Num: 'ID1' },
+		LogicAlt: { LogicSeries: '74x', Num: 141 }
+	};
+	it.each([
+		{ records: [withAlias], token: 'Logic.LogicSeries:K155' },
+		{ records: [withAlias, { Logic: { LogicSeries: 'K155', Num: 'LD1' } }], token: 'LogicSeries:K155,Num:ID1' }
+	])('groups multi-field index pills per index root in the detail hero ($token)', async ({ records, token }) => {
+		await renderMob755(withAlias, records);
 
 		// Logic / LogicAlt の 2 ルートがそれぞれ 1 ピルに集約される
 		const groupPills = Array.from(document.querySelectorAll('.pill--index-group'));
