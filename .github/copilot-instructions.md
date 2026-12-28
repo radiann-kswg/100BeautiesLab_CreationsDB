@@ -252,7 +252,7 @@
 - **AI 生成・進捗素材の指定**: 画像と VRM はフィールド宣言の `isAIGeneration` / `isWIP`、またはレコードの `*_AIGeneration` / `*_WIP` で指定します。既存ファイルの AI 生成指定は User に確認します。どちらかの印があれば `AI_Optout: null` 相当（非推奨）とし、許可済みの素材は AI 向け API に残して公式デザイン参照の自動選定から外します。除外が最優先です。指定形式は `docs/schema-meta-processing.md`、利用方針は `docs/third-party-policy.md` を参照します。
 - **NumberTales の完成絵収録**: 公開時に登場を確認した各キャラクターの `Images` を実ファイルへ紐付けます。`Images_Appearance` は `addon-ai-tag` への取り込み後に自動生成します。AI 向け制作候補は CreationsAI の検証済み許可データで棚卸しします。収録・再集計は `docs/db-update-guidelines.md` §7.1。
 - **作品固有の形態名**: 球体化姿やそれに相当する形態は、各作品での呼び名を使います。「コアフォルダ」はナンバーテールズでの名称です。作品をまたぐ対応例は `docs/db-update-guidelines.md` §7.2 を参照してください。
-- **ロールプレイプロンプトの写し**: 各リポジトリの `SOUL.md` 等はロールプレイプロンプトの写しです。正本の場所を移す・写しを増やすときは `tools/roleplay-consumers.json` を直し、`node tools/sync-roleplay-consumers.mjs --root ..` で差分を確かめます。写しのキャラクターは各リポジトリのもので、扇一春へ寄せません。詳細は `docs/roleplay-prompt-generation.md`「下流リポジトリの写しの同期」。
+- **ロールプレイプロンプトの写し**: 各リポジトリの `SOUL.md` 等はロールプレイプロンプトの写しです。正本の場所を移す・写しを増やすときは `tools/roleplay-consumers.json` を直し（非公開リポジトリの写しは名前を公開側に載せず、そのリポジトリに置いた対応表を `--extra` で足します）、`node tools/sync-roleplay-consumers.mjs --root ..` で差分を確かめます。写しのキャラクターは各リポジトリのもので、扇一春へ寄せません。詳細は `docs/roleplay-prompt-generation.md`「下流リポジトリの写しの同期」。
 
 ## GitHub Pages の軽量化・高速化（恒常対応）
 
