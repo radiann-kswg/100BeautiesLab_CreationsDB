@@ -1,5 +1,12 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 使い終えた移行スクリプト・使われていない CSS・`glob` への依存を消した（2026-12-28）
+
+- `scripts/` の一回限りの移行スクリプト 6 本（`migrate-appearance-detail`・`migrate-appearancedetail-to-tailsunit`・`migrate-eartype-to-earshapetype`・`migrate-remove-nummark-identitymotif`・`backfill-tailsunit-image`・`backfill-tailsunit-layoutdirection`、計 1,295 行）を消した。どれも 2026-07 に適用済みで、ほかから参照されていない。`scripts/` フォルダは無くなった（`pkg/cloudflare/scripts/` は別物で、そのまま）。
+- `pages/characters.sass`／`.css` から、どこからも使われていないクラス 10 個（`error-actions`・`btn-secondary`・`btn-ghost`・`btn-error`・`btn-sm`・`btn-lg`・`no-images`・`slide-in`・`pulse`・`skip-link`）と `@keyframes slideIn`／`pulse` を消した。`characters.html` の `asset-version` は `2026.12.28.4`。
+- テスト 9 本と `tools/normalize-field-order.mjs` の `glob` を、Node 標準の `fs.globSync` に替え、devDependency の `glob` を外した。`ignore` は `exclude`、`posix: true` と `absolute: true` は呼び出し側の変換に置き換えた。集める対象は変わらない（全パターンで件数と中身が一致することを確かめた）。
+- **下流への影響**　`tests/` と `tools/normalize-field-order.mjs` を取り込んだあとは、下流でも `glob` を依存から外せる。`fs.globSync` が安定版になった Node 22.17 以上が要る（`engines` は 22.19 以上のまま）。消した CSS クラスや `scripts/` のファイルを下流で独自に使っている場合は、取り込む前に確かめる。
+
 ### ペルソナ試演スキル：動作を 1 つ選んで照合できるようにした（2026-12-26、#145）
 
 - 試演ファイルに動作の許可リスト `motions` を書けるようにした。書くと貼り付け用の入力に「選べる動作」が加わり、操作行の `"motion"` で 1 つ選べる。`motions` のない既存の 6 入力は、出力が変わらない。

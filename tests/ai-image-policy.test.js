@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
-import { globSync } from 'glob';
 import { or } from '@radiann-kswg/trit-logic';
 import { validateImageOptouts, isImageOptedOut, resolveAssetAIOptout, validateAIGenerationMarks, isAIGeneratedAsset, validateWIPMarks, isWIPAsset, canonicalAIImagePath, createImagePermissionIndex, filterAIImageReferences, filterCostumeOptouts } from '../pkg/ai-image-policy.mjs';
 
@@ -255,7 +254,7 @@ describe('画像単位の AI オプトアウト', () => {
   // NumberTales の実データ指定の回帰は tests/data.ai-image-policy-numbertales.test.js（下流の同期から除外できるよう分離）
   it('すべての作品 DB の宣言と指定値（AI 除外・AI 生成物の印・進捗の印）が一致する', () => {
     const global = JSON.parse(fs.readFileSync('data/db_type.json', 'utf8'));
-    for (const file of globSync('data/Works_*/DataBases/db_*.json')) {
+    for (const file of fs.globSync('data/Works_*/DataBases/db_*.json')) {
       if (/db_(meta|type|temp)\.json$/.test(file)) continue;
       const work = JSON.parse(fs.readFileSync(file.replace(/db_[^/\\]+\.json$/, 'db_type.json'), 'utf8'));
       const childrenOf = container => [...(global.$DefType ?? []), ...(work.$DefType ?? [])]
@@ -279,7 +278,7 @@ describe('画像単位の AI オプトアウト', () => {
     for (const [key, work] of Object.entries(works)) {
       if (Object.hasOwn(work, 'AI_Optout')) expect(trit, key).toContain(work.AI_Optout);
     }
-    for (const file of globSync('data/Works_*/**/db_meta.json')) {
+    for (const file of fs.globSync('data/Works_*/**/db_meta.json')) {
       for (const [key, entry] of Object.entries(JSON.parse(fs.readFileSync(file, 'utf8')).Databases ?? {})) {
         for (const target of [entry, ...(entry._Secondaries ?? [])]) {
           if (Object.hasOwn(target, 'AI_Optout')) expect(trit, `${file} ${key}`).toContain(target.AI_Optout);
