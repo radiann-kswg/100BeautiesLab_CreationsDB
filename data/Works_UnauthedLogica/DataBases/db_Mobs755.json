@@ -1610,16 +1610,6 @@
       { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 271, "about_JP": "武装", "about_EN": "armament unit" }
     ],
-    "Character_JP": "癇癪を起こしやすく、物へのこだわりが強い",
-    "Character_EN": "Prone to tantrums and has strong attachments to objects",
-    "Favor_JP": "電熱燈",
-    "Favor_EN": "Incandescent lights",
-    "Unlike_JP": "最新技術",
-    "Unlike_EN": "Latest technology",
-    "Strength_JP": "過圧に耐久できる",
-    "Strength_EN": "Can withstand overvoltage",
-    "Weakness_JP": "我が強い",
-    "Weakness_EN": "Stubborn-willed",
     "AppearanceDetail": [
       {
         "Formation": "normalBody",

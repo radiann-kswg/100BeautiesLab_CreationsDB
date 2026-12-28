@@ -287,6 +287,10 @@ node tools/sync-roleplay-consumers.mjs --root .. --repo NTsMedalGame --write
 node tools/sync-roleplay-consumers.mjs --root .. --check         # 差分・要確認があれば終了コード 1
 ```
 
+- **非公開リポジトリの写しは、公開の対応表に載せない**（本リポジトリは公開のため、名前が外に出る）。対応表は
+  そのリポジトリ側に同じ形式（`sources` と `consumers`）で置き、`--extra <そのファイル>`（複数可）で足して
+  実行する。毎回指定しない環境では、`tools/roleplay-consumers.local.json` の `extra`（パスの配列）へ書く。
+  正本キーの衝突と写しの二重指定はエラーにする。
 - `--root` は兄弟クローンを並べた親フォルダ（既定 `..`）。クローンの名前は対応表の `dir`。各クローンは
   対応表の `base` ブランチを出しておく。
 - クローンが兄弟フォルダに並んでいない環境（2026-12-05 の移管後の PC など）では、`dir` → クローンの場所を

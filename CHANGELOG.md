@@ -1,5 +1,10 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### ロールプレイ写しの同期に、非公開の対応表を足せるようにした（2026-12-28）
+
+- `tools/sync-roleplay-consumers.mjs` に `--extra <追加の対応表>`（複数可）と、`roleplay-consumers.local.json` の `extra` を追加した。非公開リポジトリの写しは、公開の `tools/roleplay-consumers.json` に名前を載せず、そのリポジトリに置いた対応表を足して同期する。
+- **下流への影響**　なし。指定しなければ今までと同じ動きになる。
+
 ### 使い終えた移行スクリプト・使われていない CSS・`glob` への依存を消した（2026-12-28）
 
 - `scripts/` の一回限りの移行スクリプト 6 本（`migrate-appearance-detail`・`migrate-appearancedetail-to-tailsunit`・`migrate-eartype-to-earshapetype`・`migrate-remove-nummark-identitymotif`・`backfill-tailsunit-image`・`backfill-tailsunit-layoutdirection`、計 1,295 行）を消した。どれも 2026-07 に適用済みで、ほかから参照されていない。`scripts/` フォルダは無くなった（`pkg/cloudflare/scripts/` は別物で、そのまま）。
