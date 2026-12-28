@@ -272,11 +272,6 @@ a
 	font-size: var(--font-size-sm)
 	margin-bottom: var(--spacing-lg)
 
-.error-actions
-	display: flex
-	gap: var(--spacing-md)
-	justify-content: center
-
 /* Enhanced Button System
 
 .btn
@@ -311,46 +306,6 @@ a
 				background: var(--accent-2)
 				transform: translateY(-1px)
 				box-shadow: var(--shadow-md)
-
-	&.btn-secondary
-		background: var(--card)
-		color: var(--fg)
-		border-color: var(--border)
-
-		@media (hover: hover) and (pointer: fine)
-			&:hover
-				background: var(--border)
-				transform: translateY(-1px)
-				box-shadow: var(--shadow-md)
-
-	&.btn-ghost
-		background: transparent
-		color: var(--accent)
-		border-color: var(--accent)
-
-		@media (hover: hover) and (pointer: fine)
-			&:hover
-				background: rgba(55, 183, 195, 0.1)
-
-	&.btn-error
-		background: var(--error)
-		color: white
-
-		@media (hover: hover) and (pointer: fine)
-			&:hover
-				background: #c0392b
-				transform: translateY(-1px)
-				box-shadow: var(--shadow-md)
-
-	&.btn-sm
-		padding: var(--spacing-xs) var(--spacing-md)
-		font-size: var(--font-size-xs)
-		min-height: 32px
-
-	&.btn-lg
-		padding: var(--spacing-md) var(--spacing-xl)
-		font-size: var(--font-size-base)
-		min-height: 48px
 
 .site-header
 	padding: 16px 16px 8px
@@ -1165,14 +1120,6 @@ h4
 	aspect-ratio: 4/3
 	min-height: 200px
 
-.no-images
-	padding: 20px
-	text-align: center
-	color: var(--muted)
-	background: var(--card)
-	border: 1px solid var(--border)
-	border-radius: 8px
-
 /* Enhanced chip styles
 
 .chip.accent
@@ -1412,22 +1359,6 @@ td
 		opacity: 1
 		transform: translateY(0)
 
-@keyframes slideIn
-	from
-		opacity: 0
-		transform: translateX(-20px)
-
-	to
-		opacity: 1
-		transform: translateX(0)
-
-@keyframes pulse
-	0%, 100%
-		transform: scale(1)
-
-	50%
-		transform: scale(1.05)
-
 /* Animation classes
 
 .fade-in
@@ -1435,33 +1366,11 @@ td
 	// 一覧カードの初回描画だけ、JS が --i（表示順）を渡して 40ms ずつずらす
 	animation-delay: calc(min(var(--i, 0), 12) * 40ms)
 
-.slide-in
-	animation: slideIn 0.3s ease-out
-
-.pulse
-	animation: pulse 2s infinite
-
 /* Smooth scrolling
 
 html
 	scroll-behavior: smooth
 	-webkit-tap-highlight-color: transparent
-
-/* Focus management for accessibility
-
-.skip-link
-	position: absolute
-	top: -40px
-	left: 6px
-	background: var(--accent)
-	color: white
-	padding: var(--spacing-sm) var(--spacing-md)
-	text-decoration: none
-	border-radius: var(--border-radius-md)
-	z-index: 1000
-
-	&:focus
-		top: 6px
 
 // ==================================================
 // 一覧画面のレスポンシブ補正
@@ -2681,7 +2590,7 @@ th
 	.grid-item, .image-item, .chip, .ghost, .btn, .model-viewer__launch-btn, .controls__advanced > summary, .image-lightbox__close
 		transition-property: background-color, border-color, color, box-shadow, opacity
 
-	.grid-item:hover, .grid-item:active, .image-item:hover, .image-item:active, .chip:hover, .chip:active, .ghost:hover, .ghost:active, .btn:hover, .btn:active, .btn.btn-primary:hover, .btn.btn-secondary:hover, .btn.btn-error:hover, .model-viewer__launch-btn:hover:not(:disabled), .model-viewer__launch-btn:active:not(:disabled), .controls__advanced > summary:hover, .controls__advanced > summary:active, .image-lightbox__close:hover
+	.grid-item:hover, .grid-item:active, .image-item:hover, .image-item:active, .chip:hover, .chip:active, .ghost:hover, .ghost:active, .btn:hover, .btn:active, .btn.btn-primary:hover, .model-viewer__launch-btn:hover:not(:disabled), .model-viewer__launch-btn:active:not(:disabled), .controls__advanced > summary:hover, .controls__advanced > summary:active, .image-lightbox__close:hover
 		transform: none
 
 	.image-item:hover img
@@ -2698,7 +2607,7 @@ th
 	.controls__advanced > summary::before
 		transition: none
 
-	.slide-in, .pulse, .loading-spinner
+	.loading-spinner
 		animation: none
 
 	html

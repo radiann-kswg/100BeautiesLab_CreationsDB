@@ -1,8 +1,7 @@
 /**
  * lib/section-renders/mp4Player.js の最小回帰テスト（動画の描画とループ指定）
  */
-import { existsSync, readFileSync } from 'node:fs';
-import { globSync } from 'glob';
+import { existsSync, readFileSync, globSync } from 'node:fs';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 beforeAll(async () => {

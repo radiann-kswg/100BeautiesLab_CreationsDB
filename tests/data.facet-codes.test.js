@@ -13,9 +13,8 @@
  * （例: `Faction_Code` が省略された所属も生値のまま開ける）。
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, globSync } from 'node:fs';
 import path from 'node:path';
-import { globSync } from 'glob';
 import { collectFacets } from '../lib/graph/graph-facets.js';
 
 const repoRoot = process.cwd();

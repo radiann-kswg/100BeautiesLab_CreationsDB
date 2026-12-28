@@ -15,10 +15,9 @@
  *   本テストが落ちたら、まず「データが古い」のか「typedef の宣言を変えたい」のかを切り分けてください。
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, globSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { globSync } from 'glob';
 
 import { buildFieldRank, sortRecordKeys, normalizeFileText } from '../tools/normalize-field-order.mjs';
 import '../lib/data-common.js';
