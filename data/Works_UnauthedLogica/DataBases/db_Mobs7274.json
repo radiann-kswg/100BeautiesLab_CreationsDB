@@ -19,7 +19,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS00/mv_transformUAL-74x00"],
-      "armoredMotion_MP4Path": ["7274IS00/mv_armoredMotionUAL-74x00-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS00/mv_armoredMotionUAL-74x00-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン00番機：ノアンド",
     "FormalName_EN": "7274Series Automaton #00: InvAND",
@@ -41,9 +43,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -59,9 +59,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -82,9 +80,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -100,10 +96,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -160,9 +153,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -199,9 +190,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -222,9 +211,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -291,7 +278,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS05/mv_transformUAL-74x05"],
-      "armoredMotion_MP4Path": ["7274IS05/mv_armoredMotionUAL-74x05-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS05/mv_armoredMotionUAL-74x05-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン05番機：インベルト",
     "FormalName_EN": "7274Series Automaton #05: Inverts",
@@ -313,9 +302,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -331,9 +318,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -354,9 +339,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -372,10 +355,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -432,9 +412,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -471,9 +449,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -494,9 +470,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -563,7 +537,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS06/mv_transformUAL-74x06"],
-      "armoredMotion_MP4Path": ["7274IS06/mv_armoredMotionUAL-74x06-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS06/mv_armoredMotionUAL-74x06-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン06番機：インヴァ",
     "FormalName_EN": "7274Series Automaton #06: Inva",
@@ -585,9 +561,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -603,9 +577,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -626,9 +598,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -644,10 +614,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -704,9 +671,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -743,9 +708,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -766,9 +729,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -835,7 +796,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS07/mv_transformUAL-74x07"],
-      "armoredMotion_MP4Path": ["7274IS07/mv_armoredMotionUAL-74x07-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS07/mv_armoredMotionUAL-74x07-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン07番機：バッファロ",
     "FormalName_EN": "7274Series Automaton #07: Buffero",
@@ -857,9 +820,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -875,9 +836,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -898,9 +857,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -916,10 +873,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -976,9 +930,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1015,9 +967,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1038,9 +988,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -1107,7 +1055,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS11/mv_transformUAL-74x11"],
-      "armoredMotion_MP4Path": ["7274IS11/mv_armoredMotionUAL-74x11-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS11/mv_armoredMotionUAL-74x11-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン11番機：トラインアンド",
     "FormalName_EN": "7274Series Automaton #11: Tri'nAND",
@@ -1129,9 +1079,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -1147,9 +1095,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -1170,9 +1116,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1188,10 +1132,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -1248,9 +1189,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1287,9 +1226,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1310,9 +1247,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -1650,7 +1585,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS20/mv_transformUAL-74x20"],
-      "armoredMotion_MP4Path": ["7274IS20/mv_armoredMotionUAL-74x20-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS20/mv_armoredMotionUAL-74x20-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン20番機：クオンタナ",
     "FormalName_EN": "7274Series Automaton #20: QuantaNA'",
@@ -1672,9 +1609,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -1690,9 +1625,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -1713,9 +1646,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1731,10 +1662,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -1791,9 +1719,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1830,9 +1756,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1853,9 +1777,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -1922,7 +1844,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS27/mv_transformUAL-74x27"],
-      "armoredMotion_MP4Path": ["7274IS27/mv_armoredMotionUAL-74x27-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS27/mv_armoredMotionUAL-74x27-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン27番機：トリーノア",
     "FormalName_EN": "7274Series Automaton #27: Tr'rieNOR",
@@ -1944,9 +1868,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -1962,9 +1884,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -1985,9 +1905,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2003,10 +1921,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -2063,9 +1978,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2102,9 +2015,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2125,9 +2036,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -2194,7 +2103,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS30/mv_transformUAL-74x30"],
-      "armoredMotion_MP4Path": ["7274IS30/mv_armoredMotionUAL-74x30-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS30/mv_armoredMotionUAL-74x30-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン30番機：オクタナ",
     "FormalName_EN": "7274Series Automaton #30: OctaNA'",
@@ -2216,9 +2127,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -2234,9 +2143,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -2257,9 +2164,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2275,10 +2180,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -2335,9 +2237,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2374,9 +2274,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2397,9 +2295,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -2465,7 +2361,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS82/mv_transformUAL-74x82"],
-      "armoredMotion_MP4Path": ["7274IS82/mv_armoredMotionUAL-74x82-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS82/mv_armoredMotionUAL-74x82-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン82番機：ビアド",
     "FormalName_EN": "7274Series Automaton #82: Biadd",
@@ -2486,9 +2384,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -2504,9 +2400,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -2527,9 +2421,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2545,10 +2437,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -2568,9 +2457,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -2586,9 +2473,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -2609,9 +2494,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2648,9 +2531,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2671,9 +2552,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -2739,7 +2618,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS89/mv_transformUAL-74x89"],
-      "armoredMotion_MP4Path": ["7274IS89/mv_armoredMotionUAL-74x89-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS89/mv_armoredMotionUAL-74x89-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン89番機：ラム64",
     "FormalName_EN": "7274Series Automaton #89: Ram64",
@@ -2760,9 +2641,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -2778,9 +2657,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -2801,9 +2678,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2819,10 +2694,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -2842,9 +2714,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -2860,9 +2730,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -2883,9 +2751,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2922,9 +2788,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2945,9 +2809,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -3013,7 +2875,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS93/mv_transformUAL-74x93"],
-      "armoredMotion_MP4Path": ["7274IS93/mv_armoredMotionUAL-74x93-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS93/mv_armoredMotionUAL-74x93-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン93番機：カウンタフ",
     "FormalName_EN": "7274Series Automaton #93: Count-ef",
@@ -3034,9 +2898,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -3052,9 +2914,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -3075,9 +2935,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3093,10 +2951,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -3116,9 +2971,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -3134,9 +2987,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -3157,9 +3008,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3196,9 +3045,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3219,9 +3066,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -3288,7 +3133,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS112/mv_transformUAL-74x112"],
-      "armoredMotion_MP4Path": ["7274IS112/mv_armoredMotionUAL-74x112-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS112/mv_armoredMotionUAL-74x112-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン112番機：フリップロ",
     "FormalName_EN": "7274Series Automaton #112: Friplop",
@@ -3310,9 +3157,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -3328,9 +3173,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -3351,9 +3194,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3369,10 +3210,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -3429,9 +3267,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3468,9 +3304,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3491,9 +3325,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -3559,7 +3391,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS124/mv_transformUAL-74x124"],
-      "armoredMotion_MP4Path": ["7274IS124/mv_armoredMotionUAL-74x124-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS124/mv_armoredMotionUAL-74x124-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン124番機：オシレティスト",
     "FormalName_EN": "7274Series Automaton #124: Oscillist",
@@ -3580,9 +3414,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -3598,9 +3430,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -3621,9 +3451,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3639,10 +3467,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -3662,9 +3487,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -3680,9 +3503,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -3703,9 +3524,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3742,9 +3561,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3765,9 +3582,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -3804,9 +3619,7 @@
         "Hex": "#2E707C",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Shoulder"
-        ],
+        "AppliesTo": ["#BodyPart_Shoulder"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -4414,7 +4227,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS189/mv_transformUAL-74x189"],
-      "armoredMotion_MP4Path": ["7274IS189/mv_armoredMotionUAL-74x189-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS189/mv_armoredMotionUAL-74x189-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン189番機：トラムス",
     "FormalName_EN": "7274Series Automaton #189: T-RamS",
@@ -4435,9 +4250,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -4453,9 +4266,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -4476,9 +4287,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4494,10 +4303,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -4517,9 +4323,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -4535,9 +4339,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -4558,9 +4360,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4597,9 +4397,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4620,9 +4418,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -4688,7 +4484,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS225/mv_transformUAL-74x225"],
-      "armoredMotion_MP4Path": ["7274IS225/mv_armoredMotionUAL-74x225-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS225/mv_armoredMotionUAL-74x225-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン225番機：ファイフォ",
     "FormalName_EN": "7274Series Automaton #225: Fifo",
@@ -4709,9 +4507,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -4727,9 +4523,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -4750,9 +4544,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4768,10 +4560,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -4791,9 +4580,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -4809,9 +4596,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -4832,9 +4617,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4871,9 +4654,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4894,9 +4675,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -4963,7 +4742,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS273/mv_transformUAL-74x273"],
-      "armoredMotion_MP4Path": ["7274IS273/mv_armoredMotionUAL-74x273-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS273/mv_armoredMotionUAL-74x273-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン273番機：オクトフリッパー",
     "FormalName_EN": "7274Series Automaton #273: Octoflipper",
@@ -4985,9 +4766,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5003,9 +4782,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -5026,9 +4803,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5044,10 +4819,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5104,9 +4876,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5143,9 +4913,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5166,9 +4934,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -5234,7 +5000,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS280/mv_transformUAL-74x280"],
-      "armoredMotion_MP4Path": ["7274IS280/mv_armoredMotionUAL-74x280-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS280/mv_armoredMotionUAL-74x280-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン280番機：パリティスト512",
     "FormalName_EN": "7274Series Automaton #280: Parityist512",
@@ -5255,9 +5023,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5273,9 +5039,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -5296,9 +5060,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5314,10 +5076,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5337,9 +5096,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -5355,9 +5112,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -5378,9 +5133,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5417,9 +5170,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5440,9 +5191,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -5508,7 +5257,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS381/mv_transformUAL-74x381"],
-      "armoredMotion_MP4Path": ["7274IS381/mv_armoredMotionUAL-74x381-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS381/mv_armoredMotionUAL-74x381-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン381番機：アリス Mk.2",
     "FormalName_EN": "7274Series Automaton #381: Arith Mk.2",
@@ -5529,9 +5280,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5547,9 +5296,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -5570,9 +5317,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5588,10 +5333,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Arm",
-          "#BodyPart_Leg"
-        ],
+        "BodyPart": ["#BodyPart_Arm", "#BodyPart_Leg"],
         "Laterality": "#Lat_Both",
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5607,9 +5349,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -5625,9 +5365,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -5648,9 +5386,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5687,9 +5423,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5710,9 +5444,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -5728,9 +5460,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Arm"
-        ],
+        "BodyPart": ["#BodyPart_Arm"],
         "Laterality": "#Lat_Both",
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5750,10 +5480,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": "#Lat_Both",
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5824,7 +5551,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS382/mv_transformUAL-74x382"],
-      "armoredMotion_MP4Path": ["7274IS382/mv_armoredMotionUAL-74x382-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS382/mv_armoredMotionUAL-74x382-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン382番機：ルッカ Mk.2",
     "FormalName_EN": "7274Series Automaton #382: Lukka Mk.2",
@@ -5845,9 +5574,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5863,9 +5590,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -5886,9 +5611,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5904,10 +5627,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5927,9 +5647,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -5945,9 +5663,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -5968,9 +5684,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -6007,9 +5721,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -6030,9 +5742,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
