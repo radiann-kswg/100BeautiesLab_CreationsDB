@@ -23,6 +23,7 @@ import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import {
   run,
+  mergeManifests,
   syncCharacterBlock,
   syncSections,
   planTarget,
@@ -603,6 +604,30 @@ describe("run の notify", () => {
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
+  });
+});
+
+describe("mergeManifests", () => {
+  const base = {
+    sources: { a: "a.md" },
+    consumers: [{ repo: "o/A", targets: [{ path: "SOUL.md", source: "a" }] }],
+  };
+  const extra = {
+    sources: { b: "b.md" },
+    consumers: [{ repo: "o/B", targets: [{ path: "SOUL.md", source: "b" }] }],
+  };
+
+  it("追加の対応表の正本と写しを足す", () => {
+    const merged = mergeManifests(base, [extra]);
+    expect(merged.sources).toEqual({ a: "a.md", b: "b.md" });
+    expect(merged.consumers.map((c) => c.repo)).toEqual(["o/A", "o/B"]);
+  });
+
+  it("正本キーの衝突と写しの二重指定はエラー", () => {
+    expect(() => mergeManifests(base, [{ sources: { a: "x.md" } }])).toThrow(
+      "正本キー",
+    );
+    expect(() => mergeManifests(base, [extra, extra])).toThrow("二重");
   });
 });
 
