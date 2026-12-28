@@ -36,7 +36,7 @@
       "separator": ""
     }
   },
-  "$IndexDef_PrimaryMobs7274": {
+  "$IndexDef_Mobs7274": {
     "hashTag": "Logic",
     "$type": [
       {
@@ -58,7 +58,7 @@
       "separator": ""
     }
   },
-  "$IndexDef_PrimaryMobs72TS": {
+  "$IndexDef_Mobs72TS": {
     "hashTag": "Logic",
     "$type": [
       {
@@ -80,7 +80,7 @@
       "separator": ""
     }
   },
-  "$IndexDef_PrimaryMobs755": {
+  "$IndexDef_Mobs755": {
     "hashTag": "Logic",
     "$type": [
       {

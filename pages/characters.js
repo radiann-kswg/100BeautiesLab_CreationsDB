@@ -233,6 +233,11 @@ export function __resolveSplitDbNameForTest(qs) {
 	return resolveSplitDbName(qs);
 }
 
+/** 短縮リンク（`?b=`）の解決のテスト用フック */
+export function __resolveShortLocatorForTest(raw) {
+	return resolveShortLocator(raw);
+}
+
 export function __recordMatchesIndexQueryForTest(rec, indexDef, idxValue, idxKeyPath, legacyNum = '') {
 	return recordMatchesIndexQuery(rec, indexDef, idxValue, idxKeyPath, legacyNum);
 }
@@ -9009,7 +9014,7 @@ async function resolveShortLocator(raw) {
 		console.warn('⚠️ Unknown Works_Code in short locator:', raw);
 		return;
 	}
-	const dbNames = db ? [db] : (await listWorkDBs(workId)).map((d) => d.key);
+	const dbNames = db ? SPLIT_DB_ALIASES[`${workKeyForURL(workId)}/${db}`] || [db] : (await listWorkDBs(workId)).map((d) => d.key);
 	for (const dbName of dbNames) {
 		const ctx = await loadBadgeContext(workId, dbName);
 		if (!ctx.indexDef) continue;
@@ -9024,21 +9029,24 @@ async function resolveShortLocator(raw) {
 	console.warn('⚠️ Character not found for short locator:', raw);
 }
 
-/** 分割した旧 DB の読み替え先（並び順に探し、見つからなければ先頭へ） */
+/** 分割・改名した旧 DB の読み替え先（並び順に探し、見つからなければ先頭へ） */
 const SPLIT_DB_ALIASES = {
-	'UnauthedLogica/PrimaryMobs': ['PrimaryMobs7274', 'PrimaryMobs72TS', 'PrimaryMobs755']
+	'UnauthedLogica/PrimaryMobs': ['Mobs7274', 'Mobs72TS', 'Mobs755'],
+	'UnauthedLogica/PrimaryMobs7274': ['Mobs7274'],
+	'UnauthedLogica/PrimaryMobs72TS': ['Mobs72TS'],
+	'UnauthedLogica/PrimaryMobs755': ['Mobs755']
 };
 
 /**
- * 分割した旧 DB への直リンクを、対象レコードを持つ今の DB 名へ読み替える
+ * 分割・改名した旧 DB への直リンクを、対象レコードを持つ今の DB 名へ読み替える
  * @param {{work: string, db: string, idx: string, idxKey: string, num: string}} qs - `getQS()` の結果
- * @returns {Promise<string>} 読み替え先の DB 名（分割した DB でなければ空文字）
+ * @returns {Promise<string>} 読み替え先の DB 名（対象の旧 DB でなければ空文字）
  */
 async function resolveSplitDbName(qs) {
 	const dbNames = SPLIT_DB_ALIASES[`${workKeyForURL(qs.work)}/${qs.db}`];
 	if (!dbNames) return '';
 	const idxValue = qs.idx || qs.num;
-	if (!idxValue) return dbNames[0];
+	if (!idxValue || dbNames.length === 1) return dbNames[0];
 
 	const workId = normalizeWorkKey(qs.work);
 	const prevState = window.__CHAR_STATE__;
@@ -9174,7 +9182,7 @@ async function main() {
 			qs = getQS();
 		}
 
-		// 分割した旧 DB（UnauthedLogica/PrimaryMobs）の直リンク互換
+		// 分割・改名した旧 DB（UnauthedLogica/PrimaryMobs*）の直リンク互換
 		const splitDb = await resolveSplitDbName(qs);
 		if (splitDb) {
 			setQS({ db: splitDb });
