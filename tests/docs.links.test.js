@@ -5,10 +5,9 @@
  * - 仕様/URL は変わり得るため、ここでは「明確に誤りなもの」だけを対象にします。
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { readFileSync, globSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { globSync } from 'glob';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -21,10 +20,9 @@ const repoRoot = dirname(__dirname);
 function listMarkdownFiles() {
   return globSync('**/*.md', {
     cwd: repoRoot,
-    absolute: true,
     // 完了ログ退避先は git 管轄外
-    ignore: ['**/node_modules/**', '_work_in_progress/.completed/**'],
-  });
+    exclude: ['**/node_modules/**', '_work_in_progress/.completed/**'],
+  }).map(p => join(repoRoot, p));
 }
 
 describe('docs link sanity', () => {

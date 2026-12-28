@@ -10,9 +10,8 @@
  * 4. **`hideText` を値にしない** — 意図的マスクはグループを作らない
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, globSync } from 'node:fs';
 import path from 'node:path';
-import { globSync } from 'glob';
 import {
 	collectFacets,
 	buildHierarchy,

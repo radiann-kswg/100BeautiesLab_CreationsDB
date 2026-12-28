@@ -12,9 +12,8 @@
  * 3. **辞書引きの失敗で壊れない** — 辞書行が無い値は生値へフォールバックする
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, globSync } from 'node:fs';
 import path from 'node:path';
-import { globSync } from 'glob';
 import { readMetaSync } from '../pkg/nodejs/vars-def.mjs';
 import {
 	normalizeDictCell,

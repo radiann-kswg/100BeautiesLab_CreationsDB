@@ -5,17 +5,19 @@
  * API 応答から一貫して参照できることを確認する。
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, globSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { globSync } from 'glob';
 import { CreationsDBClient } from '../pkg/nodejs/index.mjs';
 import { readMetaSync } from '../pkg/nodejs/vars-def.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const repoRoot = dirname(__dirname);
+
+/** リポジトリ直下からの glob。区切りは OS によらず `/` にそろえる */
+const globPosix = (pattern) => globSync(pattern, { cwd: repoRoot }).map(p => p.replaceAll('\\', '/'));
 
 function loadText(relPath) {
   return readFileSync(join(repoRoot, relPath), 'utf-8');
@@ -121,7 +123,7 @@ describe('ApiEndpointHandlers merges vars defs across meta/type sources', () => 
     const reader = new ctx.self.DataFetcher(new ctx.self.SWConfig('/pages'));
     const handlers = new ctx.self.ApiEndpointHandlers(reader);
     const client = new CreationsDBClient(repoRoot, { includeHidden: true });
-    const paths = globSync('data/**/db_meta.json', { cwd: repoRoot, posix: true });
+    const paths = globPosix('data/**/db_meta.json');
     const files = [];
     for (const path of paths) {
       const declarations = JSON.parse(loadText(path)).General?.$VarsDef ?? {};
@@ -149,7 +151,7 @@ describe('ApiEndpointHandlers merges vars defs across meta/type sources', () => 
         for (const key of keys) expect(vars[key], path + ' ' + key).toEqual(expected.General.$VarsDef[key]);
       }
     }
-    expect(files.sort()).toEqual(globSync('data/**/VarsDef/*.json', { cwd: repoRoot, posix: true }).sort());
+    expect(files.sort()).toEqual(globPosix('data/**/VarsDef/*.json').sort());
     expect((await handlers.routeCommonEndpoints(['layers', '..', 'meta'])).status).toBe(404);
   });
 

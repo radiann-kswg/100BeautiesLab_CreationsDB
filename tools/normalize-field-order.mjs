@@ -16,7 +16,7 @@
  *
  * @author 100BeautiesLab.
  * @version 1.0.0
- * @dependencies node:fs, glob, ../lib/data-common.js (TypeDefUtils), ./extract-palette.mjs
+ * @dependencies node:fs, ../lib/data-common.js (TypeDefUtils), ./extract-palette.mjs
  *
  * @example
  *   node tools/normalize-field-order.mjs                                  # 全 DB dry-run
@@ -28,7 +28,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { globSync } from 'glob';
 
 import { scanTopLevelRecords, findValueEnd } from './extract-palette.mjs';
 import '../lib/data-common.js';
@@ -279,7 +278,7 @@ const toPosix = (p) => p.replace(/\\/g, '/');
  */
 function enumerateDbFiles(filter = {}) {
     const out = [];
-    for (const abs of globSync(path.join(REPO_ROOT, 'data/Works_*/DataBases/db_*.json').replace(/\\/g, '/'))) {
+    for (const abs of fs.globSync(path.join(REPO_ROOT, 'data/Works_*/DataBases/db_*.json').replace(/\\/g, '/'))) {
         const rel = toPosix(path.relative(REPO_ROOT, abs));
         const base = rel.split('/').pop();
         if (!RECORD_DB_RE.test(base)) continue;
