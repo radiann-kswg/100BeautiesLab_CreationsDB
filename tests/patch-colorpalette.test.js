@@ -401,9 +401,9 @@ describe('listImageFields / readCommonColors — スキーマ由来の宣言読�
 
     it('DB ごとの共通配色は、その DB の宣言だけを読む', () => {
         const work = path.join(REPO_ROOT, 'data', 'Works_UnauthedLogica');
-        expect(readCommonColors(work, 'PrimaryMobs7274')).toHaveLength(15);
-        expect(readCommonColors(work, 'PrimaryMobs755')).toHaveLength(9);
-        expect(readCommonColors(work, 'PrimaryMobs72TS')).toEqual([]);
+        expect(readCommonColors(work, 'Mobs7274')).toHaveLength(15);
+        expect(readCommonColors(work, 'Mobs755')).toHaveLength(9);
+        expect(readCommonColors(work, 'Mobs72TS')).toEqual([]);
         expect(readCommonColors(NTS_WORK, 'Primary')).toEqual(readCommonColors(NTS_WORK));
     });
 

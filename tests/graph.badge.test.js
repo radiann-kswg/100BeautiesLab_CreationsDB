@@ -12,9 +12,8 @@
  * 3. **辞書引きの失敗で壊れない** — 辞書行が無い値は生値へフォールバックする
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, globSync } from 'node:fs';
 import path from 'node:path';
-import { globSync } from 'glob';
 import { readMetaSync } from '../pkg/nodejs/vars-def.mjs';
 import {
 	normalizeDictCell,
@@ -125,7 +124,7 @@ describe('buildBadgeBody', () => {
 
 	it('`whenNotPrefixOf` は相手の値がその値で始まるときだけ省かれる', () => {
 		// アンオースドロジカ（汎用オートマトン）の実宣言で確かめる
-		const def = resolveIndexDef(readJson('data/Works_UnauthedLogica/DataBases/db_type.json'), 'PrimaryMobs7274');
+		const def = resolveIndexDef(readJson('data/Works_UnauthedLogica/DataBases/db_type.json'), 'Mobs7274');
 		expect(buildBadgeBody({ LogicSeries: '40', Num: 4001 }, def)).toBe('4001');
 		expect(buildBadgeBody({ LogicSeries: '40', Num: '40106' }, def)).toBe('40106');
 		expect(buildBadgeBody({ LogicSeries: '45', Num: '4511' }, def)).toBe('4511');

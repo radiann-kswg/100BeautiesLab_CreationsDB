@@ -225,7 +225,7 @@
 - `#PNGFilePath` / `#PNGFileName` フィールドの値としてDB/Work横断で他の画像フォルダを参照したい場合は、`$Def_DBCrossLinkPath`（2026-07-11 新設、`data/db_type.json` グローバル宣言）を使います。従来の `../../DB_SemiPrimary/...` のような手書き相対パス（ブラウザのURL正規化に依存した非公式な回避策）を廃止し、`{ "_DBCrossLinkPath": { "_DB": "SemiPrimary", "_IsoPath": "..." } }` の形で宣言的に参照します。`_DBLink`（レコード参照機構）とは異なり対象レコードの検索を行わない、パス参照専用の軽量な機構です。`_IsoPath` は配列でも書け（`#PNGFilePath|#PNGFilePath[]`）、`_DB` を省略して `_Work` だけを書くと現在作品の DB 名として読みます（`_DB` の `$fallbackFrom: "_Work"`。`Works_` 始まりの値は読み替えない）。この読み方は typedef の宣言を正とし、クライアント（`lib/section-renders/dbcrosslinkpath.js`）・SW（`lib/data-common.js`）・Node（`pkg/ai-image-policy.mjs` の `parseDbCrossLinkPath`）が同じ規則で実装しています（一致は `tests/enrich.dbcrosslinkpath.test.js` が守る）。詳細は `docs/api-sw-spec.md` §8.3 を参照してください。
 - `#VRMFilePath` は VRM 3D モデルを指す型です。値の形式は `#PNGFilePath` と同じで、`VRMs.<category>_VRMPath` には `VRMs/DB_<DbName>/<category>/` からの相対パスを拡張子なしで指定します。同じ場所に `.vrm` 本体と同名の `.png` サムネイルを置きます。`lib/section-renders/vrmViewer.js`（`$display.sectionWrapper: "vrmViewerSection"`）がフィールド名からカテゴリを取り出し、`helpers.buildVrmAssetUrl`（`pages/characters.js`）でパスを解決します。`ImageProcessor` / `TypeDefUtils.looksImageType()` / `_enrichment.images` を経由せず、専用型・セクションレンダラー・URL ヘルパーで表示します。`.vrm` に glTF のアニメーションが入っていれば、ビューアが再生操作を出します（データ側の宣言は不要）。VRM にできないモデル（複数機体の合体モーションなど）は、値の末尾に `.glb` を付けると glTF バイナリとして読みます（サムネイルは同名の `.png`）。詳細は `docs/wrapper-summary-registry.md` の `vrmViewerSection` を参照してください。
   - NumberTales では `corefolder_VRMPath` が `corefolder/`、`corefolderWip_VRMPath` が `corefolderWip/` を参照します。たとえば Primary DB の `corefolderWip_VRMPath` に `"5/vrm_NTS-5-corefolder-wip"` を入れると、`VRMs/DB_Primary/corefolderWip/5/` の本体とサムネイルを参照します。制作途中のカテゴリには `isWIP: true`、`isAIGeneration: true`、`AI_Optout: true`（AI 利用から除外）を宣言しています。
-- `#MP4FilePath`（2026-12-25 新設）は動画（MP4）を指す型です。`MP4s.<category>_MP4Path` に `MP4s/DB_<DbName>/<category>/` からの相対パスを拡張子なしで書きます（例: `transform_MP4Path` の `"7274IS05/mv_transformUAL-74x05"` → `MP4s/DB_PrimaryMobs7274/transform/7274IS05/mv_transformUAL-74x05.mp4`）。`lib/section-renders/mp4Player.js`（`$display.sectionWrapper: "mp4PlayerSection"`）がブラウザ標準のプレーヤーで表示します。サムネイル画像は不要です。ループ再生の指定は §4.5 の「動画のループ再生」を参照してください。
+- `#MP4FilePath`（2026-12-25 新設）は動画（MP4）を指す型です。`MP4s.<category>_MP4Path` に `MP4s/DB_<DbName>/<category>/` からの相対パスを拡張子なしで書きます（例: `transform_MP4Path` の `"7274IS05/mv_transformUAL-74x05"` → `MP4s/DB_Mobs7274/transform/7274IS05/mv_transformUAL-74x05.mp4`）。`lib/section-renders/mp4Player.js`（`$display.sectionWrapper: "mp4PlayerSection"`）がブラウザ標準のプレーヤーで表示します。サムネイル画像は不要です。ループ再生の指定は §4.5 の「動画のループ再生」を参照してください。
 
 ### 3.3 `$display`
 
@@ -411,7 +411,7 @@ field 側の `$alt`（`$DefType`）と別に Index へ書くのは、SW が Refe
 // data/Works_UnauthedLogica/DataBases/db_type.json
 {
   "$IndexDef":                 { "hashTag": "Model", ... },   // Primary 系の主Index
-  "$IndexDef_PrimaryMobs7274": { "hashTag": "Logic", ... },   // Mobs 系の主Index（72TS・755 も同じ形で宣言）
+  "$IndexDef_Mobs7274": { "hashTag": "Logic", ... },   // Mobs 系の主Index（72TS・755 も同じ形で宣言）
   "$DefType": [
     { "hashTag": "Model",    "$type": "#Index", ... },
     { "hashTag": "Logic",    "$type": "#Index", ... },
@@ -662,7 +662,7 @@ UI 側は厳密構造より `about_JP` / `about_EN` を優先して整形表示�
 
 `AppearanceDetail` のように `$display.sectionWrapper` を持つフィールドは、作品の `$DetailLayout.subFields` に登録されている場合に表示されます。この登録は別作品からの `$enrich: true` 参照の許可範囲にも関係します。SCG-N / USE は生データ側の `AppearanceDetail` を省略し、既存の `AnotherRegions_DBLink` を通じて NTS-0 / 00 の外見本文を継承します。画像は既存の `Images.*._DBCrossLinkPath` による明示参照を維持します。継承元にしか無い `DesignElement`（NTS の番号印字など）の未解決コードはタグ表示を省き、属性本文はそのまま表示します。
 
-共通配色が DB ごとに違う作品は、`$EnumDef_CommonColor_<DB名>` を宣言します（アンオースドロジカの `$EnumDef_CommonColor_PrimaryMobs7274` / `_PrimaryMobs755`）。`tools/extract-palette.mjs` の `readCommonColors()` は、対象 DB の宣言を先に読み、無ければ `$EnumDef_CommonColor` を読みます。
+共通配色が DB ごとに違う作品は、`$EnumDef_CommonColor_<DB名>` を宣言します（アンオースドロジカの `$EnumDef_CommonColor_Mobs7274` / `_Mobs755`）。`tools/extract-palette.mjs` の `readCommonColors()` は、対象 DB の宣言を先に読み、無ければ `$EnumDef_CommonColor` を読みます。
 
 SAR のハッカとネゝコは、制服共通色の代わりに使う衣装色を `#ColorRole_CommonOverride` で記録しています。色名は上書き対象の `$EnumDef_CommonColor` のラベルを使用し、HEX と適用部位は個別パレットに保持します。同じ色を瞳と衣装で兼用している行は、衣装の上書きだけを理由に役割を変えていません。
 
@@ -781,7 +781,7 @@ SAR の制服共通色は赤・黄・青・灰・黄土色・白・薄灰色の7
 - `$display.arrayLayout: "multiline" | "inline"`
   - 配列値を UI でどう連結するか（既定は宣言どおり、`multiline` なら 1 要素 1 行）
 - `$fallbackFrom: "<兄弟の子要素名>"`（`$Def_DBCrossLinkPath._DB` で導入。2026-12-03）
-  - 「この子要素が省略されていたら、兄弟の子要素の値をこの子要素の値として読む」宣言。`$Def_DBCrossLinkPath` では `_DB` を省略した `{ "_Work": "PrimaryMobs7274" }` を現在作品の DB 名として読む
+  - 「この子要素が省略されていたら、兄弟の子要素の値をこの子要素の値として読む」宣言。`$Def_DBCrossLinkPath` では `_DB` を省略した `{ "_Work": "Mobs7274" }` を現在作品の DB 名として読む
   - 読み替えの可否（作品名の書式を除く・カタログにある DB に限る等）は機構側で決め、宣言はどの子要素から読むかだけを示す（`docs/api-sw-spec.md` §8.3）
 
 例（`data/db_meta.json`）:

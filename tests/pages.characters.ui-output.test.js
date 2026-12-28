@@ -351,7 +351,7 @@ const shouArRidersOxRecord = shouArRidersPrimaryRecords.find((record) => record?
 const unauthedLogicaWorkTypeDef = loadJson('data/Works_UnauthedLogica/DataBases/db_type.json');
 const unauthedLogicaWorkMeta = buildWorkMetaFixture('Works_UnauthedLogica');
 const unauthedLogicaMobRecords = ['7274', '72TS', '755'].flatMap(
-	(series) => loadJson(`data/Works_UnauthedLogica/DataBases/db_PrimaryMobs${series}.json`)
+	(series) => loadJson(`data/Works_UnauthedLogica/DataBases/db_Mobs${series}.json`)
 );
 const nixeeRecord = unauthedLogicaMobRecords.find(
 	(record) => record?.Logic?.LogicSeries === 'K155' && record.Logic.Num === 'ID1'
@@ -610,7 +610,7 @@ describe('pages/characters.js UI output', () => {
 		const linked = links['#Rarity1'];
 		const common = globalMeta.General.$VarsDef.$EnumDef_Rarity['#Rarity1'];
 		charactersModule.__setCharactersTestState({
-			charState: { db: 'PrimaryMobs7274', workId, workTypeDef: unauthedLogicaWorkTypeDef, globalTypeDef, workMeta, imageFields: [] }
+			charState: { db: 'Mobs7274', workId, workTypeDef: unauthedLogicaWorkTypeDef, globalTypeDef, workMeta, imageFields: [] }
 		});
 		await charactersModule.renderDetail(workId, record);
 		expect(document.querySelector('#detail').textContent).toContain(linked.ExistingRarity_JP);
@@ -629,9 +629,9 @@ describe('pages/characters.js UI output', () => {
 		{ records: unauthedLogicaMobRecords, token: 'LogicSeries:K155,Num:ID1' }
 	])('groups multi-field index pills per index root in the detail hero ($token)', async ({ records, token }) => {
 		charactersModule.__setCharactersTestState({
-			workDbCatalogs: { Works_UnauthedLogica: [{ key: 'PrimaryMobs755' }] },
+			workDbCatalogs: { Works_UnauthedLogica: [{ key: 'Mobs755' }] },
 			charState: {
-				db: 'PrimaryMobs755',
+				db: 'Mobs755',
 				workId: '#Works_UnauthedLogica',
 				records,
 				workTypeDef: unauthedLogicaWorkTypeDef,
@@ -670,34 +670,46 @@ describe('pages/characters.js UI output', () => {
 		// 同じ系統が複数ある場合だけ、root を省いて Num を加える。
 		expect(logicPill.tagName).toBe('A');
 		expect(new URL(logicPill.href).searchParams.get('c'))
-			.toBe(`UnauthedLogica/PrimaryMobs755/${token}`);
+			.toBe(`UnauthedLogica/Mobs755/${token}`);
 		expect(logicAltPill.tagName).toBe('A');
 		expect(parseViewerHref(logicAltPill.href)).toMatchObject({ idxKey: 'LogicAlt.Num', idx: '141' });
 	});
 
 	it.each(['jp', 'en', 'mix'])('shows name supplements beside the corresponding names in %s', async (pageLang) => {
 		const workId = '#Works_UnauthedLogica';
-		charactersModule.__setCharactersTestState({
-			charState: {
-				pageLang, db: 'PrimaryMobs', workId, workTypeDef: unauthedLogicaWorkTypeDef,
-				globalTypeDef, workMeta: unauthedLogicaWorkMeta, imageFields: []
-			}
-		});
+		// renderDetail を直接呼ぶため、画面の読み込み時と同じく DB ごとの _Commons から所属を補う。
+		const renderMob = (db, record) => {
+			const [withCommons] = charactersModule.__applyCharactersCommonsForTest([record], unauthedLogicaWorkMeta, db);
+			charactersModule.__setCharactersTestState({
+				charState: {
+					pageLang, db, workId, workTypeDef: unauthedLogicaWorkTypeDef,
+					globalTypeDef, workMeta: unauthedLogicaWorkMeta, imageFields: []
+				}
+			});
+			return charactersModule.renderDetail(workId, withCommons);
+		};
 
 		for (const name of ['Arith', 'Looka']) {
 			const record = unauthedLogicaMobRecords.find(record => record.Name_EN === name);
-			await charactersModule.renderDetail(workId, record);
+			await renderMob('Mobs7274', record);
 			expect(document.querySelector('#detail .kv [translate="no"]')?.textContent).toBe(record.Name_RU);
 		}
 
 		// キリル文字は実レコードを使い、ギリシャ文字の表示条件だけテスト値で確認する。
-		await charactersModule.renderDetail(workId, {
+		await renderMob('Mobs755', {
 			...nixeeRecord, FormalName_EL: 'δοκιμή', ModelNumber_EL: 'ΔΟΚ-1'
 		});
 		const text = document.querySelector('#detail').textContent;
 		expect(document.querySelector('#detail .kv [translate="no"]')?.textContent).toBe(nixeeRecord.Name_RU);
 		expect(text.includes('δοκιμή')).toBe(pageLang !== 'jp');
-		expect(text.includes('ЛогическийРомантика Промышленность')).toBe(pageLang !== 'jp');
+		const belonging = getBasicFieldValue(pageLang === 'en' ? 'Belonging' : '所属');
+		const factionRU = 'ЛогическийРомантика Промышленность';
+		if (pageLang === 'jp') {
+			expect(belonging).not.toBe('');
+			expect(text).not.toContain(factionRU);
+		} else {
+			expect(belonging).toContain(factionRU);
+		}
 		const modelNumber = getBasicFieldValue(pageLang === 'en' ? 'Model Number' : '型番');
 		expect(modelNumber.split('\n')).toEqual([nixeeRecord.ModelNumber, nixeeRecord.ModelNumber_RU, 'ΔΟΚ-1']);
 	});

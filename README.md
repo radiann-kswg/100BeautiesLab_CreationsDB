@@ -175,7 +175,6 @@ svc/                         # 広告ブロッカー回避用Service Worker
 - `renderCharacterList(characters)`: キャラクターリスト動的生成
 - `showCharacterDetails(character)`: 詳細プロフィール表示
 - `buildImagePath()`: 画像パス自動構築
-- `renderDBLinkResolved()`: 参照解決結果表示
 
 #### 共通ライブラリレベル
 

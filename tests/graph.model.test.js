@@ -12,10 +12,9 @@
  * 4. **相互参照の畳み込み** — a→b と b→a が 1 本の無向エッジ（`direction: 'mutual'`）になること
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, globSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { globSync } from 'glob';
 import {
 	EDGE_KINDS,
 	normalizeWorkId,
