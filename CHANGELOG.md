@@ -1,5 +1,10 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### どこからも呼ばれていないコードを消した（2026-12-28）
+
+- `pages/characters.js` の `renderDBLinkResolved()`・`buildIndexChipText()`・`appendAIGenerationNote()`・`$$`・`__isWIPAssetForTest()`、`pkg/cloudflare/worker.js` の `resolveAndFetchDbFromR2()`・`existsInR2()`・`CONVENTIONAL_DB_FILES`、`lib/graph/graph-edge-route.js` の `__unusedOffsetBendParallel()`、`pages/relations.js` の `THUMB_CONCURRENCY`、`tools/normalize-callings.mjs` の `findNextQuote()` を消した（計 272 行）。
+- **下流への影響**　動作・API・DOM は変わらない。消した名前を下流で独自に呼んでいなければ、そのまま取り込める。
+
 ### アンオースドロジカのモブ種族 DB を `DB_Mobs*` に改名した（2026-12-28）
 
 - `DB_PrimaryMobs7274`／`DB_PrimaryMobs72TS`／`DB_PrimaryMobs755` を `DB_Mobs7274`／`DB_Mobs72TS`／`DB_Mobs755` に改めた。`db_*.json`、`Images`・`VRMs`・`MP4s` のフォルダ、`$IndexDef_*`、`$EnumDef_CommonColor_*` とそのファイルも同じ名前にそろえた。レコードの値・並び順と、画像・VRM・動画の中身は変えていない。
