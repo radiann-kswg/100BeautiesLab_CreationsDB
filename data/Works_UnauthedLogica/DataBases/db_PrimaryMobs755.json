@@ -1339,6 +1339,8 @@
       "transform_MP4Path": ["755IU-LD1/mv_transformUAL-K155LD1"],
       "armoredMotion_MP4Path": [
         "755IU-LD1/mv_armoredMotionUAL-K155LD1-coremodeBay",
+        "755IU-LD1/mv_armoredMotionUAL-K155LD1-toGatling",
+        "755IU-LD1/mv_armoredMotionUAL-K155LD1-toTwin",
         "755IU-LE2/mv_armoredMotionUAL-K155LD1,UAL-K155LE2-dock",
         "755IU-LR1/mv_armoredMotionUAL-K155LD1,UAL-K155LR1-dock",
         "755IU-LR3/mv_armoredMotionUAL-K155LD1,UAL-K155LR3-dock"
