@@ -181,3 +181,28 @@
 ## 6. 次にやるべき 1 手
 
 最上流で提案 1（テストの分離）を先に直し、そのあと中流で取り込む。順番を逆にすると、中流のテストが 3 件失敗したままになる。
+
+## 7. 追記: User の回答への対応（2026-12-28 午後）
+
+§1〜§6 は 09:41 JST 時点の記録。**その直後（09:51 JST）に User が中流へ `1f6311f` を取り込んだ**ため、§2.3 の 26 件は取り込み済みで、§6 の順番は当てはまらなくなった。中流は、失敗していた 3 件のテストも自前で直していた。
+
+| 項目 | User の回答 | 対応 |
+| --- | --- | --- |
+| 1. 実データを読むテストの分離 | 分けて直す | 対応済み。`tests/data.schema-declarations.test.js` へ移し、`graph.badge` と `sw.deftype.slot` には中流と同じ、作品に依存しないテストを置いた |
+| 2. CHANGELOG の追記 | 追記する | 対応済み。12-23〜12-27 の各項目と `docs/fork-sync.md` の表に書いた |
+| 3. VRM・動画の正本 | Git に置き続けたい（最終決定は実際の動作と要相談） | 置き場所は変えない。容量は次回以降の点検で見る |
+| 4. 下流の動画欄 | 採用したい（急ぎではない） | 未着手。採用した形で動くことは下の試し merge で確かめた |
+
+### 確かめたこと（最上流の `develop@687c99a` に上の修正を重ねた版）
+
+| 対象 | 未取り込み | コンフリクト | テスト |
+| --- | --- | --- | --- |
+| 中流 `0168d89` | 23 件 | 2（`pages/characters.html`・`tests/section-renders.vrmViewer.test.js`） | 64 ファイル / 903 passed・1 skipped・**失敗 0** |
+| 下流 `7ba7be8`（中流が取り込んだ後の見込み。動画欄を採用） | 15 件 | 1（`pages/characters.js`） | 35 ファイル / 303 passed・1 skipped・**失敗 0** |
+
+どちらも使い捨て worktree でだけ行った。本番の merge・push・`.sync/upstream.json` の変更はしていない。
+
+### 次の取り込みで行うこと
+
+- **中流**: `exclude` に `tests/data.schema-declarations.test.js` を足してから取り込む。`characters.html` は `asset-version` だけ上流を採り、`fonts.css` の行は入れない。`section-renders.vrmViewer.test.js` は上流側（実データの検査を移した形）を採る。
+- **下流**: `exclude` に `tests/data.schema-declarations.test.js`・`tests/cloudflare-media.test.js`・`tools/compress-media.mjs`・`tests/compress-media.test.js`・`docs/media-compression.md` を足す。`characters.js` は `mp4Player.js` の import だけを残す。動画欄の見た目は CSS を手で移す必要がある（CHANGELOG 12-25）。
