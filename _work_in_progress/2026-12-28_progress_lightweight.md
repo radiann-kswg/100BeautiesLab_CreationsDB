@@ -29,18 +29,24 @@ User の依頼で、`sub4`・`sub1`・`sub3` が担当する各ブランチの�
 - 変更した 5 つの JS は `node --check` で構文を確認。改行は CRLF のまま。
 - ブラウザでの表示とロード時間は測っていない（消したのは呼ばれていないコードだけ）。
 
-## 残りの候補（User の判断待ち。まだ何も消していない）
+## 第二弾（User の返事を受けて実施）
 
-| # | ブランチ | 候補 | 減る量 | 判断が要る理由 |
-| --- | --- | --- | --- | --- |
-| 1 | `develop` | `scripts/` の移行スクリプト 6 本（`migrate-appearance-detail` など。参照は `CHANGELOG.md` と互いだけ） | 1,295 行 | 済んだ移行の道具を消す判断。Git 履歴には残る |
-| 2 | `develop` | `tools/deepl_py/`（`tools/deepl/` の Python 版。2026-07-02 から更新なし） | 約 780 行 | Skill `localize-en-draft` と `docs/deepl-localization.md` が案内している。機能を消す判断 |
-| 3 | `develop` | `pages/characters.sass` の使われていないクラス 12 個（`btn-secondary`・`btn-ghost`・`btn-error`・`btn-sm`・`btn-lg`・`error-actions`・`no-images`・`bilingual-lines--jp/--en`・`slide-in`・`pulse`・`skip-link`） | 数十行 | CSS は VS Code の Live Sass Compiler で作り直す必要がある |
-| 4 | `develop` | devDependency の `glob` を Node 標準の `fs.globSync` に替える（テスト 10 ファイル・19 か所） | 依存 1 個 | オプションの書き方が少し違うので、テストを 1 本ずつ確かめながら替える |
-| 5 | `addon-ai-tag` | ルートの `all_images_list.txt`（画像パスの一覧・UTF-16・74 KB。どこからも参照なし） | 1 ファイル | このブランチだけにあるファイルを消す判断 |
-| 6 | 各クローン | `.git` が 1 つ 1.7〜1.8 GB、作業ツリーの `data/Works_UnauthedLogica` が 721 MB。VRM を触らない環境は sparse-checkout で外せる | 1 環境あたり約 0.7 GB | ローカルの構成を変える判断。履歴の書き換えはしない |
+第一弾は `ee3bc5b8`、第二弾の `develop` 分は `d80f2b7a`、`addon-ai-tag` 分は `888f17d6` で User がコミット済み。
 
-調べて、削らないと判断したもの。
+| # | 候補 | 結果 |
+| --- | --- | --- |
+| 1 | `scripts/` の移行スクリプト 6 本 | 削除（1,295 行）。どれも 2026-07 の一回限りの移行で、参照は `CHANGELOG.md` と互いだけだった |
+| 2 | `tools/deepl_py/` | 残す（User 判断。DeepL の機能は Python 版も含めて維持） |
+| 3 | `characters.sass` の未使用クラス | 10 個と `@keyframes` 2 つを削除（`.sass` 95 行・`.css` 104 行減）。`bilingual-lines--jp`／`--en` は `characters.js` が `bilingual-lines--${langClass}` で組み立てて使っていたので残した |
+| 4 | `glob` → `fs.globSync` | 10 ファイルを置き換え、`glob` を devDependency から外した |
+| 5 | `addon-ai-tag` の `all_images_list.txt` | 削除。2026-05-18 に入った画像パスの書き出しで、古いフォルダ名（`Works_Proxies`・`Works_ShouArRiders`）のまま、484 件中 16 件しか現存せず、参照も無かった |
+| 6 | VRM の sparse-checkout | `sub3` だけに設定。`sub1`・`sub4` はそのまま |
+
+- CSS は、コマンドラインの Sass では autoprefixer の分が再現できなかったので、新旧の `.sass` をコンパイルした差分を、コミット済みの `.css` に当てた。当てたあとの `.css` と新しいコンパイル結果の差が、元どうしの差と同じであることを確かめた。
+- sparse-checkout は `git sparse-checkout set --no-cone '/*' '!/data/Works_UnauthedLogica/VRMs/**/*.vrm'`。`sub3` の `data/Works_UnauthedLogica/VRMs` は 540 MB から 26 MB になり（サムネイルの PNG は残る）、全テスト 102 ファイル・1,847 件が通る。戻すときは `git sparse-checkout disable`。外したパスに新しい `.vrm` を足すと `git add` が断るので、VRM を登録する環境（`sub1`・`sub4`・`main`）には設定していない。
+- 検証：`sub4` の `develop` で `npx vitest run --no-file-parallelism` が 100 ファイル・1,828 件成功、`npm run agents:check` と `npm run data:order:check` も成功。`sub1` は `all_images_list.txt` を消しただけなので、テストは回していない。ブラウザでの見た目は確かめていない。
+
+## 調べて、削らないと判断したもの
 
 - フォント（`pages/fonts/` 14.7 MB）：3 つの太さをすべて使っていて、文字の範囲ごとに分けて必要な分だけ読む作りになっている。
 - 公開サイト：VRM・GLB・MP4 は 2026-12-27 に R2 配信へ移って公開物から外れている。
@@ -50,5 +56,5 @@ User の依頼で、`sub4`・`sub1`・`sub3` が担当する各ブランチの�
 
 ## 未完了
 
-- User によるコミットと push（`develop`）。そのあと `develop` → `addon-ai-tag`・`roleplay-feat` の一方向マージで届く。
-- 上の候補 1〜6 の判断。
+- `CHANGELOG.md` の第二弾の項目と本ログの更新は未コミット（`sub4`・`develop`）。
+- `develop` → `roleplay-feat` のマージ（`sub3`）は User が行う。
