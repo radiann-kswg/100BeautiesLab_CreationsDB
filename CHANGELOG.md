@@ -7,6 +7,11 @@
 - スキル `persona-rehearsal` の比較表に「動作」「動作と発言の整合」の 2 列を足した。合成ケースは未追加（作者の文面待ち）。
 - 公開 DB・Pages・API・配布プロンプトには接続しない。`_decision_cards/` と `.agents/` は下流の同期対象外。
 
+### どこからも呼ばれていないコードを消した（2026-12-28）
+
+- `pages/characters.js` の `renderDBLinkResolved()`・`buildIndexChipText()`・`appendAIGenerationNote()`・`$$`・`__isWIPAssetForTest()`、`pkg/cloudflare/worker.js` の `resolveAndFetchDbFromR2()`・`existsInR2()`・`CONVENTIONAL_DB_FILES`、`lib/graph/graph-edge-route.js` の `__unusedOffsetBendParallel()`、`pages/relations.js` の `THUMB_CONCURRENCY`、`tools/normalize-callings.mjs` の `findNextQuote()` を消した（計 272 行）。
+- **下流への影響**　動作・API・DOM は変わらない。消した名前を下流で独自に呼んでいなければ、そのまま取り込める。
+
 ### アンオースドロジカのモブ種族 DB を `DB_Mobs*` に改名した（2026-12-28）
 
 - `DB_PrimaryMobs7274`／`DB_PrimaryMobs72TS`／`DB_PrimaryMobs755` を `DB_Mobs7274`／`DB_Mobs72TS`／`DB_Mobs755` に改めた。`db_*.json`、`Images`・`VRMs`・`MP4s` のフォルダ、`$IndexDef_*`、`$EnumDef_CommonColor_*` とそのファイルも同じ名前にそろえた。レコードの値・並び順と、画像・VRM・動画の中身は変えていない。

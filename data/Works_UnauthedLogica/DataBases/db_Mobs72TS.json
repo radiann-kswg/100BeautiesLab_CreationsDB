@@ -7,7 +7,6 @@
     "ModelNumber": "AM-LG 72TS4001",
     "ModelName_JP": "汎用オートマトン72TS4001",
     "ModelName_EN": "General-Purpose Automaton 72TS4001",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -33,7 +32,6 @@
     "ModelNumber": "AM-LG 72TS4011",
     "ModelName_JP": "汎用オートマトン72TS4011",
     "ModelName_EN": "General-Purpose Automaton 72TS4011",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -59,7 +57,6 @@
     "ModelNumber": "AM-LG 72TS4013",
     "ModelName_JP": "汎用オートマトン72TS4013",
     "ModelName_EN": "General-Purpose Automaton 72TS4013",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "メモリカ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -85,7 +82,6 @@
     "ModelNumber": "AM-LG 72TS4017",
     "ModelName_JP": "汎用オートマトン72TS4017",
     "ModelName_EN": "General-Purpose Automaton 72TS4017",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "カウンティスト"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -111,7 +107,6 @@
     "ModelNumber": "AM-LG 72TS4020",
     "ModelName_JP": "汎用オートマトン72TS4020",
     "ModelName_EN": "General-Purpose Automaton 72TS4020",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "カウンティスト"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -137,7 +132,6 @@
     "ModelNumber": "AM-LG 72TS4046",
     "ModelName_JP": "汎用オートマトン72TS4046",
     "ModelName_EN": "General-Purpose Automaton 72TS4046",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ヴォルティジア"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -163,7 +157,6 @@
     "ModelNumber": "AM-LG 72TS4047",
     "ModelName_JP": "汎用オートマトン72TS4047",
     "ModelName_EN": "General-Purpose Automaton 72TS4047",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ヴォルティジア"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -189,7 +182,6 @@
     "ModelNumber": "AM-LG 72TS4049",
     "ModelName_JP": "汎用オートマトン72TS4049",
     "ModelName_EN": "General-Purpose Automaton 72TS4049",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックバッファーズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -215,7 +207,6 @@
     "ModelNumber": "AM-LG 72TS4050",
     "ModelName_JP": "汎用オートマトン72TS4050",
     "ModelName_EN": "General-Purpose Automaton 72TS4050",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックバッファーズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -241,7 +232,6 @@
     "ModelNumber": "AM-LG 72TS4051",
     "ModelName_JP": "汎用オートマトン72TS4051",
     "ModelName_EN": "General-Purpose Automaton 72TS4051",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -267,7 +257,6 @@
     "ModelNumber": "AM-LG 72TS4052",
     "ModelName_JP": "汎用オートマトン72TS4052",
     "ModelName_EN": "General-Purpose Automaton 72TS4052",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -293,7 +282,6 @@
     "ModelNumber": "AM-LG 72TS4053",
     "ModelName_JP": "汎用オートマトン72TS4053",
     "ModelName_EN": "General-Purpose Automaton 72TS4053",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -319,7 +307,6 @@
     "ModelNumber": "AM-LG 72TS4060",
     "ModelName_JP": "汎用オートマトン72TS4060",
     "ModelName_EN": "General-Purpose Automaton 72TS4060",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "カウンティスト"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -345,7 +332,6 @@
     "ModelNumber": "AM-LG 72TS4066",
     "ModelName_JP": "汎用オートマトン72TS4066",
     "ModelName_EN": "General-Purpose Automaton 72TS4066",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "アナロガー"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -371,7 +357,6 @@
     "ModelNumber": "AM-LG 72TS4069",
     "ModelName_JP": "汎用オートマトン72TS4069",
     "ModelName_EN": "General-Purpose Automaton 72TS4069",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -397,7 +382,6 @@
     "ModelNumber": "AM-LG 72TS4070",
     "ModelName_JP": "汎用オートマトン72TS4070",
     "ModelName_EN": "General-Purpose Automaton 72TS4070",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -423,7 +407,6 @@
     "ModelNumber": "AM-LG 72TS4071",
     "ModelName_JP": "汎用オートマトン72TS4071",
     "ModelName_EN": "General-Purpose Automaton 72TS4071",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -449,7 +432,6 @@
     "ModelNumber": "AM-LG 72TS4081",
     "ModelName_JP": "汎用オートマトン72TS4081",
     "ModelName_EN": "General-Purpose Automaton 72TS4081",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -475,7 +457,6 @@
     "ModelNumber": "AM-LG 72TS4094",
     "ModelName_JP": "汎用オートマトン72TS4094",
     "ModelName_EN": "General-Purpose Automaton 72TS4094",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "メモリカ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -501,7 +482,6 @@
     "ModelNumber": "AM-LG 72TS40106",
     "ModelName_JP": "汎用オートマトン72TS40106",
     "ModelName_EN": "General-Purpose Automaton 72TS40106",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ベーシックコモンズ"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -527,7 +507,6 @@
     "ModelNumber": "AM-LG 72TS4511",
     "ModelName_JP": "汎用オートマトン72TS4511",
     "ModelName_EN": "General-Purpose Automaton 72TS4511",
-    "Belonging": [{ "Faction": "照梅テクノロジー" }],
     "Class": ["ジェネラマトンズ", "ディスプレイスト"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
