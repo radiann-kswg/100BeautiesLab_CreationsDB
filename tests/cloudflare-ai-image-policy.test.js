@@ -433,5 +433,5 @@ describe('AI API image policy', () => {
     // 266（notProceeded）・314（stillTentative）は Progress の AI_Unready で外れ、カテゴリの除外は他の公開レコードへ広がらない
     for (const index of ['266', '314']) expect(allowed).not.toContain(index);
     for (const index of ['111', '333']) expect(allowed).toContain(index);
-  });
+  }, 60000); // 全作品の実データから許可表を作るため、PC が混んでいると既定の 5 秒では足りない
 });

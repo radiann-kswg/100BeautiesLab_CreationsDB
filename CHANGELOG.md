@@ -1,5 +1,17 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### アンオースドロジカのモブ種族 DB を `DB_Mobs*` に改名した（2026-12-28）
+
+- `DB_PrimaryMobs7274`／`DB_PrimaryMobs72TS`／`DB_PrimaryMobs755` を `DB_Mobs7274`／`DB_Mobs72TS`／`DB_Mobs755` に改めた。`db_*.json`、`Images`・`VRMs`・`MP4s` のフォルダ、`$IndexDef_*`、`$EnumDef_CommonColor_*` とそのファイルも同じ名前にそろえた。レコードの値・並び順と、画像・VRM・動画の中身は変えていない。
+- 古い直リンク（`?c=UnauthedLogica/PrimaryMobs/…` と `?c=UnauthedLogica/PrimaryMobs7274/…` など）と、DB 名付きの古い短縮リンク（`?b=UAL-74x181/PrimaryMobs` など）は、新しい DB へ読み替えて開く。
+- **下流への影響**　API の DB 名（`/works/Works_UnauthedLogica/db/PrimaryMobs7274` など）と、画像・VRM・動画の直接の URL が変わり、転送は無い。これらを直書きしているリポジトリは名前を直す。`lib/` の変更は無い。
+
+### VRM ビューアーの最初の表示で、前後に長いモデルがはみ出さないようにした（2026-12-28）
+
+- `lib/section-renders/vrmViewer.js`（1.2.1）は、カメラの距離を休めの姿勢だけで決めていた。60 と 23・50・53 の合体のように、再生の先頭で 2 機が離れて立つモデルでは、機体がカメラに近づいてはみ出していた。
+- 休めの姿勢と先頭のコマの両方が入る範囲で中心と距離を決め、奥行きが縦横に近いか長いモデルは手前の面も入る距離まで引く。それ以外のモデルの見え方は変わらない。
+- **下流への影響**　`lib/section-renders/vrmViewer.js` だけ。DOM・登録名・helper の契約は変えていない。
+
 ### アンオースドロジカの `DB_PrimaryMobs` を3つに分けた（2026-12-27）
 
 - `Logic.LogicSeries` を基準に、`DB_PrimaryMobs7274`（7400 シリーズ、22 件）・`DB_PrimaryMobs72TS`（4000／4500 シリーズ、21 件）・`DB_PrimaryMobs755`（キリル型番、5 件）へ分けた。レコードの値と並び順は変えていない。

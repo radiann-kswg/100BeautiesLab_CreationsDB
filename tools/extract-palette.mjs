@@ -1094,7 +1094,7 @@ export function listImageFields(workDir) {
  * DB ごとに色が違う作品は `$EnumDef_CommonColor_<DB名>` で宣言でき、その DB ではこちらを優先する。
  *
  * @param {string} workDir  `data/Works_<work>` の絶対パス
- * @param {string} [dbName]  DB 名（例: `PrimaryMobs755`）
+ * @param {string} [dbName]  DB 名（例: `Mobs755`）
  * @returns {string[]} `#RRGGBB` の配列（宣言が無ければ空配列）
  */
 export function readCommonColors(workDir, dbName) {
