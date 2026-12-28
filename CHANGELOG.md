@@ -1,5 +1,11 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 作品の実データを読むテストを分けた（2026-12-28、#147 の点検より）
+
+- `tests/graph.badge.test.js`（`whenNotPrefixOf`）・`tests/sw.deftype.slot.test.js`（`VRMs` / `MP4s` の並び）・`tests/section-renders.vrmViewer.test.js`（アンオースドロジカの `VRMs` 宣言）にあった実データ前提の検査を、`tests/data.schema-declarations.test.js` へ移した。検査の内容は変えていない。`whenNotPrefixOf` と `#ImagesMedia` の処理そのもののテストは、中流（12-28 の取り込み）と同じ、宣言をテスト内に書いた形で元のファイルに置いた。
+- 12-23〜12-27 の「下流への影響」に、取り込みに要る対応を追記した。
+- **下流への影響**　`Works_NumberTales` / `Works_UnauthedLogica` を持たない下流は、取り込む前に `tests/data.schema-declarations.test.js` を `exclude` に足す。元の 3 ファイルはそのまま取り込める。画面・API・データの変更は無い。
+
 ### 使い終えた移行スクリプト・使われていない CSS・`glob` への依存を消した（2026-12-28）
 
 - `scripts/` の一回限りの移行スクリプト 6 本（`migrate-appearance-detail`・`migrate-appearancedetail-to-tailsunit`・`migrate-eartype-to-earshapetype`・`migrate-remove-nummark-identitymotif`・`backfill-tailsunit-image`・`backfill-tailsunit-layoutdirection`、計 1,295 行）を消した。どれも 2026-07 に適用済みで、ほかから参照されていない。`scripts/` フォルダは無くなった（`pkg/cloudflare/scripts/` は別物で、そのまま）。
@@ -42,6 +48,8 @@
 - GitHub Pages の公開物から、VRM・GLB・MP4 を外した（約 850 MB から約 228 MB になる）。R2 への同期と照合が失敗したときは、公開も止まる。正本は今までどおり Git に置く。
 - `npm run media:plan` が示す公開容量は、R2 から配信する分を除いた値にした。
 - **下流への影響**　この配信を使わないフォークは、`jekyll-gh-pages.yml` の `media-sync` / `media-prune` と、`build` の `media-sync` への依存・「Remove media served from R2」の手順、`wrangler.toml` の `/data/` のルート 3 本を取り込まない。`addon-ai-tag` は `wrangler.toml` のルート 3 本を取り込まない（`tests/cloudflare-media.test.js` が検査する）。`lib/` と `pages/` の変更は無い。
+  - `pkg/cloudflare/worker.js` は `media.js` を import するので、`worker.js` を使う下流は一緒に取り込む。
+  - `pkg/cloudflare/` を持たない下流は、`tests/cloudflare-media.test.js` を `exclude` する。`tools/compress-media.mjs` も `pkg/cloudflare/media.js` を import するようになったため、`tests/compress-media.test.js`・`docs/media-compression.md` とあわせて `exclude` する。
 
 ### 7274／755IU オートマトン 27 機の画像・VRM・動画を正式欄へ移した（2026-12-27）
 
@@ -61,7 +69,7 @@
 
 - `tools/compress-media.mjs`（`npm run media:plan` / `media:write`）を追加した。typedef で `isAIGeneration: true` と宣言した VRM / GLB / MP4 だけを軽くし、検査に合格したものを置き換える。変更前のファイルは `.cache/compress-media/` に控える。
 - 手順の正典は `docs/media-compression.md`。`AGENTS.md` に、VRM・動画を追加・差し替えるたびにコミット前に行う決まりを足した。
-- **下流への影響**　任意。VRM・動画を持つ作品で使うなら、ツール・テスト・手順書と `package.json` の 2 行を一緒に取り込む。画面と API の変更は無い。
+- **下流への影響**　任意。VRM・動画を持つ作品で使うなら、ツール・テスト・手順書と `package.json` の 2 行を一緒に取り込む。2026-12-27 からは `pkg/cloudflare/media.js` も要る。画面と API の変更は無い。
 
 ### 画像・3Dモデル欄の印を見直し、`isWIP: null` を使えるようにした（2026-12-26）
 
@@ -75,7 +83,7 @@
 - `VRMs` / `MP4s` は画像と同じ表示枠に出すようになったため、レコードのキー順も `Images`（と `Images_*`）の直後にそろえた。`data/db_type.json` の `$DefType` に `$slot: "#ImagesMedia"`（`$display.placement: "images"` を拾う）を足し、`Works_NumberTales` の `VRMs_AIGeneration` / `VRMs_WIP` は `$slot` の明示で同じ場所に入れた。
 - `npm run data:order:write` で 41 レコードを整列した（ナンバーテールズ Primary 14、アンオースドロジカ PrimaryMobs 27）。値は変えていない。
 - 画像欄の中の並びは、これまでと同じ `VRMs` → `MP4s` のまま。
-- **下流への影響**　`data/db_type.json` の `$slot` 宣言を取り込んだら、`VRMs` / `MP4s` を持つデータに `npm run data:order:write` をかける。`lib/` の変更は無い。
+- **下流への影響**　`data/db_type.json` の `$slot` 宣言を取り込んだら、`VRMs` / `MP4s` を持つデータに `npm run data:order:write` をかける。`lib/` の変更は無い。並びを実データで確かめるテストは、2026-12-28 に `tests/data.schema-declarations.test.js` へ移した（作品を持たない下流は `exclude` する）。
 
 ### キャラシートの直リンクと Git 履歴のテストを修正した（2026-12-25）
 
@@ -92,6 +100,8 @@
 - 表示は `lib/section-renders/mp4Player.js`（`mp4PlayerSection`）。ブラウザ標準のプレーヤーを使い、外部ライブラリは足していない。
 - `characters.css` には `characters.sass` と同じ規則を手で足してある（`characters.css.map` は未更新。次に VS Code で再コンパイルすれば揃う）。`asset-version` は `2026.12.25.2`。
 - **下流への影響**　`lib/section-renders/mp4Player.js`・`pages/characters.{sass,css,js,html}`・`tests/section-renders.mp4Player.test.js` は一緒に取り込む。`VRMs` も `MP4s` も宣言しない作品の表示は変わらない。
+  - 自前の `characters.css` / `.sass` を維持する下流で動画欄を使うときは、`.mp4-player*` と、左の画像欄に並べる `.detail-hero__media` の規則を手で移す。
+  - VRM を採用しない下流では、`pages/characters.js` の import 行がコンフリクトする。`mp4Player.js` の行だけを残せば、動画欄だけを使える。
 
 ### 7274オートマトンに外見詳細・刻印の画像・共通配色を追加した（2026-12-25）
 
@@ -106,12 +116,12 @@
 - `data/Works_UnauthedLogica/DataBases/db_type.json` に `VRMs.normalBodyWip_VRMPath`（通常姿）と `VRMs.armedBodyWip_VRMPath`（武装姿）（どちらも `#VRMFilePath[]`、`isAIGeneration: true`、`isWIP: true`、`AI_Optout: null`）を追加し、`data/db_meta.json` の `#Works_UnauthedLogica.$DetailLayout.subFields` に `VRMs` を足した。ファイルの置き場所は `data/Works_UnauthedLogica/VRMs/DB_<DbName>/normalBodyWip/<相対パス>.vrm` と `armedBodyWip/<相対パス>.vrm` と同名の `.png`。この変更ではレコードとファイルは足していない。
 - `lib/section-renders/vrmViewer.js`（1.2.0）は、読み込んだファイルに glTF のアニメーションがあるときだけ、ステージの下に再生操作（クリップ選択・1コマ戻す・再生/一時停止・1コマ進める・時間表示・シークバー）を出す。自動再生とループはしない。コマ送りは 1/24 秒。アニメーションの無い既存のモデル（ナンバーテールズのコアフォルダ）の表示は変わらない。値が `.glb` で終わる要素は VRM ではなく glTF バイナリとして読む（合体モーション用。サムネイルは同名の `.png`）。
 - `pages/characters.sass` に `.model-viewer__transport` ほかを追加した。`characters.css` には同じ規則を手で足してある（`characters.css.map` は未更新。次に VS Code で再コンパイルすれば揃う）。`asset-version` と `vrmViewer.js` の import クエリは `2026.12.23.1`。
-- **下流への影響**　`lib/section-renders/vrmViewer.js`・`pages/characters.{sass,css,js,html}`・`tests/section-renders.vrmViewer.test.js` は通常の同期で取り込める。追加したテストのうち「Works_UnauthedLogica の VRMs 宣言」は実データ前提なので、`Works_UnauthedLogica` を持たない下流はこの describe を外す。
+- **下流への影響**　`lib/section-renders/vrmViewer.js`・`pages/characters.{sass,css,js,html}`・`tests/section-renders.vrmViewer.test.js` は通常の同期で取り込める。追加したテストのうち「Works_UnauthedLogica の VRMs 宣言」は実データ前提なので、2026-12-28 に `tests/data.schema-declarations.test.js` へ移した（作品を持たない下流は `exclude` する）。自前の CSS を維持する下流で再生操作を使うときは、`.model-viewer__transport*`・`__time`・`__seek`・`__clip` の規則を手で移す。
 
 ### 番号バッジに `whenNotPrefixOf` を追加（2026-12-23）
 
 - `$IndexDef.$badge` の `keys` 要素に `whenNotPrefixOf` を追加した。指定サブキーの値がその要素の値で始まるときは要素を省く。アンオースドロジカの4000系・4500系オートマトン（系統 `40` / `45`）のバッジと短縮リンクが、`404001` ではなく `4001` になる。`74x181` など既存のバッジは変わらない。
-- **下流への影響**　`lib/graph/graph-badge.js` と `data/Works_UnauthedLogica/DataBases/db_type.json` を一緒に取り込む。古い `graph-badge.js` では宣言が無視され、`404001` のまま表示される。
+- **下流への影響**　`lib/graph/graph-badge.js` と `data/Works_UnauthedLogica/DataBases/db_type.json` を一緒に取り込む。古い `graph-badge.js` では宣言が無視され、`404001` のまま表示される。実データの宣言を確かめるテストは、2026-12-28 に `tests/data.schema-declarations.test.js` へ移した。
 
 ### フィールド別定義を VarsDef に分割し、辞書リンクと一覧表示を修正（2026-12-20）
 
