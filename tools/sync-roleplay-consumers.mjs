@@ -25,6 +25,7 @@
  *   node tools/sync-roleplay-consumers.mjs --root .. --repo NTsMedalGame --write
  *   node tools/sync-roleplay-consumers.mjs --root .. --check       # 差分があれば終了コード 1
  *   node tools/sync-roleplay-consumers.mjs --paths my-paths.json   # クローンの場所をリポジトリごとに指定
+ *   node tools/sync-roleplay-consumers.mjs --extra ../x/roleplay-consumers.json   # 非公開の対応表を足す
  *
  *   クローンが兄弟フォルダに並んでいない環境では、`dir` → クローンの場所を書いた JSON
  *   （`{ "paths": { "APHRNTs_100": "C:/..." } }`）を `--paths` で渡す。省略時は
@@ -373,6 +374,35 @@ export function restoreEol(existingRaw, next) {
 
 /* ------------------------------------------------------------------ CLI */
 
+/**
+ * 公開の対応表へ、別の場所に置いた対応表（非公開リポジトリの写しなど）を足す。
+ * 同じ正本キーに別のパスを割り当てる指定と、同じ写しファイルの二重指定は取り違えのもとなので止める。
+ * @param {{ sources: Record<string,string>, consumers: object[] }} manifest
+ * @param {Array<{ sources?: Record<string,string>, consumers?: object[] }>} extras
+ */
+export function mergeManifests(manifest, extras) {
+  const sources = { ...manifest.sources };
+  const consumers = [...manifest.consumers];
+  const keys = (c) =>
+    c.targets.map((x) => `${c.dir || c.repo.split("/").pop()}/${x.path}`);
+  const seen = new Set(consumers.flatMap(keys));
+  for (const extra of extras) {
+    for (const [key, rel] of Object.entries(extra.sources || {})) {
+      if (sources[key] && sources[key] !== rel)
+        throw new Error(`正本キーが別のパスで重複しています: ${key}`);
+      sources[key] = rel;
+    }
+    for (const c of extra.consumers || []) {
+      for (const k of keys(c)) {
+        if (seen.has(k)) throw new Error(`写しが二重に指定されています: ${k}`);
+        seen.add(k);
+      }
+      consumers.push(c);
+    }
+  }
+  return { ...manifest, sources, consumers };
+}
+
 /** 引数を読む */
 function parseArgs(argv) {
   const opt = {
@@ -383,6 +413,7 @@ function parseArgs(argv) {
     json: false,
     manifest: null,
     paths: null,
+    extra: [],
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -399,6 +430,7 @@ function parseArgs(argv) {
         .filter(Boolean);
     else if (a.startsWith("--manifest")) opt.manifest = val();
     else if (a.startsWith("--paths")) opt.paths = val();
+    else if (a.startsWith("--extra")) opt.extra.push(val());
     else if (a === "-h" || a === "--help") opt.help = true;
     else throw new Error(`不明な引数: ${a}`);
   }
@@ -585,27 +617,36 @@ async function main() {
   const opt = parseArgs(process.argv.slice(2));
   if (opt.help) {
     console.log(
-      "usage: node tools/sync-roleplay-consumers.mjs [--root <兄弟クローンの親>] [--paths <dir→場所の JSON>] [--repo a,b] [--write] [--check] [--json]",
+      "usage: node tools/sync-roleplay-consumers.mjs [--root <兄弟クローンの親>] [--paths <dir→場所の JSON>] [--extra <追加の対応表>]... [--repo a,b] [--write] [--check] [--json]",
     );
     return;
   }
   const manifestPath = opt.manifest
     ? resolve(opt.manifest)
     : join(here, "roleplay-consumers.json");
-  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  const base = JSON.parse(readFileSync(manifestPath, "utf8"));
   const root = resolve(dbRoot, opt.root);
   // クローンの場所の上書き（環境ごと）。相対パスはその JSON の置き場所から解決する
   const pathsFile = opt.paths
     ? resolve(opt.paths)
     : join(here, "roleplay-consumers.local.json");
   let paths = null;
+  const extraFiles = opt.extra.map((f) => resolve(f));
   if (existsSync(pathsFile)) {
-    const raw = JSON.parse(readFileSync(pathsFile, "utf8")).paths || {};
+    const local = JSON.parse(readFileSync(pathsFile, "utf8"));
+    extraFiles.push(
+      ...(local.extra || []).map((f) => resolve(dirname(pathsFile), f)),
+    );
+    const raw = local.paths || {};
     paths = Object.fromEntries(
       Object.entries(raw).map(([k, v]) => [k, resolve(dirname(pathsFile), v)]),
     );
   } else if (opt.paths)
     throw new Error(`--paths のファイルがありません: ${pathsFile}`);
+  const manifest = mergeManifests(
+    base,
+    [...new Set(extraFiles)].map((f) => JSON.parse(readFileSync(f, "utf8"))),
+  );
   const results = run(manifest, {
     dbRoot,
     root,
