@@ -236,21 +236,6 @@ async function fetchJsonFromR2(env, path) {
   }
 }
 
-/**
- * R2 オブジェクトの存在確認
- * @param {object} env
- * @param {string} path
- * @returns {Promise<boolean>}
- */
-async function existsInR2(env, path) {
-  try {
-    const obj = await env.BUCKET.head(pathToR2Key(path));
-    return obj !== null;
-  } catch {
-    return false;
-  }
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
 // D1 データアクセス
 // ─────────────────────────────────────────────────────────────────────────────
@@ -308,68 +293,6 @@ async function getWorkMeta(env, workKey) {
   const meta = await fetchJsonFromR2(env, `/data/${workDir}/DataBases/db_meta.json`);
   if (meta) return meta;
   return fetchJsonFromR2(env, `/data/${workDir}/db_meta.json`);
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// DB ファイル解決 (R2 ベース)
-// ─────────────────────────────────────────────────────────────────────────────
-
-/** DB 名 → 既定ファイル名の対応マップ */
-const CONVENTIONAL_DB_FILES = {
-  Primary:       "db_Primary.json",
-  Secondary:     "db_Secondary.json",
-  SemiPrimary:   "db_SemiPrimary.json",
-  SelfSecondary: "db_SelfSecondary.json",
-  Proxy:         "db_Proxy.json",
-  Mobs:          "db_Mobs.json",
-};
-
-/**
- * R2 からレコード配列を取得する。
- * db_meta.json で DB_File が宣言されていれば優先し、なければ候補ファイル名を順番に試す。
- * @param {object} env
- * @param {string} workKey
- * @param {string} dbName
- * @param {object|null} workMeta
- * @returns {Promise<{records: object[], dbEntry: object}>}
- */
-async function resolveAndFetchDbFromR2(env, workKey, dbName, workMeta) {
-  const norm = stripMetaDbPrefix(dbName);
-  if (!isSafeToken(norm)) throw new ApiError(400, "Invalid dbName");
-  const key = capitalize(norm);
-
-  const databases = workMeta?.Databases ?? {};
-  const metaKey   = `#DB_${key}`;
-  const refKey    = `#Ref_${key}`;
-  const dbEntry   = databases[metaKey] ?? databases[refKey] ?? {};
-  const isRef     = !!databases[refKey];
-
-  const layerRaw     = (dbEntry.DB_Layer || "").trim();
-  const layer        = isSafeToken(layerRaw) ? layerRaw : "DataBases";
-  const fileRaw      = (dbEntry.DB_File  || "").trim();
-  const configuredFile = isValidJsonFile(fileRaw) ? fileRaw : "";
-  const defaultPrefix  = isRef ? "ref_" : "db_";
-  const workDir        = await resolveWorkDirWithOverride(env, workKey);
-  // layer が workDir 自身と一致する場合（Works_Dir オーバーライドで workDir と DB_Layer が
-  // 同名になる共通資料の疑似作品等）はレイヤーセグメントを畳み込み、二重ディレクトリを避ける
-  const basePath       = `/data/${workDir}${(layer && layer !== workDir) ? `/${layer}` : ""}`;
-
-  const candidates = [
-    configuredFile,
-    CONVENTIONAL_DB_FILES[key],
-    `${defaultPrefix}${key}.json`,
-    key !== norm ? `${defaultPrefix}${norm}.json` : null,
-    defaultPrefix !== "db_" ? `db_${key}.json` : null,
-  ].filter(Boolean);
-
-  for (const fname of candidates) {
-    const path = `${basePath}/${fname}`;
-    if (await existsInR2(env, path)) {
-      const records = await fetchJsonFromR2(env, path);
-      if (Array.isArray(records)) return { records, dbEntry };
-    }
-  }
-  throw new ApiError(404, `DB not found: ${dbName}`);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

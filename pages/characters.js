@@ -273,11 +273,6 @@ export function __isAIGeneratedAssetForTest(record, container, fieldName, rawVal
 	return isAIGeneratedAssetWithTypeDefs(record, container, fieldName, rawValue, workTypeDef, globalTypeDef);
 }
 
-/** work / global の宣言を合流させた進捗画像（WIP）判定のテスト用フック */
-export function __isWIPAssetForTest(record, container, fieldName, rawValue, workTypeDef, globalTypeDef = {}) {
-	return isWIPAssetWithTypeDefs(record, container, fieldName, rawValue, workTypeDef, globalTypeDef);
-}
-
 export async function __buildImageGalleryForTest(workId, record, imageFields, dbName = 'Primary', layer = '') {
 	return buildImageGallery(workId, record, imageFields, dbName, layer);
 }
@@ -515,8 +510,6 @@ function inferImageFolderHint(fieldName) {
 
 /** @type {function(string): HTMLElement} Query selector shorthand */
 const $ = (sel) => document.querySelector(sel);
-/** @type {function(string): HTMLElement[]} Query selector all shorthand */
-const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
 /**
  * プレーンオブジェクト判定
@@ -926,16 +919,6 @@ function appendAssetNotes(text, flags = {}, lang = getCurrentPageLanguage()) {
 	const note = labels.join(lang === 'en' ? ', ' : '・');
 	if (!base) return note;
 	return lang === 'en' ? `${base} (${note})` : `${base}（${note}）`;
-}
-
-/**
- * キャプションや読み上げ用の文言へ「AI生成」の注記を付ける
- * @param {string} text - 元の文言
- * @param {string} [lang] - 'jp' | 'en'
- * @returns {string}
- */
-function appendAIGenerationNote(text, lang = getCurrentPageLanguage()) {
-	return appendAssetNotes(text, { aiGenerated: true }, lang);
 }
 
 /**
@@ -2328,18 +2311,6 @@ function recordMatchesIndexQuery(rec, indexDef, idxValue, idxKeyPath, legacyNum 
 
 	// indexDef が無い場合の最小互換（NumberTales の ?num= など）
 	return rec && rec.Num != null && String(rec.Num) === qVal;
-}
-
-/**
- * レコードと Index 定義から、一覧用のアクセントチップ文字列を生成
- * @param {Object} rec - レコード
- * @param {Object|null} indexDef - $IndexDef
- * @returns {string|null}
- */
-function buildIndexChipText(rec, indexDef, metaForLookup = null, globalDefType = null) {
-	const entries = collectIndexEntries(rec, indexDef, metaForLookup, globalDefType, { context: 'record' })
-		.filter(entry => entry?.contexts?.list);
-	return entries[0]?.text || null;
 }
 
 /**
@@ -8521,115 +8492,6 @@ function renderReferenceConnectionsSection(rec, workId, workMeta, globalMeta, fi
 	return el('div', { class: 'section' }, [
 		el('h3', {}, [ui().relatedInfo]),
 		el('div', {}, blocks)
-	]);
-}
-
-/**
- * _DBLink参照解決結果を表示するセクションを構築する
- * API機能と同様の出力形式でリンク先データを表示
- *
- * @param {Array} dbLinkResolved - 参照解決結果の配列
- * @param {Object} fieldLabelMap - フィールドラベルのマッピング
- * @param {Object} workMeta - 作品メタデータ
- * @param {Object} globalDefType - グローバル型定義
- * @returns {HTMLElement} 参照解決結果セクション
- */
-function renderDBLinkResolved(dbLinkResolved, fieldLabelMap, workMeta, globalDefType) {
-	if (!Array.isArray(dbLinkResolved) || dbLinkResolved.length === 0) {
-		return null;
-	}
-
-	console.log('🔗 Rendering _DBLink resolved data:', dbLinkResolved);
-
-	const referenceItems = [];
-
-	for (const linkResult of dbLinkResolved) {
-		if (linkResult.error) {
-			// エラーがある場合の表示
-			referenceItems.push(
-				el('div', { class: 'reference-error', style: 'padding: 12px; border: 1px solid var(--error); border-radius: 8px; background: rgba(231, 76, 60, 0.1); margin-bottom: 12px;' }, [
-					el('h5', { style: 'margin: 0 0 8px; color: var(--error); font-size: var(--font-size-sm);' }, [
-						`❌ 参照エラー: ${linkResult.worksTitle || 'Unknown'} / ${linkResult.dbName || 'Unknown'}`
-					]),
-					el('div', { style: 'color: var(--muted); font-size: var(--font-size-xs);' }, [linkResult.error])
-				])
-			);
-			continue;
-		}
-
-		// 正常な参照結果の表示
-		const { worksTitle, dbName, count, records } = linkResult;
-
-		referenceItems.push(
-			el('div', { class: 'reference-result', style: 'padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); margin-bottom: 12px;' }, [
-				// 参照先の作品・DB情報
-				el('h5', { style: 'margin: 0 0 8px; color: var(--accent); font-size: var(--font-size-sm);' }, [
-					`🔗 ${worksTitle} / ${dbName} (${count}件)`
-				]),
-
-				// 取得したレコードの表示
-				count > 0 ? el('div', { class: 'referenced-records' },
-					records.slice(0, 3).map((record, index) => // 最初の3件のみ表示
-						el('div', {
-							class: 'referenced-record',
-							style: 'margin: 8px 0; padding: 8px; border-left: 3px solid var(--accent-2); background: rgba(158, 119, 255, 0.1);'
-						}, [
-							el('div', { style: 'font-weight: 600; font-size: var(--font-size-sm);' }, [
-								getRecordPrimaryTitle(record) || `Record #${index + 1}`
-							]),
-							(() => {
-								const _recLang = getCurrentPageLanguage();
-								const secondary = _recLang === 'en'
-									? (record.Name_JP || record.FormalName_JP || '')
-									: (record.Name_EN || record.FormalName_EN || '');
-								return secondary
-									? el('div', { style: 'color: var(--muted); font-size: var(--font-size-xs); margin: 2px 0;' }, [secondary])
-									: null;
-							})(),
-							record.Class || record.RaceType || record.GenderType ?
-								el('div', { style: 'margin-top: 4px;' }, [
-									(() => {
-										const classText = record.Class
-											? formatValueForDisplay(record.Class, {}, workMeta, globalDefType, {
-												schemaType: '#DictIndex[]',
-												fieldKey: 'Class',
-												recordContext: record
-											})
-											: (record.Class_EN || '');
-										return classText
-											? el('span', { class: 'chip', style: 'margin-right: 4px;' }, [classText])
-											: null;
-									})(),
-									record.RaceType ? el('span', { class: 'chip', style: 'margin-right: 4px;' }, [
-										formatValueForDisplay(record.RaceType, {}, workMeta, globalDefType, {
-											schemaType: '#ListIndex|#ListIndex_withAbout[]',
-											fieldKey: 'RaceType'
-										})
-									]) : null,
-									record.GenderType ? el('span', { class: 'chip', style: 'margin-right: 4px;' }, [
-										formatValueForDisplay(record.GenderType, {}, workMeta, globalDefType, {
-											schemaType: '$EnumDef|$EnumDef_withAbout',
-											fieldKey: 'GenderType'
-										})
-									]) : null
-								].filter(Boolean)) : null
-						].filter(Boolean))
-					).concat(
-						// 3件を超える場合の省略表示
-						count > 3 ? [
-							el('div', { style: 'margin: 8px 0; color: var(--muted); font-size: var(--font-size-xs); text-align: center;' }, [
-								`... 他 ${count - 3} 件`
-							])
-						] : []
-					)
-				) : el('div', { style: 'color: var(--muted); font-size: var(--font-size-xs);' }, ['該当するレコードがありません'])
-			])
-		);
-	}
-
-	return el('div', { class: 'section' }, [
-		el('h3', {}, ['🔗 参照情報 (_DBLink)']),
-		el('div', { class: 'reference-links' }, referenceItems)
 	]);
 }
 

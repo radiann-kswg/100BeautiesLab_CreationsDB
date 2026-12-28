@@ -36,7 +36,6 @@
     "ModelNumber_RU": "АМ-ЛГ 755ИУ.ЛЕ2",
     "ModelName_JP": "汎用オートマトン755IU.LE2(7274IS23互換)\n汎用オートマトン755ИУ.ЛЕ2",
     "ModelName_EN": "General-Purpose Automaton 755IU.LE2 (7274IS23-compatible)\nGeneral-Purpose Automaton 755ИУ.ЛЕ2",
-    "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
     "Class": ["キリルマトンズ", "コンプレクスロジカ"],
     "Height_cm": [
       { "value": 151, "about_JP": "武装時", "about_EN": "armored" },
@@ -49,9 +48,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -67,9 +64,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -90,9 +85,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -108,10 +101,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -131,9 +121,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -154,9 +142,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -172,9 +158,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -206,9 +190,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -229,9 +211,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -247,9 +227,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -286,11 +264,7 @@
         "Hex": "#C9DFEA",
         "ColorName_JP": "主色",
         "ColorName_EN": "Primary Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Hand",
-          "#BodyPart_Leg"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Hand", "#BodyPart_Leg"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -316,11 +290,7 @@
         "Hex": "#FF7A1F",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Arm",
-          "#BodyPart_Leg"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Leg"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -330,10 +300,7 @@
         "Hex": "#FF3F0A",
         "ColorName_JP": "サブアクセントカラー（瞳）",
         "ColorName_EN": "Sub Accent Color (Eye Color)",
-        "AppliesTo": [
-          "#BodyPart_Eye",
-          "#BodyPart_Chest"
-        ],
+        "AppliesTo": ["#BodyPart_Eye", "#BodyPart_Chest"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -343,10 +310,7 @@
         "Hex": "#B31F2A",
         "ColorName_JP": "補助色",
         "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": [
-          "#BodyPart_Shoulder",
-          "#BodyPart_Chest"
-        ],
+        "AppliesTo": ["#BodyPart_Shoulder", "#BodyPart_Chest"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -388,10 +352,7 @@
         "Hex": "#B31F2A",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Chest"
-        ],
+        "AppliesTo": ["#BodyPart_Head", "#BodyPart_Chest"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -401,11 +362,7 @@
         "Hex": "#0D121B",
         "ColorName_JP": "補助色",
         "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Arm",
-          "#BodyPart_Foot"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Foot"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -465,7 +422,6 @@
     "ModelNumber_RU": "АМ-ЛГ 755ИУ.ЛР1",
     "ModelName_JP": "汎用オートマトン755IU.LR1(7274IS50互換)\n汎用オートマトン755ИУ.ЛР1",
     "ModelName_EN": "General-Purpose Automaton 755IU.LR1 (7274IS50-compatible)\nGeneral-Purpose Automaton 755ИУ.ЛР1",
-    "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
     "Class": ["キリルマトンズ", "コンプレクスロジカ"],
     "Height_cm": [
       { "value": 151, "about_JP": "武装時", "about_EN": "armored" },
@@ -478,9 +434,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -496,9 +450,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -519,9 +471,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -537,10 +487,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -560,9 +507,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -583,9 +528,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -601,9 +544,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -635,9 +576,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -658,9 +597,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -676,9 +613,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -715,11 +650,7 @@
         "Hex": "#C9DFEA",
         "ColorName_JP": "主色",
         "ColorName_EN": "Primary Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Hand",
-          "#BodyPart_Leg"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Hand", "#BodyPart_Leg"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -745,11 +676,7 @@
         "Hex": "#FF7A1F",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Arm",
-          "#BodyPart_Leg"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Leg"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -759,10 +686,7 @@
         "Hex": "#FF3F0A",
         "ColorName_JP": "サブアクセントカラー（瞳）",
         "ColorName_EN": "Sub Accent Color (Eye Color)",
-        "AppliesTo": [
-          "#BodyPart_Eye",
-          "#BodyPart_Chest"
-        ],
+        "AppliesTo": ["#BodyPart_Eye", "#BodyPart_Chest"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -772,10 +696,7 @@
         "Hex": "#B31F2A",
         "ColorName_JP": "補助色",
         "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": [
-          "#BodyPart_Shoulder",
-          "#BodyPart_Chest"
-        ],
+        "AppliesTo": ["#BodyPart_Shoulder", "#BodyPart_Chest"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -817,10 +738,7 @@
         "Hex": "#B31F2A",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Chest"
-        ],
+        "AppliesTo": ["#BodyPart_Head", "#BodyPart_Chest"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -830,11 +748,7 @@
         "Hex": "#C2934D",
         "ColorName_JP": "サブアクセントカラー",
         "ColorName_EN": "Sub Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Arm",
-          "#BodyPart_Wing",
-          "#BodyPart_Leg"
-        ],
+        "AppliesTo": ["#BodyPart_Arm", "#BodyPart_Wing", "#BodyPart_Leg"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -844,11 +758,7 @@
         "Hex": "#0D121B",
         "ColorName_JP": "補助色",
         "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Arm",
-          "#BodyPart_Foot"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Foot"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -908,7 +818,6 @@
     "ModelNumber_RU": "АМ-ЛГ 755ИУ.ЛР3",
     "ModelName_JP": "汎用オートマトン755IU.LR3(7274IS53互換)\n汎用オートマトン755ИУ.ЛР3",
     "ModelName_EN": "General-Purpose Automaton 755IU.LR3 (7274IS53-compatible)\nGeneral-Purpose Automaton 755ИУ.ЛР3",
-    "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
     "Class": ["キリルマトンズ", "コンプレクスロジカ"],
     "Height_cm": [
       { "value": 151, "about_JP": "武装時", "about_EN": "armored" },
@@ -921,9 +830,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -939,9 +846,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -962,9 +867,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -980,10 +883,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -1003,9 +903,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -1026,9 +924,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -1044,9 +940,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -1078,9 +972,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1101,9 +993,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -1119,9 +1009,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -1158,11 +1046,7 @@
         "Hex": "#C9DFEA",
         "ColorName_JP": "主色",
         "ColorName_EN": "Primary Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Hand",
-          "#BodyPart_Leg"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Hand", "#BodyPart_Leg"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1188,11 +1072,7 @@
         "Hex": "#FF7A1F",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Arm",
-          "#BodyPart_Leg"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Leg"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1202,10 +1082,7 @@
         "Hex": "#FF3F0A",
         "ColorName_JP": "サブアクセントカラー（瞳）",
         "ColorName_EN": "Sub Accent Color (Eye Color)",
-        "AppliesTo": [
-          "#BodyPart_Eye",
-          "#BodyPart_Chest"
-        ],
+        "AppliesTo": ["#BodyPart_Eye", "#BodyPart_Chest"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1215,9 +1092,7 @@
         "Hex": "#B31F2A",
         "ColorName_JP": "補助色",
         "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": [
-          "#BodyPart_Chest"
-        ],
+        "AppliesTo": ["#BodyPart_Chest"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1259,10 +1134,7 @@
         "Hex": "#B31F2A",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Chest"
-        ],
+        "AppliesTo": ["#BodyPart_Head", "#BodyPart_Chest"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1272,9 +1144,7 @@
         "Hex": "#C2934D",
         "ColorName_JP": "サブアクセントカラー",
         "ColorName_EN": "Sub Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Back"
-        ],
+        "AppliesTo": ["#BodyPart_Back"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1284,11 +1154,7 @@
         "Hex": "#0D121B",
         "ColorName_JP": "補助色",
         "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Arm",
-          "#BodyPart_Foot"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Foot"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1354,7 +1220,6 @@
     "ModelNumber_RU": "АМ-ЛГ 755ИУ.ЛД1",
     "ModelName_JP": "汎用オートマトン755IU.LD1(7274IS60互換)\n汎用オートマトン755ИУ.ЛД1",
     "ModelName_EN": "General-Purpose Automaton 755IU.LD1 (7274IS60-compatible)\nGeneral-Purpose Automaton 755ИУ.ЛД1",
-    "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
     "Class": ["キリルマトンズ", "エキスパンダ"],
     "Height_cm": [
       {
@@ -1390,9 +1255,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -1408,9 +1271,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -1431,9 +1292,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1449,10 +1308,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -1472,9 +1328,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -1495,9 +1349,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -1513,9 +1365,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -1547,9 +1397,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Waist"
-        ],
+        "BodyPart": ["#BodyPart_Waist"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1570,9 +1418,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Waist"
-        ],
+        "BodyPart": ["#BodyPart_Waist"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -1609,11 +1455,7 @@
         "Hex": "#C9DFEA",
         "ColorName_JP": "主色",
         "ColorName_EN": "Primary Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Hand",
-          "#BodyPart_Leg"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Hand", "#BodyPart_Leg"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1639,11 +1481,7 @@
         "Hex": "#FF7A1F",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Arm",
-          "#BodyPart_Leg"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Leg"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1653,10 +1491,7 @@
         "Hex": "#FF3F0A",
         "ColorName_JP": "サブアクセントカラー（瞳）",
         "ColorName_EN": "Sub Accent Color (Eye Color)",
-        "AppliesTo": [
-          "#BodyPart_Eye",
-          "#BodyPart_Chest"
-        ],
+        "AppliesTo": ["#BodyPart_Eye", "#BodyPart_Chest"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1666,9 +1501,7 @@
         "Hex": "#B31F2A",
         "ColorName_JP": "補助色",
         "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": [
-          "#BodyPart_Chest"
-        ],
+        "AppliesTo": ["#BodyPart_Chest"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1678,10 +1511,7 @@
         "Hex": "#343B4B",
         "ColorName_JP": "主色",
         "ColorName_EN": "Primary Color",
-        "AppliesTo": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "AppliesTo": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1691,10 +1521,7 @@
         "Hex": "#C9DFEA",
         "ColorName_JP": "副色",
         "ColorName_EN": "Secondary Color",
-        "AppliesTo": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "AppliesTo": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1704,10 +1531,7 @@
         "Hex": "#B31F2A",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "AppliesTo": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1717,10 +1541,7 @@
         "Hex": "#0D121B",
         "ColorName_JP": "補助色",
         "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "AppliesTo": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1757,7 +1578,10 @@
         "755IU-ID1/ss_mechaUAL-K155ID1-armoredMechanism",
         "755IU-ID1/ss_mechaUAL-K155ID1-armoredPose"
       ],
-      "mechaWip_PNGPath": ["7IU55-ID1/rough-standard_unarmored", "7IU55-ID1/refined-transformation"]
+      "mechaWip_PNGPath": [
+        "7IU55-ID1/rough-standard_unarmored",
+        "7IU55-ID1/refined-transformation"
+      ]
     },
     "VRMs": {
       "normalBody_VRMPath": ["755IU-ID1/vrm_normalBodyUAL-K155ID1"],
@@ -1765,7 +1589,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["755IU-ID1/mv_transformUAL-K155ID1"],
-      "armoredMotion_MP4Path": ["755IU-ID1/mv_armoredMotionUAL-K155ID1-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "755IU-ID1/mv_armoredMotionUAL-K155ID1-coremodeBay"
+      ]
     },
     "FormalName_JP": "755IU[755ИУ]オートマトンИД型1番機：ニッキー(7274オートマトン141番機互換)",
     "FormalName_EN": "755IU[755ИУ]Series Automaton #ИД1: Nixee(compatible 7274Series Automaton #141)",
@@ -1775,7 +1601,6 @@
     "ModelNumber_RU": "АМ-ЛГ 755ИУ.ИД1",
     "ModelName_JP": "汎用オートマトン755IU.ID1(7274IS141互換)\n汎用オートマトン755ИУ.ИД1",
     "ModelName_EN": "General-Purpose Automaton 755IU.ID1 (7274IS141-compatible)\nGeneral-Purpose Automaton 755ИУ.ИД1",
-    "Belonging": [{ "Faction": "ロジケスキーロマンティカ産業" }],
     "Class": ["キリルマトンズ", "ディスプレイスト", "ヴォルティジア"],
     "Height_cm": [
       { "value": 151, "about_JP": "武装時", "about_EN": "armored" },
@@ -1798,9 +1623,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -1816,9 +1639,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -1839,9 +1660,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1857,10 +1676,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -1880,9 +1696,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -1903,9 +1717,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -1921,9 +1733,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -2049,10 +1859,7 @@
         "Hex": "#FF7A1F",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Leg"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Leg"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -2062,10 +1869,7 @@
         "Hex": "#FF3F0A",
         "ColorName_JP": "サブアクセントカラー（瞳）",
         "ColorName_EN": "Sub Accent Color (Eye Color)",
-        "AppliesTo": [
-          "#BodyPart_Eye",
-          "#BodyPart_Chest"
-        ],
+        "AppliesTo": ["#BodyPart_Eye", "#BodyPart_Chest"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -2075,10 +1879,7 @@
         "Hex": "#B31F2A",
         "ColorName_JP": "補助色",
         "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": [
-          "#BodyPart_Waist",
-          "#BodyPart_Leg"
-        ],
+        "AppliesTo": ["#BodyPart_Waist", "#BodyPart_Leg"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -2088,10 +1889,7 @@
         "Hex": "#343B4B",
         "ColorName_JP": "主色",
         "ColorName_EN": "Primary Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Waist"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Waist"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -2101,10 +1899,7 @@
         "Hex": "#C9DFEA",
         "ColorName_JP": "副色",
         "ColorName_EN": "Secondary Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Waist"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Waist"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -2114,9 +1909,7 @@
         "Hex": "#B31F2A",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Chest"
-        ],
+        "AppliesTo": ["#BodyPart_Chest"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -2126,9 +1919,7 @@
         "Hex": "#ADCDE5",
         "ColorName_JP": "サブアクセントカラー",
         "ColorName_EN": "Sub Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Chest"
-        ],
+        "AppliesTo": ["#BodyPart_Chest"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -2138,10 +1929,7 @@
         "Hex": "#0D121B",
         "ColorName_JP": "補助色",
         "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": [
-          "#BodyPart_Chest",
-          "#BodyPart_Waist"
-        ],
+        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Waist"],
         "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"

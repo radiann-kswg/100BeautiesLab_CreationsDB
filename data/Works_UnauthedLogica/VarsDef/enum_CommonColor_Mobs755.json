@@ -8,49 +8,49 @@
   "#CommonColor_NormalSecondary": {
     "CommonColor": "NormalSecondary",
     "Hex": "#343B4B",
-    "CommonColor_JP": "通常姿の副色（755IUオートマトン・キリルシリーズ）",
-    "CommonColor_EN": "Normal Body Secondary Color (755IU Automatons, Kiril Series)"
+    "CommonColor_JP": "通常姿の副色（755IUオートマトン）",
+    "CommonColor_EN": "Normal Body Secondary Color (755IU Automatons)"
   },
   "#CommonColor_NormalAccent": {
     "CommonColor": "NormalAccent",
     "Hex": "#FF7A1F",
-    "CommonColor_JP": "通常姿のメインアクセントカラー（755IUオートマトン・キリルシリーズ）",
-    "CommonColor_EN": "Normal Body Main Accent Color (755IU Automatons, Kiril Series)"
+    "CommonColor_JP": "通常姿のメインアクセントカラー（755IUオートマトン）",
+    "CommonColor_EN": "Normal Body Main Accent Color (755IU Automatons)"
   },
   "#CommonColor_NormalEyeAccent": {
     "CommonColor": "NormalEyeAccent",
     "Hex": "#FF3F0A",
-    "CommonColor_JP": "通常姿のサブアクセントカラー（瞳）（755IUオートマトン・キリルシリーズ）",
-    "CommonColor_EN": "Normal Body Sub Accent Color (Eye Color) (755IU Automatons, Kiril Series)"
+    "CommonColor_JP": "通常姿のサブアクセントカラー（瞳）（755IUオートマトン）",
+    "CommonColor_EN": "Normal Body Sub Accent Color (Eye Color) (755IU Automatons)"
   },
   "#CommonColor_NormalSub": {
     "CommonColor": "NormalSub",
     "Hex": "#B31F2A",
-    "CommonColor_JP": "通常姿の補助色（755IUオートマトン・キリルシリーズ）",
-    "CommonColor_EN": "Normal Body Auxiliary Color (755IU Automatons, Kiril Series)"
+    "CommonColor_JP": "通常姿の補助色（755IUオートマトン）",
+    "CommonColor_EN": "Normal Body Auxiliary Color (755IU Automatons)"
   },
   "#CommonColor_ArmedPrimary": {
     "CommonColor": "ArmedPrimary",
     "Hex": "#343B4B",
-    "CommonColor_JP": "武装姿の主色（755IUオートマトン・キリルシリーズ）",
-    "CommonColor_EN": "Armored Body Primary Color (755IU Automatons, Kiril Series)"
+    "CommonColor_JP": "武装姿の主色（755IUオートマトン）",
+    "CommonColor_EN": "Armored Body Primary Color (755IU Automatons)"
   },
   "#CommonColor_ArmedSecondary": {
     "CommonColor": "ArmedSecondary",
     "Hex": "#C9DFEA",
-    "CommonColor_JP": "武装姿の副色（755IUオートマトン・キリルシリーズ）",
-    "CommonColor_EN": "Armored Body Secondary Color (755IU Automatons, Kiril Series)"
+    "CommonColor_JP": "武装姿の副色（755IUオートマトン）",
+    "CommonColor_EN": "Armored Body Secondary Color (755IU Automatons)"
   },
   "#CommonColor_ArmedAccent": {
     "CommonColor": "ArmedAccent",
     "Hex": "#B31F2A",
-    "CommonColor_JP": "武装姿のメインアクセントカラー（755IUオートマトン・キリルシリーズ）",
-    "CommonColor_EN": "Armored Body Main Accent Color (755IU Automatons, Kiril Series)"
+    "CommonColor_JP": "武装姿のメインアクセントカラー（755IUオートマトン）",
+    "CommonColor_EN": "Armored Body Main Accent Color (755IU Automatons)"
   },
   "#CommonColor_ArmedSub": {
     "CommonColor": "ArmedSub",
     "Hex": "#0D121B",
-    "CommonColor_JP": "武装姿の補助色（755IUオートマトン・キリルシリーズ）",
-    "CommonColor_EN": "Armored Body Auxiliary Color (755IU Automatons, Kiril Series)"
+    "CommonColor_JP": "武装姿の補助色（755IUオートマトン）",
+    "CommonColor_EN": "Armored Body Auxiliary Color (755IU Automatons)"
   }
 }

@@ -65,15 +65,6 @@ function findStringLiteralRange(text, quoteStartIndex) {
 }
 
 /**
- * @param {string} text
- * @param {number} fromIndex
- * @returns {number} 次に見つかった `"` の位置（なければ -1）
- */
-function findNextQuote(text, fromIndex) {
-  return text.indexOf('"', fromIndex);
-}
-
-/**
  * @param {string} value
  * @param {"FirstPersonCalling"|"SecondPersonCalling"|"ThirdPersonCalling"} key
  */
