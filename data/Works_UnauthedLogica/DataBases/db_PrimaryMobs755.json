@@ -16,11 +16,17 @@
     },
     "VRMs": {
       "normalBody_VRMPath": ["755IU-LE2/vrm_normalBodyUAL-K155LE2"],
-      "armoredBody_VRMPath": ["755IU-LE2/vrm_armoredBodyUAL-K155LE2"]
+      "armoredBody_VRMPath": [
+        "755IU-LE2/vrm_armoredBodyUAL-K155LE2",
+        "755IU-LE2/vrm_armoredBodyUAL-K155LD1,UAL-K155LE2-dock"
+      ]
     },
     "MP4s": {
       "transform_MP4Path": ["755IU-LE2/mv_transformUAL-K155LE2"],
-      "armoredMotion_MP4Path": ["755IU-LE2/mv_armoredMotionUAL-K155LE2-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "755IU-LE2/mv_armoredMotionUAL-K155LE2-coremodeBay",
+        "755IU-LE2/mv_armoredMotionUAL-K155LD1,UAL-K155LE2-dock"
+      ]
     },
     "FormalName_JP": "755IU[755ИУ]オートマトンЛЕ型2番機：チェティルノール(7274オートマトン23番機互換)",
     "FormalName_EN": "755IU[755ИУ]Series Automaton #ЛЕ2: ChetyrNor(compatible 7274Series Automaton #23)",
@@ -439,11 +445,17 @@
     },
     "VRMs": {
       "normalBody_VRMPath": ["755IU-LR1/vrm_normalBodyUAL-K155LR1"],
-      "armoredBody_VRMPath": ["755IU-LR1/vrm_armoredBodyUAL-K155LR1"]
+      "armoredBody_VRMPath": [
+        "755IU-LR1/vrm_armoredBodyUAL-K155LR1",
+        "755IU-LR1/vrm_armoredBodyUAL-K155LD1,UAL-K155LR1-dock"
+      ]
     },
     "MP4s": {
       "transform_MP4Path": ["755IU-LR1/mv_transformUAL-K155LR1"],
-      "armoredMotion_MP4Path": ["755IU-LR1/mv_armoredMotionUAL-K155LR1-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "755IU-LR1/mv_armoredMotionUAL-K155LR1-coremodeBay",
+        "755IU-LR1/mv_armoredMotionUAL-K155LD1,UAL-K155LR1-dock"
+      ]
     },
     "FormalName_JP": "755IU[755ИУ]オートマトンЛР型1番機：ナノール(7274オートマトン50番機互換)",
     "FormalName_EN": "755IU[755ИУ]Series Automaton #ЛР1: NAnOr(compatible 7274Series Automaton #50)",
@@ -876,11 +888,17 @@
     },
     "VRMs": {
       "normalBody_VRMPath": ["755IU-LR3/vrm_normalBodyUAL-K155LR3"],
-      "armoredBody_VRMPath": ["755IU-LR3/vrm_armoredBodyUAL-K155LR3"]
+      "armoredBody_VRMPath": [
+        "755IU-LR3/vrm_armoredBodyUAL-K155LR3",
+        "755IU-LR3/vrm_armoredBodyUAL-K155LD1,UAL-K155LR3-dock"
+      ]
     },
     "MP4s": {
       "transform_MP4Path": ["755IU-LR3/mv_transformUAL-K155LR3"],
-      "armoredMotion_MP4Path": ["755IU-LR3/mv_armoredMotionUAL-K155LR3-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "755IU-LR3/mv_armoredMotionUAL-K155LR3-coremodeBay",
+        "755IU-LR3/mv_armoredMotionUAL-K155LD1,UAL-K155LR3-dock"
+      ]
     },
     "FormalName_JP": "755IU[755ИУ]オートマトンЛР型3番機：アンナ(7274オートマトン53番機互換)",
     "FormalName_EN": "755IU[755ИУ]Series Automaton #ЛР3: AN-NA(compatible 7274Series Automaton #53)",
@@ -1310,11 +1328,21 @@
     },
     "VRMs": {
       "normalBody_VRMPath": ["755IU-LD1/vrm_normalBodyUAL-K155LD1"],
-      "armoredBody_VRMPath": ["755IU-LD1/vrm_armoredBodyUAL-K155LD1"]
+      "armoredBody_VRMPath": [
+        "755IU-LD1/vrm_armoredBodyUAL-K155LD1",
+        "755IU-LE2/vrm_armoredBodyUAL-K155LD1,UAL-K155LE2-dock",
+        "755IU-LR1/vrm_armoredBodyUAL-K155LD1,UAL-K155LR1-dock",
+        "755IU-LR3/vrm_armoredBodyUAL-K155LD1,UAL-K155LR3-dock"
+      ]
     },
     "MP4s": {
       "transform_MP4Path": ["755IU-LD1/mv_transformUAL-K155LD1"],
-      "armoredMotion_MP4Path": ["755IU-LD1/mv_armoredMotionUAL-K155LD1-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "755IU-LD1/mv_armoredMotionUAL-K155LD1-coremodeBay",
+        "755IU-LE2/mv_armoredMotionUAL-K155LD1,UAL-K155LE2-dock",
+        "755IU-LR1/mv_armoredMotionUAL-K155LD1,UAL-K155LR1-dock",
+        "755IU-LR3/mv_armoredMotionUAL-K155LD1,UAL-K155LR3-dock"
+      ]
     },
     "FormalName_JP": "755IU[755ИУ]オートマトンЛД型1番機：チェティラッシレ(7274オートマトン60番機互換)",
     "FormalName_EN": "755IU[755ИУ]Series Automaton #ЛД1: ChetyRasshire[ЧетыРасшире](compatible 7274Series Automaton #60)",
