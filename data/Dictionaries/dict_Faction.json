@@ -308,7 +308,7 @@
     "isAcademic": false
   },
   {
-    "Faction": "ラストラステクニカ-インストゥルメント",
+    "Faction": "ラストラステクニカ・インストゥルメント",
     "Faction_EN": "LustrousTechnica Instrument",
     "Faction_Code": "LT.Ins",
     "FactionsBaseArea": { "Area": "雄志結国" },

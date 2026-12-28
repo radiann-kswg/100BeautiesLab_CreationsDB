@@ -294,6 +294,7 @@
           "ExistingRarity",
           "LogicspecStats",
           "AppearanceDetail",
+          "ColorPalette",
           "ConversationPattern",
           "VRMs",
           "MP4s",

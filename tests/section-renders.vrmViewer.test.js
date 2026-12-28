@@ -215,7 +215,7 @@ describe('vrmViewerSection の .glb 要素', () => {
     const calls = [];
     const registry = globalThis.CharacterSectionRendererRegistry;
     registry.renderWithRegisteredSectionRenderer(
-      { key: 'VRMs', value: { armedBodyWip_VRMPath: ['7274IS181/181-182-dock.glb', '7274IS181/7274IS181-Armored-WIP'] }, display: { sectionWrapper: 'vrmViewerSection' } },
+      { key: 'VRMs', value: { armoredBody_VRMPath: ['7274IS181/181-182-dock.glb', '7274IS181/7274IS181-Armored-WIP'] }, display: { sectionWrapper: 'vrmViewerSection' } },
       {
         lang: 'jp',
         helpers: {
@@ -226,23 +226,23 @@ describe('vrmViewerSection の .glb 要素', () => {
       }
     );
     expect(calls).toEqual([
-      'armedBodyWip/7274IS181/181-182-dock.glb',
-      'armedBodyWip/7274IS181/181-182-dock.png',
-      'armedBodyWip/7274IS181/7274IS181-Armored-WIP.vrm',
-      'armedBodyWip/7274IS181/7274IS181-Armored-WIP.png'
+      'armoredBody/7274IS181/181-182-dock.glb',
+      'armoredBody/7274IS181/181-182-dock.png',
+      'armoredBody/7274IS181/7274IS181-Armored-WIP.vrm',
+      'armoredBody/7274IS181/7274IS181-Armored-WIP.png'
     ]);
   });
 });
 
 describe('Works_UnauthedLogica の VRMs 宣言', () => {
-  it('通常姿・武装姿の VRMPath は AI 生成・進捗として宣言され、vrmViewerSection で表示される', async () => {
+  it('通常姿・武装姿の VRMPath は AI 生成の正式版（進捗欄は別）として宣言され、vrmViewerSection で表示される', async () => {
     const { readFileSync } = await import('node:fs');
     const typeDef = JSON.parse(readFileSync(join(repoRoot, 'data/Works_UnauthedLogica/DataBases/db_type.json'), 'utf8'));
     const vrms = typeDef.$DefType.find((f) => f.hashTag === 'VRMs');
     expect(vrms.$display.sectionWrapper).toBe('vrmViewerSection');
-    for (const name of ['normalBodyWip_VRMPath', 'armedBodyWip_VRMPath']) {
+    for (const [name, isWIP] of [['normalBody_VRMPath', false], ['armoredBody_VRMPath', false], ['normalBodyWip_VRMPath', true], ['armoredBodyWip_VRMPath', true]]) {
       const field = vrms.$type.find((f) => f.hashTag === name);
-      expect(field).toMatchObject({ $type: '#VRMFilePath[]', AI_Optout: null, isAIGeneration: true, isWIP: true });
+      expect(field).toMatchObject({ $type: '#VRMFilePath[]', AI_Optout: isWIP ? null : false, isAIGeneration: true, isWIP });
     }
     const meta = JSON.parse(readFileSync(join(repoRoot, 'data/db_meta.json'), 'utf8'));
     const layout = meta.CreationWorks['#Works_UnauthedLogica'].$DetailLayout;

@@ -1129,6 +1129,13 @@ describe('_Jump が $enrich: true の *_DBLink の参照先へ連動する', () 
   // `AnotherRegions_DBLink` の `$enrich: true` が見えない。ここだけ実物を読ませる
   class GlobalTypeDataFetcher extends TestDataFetcher {
     async readGlobalType() { return loadJson('data/db_type.json'); }
+    // 本番の DataFetcher と同じくパース結果を共有する（無いと参照 1 件ごとに数 MB の DB を読み直し、5 秒を超える）
+    #shared = new Map();
+    readDBShared(workId, dbName) {
+      const key = `${workId}/${dbName}`;
+      if (!this.#shared.has(key)) this.#shared.set(key, this.readDB(workId, dbName));
+      return this.#shared.get(key);
+    }
   }
 
   const NT_PRIMARY = loadJson('data/Works_NumberTales/DataBases/db_Primary.json');

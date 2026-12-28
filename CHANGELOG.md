@@ -7,6 +7,57 @@
 - スキル `persona-rehearsal` の比較表に「動作」「動作と発言の整合」の 2 列を足した。合成ケースは未追加（作者の文面待ち）。
 - 公開 DB・Pages・API・配布プロンプトには接続しない。`_decision_cards/` と `.agents/` は下流の同期対象外。
 
+### アンオースドロジカのモブ種族 DB を `DB_Mobs*` に改名した（2026-12-28）
+
+- `DB_PrimaryMobs7274`／`DB_PrimaryMobs72TS`／`DB_PrimaryMobs755` を `DB_Mobs7274`／`DB_Mobs72TS`／`DB_Mobs755` に改めた。`db_*.json`、`Images`・`VRMs`・`MP4s` のフォルダ、`$IndexDef_*`、`$EnumDef_CommonColor_*` とそのファイルも同じ名前にそろえた。レコードの値・並び順と、画像・VRM・動画の中身は変えていない。
+- 古い直リンク（`?c=UnauthedLogica/PrimaryMobs/…` と `?c=UnauthedLogica/PrimaryMobs7274/…` など）と、DB 名付きの古い短縮リンク（`?b=UAL-74x181/PrimaryMobs` など）は、新しい DB へ読み替えて開く。
+- **下流への影響**　API の DB 名（`/works/Works_UnauthedLogica/db/PrimaryMobs7274` など）と、画像・VRM・動画の直接の URL が変わり、転送は無い。これらを直書きしているリポジトリは名前を直す。`lib/` の変更は無い。
+
+### VRM ビューアーの最初の表示で、前後に長いモデルがはみ出さないようにした（2026-12-28）
+
+- `lib/section-renders/vrmViewer.js`（1.2.1）は、カメラの距離を休めの姿勢だけで決めていた。60 と 23・50・53 の合体のように、再生の先頭で 2 機が離れて立つモデルでは、機体がカメラに近づいてはみ出していた。
+- 休めの姿勢と先頭のコマの両方が入る範囲で中心と距離を決め、奥行きが縦横に近いか長いモデルは手前の面も入る距離まで引く。それ以外のモデルの見え方は変わらない。
+- **下流への影響**　`lib/section-renders/vrmViewer.js` だけ。DOM・登録名・helper の契約は変えていない。
+
+### アンオースドロジカの `DB_PrimaryMobs` を3つに分けた（2026-12-27）
+
+- `Logic.LogicSeries` を基準に、`DB_PrimaryMobs7274`（7400 シリーズ、22 件）・`DB_PrimaryMobs72TS`（4000／4500 シリーズ、21 件）・`DB_PrimaryMobs755`（キリル型番、5 件）へ分けた。レコードの値と並び順は変えていない。
+- 画像・VRM・動画の 399 ファイルを、`DB_PrimaryMobs7274/` と `DB_PrimaryMobs755/` へ移した。ファイルの中身は変えていない。
+- `_Commons.Belonging` を DB ごとに置いた（ラストラステクニカ・インストゥルメント／照梅テクノロジー／ロジケスキーロマンティカ産業）。`$IndexDef_PrimaryMobs` も DB ごとの宣言に分けた。
+- 所属の登録名を「ラストラステクニカ-インストゥルメント」から「ラストラステクニカ・インストゥルメント」に改め、`data/Dictionaries/dict_Faction.json`・`_Commons`・7274 の 22 件のロゴの説明をそろえた。英語名とコード（`LT.Ins`）は変えていない。旧い表記で所属を照合しているところは直す。
+- 共通配色を DB ごとに置けるようにした（`$EnumDef_CommonColor_<DB名>`）。7274 は従来の 15 色、755 は 5 機に共通する 9 色。72TS は配色が決まるまで置かない。`tools/extract-palette.mjs` の `readCommonColors()` は DB の宣言を先に読み、無ければ従来の `$EnumDef_CommonColor` を読む。
+- 古い直リンク（`?c=UnauthedLogica/PrimaryMobs/…`）は、対象のキャラクターがいる DB へ読み替えて開く。
+- **下流への影響**　`db_PrimaryMobs.json`・`enum_CommonColor.json`（アンオースドロジカ）と、`Images`・`VRMs`・`MP4s` の `DB_PrimaryMobs/` は無くなった。API の `/works/Works_UnauthedLogica/db/PrimaryMobs` と、メディアの直接の URL も変わり、転送は無い。これらを直書きしているリポジトリは DB 名を直す。`lib/` の変更は無く、`pages/characters.js` と `tools/` の変更はほかの作品の動作を変えない。
+
+### VRM・GLB・MP4 を Cloudflare R2 から配信するようにした（2026-12-27）
+
+- 実 API の Worker（`creationsdb-api`）に `pkg/cloudflare/media.js` を足し、`/data/Works_NumberTales/VRMs/*`・`/data/Works_UnauthedLogica/VRMs/*`・`/data/Works_UnauthedLogica/MP4s/*` を R2（`creationsdb-data`）から返す。R2 に無いものとサムネイルは GitHub Pages へ渡す。URL・ページ・JSON は変えていない。
+- VRM・GLB は gzip 済みで R2 に置く（124 ファイル 622 MB が、R2 では約 284 MB）。MP4 は無圧縮で、途中再生（Range）に対応する。
+- `pkg/cloudflare/scripts/sync-media.mjs` を足した。`jekyll-gh-pages.yml` の `media-sync` が変わったファイルだけを送って全件を照合し、`media-prune` が公開後に、Git から消えたファイルを R2 からも消す。
+- GitHub Pages の公開物から、VRM・GLB・MP4 を外した（約 850 MB から約 228 MB になる）。R2 への同期と照合が失敗したときは、公開も止まる。正本は今までどおり Git に置く。
+- `npm run media:plan` が示す公開容量は、R2 から配信する分を除いた値にした。
+- **下流への影響**　この配信を使わないフォークは、`jekyll-gh-pages.yml` の `media-sync` / `media-prune` と、`build` の `media-sync` への依存・「Remove media served from R2」の手順、`wrangler.toml` の `/data/` のルート 3 本を取り込まない。`addon-ai-tag` は `wrangler.toml` のルート 3 本を取り込まない（`tests/cloudflare-media.test.js` が検査する）。`lib/` と `pages/` の変更は無い。
+
+### 7274／755IU オートマトン 27 機の画像・VRM・動画を正式欄へ移した（2026-12-27）
+
+- アンオースドロジカ `db_PrimaryMobs.json` の `normalBodyWip_VRMPath` / `armedBodyWip_VRMPath` / `transformWip_MP4Path` / `armedMotionWip_MP4Path` / `mechaWip_PNGPath` の値を、`normalBody_VRMPath` / `armoredBody_VRMPath` / `transform_MP4Path` / `armoredMotion_MP4Path` / `mecha_PNGPath` へ移した。755IU ID1 の初期スケッチ 2 枚だけは `mechaWip_PNGPath` に残した。
+- 武装姿の識別子を `armed*` から `armored*` に改めた（`armoredBody_VRMPath` / `armoredMotion_MP4Path` と各 `Wip` 欄、`dict_Formation.json` の `armoredBody`）。
+- メカ図を最新の VRM から撮り直し、`Images/DB_PrimaryMobs/mecha/<ID>/ss_mechaUAL-<Badge>-<図の種類>.png` に置いた。14 機はメカ図を新しく登録した。
+- 旧い形のまま残っていた動画 10 本（`mv_transformUAL-74x182` と、05・11・20・27・30・112・181・182・273 の `mv_armoredMotionUAL-74x*-coremodeBay`）を最新の VRM から撮り直した。181・182 の合体の素材は変えていない。
+- 27 機の `AppearanceDetail` を最新の VRM に合わせた。14 機は新しく入れ、13 機は頭・眼の形と、武装姿の番号札の位置（右肩）を直し、武装姿の全体の形を足した。`Note_JP` は「3Dモデルに準拠」に改めた。
+- `db_meta.json` の `#Works_UnauthedLogica.$DetailLayout.subFields` に `ColorPalette` を足し、755IU 5 機と、機体固有の色を持つ 74x 4 機（14・124・181・381）に配色を入れた。残りの 74x は共通配色だけなので、各機には入れていない。作品の typedef で `$enrich: false` を指定し、別作品の参照先の配色は引き継がない。
+- 共通配色 `enum_CommonColor.json` の武装姿 6 色を、最新の VRM の材質色に合わせた。「3Dモデルに準拠」とした外見と、この 6 色は正式な設定とする。
+- 武装姿の刻印を登録し直した。`72／74` を組んだ番号は `#Element_NumberMark`（`attr/numberMark/attr_numberMarkUAL-<Badge>.png`、74x 22 機）、ロジケスキーロマンティカ産業のロゴを添えたキリル文字の型番は `#Element_Emblem`（`attr/emblem/attr_emblemUAL-<Badge>-modelRU.png`、74x 22 機と 755IU の LE2・LR1・LR3・LD1）。画像は最新の VRM の刻印の形から描いた。旧い `attr_tagUAL-*-stack.png` / `*-modelRU.png` 26 枚は外した。
+- 755IU の武装姿の番号（LE2・LR1・LR3 の額と右肩、LD1 の右腰）も `#Element_NumberMark` で、ロゴと型番が離れている ID1 はロゴを `#Element_Emblem`（`attr_emblemUAL-LRInd.png`）、型番を `#Element_Tag`（`attr_tagUAL-K155ID1-modelRU.png`）で登録した。
+- `#Element_NumberMark` をアンオースドロジカでも使うため、`VarsDef/enum_DesignElement.json` を足して作品の `db_meta.json` に登録した。
+- **下流への影響**　旧パスと `armed*` の名前は無くなった。正式欄は `isWIP: false` / `AI_Optout: false` なので、AI 利用の判定が「非推奨・利用可」から「許可」に変わる。アンオースドロジカのキャラシートと API に `ColorPalette` が加わる。`lib/` と `pages/` の変更は無い。
+
+### VRM・動画を軽くする手順とツールを追加した（2026-12-26）
+
+- `tools/compress-media.mjs`（`npm run media:plan` / `media:write`）を追加した。typedef で `isAIGeneration: true` と宣言した VRM / GLB / MP4 だけを軽くし、検査に合格したものを置き換える。変更前のファイルは `.cache/compress-media/` に控える。
+- 手順の正典は `docs/media-compression.md`。`AGENTS.md` に、VRM・動画を追加・差し替えるたびにコミット前に行う決まりを足した。
+- **下流への影響**　任意。VRM・動画を持つ作品で使うなら、ツール・テスト・手順書と `package.json` の 2 行を一緒に取り込む。画面と API の変更は無い。
+
 ### 画像・3Dモデル欄の印を見直し、`isWIP: null` を使えるようにした（2026-12-26）
 
 - `pkg/ai-image-policy.mjs` `validateWIPMarks()` は、フィールド宣言の `isWIP: null` を受け付ける。完成品と進捗が混ざりうる欄を表し、進捗かどうかはファイル単位の `Images_WIP` だけで決まる。判定結果は `false`・未指定と同じで、`isAIGeneration` の `null` は従来どおり拒否する。
