@@ -6210,6 +6210,22 @@
     "Name_JP": "ハーヴアド",
     "Name_EN": "Halvadd",
     "Name_RU": "Халвадд",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS283/ss_mechaUAL-74x283-transformation",
+        "7274IS283/ss_mechaUAL-74x283-rearDeployment",
+        "7274IS283/ss_mechaUAL-74x283-armoredMechanism",
+        "7274IS283/ss_mechaUAL-74x283-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS283/vrm_normalBodyUAL-74x283"],
+      "armoredBody_VRMPath": ["7274IS283/vrm_armoredBodyUAL-74x283"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS283/mv_transformUAL-74x283"],
+      "armoredMotion_MP4Path": ["7274IS283/mv_armoredMotionUAL-74x283-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン283番機：ハーヴアド",
     "FormalName_EN": "7274Series Automaton #283: Halvadd",
     "CodeName_JP": "72IS283:ハーフバイトフルアダー",
@@ -6947,6 +6963,22 @@
     "Name_JP": "マッチコンプ",
     "Name_EN": "MatchComps",
     "Name_RU": "МатчКомпс",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS521/ss_mechaUAL-74x521-transformation",
+        "7274IS521/ss_mechaUAL-74x521-rearDeployment",
+        "7274IS521/ss_mechaUAL-74x521-armoredMechanism",
+        "7274IS521/ss_mechaUAL-74x521-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS521/vrm_normalBodyUAL-74x521"],
+      "armoredBody_VRMPath": ["7274IS521/vrm_armoredBodyUAL-74x521"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS521/mv_transformUAL-74x521"],
+      "armoredMotion_MP4Path": ["7274IS521/mv_armoredMotionUAL-74x521-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン521番機：マッチコンプ",
     "FormalName_EN": "7274Series Automaton #521: MatchComps",
     "CodeName_JP": "72IS521:バイトマッチコンペア",
