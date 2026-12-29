@@ -37,7 +37,8 @@
         "isMobs": true,
         "Progress": "notProceeded",
         "Belonging": [{ "Faction": "照梅テクノロジー" }],
-        "RaceType": "Automaton"
+        "RaceType": "Automaton",
+        "Class": ["ジェネラマトンズ"]
       }
     },
     "#DB_Mobs755": {

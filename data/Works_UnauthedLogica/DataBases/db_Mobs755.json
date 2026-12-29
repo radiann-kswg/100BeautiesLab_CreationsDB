@@ -1119,7 +1119,7 @@
     "Logic": { "LogicSeries": "K155", "Num": "ID1" },
     "Progress": "stillTentative",
     "SameLogica_DBLink": [
-      { "_DB": "Mobs7274", "Logic": { "LogicSeries": "74x", "Num": "141" } }
+      { "_DB": "Mobs7274", "Logic": { "LogicSeries": "74x", "Num": 141 } }
     ],
     "Name_JP": "ニッキー",
     "Name_EN": "Nixee",

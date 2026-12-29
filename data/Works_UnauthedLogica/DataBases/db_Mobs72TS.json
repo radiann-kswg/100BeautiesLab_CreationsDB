@@ -125,6 +125,41 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "40", "Num": 4030 },
+    "Progress": "nowCreating",
+    "Name_JP": "バツア",
+    "Name_EN": "baXOr",
+    "FormalName_JP": "72TS汎用オートマトン4030番機：バツア",
+    "FormalName_EN": "72TSSeries Automaton #4030: baXOr",
+    "CodeName_JP": "72TS4030:XOR",
+    "CodeName_EN": "72TS4030:XOR",
+    "ModelNumber": "AM-LG 72TS4030",
+    "ModelName_JP": "汎用オートマトン72TS4030",
+    "ModelName_EN": "General-Purpose Automaton 72TS4030",
+    "Class": ["ジェネラマトンズ"],
+    "Height_cm": [
+      { "value": 144, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 61, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 245, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "4030",
+          "value_JP": "4回路XORゲート",
+          "value_EN": "Quad exclusive-OR gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "40", "Num": 4046 },
     "Progress": "notProceeded",
     "CodeName_JP": "72TS4046:フェーズロックループ",
@@ -202,16 +237,20 @@
   {
     "Logic": { "LogicSeries": "40", "Num": 4050 },
     "Progress": "notProceeded",
+    "Name_JP": "ヒトヤスミスト",
+    "Name_EN": "Cooldownist",
+    "FormalName_JP": "72TS汎用オートマトン4050番機：ヒトヤスミスト",
+    "FormalName_EN": "72TSSeries Automaton #4050: Cooldownist",
     "CodeName_JP": "72TS4050:バッファ/レベルコンバート",
     "CodeName_EN": "72TS4050:Buffer/LevelConvert",
     "ModelNumber": "AM-LG 72TS4050",
     "ModelName_JP": "汎用オートマトン72TS4050",
     "ModelName_EN": "General-Purpose Automaton 72TS4050",
-    "Class": ["ジェネラマトンズ", "ベーシックバッファーズ"],
+    "Class": ["ジェネラマトンズ", "ベーシックバッファーズ", "ヴォルティジア"],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
-      "LogicspecAbout_JP": "状態をそのまま保ち、高い電圧を低い電圧へ橋渡しする",
-      "LogicspecAbout_EN": "Passes states through unchanged and bridges high voltage down to low voltage",
+      "LogicspecAbout_JP": "状態を保ち、高圧を抑える",
+      "LogicspecAbout_EN": "Maintains states and suppresses high voltage",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -233,6 +272,14 @@
     "ModelName_JP": "汎用オートマトン72TS4051",
     "ModelName_EN": "General-Purpose Automaton 72TS4051",
     "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
+    "Height_cm": [
+      { "value": 146, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 60, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 244, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "8つの経路からひとつを選んでつなぐ",
@@ -251,13 +298,25 @@
   },
   {
     "Logic": { "LogicSeries": "40", "Num": 4052 },
-    "Progress": "notProceeded",
-    "CodeName_JP": "72TS4052:デュアルクオンタアナログマルチプレクス/デマルチプレクス",
-    "CodeName_EN": "72TS4052:DualQuantaAnalogMultiplex/Demultiplex",
+    "Progress": "nowCreating",
+    "Name_JP": "ナミマルヨ",
+    "Name_EN": "WaveMulquants",
+    "FormalName_JP": "72TS汎用オートマトン4052番機：ナミマルヨ",
+    "FormalName_EN": "72TSSeries Automaton #4052: WaveMulquants",
+    "CodeName_JP": "72TS4052:クオンタアナログマルチプレクス/デマルチプレクス",
+    "CodeName_EN": "72TS4052:QuantaAnalogMultiplex/Demultiplex",
     "ModelNumber": "AM-LG 72TS4052",
     "ModelName_JP": "汎用オートマトン72TS4052",
     "ModelName_EN": "General-Purpose Automaton 72TS4052",
     "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
+    "Height_cm": [
+      { "value": 146, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 60, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 242, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "4組の経路からひとつを選び、対のままつなぐ",
@@ -277,12 +336,20 @@
   {
     "Logic": { "LogicSeries": "40", "Num": 4053 },
     "Progress": "notProceeded",
-    "CodeName_JP": "72TS4053:トリプルデュアルアナログマルチプレクス/デマルチプレクス",
-    "CodeName_EN": "72TS4053:TripleDualAnalogMultiplex/Demultiplex",
+    "CodeName_JP": "72TS4053:デュアルアナログマルチプレクス/デマルチプレクス",
+    "CodeName_EN": "72TS4053:DualAnalogMultiplex/Demultiplex",
     "ModelNumber": "AM-LG 72TS4053",
     "ModelName_JP": "汎用オートマトン72TS4053",
     "ModelName_EN": "General-Purpose Automaton 72TS4053",
     "Class": ["ジェネラマトンズ", "セレクティスト", "アナロガー"],
+    "Height_cm": [
+      { "value": 146, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 60, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 242, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "2つの経路の片方を選んでつなぐ。3組を別々に切り替えられる",
@@ -301,13 +368,26 @@
   },
   {
     "Logic": { "LogicSeries": "40", "Num": 4060 },
-    "Progress": "notProceeded",
+    "LogicAlt": { "LogicSeries": "74x", "Num": 4060 },
+    "Progress": "nowCreating",
+    "Name_JP": "ヒロミヤシ",
+    "Name_EN": "Fourteenit",
+    "FormalName_JP": "72TS汎用オートマトン4060番機：ヒロミヤシ",
+    "FormalName_EN": "72TSSeries Automaton #4060: Fourteenit",
     "CodeName_JP": "72TS4060:14ビットバイナリカウンタ-オシレート",
     "CodeName_EN": "72TS4060:14BitBinaryCounter-Oscillate",
     "ModelNumber": "AM-LG 72TS4060",
     "ModelName_JP": "汎用オートマトン72TS4060",
     "ModelName_EN": "General-Purpose Automaton 72TS4060",
     "Class": ["ジェネラマトンズ", "カウンティスト"],
+    "Height_cm": [
+      { "value": 145, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 60, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 242, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "自ら刻みを生み出し、16384値周期で数える",
