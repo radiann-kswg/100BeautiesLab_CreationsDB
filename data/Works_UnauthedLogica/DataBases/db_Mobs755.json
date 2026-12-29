@@ -1,7 +1,6 @@
 [
   {
     "Logic": { "LogicSeries": "K155", "Num": "LE2" },
-    "LogicAlt": { "LogicSeries": "74x", "Num": 23 },
     "Progress": "stillTentative",
     "Name_JP": "チェティルノール",
     "Name_EN": "ChetyrNor",
@@ -258,116 +257,6 @@
         "Note_EN": "Based on the 3D model"
       }
     ],
-    "ColorPalette": [
-      {
-        "Role": "#ColorRole_Primary",
-        "Hex": "#C9DFEA",
-        "ColorName_JP": "主色",
-        "ColorName_EN": "Primary Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Hand", "#BodyPart_Leg"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Secondary",
-        "Hex": "#343B4B",
-        "ColorName_JP": "副色",
-        "ColorName_EN": "Secondary Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Shoulder",
-          "#BodyPart_Chest",
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#FF7A1F",
-        "ColorName_JP": "メインアクセントカラー",
-        "ColorName_EN": "Main Accent Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Leg"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#FF3F0A",
-        "ColorName_JP": "サブアクセントカラー（瞳）",
-        "ColorName_EN": "Sub Accent Color (Eye Color)",
-        "AppliesTo": ["#BodyPart_Eye", "#BodyPart_Chest"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Sub",
-        "Hex": "#B31F2A",
-        "ColorName_JP": "補助色",
-        "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": ["#BodyPart_Shoulder", "#BodyPart_Chest"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Primary",
-        "Hex": "#343B4B",
-        "ColorName_JP": "主色",
-        "ColorName_EN": "Primary Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Shoulder",
-          "#BodyPart_Chest",
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Secondary",
-        "Hex": "#C9DFEA",
-        "ColorName_JP": "副色",
-        "ColorName_EN": "Secondary Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Shoulder",
-          "#BodyPart_Chest",
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#B31F2A",
-        "ColorName_JP": "メインアクセントカラー",
-        "ColorName_EN": "Main Accent Color",
-        "AppliesTo": ["#BodyPart_Head", "#BodyPart_Chest"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Sub",
-        "Hex": "#0D121B",
-        "ColorName_JP": "補助色",
-        "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Foot"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      }
-    ],
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真を検知し偽に欺く。チェティラッシレ(ЛД型1番機)と合体可能",
@@ -387,7 +276,6 @@
   },
   {
     "Logic": { "LogicSeries": "K155", "Num": "LR1" },
-    "LogicAlt": { "LogicSeries": "74x", "Num": 50 },
     "Progress": "stillTentative",
     "Name_JP": "ナノール",
     "Name_EN": "NAnOr",
@@ -644,126 +532,6 @@
         "Note_EN": "Based on the 3D model"
       }
     ],
-    "ColorPalette": [
-      {
-        "Role": "#ColorRole_Primary",
-        "Hex": "#C9DFEA",
-        "ColorName_JP": "主色",
-        "ColorName_EN": "Primary Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Hand", "#BodyPart_Leg"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Secondary",
-        "Hex": "#343B4B",
-        "ColorName_JP": "副色",
-        "ColorName_EN": "Secondary Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Shoulder",
-          "#BodyPart_Chest",
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#FF7A1F",
-        "ColorName_JP": "メインアクセントカラー",
-        "ColorName_EN": "Main Accent Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Leg"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#FF3F0A",
-        "ColorName_JP": "サブアクセントカラー（瞳）",
-        "ColorName_EN": "Sub Accent Color (Eye Color)",
-        "AppliesTo": ["#BodyPart_Eye", "#BodyPart_Chest"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Sub",
-        "Hex": "#B31F2A",
-        "ColorName_JP": "補助色",
-        "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": ["#BodyPart_Shoulder", "#BodyPart_Chest"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Primary",
-        "Hex": "#343B4B",
-        "ColorName_JP": "主色",
-        "ColorName_EN": "Primary Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Shoulder",
-          "#BodyPart_Chest",
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Secondary",
-        "Hex": "#C9DFEA",
-        "ColorName_JP": "副色",
-        "ColorName_EN": "Secondary Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Shoulder",
-          "#BodyPart_Chest",
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#B31F2A",
-        "ColorName_JP": "メインアクセントカラー",
-        "ColorName_EN": "Main Accent Color",
-        "AppliesTo": ["#BodyPart_Head", "#BodyPart_Chest"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#C2934D",
-        "ColorName_JP": "サブアクセントカラー",
-        "ColorName_EN": "Sub Accent Color",
-        "AppliesTo": ["#BodyPart_Arm", "#BodyPart_Wing", "#BodyPart_Leg"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Sub",
-        "Hex": "#0D121B",
-        "ColorName_JP": "補助色",
-        "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Foot"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      }
-    ],
     "ExistingRarity": { "Rarity": "SR+" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "反転統括する。チェティラッシレ(ЛД型1番機)と合体可能",
@@ -783,7 +551,6 @@
   },
   {
     "Logic": { "LogicSeries": "K155", "Num": "LR3" },
-    "LogicAlt": { "LogicSeries": "74x", "Num": 53 },
     "Progress": "stillTentative",
     "Name_JP": "アンナ",
     "Name_EN": "AN-NA",
@@ -1040,126 +807,6 @@
         "Note_EN": "Based on the 3D model"
       }
     ],
-    "ColorPalette": [
-      {
-        "Role": "#ColorRole_Primary",
-        "Hex": "#C9DFEA",
-        "ColorName_JP": "主色",
-        "ColorName_EN": "Primary Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Hand", "#BodyPart_Leg"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Secondary",
-        "Hex": "#343B4B",
-        "ColorName_JP": "副色",
-        "ColorName_EN": "Secondary Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Shoulder",
-          "#BodyPart_Chest",
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#FF7A1F",
-        "ColorName_JP": "メインアクセントカラー",
-        "ColorName_EN": "Main Accent Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Leg"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#FF3F0A",
-        "ColorName_JP": "サブアクセントカラー（瞳）",
-        "ColorName_EN": "Sub Accent Color (Eye Color)",
-        "AppliesTo": ["#BodyPart_Eye", "#BodyPart_Chest"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Sub",
-        "Hex": "#B31F2A",
-        "ColorName_JP": "補助色",
-        "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": ["#BodyPart_Chest"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Primary",
-        "Hex": "#343B4B",
-        "ColorName_JP": "主色",
-        "ColorName_EN": "Primary Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Shoulder",
-          "#BodyPart_Chest",
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Secondary",
-        "Hex": "#C9DFEA",
-        "ColorName_JP": "副色",
-        "ColorName_EN": "Secondary Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Shoulder",
-          "#BodyPart_Chest",
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#B31F2A",
-        "ColorName_JP": "メインアクセントカラー",
-        "ColorName_EN": "Main Accent Color",
-        "AppliesTo": ["#BodyPart_Head", "#BodyPart_Chest"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#C2934D",
-        "ColorName_JP": "サブアクセントカラー",
-        "ColorName_EN": "Sub Accent Color",
-        "AppliesTo": ["#BodyPart_Back"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Sub",
-        "Hex": "#0D121B",
-        "ColorName_JP": "補助色",
-        "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Foot"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      }
-    ],
     "ExistingRarity": { "Rarity": "SR+" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "真を偽に統括する。チェティラッシレ(ЛД型1番機)と合体可能",
@@ -1179,8 +826,10 @@
   },
   {
     "Logic": { "LogicSeries": "K155", "Num": "LD1" },
-    "LogicAlt": { "LogicSeries": "74x", "Num": 60 },
     "Progress": "stillTentative",
+    "SameLogica_DBLink": [
+      { "_DB": "Mobs7274", "Logic": { "LogicSeries": "74x", "Num": 60 } }
+    ],
     "Name_JP": "チェティラッシレ",
     "Name_EN": "ChetyRasshire",
     "Name_RU": "ЧетыРасшире",
@@ -1449,104 +1098,6 @@
         "Note_EN": "Based on the 3D model"
       }
     ],
-    "ColorPalette": [
-      {
-        "Role": "#ColorRole_Primary",
-        "Hex": "#C9DFEA",
-        "ColorName_JP": "主色",
-        "ColorName_EN": "Primary Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Hand", "#BodyPart_Leg"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Secondary",
-        "Hex": "#343B4B",
-        "ColorName_JP": "副色",
-        "ColorName_EN": "Secondary Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Shoulder",
-          "#BodyPart_Chest",
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#FF7A1F",
-        "ColorName_JP": "メインアクセントカラー",
-        "ColorName_EN": "Main Accent Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Arm", "#BodyPart_Leg"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#FF3F0A",
-        "ColorName_JP": "サブアクセントカラー（瞳）",
-        "ColorName_EN": "Sub Accent Color (Eye Color)",
-        "AppliesTo": ["#BodyPart_Eye", "#BodyPart_Chest"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Sub",
-        "Hex": "#B31F2A",
-        "ColorName_JP": "補助色",
-        "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": ["#BodyPart_Chest"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Primary",
-        "Hex": "#343B4B",
-        "ColorName_JP": "主色",
-        "ColorName_EN": "Primary Color",
-        "AppliesTo": ["#BodyPart_Leg", "#BodyPart_Foot"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Secondary",
-        "Hex": "#C9DFEA",
-        "ColorName_JP": "副色",
-        "ColorName_EN": "Secondary Color",
-        "AppliesTo": ["#BodyPart_Leg", "#BodyPart_Foot"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#B31F2A",
-        "ColorName_JP": "メインアクセントカラー",
-        "ColorName_EN": "Main Accent Color",
-        "AppliesTo": ["#BodyPart_Leg", "#BodyPart_Foot"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Sub",
-        "Hex": "#0D121B",
-        "ColorName_JP": "補助色",
-        "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": ["#BodyPart_Leg", "#BodyPart_Foot"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      }
-    ],
     "ExistingRarity": { "Rarity": "SSR" },
     "LogicspecStats": {
       "LogicspecAbout_JP": "拡張入力に変形する",
@@ -1566,8 +1117,10 @@
   },
   {
     "Logic": { "LogicSeries": "K155", "Num": "ID1" },
-    "LogicAlt": { "LogicSeries": "74x", "Num": 141 },
     "Progress": "stillTentative",
+    "SameLogica_DBLink": [
+      { "_DB": "Mobs7274", "Logic": { "LogicSeries": "74x", "Num": 141 } }
+    ],
     "Name_JP": "ニッキー",
     "Name_EN": "Nixee",
     "Name_RU": "Никси",
@@ -1610,16 +1163,6 @@
       { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 271, "about_JP": "武装", "about_EN": "armament unit" }
     ],
-    "Character_JP": "癇癪を起こしやすく、物へのこだわりが強い",
-    "Character_EN": "Prone to tantrums and has strong attachments to objects",
-    "Favor_JP": "電熱燈",
-    "Favor_EN": "Incandescent lights",
-    "Unlike_JP": "最新技術",
-    "Unlike_EN": "Latest technology",
-    "Strength_JP": "過圧に耐久できる",
-    "Strength_EN": "Can withstand overvoltage",
-    "Weakness_JP": "我が強い",
-    "Weakness_EN": "Stubborn-willed",
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
@@ -1818,119 +1361,6 @@
           }
         ],
         "img_PNGName": null,
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      }
-    ],
-    "ColorPalette": [
-      {
-        "Role": "#ColorRole_Primary",
-        "Hex": "#C9DFEA",
-        "ColorName_JP": "主色",
-        "ColorName_EN": "Primary Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Chest",
-          "#BodyPart_Waist",
-          "#BodyPart_Leg"
-        ],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Secondary",
-        "Hex": "#343B4B",
-        "ColorName_JP": "副色",
-        "ColorName_EN": "Secondary Color",
-        "AppliesTo": [
-          "#BodyPart_Head",
-          "#BodyPart_Chest",
-          "#BodyPart_Waist",
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#FF7A1F",
-        "ColorName_JP": "メインアクセントカラー",
-        "ColorName_EN": "Main Accent Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Leg"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#FF3F0A",
-        "ColorName_JP": "サブアクセントカラー（瞳）",
-        "ColorName_EN": "Sub Accent Color (Eye Color)",
-        "AppliesTo": ["#BodyPart_Eye", "#BodyPart_Chest"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Sub",
-        "Hex": "#B31F2A",
-        "ColorName_JP": "補助色",
-        "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": ["#BodyPart_Waist", "#BodyPart_Leg"],
-        "Formation": "normalBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Primary",
-        "Hex": "#343B4B",
-        "ColorName_JP": "主色",
-        "ColorName_EN": "Primary Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Waist"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Secondary",
-        "Hex": "#C9DFEA",
-        "ColorName_JP": "副色",
-        "ColorName_EN": "Secondary Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Waist"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#B31F2A",
-        "ColorName_JP": "メインアクセントカラー",
-        "ColorName_EN": "Main Accent Color",
-        "AppliesTo": ["#BodyPart_Chest"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Accent",
-        "Hex": "#ADCDE5",
-        "ColorName_JP": "サブアクセントカラー",
-        "ColorName_EN": "Sub Accent Color",
-        "AppliesTo": ["#BodyPart_Chest"],
-        "Formation": "armoredBody",
-        "Note_JP": "3Dモデルに準拠",
-        "Note_EN": "Based on the 3D model"
-      },
-      {
-        "Role": "#ColorRole_Sub",
-        "Hex": "#0D121B",
-        "ColorName_JP": "補助色",
-        "ColorName_EN": "Auxiliary Color",
-        "AppliesTo": ["#BodyPart_Chest", "#BodyPart_Waist"],
-        "Formation": "armoredBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
       }

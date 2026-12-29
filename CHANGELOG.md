@@ -5,6 +5,16 @@
 - `tests/graph.badge.test.js`（`whenNotPrefixOf`）・`tests/sw.deftype.slot.test.js`（`VRMs` / `MP4s` の並び）・`tests/section-renders.vrmViewer.test.js`（アンオースドロジカの `VRMs` 宣言）にあった実データ前提の検査を、`tests/data.schema-declarations.test.js` へ移した。検査の内容は変えていない。`whenNotPrefixOf` と `#ImagesMedia` の処理そのもののテストは、中流（12-28 の取り込み）と同じ、宣言をテスト内に書いた形で元のファイルに置いた。
 - 12-23〜12-27 の「下流への影響」に、取り込みに要る対応を追記した。
 - **下流への影響**　`Works_NumberTales` / `Works_UnauthedLogica` を持たない下流は、取り込む前に `tests/data.schema-declarations.test.js` を `exclude` に足す。元の 3 ファイルはそのまま取り込める。画面・API・データの変更は無い。
+### アンオースドロジカの機体間リンクと DB 更新後の回帰テストを修正した（2026-12-28）
+
+- `Mobs7274` と `Mobs755` の `SameLogica_DBLink` 4 件を複合キー `Logic` で結び、作品の `$DetailLayout.subFields` に登録した。参照先の相対パスを自機の DB で開かないよう、この作品の `VRMs` と `MP4s` は `$enrich: false` にした。
+- 旧 URL の `PrimaryMobs/Num:141` は `Mobs7274` の主インデックスに一致する。エイリアス `LogicAlt` の検証には専用の入力を使う。
+- **下流への影響**　`tools/normalize-field-order.mjs` と `tests/data.field-order.test.js` は対象一覧の取得処理を共有するため、一緒に取り込む。数字を含む DB 名もフィールド順の検査・整列対象になる。機体間リンクの変更は本リポジトリ固有。
+
+### ロールプレイ写しの同期に、非公開の対応表を足せるようにした（2026-12-28）
+
+- `tools/sync-roleplay-consumers.mjs` に `--extra <追加の対応表>`（複数可）と、`roleplay-consumers.local.json` の `extra` を追加した。非公開リポジトリの写しは、公開の `tools/roleplay-consumers.json` に名前を載せず、そのリポジトリに置いた対応表を足して同期する。
+- **下流への影響**　なし。指定しなければ今までと同じ動きになる。
 
 ### 使い終えた移行スクリプト・使われていない CSS・`glob` への依存を消した（2026-12-28）
 

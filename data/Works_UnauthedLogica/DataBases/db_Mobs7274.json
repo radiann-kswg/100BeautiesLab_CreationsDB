@@ -19,7 +19,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS00/mv_transformUAL-74x00"],
-      "armoredMotion_MP4Path": ["7274IS00/mv_armoredMotionUAL-74x00-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS00/mv_armoredMotionUAL-74x00-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン00番機：ノアンド",
     "FormalName_EN": "7274Series Automaton #00: InvAND",
@@ -41,9 +43,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -59,9 +59,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -82,9 +80,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -100,17 +96,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 4
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 4 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚に2本の入力線と反転出力の意匠",
@@ -160,9 +150,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -199,9 +187,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -222,9 +208,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -272,6 +256,43 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": "04" },
+    "Progress": "nowCreating",
+    "Name_JP": "ノッター",
+    "Name_EN": "Notter",
+    "Name_RU": "Ноттер",
+    "FormalName_JP": "7274オートマトン04番機：ノッター",
+    "FormalName_EN": "7274Series Automaton #04: Notter",
+    "CodeName_JP": "72IS04:NOT/インバート",
+    "CodeName_EN": "72IS04:NOT/Invert",
+    "ModelNumber": "AM-LG 7274IS04",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС04",
+    "ModelName_JP": "汎用オートマトン7274IS04",
+    "ModelName_EN": "General-Purpose Automaton 7274IS04",
+    "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 131, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 56, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 244, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x04",
+          "value_JP": "6回路NOTゲート / 6回路インバータ",
+          "value_EN": "Hex inverter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": "05" },
     "Progress": "stillTentative",
     "Name_JP": "インベルト",
@@ -291,7 +312,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS05/mv_transformUAL-74x05"],
-      "armoredMotion_MP4Path": ["7274IS05/mv_armoredMotionUAL-74x05-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS05/mv_armoredMotionUAL-74x05-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン05番機：インベルト",
     "FormalName_EN": "7274Series Automaton #05: Inverts",
@@ -313,9 +336,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -331,9 +352,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -354,9 +373,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -372,17 +389,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "ばねを備えた脚に、靴形の足",
@@ -432,9 +443,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -471,9 +480,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -494,9 +501,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -563,7 +568,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS06/mv_transformUAL-74x06"],
-      "armoredMotion_MP4Path": ["7274IS06/mv_armoredMotionUAL-74x06-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS06/mv_armoredMotionUAL-74x06-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン06番機：インヴァ",
     "FormalName_EN": "7274Series Automaton #06: Inva",
@@ -585,9 +592,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -603,9 +608,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -626,9 +629,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -644,17 +645,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "左右の足に3輪ずつの車輪",
@@ -704,9 +699,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -743,9 +736,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -766,9 +757,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -835,7 +824,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS07/mv_transformUAL-74x07"],
-      "armoredMotion_MP4Path": ["7274IS07/mv_armoredMotionUAL-74x07-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS07/mv_armoredMotionUAL-74x07-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン07番機：バッファロ",
     "FormalName_EN": "7274Series Automaton #07: Buffero",
@@ -857,9 +848,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -875,9 +864,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -898,9 +885,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -916,17 +901,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "底の平たい幅広の足",
@@ -976,9 +955,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1015,9 +992,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1038,9 +1013,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -1088,10 +1061,50 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 10 },
+    "Progress": "nowCreating",
+    "Name_JP": "トラナン",
+    "Name_EN": "TreNan",
+    "Name_RU": "Тренан",
+    "FormalName_JP": "7274オートマトン10番機：トラナン",
+    "FormalName_EN": "7274Series Automaton #10: TreNan",
+    "CodeName_JP": "72IS10:トライNAND",
+    "CodeName_EN": "72IS10:TriNAND",
+    "ModelNumber": "AM-LG 7274IS10",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС10",
+    "ModelName_JP": "汎用オートマトン7274IS10",
+    "ModelName_EN": "General-Purpose Automaton 7274IS10",
+    "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 143, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 73, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 245, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "3つの真を集め偽に欺く",
+      "LogicspecAbout_EN": "Collects three TRUE and deceives into FALSE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x10",
+          "value_JP": "3回路3入力NANDゲート",
+          "value_EN": "Triple 3-input NAND gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 11 },
     "Progress": "stillTentative",
-    "Name_JP": "トラインアンド",
-    "Name_EN": "Tri'nAND",
+    "Name_JP": "トライアンド",
+    "Name_EN": "TriAND",
     "Name_RU": "Трайнанд",
     "Images": {
       "mecha_PNGPath": [
@@ -1107,12 +1120,14 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS11/mv_transformUAL-74x11"],
-      "armoredMotion_MP4Path": ["7274IS11/mv_armoredMotionUAL-74x11-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS11/mv_armoredMotionUAL-74x11-coremodeBay"
+      ]
     },
-    "FormalName_JP": "7274オートマトン11番機：トラインアンド",
-    "FormalName_EN": "7274Series Automaton #11: Tri'nAND",
-    "CodeName_JP": "72IS11:トリプルトライAND",
-    "CodeName_EN": "72IS11:TripleTriAND",
+    "FormalName_JP": "7274オートマトン11番機：トライアンド",
+    "FormalName_EN": "7274Series Automaton #11: TriAND",
+    "CodeName_JP": "72IS11:トライAND",
+    "CodeName_EN": "72IS11:TriAND",
     "ModelNumber": "AM-LG 7274IS11",
     "ModelNumber_RU": "АМ-ЛГ 7274ИС11",
     "ModelName_JP": "汎用オートマトン7274IS11",
@@ -1129,9 +1144,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -1147,9 +1160,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -1170,9 +1181,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1188,17 +1197,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 3
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 3 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚の先に全方向へ転がる車輪",
@@ -1248,9 +1251,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1287,9 +1288,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1310,9 +1309,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -1379,7 +1376,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS14/mv_transformUAL-74x14"],
-      "armoredMotion_MP4Path": ["7274IS14/mv_armoredMotionUAL-74x14-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS14/mv_armoredMotionUAL-74x14-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン14番機：シュミッツ",
     "FormalName_EN": "7274Series Automaton #14: Schmittz",
@@ -1398,22 +1397,10 @@
       { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 244, "about_JP": "武装", "about_EN": "armament unit" }
     ],
-    "Character_JP": "気分が\"零か百\"で、極端に元気なこともあれば極端に落ち込んでいることもある",
-    "Character_EN": "Mood swings in extremes of 'zero or one hundred' — sometimes bursting with energy, other times utterly deflated",
-    "Favor_JP": "秒針のチック(１秒ごとに針が断続的に動く様子)",
-    "Favor_EN": "The ticking of a second hand (the intermittent movement of the hand with each second)",
-    "Unlike_JP": "曖昧なこと",
-    "Unlike_EN": "Anything ambiguous",
-    "Strength_JP": "表裏が一切ない",
-    "Strength_EN": "Completely without a hidden side",
-    "Weakness_JP": "気分の振れ幅が激しい",
-    "Weakness_EN": "Mood swings are extremely wide-ranging",
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -1429,9 +1416,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -1452,9 +1437,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1470,17 +1453,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "つま先のある足と、踵の車輪",
@@ -1530,9 +1507,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1569,9 +1544,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1592,9 +1565,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -1631,9 +1602,7 @@
         "Hex": "#2E707C",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Shoulder"
-        ],
+        "AppliesTo": ["#BodyPart_Shoulder"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -1659,8 +1628,8 @@
     "Logic": { "LogicSeries": "74x", "Num": 20 },
     "Progress": "stillTentative",
     "Name_JP": "クオンタナ",
-    "Name_EN": "QuantaNA'",
-    "Name_RU": "Квантана",
+    "Name_EN": "QuadNA'",
+    "Name_RU": "КвадНА",
     "Images": {
       "mecha_PNGPath": [
         "7274IS20/ss_mechaUAL-74x20-transformation",
@@ -1675,12 +1644,14 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS20/mv_transformUAL-74x20"],
-      "armoredMotion_MP4Path": ["7274IS20/mv_armoredMotionUAL-74x20-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS20/mv_armoredMotionUAL-74x20-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン20番機：クオンタナ",
-    "FormalName_EN": "7274Series Automaton #20: QuantaNA'",
-    "CodeName_JP": "72IS20:デュアルクオンタNAND",
-    "CodeName_EN": "72IS20:DualQuantaNAND",
+    "FormalName_EN": "7274Series Automaton #20: QuadNA'",
+    "CodeName_JP": "72IS20:クァッドNAND",
+    "CodeName_EN": "72IS20:QuadNAND",
     "ModelNumber": "AM-LG 7274IS20",
     "ModelNumber_RU": "АМ-ЛГ 7274ИС20",
     "ModelName_JP": "汎用オートマトン7274IS20",
@@ -1697,9 +1668,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -1715,9 +1684,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -1738,9 +1705,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1756,17 +1721,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "底の平たい足",
@@ -1816,9 +1775,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1855,9 +1812,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -1878,9 +1833,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -1947,12 +1900,14 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS27/mv_transformUAL-74x27"],
-      "armoredMotion_MP4Path": ["7274IS27/mv_armoredMotionUAL-74x27-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS27/mv_armoredMotionUAL-74x27-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン27番機：トリーノア",
     "FormalName_EN": "7274Series Automaton #27: Tr'rieNOR",
-    "CodeName_JP": "72IS27:トリプルトライNOR",
-    "CodeName_EN": "72IS27:TripleTriNOR",
+    "CodeName_JP": "72IS27:トライNOR",
+    "CodeName_EN": "72IS27:TriNOR",
     "ModelNumber": "AM-LG 7274IS27",
     "ModelNumber_RU": "АМ-ЛГ 7274ИС27",
     "ModelName_JP": "汎用オートマトン7274IS27",
@@ -1969,9 +1924,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -1987,9 +1940,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -2010,9 +1961,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2028,17 +1977,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 3
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 3 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚の先に輪形のホバー装置",
@@ -2088,9 +2031,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2127,9 +2068,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2150,9 +2089,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -2219,12 +2156,14 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS30/mv_transformUAL-74x30"],
-      "armoredMotion_MP4Path": ["7274IS30/mv_armoredMotionUAL-74x30-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS30/mv_armoredMotionUAL-74x30-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン30番機：オクタナ",
     "FormalName_EN": "7274Series Automaton #30: OctaNA'",
-    "CodeName_JP": "72IS30:オクタNAND",
-    "CodeName_EN": "72IS30:OctaNAND",
+    "CodeName_JP": "72IS30:オクトNAND",
+    "CodeName_EN": "72IS30:OctoNAND",
     "ModelNumber": "AM-LG 7274IS30",
     "ModelNumber_RU": "АМ-ЛГ 7274ИС30",
     "ModelName_JP": "汎用オートマトン7274IS30",
@@ -2241,9 +2180,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -2259,9 +2196,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -2282,9 +2217,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2300,17 +2233,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "左右の足に4輪ずつと、後ろに1輪の車輪",
@@ -2360,9 +2287,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2399,9 +2324,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2422,9 +2345,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -2472,6 +2393,159 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 32 },
+    "Progress": "nowCreating",
+    "Name_JP": "ディロア",
+    "Name_EN": "DiOR",
+    "Name_RU": "Диор",
+    "FormalName_JP": "7274オートマトン32番機：ディロア",
+    "FormalName_EN": "7274Series Automaton #32: DiOR",
+    "CodeName_JP": "72IS32:ビットOR",
+    "CodeName_EN": "72IS32:BitOR",
+    "ModelNumber": "AM-LG 7274IS32",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС32",
+    "ModelName_JP": "汎用オートマトン7274IS32",
+    "ModelName_EN": "General-Purpose Automaton 7274IS32",
+    "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 145, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 56, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 250, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "偽を真に雪ぐ",
+      "LogicspecAbout_EN": "Deceives FALSE states into TRUE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x32",
+          "value_JP": "4回路2入力ORゲート",
+          "value_EN": "Quad 2-input OR gate",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 60 },
+    "Progress": "notProceeded",
+    "SameLogica_DBLink": [
+      { "_DB": "Mobs755", "Logic": { "LogicSeries": "K155", "Num": "LD1" } }
+    ],
+    "Name_JP": "クォンテンド",
+    "Name_EN": "Quant'end",
+    "Name_RU": "Квантэнд",
+    "FormalName_JP": "7274オートマトン60番機：クォンテンド",
+    "FormalName_EN": "7274Series Automaton #60: Quant'end",
+    "ModelNumber": "AM-LG 7274IS60",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС60",
+    "ModelName_JP": "汎用オートマトン7274IS60",
+    "ModelName_EN": "General-Purpose Automaton 7274IS60",
+    "Class": ["エキスパンダ"],
+    "Height_cm": [
+      {
+        "value": 130,
+        "about_JP": "武装時（通常形態時）",
+        "about_EN": "armored (normal form)"
+      },
+      {
+        "value": 110,
+        "about_JP": "武装時（1丁型武器形態時, 全長）",
+        "about_EN": "armored (1-gun weapon form, full length)"
+      },
+      {
+        "value": 80,
+        "about_JP": "武装時（2丁分割型形態時, 1丁の全長）",
+        "about_EN": "armored (2-gun split form, full length of one gun)"
+      },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
+      {
+        "value": 206,
+        "about_JP": "武装（通常または1丁型武器形態時）",
+        "about_EN": "armament unit (normal or 1-gun weapon form)"
+      },
+      {
+        "value": 103,
+        "about_JP": "武装（2丁分割型武器形態時1丁分, コアは装備側へ格納）",
+        "about_EN": "armament unit (2-gun split form, one gun, core stored on the equipment side)"
+      }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "SSR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "拡張入力に変形する",
+      "LogicspecAbout_EN": "Transforms into extended input",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x60",
+          "value_JP": "4入力エキスパンダ2回路",
+          "value_EN": "Dual 4-input expander",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 74 },
+    "Progress": "nowCreating",
+    "Name_JP": "ディフリップ",
+    "Name_EN": "D-Frip",
+    "Name_RU": "Д-Фрип",
+    "FormalName_JP": "7274オートマトン74番機：ディフリップ",
+    "FormalName_EN": "7274Series Automaton #74: D-Frip",
+    "CodeName_JP": "72IS74:Dフリップフロップ(ベーシックタイプ)",
+    "CodeName_EN": "72IS74:DFlip-Flop (BasicType)",
+    "ModelNumber": "AM-LG 7274IS74",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС74",
+    "ModelName_JP": "汎用オートマトン7274IS74",
+    "ModelName_EN": "General-Purpose Automaton 7274IS74",
+    "Class": ["ベーシックコモンズ", "メモリカ"],
+    "Height_cm": [
+      {
+        "value": 161,
+        "about_JP": "武装時（両腕の肩部を除く）",
+        "about_EN": "armored (excluding the shoulder parts of both arms)"
+      },
+      {
+        "value": 181,
+        "about_JP": "武装時（両腕の肩部を含む）",
+        "about_EN": "armored (including the shoulder parts of both arms)"
+      },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 274, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽状態を設定・保存する",
+      "LogicspecAbout_EN": "Sets and stores TRUE/FALSE states",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x74",
+          "value_JP": "2回路D型フリップフロップ（正論理エッジトリガ、セット・リセット付き）",
+          "value_EN": "Dual D flip-flop, positive-edge-triggered, set and reset",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 82 },
     "Progress": "stillTentative",
     "Name_JP": "ビアド",
@@ -2490,7 +2564,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS82/mv_transformUAL-74x82"],
-      "armoredMotion_MP4Path": ["7274IS82/mv_armoredMotionUAL-74x82-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS82/mv_armoredMotionUAL-74x82-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン82番機：ビアド",
     "FormalName_EN": "7274Series Automaton #82: Biadd",
@@ -2511,9 +2587,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -2529,9 +2603,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -2552,9 +2624,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2570,17 +2640,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "裾の広がった脚に、底の平たい足",
@@ -2593,9 +2657,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -2611,9 +2673,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -2634,9 +2694,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2673,9 +2731,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2696,9 +2752,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -2764,7 +2818,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS89/mv_transformUAL-74x89"],
-      "armoredMotion_MP4Path": ["7274IS89/mv_armoredMotionUAL-74x89-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS89/mv_armoredMotionUAL-74x89-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン89番機：ラム64",
     "FormalName_EN": "7274Series Automaton #89: Ram64",
@@ -2785,9 +2841,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -2803,9 +2857,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -2826,9 +2878,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2844,17 +2894,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 4
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 4 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "つま先のある足",
@@ -2867,9 +2911,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -2885,9 +2927,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -2908,9 +2948,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2947,9 +2985,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -2970,9 +3006,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -3038,12 +3072,14 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS93/mv_transformUAL-74x93"],
-      "armoredMotion_MP4Path": ["7274IS93/mv_armoredMotionUAL-74x93-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS93/mv_armoredMotionUAL-74x93-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン93番機：カウンタフ",
     "FormalName_EN": "7274Series Automaton #93: Count-ef",
-    "CodeName_JP": "72IS93:4ビットバイナリカウンタ",
-    "CodeName_EN": "72IS93:4BitBinaryCounter",
+    "CodeName_JP": "72IS93:ハーフバイトカウンタ Mk.1",
+    "CodeName_EN": "72IS93:HalfByteCounter Mk.1",
     "ModelNumber": "AM-LG 7274IS93",
     "ModelName_JP": "汎用オートマトン7274IS93",
     "ModelName_EN": "General-Purpose Automaton 7274IS93",
@@ -3059,9 +3095,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -3077,9 +3111,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -3100,9 +3132,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3118,17 +3148,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 3
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 3 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚の先に全方向へ転がる車輪",
@@ -3141,9 +3165,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -3159,9 +3181,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -3182,9 +3202,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3221,9 +3239,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3244,9 +3260,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -3294,6 +3308,46 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 109 },
+    "Progress": "nowCreating",
+    "Name_JP": "ジェクリップ",
+    "Name_EN": "JK'lop",
+    "Name_RU": "Джеклип",
+    "FormalName_JP": "7274オートマトン109番機：ジェクリップ",
+    "FormalName_EN": "7274Series Automaton #109: JK'lop",
+    "CodeName_JP": "72IS109:JKフリップフロップ(K反転,ポジティブエッヂ)",
+    "CodeName_EN": "72IS109:JK-FlipFlop-PositiveEdge(K-Inverted)",
+    "ModelNumber": "AM-LG 7274IS109",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС109",
+    "ModelName_JP": "汎用オートマトン7274IS109",
+    "ModelName_EN": "General-Purpose Automaton 7274IS109",
+    "Class": ["メモリカ"],
+    "Height_cm": [
+      { "value": 161, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 269, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "R" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽状態を設定・保存する",
+      "LogicspecAbout_EN": "Sets and stores TRUE/FALSE states",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x109",
+          "value_JP": "2回路JKフリップフロップ（正論理エッジトリガ、セット・リセット付き）",
+          "value_EN": "Dual JK flip-flop, positive-edge-triggered, set and reset",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 112 },
     "Progress": "stillTentative",
     "Name_JP": "フリップロ",
@@ -3313,11 +3367,13 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS112/mv_transformUAL-74x112"],
-      "armoredMotion_MP4Path": ["7274IS112/mv_armoredMotionUAL-74x112-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS112/mv_armoredMotionUAL-74x112-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン112番機：フリップロ",
     "FormalName_EN": "7274Series Automaton #112: Friplop",
-    "CodeName_JP": "72IS112:JKフリップフロップ-ネガティブエッヂ",
+    "CodeName_JP": "72IS112:JKフリップフロップ(ネガティブエッヂ)",
     "CodeName_EN": "72IS112:JK-FlipFlop-NegativeEdge",
     "ModelNumber": "AM-LG 7274IS112",
     "ModelNumber_RU": "АМ-ЛГ 7274ИС112",
@@ -3335,9 +3391,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -3353,9 +3407,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -3376,9 +3428,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3394,17 +3444,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 4
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 4 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚に導線と2つの出力の意匠",
@@ -3454,9 +3498,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3493,9 +3535,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3516,9 +3556,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -3584,7 +3622,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS124/mv_transformUAL-74x124"],
-      "armoredMotion_MP4Path": ["7274IS124/mv_armoredMotionUAL-74x124-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS124/mv_armoredMotionUAL-74x124-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン124番機：オシレティスト",
     "FormalName_EN": "7274Series Automaton #124: Oscillist",
@@ -3605,9 +3645,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -3623,9 +3661,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -3646,9 +3682,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3664,17 +3698,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "つま先のある足と、踵の車輪",
@@ -3687,9 +3715,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -3705,9 +3731,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -3728,9 +3752,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3767,9 +3789,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -3790,9 +3810,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -3829,9 +3847,7 @@
         "Hex": "#2E707C",
         "ColorName_JP": "メインアクセントカラー",
         "ColorName_EN": "Main Accent Color",
-        "AppliesTo": [
-          "#BodyPart_Shoulder"
-        ],
+        "AppliesTo": ["#BodyPart_Shoulder"],
         "Formation": "normalBody",
         "Note_JP": "3Dモデルに準拠",
         "Note_EN": "Based on the 3D model"
@@ -3847,6 +3863,407 @@
           "TopicValue": "74x124",
           "value_JP": "2回路電圧制御発振器",
           "value_EN": "Dual voltage-controlled oscillator",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 132 },
+    "Progress": "nowCreating",
+    "Name_JP": "シュミットナン",
+    "Name_EN": "SchmitteNan",
+    "Name_RU": "Шмиттенан",
+    "FormalName_JP": "7274オートマトン132番機：シュミットナン",
+    "FormalName_EN": "7274Series Automaton #132: SchmitteNan",
+    "CodeName_JP": "72IS132:シュミットゲートNAND",
+    "CodeName_EN": "72IS132:SchmittGateNAND",
+    "ModelNumber": "AM-LG 7274IS132",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС132",
+    "ModelName_JP": "汎用オートマトン7274IS132",
+    "ModelName_EN": "General-Purpose Automaton 7274IS132",
+    "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 132, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 51, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 267, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "状態を切り下げ/切り上げし真に欺く",
+      "LogicspecAbout_EN": "Cuts off / rounds up state values to deceive TRUE",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x132",
+          "value_JP": "4回路2入力NANDゲート（シュミットトリガ入力）",
+          "value_EN": "Quad 2-input NAND gate with Schmitt-trigger inputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 138 },
+    "Progress": "nowCreating",
+    "Name_JP": "デコ.3",
+    "Name_EN": "Dec.3",
+    "Name_RU": "Дек.3",
+    "FormalName_JP": "7274オートマトン138番機：デコ.3",
+    "FormalName_EN": "7274Series Automaton #138: Dec.3",
+    "CodeName_JP": "72IS138:3by8デコーダ",
+    "CodeName_EN": "72IS138:3by8Decoder",
+    "ModelNumber": "AM-LG 7274IS138",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС138",
+    "ModelName_JP": "汎用オートマトン7274IS138",
+    "ModelName_EN": "General-Purpose Automaton 7274IS138",
+    "Class": ["ベーシックコモンズ", "デコーディスト"],
+    "Height_cm": [
+      { "value": 135, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 50, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 271, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "3つの真偽から選択する",
+      "LogicspecAbout_EN": "Selects from three TRUE/FALSEs",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x138",
+          "value_JP": "3入力8出力デコーダ/デマルチプレクサ",
+          "value_EN": "3-to-8 line decoder/demultiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 139 },
+    "Progress": "nowCreating",
+    "Name_JP": "デコ.2",
+    "Name_EN": "Dec.2",
+    "Name_RU": "Дек.2",
+    "FormalName_JP": "7274オートマトン139番機：デコ.2",
+    "FormalName_EN": "7274Series Automaton #139: Dec.2",
+    "CodeName_JP": "72IS139:2by4デコーダ",
+    "CodeName_EN": "72IS139:2by4Decoder",
+    "ModelNumber": "AM-LG 7274IS139",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС139",
+    "ModelName_JP": "汎用オートマトン7274IS139",
+    "ModelName_EN": "General-Purpose Automaton 7274IS139",
+    "Class": ["ベーシックコモンズ", "デコーディスト"],
+    "Height_cm": [
+      { "value": 135, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 50, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 275, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "2つの真偽から選択する",
+      "LogicspecAbout_EN": "Selects from two TRUE/FALSEs",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x139",
+          "value_JP": "2回路2入力4出力デコーダ/デマルチプレクサ",
+          "value_EN": "Dual 2-to-4 line decoder/demultiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 141 },
+    "Progress": "notProceeded",
+    "SameLogica_DBLink": [
+      { "_DB": "Mobs755", "Logic": { "LogicSeries": "K155", "Num": "ID1" } }
+    ],
+    "Name_JP": "ニッキー (ラストラステクニカ産)",
+    "Name_EN": "Nixee (from LastrousTechnica)",
+    "Name_RU": "Никси",
+    "FormalName_JP": "7274ISオートマトン141番機：ニッキー (755IU[755ИУ]オートマトンID1[ИД1]番機互換)",
+    "FormalName_EN": "7274IS Series Automaton #141: Nixee(compatible 755IU[755ИУ]Series Automaton #ИД1)",
+    "ModelNumber": "AM-LG 7274IS141",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС141",
+    "ModelName_JP": "汎用オートマトン7274IS141",
+    "ModelName_EN": "General-Purpose Automaton 7274IS141",
+    "Class": ["ディスプレイスト", "ヴォルティジア"],
+    "Height_cm": [
+      { "value": 151, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 65, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 271, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "SR+" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "電熱燈を点灯させる",
+      "LogicspecAbout_EN": "Illuminates incandescent lights",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x141",
+          "value_JP": "BCDデコーダ・ニキシー管ドライバ",
+          "value_EN": "BCD decoder and Nixie tube driver",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 151 },
+    "Progress": "nowCreating",
+    "Name_JP": "セレクティスト8",
+    "Name_EN": "Selectist8",
+    "Name_RU": "Селективист8",
+    "FormalName_JP": "7274オートマトン151番機：セレクティスト8",
+    "FormalName_EN": "7274Series Automaton #151: Selectist8",
+    "CodeName_JP": "72IS151:8択セレクト",
+    "CodeName_EN": "72IS151:EightSelector",
+    "ModelNumber": "AM-LG 7274IS151",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС151",
+    "ModelName_JP": "汎用オートマトン7274IS151",
+    "ModelName_EN": "General-Purpose Automaton 7274IS151",
+    "Class": ["セレクティスト"],
+    "Height_cm": [
+      { "value": 126, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 250, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "8つの真偽を選定する",
+      "LogicspecAbout_EN": "Selects from eight TRUE/FALSEs",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x151",
+          "value_JP": "8入力マルチプレクサ",
+          "value_EN": "8-input multiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 153 },
+    "Progress": "nowCreating",
+    "Name_JP": "セレクティスト4",
+    "Name_EN": "Selectist4",
+    "Name_RU": "Селективист4",
+    "FormalName_JP": "7274オートマトン153番機：セレクティスト4",
+    "FormalName_EN": "7274Series Automaton #153: Selectist4",
+    "CodeName_JP": "72IS153:4択セレクト",
+    "CodeName_EN": "72IS153:FourSelector",
+    "ModelNumber": "AM-LG 7274IS153",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС153",
+    "ModelName_JP": "汎用オートマトン7274IS153",
+    "ModelName_EN": "General-Purpose Automaton 7274IS153",
+    "Class": ["セレクティスト"],
+    "Height_cm": [
+      { "value": 126, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 250, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "4つの真偽を選定する",
+      "LogicspecAbout_EN": "Selects from four TRUE/FALSEs",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x153",
+          "value_JP": "2回路4入力マルチプレクサ",
+          "value_EN": "Dual 4-input multiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 154 },
+    "Progress": "nowCreating",
+    "Name_JP": "デコ.4",
+    "Name_EN": "Dec.4",
+    "Name_RU": "Дек.4",
+    "FormalName_JP": "7274オートマトン154番機：デコ.4",
+    "FormalName_EN": "7274Series Automaton #154: Dec.4",
+    "CodeName_JP": "72IS154:4by16デコーダ",
+    "CodeName_EN": "72IS154:4by16Decoder",
+    "ModelNumber": "AM-LG 7274IS154",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС154",
+    "ModelName_JP": "汎用オートマトン7274IS154",
+    "ModelName_EN": "General-Purpose Automaton 7274IS154",
+    "Class": ["デコーディスト"],
+    "Height_cm": [
+      { "value": 135, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 50, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 271, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "R+" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "4つの真偽から選択する",
+      "LogicspecAbout_EN": "Selects from four TRUE/FALSEs",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x154",
+          "value_JP": "4入力16出力デコーダ/デマルチプレクサ",
+          "value_EN": "4-to-16 line decoder/demultiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 156 },
+    "Progress": "nowCreating",
+    "Name_JP": "デコープン2",
+    "Name_EN": "Decopen.2",
+    "Name_RU": "Декопен.2",
+    "FormalName_JP": "7274オートマトン156番機：デコープン2",
+    "FormalName_EN": "7274Series Automaton #156: Decopen.2",
+    "CodeName_JP": "72IS156:2by4デコーダ(オープンコレクタ)",
+    "CodeName_EN": "72IS156:2by4Decoder(OpenCollector)",
+    "ModelNumber": "AM-LG 7274IS156",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС156",
+    "ModelName_JP": "汎用オートマトン7274IS156",
+    "ModelName_EN": "General-Purpose Automaton 7274IS156",
+    "Class": ["デコーディスト"],
+    "Height_cm": [
+      { "value": 135, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 50, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 275, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "2つの真偽から選定を受領する",
+      "LogicspecAbout_EN": "Accepts selection from two TRUE/FALSEs",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x156",
+          "value_JP": "2回路2入力4出力デコーダ／デマルチプレクサ（負論理オープンコレクタ出力）",
+          "value_EN": "Dual 2-to-4 decoder/demultiplexer, active-low open-collector outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 157 },
+    "Progress": "nowCreating",
+    "Name_JP": "ビッツセレク",
+    "Name_EN": "BitSelecs",
+    "Name_RU": "БитСелекс",
+    "FormalName_JP": "7274オートマトン157番機：ビッツセレク",
+    "FormalName_EN": "7274Series Automaton #157: BitSelecs",
+    "CodeName_JP": "72IS157:2→1選択",
+    "CodeName_EN": "72IS157:2→1Selector",
+    "ModelNumber": "AM-LG 7274IS157",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС157",
+    "ModelName_JP": "汎用オートマトン7274IS157",
+    "ModelName_EN": "General-Purpose Automaton 7274IS157",
+    "Class": ["ベーシックコモンズ", "セレクティスト"],
+    "Height_cm": [
+      { "value": 126, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 250, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "2つの真偽から選定する",
+      "LogicspecAbout_EN": "Selects by two TRUE/FALSEs",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x157",
+          "value_JP": "4回路2入力マルチプレクサ",
+          "value_EN": "Quad 2-to-1 multiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 161 },
+    "Progress": "nowCreating",
+    "Name_JP": "シンクロウント",
+    "Name_EN": "Sync(r)ount",
+    "Name_RU": "Синкроунт",
+    "FormalName_JP": "7274オートマトン161番機：シンクロウント",
+    "FormalName_EN": "7274Series Automaton #161: Sync(r)ount",
+    "CodeName_JP": "72IS161:ハーフバイトシンクロカウンタ",
+    "CodeName_EN": "72IS161:HalfByteSyncCounter",
+    "ModelNumber": "AM-LG 7274IS161",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС161",
+    "ModelName_JP": "汎用オートマトン7274IS161",
+    "ModelName_EN": "General-Purpose Automaton 7274IS161",
+    "Class": ["カウンティスト"],
+    "Height_cm": [
+      { "value": 121, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 36, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 253, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "16値周期の刻みを同期して数える",
+      "LogicspecAbout_EN": "Counts pulses with synchronization in a 16-VALUED cycle",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x161",
+          "value_JP": "4ビットバイナリカウンタ（同期式、クリア・ロード付き）",
+          "value_EN": "4-bit binary counter, synchronous, with clear and load",
           "about_JP": null,
           "about_EN": null
         }
@@ -3899,22 +4316,10 @@
       { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 288, "about_JP": "武装", "about_EN": "armament unit" }
     ],
-    "Character_JP": "理論生前としており、汎用オートマトンの中ではほぼ唯一人語を理解できる",
-    "Character_EN": "Fundamentally rational in disposition, and almost the only one among the general-purpose automatons capable of understanding human language",
-    "Favor_JP": "アーケードゲーム",
-    "Favor_EN": "Arcade games",
-    "Unlike_JP": "最新世代のコンピュータ",
-    "Unlike_EN": "The latest generation of computers",
-    "Strength_JP": "知的である",
-    "Strength_EN": "Intellectually capable",
-    "Weakness_JP": "指示をするための制約が多い",
-    "Weakness_EN": "Many constraints for giving instructions",
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -3930,9 +4335,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -3953,9 +4356,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4024,9 +4425,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4063,9 +4462,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4090,10 +4487,7 @@
         "Laterality": "#Lat_Both",
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "前腕がガトリング砲になった腕",
@@ -4110,10 +4504,7 @@
         "Laterality": "#Lat_Both",
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "下腿が履帯になった脚",
@@ -4126,9 +4517,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -4224,22 +4613,10 @@
       { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 262, "about_JP": "武装", "about_EN": "armament unit" }
     ],
-    "Character_JP": "とても礼儀正しく、躾にとても従順",
-    "Character_EN": "Extremely polite and highly obedient to training",
-    "Favor_JP": "アリスメティアに該当する汎用オートマトン",
-    "Favor_EN": "General-purpose automatons corresponding to the Arithmetica series",
-    "Unlike_JP": "ブラックボックス",
-    "Unlike_EN": "Black boxes",
-    "Strength_JP": "整理が得意",
-    "Strength_EN": "Skilled at organizing",
-    "Weakness_JP": "単体行動や自己判断が苦手",
-    "Weakness_EN": "Poor at acting alone or making independent judgments",
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -4255,9 +4632,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -4278,9 +4653,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4300,10 +4673,7 @@
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 4
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 4 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "四脚で移動する",
@@ -4353,9 +4723,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4392,9 +4760,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4415,9 +4781,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -4483,7 +4847,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS189/mv_transformUAL-74x189"],
-      "armoredMotion_MP4Path": ["7274IS189/mv_armoredMotionUAL-74x189-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS189/mv_armoredMotionUAL-74x189-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン189番機：トラムス",
     "FormalName_EN": "7274Series Automaton #189: T-RamS",
@@ -4504,9 +4870,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -4522,9 +4886,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -4545,9 +4907,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4563,17 +4923,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 4
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 4 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚に2輪ずつの車輪",
@@ -4586,9 +4940,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -4604,9 +4956,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -4627,9 +4977,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4666,9 +5014,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4689,9 +5035,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -4739,6 +5083,134 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 191 },
+    "Progress": "nowCreating",
+    "Name_JP": "エッヂチェイサー",
+    "Name_EN": "EdgeChaser",
+    "Name_RU": "ЭджЧейсер",
+    "FormalName_JP": "7274オートマトン191番機：エッヂチェイサー",
+    "FormalName_EN": "7274Series Automaton #191: EdgeChaser",
+    "CodeName_JP": "72IS191:アップ/ダウンシンクロカウンタ",
+    "CodeName_EN": "72IS191:Up/DownSyncCounter",
+    "ModelNumber": "AM-LG 7274IS191",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС191",
+    "ModelName_JP": "汎用オートマトン7274IS191",
+    "ModelName_EN": "General-Purpose Automaton 7274IS191",
+    "Class": ["カウンティスト"],
+    "Height_cm": [
+      { "value": 129, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 44, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 257, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "切り上がり/切り下がりを追う",
+      "LogicspecAbout_EN": "Counts pulses in a 16-VALUED cycle",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x191",
+          "value_JP": "同期式アップ/ダウンバイナリカウンタ",
+          "value_EN": "Synchronous up/down binary counter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 193 },
+    "Progress": "nowCreating",
+    "Name_JP": "エッヂクロウント",
+    "Name_EN": "EdgeCrount",
+    "Name_RU": "ЭджКроунт",
+    "FormalName_JP": "7274オートマトン193番機：エッヂクロウント",
+    "FormalName_EN": "7274Series Automaton #193: EdgeCrount",
+    "CodeName_JP": "72IS193:エッヂシンクロカウンタ",
+    "CodeName_EN": "72IS193:EdgeSyncCounter",
+    "ModelNumber": "AM-LG 7274IS193",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС193",
+    "ModelName_JP": "汎用オートマトン7274IS193",
+    "ModelName_EN": "General-Purpose Automaton 7274IS193",
+    "Class": ["カウンティスト"],
+    "Height_cm": [
+      { "value": 121, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 36, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 253, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "R" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "切り上がり/切り下がりを同期して追う",
+      "LogicspecAbout_EN": "Counts pulses with synchronization in a 16-VALUED cycle",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x193",
+          "value_JP": "同期式アップ/ダウンバイナリカウンタ",
+          "value_EN": "Synchronous up/down binary counter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 221 },
+    "Progress": "nowCreating",
+    "Name_JP": "バイヴ",
+    "Name_EN": "Biv",
+    "Name_RU": "Бив",
+    "FormalName_JP": "7274オートマトン221番機：バイヴ",
+    "FormalName_EN": "7274Series Automaton #221: Biv",
+    "CodeName_JP": "72IS221:単安定マルチバイブレータ",
+    "CodeName_EN": "72IS221:MonostableMultivibrator",
+    "ModelNumber": "AM-LG 7274IS221",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС221",
+    "ModelName_JP": "汎用オートマトン7274IS221",
+    "ModelName_EN": "General-Purpose Automaton 7274IS221",
+    "Class": ["ヴォルティジア"],
+    "Height_cm": [
+      {
+        "value": 161,
+        "about_JP": "武装時（背中の砲台を除く）",
+        "about_EN": "armored (excluding the rear turret)"
+      },
+      {
+        "value": 181,
+        "about_JP": "武装時（背中の砲台を含む）",
+        "about_EN": "armored (including the rear turret)"
+      },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 269, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "R" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "安定振動する",
+      "LogicspecAbout_EN": "Oscillates stably",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x221",
+          "value_JP": "2回路単安定マルチバイブレータ",
+          "value_EN": "Dual monostable multivibrator",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 225 },
     "Progress": "stillTentative",
     "Name_JP": "ファイフォ",
@@ -4757,7 +5229,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS225/mv_transformUAL-74x225"],
-      "armoredMotion_MP4Path": ["7274IS225/mv_armoredMotionUAL-74x225-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS225/mv_armoredMotionUAL-74x225-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン225番機：ファイフォ",
     "FormalName_EN": "7274Series Automaton #225: Fifo",
@@ -4778,9 +5252,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -4796,9 +5268,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -4819,9 +5289,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4837,17 +5305,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "左右の足の車輪と、後ろに1輪の車輪",
@@ -4860,9 +5322,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -4878,9 +5338,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -4901,9 +5359,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4940,9 +5396,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -4963,9 +5417,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -5013,6 +5465,236 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 238 },
+    "Progress": "nowCreating",
+    "Name_JP": "デコ.3 Mk.2",
+    "Name_EN": "Dec.3 Mk.2",
+    "Name_RU": "Дек.3 Мк.2",
+    "FormalName_JP": "7274オートマトン238番機：デコ.3 Mk.2",
+    "FormalName_EN": "7274Series Automaton #238: Dec.3 Mk.2",
+    "CodeName_JP": "72IS238:3by8デコーダ",
+    "CodeName_EN": "72IS238:3by8Decoder",
+    "ModelNumber": "AM-LG 7274IS238",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС238",
+    "ModelName_JP": "汎用オートマトン7274IS238",
+    "ModelName_EN": "General-Purpose Automaton 7274IS238",
+    "Class": ["デコーディスト"],
+    "Height_cm": [
+      { "value": 135, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 50, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 271, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "R" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "3つの真偽から選択する",
+      "LogicspecAbout_EN": "Selects from three TRUE/FALSEs",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x238",
+          "value_JP": "3入力8出力デコーダ/デマルチプレクサ",
+          "value_EN": "3-to-8 line decoder/demultiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 240 },
+    "Progress": "nowCreating",
+    "Name_JP": "インバッファライン Mk.1",
+    "Name_EN": "InvufferLine Mk.1",
+    "Name_RU": "Инвуфферлайн Мк.1",
+    "FormalName_JP": "7274オートマトン240番機：インバッファライン Mk.1",
+    "FormalName_EN": "7274Series Automaton #240: InvufferLine Mk.1",
+    "CodeName_JP": "72IS240:バッファライン(インバーテッドトライステート)",
+    "CodeName_EN": "72IS240:BufferLine (Inverted Tri-State)",
+    "ModelNumber": "AM-LG 7274IS240",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС240",
+    "ModelName_JP": "汎用オートマトン7274IS240",
+    "ModelName_EN": "General-Purpose Automaton 7274IS240",
+    "Class": ["ベーシックバッファーズ"],
+    "Height_cm": [
+      { "value": 103, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x240",
+          "value_JP": "8回路バッファ/ラインドライバ（反転、3状態出力）",
+          "value_EN": "Octal buffer/line driver, inverting, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 241 },
+    "Progress": "nowCreating",
+    "Name_JP": "バッファライン Mk.1",
+    "Name_EN": "BufferLine Mk.1",
+    "Name_RU": "Буфферлайн Мк.1",
+    "FormalName_JP": "7274オートマトン241番機：バッファライン Mk.1",
+    "FormalName_EN": "7274Series Automaton #241: BufferLine Mk.1",
+    "CodeName_JP": "72IS241:バッファライン(アンインバーテッドトライステート) Mk.1",
+    "CodeName_EN": "72IS241:BufferLine (Uninverted Tri-State) Mk.1",
+    "ModelNumber": "AM-LG 7274IS241",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС241",
+    "ModelName_JP": "汎用オートマトン7274IS241",
+    "ModelName_EN": "General-Purpose Automaton 7274IS241",
+    "Class": ["ベーシックバッファーズ"],
+    "Height_cm": [
+      { "value": 103, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x241",
+          "value_JP": "8回路バッファ/ラインドライバ（非反転、3状態出力）",
+          "value_EN": "Octal buffer/line driver, non-inverting, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 244 },
+    "Progress": "nowCreating",
+    "Name_JP": "バッファライン Mk.2",
+    "Name_EN": "BufferLine Mk.2",
+    "Name_RU": "Буфферлайн Мк.2",
+    "FormalName_JP": "7274オートマトン244番機：バッファライン Mk.2",
+    "FormalName_EN": "7274Series Automaton #244: BufferLine Mk.2",
+    "CodeName_JP": "72IS244:バッファライン(アンインバーテッドトライステート) Mk.2",
+    "CodeName_EN": "72IS244:BufferLine (Uninverted Tri-State) Mk.2",
+    "ModelNumber": "AM-LG 7274IS244",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС244",
+    "ModelName_JP": "汎用オートマトン7274IS244",
+    "ModelName_EN": "General-Purpose Automaton 7274IS244",
+    "Class": ["ベーシックバッファーズ"],
+    "Height_cm": [
+      { "value": 103, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x244",
+          "value_JP": "8回路バッファ/ラインドライバ（非反転、3状態出力）",
+          "value_EN": "Octal buffer/line driver, non-inverting, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 245 },
+    "Progress": "nowCreating",
+    "Name_JP": "バイトランシヴ",
+    "Name_EN": "Byt'ransceiv",
+    "Name_RU": "Байтрансив",
+    "FormalName_JP": "7274オートマトン245番機：バイトランシヴ",
+    "FormalName_EN": "7274Series Automaton #245: Byt'ransceiv",
+    "CodeName_JP": "72IS245:バイトバストランシーバ(トライステーテッド)",
+    "CodeName_EN": "72IS245:ByteBusTransceiver (Tri-State)",
+    "ModelNumber": "AM-LG 7274IS245",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС245",
+    "ModelName_JP": "汎用オートマトン7274IS245",
+    "ModelName_EN": "General-Purpose Automaton 7274IS245",
+    "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 111, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 47, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 285, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x245",
+          "value_JP": "8ビットバストランシーバ（3状態出力）",
+          "value_EN": "Octal bus transceiver, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 257 },
+    "Progress": "nowCreating",
+    "Name_JP": "マルプレク",
+    "Name_EN": "Mul'plex",
+    "Name_RU": "Малплекс",
+    "FormalName_JP": "7274オートマトン257番機：マルプレク",
+    "FormalName_EN": "7274Series Automaton #257: Mul'plex",
+    "CodeName_JP": "72IS257:デュアルマルチプレクサ(トライステート)",
+    "CodeName_EN": "72IS257:DualMultiplexer(Tri-State)",
+    "ModelNumber": "AM-LG 7274IS257",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС257",
+    "ModelName_JP": "汎用オートマトン7274IS257",
+    "ModelName_EN": "General-Purpose Automaton 7274IS257",
+    "Class": ["セレクティスト"],
+    "Height_cm": [
+      { "value": 126, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 250, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N+" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "2つの真偽から選定する",
+      "LogicspecAbout_EN": "Selects by two TRUE/FALSEs",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x257",
+          "value_JP": "4回路2入力マルチプレクサ（3状態出力）",
+          "value_EN": "Quad 2-to-1 multiplexer with 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 273 },
     "Progress": "stillTentative",
     "Name_JP": "オクトフリッパー",
@@ -5032,7 +5714,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS273/mv_transformUAL-74x273"],
-      "armoredMotion_MP4Path": ["7274IS273/mv_armoredMotionUAL-74x273-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS273/mv_armoredMotionUAL-74x273-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン273番機：オクトフリッパー",
     "FormalName_EN": "7274Series Automaton #273: Octoflipper",
@@ -5054,9 +5738,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5072,9 +5754,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -5095,9 +5775,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5113,17 +5791,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 4
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 4 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚に2輪ずつの車輪",
@@ -5173,9 +5845,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5212,9 +5882,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5235,9 +5903,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -5303,7 +5969,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS280/mv_transformUAL-74x280"],
-      "armoredMotion_MP4Path": ["7274IS280/mv_armoredMotionUAL-74x280-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS280/mv_armoredMotionUAL-74x280-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン280番機：パリティスト512",
     "FormalName_EN": "7274Series Automaton #280: Parityist512",
@@ -5324,9 +5992,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5342,9 +6008,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -5365,9 +6029,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5383,17 +6045,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 3
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 3 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "各脚の先に輪形のホバー装置",
@@ -5406,9 +6062,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -5424,9 +6078,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -5447,9 +6099,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5486,9 +6136,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5509,9 +6157,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -5559,6 +6205,162 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 283 },
+    "Progress": "nowCreating",
+    "Name_JP": "ハーヴアド",
+    "Name_EN": "Halvadd",
+    "Name_RU": "Халвадд",
+    "FormalName_JP": "7274オートマトン283番機：ハーヴアド",
+    "FormalName_EN": "7274Series Automaton #283: Halvadd",
+    "CodeName_JP": "72IS283:ハーフバイトフルアダー",
+    "CodeName_EN": "72IS283:HalfByteFullAdder",
+    "ModelNumber": "AM-LG 7274IS283",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС283",
+    "ModelName_JP": "汎用オートマトン7274IS283",
+    "ModelName_EN": "General-Purpose Automaton 7274IS283",
+    "Class": ["アリスメティカ"],
+    "Height_cm": [
+      { "value": 154, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 273, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "16値を加算する。桁上げを次のロジカに伝播させる",
+      "LogicspecAbout_EN": "Adds 16-VALUED inputs and propagates the carry to the next logica",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x283",
+          "value_JP": "4ビットバイナリ全加算器",
+          "value_EN": "4-bit binary full adder",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 284 },
+    "Progress": "nowCreating",
+    "Name_JP": "アップマルタ",
+    "Name_EN": "UpMulter",
+    "Name_RU": "Апмалтер",
+    "FormalName_JP": "7274オートマトン284番機：アップマルタ",
+    "FormalName_EN": "7274Series Automaton #284: UpMulter",
+    "CodeName_JP": "72IS284:アッパーマルティプル",
+    "CodeName_EN": "72IS284:UpperMultiplication",
+    "ModelNumber": "AM-LG 7274IS284",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС284",
+    "ModelName_JP": "汎用オートマトン7274IS284",
+    "ModelName_EN": "General-Purpose Automaton 7274IS284",
+    "Class": ["アリスメティカ"],
+    "Height_cm": [
+      { "value": 154, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 275, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "UR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "16値を乗算する。小数部はロマルタ(285番機)が担う",
+      "LogicspecAbout_EN": "Multiplies 16-VALUED inputs. The Lower is handled by LowMulter(#285)",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x284",
+          "value_JP": "4×4並列バイナリ乗算器（積の上位4ビット）",
+          "value_EN": "4x4 parallel binary multiplier (high 4 bits)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 285 },
+    "Progress": "nowCreating",
+    "Name_JP": "ロマルタ",
+    "Name_EN": "LowMulter",
+    "Name_RU": "Лоумалтер",
+    "FormalName_JP": "7274オートマトン285番機：ロマルタ",
+    "FormalName_EN": "7274Series Automaton #285: LowMulter",
+    "CodeName_JP": "72IS285:ロウワーマルティプル",
+    "CodeName_EN": "72IS285:LowerMultiplication",
+    "ModelNumber": "AM-LG 7274IS285",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС285",
+    "ModelName_JP": "汎用オートマトン7274IS285",
+    "ModelName_EN": "General-Purpose Automaton 7274IS285",
+    "Class": ["アリスメティカ"],
+    "Height_cm": [
+      { "value": 154, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 275, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "UR" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "16値を乗算する。整数部はアップマルタ(284番機)が担う",
+      "LogicspecAbout_EN": "Multiplies 16-VALUED inputs. The Upper is handled by UpMulter(#284)",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x285",
+          "value_JP": "4×4並列バイナリ乗算器（積の下位4ビット）",
+          "value_EN": "4x4 parallel binary multiplier (low 4 bits)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 374 },
+    "Progress": "nowCreating",
+    "Name_JP": "トロップ",
+    "Name_EN": "Trlop",
+    "Name_RU": "Трлоп",
+    "FormalName_JP": "7274オートマトン374番機：トロップ",
+    "FormalName_EN": "7274Series Automaton #374: Trlop",
+    "CodeName_JP": "72IS374:トライステートフリップフロップ(ポジティブエッヂ)",
+    "CodeName_EN": "72IS374:Tri-StateFlipFlop(PositiveEdge)",
+    "ModelNumber": "AM-LG 7274IS374",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС374",
+    "ModelName_JP": "汎用オートマトン7274IS374",
+    "ModelName_EN": "General-Purpose Automaton 7274IS374",
+    "Class": ["ベーシックコモンズ", "メモリカ"],
+    "Height_cm": [
+      { "value": 154, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 64, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 264, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x374",
+          "value_JP": "8ビットD型フリップフロップ（3状態出力）",
+          "value_EN": "Octal D-type flip-flop, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 381 },
     "Progress": "stillTentative",
     "Name_JP": "アリス Mk.2",
@@ -5577,7 +6379,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS381/mv_transformUAL-74x381"],
-      "armoredMotion_MP4Path": ["7274IS381/mv_armoredMotionUAL-74x381-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS381/mv_armoredMotionUAL-74x381-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン381番機：アリス Mk.2",
     "FormalName_EN": "7274Series Automaton #381: Arith Mk.2",
@@ -5598,9 +6402,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5616,9 +6418,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -5639,9 +6439,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5657,10 +6455,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Arm",
-          "#BodyPart_Leg"
-        ],
+        "BodyPart": ["#BodyPart_Arm", "#BodyPart_Leg"],
         "Laterality": "#Lat_Both",
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5676,9 +6471,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -5694,9 +6487,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -5717,9 +6508,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5756,9 +6545,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5779,9 +6566,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -5797,16 +6582,11 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Arm"
-        ],
+        "BodyPart": ["#BodyPart_Arm"],
         "Laterality": "#Lat_Both",
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "前腕がガトリング砲になった腕",
@@ -5819,17 +6599,11 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": "#Lat_Both",
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 2
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 2 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "下腿が履帯になった脚",
@@ -5893,7 +6667,9 @@
     },
     "MP4s": {
       "transform_MP4Path": ["7274IS382/mv_transformUAL-74x382"],
-      "armoredMotion_MP4Path": ["7274IS382/mv_armoredMotionUAL-74x382-coremodeBay"]
+      "armoredMotion_MP4Path": [
+        "7274IS382/mv_armoredMotionUAL-74x382-coremodeBay"
+      ]
     },
     "FormalName_JP": "7274オートマトン382番機：ルッカ Mk.2",
     "FormalName_EN": "7274Series Automaton #382: Lukka Mk.2",
@@ -5914,9 +6690,7 @@
     "AppearanceDetail": [
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
@@ -5932,9 +6706,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Eye"
-        ],
+        "BodyPart": ["#BodyPart_Eye"],
         "Laterality": "#Lat_Front",
         "DesignElement": null,
         "Attrs": [
@@ -5955,9 +6727,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Chest"
-        ],
+        "BodyPart": ["#BodyPart_Chest"],
         "Laterality": "#Lat_Front",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -5973,17 +6743,11 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Leg",
-          "#BodyPart_Foot"
-        ],
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
         "Laterality": null,
         "DesignElement": "#Element_BodyType",
         "Attrs": [
-          {
-            "AttrLabel": "#DesignAttr_Count",
-            "value_Num": 4
-          },
+          { "AttrLabel": "#DesignAttr_Count", "value_Num": 4 },
           {
             "AttrLabel": "#DesignAttr_Shape",
             "value_JP": "四脚で移動する",
@@ -5996,9 +6760,7 @@
       },
       {
         "Formation": "normalBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -6014,9 +6776,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Tag",
         "Attrs": [
@@ -6037,9 +6797,7 @@
       },
       {
         "Formation": null,
-        "BodyPart": [
-          "#BodyPart_Head"
-        ],
+        "BodyPart": ["#BodyPart_Head"],
         "Laterality": "#Lat_Upper",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -6076,9 +6834,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Left",
         "DesignElement": "#Element_Emblem",
         "Attrs": [
@@ -6099,9 +6855,7 @@
       },
       {
         "Formation": "armoredBody",
-        "BodyPart": [
-          "#BodyPart_Shoulder"
-        ],
+        "BodyPart": ["#BodyPart_Shoulder"],
         "Laterality": "#Lat_Right",
         "DesignElement": "#Element_NumberMark",
         "Attrs": [
@@ -6142,6 +6896,274 @@
           "TopicValue": "74x382",
           "value_JP": "4ビット算術論理演算装置（ALU、リップルキャリー・オーバーフロー出力付き）",
           "value_EN": "4-bit arithmetic logic unit(ALU), ripple carry and overflow outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 393 },
+    "Progress": "nowCreating",
+    "Name_JP": "リップ・カウンタフ",
+    "Name_EN": "Riples.Count-ef",
+    "Name_RU": "Риплс.Каунт-эф",
+    "FormalName_JP": "7274オートマトン393番機：リップ・カウンタフ",
+    "FormalName_EN": "7274Series Automaton #393: Riples.Count-ef",
+    "CodeName_JP": "72IS393:ハーフバイトカウンター Mk.2",
+    "CodeName_EN": "72IS393:HalfByteCounter Mk.2",
+    "ModelNumber": "AM-LG 7274IS393",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС393",
+    "ModelName_JP": "汎用オートマトン7274IS393",
+    "ModelName_EN": "General-Purpose Automaton 7274IS393",
+    "Class": ["ベーシックコモンズ", "カウンティスト"],
+    "Height_cm": [
+      { "value": 146, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 61, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 253, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "16値周期の刻みを数える",
+      "LogicspecAbout_EN": "Counts pulses in a 16-VALUED cycle",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x393",
+          "value_JP": "2回路4ビットバイナリカウンタ",
+          "value_EN": "Dual 4-bit binary counter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 521 },
+    "Progress": "nowCreating",
+    "Name_JP": "マッチコンプ",
+    "Name_EN": "MatchComps",
+    "Name_RU": "МатчКомпс",
+    "FormalName_JP": "7274オートマトン521番機：マッチコンプ",
+    "FormalName_EN": "7274Series Automaton #521: MatchComps",
+    "CodeName_JP": "72IS521:バイトマッチコンペア",
+    "CodeName_EN": "72IS521:ByteMatchCompare",
+    "ModelNumber": "AM-LG 7274IS521",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС521",
+    "ModelName_JP": "汎用オートマトン7274IS521",
+    "ModelName_EN": "General-Purpose Automaton 7274IS521",
+    "Class": ["ジャッチャー"],
+    "Height_cm": [
+      { "value": 144, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 60, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 241, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "R" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "1語の一致を比較する",
+      "LogicspecAbout_EN": "Compares a single BYTE for equality",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x521",
+          "value_JP": "8ビット一致比較器（一致でL、トーテムポール出力、Q入力にプルアップなし）",
+          "value_EN": "8-bit equality comparator, active-low totem-pole match output, no Q-input pull-ups",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 540 },
+    "Progress": "nowCreating",
+    "Name_JP": "インバッファライン Mk.2",
+    "Name_EN": "InvufferLine Mk.2",
+    "Name_RU": "Инвуфферлайн Мк.2",
+    "FormalName_JP": "7274オートマトン540番機：インバッファライン Mk.2",
+    "FormalName_EN": "7274Series Automaton #540: InvufferLine Mk.2",
+    "CodeName_JP": "72IS540:バッファライン(インバーテッドトライステート) Mk.2",
+    "CodeName_EN": "72IS540:BufferLine (Inverted Tri-State) Mk.2",
+    "ModelNumber": "AM-LG 7274IS540",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС540",
+    "ModelName_JP": "汎用オートマトン7274IS540",
+    "ModelName_EN": "General-Purpose Automaton 7274IS540",
+    "Class": ["ベーシックバッファーズ"],
+    "Height_cm": [
+      { "value": 103, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "N+" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x540",
+          "value_JP": "8回路バッファ/ラインドライバ（反転、3状態出力）",
+          "value_EN": "Octal buffer/line driver, inverting, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 541 },
+    "Progress": "nowCreating",
+    "Name_JP": "バッファライン Mk.3",
+    "Name_EN": "BufferLine Mk.3",
+    "Name_RU": "Буфферлайн Мк.3",
+    "FormalName_JP": "7274オートマトン541番機：バッファライン Mk.3",
+    "FormalName_EN": "7274Series Automaton #541: BufferLine Mk.3",
+    "CodeName_JP": "72IS541:バッファライン(アンインバーテッドトライステート) Mk.3",
+    "CodeName_EN": "72IS541:BufferLine (Uninverted Tri-State) Mk.3",
+    "ModelNumber": "AM-LG 7274IS541",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС541",
+    "ModelName_JP": "汎用オートマトン7274IS541",
+    "ModelName_EN": "General-Purpose Automaton 7274IS541",
+    "Class": ["ベーシックバッファーズ"],
+    "Height_cm": [
+      { "value": 103, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N+" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x541",
+          "value_JP": "8回路バッファ/ラインドライバ（非反転、3状態出力）",
+          "value_EN": "Octal buffer/line driver, non-inverting, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 573 },
+    "Progress": "nowCreating",
+    "Name_JP": "トランスパラッチ",
+    "Name_EN": "Transparlatch",
+    "Name_RU": "Транспаралэтч",
+    "FormalName_JP": "7274オートマトン573番機：トランスパラッチ",
+    "FormalName_EN": "7274Series Automaton #573: Transparlatch",
+    "CodeName_JP": "72IS573:トライステート透過ラッチ",
+    "CodeName_EN": "72IS573:TriStateTransparentLatch",
+    "ModelNumber": "AM-LG 7274IS573",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС573",
+    "ModelName_JP": "汎用オートマトン7274IS573",
+    "ModelName_EN": "General-Purpose Automaton 7274IS573",
+    "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 154, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 64, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 265, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x573",
+          "value_JP": "8ビットトランスペアレントラッチ（3状態出力）",
+          "value_EN": "Octal transparent latch, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 574 },
+    "Progress": "nowCreating",
+    "Name_JP": "トラバディップ",
+    "Name_EN": "TreByDFFlip",
+    "Name_RU": "ТреБайДФФлип",
+    "FormalName_JP": "7274オートマトン574番機：トラバディップ",
+    "FormalName_EN": "7274Series Automaton #574: TreByDFFlip",
+    "CodeName_JP": "72IS574:トライステートオクタルDフリップフロップ(ポジティブエッジ)",
+    "CodeName_EN": "72IS574:TriStateOctalDFlipFlop-PositiveEdge",
+    "ModelNumber": "AM-LG 7274IS574",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС574",
+    "ModelName_JP": "汎用オートマトン7274IS574",
+    "ModelName_EN": "General-Purpose Automaton 7274IS574",
+    "Class": ["ベーシックコモンズ", "メモリカ"],
+    "Height_cm": [
+      { "value": 154, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 64, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 265, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x574",
+          "value_JP": "8ビットD型フリップフロップ（3状態出力）",
+          "value_EN": "Octal D-type flip-flop, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "74x", "Num": 760 },
+    "Progress": "nowCreating",
+    "Name_JP": "バイトライン",
+    "Name_EN": "ByteLine",
+    "Name_RU": "Байтлайн",
+    "FormalName_JP": "7274オートマトン760番機：バイトライン",
+    "FormalName_EN": "7274Series Automaton #760: ByteLine",
+    "CodeName_JP": "72IS760:バイトラインドライバ",
+    "CodeName_EN": "72IS760:UninvertedQuadOC",
+    "ModelNumber": "AM-LG 7274IS760",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС760",
+    "ModelName_JP": "汎用オートマトン7274IS760",
+    "ModelName_EN": "General-Purpose Automaton 7274IS760",
+    "Class": ["ベーシックバッファーズ"],
+    "Height_cm": [
+      { "value": 103, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": null,
+    "ExistingRarity": { "Rarity": "R" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x760",
+          "value_JP": "8ビット バッファ/ラインドライバ（非反転、オープンコレクタ）",
+          "value_EN": "Octal buffer/line driver, non-inverting, open-collector",
           "about_JP": null,
           "about_EN": null
         }
