@@ -256,6 +256,43 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": "04" },
+    "Progress": "nowCreating",
+    "Name_JP": "ノッター",
+    "Name_EN": "Notter",
+    "Name_RU": "Ноттер",
+    "FormalName_JP": "7274オートマトン04番機：ノッター",
+    "FormalName_EN": "7274Series Automaton #04: Notter",
+    "CodeName_JP": "72IS04:NOT/インバート",
+    "CodeName_EN": "72IS04:NOT/Invert",
+    "ModelNumber": "AM-LG 7274IS04",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС04",
+    "ModelName_JP": "汎用オートマトン7274IS04",
+    "ModelName_EN": "General-Purpose Automaton 7274IS04",
+    "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 131, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 56, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 244, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x04",
+          "value_JP": "6回路NOTゲート / 6回路インバータ",
+          "value_EN": "Hex inverter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": "05" },
     "Progress": "stillTentative",
     "Name_JP": "インベルト",
@@ -1025,7 +1062,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 10 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "トラナン",
     "Name_EN": "TreNan",
     "Name_RU": "Тренан",
@@ -1038,11 +1075,19 @@
     "ModelName_JP": "汎用オートマトン7274IS10",
     "ModelName_EN": "General-Purpose Automaton 7274IS10",
     "Class": ["ベーシックコモンズ"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 143, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 73, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 245, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "3つの真を集め偽に欺く",
+      "LogicspecAbout_EN": "Collects three TRUE and deceives into FALSE",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -2349,7 +2394,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 32 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "ディロア",
     "Name_EN": "DiOR",
     "Name_RU": "Диор",
@@ -2362,11 +2407,19 @@
     "ModelName_JP": "汎用オートマトン7274IS32",
     "ModelName_EN": "General-Purpose Automaton 7274IS32",
     "Class": ["ベーシックコモンズ"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 145, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 56, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 250, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "偽を真に雪ぐ",
+      "LogicspecAbout_EN": "Deceives FALSE states into TRUE",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -2445,7 +2498,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 74 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "ディフリップ",
     "Name_EN": "D-Frip",
     "Name_RU": "Д-Фрип",
@@ -2458,11 +2511,28 @@
     "ModelName_JP": "汎用オートマトン7274IS74",
     "ModelName_EN": "General-Purpose Automaton 7274IS74",
     "Class": ["ベーシックコモンズ", "メモリカ"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      {
+        "value": 161,
+        "about_JP": "武装時（両腕の肩部を除く）",
+        "about_EN": "armored (excluding the shoulder parts of both arms)"
+      },
+      {
+        "value": 181,
+        "about_JP": "武装時（両腕の肩部を含む）",
+        "about_EN": "armored (including the shoulder parts of both arms)"
+      },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 274, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽状態を設定・保存する",
+      "LogicspecAbout_EN": "Sets and stores TRUE/FALSE states",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -3239,7 +3309,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 109 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "ジェクリップ",
     "Name_EN": "JK'lop",
     "Name_RU": "Джеклип",
@@ -3252,11 +3322,19 @@
     "ModelName_JP": "汎用オートマトン7274IS109",
     "ModelName_EN": "General-Purpose Automaton 7274IS109",
     "Class": ["メモリカ"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 161, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 269, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "R" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "真偽状態を設定・保存する",
+      "LogicspecAbout_EN": "Sets and stores TRUE/FALSE states",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -3793,7 +3871,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 132 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "シュミットナン",
     "Name_EN": "SchmitteNan",
     "Name_RU": "Шмиттенан",
@@ -3806,11 +3884,19 @@
     "ModelName_JP": "汎用オートマトン7274IS132",
     "ModelName_EN": "General-Purpose Automaton 7274IS132",
     "Class": ["ベーシックコモンズ"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 132, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 51, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 267, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "状態を切り下げ/切り上げし真に欺く",
+      "LogicspecAbout_EN": "Cuts off / rounds up state values to deceive TRUE",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -3825,7 +3911,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 138 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "デコ.3",
     "Name_EN": "Dec.3",
     "Name_RU": "Дек.3",
@@ -3837,12 +3923,20 @@
     "ModelNumber_RU": "АМ-ЛГ 7274ИС138",
     "ModelName_JP": "汎用オートマトン7274IS138",
     "ModelName_EN": "General-Purpose Automaton 7274IS138",
-    "Class": ["デコーディスト"],
-    "Height_cm": ["デコーディスト"],
-    "Weight_kg": [],
+    "Class": ["ベーシックコモンズ", "デコーディスト"],
+    "Height_cm": [
+      { "value": 135, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 50, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 271, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "3つの真偽から選択する",
+      "LogicspecAbout_EN": "Selects from three TRUE/FALSEs",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -3857,7 +3951,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 139 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "デコ.2",
     "Name_EN": "Dec.2",
     "Name_RU": "Дек.2",
@@ -3869,12 +3963,20 @@
     "ModelNumber_RU": "АМ-ЛГ 7274ИС139",
     "ModelName_JP": "汎用オートマトン7274IS139",
     "ModelName_EN": "General-Purpose Automaton 7274IS139",
-    "Class": ["デコーディスト"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Class": ["ベーシックコモンズ", "デコーディスト"],
+    "Height_cm": [
+      { "value": 135, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 50, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 275, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "2つの真偽から選択する",
+      "LogicspecAbout_EN": "Selects from two TRUE/FALSEs",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -3888,7 +3990,7 @@
     }
   },
   {
-    "Logic": { "LogicSeries": "74x", "Num": "141" },
+    "Logic": { "LogicSeries": "74x", "Num": 141 },
     "Progress": "notProceeded",
     "SameLogica_DBLink": [
       { "_DB": "Mobs755", "Logic": { "LogicSeries": "K155", "Num": "ID1" } }
@@ -3930,7 +4032,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 151 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "セレクティスト8",
     "Name_EN": "Selectist8",
     "Name_RU": "Селективист8",
@@ -3943,11 +4045,19 @@
     "ModelName_JP": "汎用オートマトン7274IS151",
     "ModelName_EN": "General-Purpose Automaton 7274IS151",
     "Class": ["セレクティスト"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 126, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 250, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "8つの真偽を選定する",
+      "LogicspecAbout_EN": "Selects from eight TRUE/FALSEs",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -3962,7 +4072,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 153 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "セレクティスト4",
     "Name_EN": "Selectist4",
     "Name_RU": "Селективист4",
@@ -3975,9 +4085,19 @@
     "ModelName_JP": "汎用オートマトン7274IS153",
     "ModelName_EN": "General-Purpose Automaton 7274IS153",
     "Class": ["セレクティスト"],
+    "Height_cm": [
+      { "value": 126, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 250, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "4つの真偽を選定する",
+      "LogicspecAbout_EN": "Selects from four TRUE/FALSEs",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -3992,7 +4112,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 154 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "デコ.4",
     "Name_EN": "Dec.4",
     "Name_RU": "Дек.4",
@@ -4005,9 +4125,19 @@
     "ModelName_JP": "汎用オートマトン7274IS154",
     "ModelName_EN": "General-Purpose Automaton 7274IS154",
     "Class": ["デコーディスト"],
+    "Height_cm": [
+      { "value": 135, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 50, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 271, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "R+" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "4つの真偽から選択する",
+      "LogicspecAbout_EN": "Selects from four TRUE/FALSEs",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -4022,7 +4152,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 156 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "デコープン2",
     "Name_EN": "Decopen.2",
     "Name_RU": "Декопен.2",
@@ -4035,9 +4165,19 @@
     "ModelName_JP": "汎用オートマトン7274IS156",
     "ModelName_EN": "General-Purpose Automaton 7274IS156",
     "Class": ["デコーディスト"],
+    "Height_cm": [
+      { "value": 135, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 50, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 275, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "2つの真偽から選定を受領する",
+      "LogicspecAbout_EN": "Accepts selection from two TRUE/FALSEs",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -4052,7 +4192,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 157 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "ビッツセレク",
     "Name_EN": "BitSelecs",
     "Name_RU": "БитСелекс",
@@ -4064,10 +4204,20 @@
     "ModelNumber_RU": "АМ-ЛГ 7274ИС157",
     "ModelName_JP": "汎用オートマトン7274IS157",
     "ModelName_EN": "General-Purpose Automaton 7274IS157",
-    "Class": ["セレクティスト"],
+    "Class": ["ベーシックコモンズ", "セレクティスト"],
+    "Height_cm": [
+      { "value": 126, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 250, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "2つの真偽から選定する",
+      "LogicspecAbout_EN": "Selects by two TRUE/FALSEs",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -4082,7 +4232,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 161 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "シンクロウント",
     "Name_EN": "Sync(r)ount",
     "Name_RU": "Синкроунт",
@@ -4096,8 +4246,8 @@
     "ModelName_EN": "General-Purpose Automaton 7274IS161",
     "Class": ["カウンティスト"],
     "Height_cm": [
-      { "value": 146, "about_JP": "武装時", "about_EN": "armored" },
-      { "value": 61, "about_JP": "非武装時", "about_EN": "unarmored" }
+      { "value": 121, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 36, "about_JP": "非武装時", "about_EN": "unarmored" }
     ],
     "Weight_kg": [
       { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
@@ -4106,6 +4256,8 @@
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "16値周期の刻みを同期して数える",
+      "LogicspecAbout_EN": "Counts pulses with synchronization in a 16-VALUED cycle",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -4931,8 +5083,47 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 191 },
+    "Progress": "nowCreating",
+    "Name_JP": "エッヂチェイサー",
+    "Name_EN": "EdgeChaser",
+    "Name_RU": "ЭджЧейсер",
+    "FormalName_JP": "7274オートマトン191番機：エッヂチェイサー",
+    "FormalName_EN": "7274Series Automaton #191: EdgeChaser",
+    "CodeName_JP": "72IS191:アップ/ダウンシンクロカウンタ",
+    "CodeName_EN": "72IS191:Up/DownSyncCounter",
+    "ModelNumber": "AM-LG 7274IS191",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС191",
+    "ModelName_JP": "汎用オートマトン7274IS191",
+    "ModelName_EN": "General-Purpose Automaton 7274IS191",
+    "Class": ["カウンティスト"],
+    "Height_cm": [
+      { "value": 129, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 44, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 257, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "切り上がり/切り下がりを追う",
+      "LogicspecAbout_EN": "Counts pulses in a 16-VALUED cycle",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x191",
+          "value_JP": "同期式アップ/ダウンバイナリカウンタ",
+          "value_EN": "Synchronous up/down binary counter",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 193 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "エッヂクロウント",
     "Name_EN": "EdgeCrount",
     "Name_RU": "ЭджКроунт",
@@ -4946,16 +5137,18 @@
     "ModelName_EN": "General-Purpose Automaton 7274IS193",
     "Class": ["カウンティスト"],
     "Height_cm": [
-      { "value": 146, "about_JP": "武装時", "about_EN": "armored" },
-      { "value": 61, "about_JP": "非武装時", "about_EN": "unarmored" }
+      { "value": 121, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 36, "about_JP": "非武装時", "about_EN": "unarmored" }
     ],
     "Weight_kg": [
-      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 253, "about_JP": "武装", "about_EN": "armament unit" }
     ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "R" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "切り上がり/切り下がりを同期して追う",
+      "LogicspecAbout_EN": "Counts pulses with synchronization in a 16-VALUED cycle",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -4970,7 +5163,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 221 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "バイヴ",
     "Name_EN": "Biv",
     "Name_RU": "Бив",
@@ -4983,11 +5176,28 @@
     "ModelName_JP": "汎用オートマトン7274IS221",
     "ModelName_EN": "General-Purpose Automaton 7274IS221",
     "Class": ["ヴォルティジア"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      {
+        "value": 161,
+        "about_JP": "武装時（背中の砲台を除く）",
+        "about_EN": "armored (excluding the rear turret)"
+      },
+      {
+        "value": 181,
+        "about_JP": "武装時（背中の砲台を含む）",
+        "about_EN": "armored (including the rear turret)"
+      },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 269, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "R" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "安定振動する",
+      "LogicspecAbout_EN": "Oscillates stably",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -5255,13 +5465,52 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 238 },
+    "Progress": "nowCreating",
+    "Name_JP": "デコ.3 Mk.2",
+    "Name_EN": "Dec.3 Mk.2",
+    "Name_RU": "Дек.3 Мк.2",
+    "FormalName_JP": "7274オートマトン238番機：デコ.3 Mk.2",
+    "FormalName_EN": "7274Series Automaton #238: Dec.3 Mk.2",
+    "CodeName_JP": "72IS238:3by8デコーダ",
+    "CodeName_EN": "72IS238:3by8Decoder",
+    "ModelNumber": "AM-LG 7274IS238",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС238",
+    "ModelName_JP": "汎用オートマトン7274IS238",
+    "ModelName_EN": "General-Purpose Automaton 7274IS238",
+    "Class": ["デコーディスト"],
+    "Height_cm": [
+      { "value": 135, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 50, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 271, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "R" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "3つの真偽から選択する",
+      "LogicspecAbout_EN": "Selects from three TRUE/FALSEs",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x238",
+          "value_JP": "3入力8出力デコーダ/デマルチプレクサ",
+          "value_EN": "3-to-8 line decoder/demultiplexer",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 240 },
-    "Progress": "notProceeded",
-    "Name_JP": "インバッファライン",
-    "Name_EN": "InvufferLine",
-    "Name_RU": "Инвуфферлайн",
-    "FormalName_JP": "7274オートマトン240番機：インバッファライン",
-    "FormalName_EN": "7274Series Automaton #240: InvufferLine",
+    "Progress": "nowCreating",
+    "Name_JP": "インバッファライン Mk.1",
+    "Name_EN": "InvufferLine Mk.1",
+    "Name_RU": "Инвуфферлайн Мк.1",
+    "FormalName_JP": "7274オートマトン240番機：インバッファライン Mk.1",
+    "FormalName_EN": "7274Series Automaton #240: InvufferLine Mk.1",
     "CodeName_JP": "72IS240:バッファライン(インバーテッドトライステート)",
     "CodeName_EN": "72IS240:BufferLine (Inverted Tri-State)",
     "ModelNumber": "AM-LG 7274IS240",
@@ -5269,8 +5518,14 @@
     "ModelName_JP": "汎用オートマトン7274IS240",
     "ModelName_EN": "General-Purpose Automaton 7274IS240",
     "Class": ["ベーシックバッファーズ"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 103, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
@@ -5288,7 +5543,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 241 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "バッファライン Mk.1",
     "Name_EN": "BufferLine Mk.1",
     "Name_RU": "Буфферлайн Мк.1",
@@ -5301,8 +5556,14 @@
     "ModelName_JP": "汎用オートマトン7274IS241",
     "ModelName_EN": "General-Purpose Automaton 7274IS241",
     "Class": ["ベーシックバッファーズ"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 103, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
@@ -5320,7 +5581,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 244 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "バッファライン Mk.2",
     "Name_EN": "BufferLine Mk.2",
     "Name_RU": "Буфферлайн Мк.2",
@@ -5333,8 +5594,14 @@
     "ModelName_JP": "汎用オートマトン7274IS244",
     "ModelName_EN": "General-Purpose Automaton 7274IS244",
     "Class": ["ベーシックバッファーズ"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 103, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -5351,13 +5618,50 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 245 },
+    "Progress": "nowCreating",
+    "Name_JP": "バイトランシヴ",
+    "Name_EN": "Byt'ransceiv",
+    "Name_RU": "Байтрансив",
+    "FormalName_JP": "7274オートマトン245番機：バイトランシヴ",
+    "FormalName_EN": "7274Series Automaton #245: Byt'ransceiv",
+    "CodeName_JP": "72IS245:バイトバストランシーバ(トライステーテッド)",
+    "CodeName_EN": "72IS245:ByteBusTransceiver (Tri-State)",
+    "ModelNumber": "AM-LG 7274IS245",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС245",
+    "ModelName_JP": "汎用オートマトン7274IS245",
+    "ModelName_EN": "General-Purpose Automaton 7274IS245",
+    "Class": ["ベーシックコモンズ"],
+    "Height_cm": [
+      { "value": 111, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 47, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 285, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "C" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x245",
+          "value_JP": "8ビットバストランシーバ（3状態出力）",
+          "value_EN": "Octal bus transceiver, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 257 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "マルプレク",
     "Name_EN": "Mul'plex",
     "Name_RU": "Малплекс",
     "FormalName_JP": "7274オートマトン257番機：マルプレク",
-    "FormalName_EN": "7274Series Automaton #257: Multiplex",
+    "FormalName_EN": "7274Series Automaton #257: Mul'plex",
     "CodeName_JP": "72IS257:デュアルマルチプレクサ(トライステート)",
     "CodeName_EN": "72IS257:DualMultiplexer(Tri-State)",
     "ModelNumber": "AM-LG 7274IS257",
@@ -5365,11 +5669,19 @@
     "ModelName_JP": "汎用オートマトン7274IS257",
     "ModelName_EN": "General-Purpose Automaton 7274IS257",
     "Class": ["セレクティスト"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 126, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 250, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "N+" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "2つの真偽から選定する",
+      "LogicspecAbout_EN": "Selects by two TRUE/FALSEs",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -5893,8 +6205,47 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 283 },
+    "Progress": "nowCreating",
+    "Name_JP": "ハーヴアド",
+    "Name_EN": "Halvadd",
+    "Name_RU": "Халвадд",
+    "FormalName_JP": "7274オートマトン283番機：ハーヴアド",
+    "FormalName_EN": "7274Series Automaton #283: Halvadd",
+    "CodeName_JP": "72IS283:ハーフバイトフルアダー",
+    "CodeName_EN": "72IS283:HalfByteFullAdder",
+    "ModelNumber": "AM-LG 7274IS283",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС283",
+    "ModelName_JP": "汎用オートマトン7274IS283",
+    "ModelName_EN": "General-Purpose Automaton 7274IS283",
+    "Class": ["アリスメティカ"],
+    "Height_cm": [
+      { "value": 154, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 273, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "LogicspecAbout_JP": "16値を加算する。桁上げを次のロジカに伝播させる",
+      "LogicspecAbout_EN": "Adds 16-VALUED inputs and propagates the carry to the next logica",
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x283",
+          "value_JP": "4ビットバイナリ全加算器",
+          "value_EN": "4-bit binary full adder",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 284 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "アップマルタ",
     "Name_EN": "UpMulter",
     "Name_RU": "Апмалтер",
@@ -5907,11 +6258,18 @@
     "ModelName_JP": "汎用オートマトン7274IS284",
     "ModelName_EN": "General-Purpose Automaton 7274IS284",
     "Class": ["アリスメティカ"],
-    "Height_cm": [],
-    "Weight_kg": [],
-    "AppearanceDetail": null,
+    "Height_cm": [
+      { "value": 154, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 275, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "UR" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "16値を乗算する。小数部はロマルタ(285番機)が担う",
+      "LogicspecAbout_EN": "Multiplies 16-VALUED inputs. The Lower is handled by LowMulter(#285)",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -5926,7 +6284,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 285 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "ロマルタ",
     "Name_EN": "LowMulter",
     "Name_RU": "Лоумалтер",
@@ -5939,9 +6297,19 @@
     "ModelName_JP": "汎用オートマトン7274IS285",
     "ModelName_EN": "General-Purpose Automaton 7274IS285",
     "Class": ["アリスメティカ"],
+    "Height_cm": [
+      { "value": 154, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 275, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "UR" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "16値を乗算する。整数部はアップマルタ(284番機)が担う",
+      "LogicspecAbout_EN": "Multiplies 16-VALUED inputs. The Upper is handled by UpMulter(#284)",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -5956,7 +6324,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 374 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "トロップ",
     "Name_EN": "Trlop",
     "Name_RU": "Трлоп",
@@ -5969,6 +6337,14 @@
     "ModelName_JP": "汎用オートマトン7274IS374",
     "ModelName_EN": "General-Purpose Automaton 7274IS374",
     "Class": ["ベーシックコモンズ", "メモリカ"],
+    "Height_cm": [
+      { "value": 154, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 64, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 264, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
@@ -6528,12 +6904,12 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 393 },
-    "Progress": "notProceeded",
-    "Name_JP": "リップ",
-    "Name_EN": "Riples",
-    "Name_RU": "Риплес",
-    "FormalName_JP": "7274オートマトン393番機：リップ",
-    "FormalName_EN": "7274Series Automaton #393: Riples",
+    "Progress": "nowCreating",
+    "Name_JP": "リップ・カウンタフ",
+    "Name_EN": "Riples.Count-ef",
+    "Name_RU": "Риплс.Каунт-эф",
+    "FormalName_JP": "7274オートマトン393番機：リップ・カウンタフ",
+    "FormalName_EN": "7274Series Automaton #393: Riples.Count-ef",
     "CodeName_JP": "72IS393:ハーフバイトカウンター Mk.2",
     "CodeName_EN": "72IS393:HalfByteCounter Mk.2",
     "ModelNumber": "AM-LG 7274IS393",
@@ -6541,10 +6917,18 @@
     "ModelName_JP": "汎用オートマトン7274IS393",
     "ModelName_EN": "General-Purpose Automaton 7274IS393",
     "Class": ["ベーシックコモンズ", "カウンティスト"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 146, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 61, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 253, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "16値周期の刻みを数える",
+      "LogicspecAbout_EN": "Counts pulses in a 16-VALUED cycle",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -6559,7 +6943,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 521 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "マッチコンプ",
     "Name_EN": "MatchComps",
     "Name_RU": "МатчКомпс",
@@ -6572,11 +6956,19 @@
     "ModelName_JP": "汎用オートマトン7274IS521",
     "ModelName_EN": "General-Purpose Automaton 7274IS521",
     "Class": ["ジャッチャー"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 144, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 60, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 241, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "R" },
     "LogicspecStats": {
+      "LogicspecAbout_JP": "1語の一致を比較する",
+      "LogicspecAbout_EN": "Compares a single BYTE for equality",
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
@@ -6590,8 +6982,45 @@
     }
   },
   {
+    "Logic": { "LogicSeries": "74x", "Num": 540 },
+    "Progress": "nowCreating",
+    "Name_JP": "インバッファライン Mk.2",
+    "Name_EN": "InvufferLine Mk.2",
+    "Name_RU": "Инвуфферлайн Мк.2",
+    "FormalName_JP": "7274オートマトン540番機：インバッファライン Mk.2",
+    "FormalName_EN": "7274Series Automaton #540: InvufferLine Mk.2",
+    "CodeName_JP": "72IS540:バッファライン(インバーテッドトライステート) Mk.2",
+    "CodeName_EN": "72IS540:BufferLine (Inverted Tri-State) Mk.2",
+    "ModelNumber": "AM-LG 7274IS540",
+    "ModelNumber_RU": "АМ-ЛГ 7274ИС540",
+    "ModelName_JP": "汎用オートマトン7274IS540",
+    "ModelName_EN": "General-Purpose Automaton 7274IS540",
+    "Class": ["ベーシックバッファーズ"],
+    "Height_cm": [
+      { "value": 103, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "N+" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "74x540",
+          "value_JP": "8回路バッファ/ラインドライバ（反転、3状態出力）",
+          "value_EN": "Octal buffer/line driver, inverting, 3-state outputs",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
     "Logic": { "LogicSeries": "74x", "Num": 541 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "バッファライン Mk.3",
     "Name_EN": "BufferLine Mk.3",
     "Name_RU": "Буфферлайн Мк.3",
@@ -6604,8 +7033,14 @@
     "ModelName_JP": "汎用オートマトン7274IS541",
     "ModelName_EN": "General-Purpose Automaton 7274IS541",
     "Class": ["ベーシックバッファーズ"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 103, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "N+" },
     "LogicspecStats": {
@@ -6623,7 +7058,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 573 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "トランスパラッチ",
     "Name_EN": "Transparlatch",
     "Name_RU": "Транспаралэтч",
@@ -6636,8 +7071,14 @@
     "ModelName_JP": "汎用オートマトン7274IS573",
     "ModelName_EN": "General-Purpose Automaton 7274IS573",
     "Class": ["ベーシックコモンズ"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 154, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 64, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 265, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -6655,7 +7096,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 574 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "トラバディップ",
     "Name_EN": "TreByDFFlip",
     "Name_RU": "ТреБайДФФлип",
@@ -6668,8 +7109,14 @@
     "ModelName_JP": "汎用オートマトン7274IS574",
     "ModelName_EN": "General-Purpose Automaton 7274IS574",
     "Class": ["ベーシックコモンズ", "メモリカ"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 154, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 64, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 265, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
@@ -6687,7 +7134,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 760 },
-    "Progress": "notProceeded",
+    "Progress": "nowCreating",
     "Name_JP": "バイトライン",
     "Name_EN": "ByteLine",
     "Name_RU": "Байтлайн",
@@ -6700,8 +7147,14 @@
     "ModelName_JP": "汎用オートマトン7274IS760",
     "ModelName_EN": "General-Purpose Automaton 7274IS760",
     "Class": ["ベーシックバッファーズ"],
-    "Height_cm": [],
-    "Weight_kg": [],
+    "Height_cm": [
+      { "value": 103, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 41, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "AppearanceDetail": null,
     "ExistingRarity": { "Rarity": "R" },
     "LogicspecStats": {
