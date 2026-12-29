@@ -20,6 +20,16 @@
     "Class_Code": "LCT"
   },
   {
+    "Class": "セレクティスト",
+    "Class_EN": "Selectists",
+    "Class_Code": "LST"
+  },
+  {
+    "Class": "デコーディスト",
+    "Class_EN": "Decodists",
+    "Class_Code": "LDC"
+  },
+  {
     "Class": "メモリカ",
     "Class_EN": "Memoricas",
     "Class_Code": "LMR"

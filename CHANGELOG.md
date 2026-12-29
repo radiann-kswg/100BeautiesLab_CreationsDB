@@ -1,5 +1,11 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### アンオースドロジカの機体間リンクと DB 更新後の回帰テストを修正した（2026-12-28）
+
+- `Mobs7274` と `Mobs755` の `SameLogica_DBLink` 4 件を複合キー `Logic` で結び、作品の `$DetailLayout.subFields` に登録した。参照先の相対パスを自機の DB で開かないよう、この作品の `VRMs` と `MP4s` は `$enrich: false` にした。
+- 旧 URL の `PrimaryMobs/Num:141` は `Mobs7274` の主インデックスに一致する。エイリアス `LogicAlt` の検証には専用の入力を使う。
+- **下流への影響**　`tools/normalize-field-order.mjs` と `tests/data.field-order.test.js` は対象一覧の取得処理を共有するため、一緒に取り込む。数字を含む DB 名もフィールド順の検査・整列対象になる。機体間リンクの変更は本リポジトリ固有。
+
 ### ロールプレイ写しの同期に、非公開の対応表を足せるようにした（2026-12-28）
 
 - `tools/sync-roleplay-consumers.mjs` に `--extra <追加の対応表>`（複数可）と、`roleplay-consumers.local.json` の `extra` を追加した。非公開リポジトリの写しは、公開の `tools/roleplay-consumers.json` に名前を載せず、そのリポジトリに置いた対応表を足して同期する。

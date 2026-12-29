@@ -16,10 +16,10 @@
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync, globSync } from 'node:fs';
-import { join, dirname, basename } from 'node:path';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { buildFieldRank, sortRecordKeys, normalizeFileText } from '../tools/normalize-field-order.mjs';
+import { buildFieldRank, enumerateDbFiles, sortRecordKeys, normalizeFileText } from '../tools/normalize-field-order.mjs';
 import '../lib/data-common.js';
 
 const { TypeDefUtils } = globalThis;
@@ -27,27 +27,8 @@ const { TypeDefUtils } = globalThis;
 const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const loadJson = (rel) => JSON.parse(readFileSync(join(repoRoot, rel), 'utf-8'));
 
-/** レコード配列を持つ DB だけを対象にする（db_type / db_meta / db_temp は除外） */
-const RECORD_DB_RE = /^db_(?!type\.json$|meta\.json$|temp\.json$)[A-Za-z]+\.json$/;
-
 const globalType = loadJson('data/db_type.json');
 const globalMeta = loadJson('data/db_meta.json');
-
-/** @returns {Array<{rel: string, work: string, db: string}>} */
-function enumerateRecordDbs() {
-  return globSync(join(repoRoot, 'data/Works_*/DataBases/db_*.json').replace(/\\/g, '/'))
-    .map((abs) => abs.replace(/\\/g, '/'))
-    .filter((abs) => RECORD_DB_RE.test(basename(abs)))
-    .map((abs) => {
-      const rel = abs.slice(abs.indexOf('data/'));
-      return {
-        rel,
-        work: rel.split('/')[1].replace(/^Works_/, ''),
-        db: basename(abs).replace(/^db_/, '').replace(/\.json$/, ''),
-      };
-    })
-    .sort((a, b) => a.rel.localeCompare(b.rel));
-}
 
 const rankCache = new Map();
 function rankFor(work) {
@@ -60,12 +41,18 @@ function rankFor(work) {
   return rankCache.get(work);
 }
 
-const targets = enumerateRecordDbs();
+const targets = enumerateDbFiles();
 
 describe('実データのフィールドキー順が $DefType の正準順に追従している', () => {
   it('対象 DB を検出できる（グロブが db_type/db_meta を拾っていない）', () => {
     expect(targets.length).toBeGreaterThan(0);
     expect(targets.every((t) => !/^(type|meta|temp)$/.test(t.db))).toBe(true);
+  });
+
+  it('数字を含む DB 名も整列と検査の対象になる', () => {
+    const files = globSync('data/Works_*/DataBases/db_*[0-9]*.json', { cwd: repoRoot });
+    const checked = new Set(targets.map(t => t.rel));
+    expect(files.filter(file => !checked.has(file.replace(/\\/g, '/')))).toEqual([]);
   });
 
   it.each(targets.map((t) => [t.rel, t]))('%s', (_rel, t) => {
