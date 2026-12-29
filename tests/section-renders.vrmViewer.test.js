@@ -233,19 +233,3 @@ describe('vrmViewerSection の .glb 要素', () => {
     ]);
   });
 });
-
-describe('Works_UnauthedLogica の VRMs 宣言', () => {
-  it('通常姿・武装姿の VRMPath は AI 生成の正式版（進捗欄は別）として宣言され、vrmViewerSection で表示される', async () => {
-    const { readFileSync } = await import('node:fs');
-    const typeDef = JSON.parse(readFileSync(join(repoRoot, 'data/Works_UnauthedLogica/DataBases/db_type.json'), 'utf8'));
-    const vrms = typeDef.$DefType.find((f) => f.hashTag === 'VRMs');
-    expect(vrms.$display.sectionWrapper).toBe('vrmViewerSection');
-    for (const [name, isWIP] of [['normalBody_VRMPath', false], ['armoredBody_VRMPath', false], ['normalBodyWip_VRMPath', true], ['armoredBodyWip_VRMPath', true]]) {
-      const field = vrms.$type.find((f) => f.hashTag === name);
-      expect(field).toMatchObject({ $type: '#VRMFilePath[]', AI_Optout: isWIP ? null : false, isAIGeneration: true, isWIP });
-    }
-    const meta = JSON.parse(readFileSync(join(repoRoot, 'data/db_meta.json'), 'utf8'));
-    const layout = meta.CreationWorks['#Works_UnauthedLogica'].$DetailLayout;
-    expect(layout.subFields).toContain('VRMs');
-  });
-});

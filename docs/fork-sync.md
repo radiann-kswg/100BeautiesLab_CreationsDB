@@ -56,6 +56,8 @@ RadianNs_SecondaryWorksDB    (private / 二次創作 DB)
 | 独自ドメイン | `CNAME` |
 | 用語集（創作固有語） | `docs/localization-glossary-quickref.md` |
 | ガイドラインの機械可読化（2026-11-30 追加・下流の除外リストは未反映） | `tools/build-ai-content-policy.mjs` `tests/ai-content-policy.sync.test.js` |
+| 作品の実データを前提にしたテスト（2026-12-28 追加・下流の除外リストは未反映） | `tests/data.schema-declarations.test.js` |
+| VRM・動画の圧縮と R2 配信（`pkg/cloudflare/` を持たない下流だけ除外。2026-12-27 追加・未反映） | `tools/compress-media.mjs` `tests/compress-media.test.js` `docs/media-compression.md` `tests/cloudflare-media.test.js` |
 
 **不変則**: 上記のツールを追加したら、そのテストも下流で除外される必要があります。
 対になっていないと下流の `npm test` が壊れます。
