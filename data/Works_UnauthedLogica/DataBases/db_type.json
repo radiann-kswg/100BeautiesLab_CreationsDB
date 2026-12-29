@@ -261,6 +261,7 @@
       },
       "hashTag_JP": "3Dモデル",
       "hashTag_EN": "3D Models",
+      "$enrich": false,
       "searchable": false
     },
     {
@@ -319,7 +320,16 @@
       },
       "hashTag_JP": "動画",
       "hashTag_EN": "Videos",
+      "$enrich": false,
       "searchable": false
+    },
+    {
+      "hashTag": "SameLogica_DBLink",
+      "$type": "$Def_DBLinkRef[]|#Null",
+      "hashTag_JP": "同じロジカを有する機体",
+      "hashTag_EN": "Same-Logica Units",
+      "$enrich": true,
+      "isForMobs": true
     },
     {
       "hashTag": "ForMasterCalling_JP",
