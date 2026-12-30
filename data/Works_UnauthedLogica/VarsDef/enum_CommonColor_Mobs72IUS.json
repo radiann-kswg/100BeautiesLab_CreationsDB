@@ -1,0 +1,56 @@
+{
+  "#CommonColor_Porcelain": {
+    "CommonColor": "Porcelain",
+    "Hex": "#E8ECF1",
+    "CommonColor_JP": "装甲の主色（72IUS特注オートマトン）",
+    "CommonColor_EN": "Primary Armor Color (72IUS-Ordered Automatons)"
+  },
+  "#CommonColor_IndigoEnamel": {
+    "CommonColor": "IndigoEnamel",
+    "Hex": "#1F3A6B",
+    "CommonColor_JP": "装甲の副色（72IUS特注オートマトン）",
+    "CommonColor_EN": "Secondary Armor Color (72IUS-Ordered Automatons)"
+  },
+  "#CommonColor_MidnightGlass": {
+    "CommonColor": "MidnightGlass",
+    "Hex": "#121D31",
+    "CommonColor_JP": "窓・表示面（72IUS特注オートマトン）",
+    "CommonColor_EN": "Windows and Display Panels (72IUS-Ordered Automatons)"
+  },
+  "#CommonColor_TemperedSteel": {
+    "CommonColor": "TemperedSteel",
+    "Hex": "#4E5F76",
+    "CommonColor_JP": "骨格・金属部品（72IUS特注オートマトン）",
+    "CommonColor_EN": "Frame and Metal Parts (72IUS-Ordered Automatons)"
+  },
+  "#CommonColor_SilverTrim": {
+    "CommonColor": "SilverTrim",
+    "Hex": "#CED8E5",
+    "CommonColor_JP": "縁取り・端子（72IUS特注オートマトン）",
+    "CommonColor_EN": "Trim and Terminals (72IUS-Ordered Automatons)"
+  },
+  "#CommonColor_PolishedEdge": {
+    "CommonColor": "PolishedEdge",
+    "Hex": "#EBF1F8",
+    "CommonColor_JP": "磨いた縁（72IUS特注オートマトン）",
+    "CommonColor_EN": "Polished Edges (72IUS-Ordered Automatons)"
+  },
+  "#CommonColor_LampInput": {
+    "CommonColor": "LampInput",
+    "Hex": "#79BFF1",
+    "CommonColor_JP": "入力の灯（72IUS特注オートマトン）",
+    "CommonColor_EN": "Input Lamps (72IUS-Ordered Automatons)"
+  },
+  "#CommonColor_LampSelection": {
+    "CommonColor": "LampSelection",
+    "Hex": "#D61424",
+    "CommonColor_JP": "選択・出力の灯と差し色（72IUS特注オートマトン）",
+    "CommonColor_EN": "Selection and Output Lamps and Accent Color (72IUS-Ordered Automatons)"
+  },
+  "#CommonColor_LampThrough": {
+    "CommonColor": "LampThrough",
+    "Hex": "#E6F7FF",
+    "CommonColor_JP": "眼と、通っている信号の灯（72IUS特注オートマトン）",
+    "CommonColor_EN": "Eyes and Lamps for Passing Signals (72IUS-Ordered Automatons)"
+  }
+}

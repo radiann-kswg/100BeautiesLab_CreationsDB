@@ -62,7 +62,7 @@
       }
     },
     "#DB_Mobs72IUS": {
-      "AI_Optout": true,
+      "AI_Optout": false,
       "DB_Label_JP": "モブ種族（72IUS特注オートマトン）",
       "DB_Label_EN": "Mobs(72IUS Special Ordered Automatons)",
       "DB_Summary": "汎用オートマトンである72IUS特注オートマトンとして登場するモブ種族。\n現実に存在する論理回路以外の汎用ICをモチーフにした汎用ロジックを（彼らに最も構成されている汎用IUSシリーズ集積素子として）それぞれ有している。\nなお、一次創作と副次創作の境界は特に定めていない。",
@@ -154,6 +154,9 @@
       },
       "$EnumDef_CommonColor_Mobs755": {
         "varsDefFile": "enum_CommonColor_Mobs755.json"
+      },
+      "$EnumDef_CommonColor_Mobs72IUS": {
+        "varsDefFile": "enum_CommonColor_Mobs72IUS.json"
       }
     }
   }

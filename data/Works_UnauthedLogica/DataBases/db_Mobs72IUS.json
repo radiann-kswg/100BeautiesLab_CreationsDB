@@ -42,6 +42,294 @@
       { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 265, "about_JP": "武装", "about_EN": "armament unit" }
     ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の鶏冠と、頭頂に赤い玉を載せた白い兜形",
+            "value_EN": "White helmet shape with an indigo crest and a red bead on top"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の帯に収まる横長の灯",
+            "value_EN": "Horizontal light set in an indigo band"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "白色",
+            "value_EN": "White"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "内側が書架になった尖頭アーチの外板8枚が、4枚ずつ2段で背を囲む。並ぶ札は藍色と淡い青で、1段だけが赤い",
+            "value_EN": "Eight pointed-arch panels lined with bookshelves surround the back in two tiers of four; the tabs are indigo and pale blue, with one row in red"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Center",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の丸屋根を載せた、柱の並ぶ円形の建物のような胴",
+            "value_EN": "Body like a round colonnaded building topped with an indigo dome"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の外板4枚が丸屋根のように足元を囲み、その内側に車輪を4つ備える",
+            "value_EN": "Four indigo panels surround the base like a dome, with four wheels inside"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "コアモードでは球体の上面。通常姿では体の正面に立つ",
+            "value_EN": "Top of the sphere in Core Mode; stands in front of the body in the Normal Body"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「6264」",
+            "value_EN": "Arabic numerals '6264'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "コアモードでは球体の上面。通常姿では体の正面に立つ",
+            "value_EN": "Top of the sphere in Core Mode; stands in front of the body in the Normal Body"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ティーポットベリー・コンピューティングのロゴ",
+            "value_EN": "Logo of TeapotBerry Computing"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "八芒の藍色の天板から尖頭アーチの外板が並び、下半分が藍色の、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter with pointed-arch panels below an eight-pointed indigo top plate and an indigo lower half"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の鶏冠と、頭頂に赤い玉を載せた白い兜形",
+            "value_EN": "White helmet shape with an indigo crest and a red bead on top"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の帯に収まる横長の灯",
+            "value_EN": "Horizontal light set in an indigo band"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "白色",
+            "value_EN": "White"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "白い胸当てに、赤と淡い青の丸い灯を2列に並べる",
+            "value_EN": "White breastplate with round red and pale blue lamps in two columns"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の尖塔を載せた白い丸屋根形の肩当て",
+            "value_EN": "White dome-shaped pauldrons topped with indigo spires"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "腰の前垂れ",
+            "value_EN": "Tabard at the waist"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「6264」",
+            "value_EN": "Arabic numerals '6264'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "腰の前垂れ",
+            "value_EN": "Tabard at the waist"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "シンフォニー.Xのロゴ",
+            "value_EN": "Logo of Symphony.X"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Waist"],
+        "Laterality": "#Lat_Rear",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "背面の腰に、後ろ半分が上へ開く白い球形のコア格納部",
+            "value_EN": "White spherical core bay at the rear of the waist whose rear half opens upward"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "裾まで続く藍色の長衣の人型で、両手で輪が1つの鍵を持ち、左右に尖頭アーチを二つに割った扉形の盾を1枚ずつ備える",
+            "value_EN": "Humanoid body in a floor-length indigo robe, holding a key with a single ring in both hands, with one door-shaped shield on each side that together form a pointed arch"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "MotifCommentaries": [
@@ -98,6 +386,294 @@
     "Weight_kg": [
       { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 272, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の鶏冠と、頭頂に赤い玉を載せた白い兜形",
+            "value_EN": "White helmet shape with an indigo crest and a red bead on top"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の帯に収まる横長の灯",
+            "value_EN": "Horizontal light set in an indigo band"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "白色",
+            "value_EN": "White"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "内側が書架になった尖頭アーチの外板8枚が、4枚ずつ2段で背を囲む。並ぶ札は藍色と淡い青で、1段だけが赤い",
+            "value_EN": "Eight pointed-arch panels lined with bookshelves surround the back in two tiers of four; the tabs are indigo and pale blue, with one row in red"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Center",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "柱の並ぶ円形の土台から、窓の並ぶ塔が段を重ねて伸びる胴",
+            "value_EN": "Body in which a tiered, windowed tower rises from a round colonnaded base"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の外板4枚が丸屋根のように足元を囲み、その内側に車輪を4つ備える",
+            "value_EN": "Four indigo panels surround the base like a dome, with four wheels inside"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "コアモードでは球体の上面。通常姿では体の正面に立つ",
+            "value_EN": "Top of the sphere in Core Mode; stands in front of the body in the Normal Body"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「62256」",
+            "value_EN": "Arabic numerals '62256'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "コアモードでは球体の上面。通常姿では体の正面に立つ",
+            "value_EN": "Top of the sphere in Core Mode; stands in front of the body in the Normal Body"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ティーポットベリー・コンピューティングのロゴ",
+            "value_EN": "Logo of TeapotBerry Computing"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "八芒の藍色の天板から尖頭アーチの外板が並び、下半分が藍色の、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter with pointed-arch panels below an eight-pointed indigo top plate and an indigo lower half"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の鶏冠と、頭頂に赤い玉を載せた白い兜形",
+            "value_EN": "White helmet shape with an indigo crest and a red bead on top"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の帯に収まる横長の灯",
+            "value_EN": "Horizontal light set in an indigo band"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "白色",
+            "value_EN": "White"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "白い胸当てに、赤と淡い青の丸い灯を2列に並べる",
+            "value_EN": "White breastplate with round red and pale blue lamps in two columns"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の尖塔を載せた白い丸屋根形の肩当て",
+            "value_EN": "White dome-shaped pauldrons topped with indigo spires"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "腰の前垂れ",
+            "value_EN": "Tabard at the waist"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「62256」",
+            "value_EN": "Arabic numerals '62256'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "腰の前垂れ",
+            "value_EN": "Tabard at the waist"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "シンフォニー.Xのロゴ",
+            "value_EN": "Logo of Symphony.X"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Waist"],
+        "Laterality": "#Lat_Rear",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "背面の腰に、後ろ半分が上へ開く白い球形のコア格納部",
+            "value_EN": "White spherical core bay at the rear of the waist whose rear half opens upward"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "裾まで続く藍色の長衣の人型で、両手で輪が4つの鍵を持ち、左右に尖頭アーチの扉形の盾を2枚ずつ備える",
+            "value_EN": "Humanoid body in a floor-length indigo robe, holding a key with four rings in both hands, with two pointed-arch door-shaped shields on each side"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
@@ -163,6 +739,294 @@
       { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 294, "about_JP": "武装", "about_EN": "armament unit" }
     ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の鶏冠と、頭頂に赤い玉を載せた白い兜形",
+            "value_EN": "White helmet shape with an indigo crest and a red bead on top"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の帯に収まる横長の灯",
+            "value_EN": "Horizontal light set in an indigo band"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "白色",
+            "value_EN": "White"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "尖頭アーチの窓を持つ白い外板8枚が花びらのように胴を囲み、段違いの高さに並ぶ。1枚の窓だけが赤い",
+            "value_EN": "Eight white panels with pointed-arch windows surround the body like petals at stepped heights; only one window is red"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の外板4枚が丸屋根のように足元を囲み、その中央に、口の縁が赤い鐘を下げる",
+            "value_EN": "Four indigo panels surround the base like a dome, with a red-rimmed bell hanging in the center"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「8214」",
+            "value_EN": "Arabic numerals '8214'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "コアモードでは球体の上面。通常姿では頭の後ろに光背のように立つ",
+            "value_EN": "Top of the sphere in Core Mode; stands behind the head like a halo in the Normal Body"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「8214」",
+            "value_EN": "Arabic numerals '8214'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "コアモードでは球体の上面。通常姿では頭の後ろに光背のように立つ",
+            "value_EN": "Top of the sphere in Core Mode; stands behind the head like a halo in the Normal Body"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ティーポットベリー・コンピューティングのロゴ",
+            "value_EN": "Logo of TeapotBerry Computing"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "八芒の藍色の天板から尖頭アーチの外板が並び、下半分が藍色の、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter with pointed-arch panels below an eight-pointed indigo top plate and an indigo lower half"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の鶏冠と、頭頂に赤い玉を載せた白い兜形",
+            "value_EN": "White helmet shape with an indigo crest and a red bead on top"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の帯に収まる横長の灯",
+            "value_EN": "Horizontal light set in an indigo band"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "白色",
+            "value_EN": "White"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "白い胸当てに、赤・淡い青・白の丸い灯を2列に並べる",
+            "value_EN": "White breastplate with round red, pale blue, and white lamps in two columns"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の尖塔を載せた白い丸屋根形の肩当て",
+            "value_EN": "White dome-shaped pauldrons topped with indigo spires"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "左手の盾",
+            "value_EN": "Shield in the left hand"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「8214」",
+            "value_EN": "Arabic numerals '8214'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "左手の盾",
+            "value_EN": "Shield in the left hand"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "シンフォニー.Xのロゴ",
+            "value_EN": "Logo of Symphony.X"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Waist"],
+        "Laterality": "#Lat_Rear",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "背面の腰に、左右へ開く白い球形のコア格納部",
+            "value_EN": "White spherical core bay at the rear of the waist that opens to the left and right"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "裾の広がる長い外套をまとった二脚の人型で、右手に赤い灯の付いた杖、左手に盾を持ち、背に長さの違う8本の管と尖頭アーチの枠を負う",
+            "value_EN": "Two-legged humanoid body in a long flared coat, holding a red-lamped staff in the right hand and a shield in the left, and bearing eight pipes of different lengths and a pointed-arch frame on the back"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      }
+    ],
     "ExistingRarity": { "Rarity": "R" },
     "LogicspecStats": {
       "MotifCommentaries": [
@@ -217,6 +1081,299 @@
     "Weight_kg": [
       { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の鶏冠と、頭頂に赤い玉を載せた白い兜形",
+            "value_EN": "White helmet shape with an indigo crest and a red bead on top"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の帯に収まる横長の灯",
+            "value_EN": "Horizontal light set in an indigo band"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "白色",
+            "value_EN": "White"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "尖頭アーチの窓を持つ白い外板8枚が胴を囲む。前の4枚は暗い窓に丸い灯を1つずつ、後ろの4枚は淡い青を含む縦の色窓を備える",
+            "value_EN": "Eight white panels with pointed-arch windows surround the body; the front four each have one round lamp in a dark window, and the rear four have vertical colored panes that include pale blue"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の外板4枚が丸屋根のように足元を囲み、その内側に車輪を4つ備える",
+            "value_EN": "Four indigo panels surround the base like a dome, with four wheels inside"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "前の外板4枚に1字ずつ",
+            "value_EN": "One digit on each of the four front panels"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「8216」",
+            "value_EN": "Arabic numerals '8216'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "コアモードでは球体の上面。通常姿では頭の上の天蓋になる",
+            "value_EN": "Top of the sphere in Core Mode; becomes a canopy above the head in the Normal Body"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「8216」",
+            "value_EN": "Arabic numerals '8216'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "コアモードでは球体の上面。通常姿では頭の上の天蓋になる",
+            "value_EN": "Top of the sphere in Core Mode; becomes a canopy above the head in the Normal Body"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ティーポットベリー・コンピューティングのロゴ",
+            "value_EN": "Logo of TeapotBerry Computing"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "八芒の藍色の天板から尖頭アーチの外板が並び、下半分が藍色の、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter with pointed-arch panels below an eight-pointed indigo top plate and an indigo lower half"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の鶏冠と、頭頂に赤い玉を載せた白い兜形",
+            "value_EN": "White helmet shape with an indigo crest and a red bead on top"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の帯に収まる横長の灯",
+            "value_EN": "Horizontal light set in an indigo band"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "白色",
+            "value_EN": "White"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "白い胸当てに、赤・淡い青・白の丸い灯を2列に並べる",
+            "value_EN": "White breastplate with round red, pale blue, and white lamps in two columns"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "藍色の尖塔を載せた白い丸屋根形の肩当て",
+            "value_EN": "White dome-shaped pauldrons topped with indigo spires"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "四連らっぱに下げた旗",
+            "value_EN": "Banner hung from the four trumpets"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「8216」",
+            "value_EN": "Arabic numerals '8216'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "四連らっぱに下げた旗",
+            "value_EN": "Banner hung from the four trumpets"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "シンフォニー.Xのロゴ",
+            "value_EN": "Logo of Symphony.X"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Rear",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "裾の背面が左右へ開くコア格納部",
+            "value_EN": "Core bay in the rear of the skirt that opens to the left and right"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "尖頭アーチの窓が並ぶ釣鐘形の裾と4つの車輪を持つ人型で、両手で四連のらっぱを構える",
+            "value_EN": "Humanoid body with a bell-shaped skirt lined with pointed-arch windows and four wheels, holding a set of four trumpets in both hands"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "R" },
     "LogicspecStats": {
