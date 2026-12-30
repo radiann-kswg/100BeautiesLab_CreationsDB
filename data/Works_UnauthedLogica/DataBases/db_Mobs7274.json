@@ -257,7 +257,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": "04" },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "ノッター",
     "Name_EN": "Notter",
     "Name_RU": "Ноттер",
@@ -1309,7 +1309,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 10 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "トラナン",
     "Name_EN": "TreNan",
     "Name_RU": "Тренан",
@@ -2882,7 +2882,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 32 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "ディロア",
     "Name_EN": "DiOR",
     "Name_RU": "Диор",
@@ -3227,7 +3227,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 74 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "ディフリップ",
     "Name_EN": "D-Frip",
     "Name_RU": "Д-Фрип",
@@ -4279,7 +4279,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 109 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "ジェクリップ",
     "Name_EN": "JK'lop",
     "Name_RU": "Джеклип",
@@ -5072,7 +5072,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 132 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "シュミットナン",
     "Name_EN": "SchmitteNan",
     "Name_RU": "Шмиттенан",
@@ -5353,7 +5353,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 138 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "デコ.3",
     "Name_EN": "Dec.3",
     "Name_RU": "Дек.3",
@@ -5634,7 +5634,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 139 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "デコ.2",
     "Name_EN": "Dec.2",
     "Name_RU": "Дек.2",
@@ -5956,7 +5956,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 151 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "セレクティスト8",
     "Name_EN": "Selectist8",
     "Name_RU": "Селективист8",
@@ -6238,7 +6238,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 153 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "セレクティスト4",
     "Name_EN": "Selectist4",
     "Name_RU": "Селективист4",
@@ -6520,7 +6520,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 154 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "デコ.4",
     "Name_EN": "Dec.4",
     "Name_RU": "Дек.4",
@@ -6801,7 +6801,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 156 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "デコープン2",
     "Name_EN": "Decopen.2",
     "Name_RU": "Декопен.2",
@@ -7082,7 +7082,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 157 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "ビッツセレク",
     "Name_EN": "BitSelecs",
     "Name_RU": "БитСелекс",
@@ -7364,7 +7364,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 161 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "シンクロウント",
     "Name_EN": "Sync(r)ount",
     "Name_RU": "Синкроунт",
@@ -8458,7 +8458,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 191 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "エッヂチェイサー",
     "Name_EN": "EdgeChaser",
     "Name_RU": "ЭджЧейсер",
@@ -8728,7 +8728,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 193 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "エッヂクロウント",
     "Name_EN": "EdgeCrount",
     "Name_RU": "ЭджКроунт",
@@ -9010,7 +9010,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 221 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "バイヴ",
     "Name_EN": "Biv",
     "Name_RU": "Бив",
@@ -9554,7 +9554,7 @@
   },
   {
     "Logic": { "LogicSeries": "74x", "Num": 238 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "デコ.3 Mk.2",
     "Name_EN": "Dec.3 Mk.2",
     "Name_RU": "Дек.3 Мк.2",
