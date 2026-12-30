@@ -838,8 +838,29 @@
           },
           {
             "AttrLabel": "#DesignAttr_Notation",
-            "value_JP": "アラビア数字の「8214」",
-            "value_EN": "Arabic numerals '8214'"
+            "value_JP": "アラビア数字の「414」",
+            "value_EN": "Arabic numerals '414'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "眼の下",
+            "value_EN": "Below the eye"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「414」",
+            "value_EN": "Arabic numerals '414'"
           }
         ],
         "img_PNGName": null,
@@ -1186,8 +1207,29 @@
           },
           {
             "AttrLabel": "#DesignAttr_Notation",
-            "value_JP": "アラビア数字の「8216」",
-            "value_EN": "Arabic numerals '8216'"
+            "value_JP": "アラビア数字の「416」",
+            "value_EN": "Arabic numerals '416'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "眼の下",
+            "value_EN": "Below the eye"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「416」",
+            "value_EN": "Arabic numerals '416'"
           }
         ],
         "img_PNGName": null,
