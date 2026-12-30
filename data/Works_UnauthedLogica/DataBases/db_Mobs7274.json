@@ -3165,70 +3165,6 @@
     }
   },
   {
-    "Logic": { "LogicSeries": "74x", "Num": 60 },
-    "Progress": "notProceeded",
-    "SameLogica_DBLink": [
-      { "_DB": "Mobs755", "Logic": { "LogicSeries": "K155", "Num": "LD1" } }
-    ],
-    "Name_JP": "クォンテンド",
-    "Name_EN": "Quant'end",
-    "Name_RU": "Квантэнд",
-    "FormalName_JP": "7274オートマトン60番機：クォンテンド",
-    "FormalName_EN": "7274Series Automaton #60: Quant'end",
-    "ModelNumber": "AM-LG 7274IS60",
-    "ModelNumber_RU": "АМ-ЛГ 7274ИС60",
-    "ModelName_JP": "汎用オートマトン7274IS60",
-    "ModelName_EN": "General-Purpose Automaton 7274IS60",
-    "Class": ["エキスパンダ"],
-    "Height_cm": [
-      {
-        "value": 130,
-        "about_JP": "武装時（通常形態時）",
-        "about_EN": "armored (normal form)"
-      },
-      {
-        "value": 110,
-        "about_JP": "武装時（1丁型武器形態時, 全長）",
-        "about_EN": "armored (1-gun weapon form, full length)"
-      },
-      {
-        "value": 80,
-        "about_JP": "武装時（2丁分割型形態時, 1丁の全長）",
-        "about_EN": "armored (2-gun split form, full length of one gun)"
-      },
-      { "value": 62, "about_JP": "非武装時", "about_EN": "unarmored" }
-    ],
-    "Weight_kg": [
-      { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
-      {
-        "value": 206,
-        "about_JP": "武装（通常または1丁型武器形態時）",
-        "about_EN": "armament unit (normal or 1-gun weapon form)"
-      },
-      {
-        "value": 103,
-        "about_JP": "武装（2丁分割型武器形態時1丁分, コアは装備側へ格納）",
-        "about_EN": "armament unit (2-gun split form, one gun, core stored on the equipment side)"
-      }
-    ],
-    "AppearanceDetail": null,
-    "ExistingRarity": { "Rarity": "SSR" },
-    "LogicspecStats": {
-      "LogicspecAbout_JP": "拡張入力に変形する",
-      "LogicspecAbout_EN": "Transforms into extended input",
-      "MotifCommentaries": [
-        {
-          "Topic": "LogicFeature",
-          "TopicValue": "74x60",
-          "value_JP": "4入力エキスパンダ2回路",
-          "value_EN": "Dual 4-input expander",
-          "about_JP": null,
-          "about_EN": null
-        }
-      ]
-    }
-  },
-  {
     "Logic": { "LogicSeries": "74x", "Num": 74 },
     "Progress": "stillTentative",
     "Name_JP": "ディフリップ",
@@ -5915,47 +5851,6 @@
           "TopicValue": "74x139",
           "value_JP": "2回路2入力4出力デコーダ/デマルチプレクサ",
           "value_EN": "Dual 2-to-4 line decoder/demultiplexer",
-          "about_JP": null,
-          "about_EN": null
-        }
-      ]
-    }
-  },
-  {
-    "Logic": { "LogicSeries": "74x", "Num": 141 },
-    "Progress": "notProceeded",
-    "SameLogica_DBLink": [
-      { "_DB": "Mobs755", "Logic": { "LogicSeries": "K155", "Num": "ID1" } }
-    ],
-    "Name_JP": "ニッキー (ラストラステクニカ産)",
-    "Name_EN": "Nixee (from LastrousTechnica)",
-    "Name_RU": "Никси",
-    "FormalName_JP": "7274ISオートマトン141番機：ニッキー (755IU[755ИУ]オートマトンID1[ИД1]番機互換)",
-    "FormalName_EN": "7274IS Series Automaton #141: Nixee(compatible 755IU[755ИУ]Series Automaton #ИД1)",
-    "ModelNumber": "AM-LG 7274IS141",
-    "ModelNumber_RU": "АМ-ЛГ 7274ИС141",
-    "ModelName_JP": "汎用オートマトン7274IS141",
-    "ModelName_EN": "General-Purpose Automaton 7274IS141",
-    "Class": ["ディスプレイスト", "ヴォルティジア"],
-    "Height_cm": [
-      { "value": 151, "about_JP": "武装時", "about_EN": "armored" },
-      { "value": 65, "about_JP": "非武装時", "about_EN": "unarmored" }
-    ],
-    "Weight_kg": [
-      { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
-      { "value": 271, "about_JP": "武装", "about_EN": "armament unit" }
-    ],
-    "AppearanceDetail": null,
-    "ExistingRarity": { "Rarity": "SR+" },
-    "LogicspecStats": {
-      "LogicspecAbout_JP": "電熱燈を点灯させる",
-      "LogicspecAbout_EN": "Illuminates incandescent lights",
-      "MotifCommentaries": [
-        {
-          "Topic": "LogicFeature",
-          "TopicValue": "74x141",
-          "value_JP": "BCDデコーダ・ニキシー管ドライバ",
-          "value_EN": "BCD decoder and Nixie tube driver",
           "about_JP": null,
           "about_EN": null
         }

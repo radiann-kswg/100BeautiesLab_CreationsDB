@@ -202,7 +202,7 @@ describe('enrichRecords() 統合（実データ: Works_UnauthedLogica）', () =>
 		}
 	}
 
-	it('Mobs755: 主Index の辞書を補完し、別機体への参照を LogicAlt として扱わない', async () => {
+	it('Mobs755: 主Index と実データの LogicAlt を、二重ネストせず別々に辞書補完する', async () => {
 		const dataFetcher = new UnauthedLogicaDataFetcher();
 		const proc = new globalThis.EnrichmentProcessor(dataFetcher, testConfig);
 		const records = await dataFetcher.readDB('#Works_UnauthedLogica', 'Mobs755');
@@ -213,7 +213,8 @@ describe('enrichRecords() 統合（実データ: Works_UnauthedLogica）', () =>
 
 		// 二重ネストしない（rec.Logic.Logic が存在しない）
 		expect(nixee.Logic.Logic).toBeUndefined();
-		expect(nixee.LogicAlt).toBeUndefined();
+		expect(nixee.LogicAlt.Logic).toBeUndefined();
+		expect(nixee.LogicAlt).toMatchObject({ LogicSeries: '74x', Num: 141, LogicSeries_JP: '7400シリーズ' });
 
 		// 主Index の辞書補完（#List_LogicSeries 由来）
 		expect(nixee.Logic.LogicSeries_JP).toBe('キリルシリーズ(K155系列)');
@@ -236,18 +237,27 @@ describe('enrichRecords() 統合（実データ: Works_UnauthedLogica）', () =>
 	}
 
 	it.each([
-		['Mobs7274', '74x', '60', 'Mobs755', 'K155', 'LD1'],
-		['Mobs7274', '74x', '141', 'Mobs755', 'K155', 'ID1'],
-		['Mobs755', 'K155', 'LD1', 'Mobs7274', '74x', '60'],
-		['Mobs755', 'K155', 'ID1', 'Mobs7274', '74x', '141']
-	])('SameLogica_DBLink: %s の %s/%s から %s の %s/%s を引ける', async (db, series, num, targetDB, targetSeries, targetNum) => {
-		const work = '#Works_UnauthedLogica';
+		['LE2', '23'],
+		['LR1', '50'],
+		['LR3', '53'],
+		['LD1', '60'],
+		['ID1', '141']
+	])('Mobs755 の K155/%s は LogicAlt に 74x/%s を持ち、Mobs7274 に同じ番号の機体は無い', async (num, altNum) => {
 		const dataFetcher = new UnauthedLogicaDataFetcher();
-		const proc = new globalThis.EnrichmentProcessor(dataFetcher, testConfig);
-		const source = findLogic(await dataFetcher.readDB(work, db), series, num);
-		const ref = source?.SameLogica_DBLink?.find(entry => entry._DB === targetDB
-			&& entry.Logic?.LogicSeries === targetSeries && String(entry.Logic.Num) === targetNum);
-		expect(ref).toBeDefined();
+		const record = findLogic(await dataFetcher.readDB('#Works_UnauthedLogica', 'Mobs755'), 'K155', num);
+		expect(record?.LogicAlt?.LogicSeries).toBe('74x');
+		expect(String(record.LogicAlt.Num)).toBe(altNum);
+		expect(findLogic(await dataFetcher.readDB('#Works_UnauthedLogica', 'Mobs7274'), '74x', altNum)).toBeUndefined();
+	});
+
+	// 実データに SameLogica_DBLink は無いため、参照だけをテスト内に書いて、参照先は実データを使う。
+	it.each([
+		['Mobs7274', 'Mobs755', 'K155', 'ID1'],
+		['Mobs755', 'Mobs7274', '74x', '181']
+	])('SameLogica_DBLink: %s から %s の %s/%s を複合キーで引ける', async (db, targetDB, targetSeries, targetNum) => {
+		const work = '#Works_UnauthedLogica';
+		const proc = new globalThis.EnrichmentProcessor(new UnauthedLogicaDataFetcher(), testConfig);
+		const ref = { _DB: targetDB, Logic: { LogicSeries: targetSeries, Num: targetNum } };
 		const target = await proc.resolveDbLinkSuffixRef(ref, work, db, new Map());
 		expect(target?.Logic?.LogicSeries).toBe(targetSeries);
 		expect(String(target.Logic.Num)).toBe(targetNum);
@@ -257,15 +267,15 @@ describe('enrichRecords() 統合（実データ: Works_UnauthedLogica）', () =>
 		const work = '#Works_UnauthedLogica';
 		const dataFetcher = new UnauthedLogicaDataFetcher();
 		const proc = new globalThis.EnrichmentProcessor(dataFetcher, testConfig);
-		const source = findLogic(await dataFetcher.readDB(work, 'Mobs7274'), '74x', '141');
 		const target = findLogic(await dataFetcher.readDB(work, 'Mobs755'), 'K155', 'ID1');
+		const logic = { LogicSeries: '74x', Num: 'TEST' };
 		// 主Index と参照だけを渡し、実際の $DetailLayout と $enrich を通して補完する。
 		const [merged] = await proc.enrichRecords([{
-			Logic: source.Logic, SameLogica_DBLink: source.SameLogica_DBLink
+			Logic: logic, SameLogica_DBLink: [{ _DB: 'Mobs755', Logic: { LogicSeries: 'K155', Num: 'ID1' } }]
 		}], work, 'Mobs7274');
 		expect(target.ModelNumber).toBeTruthy();
 		expect(merged.ModelNumber).toBe(target.ModelNumber);
-		expect(merged.Logic).toMatchObject(source.Logic);
+		expect(merged.Logic).toMatchObject(logic);
 		for (const key of ['Images', 'VRMs', 'MP4s']) {
 			expect(target[key], key).toBeDefined();
 			expect(merged[key], key).toBeUndefined();
