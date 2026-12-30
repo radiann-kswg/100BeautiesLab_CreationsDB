@@ -2,12 +2,24 @@
   {
     "Logic": { "LogicSeries": "62", "Num": 6264 },
     "Progress": "nowCreating",
+    "Name_JP": "メモリカ・エイトサウザンド",
+    "Name_EN": "Memoryca.8000",
+    "FormalName_JP": "72IUS汎用オートマトン6264番機：メモリカ・エイトサウザンド",
+    "FormalName_EN": "72IUS Series Automaton #6264: Memoryca.8000",
     "CodeName_JP": "72IUS6264:8k語×バイト静的RAM",
     "CodeName_EN": "72IUS6264:8k-word×BytesStaticRAM",
     "ModelNumber": "AM-LGX 72IUS6264",
     "ModelName_JP": "汎用オートマトン72IUS6264",
     "ModelName_EN": "General-Purpose Automaton 72IUS6264",
     "Class": ["オーダードメモリカ"],
+    "Height_cm": [
+      { "value": 140, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 59, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 265, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "MotifCommentaries": [
@@ -25,12 +37,24 @@
   {
     "Logic": { "LogicSeries": "62", "Num": 62256 },
     "Progress": "nowCreating",
+    "Name_JP": "メモリカ・サーティサウザンド",
+    "Name_EN": "Memoryca.32000",
+    "FormalName_JP": "72IUS汎用オートマトン62256番機：メモリカ・サーティサウザンド",
+    "FormalName_EN": "72IUS Series Automaton #62256: Memoryca.32000",
     "CodeName_JP": "72IUS62256:32k語×バイトSRAM",
     "CodeName_EN": "72IUS62256:32k-word×BytesStaticRAM",
     "ModelNumber": "AM-LGX 72IUS62256",
     "ModelName_JP": "汎用オートマトン72IUS62256",
     "ModelName_EN": "General-Purpose Automaton 72IUS62256",
     "Class": ["オーダードメモリカ"],
+    "Height_cm": [
+      { "value": 144, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 59, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 19, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 272, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
       "MotifCommentaries": [
@@ -49,6 +73,10 @@
     "Logic": { "LogicSeries": "82", "Num": 8214 },
     "LogicAlt": { "LogicSeries": "74x", "Num": 414 },
     "Progress": "nowCreating",
+    "Name_JP": "プライオリタ",
+    "Name_EN": "Priorita",
+    "FormalName_JP": "72IUS汎用オートマトン8214番機：プライオリタ",
+    "FormalName_EN": "72IUS Series Automaton #8214: Priorita",
     "CodeName_JP": "72IUS8214:8レベルプライオリティインタラプト制御",
     "CodeName_EN": "72IUS8214:8LevelPriorityInterruptControl",
     "ModelNumber": "AM-LGX 72IUS8214",
@@ -56,7 +84,16 @@
     "ModelName_EN": "General-Purpose Automaton 72IUS8214",
     "Class": ["オーダードドライビスト"],
     "Height_cm": [
-      { "value": 152, "about_JP": "武装時", "about_EN": "armored" },
+      {
+        "value": 152,
+        "about_JP": "武装時（背中の装備を除く）",
+        "about_EN": "armored (excluding back equipment)"
+      },
+      {
+        "value": 206,
+        "about_JP": "武装時（背中の装備を含む）",
+        "about_EN": "armored (including back equipment)"
+      },
       { "value": 61, "about_JP": "非武装時", "about_EN": "unarmored" }
     ],
     "Weight_kg": [
@@ -81,6 +118,10 @@
     "Logic": { "LogicSeries": "82", "Num": 8216 },
     "LogicAlt": { "LogicSeries": "74x", "Num": 416 },
     "Progress": "nowCreating",
+    "Name_JP": "ハーフバイバス",
+    "Name_EN": "HalfBybus",
+    "FormalName_JP": "72IUS汎用オートマトン8216番機：ハーフバイバス",
+    "FormalName_EN": "72IUS Series Automaton #8216: HalfBybus",
     "CodeName_JP": "72IUS8216:ハーフバイト双方向バスドライバ",
     "CodeName_EN": "72IUS8216:HalfByteBidirectionalBusDriver",
     "ModelNumber": "AM-LGX 72IUS8216",
@@ -88,13 +129,14 @@
     "ModelName_EN": "General-Purpose Automaton 72IUS8216",
     "Class": ["オーダードドライビスト"],
     "Height_cm": [
-      { "value": 152, "about_JP": "武装時", "about_EN": "armored" },
-      { "value": 61, "about_JP": "非武装時", "about_EN": "unarmored" }
+      { "value": 139, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 56, "about_JP": "非武装時", "about_EN": "unarmored" }
     ],
     "Weight_kg": [
       { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
-      { "value": 294, "about_JP": "武装", "about_EN": "armament unit" }
+      { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
     ],
+    "ExistingRarity": { "Rarity": "R" },
     "LogicspecStats": {
       "MotifCommentaries": [
         {
