@@ -129,6 +129,25 @@
     "Progress": "nowCreating",
     "Name_JP": "バツア",
     "Name_EN": "baXOr",
+    "Images": {
+      "mecha_PNGPath": [
+        "72TS4030/ss_mechaUAL-4030-transformation",
+        "72TS4030/ss_mechaUAL-4030-rearDeployment",
+        "72TS4030/ss_mechaUAL-4030-armoredMechanism",
+        "72TS4030/ss_mechaUAL-4030-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["72TS4030/vrm_normalBodyUAL-4030"],
+      "armoredBody_VRMPath": ["72TS4030/vrm_armoredBodyUAL-4030"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["72TS4030/mv_transformUAL-4030"],
+      "armoredMotion_MP4Path": [
+        "72TS4030/mv_armoredMotionUAL-4030-coremodeBay",
+        "72TS4030/mv_armoredMotionUAL-4030-ArmsCycle"
+      ]
+    },
     "FormalName_JP": "72TS汎用オートマトン4030番機：バツア",
     "FormalName_EN": "72TSSeries Automaton #4030: baXOr",
     "CodeName_JP": "72TS4030:XOR",
@@ -301,6 +320,25 @@
     "Progress": "nowCreating",
     "Name_JP": "ナミマルヨ",
     "Name_EN": "WaveMulquants",
+    "Images": {
+      "mecha_PNGPath": [
+        "72TS4052/ss_mechaUAL-4052-transformation",
+        "72TS4052/ss_mechaUAL-4052-rearDeployment",
+        "72TS4052/ss_mechaUAL-4052-armoredMechanism",
+        "72TS4052/ss_mechaUAL-4052-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["72TS4052/vrm_normalBodyUAL-4052"],
+      "armoredBody_VRMPath": ["72TS4052/vrm_armoredBodyUAL-4052"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["72TS4052/mv_transformUAL-4052"],
+      "armoredMotion_MP4Path": [
+        "72TS4052/mv_armoredMotionUAL-4052-coremodeBay",
+        "72TS4052/mv_armoredMotionUAL-4052-ArmsCycle"
+      ]
+    },
     "FormalName_JP": "72TS汎用オートマトン4052番機：ナミマルヨ",
     "FormalName_EN": "72TSSeries Automaton #4052: WaveMulquants",
     "CodeName_JP": "72TS4052:クオンタアナログマルチプレクス/デマルチプレクス",
@@ -372,6 +410,25 @@
     "Progress": "nowCreating",
     "Name_JP": "ヒロミヤシ",
     "Name_EN": "Fourteenit",
+    "Images": {
+      "mecha_PNGPath": [
+        "72TS4060/ss_mechaUAL-4060-transformation",
+        "72TS4060/ss_mechaUAL-4060-rearDeployment",
+        "72TS4060/ss_mechaUAL-4060-armoredMechanism",
+        "72TS4060/ss_mechaUAL-4060-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["72TS4060/vrm_normalBodyUAL-4060"],
+      "armoredBody_VRMPath": ["72TS4060/vrm_armoredBodyUAL-4060"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["72TS4060/mv_transformUAL-4060"],
+      "armoredMotion_MP4Path": [
+        "72TS4060/mv_armoredMotionUAL-4060-coremodeBay",
+        "72TS4060/mv_armoredMotionUAL-4060-ArmsCycle"
+      ]
+    },
     "FormalName_JP": "72TS汎用オートマトン4060番機：ヒロミヤシ",
     "FormalName_EN": "72TSSeries Automaton #4060: Fourteenit",
     "CodeName_JP": "72TS4060:14ビットバイナリカウンタ-オシレート",
