@@ -1546,7 +1546,7 @@ export function __applyCharactersCommonsForTest(records, workMeta, dbName) {
 /**
  * 作品ごとの Index 定義を取得
  * - 既定: work typedef（db_type.json）の `$IndexDef`
- * - DB固有: サイドカーキー `$IndexDef_<DbNorm>`（migrate.mjs と同じ命名規則）があれば優先
+ * - DB固有: 相関図と共通の resolveIndexDef で完全一致・末尾 * の順に優先
  * - 後方互換: global meta（data/db_meta.json）の `$DefType_Index` / `$Def_Index`
  * @param {string} workKey - Work identifier
  * @param {Object} globalMeta - Global metadata object
@@ -1557,14 +1557,8 @@ function getWorkIndexField(workKey, globalMeta, dbName) {
 	try {
 		const state = window.__CHAR_STATE__;
 		if (state && state.workId === workKey) {
-			const wtd = state.workTypeDef;
-			if (wtd && typeof wtd === 'object') {
-				const rawName = String(dbName || '').replace(/^#?(DB|Ref|Loc)_/i, '').trim();
-				const dbNorm = rawName ? `${rawName.charAt(0).toUpperCase()}${rawName.slice(1)}` : '';
-				const scoped = dbNorm ? wtd[`$IndexDef_${dbNorm}`] : null;
-				if (scoped && typeof scoped === 'object') return scoped;
-				if (wtd.$IndexDef && typeof wtd.$IndexDef === 'object') return wtd.$IndexDef;
-			}
+			const def = resolveIndexDef(state.workTypeDef, dbName);
+			if (def) return def;
 		}
 	} catch {
 		// noop

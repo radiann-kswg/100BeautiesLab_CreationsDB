@@ -393,7 +393,24 @@ async function getRecordByCompositeFromD1(env, workKey, dbName, conditions, root
 }
 
 /**
- * 作品別 db_type.json から、DB の主インデックスの形（`$IndexDef_<Db>` → `$IndexDef` の順）を読む。
+ * D1 投入と R2 読み出しで同じ DB 固有定義を選ぶ。完全一致、最長の前方一致の順。
+ * @param {object} type 作品別 typedef
+ * @param {string} dbName 正規化済み DB 名
+ * @returns {object|null} 未指定なら null（呼び出し元で作品既定を使う）
+ */
+export function resolveDbIndexOverride(type, dbName) {
+  if (!dbName) return null;
+  const exact = type[`$IndexDef_${dbName}`];
+  if (exact && typeof exact === "object" && !Array.isArray(exact)) return exact;
+  for (let i = dbName.length; i > 0; i--) {
+    const def = type[`$IndexDef_${dbName.slice(0, i)}*`];
+    if (def && typeof def === "object" && !Array.isArray(def)) return def;
+  }
+  return null;
+}
+
+/**
+ * 作品別 db_type.json から、DB の主インデックスの形（DB 固有 → 作品既定の順）を読む。
  *
  * @description
  *   migrate の `resolveIdxSpec()`（`scripts/migrate-common.mjs`）と同じ判定。ネスト型（`$type` が配列）は
@@ -409,7 +426,7 @@ async function getIdxSpecFromR2(env, workKey, dbName) {
   const type = await fetchJsonFromR2(env, `/data/${workDir}/DataBases/db_type.json`)
     ?? await fetchJsonFromR2(env, `/data/${workDir}/db_type.json`);
   if (!type || typeof type !== "object") return null;
-  const def = type[`$IndexDef_${dbName}`] ?? type.$IndexDef;
+  const def = resolveDbIndexOverride(type, dbName) ?? type.$IndexDef;
   if (!def) return { root: "Num", subKeys: null };
   if (!Array.isArray(def.$type)) return { root: typeof def.hashTag === "string" ? def.hashTag : "Num", subKeys: null };
   const subKeys = def.$type

@@ -9,7 +9,7 @@
 import { describe, it, expect } from 'vitest';
 import { join } from 'node:path';
 import { existsSync } from 'node:fs';
-import worker, { parseCompositeIdxToken } from '../pkg/cloudflare/worker.js';
+import worker, { parseCompositeIdxToken, resolveDbIndexOverride } from '../pkg/cloudflare/worker.js';
 import {
   resolveIdxSpec,
   buildIdxValue,
@@ -71,7 +71,7 @@ describe('実データ: ネスト型 DB の idx_value は一意', () => {
     for (const [dk, di] of Object.entries(meta.Databases ?? {})) {
       if (di?.DB_Hidden) continue;
       const n = capitalize(stripDbPrefix(dk));
-      const def = type[`$IndexDef_${n}`] ?? type.$IndexDef;
+      const def = resolveDbIndexOverride(type, n) ?? type.$IndexDef;
       if (!Array.isArray(def?.$type)) continue;
       const base = resolveDbBasePath(DATA, wd, (di?.DB_Layer || 'DataBases').trim());
       const pfx = dk.startsWith('#Ref_') ? 'ref_' : 'db_';
@@ -196,7 +196,7 @@ describe('Worker: db_type.json の $IndexDef で索引の形を決める', () =>
       legacy({ Logic: { LogicSeries: '74x', Num: 3 }, Name: 'L3' }, 1),
     ],
     {
-      [T]: { $IndexDef: { hashTag: 'Num', $type: '#Number' }, $IndexDef_PrimaryMobs: logicDef, $IndexDef_Legacy: logicDef, $IndexDef_Flat: { hashTag: 'Unit', $type: '#String' } },
+      [T]: { $IndexDef: { hashTag: 'Num', $type: '#Number' }, '$IndexDef_Primary*': logicDef, $IndexDef_Legacy: logicDef, $IndexDef_Flat: { hashTag: 'Unit', $type: '#String' } },
     },
   );
   const tget = (db, path) => worker.fetch(new Request(`https://example.invalid/api/v1/UnauthedLogica/${db}/records/${path}`), typed, {});
