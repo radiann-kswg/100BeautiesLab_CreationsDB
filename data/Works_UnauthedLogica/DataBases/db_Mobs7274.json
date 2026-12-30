@@ -1066,6 +1066,22 @@
     "Name_JP": "トラナン",
     "Name_EN": "TreNan",
     "Name_RU": "Тренан",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS10/ss_mechaUAL-74x10-transformation",
+        "7274IS10/ss_mechaUAL-74x10-rearDeployment",
+        "7274IS10/ss_mechaUAL-74x10-armoredMechanism",
+        "7274IS10/ss_mechaUAL-74x10-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS10/vrm_normalBodyUAL-74x10"],
+      "armoredBody_VRMPath": ["7274IS10/vrm_armoredBodyUAL-74x10"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS10/mv_transformUAL-74x10"],
+      "armoredMotion_MP4Path": ["7274IS10/mv_armoredMotionUAL-74x10-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン10番機：トラナン",
     "FormalName_EN": "7274Series Automaton #10: TreNan",
     "CodeName_JP": "72IS10:トライNAND",
@@ -3313,6 +3329,22 @@
     "Name_JP": "ジェクリップ",
     "Name_EN": "JK'lop",
     "Name_RU": "Джеклип",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS109/ss_mechaUAL-74x109-transformation",
+        "7274IS109/ss_mechaUAL-74x109-rearDeployment",
+        "7274IS109/ss_mechaUAL-74x109-armoredMechanism",
+        "7274IS109/ss_mechaUAL-74x109-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS109/vrm_normalBodyUAL-74x109"],
+      "armoredBody_VRMPath": ["7274IS109/vrm_armoredBodyUAL-74x109"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS109/mv_transformUAL-74x109"],
+      "armoredMotion_MP4Path": ["7274IS109/mv_armoredMotionUAL-74x109-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン109番機：ジェクリップ",
     "FormalName_EN": "7274Series Automaton #109: JK'lop",
     "CodeName_JP": "72IS109:JKフリップフロップ(K反転,ポジティブエッヂ)",
@@ -3875,6 +3907,22 @@
     "Name_JP": "シュミットナン",
     "Name_EN": "SchmitteNan",
     "Name_RU": "Шмиттенан",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS132/ss_mechaUAL-74x132-transformation",
+        "7274IS132/ss_mechaUAL-74x132-rearDeployment",
+        "7274IS132/ss_mechaUAL-74x132-armoredMechanism",
+        "7274IS132/ss_mechaUAL-74x132-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS132/vrm_normalBodyUAL-74x132"],
+      "armoredBody_VRMPath": ["7274IS132/vrm_armoredBodyUAL-74x132"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS132/mv_transformUAL-74x132"],
+      "armoredMotion_MP4Path": ["7274IS132/mv_armoredMotionUAL-74x132-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン132番機：シュミットナン",
     "FormalName_EN": "7274Series Automaton #132: SchmitteNan",
     "CodeName_JP": "72IS132:シュミットゲートNAND",
@@ -3915,6 +3963,22 @@
     "Name_JP": "デコ.3",
     "Name_EN": "Dec.3",
     "Name_RU": "Дек.3",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS138/ss_mechaUAL-74x138-transformation",
+        "7274IS138/ss_mechaUAL-74x138-rearDeployment",
+        "7274IS138/ss_mechaUAL-74x138-armoredMechanism",
+        "7274IS138/ss_mechaUAL-74x138-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS138/vrm_normalBodyUAL-74x138"],
+      "armoredBody_VRMPath": ["7274IS138/vrm_armoredBodyUAL-74x138"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS138/mv_transformUAL-74x138"],
+      "armoredMotion_MP4Path": ["7274IS138/mv_armoredMotionUAL-74x138-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン138番機：デコ.3",
     "FormalName_EN": "7274Series Automaton #138: Dec.3",
     "CodeName_JP": "72IS138:3by8デコーダ",
@@ -3955,6 +4019,22 @@
     "Name_JP": "デコ.2",
     "Name_EN": "Dec.2",
     "Name_RU": "Дек.2",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS139/ss_mechaUAL-74x139-transformation",
+        "7274IS139/ss_mechaUAL-74x139-rearDeployment",
+        "7274IS139/ss_mechaUAL-74x139-armoredMechanism",
+        "7274IS139/ss_mechaUAL-74x139-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS139/vrm_normalBodyUAL-74x139"],
+      "armoredBody_VRMPath": ["7274IS139/vrm_armoredBodyUAL-74x139"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS139/mv_transformUAL-74x139"],
+      "armoredMotion_MP4Path": ["7274IS139/mv_armoredMotionUAL-74x139-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン139番機：デコ.2",
     "FormalName_EN": "7274Series Automaton #139: Dec.2",
     "CodeName_JP": "72IS139:2by4デコーダ",
@@ -4036,6 +4116,22 @@
     "Name_JP": "セレクティスト8",
     "Name_EN": "Selectist8",
     "Name_RU": "Селективист8",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS151/ss_mechaUAL-74x151-transformation",
+        "7274IS151/ss_mechaUAL-74x151-rearDeployment",
+        "7274IS151/ss_mechaUAL-74x151-armoredMechanism",
+        "7274IS151/ss_mechaUAL-74x151-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS151/vrm_normalBodyUAL-74x151"],
+      "armoredBody_VRMPath": ["7274IS151/vrm_armoredBodyUAL-74x151"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS151/mv_transformUAL-74x151"],
+      "armoredMotion_MP4Path": ["7274IS151/mv_armoredMotionUAL-74x151-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン151番機：セレクティスト8",
     "FormalName_EN": "7274Series Automaton #151: Selectist8",
     "CodeName_JP": "72IS151:8択セレクト",
@@ -4076,6 +4172,22 @@
     "Name_JP": "セレクティスト4",
     "Name_EN": "Selectist4",
     "Name_RU": "Селективист4",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS153/ss_mechaUAL-74x153-transformation",
+        "7274IS153/ss_mechaUAL-74x153-rearDeployment",
+        "7274IS153/ss_mechaUAL-74x153-armoredMechanism",
+        "7274IS153/ss_mechaUAL-74x153-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS153/vrm_normalBodyUAL-74x153"],
+      "armoredBody_VRMPath": ["7274IS153/vrm_armoredBodyUAL-74x153"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS153/mv_transformUAL-74x153"],
+      "armoredMotion_MP4Path": ["7274IS153/mv_armoredMotionUAL-74x153-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン153番機：セレクティスト4",
     "FormalName_EN": "7274Series Automaton #153: Selectist4",
     "CodeName_JP": "72IS153:4択セレクト",
@@ -4116,6 +4228,22 @@
     "Name_JP": "デコ.4",
     "Name_EN": "Dec.4",
     "Name_RU": "Дек.4",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS154/ss_mechaUAL-74x154-transformation",
+        "7274IS154/ss_mechaUAL-74x154-rearDeployment",
+        "7274IS154/ss_mechaUAL-74x154-armoredMechanism",
+        "7274IS154/ss_mechaUAL-74x154-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS154/vrm_normalBodyUAL-74x154"],
+      "armoredBody_VRMPath": ["7274IS154/vrm_armoredBodyUAL-74x154"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS154/mv_transformUAL-74x154"],
+      "armoredMotion_MP4Path": ["7274IS154/mv_armoredMotionUAL-74x154-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン154番機：デコ.4",
     "FormalName_EN": "7274Series Automaton #154: Dec.4",
     "CodeName_JP": "72IS154:4by16デコーダ",
@@ -4156,6 +4284,22 @@
     "Name_JP": "デコープン2",
     "Name_EN": "Decopen.2",
     "Name_RU": "Декопен.2",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS156/ss_mechaUAL-74x156-transformation",
+        "7274IS156/ss_mechaUAL-74x156-rearDeployment",
+        "7274IS156/ss_mechaUAL-74x156-armoredMechanism",
+        "7274IS156/ss_mechaUAL-74x156-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS156/vrm_normalBodyUAL-74x156"],
+      "armoredBody_VRMPath": ["7274IS156/vrm_armoredBodyUAL-74x156"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS156/mv_transformUAL-74x156"],
+      "armoredMotion_MP4Path": ["7274IS156/mv_armoredMotionUAL-74x156-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン156番機：デコープン2",
     "FormalName_EN": "7274Series Automaton #156: Decopen.2",
     "CodeName_JP": "72IS156:2by4デコーダ(オープンコレクタ)",
@@ -4196,6 +4340,22 @@
     "Name_JP": "ビッツセレク",
     "Name_EN": "BitSelecs",
     "Name_RU": "БитСелекс",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS157/ss_mechaUAL-74x157-transformation",
+        "7274IS157/ss_mechaUAL-74x157-rearDeployment",
+        "7274IS157/ss_mechaUAL-74x157-armoredMechanism",
+        "7274IS157/ss_mechaUAL-74x157-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS157/vrm_normalBodyUAL-74x157"],
+      "armoredBody_VRMPath": ["7274IS157/vrm_armoredBodyUAL-74x157"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS157/mv_transformUAL-74x157"],
+      "armoredMotion_MP4Path": ["7274IS157/mv_armoredMotionUAL-74x157-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン157番機：ビッツセレク",
     "FormalName_EN": "7274Series Automaton #157: BitSelecs",
     "CodeName_JP": "72IS157:2→1選択",
@@ -4236,6 +4396,22 @@
     "Name_JP": "シンクロウント",
     "Name_EN": "Sync(r)ount",
     "Name_RU": "Синкроунт",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS161/ss_mechaUAL-74x161-transformation",
+        "7274IS161/ss_mechaUAL-74x161-rearDeployment",
+        "7274IS161/ss_mechaUAL-74x161-armoredMechanism",
+        "7274IS161/ss_mechaUAL-74x161-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS161/vrm_normalBodyUAL-74x161"],
+      "armoredBody_VRMPath": ["7274IS161/vrm_armoredBodyUAL-74x161"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS161/mv_transformUAL-74x161"],
+      "armoredMotion_MP4Path": ["7274IS161/mv_armoredMotionUAL-74x161-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン161番機：シンクロウント",
     "FormalName_EN": "7274Series Automaton #161: Sync(r)ount",
     "CodeName_JP": "72IS161:ハーフバイトシンクロカウンタ",
@@ -5088,6 +5264,22 @@
     "Name_JP": "エッヂチェイサー",
     "Name_EN": "EdgeChaser",
     "Name_RU": "ЭджЧейсер",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS191/ss_mechaUAL-74x191-transformation",
+        "7274IS191/ss_mechaUAL-74x191-rearDeployment",
+        "7274IS191/ss_mechaUAL-74x191-armoredMechanism",
+        "7274IS191/ss_mechaUAL-74x191-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS191/vrm_normalBodyUAL-74x191"],
+      "armoredBody_VRMPath": ["7274IS191/vrm_armoredBodyUAL-74x191"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS191/mv_transformUAL-74x191"],
+      "armoredMotion_MP4Path": ["7274IS191/mv_armoredMotionUAL-74x191-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン191番機：エッヂチェイサー",
     "FormalName_EN": "7274Series Automaton #191: EdgeChaser",
     "CodeName_JP": "72IS191:アップ/ダウンシンクロカウンタ",
@@ -5127,6 +5319,22 @@
     "Name_JP": "エッヂクロウント",
     "Name_EN": "EdgeCrount",
     "Name_RU": "ЭджКроунт",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS193/ss_mechaUAL-74x193-transformation",
+        "7274IS193/ss_mechaUAL-74x193-rearDeployment",
+        "7274IS193/ss_mechaUAL-74x193-armoredMechanism",
+        "7274IS193/ss_mechaUAL-74x193-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS193/vrm_normalBodyUAL-74x193"],
+      "armoredBody_VRMPath": ["7274IS193/vrm_armoredBodyUAL-74x193"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS193/mv_transformUAL-74x193"],
+      "armoredMotion_MP4Path": ["7274IS193/mv_armoredMotionUAL-74x193-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン193番機：エッヂクロウント",
     "FormalName_EN": "7274Series Automaton #193: EdgeCrount",
     "CodeName_JP": "72IS193:エッヂシンクロカウンタ",
@@ -5470,6 +5678,22 @@
     "Name_JP": "デコ.3 Mk.2",
     "Name_EN": "Dec.3 Mk.2",
     "Name_RU": "Дек.3 Мк.2",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS238/ss_mechaUAL-74x238-transformation",
+        "7274IS238/ss_mechaUAL-74x238-rearDeployment",
+        "7274IS238/ss_mechaUAL-74x238-armoredMechanism",
+        "7274IS238/ss_mechaUAL-74x238-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS238/vrm_normalBodyUAL-74x238"],
+      "armoredBody_VRMPath": ["7274IS238/vrm_armoredBodyUAL-74x238"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS238/mv_transformUAL-74x238"],
+      "armoredMotion_MP4Path": ["7274IS238/mv_armoredMotionUAL-74x238-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン238番機：デコ.3 Mk.2",
     "FormalName_EN": "7274Series Automaton #238: Dec.3 Mk.2",
     "CodeName_JP": "72IS238:3by8デコーダ",
@@ -5660,6 +5884,22 @@
     "Name_JP": "マルプレク",
     "Name_EN": "Mul'plex",
     "Name_RU": "Малплекс",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS257/ss_mechaUAL-74x257-transformation",
+        "7274IS257/ss_mechaUAL-74x257-rearDeployment",
+        "7274IS257/ss_mechaUAL-74x257-armoredMechanism",
+        "7274IS257/ss_mechaUAL-74x257-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS257/vrm_normalBodyUAL-74x257"],
+      "armoredBody_VRMPath": ["7274IS257/vrm_armoredBodyUAL-74x257"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS257/mv_transformUAL-74x257"],
+      "armoredMotion_MP4Path": ["7274IS257/mv_armoredMotionUAL-74x257-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン257番機：マルプレク",
     "FormalName_EN": "7274Series Automaton #257: Mul'plex",
     "CodeName_JP": "72IS257:デュアルマルチプレクサ(トライステート)",
@@ -6344,6 +6584,22 @@
     "Name_JP": "トロップ",
     "Name_EN": "Trlop",
     "Name_RU": "Трлоп",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS374/ss_mechaUAL-74x374-transformation",
+        "7274IS374/ss_mechaUAL-74x374-rearDeployment",
+        "7274IS374/ss_mechaUAL-74x374-armoredMechanism",
+        "7274IS374/ss_mechaUAL-74x374-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS374/vrm_normalBodyUAL-74x374"],
+      "armoredBody_VRMPath": ["7274IS374/vrm_armoredBodyUAL-74x374"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS374/mv_transformUAL-74x374"],
+      "armoredMotion_MP4Path": ["7274IS374/mv_armoredMotionUAL-74x374-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン374番機：トロップ",
     "FormalName_EN": "7274Series Automaton #374: Trlop",
     "CodeName_JP": "72IS374:トライステートフリップフロップ(ポジティブエッヂ)",
@@ -7094,6 +7350,22 @@
     "Name_JP": "トランスパラッチ",
     "Name_EN": "Transparlatch",
     "Name_RU": "Транспаралэтч",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS573/ss_mechaUAL-74x573-transformation",
+        "7274IS573/ss_mechaUAL-74x573-rearDeployment",
+        "7274IS573/ss_mechaUAL-74x573-armoredMechanism",
+        "7274IS573/ss_mechaUAL-74x573-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS573/vrm_normalBodyUAL-74x573"],
+      "armoredBody_VRMPath": ["7274IS573/vrm_armoredBodyUAL-74x573"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS573/mv_transformUAL-74x573"],
+      "armoredMotion_MP4Path": ["7274IS573/mv_armoredMotionUAL-74x573-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン573番機：トランスパラッチ",
     "FormalName_EN": "7274Series Automaton #573: Transparlatch",
     "CodeName_JP": "72IS573:トライステート透過ラッチ",
@@ -7132,6 +7404,22 @@
     "Name_JP": "トラバディップ",
     "Name_EN": "TreByDFFlip",
     "Name_RU": "ТреБайДФФлип",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS574/ss_mechaUAL-74x574-transformation",
+        "7274IS574/ss_mechaUAL-74x574-rearDeployment",
+        "7274IS574/ss_mechaUAL-74x574-armoredMechanism",
+        "7274IS574/ss_mechaUAL-74x574-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS574/vrm_normalBodyUAL-74x574"],
+      "armoredBody_VRMPath": ["7274IS574/vrm_armoredBodyUAL-74x574"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS574/mv_transformUAL-74x574"],
+      "armoredMotion_MP4Path": ["7274IS574/mv_armoredMotionUAL-74x574-coremodeBay"]
+    },
     "FormalName_JP": "7274オートマトン574番機：トラバディップ",
     "FormalName_EN": "7274Series Automaton #574: TreByDFFlip",
     "CodeName_JP": "72IS574:トライステートオクタルDフリップフロップ(ポジティブエッジ)",
