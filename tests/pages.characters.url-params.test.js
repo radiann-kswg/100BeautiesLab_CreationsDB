@@ -357,7 +357,7 @@ describe('旧形式 URL の後方互換（読み取り）', () => {
 });
 
 describe('root を省いたキー指定の解決（主Index / サブIndex）', () => {
-	// 現行 DB の 74x/141 は独立した機体。旧来の LogicAlt は専用の入力で検証する。
+	// 主Index とサブIndex の値の重なりまで確かめるため、専用の入力で検証する。
 	const workTypeDef = loadJson('data/Works_UnauthedLogica/DataBases/db_type.json');
 	const withAlias = {
 		Logic: { LogicSeries: 'K155', Num: 'ID1' },
@@ -440,9 +440,9 @@ describe('分割・改名した旧 DB（UnauthedLogica/PrimaryMobs*）の直リ�
 	});
 
 	// Mobs7274 は一致なしのときの既定値でもあるため、DB 名だけでなく実際の一致先を確認する。
-	it.each(['Num:141', 'LogicSeries:74x,Num:141'])('旧 DB の %s は 7274 側の主Indexだけに一致する', async (token) => {
+	it.each(['Num:141', 'LogicSeries:74x,Num:141'])('旧 DB の %s は 755 側の LogicAlt だけに一致する', async (token) => {
 		const parsed = charactersModule.__parseViewerLocatorForTest(`UnauthedLogica/PrimaryMobs/${token}`);
-		expect(await charactersModule.__resolveSplitDbNameForTest({ num: '', ...parsed })).toBe('Mobs7274');
+		expect(await charactersModule.__resolveSplitDbNameForTest({ num: '', ...parsed })).toBe('Mobs755');
 		const workTypeDef = loadJson('data/Works_UnauthedLogica/DataBases/db_type.json');
 		const matches = (db) => {
 			const records = loadJson(`data/Works_UnauthedLogica/DataBases/db_${db}.json`);
@@ -451,12 +451,11 @@ describe('分割・改名した旧 DB（UnauthedLogica/PrimaryMobs*）の直リ�
 				r, resolveIndexDef(workTypeDef, db), parsed.idx, parsed.idxKey, ''
 			));
 		};
-		const hits = matches('Mobs7274');
+		const hits = matches('Mobs755');
 		expect(hits).toHaveLength(1);
-		expect(hits[0].Logic.LogicSeries).toBe('74x');
-		expect(String(hits[0].Logic.Num)).toBe('141');
+		expect(hits[0].Logic).toMatchObject({ LogicSeries: 'K155', Num: 'ID1' });
+		expect(matches('Mobs7274')).toEqual([]);
 		expect(matches('Mobs72TS')).toEqual([]);
-		expect(matches('Mobs755')).toEqual([]);
 		charactersModule.__resetCharactersTestState();
 	});
 

@@ -641,15 +641,26 @@ describe('pages/characters.js UI output', () => {
 		await charactersModule.renderDetail('#Works_UnauthedLogica', record);
 	}
 
+	it('実データのニッキーは Logic と LogicAlt を 2 つのピルで表示する', async () => {
+		await renderMob755(nixeeRecord, mobs755);
+		const pills = document.querySelectorAll('.pill--index-group');
+		expect(pills).toHaveLength(2);
+		expect(new URL(pills[0].href).searchParams.get('c')).toBe('UnauthedLogica/Mobs755/LogicSeries:K155,Num:ID1');
+		expect(pills[1].textContent).toContain('ロジック番号: 141');
+	});
+
 	it('shows one index pill and a SameLogica_DBLink to the other unit', async () => {
-		const target = mobs7274.find(r => r.Logic?.LogicSeries === '74x' && String(r.Logic.Num) === '141');
+		// 実データに SameLogica_DBLink は無いため、エイリアスを外して参照を足した機体で検証する。
+		const { LogicAlt, ...unit } = nixeeRecord;
+		const linkedRecord = { ...unit, SameLogica_DBLink: [{ _DB: 'Mobs7274', Logic: { LogicSeries: '74x', Num: 181 } }] };
+		const target = mobs7274.find(r => r.Logic?.LogicSeries === '74x' && String(r.Logic.Num) === '181');
 		const originalFetch = globalThis.fetch;
 		globalThis.fetch = async (input) => {
 			if (String(input).includes('Mobs7274')) return Response.json({ records: mobs7274 });
 			return originalFetch(input);
 		};
 		try {
-			await renderMob755(nixeeRecord, mobs755);
+			await renderMob755(linkedRecord, mobs755.map(r => r === nixeeRecord ? linkedRecord : r));
 			const pills = document.querySelectorAll('.pill--index-group');
 			expect(pills).toHaveLength(1);
 			expect(new URL(pills[0].href).searchParams.get('c')).toBe('UnauthedLogica/Mobs755/LogicSeries:K155,Num:ID1');
@@ -667,7 +678,7 @@ describe('pages/characters.js UI output', () => {
 		}
 	});
 
-	// 実データに LogicAlt がなくても、エイリアスを持つ場合の表示とリンクを検証する。
+	// エイリアスを持つ場合の表示とリンクを、レコード数を変えた専用の入力で検証する。
 	const withAlias = {
 		Logic: { LogicSeries: 'K155', Num: 'ID1' },
 		LogicAlt: { LogicSeries: '74x', Num: 141 }
