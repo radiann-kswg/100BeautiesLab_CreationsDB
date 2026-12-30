@@ -19,6 +19,18 @@ const loadTypeDef = (work) => load(`Works_${work}/DataBases/db_type.json`);
 const layoutOf = (work) => load('db_meta.json').CreationWorks[`#Works_${work}`].$DetailLayout;
 
 describe('実データの宣言', () => {
+	it('アンオースドロジカの Mobs 系は Logic を共有し、Primary 系は Model を使う', () => {
+		const type = loadTypeDef('UnauthedLogica');
+		const logic = type['$IndexDef_Mobs*'];
+		expect(logic.hashTag).toBe('Logic');
+		expect(logic.$type.map(field => field.hashTag)).toEqual(['LogicSeries', 'Num']);
+		for (const db of ['Mobs7274', 'Mobs72TS', 'Mobs755', 'Mobs72IUS']) {
+			expect(resolveIndexDef(type, db)).toBe(logic);
+		}
+		expect(resolveIndexDef(type, 'Primary').hashTag).toBe('Model');
+		expect(resolveIndexDef(type, 'PrimaryHuman').hashTag).toBe('Model');
+	});
+
 	it('アンオースドロジカの番号バッジは、番号が系統で始まるときだけ系統を省く', () => {
 		const def = resolveIndexDef(loadTypeDef('UnauthedLogica'), 'Mobs7274');
 		expect(buildBadgeBody({ LogicSeries: '40', Num: 4001 }, def)).toBe('4001');

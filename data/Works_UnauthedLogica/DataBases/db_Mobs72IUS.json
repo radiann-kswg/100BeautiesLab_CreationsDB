@@ -1,0 +1,111 @@
+[
+  {
+    "Logic": { "LogicSeries": "62", "Num": 6264 },
+    "Progress": "nowCreating",
+    "CodeName_JP": "72IUS6264:8k語×バイト静的RAM",
+    "CodeName_EN": "72IUS6264:8k-word×BytesStaticRAM",
+    "ModelNumber": "AM-LGX 72IUS6264",
+    "ModelName_JP": "汎用オートマトン72IUS6264",
+    "ModelName_EN": "General-Purpose Automaton 72IUS6264",
+    "Class": ["オーダードメモリカ"],
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "6264",
+          "value_JP": "8K語 × 8ビットのスタティックRAM（64 Kbit）",
+          "value_EN": "8k × 8-bit static RAM (64 Kbit)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "62", "Num": 62256 },
+    "Progress": "nowCreating",
+    "CodeName_JP": "72IUS62256:32k語×バイトSRAM",
+    "CodeName_EN": "72IUS62256:32k-word×BytesStaticRAM",
+    "ModelNumber": "AM-LGX 72IUS62256",
+    "ModelName_JP": "汎用オートマトン72IUS62256",
+    "ModelName_EN": "General-Purpose Automaton 72IUS62256",
+    "Class": ["オーダードメモリカ"],
+    "ExistingRarity": { "Rarity": "N" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "62256",
+          "value_JP": "32K語 × 8ビットのスタティックRAM（256 Kbit）",
+          "value_EN": "32k × 8-bit static RAM (256 Kbit)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "82", "Num": 8214 },
+    "LogicAlt": { "LogicSeries": "74x", "Num": 414 },
+    "Progress": "nowCreating",
+    "CodeName_JP": "72IUS8214:8レベルプライオリティインタラプト制御",
+    "CodeName_EN": "72IUS8214:8LevelPriorityInterruptControl",
+    "ModelNumber": "AM-LGX 72IUS8214",
+    "ModelName_JP": "汎用オートマトン72IUS8214",
+    "ModelName_EN": "General-Purpose Automaton 72IUS8214",
+    "Class": ["オーダードドライビスト"],
+    "Height_cm": [
+      { "value": 152, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 61, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 294, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "ExistingRarity": { "Rarity": "R" },
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "8214/74x414",
+          "value_JP": "8段階割込み優先度コントローラ",
+          "value_EN": "Eight-level priority interrupt control",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  },
+  {
+    "Logic": { "LogicSeries": "82", "Num": 8216 },
+    "LogicAlt": { "LogicSeries": "74x", "Num": 416 },
+    "Progress": "nowCreating",
+    "CodeName_JP": "72IUS8216:ハーフバイト双方向バスドライバ",
+    "CodeName_EN": "72IUS8216:HalfByteBidirectionalBusDriver",
+    "ModelNumber": "AM-LGX 72IUS8216",
+    "ModelName_JP": "汎用オートマトン72IUS8216",
+    "ModelName_EN": "General-Purpose Automaton 72IUS8216",
+    "Class": ["オーダードドライビスト"],
+    "Height_cm": [
+      { "value": 152, "about_JP": "武装時", "about_EN": "armored" },
+      { "value": 61, "about_JP": "非武装時", "about_EN": "unarmored" }
+    ],
+    "Weight_kg": [
+      { "value": 18, "about_JP": "本体", "about_EN": "main unit" },
+      { "value": 294, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "LogicspecStats": {
+      "MotifCommentaries": [
+        {
+          "Topic": "LogicFeature",
+          "TopicValue": "8216/74x416",
+          "value_JP": "4ビット双方向バスドライバ（非反転・3ステート）",
+          "value_EN": "4-bit bidirectional bus driver (non-inverting, 3-state)",
+          "about_JP": null,
+          "about_EN": null
+        }
+      ]
+    }
+  }
+]

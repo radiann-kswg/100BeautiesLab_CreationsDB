@@ -14,6 +14,7 @@ import { JSDOM } from 'jsdom';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { resolveIndexDef } from '../lib/graph/graph-model.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = dirname(dirname(__filename));
@@ -389,7 +390,7 @@ describe('root を省いたキー指定の解決（主Index / サブIndex）', (
 	const hitsFor = (token) => {
 		const parsed = charactersModule.__parseViewerLocatorForTest(`UnauthedLogica/Mobs755/${token}`);
 		return records.filter((r) => charactersModule.__recordMatchesIndexQueryForTest(
-			r, workTypeDef.$IndexDef_Mobs755, parsed.idx, parsed.idxKey, ''
+			r, resolveIndexDef(workTypeDef, 'Mobs755'), parsed.idx, parsed.idxKey, ''
 		));
 	};
 
@@ -447,7 +448,7 @@ describe('分割・改名した旧 DB（UnauthedLogica/PrimaryMobs*）の直リ�
 			const records = loadJson(`data/Works_UnauthedLogica/DataBases/db_${db}.json`);
 			charactersModule.__setCharactersTestState({ charState: { db, workId: '#Works_UnauthedLogica', workTypeDef, records } });
 			return records.filter(r => charactersModule.__recordMatchesIndexQueryForTest(
-				r, workTypeDef[`$IndexDef_${db}`], parsed.idx, parsed.idxKey, ''
+				r, resolveIndexDef(workTypeDef, db), parsed.idx, parsed.idxKey, ''
 			));
 		};
 		const hits = matches('Mobs7274');

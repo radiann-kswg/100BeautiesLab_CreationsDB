@@ -1,5 +1,11 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### DB 名の接頭辞で Index 定義を共有できるようにした（2026-12-30）
+
+- アンオースドロジカの 4 つの Mobs 系 DB が同じ `Logic` 定義を使うため、作品別 typedef の `$IndexDef_Mobs*` に集約した。既存の複合キー・バッジ・直リンクは変わらない。
+- キャラシート・相関図・SW・各クライアント・Cloudflare の D1 投入と R2 読み出しが、完全一致 → 末尾 `*` の最長前方一致 → 作品既定の順で選ぶ。
+- **下流への影響**　個別指定はそのまま使える。ワイルドカードを使うデータへ移行する前に読み取り側を更新する。旧版は個別指定がないと作品既定の Index を使う。
+
 ### 作品の実データを読むテストを分けた（2026-12-28、#147 の点検より）
 
 - `tests/graph.badge.test.js`（`whenNotPrefixOf`）・`tests/sw.deftype.slot.test.js`（`VRMs` / `MP4s` の並び）・`tests/section-renders.vrmViewer.test.js`（アンオースドロジカの `VRMs` 宣言）にあった実データ前提の検査を、`tests/data.schema-declarations.test.js` へ移した。検査の内容は変えていない。`whenNotPrefixOf` と `#ImagesMedia` の処理そのもののテストは、中流（12-28 の取り込み）と同じ、宣言をテスト内に書いた形で元のファイルに置いた。

@@ -11,6 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { findScenesForRecord } from '../lib/section-renders/scene-backlinks.js';
 import { workKeyForURL } from '../lib/viewer-locator.js';
+import { resolveIndexDef } from '../lib/graph/graph-model.js';
 import { readMetaSync } from '../pkg/nodejs/vars-def.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -658,7 +659,7 @@ describe('pages/characters.js UI output', () => {
 			const parsed = charactersModule.__parseViewerLocatorForTest(new URL(link.href).searchParams.get('c'));
 			expect(parsed.db).toBe('Mobs7274');
 			const hits = mobs7274.filter(r => charactersModule.__recordMatchesIndexQueryForTest(
-				r, unauthedLogicaWorkTypeDef.$IndexDef_Mobs7274, parsed.idx, parsed.idxKey, ''
+				r, resolveIndexDef(unauthedLogicaWorkTypeDef, 'Mobs7274'), parsed.idx, parsed.idxKey, ''
 			));
 			expect(hits).toEqual([target]);
 		} finally {
