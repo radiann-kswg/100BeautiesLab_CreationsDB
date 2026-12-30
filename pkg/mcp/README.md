@@ -97,7 +97,7 @@ MCP サーバーは起動時にリポジトリルートを特定します。以�
 | DestinyFoxRecords | `Unit`（ただし `Proxy` DB のみ `Generation`） |
 
 `get_record` の `idxKey` を省略すればスキーマ（`$IndexDef`）から自動解決されるため、通常は指定不要です。
-事前に確認したい場合は `get_index_key` を使います。
+事前に確認したい場合は `get_index_key` を使います。たとえば `UnauthedLogica` の `Mobs755` は `$IndexDef_Mobs*` から `Logic.LogicSeries` を返します。
 
 ### 公開制御
 

@@ -99,6 +99,7 @@ DB のインデックスキー（`getRecord()` の `idxValue` が照合される
 await db.getIndexKey('NumberTales', 'Primary');       // → 'Num'
 await db.getIndexKey('FLInvestigator78', 'Primary');  // → 'Card.Suit'
 await db.getIndexKey('DestinyFoxRecords', 'Proxy');   // → 'Generation'（DB 単位の上書き）
+await db.getIndexKey('UnauthedLogica', 'Mobs755');    // → 'Logic.LogicSeries'（$IndexDef_Mobs*）
 ```
 
 ### `client.getWorkType(workId)`

@@ -228,13 +228,14 @@
 - **`ThisMasters._DBLink` のフォーマット**: `$Def_DBLinkRef` 形式を使用。`lib/section-renders/thisMasters.js` の `hydrateThisMastersLink` は SENTINEL_KEYS（`_DB / _Work / label_JP / label_EN`）を除いた最初のキーをインデックスとして動的解決します。
 - **画像以外のバイナリ資産（3Dモデル等）の追加パターン**: VRM 3Dアバター（`VRMs.corefolder_VRMPath`: `#VRMFilePath[]`）で確立したパターンとして、既存の `Images`/`ImageProcessor` パイプラインを流用・分岐で汚さず、専用型 + 専用 section-renderer（`$display.sectionWrapper`）+ client側専用URL構築ヘルパー（`pages/characters.js` の `buildTailsUnitImageUrl` 相当）で独立実装します。重い外部ライブラリ（three.js 等）が必要な場合は `pages/vendor/` に同梱（外部CDN非依存）し、ユーザー操作（ボタン押下等）まで動的 `import()` を遅延させます。詳細は `docs/wrapper-summary-registry.md` の `vrmViewerSection` / `docs/schema-meta-processing.md` の `#VRMFilePath` を参照してください。
 
+- **VRM・動画の軽量化（追加・差し替えのたび）**: `data/` の VRM / GLB / MP4 を足すか差し替えたら、**コミットの前に** `docs/media-compression.md` を読み、`npm run media:plan` → `npm run media:write` を実行します。対象は typedef で `isAIGeneration: true` と宣言した欄だけです。基準 VRM（`corefolder`）と人力の静止画には圧縮を掛けません。公開サイトの合計（R2 から配信する VRM / GLB / MP4 を除く）が 850 MB を超えたら、置き場の見直しを User に相談します。
 - **外見補完・着脱指定**: `AppearanceDetail` の補完・校正は `docs/appearance-detail-tools.md` の CLI で候補と根拠を確認してから適用します。`Detachable: true` は当該項目だけを衣装全体と独立に着脱できる宣言で、非着用を意味しません。形態・衣装の未確定な対応は作者へ確認します。
 - **画像観察は GPT を使う**: `AppearanceDetail` / `ColorPalette` の補完・校正では、`pkg/ai-image-policy.mjs` で AI 利用を許可された原画だけを GPT 系モデルで観察します。Codex は自身の画像認識で所見を取得できます。GPT 以外のエージェントは許可済み画像と確認観点を GPT に渡します（Claude からの呼び出し方は `CLAUDE.md`）。所見は候補と `sources` の根拠に使い、各パッチツールの dry-run を経て適用します。`ColorPalette` の Hex は `tools/extract-palette.mjs` の実測値を使い、画像認識の所見は部位（`AppliesTo`）と役割の判断材料にします。
 - **画像単位の AI 除外**: typedef の `Images.*.AI_Optout` とレコードの `Images_AIOptout` を変更・利用するときは `docs/schema-meta-processing.md` と `docs/third-party-policy.md` を参照し、`pkg/ai-image-policy.mjs` で検証します。上位拒否・共有画像の拒否を優先し、不明な画像を AI 向けに許可しません。サイト表示・配色抽出とは分離します。
 - **AI 生成・進捗素材の指定**: 画像と VRM はフィールド宣言の `isAIGeneration` / `isWIP`、またはレコードの `*_AIGeneration` / `*_WIP` で指定します。既存ファイルの AI 生成指定は User に確認します。どちらかの印があれば `AI_Optout: null` 相当（非推奨）とし、許可済みの素材は AI 向け API に残して公式デザイン参照の自動選定から外します。除外が最優先です。指定形式は `docs/schema-meta-processing.md`、利用方針は `docs/third-party-policy.md` を参照します。
 - **NumberTales の完成絵収録**: 公開時に登場を確認した各キャラクターの `Images` を実ファイルへ紐付けます。`Images_Appearance` は `addon-ai-tag` への取り込み後に自動生成します。AI 向け制作候補は CreationsAI の検証済み許可データで棚卸しします。収録・再集計は `docs/db-update-guidelines.md` §7.1。
 - **作品固有の形態名**: 球体化姿やそれに相当する形態は、各作品での呼び名を使います。「コアフォルダ」はナンバーテールズでの名称です。作品をまたぐ対応例は `docs/db-update-guidelines.md` §7.2 を参照してください。
-- **ロールプレイプロンプトの写し**: 各リポジトリの `SOUL.md` 等はロールプレイプロンプトの写しです。正本の場所を移す・写しを増やすときは `tools/roleplay-consumers.json` を直し、`node tools/sync-roleplay-consumers.mjs --root ..` で差分を確かめます。写しのキャラクターは各リポジトリのもので、扇一春へ寄せません。詳細は `docs/roleplay-prompt-generation.md`「下流リポジトリの写しの同期」。
+- **ロールプレイプロンプトの写し**: 各リポジトリの `SOUL.md` 等はロールプレイプロンプトの写しです。正本の場所を移す・写しを増やすときは `tools/roleplay-consumers.json` を直し（非公開リポジトリの写しは名前を公開側に載せず、そのリポジトリに置いた対応表を `--extra` で足します）、`node tools/sync-roleplay-consumers.mjs --root ..` で差分を確かめます。写しのキャラクターは各リポジトリのもので、扇一春へ寄せません。詳細は `docs/roleplay-prompt-generation.md`「下流リポジトリの写しの同期」。
 
 ## GitHub Pages の軽量化・高速化（恒常対応）
 
@@ -320,8 +321,8 @@
 
 - 本リポジトリは、同一リモート（`origin` = `radiann-kswg/100BeautiesLab_CreationsDB`）を参照する**複数のローカルクローン**で運用されることがある。
   - **本体ローカル**: 現在の主作業ディレクトリ。
-  - **サブローカル ×3**: 固定用途を持たない**汎用の予備作業場**。ブランチ単位で使い分け、本体と並行して別ブランチ作業を行うために用意する。
-- 本書では 4 環境を **`main`（本体ローカル）/ `sub1` / `sub2` / `sub3`（サブローカル）** と呼称する。エージェントもこの呼称で言及すること。
+  - **サブローカル ×4**: 固定用途を持たない**汎用の予備作業場**。ブランチ単位で使い分け、本体と並行して別ブランチ作業を行うために用意する。
+- 本書では 5 環境を **`main`（本体ローカル）/ `sub1` / `sub2` / `sub3` / `sub4`（サブローカル）** と呼称する。エージェントもこの呼称で言及すること。
 - 各環境が**現在どの作業を担当しているか**は Git 管理外の `README.LOCAL.md` に記載する（後述「ローカル環境の作業分担（`## 作業分担` 節）」）。
 - サブローカルは「ブランチごとに使い分け可能な予備作業場」であり、特定の作業内容を恒久割り当てしない（その時々の必要ブランチをチェックアウトして使う）。
 - ただし、時期を限った**暫定の担当分け**が `README.LOCAL.md` の `## 作業分担` 節に定義されている場合は、恒久割り当てではない前提でそれを優先する。
@@ -364,10 +365,10 @@
 - **書式（全ローカル共通）**:
   1. 見出し `## 作業分担（YYYY-MM-DD 更新 / 運用の目的）`
   2. 現在の状況を 1〜2 行（どの環境が何の理由で塞がっているか等）
-  3. **全環境の分担表**（`main` / `sub1` / `sub2` / `sub3` の 4 行。呼称は前掲「前提（環境構成）」に合わせる）
+  3. **全環境の分担表**（`main` / `sub1` / `sub2` / `sub3` / `sub4` の 5 行。呼称は前掲「前提（環境構成）」に合わせる）
   4. 運用注記（暫定運用ならその解除条件、環境をまたぐ変更時の注意など）
   5. `### この環境の担当` … その環境の担当内容を箇条書き（他環境との引継ぎがある場合は相手環境名を明記）
-- **同期ルール（重要）**: 分担表（上記 3.）は**全ローカルで同一内容**を保つ。環境ごとに差があってよいのは `### この環境の担当`（同 5.）だけ。`README.LOCAL.md` は `.gitignore` 対象で commit / pull による自動配布が効かないため、分担を変更したときは**4 環境すべての `README.LOCAL.md` を同じ更新日で書き換える**（1 つでも古いまま残さない）。
+- **同期ルール（重要）**: 分担表（上記 3.）は**全ローカルで同一内容**を保つ。環境ごとに差があってよいのは `### この環境の担当`（同 5.）だけ。`README.LOCAL.md` は `.gitignore` 対象で commit / pull による自動配布が効かないため、分担を変更したときは**5 環境すべての `README.LOCAL.md` を同じ更新日で書き換える**（1 つでも古いまま残さない）。
 - **更新の主体**: 分担の新規作成・変更は **User の指示があったときのみ**行う。エージェントが分担を推測して書き換えたり、議事録の観測結果から担当を勝手に変更したりしない。
 - **節が無い / 古い場合**: `## 作業分担` 節が無い、または更新日が明らかに古く実態と合わないときは「担当未定」と判断して User に確認する。空欄を創作で埋めない。
 - **代行と引継ぎ**: ある環境が他環境の担当作業を一時的に代行した場合は、代行した側と引き継ぐ側の**双方**の `### この環境の担当` に引継ぎの旨を明記し、取り込みが完了したら両方から削除する。
@@ -518,6 +519,7 @@ UI → Service Worker (`/pages/v1/`) → 静的 JSON 読み込み + `_DBLink`/`_
 - **表示完結の原則**: 公開表示は typedef / meta で完結させ、schema 外のトップレベル項目を「その他の項目」として自動表示しません。
 - **ラベルの優先順**: `hashTag_JP` / `hashtag_JP`（綴り揺れ吸収）を優先し、無ければフィールド名にフォールバック。新規・修正は `hashTag_JP` に寄せます（`hashtag_JP` は後方互換の読み取り対象）。
 - **インデックス表示名**: 作品別 typedef（`data/Works_<作品名>/DataBases/db_type.json`）の `$IndexDef` を参照し、`hashTagName_JP/EN` を表示名として利用します。
+- **DB 別 Index**: `$IndexDef_<DbNorm>` の完全一致 → `$IndexDef_<接頭辞>*` の最長前方一致 → 作品既定 `$IndexDef` の順で解決します。例は `$IndexDef_Mobs*`。詳細は `docs/schema-meta-processing.md` §3.5.1。
 - **複数 Index 要素の表示制御**: object 形式の `$IndexDef` は既定で「一覧/直リンクは主要要素」「詳細/値表示は全要素」とし、各子要素の `$display.index`（`list/detail/value/link/priority/order`）で上書きします。
 - **basic 補助項目の扱い**: `BirthDay` のように typedef 上は基本情報だが作品別 `basicFields` へ必ずしも列挙されない項目は、既存の basic 補助行（例: `AnivDay`）と同系統で扱うことを許容します。
 - **List 系 / 2言語 multiline**: `#ListIndex[]` / `#ListLink[]` は改行ベース表示を優先。`##String_JP` / `##String_EN` の名称系で和英いずれかに改行があれば JP/EN 列を分けて表示します。
@@ -545,6 +547,7 @@ UI → Service Worker (`/pages/v1/`) → 静的 JSON 読み込み + `_DBLink`/`_
 
 - **エンドポイント**: `database.numbertales-radiann.net/api/v1/`
 - **データソース**: R2 (`creationsdb-data`) で JSON 静的ミラー、D1 (`creationsdb-d1`) で FTS5 検索インデックス
+- **VRM・GLB・MP4 の配信**: 同じ Worker の `media.js` が `/data/Works_<作品>/VRMs/*`・`/MP4s/*` を受け、R2 から返す（無いものは GitHub Pages へ渡す）。R2 への同期は `jekyll-gh-pages.yml` の `media-sync` が行う。作品に VRM・動画を初めて足すときは `wrangler.toml` の `routes` にも足す（漏れは `tests/cloudflare-media.test.js` が検出する）。詳細は `docs/deploy-howto.md` §8。
 - **初回セットアップ**: `schema/d1-init.sql` を D1 に適用 → `scripts/migrate.mjs` でデータ投入 → `wrangler deploy`
 - **データ更新**: `data/` を変更したら `scripts/migrate.mjs` を再実行して R2/D1 を同期
 - **同期先の組み合わせ**: D1 を更新する場合は本番 D1 と本番 R2 を対にする。検証時は `--db-id` と `--bucket` で検証先を両方指定する。`--d1-only` も対象 R2 の AI 許可表を先に無効化する。詳細は `docs/deploy-howto.md` §2。

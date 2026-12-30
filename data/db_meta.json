@@ -294,9 +294,11 @@
           "ExistingRarity",
           "LogicspecStats",
           "AppearanceDetail",
+          "ColorPalette",
           "ConversationPattern",
           "VRMs",
           "MP4s",
+          "SameLogica_DBLink",
           "AnotherVersions_DBLink",
           "AnotherRegions_DBLink"
         ]

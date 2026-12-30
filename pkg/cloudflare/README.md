@@ -14,6 +14,7 @@ Cloudflare Workers 上で動作し、データを **R2（静的 JSON ミラー�
 Cloudflare Workers (worker.js)
     ├─ メタ取得・レコード一覧 ──── R2 (creationsdb-data)
     │                              └─ data/**/*.json の静的ミラー
+    ├─ VRM / GLB / MP4 の配信 ──── R2（同じバケット。無ければ GitHub Pages）
     └─ 検索・インデックス参照 ─── D1 (creationsdb-d1)
                                    ├─ works テーブル（作品メタ）
                                    ├─ dbs テーブル（DB メタ）
@@ -49,6 +50,8 @@ npx wrangler d1 execute creationsdb-d1 --remote --file=schema/d1-init.sql
 ```
 
 ### 3. データ投入（R2 + D1 マイグレーション）
+
+D1 投入時と Worker の単件取得時は、DB 名の完全一致 → 末尾 `*` の最長前方一致 → 作品既定の順に Index を選びます。たとえば `$IndexDef_Mobs*` は `Mobs755` に適用されます。
 
 ```sh
 # リポジトリルートで実行
@@ -170,11 +173,13 @@ npx wrangler deploy
 ```
 pkg/cloudflare/
 ├── worker.js         # Workers エントリーポイント
+├── media.js          # VRM / GLB / MP4 の配信（/data/Works_*/VRMs/・MP4s/）
 ├── wrangler.toml     # デプロイ設定（バインディング・ルート）
 ├── schema/
 │   └── d1-init.sql   # D1 テーブル定義・FTS5・トリガー
 └── scripts/
-    └── migrate.mjs   # R2/D1 マイグレーションスクリプト
+    ├── migrate.mjs   # R2/D1 マイグレーションスクリプト（JSON）
+    └── sync-media.mjs # VRM / GLB / MP4 の R2 同期（docs/deploy-howto.md §8）
 ```
 
 ---

@@ -14,6 +14,7 @@ import { JSDOM } from 'jsdom';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { resolveIndexDef } from '../lib/graph/graph-model.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = dirname(dirname(__filename));
@@ -356,21 +357,22 @@ describe('旧形式 URL の後方互換（読み取り）', () => {
 });
 
 describe('root を省いたキー指定の解決（主Index / サブIndex）', () => {
-	// UnauthedLogica の PrimaryMobs は $IndexDef_PrimaryMobs（主Index = Logic）を使い、
-	// 同構造のサブIndex（エイリアス）として LogicAlt を持つ。
-	// 複合ロケータは root を省くため、サブIndex も同じように root 抜きで引けることを保証する。
+	// 現行 DB の 74x/141 は独立した機体。旧来の LogicAlt は専用の入力で検証する。
 	const workTypeDef = loadJson('data/Works_UnauthedLogica/DataBases/db_type.json');
-	const records = loadJson('data/Works_UnauthedLogica/DataBases/db_PrimaryMobs.json');
-	const indexDef = workTypeDef.$IndexDef_PrimaryMobs;
-	const k155Records = records.filter((r) => r?.Logic?.LogicSeries === 'K155');
-	const nixee = k155Records.find((r) => r.Logic.Num === 'ID1');
+	const withAlias = {
+		Logic: { LogicSeries: 'K155', Num: 'ID1' },
+		LogicAlt: { LogicSeries: '74x', Num: 141 }
+	};
+	const sameSeries = { Logic: { LogicSeries: '74x', Num: 60 } };
+	const records = [withAlias, { Logic: { LogicSeries: 'K155', Num: 'LD1' } }, sameSeries];
+	const k155Records = records.filter(r => r.Logic.LogicSeries === 'K155');
 
 	beforeAll(() => {
 		setLocation('');
 		// エイリアスIndex の収集は __CHAR_STATE__.workTypeDef を参照する
 		charactersModule.__setCharactersTestState({
 			charState: {
-				db: 'PrimaryMobs',
+				db: 'Mobs755',
 				workId: '#Works_UnauthedLogica',
 				records,
 				workTypeDef,
@@ -386,34 +388,102 @@ describe('root を省いたキー指定の解決（主Index / サブIndex）', (
 
 	/** 圧縮ロケータのインデックストークンで一致するレコードを引く */
 	const hitsFor = (token) => {
-		const parsed = charactersModule.__parseViewerLocatorForTest(`UnauthedLogica/PrimaryMobs/${token}`);
+		const parsed = charactersModule.__parseViewerLocatorForTest(`UnauthedLogica/Mobs755/${token}`);
 		return records.filter((r) => charactersModule.__recordMatchesIndexQueryForTest(
-			r, indexDef, parsed.idx, parsed.idxKey, ''
+			r, resolveIndexDef(workTypeDef, 'Mobs755'), parsed.idx, parsed.idxKey, ''
 		));
 	};
 
 	it('主Index は root 抜きでも引ける（単一キー / 複合の両方）', () => {
 		expect(k155Records.length).toBeGreaterThan(1);
 		expect(hitsFor('LogicSeries:K155')).toEqual(k155Records);
-		expect(hitsFor('LogicSeries:K155,Num:ID1')).toEqual([nixee]);
+		expect(hitsFor('LogicSeries:K155,Num:ID1')).toEqual([withAlias]);
 	});
 
 	it('サブIndex（LogicAlt）も root 抜きで引ける', () => {
-		expect(nixee?.LogicAlt).toMatchObject({ LogicSeries: '74x', Num: 141 });
-		expect(hitsFor('Num:141')).toEqual([nixee]);
-		expect(hitsFor('LogicSeries:74x,Num:141')).toEqual([nixee]);
+		expect(hitsFor('Num:141')).toEqual([withAlias]);
+		expect(hitsFor('LogicSeries:74x,Num:141')).toEqual([withAlias]);
+		expect(hitsFor('LogicSeries:K155,Num:141')).toEqual([]);
 	});
 
 	it('root 付きの指定は主Index / サブIndex とも従来どおり引ける', () => {
 		expect(hitsFor('Logic.LogicSeries:K155')).toEqual(k155Records);
-		expect(hitsFor('Logic.LogicSeries:K155,Logic.Num:ID1')).toEqual([nixee]);
-		expect(hitsFor('LogicAlt.Num:141')).toEqual([nixee]);
-		expect(hitsFor('LogicAlt.LogicSeries:74x,LogicAlt.Num:141')).toEqual([nixee]);
+		expect(hitsFor('Logic.LogicSeries:K155,Logic.Num:ID1')).toEqual([withAlias]);
+		expect(hitsFor('LogicAlt.Num:141')).toEqual([withAlias]);
+		expect(hitsFor('LogicAlt.LogicSeries:74x,LogicAlt.Num:141')).toEqual([withAlias]);
 	});
 
 	it('主Index とサブIndex にまたがって値が重複する指定は一意にならない', () => {
 		// LogicSeries:74x は他レコードの Logic 側にも存在する。
 		// 生成側は一意性を検証してから出すため、この形の URL は作られない。
-		expect(hitsFor('LogicSeries:74x').length).toBeGreaterThan(1);
+		expect(hitsFor('LogicSeries:74x')).toEqual([withAlias, sameSeries]);
+	});
+});
+
+describe('分割・改名した旧 DB（UnauthedLogica/PrimaryMobs*）の直リンク互換', () => {
+	const prevFetch = globalThis.fetch;
+	beforeAll(() => {
+		globalThis.fetch = async (input) => {
+			const { pathname } = new URL(String(input?.url || input), 'http://localhost/');
+			const db = pathname.match(/\/db\/([^/]+)$/)?.[1];
+			const body = db
+				? { records: loadJson(`data/Works_UnauthedLogica/DataBases/db_${db}.json`) }
+				: pathname.endsWith('/typedef') ? loadJson('data/Works_UnauthedLogica/DataBases/db_type.json')
+					: pathname.endsWith('/v1/meta') ? { meta: loadJson('data/db_meta.json') }
+						: {};
+			return new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } });
+		};
+	});
+	afterAll(() => {
+		globalThis.fetch = prevFetch;
+		charactersModule.__resetCharactersTestState();
+	});
+
+	// Mobs7274 は一致なしのときの既定値でもあるため、DB 名だけでなく実際の一致先を確認する。
+	it.each(['Num:141', 'LogicSeries:74x,Num:141'])('旧 DB の %s は 7274 側の主Indexだけに一致する', async (token) => {
+		const parsed = charactersModule.__parseViewerLocatorForTest(`UnauthedLogica/PrimaryMobs/${token}`);
+		expect(await charactersModule.__resolveSplitDbNameForTest({ num: '', ...parsed })).toBe('Mobs7274');
+		const workTypeDef = loadJson('data/Works_UnauthedLogica/DataBases/db_type.json');
+		const matches = (db) => {
+			const records = loadJson(`data/Works_UnauthedLogica/DataBases/db_${db}.json`);
+			charactersModule.__setCharactersTestState({ charState: { db, workId: '#Works_UnauthedLogica', workTypeDef, records } });
+			return records.filter(r => charactersModule.__recordMatchesIndexQueryForTest(
+				r, resolveIndexDef(workTypeDef, db), parsed.idx, parsed.idxKey, ''
+			));
+		};
+		const hits = matches('Mobs7274');
+		expect(hits).toHaveLength(1);
+		expect(hits[0].Logic.LogicSeries).toBe('74x');
+		expect(String(hits[0].Logic.Num)).toBe('141');
+		expect(matches('Mobs72TS')).toEqual([]);
+		expect(matches('Mobs755')).toEqual([]);
+		charactersModule.__resetCharactersTestState();
+	});
+
+	it.each([
+		['UnauthedLogica/PrimaryMobs', 'Mobs7274'],
+		['UnauthedLogica/PrimaryMobs/LogicSeries:74x,Num:181', 'Mobs7274'],
+		['UnauthedLogica/PrimaryMobs/LogicSeries:40,Num:4001', 'Mobs72TS'],
+		['UnauthedLogica/PrimaryMobs/LogicSeries:K155,Num:ID1', 'Mobs755'],
+		['UnauthedLogica/PrimaryMobs/Num:no-such', 'Mobs7274'],
+		['UnauthedLogica/PrimaryMobs7274/Num:181', 'Mobs7274'],
+		['UnauthedLogica/PrimaryMobs72TS', 'Mobs72TS'],
+		['UnauthedLogica/PrimaryMobs755/LogicSeries:K155,Num:ID1', 'Mobs755'],
+		['UnauthedLogica/Mobs7274/Num:181', ''],
+		['UnauthedLogica/Primary/Num:10', ''],
+		['NumberTales/PrimaryMobs/1', '']
+	])('%s → %s', async (locator, expected) => {
+		const parsed = charactersModule.__parseViewerLocatorForTest(locator);
+		expect(await charactersModule.__resolveSplitDbNameForTest({ num: '', ...parsed })).toBe(expected);
+	});
+
+	it.each([
+		['UAL-74x181/PrimaryMobs', 'UnauthedLogica/Mobs7274/LogicSeries:74x,Num:181'],
+		['UAL-74x181/PrimaryMobs7274', 'UnauthedLogica/Mobs7274/LogicSeries:74x,Num:181'],
+		['UAL-74x181/Mobs7274', 'UnauthedLogica/Mobs7274/LogicSeries:74x,Num:181']
+	])('短縮リンク ?b=%s → %s', async (raw, expected) => {
+		setLocation(`?b=${raw}`);
+		await charactersModule.__resolveShortLocatorForTest(raw);
+		expect(new URLSearchParams(window.location.search).get('c')).toBe(expected);
 	});
 });

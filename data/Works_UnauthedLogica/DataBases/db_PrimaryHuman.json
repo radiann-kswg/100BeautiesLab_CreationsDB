@@ -75,7 +75,7 @@
         "cmc_UAL_01-006",
         {
           "_DBCrossLinkPath": {
-            "_Work": "PrimaryMobs",
+            "_Work": "Mobs7274",
             "_Field": "comics_PNGPath",
             "_IsoPath": ["cmc_UAL_01-001", "cmc_UAL_01-002", "cmc_UAL_01-004"]
           }

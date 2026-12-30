@@ -17,9 +17,10 @@
  *     GET /api/v1/:work/:db/records/Suit:Major,SuitNum:16 — 複合インデックス (D1)
  *     GET /api/v1/:work/:db/search?q=キーワード      — DB 内全文検索 (D1 FTS5)
  *     GET /api/v1/:work/search?q=キーワード          — 作品横断検索 (D1 FTS5)
+ *     GET /data/Works_<作品>/{VRMs,MP4s}/...        — VRM / GLB / MP4 の配信 (R2。media.js)
  *
  *   バインディング（wrangler.toml）:
- *     BUCKET  — R2 バケット (creationsdb-data): data/** の JSON 静的ミラー
+ *     BUCKET  — R2 バケット (creationsdb-data): data/** の JSON 静的ミラーと VRM / GLB / MP4
  *     DB      — D1 データベース (creationsdb-d1): メタ・FTS インデックス
  *
  *   注: _DBLink / _Jump 解決 (EnrichmentProcessor 移植) は次フェーズ実装予定。
@@ -28,6 +29,8 @@
  * @author 100BeautiesLab.
  * @version 2.0.0
  */
+
+import { handleMediaRequest } from "./media.js";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // セキュリティユーティリティ
@@ -225,21 +228,6 @@ async function fetchJsonFromR2(env, path) {
   }
 }
 
-/**
- * R2 オブジェクトの存在確認
- * @param {object} env
- * @param {string} path
- * @returns {Promise<boolean>}
- */
-async function existsInR2(env, path) {
-  try {
-    const obj = await env.BUCKET.head(pathToR2Key(path));
-    return obj !== null;
-  } catch {
-    return false;
-  }
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
 // D1 データアクセス
 // ─────────────────────────────────────────────────────────────────────────────
@@ -297,68 +285,6 @@ async function getWorkMeta(env, workKey) {
   const meta = await fetchJsonFromR2(env, `/data/${workDir}/DataBases/db_meta.json`);
   if (meta) return meta;
   return fetchJsonFromR2(env, `/data/${workDir}/db_meta.json`);
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// DB ファイル解決 (R2 ベース)
-// ─────────────────────────────────────────────────────────────────────────────
-
-/** DB 名 → 既定ファイル名の対応マップ */
-const CONVENTIONAL_DB_FILES = {
-  Primary:       "db_Primary.json",
-  Secondary:     "db_Secondary.json",
-  SemiPrimary:   "db_SemiPrimary.json",
-  SelfSecondary: "db_SelfSecondary.json",
-  Proxy:         "db_Proxy.json",
-  Mobs:          "db_Mobs.json",
-};
-
-/**
- * R2 からレコード配列を取得する。
- * db_meta.json で DB_File が宣言されていれば優先し、なければ候補ファイル名を順番に試す。
- * @param {object} env
- * @param {string} workKey
- * @param {string} dbName
- * @param {object|null} workMeta
- * @returns {Promise<{records: object[], dbEntry: object}>}
- */
-async function resolveAndFetchDbFromR2(env, workKey, dbName, workMeta) {
-  const norm = stripMetaDbPrefix(dbName);
-  if (!isSafeToken(norm)) throw new ApiError(400, "Invalid dbName");
-  const key = capitalize(norm);
-
-  const databases = workMeta?.Databases ?? {};
-  const metaKey   = `#DB_${key}`;
-  const refKey    = `#Ref_${key}`;
-  const dbEntry   = databases[metaKey] ?? databases[refKey] ?? {};
-  const isRef     = !!databases[refKey];
-
-  const layerRaw     = (dbEntry.DB_Layer || "").trim();
-  const layer        = isSafeToken(layerRaw) ? layerRaw : "DataBases";
-  const fileRaw      = (dbEntry.DB_File  || "").trim();
-  const configuredFile = isValidJsonFile(fileRaw) ? fileRaw : "";
-  const defaultPrefix  = isRef ? "ref_" : "db_";
-  const workDir        = await resolveWorkDirWithOverride(env, workKey);
-  // layer が workDir 自身と一致する場合（Works_Dir オーバーライドで workDir と DB_Layer が
-  // 同名になる共通資料の疑似作品等）はレイヤーセグメントを畳み込み、二重ディレクトリを避ける
-  const basePath       = `/data/${workDir}${(layer && layer !== workDir) ? `/${layer}` : ""}`;
-
-  const candidates = [
-    configuredFile,
-    CONVENTIONAL_DB_FILES[key],
-    `${defaultPrefix}${key}.json`,
-    key !== norm ? `${defaultPrefix}${norm}.json` : null,
-    defaultPrefix !== "db_" ? `db_${key}.json` : null,
-  ].filter(Boolean);
-
-  for (const fname of candidates) {
-    const path = `${basePath}/${fname}`;
-    if (await existsInR2(env, path)) {
-      const records = await fetchJsonFromR2(env, path);
-      if (Array.isArray(records)) return { records, dbEntry };
-    }
-  }
-  throw new ApiError(404, `DB not found: ${dbName}`);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -467,7 +393,24 @@ async function getRecordByCompositeFromD1(env, workKey, dbName, conditions, root
 }
 
 /**
- * 作品別 db_type.json から、DB の主インデックスの形（`$IndexDef_<Db>` → `$IndexDef` の順）を読む。
+ * D1 投入と R2 読み出しで同じ DB 固有定義を選ぶ。完全一致、最長の前方一致の順。
+ * @param {object} type 作品別 typedef
+ * @param {string} dbName 正規化済み DB 名
+ * @returns {object|null} 未指定なら null（呼び出し元で作品既定を使う）
+ */
+export function resolveDbIndexOverride(type, dbName) {
+  if (!dbName) return null;
+  const exact = type[`$IndexDef_${dbName}`];
+  if (exact && typeof exact === "object" && !Array.isArray(exact)) return exact;
+  for (let i = dbName.length; i > 0; i--) {
+    const def = type[`$IndexDef_${dbName.slice(0, i)}*`];
+    if (def && typeof def === "object" && !Array.isArray(def)) return def;
+  }
+  return null;
+}
+
+/**
+ * 作品別 db_type.json から、DB の主インデックスの形（DB 固有 → 作品既定の順）を読む。
  *
  * @description
  *   migrate の `resolveIdxSpec()`（`scripts/migrate-common.mjs`）と同じ判定。ネスト型（`$type` が配列）は
@@ -483,7 +426,7 @@ async function getIdxSpecFromR2(env, workKey, dbName) {
   const type = await fetchJsonFromR2(env, `/data/${workDir}/DataBases/db_type.json`)
     ?? await fetchJsonFromR2(env, `/data/${workDir}/db_type.json`);
   if (!type || typeof type !== "object") return null;
-  const def = type[`$IndexDef_${dbName}`] ?? type.$IndexDef;
+  const def = resolveDbIndexOverride(type, dbName) ?? type.$IndexDef;
   if (!def) return { root: "Num", subKeys: null };
   if (!Array.isArray(def.$type)) return { root: typeof def.hashTag === "string" ? def.hashTag : "Num", subKeys: null };
   const subKeys = def.$type
@@ -1223,6 +1166,9 @@ const DASHBOARD_HTML = `<!doctype html>
 async function handleRequest(request, env) {
   const url      = new URL(request.url);
   const pathname = url.pathname;
+
+  // VRM / GLB / MP4（wrangler.toml の /data/... ルート）
+  if (pathname.startsWith("/data/")) return handleMediaRequest(request, env);
 
   // CORS プリフライト
   if (request.method === "OPTIONS") {

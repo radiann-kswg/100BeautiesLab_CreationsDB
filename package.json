@@ -30,12 +30,13 @@
     "deepl:draft": "node tools/deepl/draft-translate.mjs",
     "calendar:sync": "node tools/sync-calendar-gcal.mjs",
     "calendar:sync:dry": "node tools/sync-calendar-gcal.mjs --dry-run",
+    "media:plan": "node tools/compress-media.mjs",
+    "media:write": "node tools/compress-media.mjs --write",
     "cache:clean": "node tools/clean-cache.mjs",
     "cache:clean:write": "node tools/clean-cache.mjs --write"
   },
   "devDependencies": {
     "@radiann-kswg/trit-logic": "https://codeload.github.com/radiann-kswg/trit-logic/tar.gz/bb7257e6ae1a486eb5a3b7bb8a655e036ab7d40a",
-    "glob": "^15.0.8",
     "jsdom": "^31.3.0",
     "playwright": "^1.66.1",
     "vitest": "^5.1.2"

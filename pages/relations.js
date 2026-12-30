@@ -44,7 +44,8 @@ import {
 	EDGE_KINDS,
 	EDGE_KIND_LABELS,
 	buildGraph,
-	normalizeWorkId
+	normalizeWorkId,
+	resolveIndexDef
 } from '../lib/graph/graph-model.js';
 import {
 	collectFacets,
@@ -139,9 +140,6 @@ const ISOLATED_GRID_PADDING = 16;
  * `shouldFitToViewport()` の下限 0.45 を割ってしまう。
  */
 const CELL_SPACING = 38;
-
-/** サムネイルの同時ロード上限 */
-const THUMB_CONCURRENCY = 6;
 
 /* ========================================================================
    ページ状態
@@ -2823,10 +2821,7 @@ function decorateNodes() {
 
 	for (const n of (state.graph?.nodes || [])) {
 		const typeDef = state.workTypeDefs[n.workId] || {};
-		// DB スコープ済みの `$IndexDef` を引き当てる（`$IndexDef_<Db>` の上書きに対応）
-		const suffix = String(n.dbName || '').replace(/^#(DB|Ref|Loc)_/, '');
-		const cap = suffix ? suffix.charAt(0).toUpperCase() + suffix.slice(1) : '';
-		const indexDef = (cap && typeDef[`$IndexDef_${cap}`]) || typeDef.$IndexDef || null;
+		const indexDef = resolveIndexDef(typeDef, n.dbName);
 
 		const lookup = dictLookupFor(n.workId, indexDef);
 		const { badge, full } = buildBadge({

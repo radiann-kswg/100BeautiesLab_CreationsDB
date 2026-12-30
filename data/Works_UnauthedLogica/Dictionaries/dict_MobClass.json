@@ -20,6 +20,16 @@
     "Class_Code": "LCT"
   },
   {
+    "Class": "セレクティスト",
+    "Class_EN": "Selectists",
+    "Class_Code": "LST"
+  },
+  {
+    "Class": "デコーディスト",
+    "Class_EN": "Decodists",
+    "Class_Code": "LDC"
+  },
+  {
     "Class": "メモリカ",
     "Class_EN": "Memoricas",
     "Class_Code": "LMR"
@@ -68,5 +78,15 @@
     "Class": "キリルマトンズ",
     "Class_EN": "CyrillicMatons",
     "Class_Code": "LCM"
+  },
+  {
+    "Class": "オーダードメモリカ",
+    "Class_EN": "Ordered Memoricas",
+    "Class_Code": "LOM"
+  },
+  {
+    "Class": "オーダードドライビスト",
+    "Class_EN": "Ordered Drivist",
+    "Class_Code": "LOD"
   }
 ]

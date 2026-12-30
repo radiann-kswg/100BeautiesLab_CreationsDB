@@ -20,6 +20,15 @@
 
 ヤソとトリィレブンへの作者入力と、同じモデル・入力を使った出力比較は引き続き #72 で扱う。 [PR #132](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/132)・[警告の仕様](../docs/roleplay-prompt-generation.md#台詞例不足の警告72)
 
+### 2026-12-28 #72 解決済み
+
+作者が [80（ヤソ、`NTS-80`）の動作確認とレビュー完了を報告](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/72#issuecomment-8140103402)し、14時19分（JST）に [#72](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/72) を完了としてクローズした。GitHub の状態は `closed`（`completed`）。
+
+- 作者は Claude で[ワカツの口調の改善](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/72#issuecomment-7454393660)を確認し、[トレッド（トリィレブン、`NTS-3x11`）と中優先度のキャラクターも問題なしと報告](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/72#issuecomment-8140029316)した。
+- `sub2` の `develop`（`687c99a9`）で照合した。ヤソとトレッドは12月2日（`9132b754`）と比べて `TalkingTone_JP` と `DialogueExamples` に差分がなく、台詞例は各4件。関係コメントの抜粋はそれぞれ4件と0件。[中優先度の一覧](./2026-11-24_progress_issue72-dialogue-priority.md)の15レコードも各4例。
+- 錦野姉妹は生成処理の `enrichRecordFromLinks` で各4 DB の参照元を確認した。共通の口調なら [FLInvestigator78/PrimaryDealer の79・80](../data/Works_FLInvestigator78/DataBases/db_PrimaryDealer.json) だけに入力すれば、同作の Primary、NumberTales の SemiPrimaryHuman、SinisterChangingGirls の PrimaryStabilities にも再生成時に反映される。作品別に分けるかは作者判断。
+- `npm run roleplay:check` は114件すべて差分なし、エラー0件。全件に誇張を抑える一文がある。警告49件にはワカツとトレッドも含まれる。関連テスト3ファイル90件成功。Codex はモデルでの試演、DB・配布版の編集、GitHub の更新を行っていない。
+
 ## #51 A 公開できる掛け合いを一つの場面として読む
 
 最小案は参考資料DBに独立した場面を1件持ち、参加する両キャラのシートから同じ直リンクを開く構成。既存の `#Ref_*`、資料の詳細表示、スキーマ駆動のリンクを使える範囲から試す。場面の構造は `sceneId`、タイトル、既存インデックス規約に従う参加者参照、順序を保つ発言配列（話者参照・本文）。場面IDの重複、参加者・話者の未解決、参加者にいない話者を検証する。 [#51 の統合提案](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/51)・[資料DBの配置規約](../docs/schema-meta-processing.md)
@@ -39,4 +48,4 @@
 
 ponytail の観点で #72 の作者入力・既存生成、#51 A の1場面、B の既存試作をそれぞれ進められるようにした。mattpocock の codebase-design の観点では、A の公開用場面と B の話題状態を独立したインターフェースに置き、テストも同じ入口から確認する。新しい場面を一つ読むための変更と、モデル比較の条件が混ざらず、#72 の口調評価も独立して進められる。
 
-今回の読み取り検証では、外見パッチ・ロールプレイ生成・判断カードの既存テスト5ファイル139件が通過。#51 の追加試作と新規モデル比較、#72 の作者入力と再生成が残る。
+12月9日の読み取り検証では、外見パッチ・ロールプレイ生成・判断カードの既存テスト5ファイル139件が通過。当時の残作業は #51 の追加試作と新規モデル比較、#72 の作者入力と再生成。#72 は12月28日に作者の動作確認をもって完了した。

@@ -181,6 +181,12 @@ describe('EnrichmentProcessor.supplementIndexFieldFromVarsDef', () => {
 
 describe('enrichRecords() 統合（実データ: Works_UnauthedLogica）', () => {
 	class UnauthedLogicaDataFetcher extends TestDataFetcher {
+		async readGlobalMeta() {
+			return loadJson('data/db_meta.json');
+		}
+		async readGlobalType() {
+			return loadJson('data/db_type.json');
+		}
 		async readDB(workId, dbName) {
 			return loadJson(`data/Works_UnauthedLogica/DataBases/db_${dbName}.json`);
 		}
@@ -196,27 +202,74 @@ describe('enrichRecords() 統合（実データ: Works_UnauthedLogica）', () =>
 		}
 	}
 
-	it('PrimaryMobs: ネストIndexが二重ネストせず、辞書補完とエイリアス(LogicAlt)補完が効く', async () => {
+	it('Mobs755: 主Index の辞書を補完し、別機体への参照を LogicAlt として扱わない', async () => {
 		const dataFetcher = new UnauthedLogicaDataFetcher();
 		const proc = new globalThis.EnrichmentProcessor(dataFetcher, testConfig);
-		const records = await dataFetcher.readDB('#Works_UnauthedLogica', 'PrimaryMobs');
-		const out = await proc.enrichRecords(records, '#Works_UnauthedLogica', 'PrimaryMobs');
+		const records = await dataFetcher.readDB('#Works_UnauthedLogica', 'Mobs755');
+		const out = await proc.enrichRecords(records, '#Works_UnauthedLogica', 'Mobs755');
 
-		const nixee = out.find(r => r?.Name_EN === 'Nixee');
+		const nixee = out.find(r => r?.Logic?.LogicSeries === 'K155' && r.Logic.Num === 'ID1');
 		expect(nixee).toBeTruthy();
 
 		// 二重ネストしない（rec.Logic.Logic が存在しない）
 		expect(nixee.Logic.Logic).toBeUndefined();
-		expect(nixee.Logic.LogicSeries).toBe('K155');
-		expect(String(nixee.Logic.Num)).toBe('ID1');
+		expect(nixee.LogicAlt).toBeUndefined();
 
 		// 主Index の辞書補完（#List_LogicSeries 由来）
 		expect(nixee.Logic.LogicSeries_JP).toBe('キリルシリーズ(K155系列)');
+	});
 
-		// エイリアスIndex（LogicAlt）も同構造として正規化・辞書補完される
-		expect(nixee.LogicAlt.Logic).toBeUndefined();
-		expect(nixee.LogicAlt.LogicSeries).toBe('74x');
-		expect(nixee.LogicAlt.LogicSeries_JP).toBe('7400シリーズ');
+	it('Mobs755: LogicAlt がある場合も二重ネストせず、主Index と別々に辞書補完する', async () => {
+		const proc = new globalThis.EnrichmentProcessor(new UnauthedLogicaDataFetcher(), testConfig);
+		const [record] = await proc.enrichRecords([{
+			Logic: { LogicSeries: 'K155', Num: 'ID1' },
+			LogicAlt: { LogicSeries: '74x', Num: 141 }
+		}], '#Works_UnauthedLogica', 'Mobs755');
+		expect(record.Logic.LogicSeries_JP).toBe('キリルシリーズ(K155系列)');
+		expect(record.LogicAlt.Logic).toBeUndefined();
+		expect(record.LogicAlt).toMatchObject({ LogicSeries: '74x', Num: 141, LogicSeries_JP: '7400シリーズ' });
+	});
+
+	/** Num は数値・文字列の両方を許すため、直リンクと同じく文字列表現で照合する。 */
+	function findLogic(records, series, num) {
+		return records.find(r => r.Logic?.LogicSeries === series && String(r.Logic.Num) === num);
+	}
+
+	it.each([
+		['Mobs7274', '74x', '60', 'Mobs755', 'K155', 'LD1'],
+		['Mobs7274', '74x', '141', 'Mobs755', 'K155', 'ID1'],
+		['Mobs755', 'K155', 'LD1', 'Mobs7274', '74x', '60'],
+		['Mobs755', 'K155', 'ID1', 'Mobs7274', '74x', '141']
+	])('SameLogica_DBLink: %s の %s/%s から %s の %s/%s を引ける', async (db, series, num, targetDB, targetSeries, targetNum) => {
+		const work = '#Works_UnauthedLogica';
+		const dataFetcher = new UnauthedLogicaDataFetcher();
+		const proc = new globalThis.EnrichmentProcessor(dataFetcher, testConfig);
+		const source = findLogic(await dataFetcher.readDB(work, db), series, num);
+		const ref = source?.SameLogica_DBLink?.find(entry => entry._DB === targetDB
+			&& entry.Logic?.LogicSeries === targetSeries && String(entry.Logic.Num) === targetNum);
+		expect(ref).toBeDefined();
+		const target = await proc.resolveDbLinkSuffixRef(ref, work, db, new Map());
+		expect(target?.Logic?.LogicSeries).toBe(targetSeries);
+		expect(String(target.Logic.Num)).toBe(targetNum);
+	});
+
+	it('SameLogica_DBLink: 空欄を補完しても別DBのメディアパスは持ち込まない', async () => {
+		const work = '#Works_UnauthedLogica';
+		const dataFetcher = new UnauthedLogicaDataFetcher();
+		const proc = new globalThis.EnrichmentProcessor(dataFetcher, testConfig);
+		const source = findLogic(await dataFetcher.readDB(work, 'Mobs7274'), '74x', '141');
+		const target = findLogic(await dataFetcher.readDB(work, 'Mobs755'), 'K155', 'ID1');
+		// 主Index と参照だけを渡し、実際の $DetailLayout と $enrich を通して補完する。
+		const [merged] = await proc.enrichRecords([{
+			Logic: source.Logic, SameLogica_DBLink: source.SameLogica_DBLink
+		}], work, 'Mobs7274');
+		expect(target.ModelNumber).toBeTruthy();
+		expect(merged.ModelNumber).toBe(target.ModelNumber);
+		expect(merged.Logic).toMatchObject(source.Logic);
+		for (const key of ['Images', 'VRMs', 'MP4s']) {
+			expect(target[key], key).toBeDefined();
+			expect(merged[key], key).toBeUndefined();
+		}
 	});
 
 	it('Primary: Model Index も二重ネストせず、辞書補完される', async () => {

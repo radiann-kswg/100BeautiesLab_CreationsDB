@@ -33,4 +33,4 @@
 ## 次に使う人へ
 
 - 変更前のファイル 83 点（786 MB）は `.cache/compress-backup-2026-12-26/`（git 管理外）。`sha256.json` に元のハッシュ、変換と比較のスクリプトも同じ場所。
-- `CharacterVRMs` から VRM を入れ直すと、軽くする前の大きさに戻る。入れ直したら `mo.py` を掛ける。
+- `CharacterVRMs` から VRM を入れ直すと、軽くする前の大きさに戻る。入れ直したら `docs/media-compression.md` の手順で掛け直す（`mo.py` は試作版。以後は `tools/compress-media.mjs` を使う）。

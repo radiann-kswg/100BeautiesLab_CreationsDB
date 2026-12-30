@@ -1,5 +1,92 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### DB 名の接頭辞で Index 定義を共有できるようにした（2026-12-30）
+
+- アンオースドロジカの 4 つの Mobs 系 DB が同じ `Logic` 定義を使うため、作品別 typedef の `$IndexDef_Mobs*` に集約した。既存の複合キー・バッジ・直リンクは変わらない。
+- キャラシート・相関図・SW・各クライアント・Cloudflare の D1 投入と R2 読み出しが、完全一致 → 末尾 `*` の最長前方一致 → 作品既定の順で選ぶ。
+- **下流への影響**　個別指定はそのまま使える。ワイルドカードを使うデータへ移行する前に読み取り側を更新する。旧版は個別指定がないと作品既定の Index を使う。
+
+### 作品の実データを読むテストを分けた（2026-12-28、#147 の点検より）
+
+- `tests/graph.badge.test.js`（`whenNotPrefixOf`）・`tests/sw.deftype.slot.test.js`（`VRMs` / `MP4s` の並び）・`tests/section-renders.vrmViewer.test.js`（アンオースドロジカの `VRMs` 宣言）にあった実データ前提の検査を、`tests/data.schema-declarations.test.js` へ移した。検査の内容は変えていない。`whenNotPrefixOf` と `#ImagesMedia` の処理そのもののテストは、中流（12-28 の取り込み）と同じ、宣言をテスト内に書いた形で元のファイルに置いた。
+- 12-23〜12-27 の「下流への影響」に、取り込みに要る対応を追記した。
+- **下流への影響**　`Works_NumberTales` / `Works_UnauthedLogica` を持たない下流は、取り込む前に `tests/data.schema-declarations.test.js` を `exclude` に足す。元の 3 ファイルはそのまま取り込める。画面・API・データの変更は無い。
+### アンオースドロジカの機体間リンクと DB 更新後の回帰テストを修正した（2026-12-28）
+
+- `Mobs7274` と `Mobs755` の `SameLogica_DBLink` 4 件を複合キー `Logic` で結び、作品の `$DetailLayout.subFields` に登録した。参照先の相対パスを自機の DB で開かないよう、この作品の `VRMs` と `MP4s` は `$enrich: false` にした。
+- 旧 URL の `PrimaryMobs/Num:141` は `Mobs7274` の主インデックスに一致する。エイリアス `LogicAlt` の検証には専用の入力を使う。
+- **下流への影響**　`tools/normalize-field-order.mjs` と `tests/data.field-order.test.js` は対象一覧の取得処理を共有するため、一緒に取り込む。数字を含む DB 名もフィールド順の検査・整列対象になる。機体間リンクの変更は本リポジトリ固有。
+
+### ロールプレイ写しの同期に、非公開の対応表を足せるようにした（2026-12-28）
+
+- `tools/sync-roleplay-consumers.mjs` に `--extra <追加の対応表>`（複数可）と、`roleplay-consumers.local.json` の `extra` を追加した。非公開リポジトリの写しは、公開の `tools/roleplay-consumers.json` に名前を載せず、そのリポジトリに置いた対応表を足して同期する。
+- **下流への影響**　なし。指定しなければ今までと同じ動きになる。
+
+### 使い終えた移行スクリプト・使われていない CSS・`glob` への依存を消した（2026-12-28）
+
+- `scripts/` の一回限りの移行スクリプト 6 本（`migrate-appearance-detail`・`migrate-appearancedetail-to-tailsunit`・`migrate-eartype-to-earshapetype`・`migrate-remove-nummark-identitymotif`・`backfill-tailsunit-image`・`backfill-tailsunit-layoutdirection`、計 1,295 行）を消した。どれも 2026-07 に適用済みで、ほかから参照されていない。`scripts/` フォルダは無くなった（`pkg/cloudflare/scripts/` は別物で、そのまま）。
+- `pages/characters.sass`／`.css` から、どこからも使われていないクラス 10 個（`error-actions`・`btn-secondary`・`btn-ghost`・`btn-error`・`btn-sm`・`btn-lg`・`no-images`・`slide-in`・`pulse`・`skip-link`）と `@keyframes slideIn`／`pulse` を消した。`characters.html` の `asset-version` は `2026.12.28.4`。
+- テスト 9 本と `tools/normalize-field-order.mjs` の `glob` を、Node 標準の `fs.globSync` に替え、devDependency の `glob` を外した。`ignore` は `exclude`、`posix: true` と `absolute: true` は呼び出し側の変換に置き換えた。集める対象は変わらない（全パターンで件数と中身が一致することを確かめた）。
+- **下流への影響**　`tests/` と `tools/normalize-field-order.mjs` を取り込んだあとは、下流でも `glob` を依存から外せる。`fs.globSync` が安定版になった Node 22.17 以上が要る（`engines` は 22.19 以上のまま）。消した CSS クラスや `scripts/` のファイルを下流で独自に使っている場合は、取り込む前に確かめる。
+
+### どこからも呼ばれていないコードを消した（2026-12-28）
+
+- `pages/characters.js` の `renderDBLinkResolved()`・`buildIndexChipText()`・`appendAIGenerationNote()`・`$$`・`__isWIPAssetForTest()`、`pkg/cloudflare/worker.js` の `resolveAndFetchDbFromR2()`・`existsInR2()`・`CONVENTIONAL_DB_FILES`、`lib/graph/graph-edge-route.js` の `__unusedOffsetBendParallel()`、`pages/relations.js` の `THUMB_CONCURRENCY`、`tools/normalize-callings.mjs` の `findNextQuote()` を消した（計 272 行）。
+- **下流への影響**　動作・API・DOM は変わらない。消した名前を下流で独自に呼んでいなければ、そのまま取り込める。
+
+### アンオースドロジカのモブ種族 DB を `DB_Mobs*` に改名した（2026-12-28）
+
+- `DB_PrimaryMobs7274`／`DB_PrimaryMobs72TS`／`DB_PrimaryMobs755` を `DB_Mobs7274`／`DB_Mobs72TS`／`DB_Mobs755` に改めた。`db_*.json`、`Images`・`VRMs`・`MP4s` のフォルダ、`$IndexDef_*`、`$EnumDef_CommonColor_*` とそのファイルも同じ名前にそろえた。レコードの値・並び順と、画像・VRM・動画の中身は変えていない。
+- 古い直リンク（`?c=UnauthedLogica/PrimaryMobs/…` と `?c=UnauthedLogica/PrimaryMobs7274/…` など）と、DB 名付きの古い短縮リンク（`?b=UAL-74x181/PrimaryMobs` など）は、新しい DB へ読み替えて開く。
+- **下流への影響**　API の DB 名（`/works/Works_UnauthedLogica/db/PrimaryMobs7274` など）と、画像・VRM・動画の直接の URL が変わり、転送は無い。これらを直書きしているリポジトリは名前を直す。`lib/` の変更は無い。
+
+### VRM ビューアーの最初の表示で、前後に長いモデルがはみ出さないようにした（2026-12-28）
+
+- `lib/section-renders/vrmViewer.js`（1.2.1）は、カメラの距離を休めの姿勢だけで決めていた。60 と 23・50・53 の合体のように、再生の先頭で 2 機が離れて立つモデルでは、機体がカメラに近づいてはみ出していた。
+- 休めの姿勢と先頭のコマの両方が入る範囲で中心と距離を決め、奥行きが縦横に近いか長いモデルは手前の面も入る距離まで引く。それ以外のモデルの見え方は変わらない。
+- **下流への影響**　`lib/section-renders/vrmViewer.js` だけ。DOM・登録名・helper の契約は変えていない。
+
+### アンオースドロジカの `DB_PrimaryMobs` を3つに分けた（2026-12-27）
+
+- `Logic.LogicSeries` を基準に、`DB_PrimaryMobs7274`（7400 シリーズ、22 件）・`DB_PrimaryMobs72TS`（4000／4500 シリーズ、21 件）・`DB_PrimaryMobs755`（キリル型番、5 件）へ分けた。レコードの値と並び順は変えていない。
+- 画像・VRM・動画の 399 ファイルを、`DB_PrimaryMobs7274/` と `DB_PrimaryMobs755/` へ移した。ファイルの中身は変えていない。
+- `_Commons.Belonging` を DB ごとに置いた（ラストラステクニカ・インストゥルメント／照梅テクノロジー／ロジケスキーロマンティカ産業）。`$IndexDef_PrimaryMobs` も DB ごとの宣言に分けた。
+- 所属の登録名を「ラストラステクニカ-インストゥルメント」から「ラストラステクニカ・インストゥルメント」に改め、`data/Dictionaries/dict_Faction.json`・`_Commons`・7274 の 22 件のロゴの説明をそろえた。英語名とコード（`LT.Ins`）は変えていない。旧い表記で所属を照合しているところは直す。
+- 共通配色を DB ごとに置けるようにした（`$EnumDef_CommonColor_<DB名>`）。7274 は従来の 15 色、755 は 5 機に共通する 9 色。72TS は配色が決まるまで置かない。`tools/extract-palette.mjs` の `readCommonColors()` は DB の宣言を先に読み、無ければ従来の `$EnumDef_CommonColor` を読む。
+- 古い直リンク（`?c=UnauthedLogica/PrimaryMobs/…`）は、対象のキャラクターがいる DB へ読み替えて開く。
+- **下流への影響**　`db_PrimaryMobs.json`・`enum_CommonColor.json`（アンオースドロジカ）と、`Images`・`VRMs`・`MP4s` の `DB_PrimaryMobs/` は無くなった。API の `/works/Works_UnauthedLogica/db/PrimaryMobs` と、メディアの直接の URL も変わり、転送は無い。これらを直書きしているリポジトリは DB 名を直す。`lib/` の変更は無く、`pages/characters.js` と `tools/` の変更はほかの作品の動作を変えない。
+
+### VRM・GLB・MP4 を Cloudflare R2 から配信するようにした（2026-12-27）
+
+- 実 API の Worker（`creationsdb-api`）に `pkg/cloudflare/media.js` を足し、`/data/Works_NumberTales/VRMs/*`・`/data/Works_UnauthedLogica/VRMs/*`・`/data/Works_UnauthedLogica/MP4s/*` を R2（`creationsdb-data`）から返す。R2 に無いものとサムネイルは GitHub Pages へ渡す。URL・ページ・JSON は変えていない。
+- VRM・GLB は gzip 済みで R2 に置く（124 ファイル 622 MB が、R2 では約 284 MB）。MP4 は無圧縮で、途中再生（Range）に対応する。
+- `pkg/cloudflare/scripts/sync-media.mjs` を足した。`jekyll-gh-pages.yml` の `media-sync` が変わったファイルだけを送って全件を照合し、`media-prune` が公開後に、Git から消えたファイルを R2 からも消す。
+- GitHub Pages の公開物から、VRM・GLB・MP4 を外した（約 850 MB から約 228 MB になる）。R2 への同期と照合が失敗したときは、公開も止まる。正本は今までどおり Git に置く。
+- `npm run media:plan` が示す公開容量は、R2 から配信する分を除いた値にした。
+- **下流への影響**　この配信を使わないフォークは、`jekyll-gh-pages.yml` の `media-sync` / `media-prune` と、`build` の `media-sync` への依存・「Remove media served from R2」の手順、`wrangler.toml` の `/data/` のルート 3 本を取り込まない。`addon-ai-tag` は `wrangler.toml` のルート 3 本を取り込まない（`tests/cloudflare-media.test.js` が検査する）。`lib/` と `pages/` の変更は無い。
+  - `pkg/cloudflare/worker.js` は `media.js` を import するので、`worker.js` を使う下流は一緒に取り込む。
+  - `pkg/cloudflare/` を持たない下流は、`tests/cloudflare-media.test.js` を `exclude` する。`tools/compress-media.mjs` も `pkg/cloudflare/media.js` を import するようになったため、`tests/compress-media.test.js`・`docs/media-compression.md` とあわせて `exclude` する。
+
+### 7274／755IU オートマトン 27 機の画像・VRM・動画を正式欄へ移した（2026-12-27）
+
+- アンオースドロジカ `db_PrimaryMobs.json` の `normalBodyWip_VRMPath` / `armedBodyWip_VRMPath` / `transformWip_MP4Path` / `armedMotionWip_MP4Path` / `mechaWip_PNGPath` の値を、`normalBody_VRMPath` / `armoredBody_VRMPath` / `transform_MP4Path` / `armoredMotion_MP4Path` / `mecha_PNGPath` へ移した。755IU ID1 の初期スケッチ 2 枚だけは `mechaWip_PNGPath` に残した。
+- 武装姿の識別子を `armed*` から `armored*` に改めた（`armoredBody_VRMPath` / `armoredMotion_MP4Path` と各 `Wip` 欄、`dict_Formation.json` の `armoredBody`）。
+- メカ図を最新の VRM から撮り直し、`Images/DB_PrimaryMobs/mecha/<ID>/ss_mechaUAL-<Badge>-<図の種類>.png` に置いた。14 機はメカ図を新しく登録した。
+- 旧い形のまま残っていた動画 10 本（`mv_transformUAL-74x182` と、05・11・20・27・30・112・181・182・273 の `mv_armoredMotionUAL-74x*-coremodeBay`）を最新の VRM から撮り直した。181・182 の合体の素材は変えていない。
+- 27 機の `AppearanceDetail` を最新の VRM に合わせた。14 機は新しく入れ、13 機は頭・眼の形と、武装姿の番号札の位置（右肩）を直し、武装姿の全体の形を足した。`Note_JP` は「3Dモデルに準拠」に改めた。
+- `db_meta.json` の `#Works_UnauthedLogica.$DetailLayout.subFields` に `ColorPalette` を足し、755IU 5 機と、機体固有の色を持つ 74x 4 機（14・124・181・381）に配色を入れた。残りの 74x は共通配色だけなので、各機には入れていない。作品の typedef で `$enrich: false` を指定し、別作品の参照先の配色は引き継がない。
+- 共通配色 `enum_CommonColor.json` の武装姿 6 色を、最新の VRM の材質色に合わせた。「3Dモデルに準拠」とした外見と、この 6 色は正式な設定とする。
+- 武装姿の刻印を登録し直した。`72／74` を組んだ番号は `#Element_NumberMark`（`attr/numberMark/attr_numberMarkUAL-<Badge>.png`、74x 22 機）、ロジケスキーロマンティカ産業のロゴを添えたキリル文字の型番は `#Element_Emblem`（`attr/emblem/attr_emblemUAL-<Badge>-modelRU.png`、74x 22 機と 755IU の LE2・LR1・LR3・LD1）。画像は最新の VRM の刻印の形から描いた。旧い `attr_tagUAL-*-stack.png` / `*-modelRU.png` 26 枚は外した。
+- 755IU の武装姿の番号（LE2・LR1・LR3 の額と右肩、LD1 の右腰）も `#Element_NumberMark` で、ロゴと型番が離れている ID1 はロゴを `#Element_Emblem`（`attr_emblemUAL-LRInd.png`）、型番を `#Element_Tag`（`attr_tagUAL-K155ID1-modelRU.png`）で登録した。
+- `#Element_NumberMark` をアンオースドロジカでも使うため、`VarsDef/enum_DesignElement.json` を足して作品の `db_meta.json` に登録した。
+- **下流への影響**　旧パスと `armed*` の名前は無くなった。正式欄は `isWIP: false` / `AI_Optout: false` なので、AI 利用の判定が「非推奨・利用可」から「許可」に変わる。アンオースドロジカのキャラシートと API に `ColorPalette` が加わる。`lib/` と `pages/` の変更は無い。
+
+### VRM・動画を軽くする手順とツールを追加した（2026-12-26）
+
+- `tools/compress-media.mjs`（`npm run media:plan` / `media:write`）を追加した。typedef で `isAIGeneration: true` と宣言した VRM / GLB / MP4 だけを軽くし、検査に合格したものを置き換える。変更前のファイルは `.cache/compress-media/` に控える。
+- 手順の正典は `docs/media-compression.md`。`AGENTS.md` に、VRM・動画を追加・差し替えるたびにコミット前に行う決まりを足した。
+- **下流への影響**　任意。VRM・動画を持つ作品で使うなら、ツール・テスト・手順書と `package.json` の 2 行を一緒に取り込む。2026-12-27 からは `pkg/cloudflare/media.js` も要る。画面と API の変更は無い。
+
 ### 画像・3Dモデル欄の印を見直し、`isWIP: null` を使えるようにした（2026-12-26）
 
 - `pkg/ai-image-policy.mjs` `validateWIPMarks()` は、フィールド宣言の `isWIP: null` を受け付ける。完成品と進捗が混ざりうる欄を表し、進捗かどうかはファイル単位の `Images_WIP` だけで決まる。判定結果は `false`・未指定と同じで、`isAIGeneration` の `null` は従来どおり拒否する。
@@ -12,7 +99,7 @@
 - `VRMs` / `MP4s` は画像と同じ表示枠に出すようになったため、レコードのキー順も `Images`（と `Images_*`）の直後にそろえた。`data/db_type.json` の `$DefType` に `$slot: "#ImagesMedia"`（`$display.placement: "images"` を拾う）を足し、`Works_NumberTales` の `VRMs_AIGeneration` / `VRMs_WIP` は `$slot` の明示で同じ場所に入れた。
 - `npm run data:order:write` で 41 レコードを整列した（ナンバーテールズ Primary 14、アンオースドロジカ PrimaryMobs 27）。値は変えていない。
 - 画像欄の中の並びは、これまでと同じ `VRMs` → `MP4s` のまま。
-- **下流への影響**　`data/db_type.json` の `$slot` 宣言を取り込んだら、`VRMs` / `MP4s` を持つデータに `npm run data:order:write` をかける。`lib/` の変更は無い。
+- **下流への影響**　`data/db_type.json` の `$slot` 宣言を取り込んだら、`VRMs` / `MP4s` を持つデータに `npm run data:order:write` をかける。`lib/` の変更は無い。並びを実データで確かめるテストは、2026-12-28 に `tests/data.schema-declarations.test.js` へ移した（作品を持たない下流は `exclude` する）。
 
 ### キャラシートの直リンクと Git 履歴のテストを修正した（2026-12-25）
 
@@ -29,6 +116,8 @@
 - 表示は `lib/section-renders/mp4Player.js`（`mp4PlayerSection`）。ブラウザ標準のプレーヤーを使い、外部ライブラリは足していない。
 - `characters.css` には `characters.sass` と同じ規則を手で足してある（`characters.css.map` は未更新。次に VS Code で再コンパイルすれば揃う）。`asset-version` は `2026.12.25.2`。
 - **下流への影響**　`lib/section-renders/mp4Player.js`・`pages/characters.{sass,css,js,html}`・`tests/section-renders.mp4Player.test.js` は一緒に取り込む。`VRMs` も `MP4s` も宣言しない作品の表示は変わらない。
+  - 自前の `characters.css` / `.sass` を維持する下流で動画欄を使うときは、`.mp4-player*` と、左の画像欄に並べる `.detail-hero__media` の規則を手で移す。
+  - VRM を採用しない下流では、`pages/characters.js` の import 行がコンフリクトする。`mp4Player.js` の行だけを残せば、動画欄だけを使える。
 
 ### 7274オートマトンに外見詳細・刻印の画像・共通配色を追加した（2026-12-25）
 
@@ -43,12 +132,12 @@
 - `data/Works_UnauthedLogica/DataBases/db_type.json` に `VRMs.normalBodyWip_VRMPath`（通常姿）と `VRMs.armedBodyWip_VRMPath`（武装姿）（どちらも `#VRMFilePath[]`、`isAIGeneration: true`、`isWIP: true`、`AI_Optout: null`）を追加し、`data/db_meta.json` の `#Works_UnauthedLogica.$DetailLayout.subFields` に `VRMs` を足した。ファイルの置き場所は `data/Works_UnauthedLogica/VRMs/DB_<DbName>/normalBodyWip/<相対パス>.vrm` と `armedBodyWip/<相対パス>.vrm` と同名の `.png`。この変更ではレコードとファイルは足していない。
 - `lib/section-renders/vrmViewer.js`（1.2.0）は、読み込んだファイルに glTF のアニメーションがあるときだけ、ステージの下に再生操作（クリップ選択・1コマ戻す・再生/一時停止・1コマ進める・時間表示・シークバー）を出す。自動再生とループはしない。コマ送りは 1/24 秒。アニメーションの無い既存のモデル（ナンバーテールズのコアフォルダ）の表示は変わらない。値が `.glb` で終わる要素は VRM ではなく glTF バイナリとして読む（合体モーション用。サムネイルは同名の `.png`）。
 - `pages/characters.sass` に `.model-viewer__transport` ほかを追加した。`characters.css` には同じ規則を手で足してある（`characters.css.map` は未更新。次に VS Code で再コンパイルすれば揃う）。`asset-version` と `vrmViewer.js` の import クエリは `2026.12.23.1`。
-- **下流への影響**　`lib/section-renders/vrmViewer.js`・`pages/characters.{sass,css,js,html}`・`tests/section-renders.vrmViewer.test.js` は通常の同期で取り込める。追加したテストのうち「Works_UnauthedLogica の VRMs 宣言」は実データ前提なので、`Works_UnauthedLogica` を持たない下流はこの describe を外す。
+- **下流への影響**　`lib/section-renders/vrmViewer.js`・`pages/characters.{sass,css,js,html}`・`tests/section-renders.vrmViewer.test.js` は通常の同期で取り込める。追加したテストのうち「Works_UnauthedLogica の VRMs 宣言」は実データ前提なので、2026-12-28 に `tests/data.schema-declarations.test.js` へ移した（作品を持たない下流は `exclude` する）。自前の CSS を維持する下流で再生操作を使うときは、`.model-viewer__transport*`・`__time`・`__seek`・`__clip` の規則を手で移す。
 
 ### 番号バッジに `whenNotPrefixOf` を追加（2026-12-23）
 
 - `$IndexDef.$badge` の `keys` 要素に `whenNotPrefixOf` を追加した。指定サブキーの値がその要素の値で始まるときは要素を省く。アンオースドロジカの4000系・4500系オートマトン（系統 `40` / `45`）のバッジと短縮リンクが、`404001` ではなく `4001` になる。`74x181` など既存のバッジは変わらない。
-- **下流への影響**　`lib/graph/graph-badge.js` と `data/Works_UnauthedLogica/DataBases/db_type.json` を一緒に取り込む。古い `graph-badge.js` では宣言が無視され、`404001` のまま表示される。
+- **下流への影響**　`lib/graph/graph-badge.js` と `data/Works_UnauthedLogica/DataBases/db_type.json` を一緒に取り込む。古い `graph-badge.js` では宣言が無視され、`404001` のまま表示される。実データの宣言を確かめるテストは、2026-12-28 に `tests/data.schema-declarations.test.js` へ移した。
 
 ### フィールド別定義を VarsDef に分割し、辞書リンクと一覧表示を修正（2026-12-20）
 

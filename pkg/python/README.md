@@ -116,6 +116,7 @@ DB のインデックスキー（`get_record()` の `idx_value` が照合され�
 db.get_index_key('NumberTales', 'Primary')       # → 'Num'
 db.get_index_key('FLInvestigator78', 'Primary')  # → 'Card.Suit'
 db.get_index_key('DestinyFoxRecords', 'Proxy')   # → 'Generation'（DB 単位の上書き）
+db.get_index_key('UnauthedLogica', 'Mobs755')    # → 'Logic.LogicSeries'（$IndexDef_Mobs*）
 ```
 
 ### `client.get_work_type(work_id) → dict`
@@ -129,7 +130,7 @@ DB のレコード配列を返す（`_Commons` / `_Secondaries` 補完・非公�
 ### `client.get_record(work_id, db_name, idx_value, idx_key=None) → dict | None`
 
 インデックス値でレコードを 1 件返す。見つからない場合は `None`。
-`idx_key` 省略時はスキーマ（`$IndexDef` / `$IndexDef_<DbNorm>`）から自動解決する。
+`idx_key` 省略時は DB 名の完全一致 → 最長の前方一致 → 作品既定の順で自動解決する。
 
 ### `CreationsDBNotFoundError`
 
