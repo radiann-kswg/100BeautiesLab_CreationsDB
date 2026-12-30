@@ -1143,7 +1143,9 @@
     "MP4s": {
       "transform_MP4Path": ["755IU-ID1/mv_transformUAL-K155ID1"],
       "armoredMotion_MP4Path": [
-        "755IU-ID1/mv_armoredMotionUAL-K155ID1-coremodeBay"
+        "755IU-ID1/mv_armoredMotionUAL-K155ID1-coremodeBay",
+        "755IU-ID1/mv_armoredMotionUAL-K155ID1-turretNixieOrder",
+        "755IU-ID1/mv_armoredMotionUAL-K155ID1-turretNumberOrder"
       ]
     },
     "FormalName_JP": "755IU[755ИУ]オートマトンИД型1番機：ニッキー(7274オートマトン141番機互換)",
