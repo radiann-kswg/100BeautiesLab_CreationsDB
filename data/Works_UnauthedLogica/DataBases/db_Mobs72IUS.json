@@ -1,9 +1,31 @@
 [
   {
     "Logic": { "LogicSeries": "62", "Num": 6264 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "メモリカ・エイトサウザンド",
     "Name_EN": "Memoryca.8000",
+    "Images": {
+      "mecha_PNGPath": [
+        "72IUS6264/ss_mechaUAL-6264-transformation",
+        "72IUS6264/ss_mechaUAL-6264-rearDeployment",
+        "72IUS6264/ss_mechaUAL-6264-armoredMechanism",
+        "72IUS6264/ss_mechaUAL-6264-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["72IUS6264/vrm_normalBodyUAL-6264"],
+      "armoredBody_VRMPath": ["72IUS6264/vrm_armoredBodyUAL-6264"]
+    },
+    "MP4s": {
+      "transform_MP4Path": [
+        "72IUS6264/mv_transformUAL-6264",
+        "72IUS6264/mv_transformUAL-6264-steering"
+      ],
+      "armoredMotion_MP4Path": [
+        "72IUS6264/mv_armoredMotionUAL-6264-coremodeBay",
+        "72IUS6264/mv_armoredMotionUAL-6264-ArmsCycle"
+      ]
+    },
     "FormalName_JP": "72IUS汎用オートマトン6264番機：メモリカ・エイトサウザンド",
     "FormalName_EN": "72IUS Series Automaton #6264: Memoryca.8000",
     "CodeName_JP": "72IUS6264:8k語×バイト静的RAM",
@@ -36,9 +58,31 @@
   },
   {
     "Logic": { "LogicSeries": "62", "Num": 62256 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "メモリカ・サーティサウザンド",
     "Name_EN": "Memoryca.32000",
+    "Images": {
+      "mecha_PNGPath": [
+        "72IUS62256/ss_mechaUAL-62256-transformation",
+        "72IUS62256/ss_mechaUAL-62256-rearDeployment",
+        "72IUS62256/ss_mechaUAL-62256-armoredMechanism",
+        "72IUS62256/ss_mechaUAL-62256-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["72IUS62256/vrm_normalBodyUAL-62256"],
+      "armoredBody_VRMPath": ["72IUS62256/vrm_armoredBodyUAL-62256"]
+    },
+    "MP4s": {
+      "transform_MP4Path": [
+        "72IUS62256/mv_transformUAL-62256",
+        "72IUS62256/mv_transformUAL-62256-steering"
+      ],
+      "armoredMotion_MP4Path": [
+        "72IUS62256/mv_armoredMotionUAL-62256-coremodeBay",
+        "72IUS62256/mv_armoredMotionUAL-62256-ArmsCycle"
+      ]
+    },
     "FormalName_JP": "72IUS汎用オートマトン62256番機：メモリカ・サーティサウザンド",
     "FormalName_EN": "72IUS Series Automaton #62256: Memoryca.32000",
     "CodeName_JP": "72IUS62256:32k語×バイトSRAM",
@@ -72,9 +116,28 @@
   {
     "Logic": { "LogicSeries": "82", "Num": 8214 },
     "LogicAlt": { "LogicSeries": "74x", "Num": 414 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "プライオリタ",
     "Name_EN": "Priorita",
+    "Images": {
+      "mecha_PNGPath": [
+        "72IUS8214/ss_mechaUAL-8214-transformation",
+        "72IUS8214/ss_mechaUAL-8214-rearDeployment",
+        "72IUS8214/ss_mechaUAL-8214-armoredMechanism",
+        "72IUS8214/ss_mechaUAL-8214-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["72IUS8214/vrm_normalBodyUAL-8214"],
+      "armoredBody_VRMPath": ["72IUS8214/vrm_armoredBodyUAL-8214"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["72IUS8214/mv_transformUAL-8214"],
+      "armoredMotion_MP4Path": [
+        "72IUS8214/mv_armoredMotionUAL-8214-coremodeBay",
+        "72IUS8214/mv_armoredMotionUAL-8214-ArmsCycle"
+      ]
+    },
     "FormalName_JP": "72IUS汎用オートマトン8214番機：プライオリタ",
     "FormalName_EN": "72IUS Series Automaton #8214: Priorita",
     "CodeName_JP": "72IUS8214:8レベルプライオリティインタラプト制御",
@@ -117,9 +180,28 @@
   {
     "Logic": { "LogicSeries": "82", "Num": 8216 },
     "LogicAlt": { "LogicSeries": "74x", "Num": 416 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "ハーフバイバス",
     "Name_EN": "HalfBybus",
+    "Images": {
+      "mecha_PNGPath": [
+        "72IUS8216/ss_mechaUAL-8216-transformation",
+        "72IUS8216/ss_mechaUAL-8216-rearDeployment",
+        "72IUS8216/ss_mechaUAL-8216-armoredMechanism",
+        "72IUS8216/ss_mechaUAL-8216-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["72IUS8216/vrm_normalBodyUAL-8216"],
+      "armoredBody_VRMPath": ["72IUS8216/vrm_armoredBodyUAL-8216"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["72IUS8216/mv_transformUAL-8216"],
+      "armoredMotion_MP4Path": [
+        "72IUS8216/mv_armoredMotionUAL-8216-coremodeBay",
+        "72IUS8216/mv_armoredMotionUAL-8216-ArmsCycle"
+      ]
+    },
     "FormalName_JP": "72IUS汎用オートマトン8216番機：ハーフバイバス",
     "FormalName_EN": "72IUS Series Automaton #8216: HalfBybus",
     "CodeName_JP": "72IUS8216:ハーフバイト双方向バスドライバ",
