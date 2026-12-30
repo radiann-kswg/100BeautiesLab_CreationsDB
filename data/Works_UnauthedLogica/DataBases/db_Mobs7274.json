@@ -276,7 +276,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS04/mv_transformUAL-74x04"],
       "armoredMotion_MP4Path": [
-        "7274IS04/mv_armoredMotionUAL-74x04-coremodeBay"
+        "7274IS04/mv_armoredMotionUAL-74x04-coremodeBay",
+        "7274IS04/mv_armoredMotionUAL-74x04-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン04番機：ノッター",
@@ -4298,7 +4299,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS109/mv_transformUAL-74x109"],
       "armoredMotion_MP4Path": [
-        "7274IS109/mv_armoredMotionUAL-74x109-coremodeBay"
+        "7274IS109/mv_armoredMotionUAL-74x109-coremodeBay",
+        "7274IS109/mv_armoredMotionUAL-74x109-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン109番機：ジェクリップ",
@@ -5091,7 +5093,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS132/mv_transformUAL-74x132"],
       "armoredMotion_MP4Path": [
-        "7274IS132/mv_armoredMotionUAL-74x132-coremodeBay"
+        "7274IS132/mv_armoredMotionUAL-74x132-coremodeBay",
+        "7274IS132/mv_armoredMotionUAL-74x132-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン132番機：シュミットナン",
@@ -5975,7 +5978,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS151/mv_transformUAL-74x151"],
       "armoredMotion_MP4Path": [
-        "7274IS151/mv_armoredMotionUAL-74x151-coremodeBay"
+        "7274IS151/mv_armoredMotionUAL-74x151-coremodeBay",
+        "7274IS151/mv_armoredMotionUAL-74x151-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン151番機：セレクティスト8",
@@ -6257,7 +6261,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS153/mv_transformUAL-74x153"],
       "armoredMotion_MP4Path": [
-        "7274IS153/mv_armoredMotionUAL-74x153-coremodeBay"
+        "7274IS153/mv_armoredMotionUAL-74x153-coremodeBay",
+        "7274IS153/mv_armoredMotionUAL-74x153-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン153番機：セレクティスト4",
@@ -7101,7 +7106,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS157/mv_transformUAL-74x157"],
       "armoredMotion_MP4Path": [
-        "7274IS157/mv_armoredMotionUAL-74x157-coremodeBay"
+        "7274IS157/mv_armoredMotionUAL-74x157-coremodeBay",
+        "7274IS157/mv_armoredMotionUAL-74x157-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン157番機：ビッツセレク",
@@ -7383,7 +7389,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS161/mv_transformUAL-74x161"],
       "armoredMotion_MP4Path": [
-        "7274IS161/mv_armoredMotionUAL-74x161-coremodeBay"
+        "7274IS161/mv_armoredMotionUAL-74x161-coremodeBay",
+        "7274IS161/mv_armoredMotionUAL-74x161-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン161番機：シンクロウント",
@@ -8477,7 +8484,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS191/mv_transformUAL-74x191"],
       "armoredMotion_MP4Path": [
-        "7274IS191/mv_armoredMotionUAL-74x191-coremodeBay"
+        "7274IS191/mv_armoredMotionUAL-74x191-coremodeBay",
+        "7274IS191/mv_armoredMotionUAL-74x191-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン191番機：エッヂチェイサー",
@@ -8747,7 +8755,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS193/mv_transformUAL-74x193"],
       "armoredMotion_MP4Path": [
-        "7274IS193/mv_armoredMotionUAL-74x193-coremodeBay"
+        "7274IS193/mv_armoredMotionUAL-74x193-coremodeBay",
+        "7274IS193/mv_armoredMotionUAL-74x193-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン193番機：エッヂクロウント",
@@ -10974,7 +10983,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS257/mv_transformUAL-74x257"],
       "armoredMotion_MP4Path": [
-        "7274IS257/mv_armoredMotionUAL-74x257-coremodeBay"
+        "7274IS257/mv_armoredMotionUAL-74x257-coremodeBay",
+        "7274IS257/mv_armoredMotionUAL-74x257-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン257番機：マルプレク",
@@ -11766,7 +11776,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS283/mv_transformUAL-74x283"],
       "armoredMotion_MP4Path": [
-        "7274IS283/mv_armoredMotionUAL-74x283-coremodeBay"
+        "7274IS283/mv_armoredMotionUAL-74x283-coremodeBay",
+        "7274IS283/mv_armoredMotionUAL-74x283-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン283番機：ハーヴアド",
@@ -12551,7 +12562,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS374/mv_transformUAL-74x374"],
       "armoredMotion_MP4Path": [
-        "7274IS374/mv_armoredMotionUAL-74x374-coremodeBay"
+        "7274IS374/mv_armoredMotionUAL-74x374-coremodeBay",
+        "7274IS374/mv_armoredMotionUAL-74x374-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン374番機：トロップ",
@@ -13629,7 +13641,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS521/mv_transformUAL-74x521"],
       "armoredMotion_MP4Path": [
-        "7274IS521/mv_armoredMotionUAL-74x521-coremodeBay"
+        "7274IS521/mv_armoredMotionUAL-74x521-coremodeBay",
+        "7274IS521/mv_armoredMotionUAL-74x521-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン521番機：マッチコンプ",
@@ -14228,7 +14241,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS573/mv_transformUAL-74x573"],
       "armoredMotion_MP4Path": [
-        "7274IS573/mv_armoredMotionUAL-74x573-coremodeBay"
+        "7274IS573/mv_armoredMotionUAL-74x573-coremodeBay",
+        "7274IS573/mv_armoredMotionUAL-74x573-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン573番機：トランスパラッチ",
@@ -14495,7 +14509,8 @@
     "MP4s": {
       "transform_MP4Path": ["7274IS574/mv_transformUAL-74x574"],
       "armoredMotion_MP4Path": [
-        "7274IS574/mv_armoredMotionUAL-74x574-coremodeBay"
+        "7274IS574/mv_armoredMotionUAL-74x574-coremodeBay",
+        "7274IS574/mv_armoredMotionUAL-74x574-ArmsCycle"
       ]
     },
     "FormalName_JP": "7274オートマトン574番機：トラバディップ",
@@ -14759,6 +14774,24 @@
     "Name_JP": "バイトライン",
     "Name_EN": "ByteLine",
     "Name_RU": "Байтлайн",
+    "Images": {
+      "mecha_PNGPath": [
+        "7274IS760/ss_mechaUAL-74x760-transformation",
+        "7274IS760/ss_mechaUAL-74x760-rearDeployment",
+        "7274IS760/ss_mechaUAL-74x760-armoredMechanism",
+        "7274IS760/ss_mechaUAL-74x760-armoredPose"
+      ]
+    },
+    "VRMs": {
+      "normalBody_VRMPath": ["7274IS760/vrm_normalBodyUAL-74x760"],
+      "armoredBody_VRMPath": ["7274IS760/vrm_armoredBodyUAL-74x760"]
+    },
+    "MP4s": {
+      "transform_MP4Path": ["7274IS760/mv_transformUAL-74x760"],
+      "armoredMotion_MP4Path": [
+        "7274IS760/mv_armoredMotionUAL-74x760-coremodeBay"
+      ]
+    },
     "FormalName_JP": "7274オートマトン760番機：バイトライン",
     "FormalName_EN": "7274Series Automaton #760: ByteLine",
     "CodeName_JP": "72IS760:バイトラインドライバ",
@@ -14776,7 +14809,231 @@
       { "value": 17, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 280, "about_JP": "武装", "about_EN": "armament unit" }
     ],
-    "AppearanceDetail": null,
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "天面が丸く盛り上がった、横に広い白い箱形",
+            "value_EN": "Wide, boxy white shape with a domed top"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に収まる円形の単眼",
+            "value_EN": "Single round eye set in a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "青緑色",
+            "value_EN": "Cyan"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "前に垂れる白い爪形の板が左右4枚ずつ。その下の中央に青緑色の円盤。両端には紫色の印が入った板が上向きに反っている",
+            "value_EN": "Four white claw-shaped plates hang down on each side above a central cyan disc. An upturned plate with a violet inset stands at either end"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "脚の代わりに、ばねで支えた大きな車輪4輪で走る",
+            "value_EN": "Runs on four large spring-mounted wheels instead of legs"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "左側面の外装",
+            "value_EN": "Outer shell on the left side"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 7274IS760」",
+            "value_EN": "Model number 'AM-LG 7274IS760' in Latin letters"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面",
+            "value_EN": "On top of the head and on top of the sphere in Core Mode"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "アラビア数字の「760」",
+            "value_EN": "Arabic numerals '760'"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "頭頂部。コアモードでは球体の上面。武装姿の外装には入らない",
+            "value_EN": "On top of the head and on top of the sphere in Core Mode. Absent from the Armored Body exterior"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "ラストラステクニカ・インストゥルメントのロゴ",
+            "value_EN": "Logo of LustrousTechnica Instrument"
+          }
+        ],
+        "img_PNGName": "attr_emblemUAL-LTI",
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "装甲がそのまま球面になる、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter whose armor itself forms the surface"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "車体の左の側面の後ろ寄り",
+            "value_EN": "Rear part of the left side of the chassis"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "型番に添えたロジケスキーロマンティカ産業のロゴ",
+            "value_EN": "Logo of Logicheskiy Romantika Industry shown with the model number"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "キリル文字の型番「АМ-ЛГ 7274ИС760」",
+            "value_EN": "Model number 'АМ-ЛГ 7274ИС760' in Cyrillic letters"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Right",
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "車体の右の側面の後ろ寄り",
+            "value_EN": "Rear part of the right side of the chassis"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「74」を小さく組み、右に大きく「760」を並べた番号",
+            "value_EN": "Small '72' stacked over '74', followed by a large '760' on the right"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "左右に黒い履帯を備えた車体。前面には下向きに曲がった青灰色の爪が左右4本ずつ並び、その外側に紫色の斜線が入った白い板が立つ。後ろには観音開きの扉とコアの引き出し台がある",
+            "value_EN": "Tracked chassis with four blue-gray hooks curving downward on each side of the front. An upright white plate with a diagonal violet stripe flanks each bank. Double doors at the rear open onto a sliding core tray"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      }
+    ],
+    "ColorPalette": [
+      {
+        "Role": "#ColorRole_Accent",
+        "Hex": "#995AD4",
+        "ColorName_JP": "メインアクセントカラー",
+        "ColorName_EN": "Main Accent Color",
+        "AppliesTo": ["#BodyPart_Chest"],
+        "Formation": "normalBody",
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      }
+    ],
     "ExistingRarity": { "Rarity": "R" },
     "LogicspecStats": {
       "MotifCommentaries": [
