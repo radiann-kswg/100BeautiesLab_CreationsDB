@@ -168,11 +168,11 @@
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
-          "TopicValue": "8214/74x414",
+          "TopicValue": "8214",
           "value_JP": "8段階割込み優先度コントローラ",
           "value_EN": "Eight-level priority interrupt control",
-          "about_JP": null,
-          "about_EN": null
+          "about_JP": "74x414互換",
+          "about_EN": "Compatible with 74x414"
         }
       ]
     }
@@ -223,11 +223,11 @@
       "MotifCommentaries": [
         {
           "Topic": "LogicFeature",
-          "TopicValue": "8216/74x416",
+          "TopicValue": "8216",
           "value_JP": "4ビット双方向バスドライバ（非反転・3ステート）",
           "value_EN": "4-bit bidirectional bus driver (non-inverting, 3-state)",
-          "about_JP": null,
-          "about_EN": null
+          "about_JP": "74x416互換",
+          "about_EN": "Compatible with 74x416"
         }
       ]
     }
