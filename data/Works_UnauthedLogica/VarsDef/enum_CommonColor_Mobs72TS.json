@@ -1,0 +1,98 @@
+{
+  "#CommonColor_NormalIvory": {
+    "CommonColor": "NormalIvory",
+    "Hex": "#F0EFEB",
+    "CommonColor_JP": "通常姿の装甲の主色（72TS汎用オートマトン）",
+    "CommonColor_EN": "Normal Body Primary Armor Color (72TS-General Automatons)"
+  },
+  "#CommonColor_NormalSakura": {
+    "CommonColor": "NormalSakura",
+    "Hex": "#E9C0C1",
+    "CommonColor_JP": "通常姿の装甲の差し色（72TS汎用オートマトン）",
+    "CommonColor_EN": "Normal Body Armor Accent Color (72TS-General Automatons)"
+  },
+  "#CommonColor_NormalMist": {
+    "CommonColor": "NormalMist",
+    "Hex": "#ADB7C0",
+    "CommonColor_JP": "通常姿の金属部品（72TS汎用オートマトン）",
+    "CommonColor_EN": "Normal Body Metal Parts (72TS-General Automatons)"
+  },
+  "#CommonColor_NormalSteel": {
+    "CommonColor": "NormalSteel",
+    "Hex": "#858990",
+    "CommonColor_JP": "通常姿の骨格（72TS汎用オートマトン）",
+    "CommonColor_EN": "Normal Body Frame (72TS-General Automatons)"
+  },
+  "#CommonColor_NormalGraphite": {
+    "CommonColor": "NormalGraphite",
+    "Hex": "#363642",
+    "CommonColor_JP": "通常姿の外板の内側（72TS汎用オートマトン）",
+    "CommonColor_EN": "Inner Side of the Normal Body Panels (72TS-General Automatons)"
+  },
+  "#CommonColor_NormalRed": {
+    "CommonColor": "NormalRed",
+    "Hex": "#DF3127",
+    "CommonColor_JP": "通常姿の副色（72TS汎用オートマトン）",
+    "CommonColor_EN": "Normal Body Secondary Color (72TS-General Automatons)"
+  },
+  "#CommonColor_NormalGold": {
+    "CommonColor": "NormalGold",
+    "Hex": "#EAAE43",
+    "CommonColor_JP": "通常姿の金具（72TS汎用オートマトン）",
+    "CommonColor_EN": "Normal Body Fittings (72TS-General Automatons)"
+  },
+  "#CommonColor_VisorBlack": {
+    "CommonColor": "VisorBlack",
+    "Hex": "#1A1B23",
+    "CommonColor_JP": "眼の窓（72TS汎用オートマトン）",
+    "CommonColor_EN": "Visor (72TS-General Automatons)"
+  },
+  "#CommonColor_LampCream": {
+    "CommonColor": "LampCream",
+    "Hex": "#FFE7BC",
+    "CommonColor_JP": "眼の灯（72TS汎用オートマトン）",
+    "CommonColor_EN": "Eye Lamps (72TS-General Automatons)"
+  },
+  "#CommonColor_ArmedWhite": {
+    "CommonColor": "ArmedWhite",
+    "Hex": "#EFEDEA",
+    "CommonColor_JP": "武装姿の装甲の主色（72TS汎用オートマトン）",
+    "CommonColor_EN": "Armored Body Primary Armor Color (72TS-General Automatons)"
+  },
+  "#CommonColor_ArmedSakura": {
+    "CommonColor": "ArmedSakura",
+    "Hex": "#EFC0C7",
+    "CommonColor_JP": "武装姿の装甲の差し色（72TS汎用オートマトン）",
+    "CommonColor_EN": "Armored Body Armor Accent Color (72TS-General Automatons)"
+  },
+  "#CommonColor_ArmedSilver": {
+    "CommonColor": "ArmedSilver",
+    "Hex": "#AAADB3",
+    "CommonColor_JP": "武装姿の金属部品（72TS汎用オートマトン）",
+    "CommonColor_EN": "Armored Body Metal Parts (72TS-General Automatons)"
+  },
+  "#CommonColor_ArmedAlloy": {
+    "CommonColor": "ArmedAlloy",
+    "Hex": "#6F7882",
+    "CommonColor_JP": "武装姿の骨格（72TS汎用オートマトン）",
+    "CommonColor_EN": "Armored Body Frame (72TS-General Automatons)"
+  },
+  "#CommonColor_ArmedRubber": {
+    "CommonColor": "ArmedRubber",
+    "Hex": "#303237",
+    "CommonColor_JP": "武装姿のゴム・窓（72TS汎用オートマトン）",
+    "CommonColor_EN": "Armored Body Rubber and Windows (72TS-General Automatons)"
+  },
+  "#CommonColor_ArmedRed": {
+    "CommonColor": "ArmedRed",
+    "Hex": "#CB1D27",
+    "CommonColor_JP": "武装姿の副色と信号の灯（72TS汎用オートマトン）",
+    "CommonColor_EN": "Armored Body Secondary Color and Signal Lamps (72TS-General Automatons)"
+  },
+  "#CommonColor_ArmedGold": {
+    "CommonColor": "ArmedGold",
+    "Hex": "#E7B659",
+    "CommonColor_JP": "武装姿の金具（72TS汎用オートマトン）",
+    "CommonColor_EN": "Armored Body Fittings (72TS-General Automatons)"
+  }
+}

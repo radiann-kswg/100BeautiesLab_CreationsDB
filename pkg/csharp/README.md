@@ -143,6 +143,7 @@ DB のインデックスキー（`GetRecordAsync()` の `idxValue` が照合さ�
 await db.GetIndexKeyAsync("NumberTales", "Primary");       // → "Num"
 await db.GetIndexKeyAsync("FLInvestigator78", "Primary");  // → "Card.Suit"
 await db.GetIndexKeyAsync("DestinyFoxRecords", "Proxy");   // → "Generation"（DB 単位の上書き）
+await db.GetIndexKeyAsync("UnauthedLogica", "Mobs755");    // → "Logic.LogicSeries"（$IndexDef_Mobs*）
 ```
 
 ### `GetWorkTypeAsync(workId) → Task<JObject>`
@@ -156,7 +157,7 @@ DB のレコード配列を返す（`_Commons` / `_Secondaries` 補完・非公�
 ### `GetRecordAsync(workId, dbName, idxValue, idxKey = null) → Task<JObject?>`
 
 インデックス値でレコードを 1 件返す。見つからない場合は `null`。
-`idxKey` が `null` の場合はスキーマ（`$IndexDef` / `$IndexDef_<DbNorm>`）から自動解決する。
+`idxKey` が `null` の場合は DB 名の完全一致 → 最長の前方一致 → 作品既定の順で自動解決する。
 
 ### `CreationsDBNotFoundException`
 

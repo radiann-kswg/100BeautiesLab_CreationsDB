@@ -183,7 +183,7 @@
   {
     "Faction": "ティーポットベリー",
     "Faction_JP": "ティーポットベリー・コンピューティング",
-    "Faction_EN": "Teapot-Berry Computing",
+    "Faction_EN": "TeapotBerry Computing",
     "Faction_Code": "TB.Cmp",
     "FactionsBaseArea": { "Area": "英皇国" },
     "RegionstyleWithin": { "Regioministration": "X" },
@@ -286,6 +286,17 @@
     "isForSecondary": null,
     "isMaker": false,
     "isAcademic": null
+  },
+  {
+    "Faction": "イャーニヴィトル",
+    "Faction_JP": "イャーニヴィトル・コンピューティング",
+    "Faction_EN": "JarníVítr Computing",
+    "Faction_Code": "JV.Cmp",
+    "FactionsBaseArea": { "Area": "スラブリング共和地帯" },
+    "RegionstyleWithin": { "Regioministration": "W" },
+    "isForSecondary": null,
+    "isMaker": true,
+    "isAcademic": false
   },
   {
     "Faction": "スターダスト財団",

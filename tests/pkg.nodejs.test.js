@@ -149,6 +149,13 @@ describe('pkg/nodejs: Works_Dir オーバーライド（共通資料の疑似作
 });
 
 describe('pkg/nodejs: $IndexDef によるインデックスキーのスキーマ駆動解決', () => {
+  it('ワイルドカードで指定した DB は、検索キーと出力パスの両方に同じ定義を使う', async () => {
+    expect(await db.getIndexKey('UnauthedLogica', '#DB_Mobs72IUS')).toBe('Logic.LogicSeries');
+    expect(await db.resolveIndexPathRoles('UnauthedLogica', 'Mobs755')).toEqual({
+      folderKey: 'Logic.LogicSeries', fileKey: 'Logic.LogicSeries', splitFolder: false
+    });
+  });
+
   it('作品ごとのネスト型インデックスキーをスキーマから解決する', async () => {
     // 旧実装は 'Num' 決め打ちのため、Num を持たない作品では常に null を返していた。
     expect(await db.getIndexKey('NumberTales', 'Primary')).toBe('Num');

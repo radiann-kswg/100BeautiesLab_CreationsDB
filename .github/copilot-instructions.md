@@ -562,6 +562,7 @@ UI → Service Worker (`/pages/v1/`) → 静的 JSON 読み込み + `_DBLink`/`_
 - **表示完結の原則**: 公開表示は typedef / meta で完結させ、schema 外のトップレベル項目を「その他の項目」として自動表示しません。
 - **ラベルの優先順**: `hashTag_JP` / `hashtag_JP`（綴り揺れ吸収）を優先し、無ければフィールド名にフォールバック。新規・修正は `hashTag_JP` に寄せます（`hashtag_JP` は後方互換の読み取り対象）。
 - **インデックス表示名**: 作品別 typedef（`data/Works_<作品名>/DataBases/db_type.json`）の `$IndexDef` を参照し、`hashTagName_JP/EN` を表示名として利用します。
+- **DB 別 Index**: `$IndexDef_<DbNorm>` の完全一致 → `$IndexDef_<接頭辞>*` の最長前方一致 → 作品既定 `$IndexDef` の順で解決します。例は `$IndexDef_Mobs*`。詳細は `docs/schema-meta-processing.md` §3.5.1。
 - **複数 Index 要素の表示制御**: object 形式の `$IndexDef` は既定で「一覧/直リンクは主要要素」「詳細/値表示は全要素」とし、各子要素の `$display.index`（`list/detail/value/link/priority/order`）で上書きします。
 - **basic 補助項目の扱い**: `BirthDay` のように typedef 上は基本情報だが作品別 `basicFields` へ必ずしも列挙されない項目は、既存の basic 補助行（例: `AnivDay`）と同系統で扱うことを許容します。
 - **List 系 / 2言語 multiline**: `#ListIndex[]` / `#ListLink[]` は改行ベース表示を優先。`##String_JP` / `##String_EN` の名称系で和英いずれかに改行があれば JP/EN 列を分けて表示します。

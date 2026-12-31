@@ -195,7 +195,7 @@ Node.js / Python / C# の 3 クライアントは同じ API サーフェスを�
 | レイヤー畳み込み                       | `DB_Layer` が物理ディレクトリ名と同名の場合に二重パスを避ける                             |
 | root フォールバック                    | `DataBases/` を持たない作品の `db_meta.json` / `db_type.json` を直下から読む              |
 | `General.$VarsDef` の `varsDefFile` | メタ取得時に各ルート直下の `VarsDef/` から展開し、行辞書を合流する。一覧・レコード取得では辞書の展開を省く |
-| `$IndexDef` / `$IndexDef_<DbNorm>`     | インデックスキーをスキーマから解決（DB 単位の上書きを含む）                              |
+| `$IndexDef` / `$IndexDef_<DbNorm>` / `$IndexDef_<接頭辞>*` | DB 名の完全一致 → 最長の前方一致 → 作品既定の順でインデックスキーを解決 |
 | `DB_Label` / `DB_Label_EN` / `DB_Image` | DB カタログ情報の pass-through                                                           |
 | 旧作品名エイリアス                     | `Proxies` → `Works_DestinyFoxRecords`（ディレクトリ解決のみ読み替え）                    |
 | 旧綴りの作品IDエイリアス               | `ShouArRiders` → `ShauErRiders`（作品ID正規化とディレクトリ解決の両方を読み替え）        |

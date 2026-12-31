@@ -225,6 +225,21 @@ function isPublicRecord(record) {
 }
 
 /**
+ * DB 名の完全一致、末尾 * の最長前方一致、作品既定の順で定義を選ぶ。
+ * @param {object} type 作品別 typedef
+ * @param {string} [dbName] DB 名（メタキーも可）
+ * @returns {object|null} インデックス定義
+ */
+function resolveIndexDef(type, dbName) {
+  const name = dbName ? capitalize(stripMetaDbPrefix(dbName)) : '';
+  let def = name ? type?.[`$IndexDef_${name}`] : null;
+  for (let i = name.length; i > 0 && !isObject(def); i--) {
+    def = type?.[`$IndexDef_${name.slice(0, i)}*`];
+  }
+  return isObject(def) ? def : (type?.$IndexDef ?? null);
+}
+
+/**
  * `$IndexDef` からインデックスキーのドットパスを導出する。
  * `pkg/cloudflare/scripts/migrate.mjs` の resolveIdxKey() と同一規則。
  * ネスト型（`$type` が配列）の場合は `#IndexListKey` → `#Number` → 先頭要素 の
@@ -905,7 +920,7 @@ export class CreationsDBClient {
    * DB のインデックスキー（ドット記法）をスキーマから解決する。
    *
    * 解決順:
-   * 1. 作品 typedef のサイドカー `$IndexDef_<DbNorm>`（DB 単位の上書き）
+   * 1. 作品 typedef の DB 別定義（完全一致 → 末尾 * の最長前方一致）
    * 2. 作品 typedef の `$IndexDef`（作品既定）
    * 3. グローバルメタの `$DefType_Index` / `$Def_Index`（後方互換）
    * 4. `"Num"`（最終フォールバック）
@@ -922,10 +937,8 @@ export class CreationsDBClient {
     const key = await this._requireVisibleWork(workId);
     const workType = await this.getWorkType(key);
 
-    const dbNorm = dbName ? capitalize(stripMetaDbPrefix(dbName)) : '';
-    const scoped = dbNorm ? workType?.[`$IndexDef_${dbNorm}`] : null;
-    if (isObject(scoped)) return resolveIdxKeyFromIndexDef(scoped);
-    if (isObject(workType?.$IndexDef)) return resolveIdxKeyFromIndexDef(workType.$IndexDef);
+    const indexDef = resolveIndexDef(workType, dbName);
+    if (isObject(indexDef)) return resolveIdxKeyFromIndexDef(indexDef);
 
     // 後方互換: 旧グローバルメタ側の宣言
     try {
@@ -958,9 +971,7 @@ export class CreationsDBClient {
   async resolveIndexPathRoles(workId, dbName) {
     const key = await this._requireVisibleWork(workId);
     const workType = await this.getWorkType(key);
-    const dbNorm = dbName ? capitalize(stripMetaDbPrefix(dbName)) : '';
-    const scoped = dbNorm ? workType?.[`$IndexDef_${dbNorm}`] : null;
-    const indexDef = isObject(scoped) ? scoped : (isObject(workType?.$IndexDef) ? workType.$IndexDef : null);
+    const indexDef = resolveIndexDef(workType, dbName);
 
     // $IndexDef 未定義: getIndexKey の単一キーにフォールバック
     if (!isObject(indexDef)) {

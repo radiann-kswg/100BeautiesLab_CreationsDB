@@ -396,7 +396,8 @@ SW と各クライアントのメタ取得では、読み込めない定義や�
 
 この命名規則は `pkg/cloudflare/scripts/migrate.mjs` の `$IndexDef_${dbNorm}`（D1インデックス投入時のIndex解決）に先行実装があり、GitHub Pages側（`lib/data-common.js` の `EnrichmentProcessor.resolveIndexDefForDb()`、`pages/characters.js` の `getWorkIndexField()`）もこれに合わせています。
 
-- `$IndexDef_<DbNorm>` が未宣言のDB/作品は、常に Work既定の `$IndexDef` にフォールバックします（既存作品は無変化）。
+- 同じ Index を使う DB は、共通の接頭辞に `*` を付けてまとめられます。例として `"$IndexDef_Mobs*"` は `Mobs`・`Mobs7274`・`Mobs72TS`・`Mobs755`・`Mobs72IUS` に一致し、`PrimaryMobs` には一致しません。指定できるのは空でない接頭辞の末尾に 1 個の `*` だけです。
+- 宣言順に関係なく、完全一致 → 一致する接頭辞のうち最長のもの → 作品既定の順に 1 件を選びます。たとえば `Mobs7274` なら `$IndexDef_Mobs7274` → `$IndexDef_Mobs72*` → `$IndexDef_Mobs*` → `$IndexDef` の順です。定義同士のマージはせず、DB 名を省略した場合は作品既定を使います。
 - `resolveIndexDefForDb(ctx, dbName)` は `enrichRecords()` / `searchRecords()` / `normalizeRecordByTypeDef()` の `#Index` 正規化・整形すべてで共通に使われます。
 - UI側 `getWorkIndexField(workKey, globalMeta, dbName)` も同じ規則で `state.workTypeDef` からDB固有Indexを解決します。
 
@@ -425,7 +426,7 @@ field 側の `$alt`（`$DefType`）と別に Index へ書くのは、SW が Refe
 // data/Works_UnauthedLogica/DataBases/db_type.json
 {
   "$IndexDef":                 { "hashTag": "Model", ... },   // Primary 系の主Index
-  "$IndexDef_Mobs7274": { "hashTag": "Logic", ... },   // Mobs 系の主Index（72TS・755 も同じ形で宣言）
+  "$IndexDef_Mobs*": { "hashTag": "Logic", ... },   // Mobs 系共通の主Index
   "$DefType": [
     { "hashTag": "Model",    "$type": "#Index", ... },
     { "hashTag": "Logic",    "$type": "#Index", ... },
@@ -976,7 +977,7 @@ UI の typedef 抽出と `_DBLink` の enrich マージは同じ判定を使い�
 2. `globalMeta.CreationWorks.<work>.$DefType_Index`
 3. `globalMeta.CreationWorks.<work>.$Def_Index`
 
-補足（2026-07-11）: `getWorkContext()` が返す `ctx.indexDef` は「work既定」の値です。DB単位の解決が必要な箇所（`enrichRecords()` / `searchRecords()` / `normalizeRecordByTypeDef()`）は、`ctx.indexDef` を直接使わず `EnrichmentProcessor.resolveIndexDefForDb(ctx, dbName)` を経由します。これは `ctx.workType` から `$IndexDef_<DbNorm>`（§3.5.1）を先に探し、無ければ `ctx.indexDef` にフォールバックします。
+補足　`getWorkContext()` が返す `ctx.indexDef` は作品既定の値です。DB 単位の解決が必要な箇所（`enrichRecords()` / `searchRecords()` / `normalizeRecordByTypeDef()`）は `EnrichmentProcessor.resolveIndexDefForDb(ctx, dbName)` を経由します。`ctx.workType` に完全一致も前方一致もない場合（§3.5.1）に `ctx.indexDef` を使います。
 
 補足（2026-07-10）: `indices.imagePathHints` を作る `TypeDefUtils.buildImagePathHints()` は、`$type` が配列のインラインネスト（例: `Images` フィールド）だけでなく、`"$Def_TailsUnit[]"` のような名前付き型参照文字列も `CharacterValueWrapperRegistry.helpers.resolveTypeDefEntries()`（`lib/wrapper-common.js`、SW側は `importScripts` で先に読み込まれるため同一グローバルスコープから参照可能）経由で解決し、内部の画像フィールドまで再帰的に辿ります。これにより `$Def_TailsUnit.TailsUnit_PNGName` や `$Def_AppearanceDetail.img_PNGName` のような、名前付き構造化型の内部に宣言された画像フィールドも typedef 駆動で自動検出されます。
 

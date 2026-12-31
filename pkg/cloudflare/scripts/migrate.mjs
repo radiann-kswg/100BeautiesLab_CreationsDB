@@ -29,7 +29,7 @@ import { readMetaSync } from "../../nodejs/vars-def.mjs";
 
 // D1 の is_private 列は Worker と同一ロジックで算出する必要があるため、
 // worker.js の実装をそのまま再利用する（ロジックの二重実装による乖離を避ける）
-import { applyCommons, isPublicRecord } from "../worker.js";
+import { applyCommons, isPublicRecord, resolveDbIndexOverride } from "../worker.js";
 import { markAIImagePolicySync } from "./build-ai-image-policy.mjs";
 
 // 引数パース・JSON 読み込み・SQL 整形・D1 投入は migrate-aihints.mjs と共通。
@@ -304,7 +304,7 @@ if (!R2_ONLY) {
       // 注意: resolveIdxSpec() は indexDef が無くても既定値 "Num" を返すため、
       // dbSpecificType が無いときに呼ぶと作品既定の $IndexDef へフォールバックしなくなる
       // （ネスト型 $IndexDef を持つ作品の idx_key が常に誤って "Num" になっていた実バグ）。
-      const dbSpecificType = workType[`$IndexDef_${dbNorm}`];
+      const dbSpecificType = resolveDbIndexOverride(workType, dbNorm);
       const idxSpec = dbSpecificType ? resolveIdxSpec(dbSpecificType) : defaultIdxSpec;
       const idxKey = idxSpec.idxKey;
 
