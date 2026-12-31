@@ -279,7 +279,7 @@
 ```
 100BeautiesLab_CreationsDB（本リポジトリ / フレームワークの実開発地）
         └─→ JsonCharacterDB-Framework（public / CC BY-NC 4.0 / 創作データを持たない）
-                    └─→ RadianNs_SecondaryWorksDB（private / 二次創作DB）
+                    └─→ 非公開DB（private / 二次創作DB）
 ```
 
 流れは**一方向のみ**です。同期の仕組み（ベンダーブランチ方式・マニフェスト・点検ワークフロー）は

@@ -261,13 +261,13 @@ Windows のワークツリーは `.gitattributes` の `* text=auto` ＋ `core.au
     写し独自の節を残したいときは `keep` に見出し行を挙げる（子見出しごと、直前にあった節の後ろへ戻る。
     子見出しのうち正本にもあるものは正本の節を使う）。
     正本に無い節（旧版の `## 「X」の性格` など）は消える。
-    NumberTales-GeneratorsAI（トレッド）と Tarot-byFateLineDealer（錦野舞）は、写し自身の運用ルールが
+    非公開の生成ツール（トレッド）と Tarot-byFateLineDealer（錦野舞）は、写し自身の運用ルールが
     「最新版に無い節はこのファイルの文面を保つ」と定めているため、`## 「X」の性格` を `keep` に挙げている。
-    NumberTales-HTML_CSS の Copilot 自動ロード版 `.github/instructions/roleplay.instructions.md` は圧縮版ではなく
+    ナンバーテールズ公式サイトの Copilot 自動ロード版 `.github/instructions/roleplay.instructions.md` は圧縮版ではなく
     正本 `copilot-roleplay-prompt.md` の全文転記なので、`notify` ではなくこのモードで同じブロックへ揃える。
   - `sections` … 正本のキャラクター設定ブロック配下の節を、同じ見出しの写しの節へ上書きする。写しに無い節は
     正本の並びで差し込み、`drop` に挙げた節は消す。声カードの表など写し独自の節はそのまま残す
-    （SeventyEight-HTML_CSS のように構成が独自の写し向け）。
+    （運命線探偵78公式サイトのように構成が独自の写し向け）。
     節末尾の区切り線は写しのものを使う。節を削除したときは直前の節（無ければ前文）に移し、
     区切り線で終わる節を基準に差し込んだときは新しい節の後ろに移す。
   - `full` … ファイル全体を正本で置き換える。`replace` で語句を置き換えられる（例: `GitHub Copilot` → `AIエージェント`）。
@@ -283,7 +283,7 @@ Windows のワークツリーは `.gitattributes` の `* text=auto` ＋ `core.au
 
 ```sh
 node tools/sync-roleplay-consumers.mjs --root ..                 # 差分の一覧（書き込みなし）
-node tools/sync-roleplay-consumers.mjs --root .. --repo NTsMedalGame --write
+node tools/sync-roleplay-consumers.mjs --root .. --repo <dir> --write
 node tools/sync-roleplay-consumers.mjs --root .. --check         # 差分・要確認があれば終了コード 1
 ```
 

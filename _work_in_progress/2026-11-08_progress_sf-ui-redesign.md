@@ -9,7 +9,7 @@
 GitHub Pages のキャラシート（`pages/characters.html`）を、一次創作のキャラ紹介ページとして
 「閲覧者がキャラの詳細を迷わず追える、現代〜近未来 SF 風」の見た目へ寄せる。
 既存の navy × aqua 配色と schema 駆動の詳細スケルトンは維持し、**モーションの統一・視線誘導・開発者向け UI の退避** に絞る。
-中流 `JsonCharacterDB-Framework` → 下流 `RadianNs_SecondaryWorksDB` へ `pages/` 単位で流れることを前提に、
+中流 `JsonCharacterDB-Framework` → 下流 非公開DBへ `pages/` 単位で流れることを前提に、
 作品名のハードコードを入れず、新設クラスは最小限にする。
 
 ## 合意事項（`/grilling` ラウンド 1・2・2026-11-08）
@@ -85,7 +85,7 @@ GitHub Pages のキャラシート（`pages/characters.html`）を、一次創�
 ## 未完了タスク
 
 - [ ] User: `http://127.0.0.1:5500/pages/characters.html?c=NumberTales/Primary` で目視・性能（2 回目以降 1000ms 未満）・reduced-motion を確認（CSS は本 PR に同梱済み）
-- [x] 下流（`JsonCharacterDB-Framework`）へ `pages/characters.{sass,css,css.map,html,js}` を対で取り込み（取り込み先で再コンパイルしても可）（2026-11-08: 生成物 CSS を `4f48192` で追従させたうえで中流 `77f9cf0` → 下流 `RadianNs_SecondaryWorksDB` `9bd961a` まで merge 済み。3 リポジトリとも 2026-11-08 に push 済み）
+- [x] 下流（`JsonCharacterDB-Framework`）へ `pages/characters.{sass,css,css.map,html,js}` を対で取り込み（取り込み先で再コンパイルしても可）（2026-11-08: 生成物 CSS を `4f48192` で追従させたうえで中流 `77f9cf0` → 下流 非公開DB `9bd961a` まで merge 済み。3 リポジトリとも 2026-11-08 に push 済み）
 - [ ] 紹介文（`#page-lead`）の本文は User が任意のタイミングで記入
 - [ ] （任意・別 PR）`@media (hover: hover) and (pointer: fine)` の 5 箇所重複を mixin 化、既存のインライン `style` の整理
 

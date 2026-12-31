@@ -1,5 +1,11 @@
 # 最新のリファクタリング・仕様変更履歴
 
+### 公開の文書と対応表から、非公開リポジトリの名前を外した（2027-01-01）
+
+- 非公開にした写し先 5 件を `tools/roleplay-consumers.json` から外した。同期するときは各リポジトリの `.github/roleplay-consumers.json` を `--extra` で足すか、`tools/roleplay-consumers.local.json` の `extra` に書く（`docs/roleplay-prompt-generation.md`）。
+- 文書・作業ログに残っていた非公開リポジトリ名を、一般的な呼び方に置き換えた。
+- **下流への影響**　なし。
+
 ### アンオースドロジカの K155 機と 7400 シリーズの番号を 1 レコードに共存させた（2026-12-30）
 
 - `Mobs755` の 5 機（LE2・LR1・LR3・LD1・ID1）に、互換番号を `LogicAlt`（74x の 23・50・53・60・141）で持たせた。`Mobs7274` の 60 と 141 の独立したレコードと、両 DB の `SameLogica_DBLink` は消した。
@@ -237,7 +243,7 @@
 - #119 相関図の bootstrap で、参照先付き `_Jump` が無いレコードの処理を軽くし、typedef 由来の解決候補と wrapper の選択を DB 内で再利用する。Node の交互計測で bootstrap の中央値は 844 → 576 ms。API 応答と相関図の件数は一致した。[ブラウザでの計測結果](./_work_in_progress/2026-12-08_progress_issues-119-123.md)
 - #121 画像名またはパスが空なら、次の有効な候補かプレースホルダーを表示する。カタログ画像が空配列の場合の例外も防ぐ。
 - #122 D1 は元データに含まれる件数まで同一行を追加する。同じ SQL の再試行で `records` と全文検索が重複する問題を修正した。スキーマ移行は不要。過去の重複は通常の `--clean` 再同期で解消できる。
-- **下流への波及**: 中流は `lib/`、`pages/`、`pkg/cloudflare/scripts/` と対応テストを取り込める。下流（RadianNs_SecondaryWorksDB）は `pkg/cloudflare/scripts/migrate-common.mjs` がないため、同期前に `tests/cloudflare-record-migration.test.js` を `.sync/upstream.json` の exclude に加える。#123 の判断カード試作は上流のローカル検証用。
+- **下流への波及**: 中流は `lib/`、`pages/`、`pkg/cloudflare/scripts/` と対応テストを取り込める。下流（非公開DB）は `pkg/cloudflare/scripts/migrate-common.mjs` がないため、同期前に `tests/cloudflare-record-migration.test.js` を `.sync/upstream.json` の exclude に加える。#123 の判断カード試作は上流のローカル検証用。
 
 ### ロールプレイ写しの同期ツールでクローンの場所をリポジトリごとに指定できるようにした（2026-12-06）
 
@@ -304,7 +310,7 @@
 
 ### アンオースドロジカのオートマトンにメカデザイン検討画像の欄を足す（2026-12-04）
 
-- `data/Works_UnauthedLogica/DataBases/db_type.json` の `Images` に `mechaWip_PNGPath`（`#PNGFilePath[]`、`isAIGeneration: true`、表示名「メカデザイン検討(WIP・AI生成)」）を足した。画像は `Images/DB_<DbName>/mechaWip/<値>.png` に置く。理由: UnauthedLogica-GeneratorsAI のメカデザイン工程（第一〜第三工程）の出力を、AI 生成物かつ進捗絵として仮に収録するため。フィールド単位の宣言なので、この欄の画像はすべてサイトで「AI生成」と表示され、CreationsAI・GeneratorsAI は公式の設定画として参照しない。
+- `data/Works_UnauthedLogica/DataBases/db_type.json` の `Images` に `mechaWip_PNGPath`（`#PNGFilePath[]`、`isAIGeneration: true`、表示名「メカデザイン検討(WIP・AI生成)」）を足した。画像は `Images/DB_<DbName>/mechaWip/<値>.png` に置く。理由: 非公開の生成ツールのメカデザイン工程（第一〜第三工程）の出力を、AI 生成物かつ進捗絵として仮に収録するため。フィールド単位の宣言なので、この欄の画像はすべてサイトで「AI生成」と表示され、CreationsAI・GeneratorsAI は公式の設定画として参照しない。
 - 下流への波及: あり（UnauthedLogica の typedef に画像欄が 1 つ増える）。既存レコードの値は変えていない。
 
 ### 台詞リストに評価（`TopicRank` / `dialogueRank`）を足す（2026-12-04）
@@ -404,21 +410,21 @@
 - `tests/roleplay-render.test.js` に枠の判定と条件ブロックのテストを追加し、`docs/roleplay-prompt-generation.md` に枠の扱いを書いた。
 - 下流への波及: データは `addon-ai-tag` へ通常のマージで流れる。生成済みのロールプレイプロンプトは変わらない。
 
-### NumberTales-HTML_CSS の Copilot 自動ロード版も同期の対象にする（2026-12-03）
+### ナンバーテールズ公式サイトの Copilot 自動ロード版も同期の対象にする（2026-12-03）
 
-- `tools/roleplay-consumers.json` の NumberTales-HTML_CSS `.github/instructions/roleplay.instructions.md` を `notify` から `character-block`（正本 `nts-00`）へ変えた。理由: このファイルは圧縮版ではなく `copilot-roleplay-prompt.md` の全文転記で、同リポジトリの正本の冒頭注記と AGENTS.md §2.7 は「正本を更新したら自動ロード版も同期する」と定めている。`notify` のままだと同期 PR が正本だけを更新し、Copilot の読み込み経路によって設定が食い違っていた（NumberTales-HTML_CSS PR #8 の Codex レビュー指摘）。キャラクター設定ブロックの外（frontmatter・注記・命令文・末尾の節）は従来どおり書き換えない。
+- `tools/roleplay-consumers.json` の ナンバーテールズ公式サイト `.github/instructions/roleplay.instructions.md` を `notify` から `character-block`（正本 `nts-00`）へ変えた。理由: このファイルは圧縮版ではなく `copilot-roleplay-prompt.md` の全文転記で、同リポジトリの正本の冒頭注記と AGENTS.md §2.7 は「正本を更新したら自動ロード版も同期する」と定めている。`notify` のままだと同期 PR が正本だけを更新し、Copilot の読み込み経路によって設定が食い違っていた（ナンバーテールズ公式サイト PR #8 の Codex レビュー指摘）。キャラクター設定ブロックの外（frontmatter・注記・命令文・末尾の節）は従来どおり書き換えない。
 - `docs/roleplay-prompt-generation.md` の `character-block` の説明に、このファイルを `notify` にしない理由を足した。
 - 下流への波及: 本リポジトリ固有の対応表とドキュメントのみ。
 
 ### トレッドと錦野舞の写しで「性格」の節を残す（2026-12-03）
 
-- `tools/roleplay-consumers.json` の NumberTales-GeneratorsAI（`SOUL.md` と `.roleplay-datas/roleplay-prompt.md`）と Tarot-byFateLineDealer（`roleplay.instructions.md`）に `keep: ["## 「X」の性格"]` を足した。理由: 両リポジトリの写しは「最新版に無い節はこのファイルの文面を保つ」と定めていて、NumberTales-GeneratorsAI の AGENTS.md §2.2 は「性格」の節を名指ししている。正本は性格を「概要」と「口調」へ畳み込んで独立節を持たないため、`keep` が無いと同期のたびにこの節が消え、各リポジトリの運用ルールと食い違っていた（NumberTales-GeneratorsAI PR #8 の Codex レビュー指摘）。ほかの写しは従来どおり正本に無い節を消す。
+- `tools/roleplay-consumers.json` の 非公開の生成ツール（`SOUL.md` と `.roleplay-datas/roleplay-prompt.md`）と Tarot-byFateLineDealer（`roleplay.instructions.md`）に `keep: ["## 「X」の性格"]` を足した。理由: 両リポジトリの写しは「最新版に無い節はこのファイルの文面を保つ」と定めていて、非公開の生成ツールの AGENTS.md §2.2 は「性格」の節を名指ししている。正本は性格を「概要」と「口調」へ畳み込んで独立節を持たないため、`keep` が無いと同期のたびにこの節が消え、各リポジトリの運用ルールと食い違っていた（非公開の生成ツール PR #8 の Codex レビュー指摘）。ほかの写しは従来どおり正本に無い節を消す。
 - `docs/roleplay-prompt-generation.md` の `character-block` の説明に、この 2 リポジトリが `keep` を使う理由を足した。
 - 下流への波及: 本リポジトリ固有の対応表とドキュメントのみ。
 
 ### sections モードで写しの区切り線（---）を保つ（2026-12-03）
 
-- `tools/sync-roleplay-consumers.mjs` の `sections` モードが、上書きした節の末尾にあった区切り線（`---` 等）を消していたのを直した。節末尾の区切り線は写しの体裁として扱い、上書きした節は写しの区切り線を保つ。`drop` で消す節の区切り線は直前の節へ移し、写しに無い節を差し込むときは区切り線をその後ろへ送る。正本側の節末尾の区切り線は持ち込まない。理由: 2026-12-03 の同期で、SeventyEight-HTML_CSS の写し 3 つから「口調の例」と「キャラクター設定について」の間の `---` が消えた。
+- `tools/sync-roleplay-consumers.mjs` の `sections` モードが、上書きした節の末尾にあった区切り線（`---` 等）を消していたのを直した。節末尾の区切り線は写しの体裁として扱い、上書きした節は写しの区切り線を保つ。`drop` で消す節の区切り線は直前の節へ移し、写しに無い節を差し込むときは区切り線をその後ろへ送る。正本側の節末尾の区切り線は持ち込まない。理由: 2026-12-03 の同期で、運命線探偵78公式サイトの写し 3 つから「口調の例」と「キャラクター設定について」の間の `---` が消えた。
 - `tests/sync-roleplay-consumers.test.js` に区切り線の保持（上書き・削除・差し込み・冪等）のテストを追加した。
 - 下流への波及: 本リポジトリ固有のツールとテストのみ。
 
@@ -430,7 +436,7 @@
 
 ### ロールプレイプロンプトの写しの対応表に零零以外の写しを追加し、浅いクローンの「要確認」誤判定を直す（2026-12-02）
 
-- `tools/roleplay-consumers.json` に、対応表から漏れていた写しを追加した。Tarot-byFateLineDealer の `SOUL.md`（錦野舞。2026-11-30 に `roleplay.instructions.md` と同じ内容で追加されていた）は `character-block` で同期する。GeneratorsAI の `SOUL.md`（57(イズナ)の要約）と、Copilot 自動ロード用の圧縮版（GeneratorsAI の 57、NumberTales-GeneratorsAI のトレッド、CreationsAI・ShauErRider-HTML_CSS・CharacterVRMs の扇一春）は書き換えず `notify` で「要確認」だけ出す。各リポジトリの写しが参照する正本のパスは、すべて develop に実在することを確かめた。
+- `tools/roleplay-consumers.json` に、対応表から漏れていた写しを追加した。Tarot-byFateLineDealer の `SOUL.md`（錦野舞。2026-11-30 に `roleplay.instructions.md` と同じ内容で追加されていた）は `character-block` で同期する。GeneratorsAI の `SOUL.md`（57(イズナ)の要約）と、Copilot 自動ロード用の圧縮版（GeneratorsAI の 57、非公開の生成ツールのトレッド、CreationsAI・獣爾騎兵公式サイト・CharacterVRMs の扇一春）は書き換えず `notify` で「要確認」だけ出す。各リポジトリの写しが参照する正本のパスは、すべて develop に実在することを確かめた。
 - `notify` の最終コミット時刻を、浅いクローンの履歴の切れ目（`.git/shallow`）のコミットから取った場合は「判定できない（`unknown`）」にした。理由: 深さ 1 のクローンではどのファイルも HEAD のコミットが最終更新に見え、正本と写しの比較が HEAD の日付の比較になっていた（定期タスクの実行環境のクローンも深さ 1）。`--check` は `unknown` も終了コード 1 にする。履歴は `git fetch --filter=blob:none --unshallow origin` で取れる。
 - `tests/sync-roleplay-consumers.test.js` に、合成リポジトリで `notify` の一致・要確認・浅いクローンの判定を確かめるテストを追加した。
 - 下流への波及: 本リポジトリ固有のツール・対応表・テストのみ（前項の除外リストの申し送りと同じ 3 ファイル）。SW・`lib/`・`pages/`・スキーマの変更なし。
@@ -451,7 +457,7 @@
 ### `docs/implementation-playbook.md` の `AGENTS.md` 参照から節番号のアンカーを外す（2026-12-01）
 
 - §3.1 の「`AGENTS.md` §9」へのリンク（`#9-入口ファイルとの関係ssot-構成`）を、アンカー無しの `AGENTS.md` へのリンク＋「指示書（正典）を更新する手順」という文言に変えた。
-- 理由: 指示書の更新手順の節は、本リポジトリが §9、中流 JsonCharacterDB-Framework が §2、下流 RadianNs_SecondaryWorksDB が §3 と番号も見出しも違い、同期した先でリンクが切れていた（下流 PR のレビューで判明。`tests/docs.links.test.js` はアンカーを検査しない）。
+- 理由: 指示書の更新手順の節は、本リポジトリが §9、中流 JsonCharacterDB-Framework が §2、下流 非公開DBが §3 と番号も見出しも違い、同期した先でリンクが切れていた（下流 PR のレビューで判明。`tests/docs.links.test.js` はアンカーを検査しない）。
 - 下流への波及: docs 1 行のみ。コード・スキーマ・SW の変更なし。
 
 ### `tests/data.story-era.test.js` をデータ非依存にし、作品別の創作暦宣言を許可（2026-12-01、JsonCharacterDB-Framework#12）
@@ -1027,7 +1033,7 @@
 
 - **本リポジトリを 3 リポジトリ構成の最上流として明文化**した。`docs/fork-sync.md` を新設し、
   `AGENTS.md` に「下流リポジトリへの波及（上流としての責務）」を追加。
-  流れは `100BeautiesLab_CreationsDB` → `JsonCharacterDB-Framework` → `RadianNs_SecondaryWorksDB` の**一方向のみ**。
+  流れは `100BeautiesLab_CreationsDB` → `JsonCharacterDB-Framework` → 非公開DBの**一方向のみ**。
   同期の仕組み（ベンダーブランチ方式）は下流側に実装されており、本リポジトリに同期スクリプトは持たない。
 - **上流としての運用ルールを追加**。フレームワーク部分と創作データを同じコミットに混ぜない／
   下流へ波及する変更（`db_type.json` の仕様、SW ルーティング、`_enrichment` の出力形状、`lib/` の

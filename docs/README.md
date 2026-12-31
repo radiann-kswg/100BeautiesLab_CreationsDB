@@ -17,7 +17,7 @@ This folder contains documentation for **100BeautiesLab. Creations DB (Web)**.
 - API / SW technical note (JP): `api-sw-spec.md`
 - Wrapper summary registry note (JP): `wrapper-summary-registry.md`
 - Implementation playbook (JP): `implementation-playbook.md`
-- **Fork sync (JP)**: `fork-sync.md` — 下流 `JsonCharacterDB-Framework` / `RadianNs_SecondaryWorksDB` への波及と、上流としての責務
+- **Fork sync (JP)**: `fork-sync.md` — 下流 `JsonCharacterDB-Framework` / 非公開DBへの波及と、上流としての責務
 - Third-party policy (JP): `third-party-policy.md`
 - **VRM / MP4 compression (JP)**: `media-compression.md` — 公開サイトの容量を守るため、VRM・動画を追加・差し替えるたびに行う軽量化の手順
 - **pkg/ client libraries (JP)**: `pkg-client-libraries.md` — サブモジュール向けクライアントパッケージ（Node.js / Python / C# / Cloudflare Workers / MCP）の設計・使い方

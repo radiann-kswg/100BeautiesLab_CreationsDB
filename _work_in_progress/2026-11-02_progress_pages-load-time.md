@@ -187,7 +187,7 @@ GitHub Pages 側は `Cache-Control: max-age=600` + ETag + gzip を返してい�
 
 - 中流 `JsonCharacterDB-Framework`: `sync:update`（`e0dd24f` → `2663133`。10/28 の相関図 `$alt` 対応 3 件を同梱）→ merge。
   コンフリクト 0 / 52 files 776 tests green
-- 下流 `RadianNs_SecondaryWorksDB`: 中流ローカル `develop`（`786d268`）を `--no-fetch --ref` で同期 → merge。
+- 下流 非公開DB: 中流ローカル `develop`（`786d268`）を `--no-fetch --ref` で同期 → merge。
   6 件（高速化分のみ）/ コンフリクト 0 / 28 files 251 tests green
 - 両リポジトリとも `git push origin develop` 済み（中流 → 下流の順。中流は Dependabot 更新 6 件を先に merge）。
   GitHub 基準の `sync:check` は両方 0 件。詳細は各リポジトリの `_work_in_progress/2026-11-02_upstream-sync.md`

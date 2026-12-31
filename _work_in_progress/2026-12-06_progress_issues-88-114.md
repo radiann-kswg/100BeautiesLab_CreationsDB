@@ -27,7 +27,7 @@
 - 正典 `develop` は `0ea7a450`。公開の静的 JSON では NTS-78 が上段7本・2束、下段1本・1束。確認時点で Cloudflare のレコード API は旧値を返し、R2/D1 の同期は実行中だった。 [正典の変更](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/commit/0ea7a4506ad47ea28a4dd500ad24e27d7d85bcf3) · [Cloudflare 同期](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/actions/runs/47626992266)
 - CreationsAI の公開版 `b8b0f2b` は `addon-ai-tag` の `9e849556` を取り込み済み。両 manifest で NTS-78 の `TailsUnit` は新内訳、`AIHints` は旧内訳。未マージの PR #115 の構造化データ差分は、NTS-78 1件の `AIHints` に限られ、尾の新内訳を含む。 [CreationsAI 同期](https://github.com/radiann-kswg/100BeautiesLab_CreationsAI/actions/runs/47627146733) · [PR #115](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/pull/115)
 - GeneratorsAI と ShapeChangerAI の稼働中サービスを両形態で dry-run した。NTS-333 は両サービスで幾何学的な光輪と青い丸ブローチ1個を確認。NTS-78 は両サービスとも旧内訳で、いずれも CreationsAI `13db8c4` を固定していた。現行公開 manifest を ShapeChangerAI のローカルプレビューに渡した場合も、尾の構造は新内訳、外見説明は旧内訳だった。画像の本番生成は行っていない。
-- JsonCharacterDB-Framework と RadianNs_SecondaryWorksDB の同期マニフェストは `data/**` を取り込まない。今回の作品データ修正は CreationsAI 経由で配布する。
+- JsonCharacterDB-Framework と 非公開DBの同期マニフェストは `data/**` を取り込まない。今回の作品データ修正は CreationsAI 経由で配布する。
 - 残りは PR #115 の取り込み、CreationsAI の再同期、GeneratorsAI と ShapeChangerAI の参照更新・再デプロイ後の入力確認。Issue のコメントに検証結果を記録した。 [#88 のコメント](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/88#issuecomment-7454330746) · [#114 のコメント](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/issues/114#issuecomment-7454326387)
 
 ## #115 取り込み後の再デプロイ（2026-12-06）

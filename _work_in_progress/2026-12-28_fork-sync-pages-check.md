@@ -10,7 +10,7 @@
 | 点検日時 | 2026-12-28 00:41〜 UTC（09:41〜 JST。scheduled task・Claude Code クラウド） |
 | 最上流 `100BeautiesLab_CreationsDB` `develop` | `1f6311f`（前回 `60ed2c5`。間に merge を除き 43 コミット） |
 | 中流 `JsonCharacterDB-Framework` `develop` | `1adcd23`（前回 `eb0db7f`。増えたのは Dependabot の更新だけ） |
-| 下流 `RadianNs_SecondaryWorksDB` `develop` | `7ba7be8`（前回 `77718b4`。同上） |
+| 下流 非公開DB `develop` | `7ba7be8`（前回 `77718b4`。同上） |
 | 中流の比較基準 | 取り込み済みベンダーコミット `332aa12`（上流 `60ed2c5`）。正常 |
 | 下流の比較基準 | 取り込み済みベンダーコミット `88d635e`（中流 `5bdd086`）。正常 |
 | 前回の結果 | [`2026-12-21_fork-sync-pages-check.md`](./2026-12-21_fork-sync-pages-check.md) |

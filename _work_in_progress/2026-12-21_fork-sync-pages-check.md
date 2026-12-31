@@ -11,7 +11,7 @@
 | 点検日時 | 2026-12-21 00:40〜 UTC（09:40〜 JST。scheduled task「JSONDBフォーク同期＆Pages軽量化点検」・Claude Code クラウド） |
 | 最上流 `100BeautiesLab_CreationsDB` `develop` | `60ed2c5`（前回点検時 `aeb23ff`。間に merge を除き 18 コミット） |
 | 中流 `JsonCharacterDB-Framework` `develop` | `eb0db7f`（12-20 PR #36 で上流 `60ed2c5` を取り込み済み） |
-| 下流 `RadianNs_SecondaryWorksDB` `develop` | `77718b4`（12-20 PR #15 で中流 `5bdd086` を取り込み済み） |
+| 下流 非公開DB `develop` | `77718b4`（12-20 PR #15 で中流 `5bdd086` を取り込み済み） |
 | 中流の比較基準 | 取り込み済みベンダーコミット `332aa12`（上流 `60ed2c5`）。**「比較基準: HEAD」ではない（正常）** |
 | 下流の比較基準 | 取り込み済みベンダーコミット `88d635e`（中流 `5bdd086`）。正常 |
 | 前回の結果 | [`2026-12-14_fork-sync-pages-check.md`](./2026-12-14_fork-sync-pages-check.md) |
