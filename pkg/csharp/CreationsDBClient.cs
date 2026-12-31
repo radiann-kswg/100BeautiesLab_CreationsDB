@@ -1150,7 +1150,7 @@ namespace CreationsDB
         /// DB のインデックスキー（ドット記法）をスキーマから解決する。
         ///
         /// 解決順:
-        ///   1. 作品 typedef のサイドカー $IndexDef_&lt;DbNorm&gt;（DB 単位の上書き）
+        ///   1. 作品 typedef の DB 別定義（完全一致 → 末尾 * の最長前方一致）
         ///   2. 作品 typedef の $IndexDef（作品既定）
         ///   3. グローバルメタの $DefType_Index / $Def_Index（後方互換）
         ///   4. "Num"（最終フォールバック）
@@ -1167,6 +1167,11 @@ namespace CreationsDB
                 var dbNorm = Utils.Capitalize(Utils.StripMetaDbPrefix(dbName));
                 var scoped = Utils.TryGetObject(workType, $"$IndexDef_{dbNorm}");
                 if (scoped != null) return Utils.ResolveIdxKeyFromIndexDef(scoped);
+                for (int i = dbNorm.Length; i > 0; i--)
+                {
+                    scoped = Utils.TryGetObject(workType, $"$IndexDef_{dbNorm.Substring(0, i)}*");
+                    if (scoped != null) return Utils.ResolveIdxKeyFromIndexDef(scoped);
+                }
             }
 
             var workIndexDef = Utils.TryGetObject(workType, "$IndexDef");

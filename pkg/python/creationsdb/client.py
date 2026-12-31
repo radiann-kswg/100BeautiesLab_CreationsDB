@@ -911,7 +911,7 @@ class CreationsDBClient:
 
         解決順:
 
-        1. 作品 typedef のサイドカー ``$IndexDef_<DbNorm>``（DB 単位の上書き）
+        1. 作品 typedef の DB 別定義（完全一致 → 末尾 * の最長前方一致）
         2. 作品 typedef の ``$IndexDef``（作品既定）
         3. グローバルメタの ``$DefType_Index`` / ``$Def_Index``（後方互換）
         4. ``'Num'``（最終フォールバック）
@@ -943,6 +943,10 @@ class CreationsDBClient:
             scoped = work_type.get(f'$IndexDef_{db_norm}') if db_norm else None
             if isinstance(scoped, dict):
                 return _resolve_idx_key_from_index_def(scoped)
+            for i in range(len(db_norm), 0, -1):
+                scoped = work_type.get(f'$IndexDef_{db_norm[:i]}*')
+                if isinstance(scoped, dict):
+                    return _resolve_idx_key_from_index_def(scoped)
 
         if isinstance(work_type.get('$IndexDef'), dict):
             return _resolve_idx_key_from_index_def(work_type['$IndexDef'])

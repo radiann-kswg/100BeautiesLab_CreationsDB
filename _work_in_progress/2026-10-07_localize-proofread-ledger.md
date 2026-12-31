@@ -82,6 +82,9 @@
 | W-NTS-04 | NT db_Primary 2-alt CP.TalkingTone_JP/_EN | D | 「敬語は使わず」を「基本的に敬語は使わず」に緩め、「改まったお願いをするときは、軽く敬語で話すことがある」を追記（EN: 'generally avoids polite forms' ＋ 追記文） | 反映済 | User 指示。2026-12-14 に反映 |
 | W-NTS-02 | NT db_Primary 2-alt DialogueExamples[3].value_EN | A/D | "Lucky '22(Twin-twina)'..." → "'22(Twin-twina)' is so lucky..."（通称に読まれる） | 反映済 | User 採用。2026-12-14 に反映 |
 | W-NTS-03 | NT db_Primary 2-alt Relation[2].Comments_EN | A/D | "I'll leave the rest to you...!" → "Please take care of the rest...!"（敬語の丁寧さを残す） | 反映済 | User 採用。2026-12-14 に反映 |
+| W-NTS-05 | NT db_Primary 72 CP.TalkingTone_EN | A | 自称を Nafta から辞書・一人称と同じ Sevtwína に統一 | 反映済 | 2026-12-30 作者指定。sub2 作業ツリー |
+| W-NTS-06 | NT db_Primary 72 DialogueExamples[0].about_EN | A | 初対面と契約時を区別し、契約時の自己紹介に統一 | 反映済 | 2026-12-30 作者指定。sub2 作業ツリー |
+| W-NTS-07 | NT db_Primary 72 DialogueExamples[1].value_EN | A/D | 英文を二重引用符で囲み、依頼の確認と調査開始を短い報告に分ける | 反映済 | 2026-12-30 作者指定。sub2 作業ツリー |
 
 ## 見送り
 
@@ -109,6 +112,7 @@
 | 2026-12-13 | SCG-WSW の外見と配色の追加分44組（A） | 5e4781c1・設定画と作者の形態指定・DeepL 未使用 | fix 0 / suggest 0。釈放前後と豹変前後の対応、本人基準の左右、色の適用部位を照合 | Codex（扇一春）/ main・develop |
 | 2026-12-14 | NTS-2B バイナの ConversationPattern 6組・台詞例4件・Relation コメント5件の英訳（A/D） | c3ed2325・DeepL 未使用 | fix 0 / suggest 4（W-NTS-01〜04）。固有名詞・代名詞・引用符は辞書と規則に適合 | 扇一春 / sub2・develop |
 | 2026-12-20 | 全10メタのフィールド別定義54件（B/C、2作品の関係ラベルを含む） | 8af8a5cc・DeepL 未使用 | fix 0 / suggest 0。格納位置をそろえて照合し、JP 365項目・EN 487項目に文言の差分なし | Codex（扇一春）/ main・develop |
+| 2026-12-30 | NTS-72 ナフタの ConversationPattern 6組・台詞例4件（A/D） | 40e5534f と作者入力分・DeepL 未使用 | 空欄4件を英訳。fix 3（W-NTS-05〜07）を日英の推敲と併せて反映。台詞の追加なし | 扇一春 / sub2・develop |
 
 ## 台帳の更新
 

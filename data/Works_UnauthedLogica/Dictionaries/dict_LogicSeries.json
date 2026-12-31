@@ -15,6 +15,16 @@
     "LogicSeries_EN": "Generic-4500 Series"
   },
   {
+    "LogicSeries": "62",
+    "LogicSeries_JP": "記憶用6200シリーズ",
+    "LogicSeries_EN": "Memory-6200 Series"
+  },
+  {
+    "LogicSeries": "82",
+    "LogicSeries_JP": "インターフェイス用8200シリーズ",
+    "LogicSeries_EN": "Interface-8200 Series"
+  },
+  {
     "LogicSeries": "K155",
     "LogicSeries_JP": "キリルシリーズ(K155系列)",
     "LogicSeries_EN": "Kiril-K155 Series"

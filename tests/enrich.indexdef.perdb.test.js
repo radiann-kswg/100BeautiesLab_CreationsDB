@@ -20,6 +20,8 @@ import { fileURLToPath } from 'node:url';
 
 // data-common.js はブラウザ/SW向けにグローバル公開する設計だが、Node でも評価可能
 import '../lib/data-common.js';
+import { resolveIndexDef } from '../lib/graph/graph-model.js';
+import { resolveDbIndexOverride } from '../pkg/cloudflare/worker.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -48,6 +50,25 @@ const testConfig = {
 };
 
 describe('$IndexDef per-DB resolution (sidecar key $IndexDef_<DbNorm>)', () => {
+  it.each([
+    ['Mobs7274', 'Exact'], ['Mobs72TS', 'Series'], ['Mobs755', 'Group'],
+    ['Mobs', 'Group'], ['PrimaryMobs', 'Default'], ['Primary', 'Default'], ['', 'Default']
+  ])('SW・画面・D1/R2 の解決順が一致する (%s → %s)', (db, expected) => {
+    const workType = {
+      $IndexDef: { hashTag: 'Default' },
+      '$IndexDef_*': { hashTag: 'Invalid' },
+      '$IndexDef_Mobs*': { hashTag: 'Group' },
+      '$IndexDef_Mobs72*': { hashTag: 'Series' },
+      $IndexDef_Mobs7274: { hashTag: 'Exact' }
+    };
+    const proc = new globalThis.EnrichmentProcessor(new TestDataFetcher(), testConfig);
+    const ctx = { workType, indexDef: workType.$IndexDef };
+    const metaKey = db && `#DB_${db[0].toLowerCase()}${db.slice(1)}`;
+    expect(proc.resolveIndexDefForDb(ctx, metaKey)?.hashTag).toBe(expected);
+    expect(resolveIndexDef(workType, metaKey)?.hashTag).toBe(expected);
+    expect((resolveDbIndexOverride(workType, db) ?? workType.$IndexDef).hashTag).toBe(expected);
+  });
+
   it('DB固有の $IndexDef_<DbNorm> が宣言されていればそちらを優先する', async () => {
     class SidecarDataFetcher extends TestDataFetcher {
       async readWorkType() {

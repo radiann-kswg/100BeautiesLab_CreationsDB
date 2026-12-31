@@ -123,8 +123,13 @@ describe('buildBadgeBody', () => {
 	});
 
 	it('`whenNotPrefixOf` は相手の値がその値で始まるときだけ省かれる', () => {
-		// アンオースドロジカ（汎用オートマトン）の実宣言で確かめる
-		const def = resolveIndexDef(readJson('data/Works_UnauthedLogica/DataBases/db_type.json'), 'Mobs7274');
+		const def = resolveIndexDef({
+			$IndexDef_PrimaryMobs7274: {
+				hashTag: 'Logic',
+				$type: [{ hashTag: 'LogicSeries' }, { hashTag: 'Num' }],
+				$badge: { keys: [{ key: 'LogicSeries', whenNotPrefixOf: 'Num' }, 'Num'], separator: '' }
+			}
+		}, 'PrimaryMobs7274');
 		expect(buildBadgeBody({ LogicSeries: '40', Num: 4001 }, def)).toBe('4001');
 		expect(buildBadgeBody({ LogicSeries: '40', Num: '40106' }, def)).toBe('40106');
 		expect(buildBadgeBody({ LogicSeries: '45', Num: '4511' }, def)).toBe('4511');

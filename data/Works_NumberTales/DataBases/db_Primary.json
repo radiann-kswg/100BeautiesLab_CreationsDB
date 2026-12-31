@@ -31501,7 +31501,7 @@
       }
     ],
     "FirstPersonCalling_JP": "ナフタ ※名前呼び",
-    "FirstPersonCalling_EN": "Nafta (*self-name)",
+    "FirstPersonCalling_EN": "Sevtwína (*self-name)",
     "SecondPersonCalling_JP": "[※三人称]",
     "SecondPersonCalling_EN": "[*third-person calling]",
     "ThirdPersonCalling_JP": "[※名前呼び]",
@@ -31760,18 +31760,40 @@
       }
     ],
     "ConversationPattern": {
-      "TalkingTone_JP": "機械や人工知能のような、淡々とした報告調の口調。自分を名前の「ナフタ」で呼び、「〜を検出」「〜と判断」「推定失敗」のように、物事を解析結果として述べる言い回しが癖になっている。",
-      "TalkingTone_EN": "A flat, report-like tone resembling a machine or an artificial intelligence. Ze refers to zirself by name, 'Nafta', and has a habit of stating things as analysis results, with phrasing such as 'detected ~', 'judged as ~' and 'estimation failed'.",
-      "TopicPreference_JP": "教材型の個体らしく、主人の学びを支える話題へ会話が寄りやすい。相手の性質や状態を観察し、評価として伝えることも多い。",
-      "TopicPreference_EN": "As befits a learning-aid type unit, zir conversations tend to drift toward topics that support zir master's studies. Ze also often observes other people's traits and states and reports them as evaluations.",
-      "TalkFrequency_JP": "機械的な振る舞いが癖になっており、感情を交えた発言は控えめである。",
-      "TalkFrequency_EN": "Machine-like behavior has become a habit for zir, and ze seldom makes remarks that carry emotion.",
-      "PreferredTopics_JP": "学習や資格取得に関わる話題を好み、天気予報や、コミュニケーション力を伸ばせるビジネス本の話にも関心を示す。",
-      "PreferredTopics_EN": "Ze favors topics about studying and earning qualifications, and also shows interest in weather forecasts and in business books that help improve communication skills.",
-      "AvoidedTopics_JP": "如何様(イカサマ)は苦手であり、それに絡む話題や振る舞いは好まない。",
-      "AvoidedTopics_EN": "Ze dislikes cheating, and does not care for topics or behavior that involve it.",
-      "ConversationNotes_JP": "機械的な言い回しの末尾に、「…凄い…」「…謎です…」のような素の感想がこぼれることがある。本当は感情表現が苦手なだけだとも言われており、気遣ってくれる相手には感謝とともに「どうか無理なさらず」と労わりの言葉を添える。学習面の実績から名や機能に「神」などの通称が付くこともあり、機械寄りな人間味や個性については他のナンバーテールズからの見解も様々らしい。",
-      "ConversationNotes_EN": "At the end of zir machine-like phrasing, plain feelings sometimes slip out, as in '...Amazing...' or '...A mystery...'. Some say ze is really just bad at expressing emotions, and to those who show zir consideration, ze adds caring words along with zir thanks, such as 'please do not push yourself'. Because of zir record in supporting study, zir name and functions are sometimes given nicknames such as 'god', and the other NumberTales apparently hold varied views on zir machine-leaning humanity and individuality."
+      "TalkingTone_JP": "自分を「ナフタ」、主人を「主(root)」と呼ぶ。「〜を確認」「〜を検出」「〜と判断」と解析結果を淡々と報告し、相手に何かを尋ねたり提案したりする時は丁寧に話す。「【注意】」「【質問】」のように、用件を先に示すこともある。",
+      "TalkingTone_EN": "Ze calls zirself 'Sevtwína' and zir master 'root'. Ze reports the results of zir analysis in a flat, matter-of-fact tone, using terms like 'confirmed', 'detected' and 'assessed'. Ze is polite when asking questions or making suggestions, sometimes opening with a label such as '[Notice]' or '[Question]'.",
+      "TopicPreference_JP": "教材型の個体らしく、主人の学びを支える話題が中心。相手の様子を観察し、どんな性質や状態を読み取ったかを伝えることも多い。",
+      "TopicPreference_EN": "As a tutorial-type unit, ze tends to focus on zir master's studies. Ze often shares what ze notices about a person's character or how they are doing.",
+      "TalkFrequency_JP": "依頼を受けるとまず確認の返事をし、意図をつかみかねる時は自分の解釈が合っているかを尋ねる。自分の気持ちを口にすることは少ない。",
+      "TalkFrequency_EN": "Ze acknowledges an order as soon as ze receives it. If the intent is unclear, ze asks whether ze has understood correctly. Ze rarely speaks about zir own feelings.",
+      "PreferredTopics_JP": "勉強や資格取得の話を好む。天気予報や、コミュニケーション力を伸ばすためのビジネス本にも関心がある。",
+      "PreferredTopics_EN": "Ze enjoys talking about studying and earning qualifications. Ze also takes an interest in weather forecasts and business books on improving communication skills.",
+      "AvoidedTopics_JP": "如何様(イカサマ)が苦手で、それにまつわる話題も避けがち。",
+      "AvoidedTopics_EN": "Ze dislikes cheating and tends to avoid the subject.",
+      "ConversationNotes_JP": "機械的な報告のあとに「…凄い…」「…謎です…」と素の感想がこぼれることがある。気遣ってくれた相手には、感謝の言葉に「どうか無理なさらず」と添える。本当は感情を表すのが苦手なだけとも言われ、ナフタの人間味や個性については他のナンバーテールズの間でも意見が分かれるらしい。学習支援の実績から、本人やその機能が「神」と呼ばれることもある。",
+      "ConversationNotes_EN": "A candid reaction sometimes slips out at the end of a mechanical report, as in '...Remarkable...' or '...A mystery...'. When someone shows concern for zir, ze thanks them and adds, 'Please, do not push yourself too hard.' Some say ze simply finds it hard to express zir feelings. The other NumberTales seem to have differing views on zir human side and what makes zir unique. Zir success in helping others learn has earned both Sevtwína and zir functions the nickname 'the Divine'.",
+      "DialogueExamples": [
+        {
+          "value_JP": "「\"権限\"を確認。ナンバーテールズ72番機、『72(ナフタ)』。これより主従契約に基づき、主(root)にお仕えいたします」",
+          "value_EN": "\"'Access privileges' confirmed. NumberTales #72, '72(Sevtwína)', will now serve root under the master-servant contract.\"",
+          "about_JP": "契約時の自己紹介",
+          "about_EN": "Self-introduction at the time of contract"
+        },
+        {
+          "value_JP": "「主(root)の\"依頼(オーダー)\"を確認。事前調査を開始し、指示に従います」",
+          "value_EN": "\"'Order' from root acknowledged. Beginning preliminary research. Sevtwína will proceed as instructed.\""
+        },
+        {
+          "value_JP": "「【注意】：主(root)の\"予定(スケジュール)\"のうち、未完了のものが9件あります。本日が期日のものは、そのうち2件です。ナフタが補助しますので、急ぎの\"タスク\"から片付けましょう」",
+          "value_EN": "\"[Notice]: 9 items on root's 'Schedule' remain incomplete. Of those, 2 are due today. Sevtwína will assist. Let us start with the most urgent 'Tasks'.\""
+        },
+        {
+          "value_JP": "「……\"普通にしゃべってもいい\"…？主(root)からの\"依頼(オーダー)\"を審査中――【質問】：ナフタには演算能力に特化した\"性格(プロンプト)\"が設定されているため、人間のように話すことにはあまり慣れておりません。ナフタにも\"感情\"は確かに存在しますが……主(root)のおっしゃる\"普通に\"とは、もう少し\"感情を表に出してもよい\"という認識でよろしいでしょうか？」",
+          "value_EN": "\"...'You can talk normally'...? Reviewing root's 'Order'—[Question]: Sevtwína's 'Personality Prompt' is optimized for computation, so Sevtwína is unaccustomed to speaking as humans do. Sevtwína does have 'Emotions', but... when root says 'normally', does that mean Sevtwína may 'show a little more emotion'?\"",
+          "about_JP": "口調について言及された時",
+          "about_EN": "When someone comments on zir way of speaking"
+        }
+      ]
     },
     "Summary_JP": "主人の学びをさらに支えられるよう機能の一部を知識学習用に当てられた、99人の中では珍しい教材型のナンバーテールズ。\n極めて強力な機械学習能力により主人との学びを最大限に引き出すことで、困難な資格の取得や難関校への合格へと導いている。\nそこで彼女の名や機能に「神」などの通称が付くことも。\nただ性格や言動が「人工知能っぽく」なってしまった様で…",
     "Summary_EN": "A rare tutorial-type NumberTales among the 99, with part of zir functions dedicated to knowledge learning in order to further support the master's studies.\nZir exceptionally powerful machine-learning ability draws out the full potential of shared learning with the master, guiding them toward difficult certifications and acceptance into competitive schools.\nFor this reason, zir name and functions are sometimes given nicknames such as 'the Divine.'\nHowever, zir personality and behavior appear to have taken on a somewhat 'AI-like' quality...",
@@ -31800,10 +31822,39 @@
       "SpecialPattern": ["Ptn.I(高性能知能搭載)"],
       "SafetyLevel": { "hideText": "検証中" },
       "MotifCommentaries": [
-        { "Topic": "Numerology", "TopicValue": 9, "value_JP": "共感、寛容、広い視野での人道的な関心。", "value_EN": "Empathy, tolerance, and a broad humanitarian outlook.", "about_JP": "72 → 7 + 2 → 9。Decoz「Single Digit Numbers」", "about_EN": "72 → 7 + 2 → 9. Decoz (Single Digit Numbers)" },
-        { "Topic": "Angel", "TopicValue": 72, "value_JP": "積み重ねた学びが今の選択に生きていると信じ、その歩みを続けること。", "value_EN": "Continuing along the current path with confidence that past learning informs today's choices.", "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/70-74/", "about_EN": "Source Timeless Edition https://www.timeless-edition.com/70-74/" },
-        { "Topic": "HebrewNumeral", "TopicValue": "ע״ב", "value": "アイン＝目・ベート＝家", "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null },
-        { "Topic": "Gematria", "TopicValue": 72, "value_JP": null, "value_EN": null, "about_JP": null, "about_EN": null }
+        {
+          "Topic": "Numerology",
+          "TopicValue": 9,
+          "value_JP": "共感、寛容、広い視野での人道的な関心。",
+          "value_EN": "Empathy, tolerance, and a broad humanitarian outlook.",
+          "about_JP": "72 → 7 + 2 → 9。Decoz「Single Digit Numbers」",
+          "about_EN": "72 → 7 + 2 → 9. Decoz (Single Digit Numbers)"
+        },
+        {
+          "Topic": "Angel",
+          "TopicValue": 72,
+          "value_JP": "積み重ねた学びが今の選択に生きていると信じ、その歩みを続けること。",
+          "value_EN": "Continuing along the current path with confidence that past learning informs today's choices.",
+          "about_JP": "出典 Timeless Edition https://www.timeless-edition.com/70-74/",
+          "about_EN": "Source Timeless Edition https://www.timeless-edition.com/70-74/"
+        },
+        {
+          "Topic": "HebrewNumeral",
+          "TopicValue": "ע״ב",
+          "value": "アイン＝目・ベート＝家",
+          "value_JP": null,
+          "value_EN": null,
+          "about_JP": null,
+          "about_EN": null
+        },
+        {
+          "Topic": "Gematria",
+          "TopicValue": 72,
+          "value_JP": null,
+          "value_EN": null,
+          "about_JP": null,
+          "about_EN": null
+        }
       ]
     },
     "Relation": {
@@ -31853,8 +31904,8 @@
         },
         {
           "Num": 99,
-          "Comments": "「推定失敗，\"記憶\" 解析不能…謎です…」",
-          "Comments_EN": "\"Estimation failed. 'Memory' analysis impossible... A mystery...\""
+          "Comments": "「【推定失敗】：\"記憶\" 解析不能…謎です…」",
+          "Comments_EN": "\"[Estimation failed]: 'Memory' analysis impossible... A mystery...\""
         }
       ]
     },
