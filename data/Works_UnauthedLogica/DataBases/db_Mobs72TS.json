@@ -126,7 +126,7 @@
   },
   {
     "Logic": { "LogicSeries": "40", "Num": 4030 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "バツア",
     "Name_EN": "baXOr",
     "Images": {
@@ -163,6 +163,298 @@
     "Weight_kg": [
       { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 245, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "天面に取っ手、左右に赤い円盤が付き、下の縁が桜色の、角の丸い白い箱形",
+            "value_EN": "Rounded white box with a carrying handle on top, a red disc on each side, and a sakura-pink lower edge"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に並ぶ、縦長の2つの灯",
+            "value_EN": "Two vertical lights side by side in a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "淡い黄色",
+            "value_EN": "Pale yellow"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Shoulder"],
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "細長い台の周りに、白と桜色の湾曲した外板を張り出す",
+            "value_EN": "Curved white and sakura-pink panels project around a slender deck"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "X字に組んだ細い支柱に、桜色の弓形の外板と赤い円盤を添えた四脚。足先は外板が花びらのように開く",
+            "value_EN": "Four legs of slender X-shaped struts fitted with bow-shaped sakura-pink panels and red discs; the panels at each foot open like petals"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "眼の下の銘板",
+            "value_EN": "Nameplate below the eyes"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 72TS4030」",
+            "value_EN": "Model number 'AM-LG 72TS4030' in Latin letters"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "眼の下の銘板",
+            "value_EN": "Nameplate below the eyes"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "照梅テクノロジーのロゴ",
+            "value_EN": "Logo of Shôbai Technology"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "コアモードでは球体の上面。通常姿では頭の後ろに立つ円盤になる",
+            "value_EN": "Top of the sphere in Core Mode; becomes a disc standing behind the head in the Normal Body"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字とアラビア数字の「72TS4030」",
+            "value_EN": "'72TS4030' in Latin letters and Arabic numerals"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "白と桜色の外板を灰色の枠で縦横に区切り、胴回りに赤い帯を巻いた、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter with white and sakura-pink panels divided by a gray grid frame and a red band around the middle"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "天面に取っ手、左右に赤い円盤が付き、下の縁が桜色の、角の丸い白い箱形",
+            "value_EN": "Rounded white box with a carrying handle on top, a red disc on each side, and a sakura-pink lower edge"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に並ぶ、縦長の2つの灯",
+            "value_EN": "Two vertical lights side by side in a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "淡い黄色",
+            "value_EN": "Pale yellow"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "胴の正面",
+            "value_EN": "Front of the torso"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "型番に添えたシンフォニー.XVIのロゴ",
+            "value_EN": "Logo of Symphony.XVI shown with the model number"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 72TS4030」",
+            "value_EN": "Model number 'AM-LG 72TS4030' in Latin letters"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "左側の筒の外装",
+            "value_EN": "Housings of the tubes on the left side"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "型番に添えたシンフォニー.XVIのロゴ",
+            "value_EN": "Logo of Symphony.XVI shown with the model number"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 72TS4030」",
+            "value_EN": "Model number 'AM-LG 72TS4030' in Latin letters"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Right",
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "右側の筒の外装",
+            "value_EN": "Housings of the tubes on the right side"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「TS」を小さく組み、右に大きく「4030」を並べた番号",
+            "value_EN": "Small '72' stacked over 'TS', followed by a large '4030' on the right"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Back"],
+        "Laterality": "#Lat_Rear",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "丸窓の付いた扉の奥にコアの格納部があり、コアを股下へ降ろす",
+            "value_EN": "Core bay behind a door with a round window; the core is lowered beneath the body"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "白い箱形の胴を、赤い円筒の関節を持つX字の四脚で支え、両脇にX字の昇降台に載せた太い筒を2門ずつ、計4門備えた姿",
+            "value_EN": "White box-shaped torso on four X-shaped legs with red cylindrical joints, with two thick tubes on X-shaped lifts on each side, four in total"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "N" },
     "LogicspecStats": {
@@ -317,7 +609,7 @@
   },
   {
     "Logic": { "LogicSeries": "40", "Num": 4052 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "ナミマルヨ",
     "Name_EN": "WaveMulquants",
     "Images": {
@@ -354,6 +646,314 @@
     "Weight_kg": [
       { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 242, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "天面に取っ手、左右に赤い円盤が付き、下の縁が桜色の、角の丸い白い箱形",
+            "value_EN": "Rounded white box with a carrying handle on top, a red disc on each side, and a sakura-pink lower edge"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に並ぶ、縦長の2つの灯",
+            "value_EN": "Two vertical lights side by side in a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "淡い黄色",
+            "value_EN": "Pale yellow"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "樽のように膨らんだ白と桜色の外板の束を、上下2段に4つずつ並べる。上段は金色、下段は赤い縁",
+            "value_EN": "Barrel-shaped clusters of white and sakura-pink panels in two tiers of four, trimmed in gold on the upper tier and red on the lower"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "脚の代わりに、白い覆いの付いたスポーク車輪4輪で走る",
+            "value_EN": "Runs on four spoked wheels with white fenders instead of legs"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "眼の下の銘板",
+            "value_EN": "Nameplate below the eyes"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 72TS4052」",
+            "value_EN": "Model number 'AM-LG 72TS4052' in Latin letters"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "眼の下の銘板",
+            "value_EN": "Nameplate below the eyes"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "照梅テクノロジーのロゴ",
+            "value_EN": "Logo of Shôbai Technology"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "コアモードでは球体の上面。通常姿では頭の後ろに立つ円盤になる",
+            "value_EN": "Top of the sphere in Core Mode; becomes a disc standing behind the head in the Normal Body"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字とアラビア数字の「72TS4052」",
+            "value_EN": "'72TS4052' in Latin letters and Arabic numerals"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "白と桜色の外板を灰色の枠で縦横に区切り、金色の金具と赤い帯をめぐらせた、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter with white and sakura-pink panels divided by a gray grid frame, ringed with gold fittings and a red band"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "天面に取っ手、左右に赤い円盤が付き、下の縁が桜色の、角の丸い白い箱形",
+            "value_EN": "Rounded white box with a carrying handle on top, a red disc on each side, and a sakura-pink lower edge"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に並ぶ、縦長の2つの灯",
+            "value_EN": "Two vertical lights side by side in a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "淡い黄色",
+            "value_EN": "Pale yellow"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "白い扉に、中央が赤い金色の丸ハンドルを備える",
+            "value_EN": "White door fitted with a round gold handwheel with a red center"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "胴の正面の扉",
+            "value_EN": "Door on the front of the torso"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "型番に添えたシンフォニー.XVIのロゴ",
+            "value_EN": "Logo of Symphony.XVI shown with the model number"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 72TS4052」",
+            "value_EN": "Model number 'AM-LG 72TS4052' in Latin letters"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "胴の左側面",
+            "value_EN": "Left side of the torso"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "型番に添えたシンフォニー.XVIのロゴ",
+            "value_EN": "Logo of Symphony.XVI shown with the model number"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 72TS4052」",
+            "value_EN": "Model number 'AM-LG 72TS4052' in Latin letters"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Right",
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "胴の右側面",
+            "value_EN": "Right side of the torso"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「TS」を小さく組み、右に大きく「4052」を並べた番号",
+            "value_EN": "Small '72' stacked over 'TS', followed by a large '4052' on the right"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Back"],
+        "Laterality": "#Lat_Rear",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "丸窓の付いた扉の奥にコアの格納部があり、コアを吊って後ろへ降ろす",
+            "value_EN": "Core bay behind a door with a round window; the core is suspended and lowered to the rear"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "白い箱形の胴の上下に、刃の付いた平たい装備を4つずつ円状に並べ、金色の棒でつないだ、大きな四輪で走る姿",
+            "value_EN": "White box-shaped torso with four flat bladed units arranged in a circle both above and below, linked by gold rods, running on four large wheels"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {
@@ -407,7 +1007,7 @@
   {
     "Logic": { "LogicSeries": "40", "Num": 4060 },
     "LogicAlt": { "LogicSeries": "74x", "Num": 4060 },
-    "Progress": "nowCreating",
+    "Progress": "stillTentative",
     "Name_JP": "ヒロミヤシ",
     "Name_EN": "Fourteenit",
     "Images": {
@@ -444,6 +1044,314 @@
     "Weight_kg": [
       { "value": 16, "about_JP": "本体", "about_EN": "main unit" },
       { "value": 242, "about_JP": "武装", "about_EN": "armament unit" }
+    ],
+    "AppearanceDetail": [
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "天面に取っ手、左右に赤い円盤が付き、下の縁が桜色の、角の丸い白い箱形",
+            "value_EN": "Rounded white box with a carrying handle on top, a red disc on each side, and a sakura-pink lower edge"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に並ぶ、縦長の2つの灯",
+            "value_EN": "Two vertical lights side by side in a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "淡い黄色",
+            "value_EN": "Pale yellow"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Back"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "白い外板14枚をつないだ大きな輪を、細い支柱と放射状の骨で頭の後ろ上方に掲げる",
+            "value_EN": "A large ring of fourteen white panels held up behind and above the head by slender struts and radial spokes"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Chest"],
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "白い外板を合わせた、椀のように丸い胴",
+            "value_EN": "Rounded, bowl-like body made of joined white panels"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Leg", "#BodyPart_Foot"],
+        "Laterality": "#Lat_Both",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "脚の代わりに、丸い外板の覆いと台を載せた左右の履帯で走る",
+            "value_EN": "Runs on a track on each side topped with rounded covers and a deck instead of legs"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "眼の下の銘板",
+            "value_EN": "Nameplate below the eyes"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 72TS4060」",
+            "value_EN": "Model number 'AM-LG 72TS4060' in Latin letters"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "normalBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "眼の下の銘板",
+            "value_EN": "Nameplate below the eyes"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "照梅テクノロジーのロゴ",
+            "value_EN": "Logo of Shôbai Technology"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": null,
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": "#Lat_Upper",
+        "DesignElement": "#Element_Tag",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "コアモードでは球体の上面。通常姿では頭上の輪の上側になる",
+            "value_EN": "Top of the sphere in Core Mode; becomes the upper side of the ring above the head in the Normal Body"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字とアラビア数字の「72TS4060」",
+            "value_EN": "'72TS4060' in Latin letters and Arabic numerals"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "coreMode",
+        "BodyPart": null,
+        "Laterality": "#Lat_Around",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "白い外板に桜色の縦の帯が通り、左右から赤と灰色の楔形の帯が入る、直径約35cmの球体",
+            "value_EN": "Sphere about 35 cm in diameter with white panels, vertical sakura-pink bands, and red-and-gray wedge-shaped bands entering from both sides"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Head"],
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "天面に取っ手、左右に赤い円盤が付き、下の縁が桜色の、角の丸い白い箱形",
+            "value_EN": "Rounded white box with a carrying handle on top, a red disc on each side, and a sakura-pink lower edge"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Eye"],
+        "Laterality": "#Lat_Front",
+        "DesignElement": null,
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "黒い横長の窓に並ぶ、縦長の2つの灯",
+            "value_EN": "Two vertical lights side by side in a black horizontal visor"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Color",
+            "value_JP": "淡い黄色",
+            "value_EN": "Pale yellow"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Front",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "車体の正面、頭の下",
+            "value_EN": "Front of the chassis, below the head"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "型番に添えたシンフォニー.XVIのロゴ",
+            "value_EN": "Logo of Symphony.XVI shown with the model number"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 72TS4060」",
+            "value_EN": "Model number 'AM-LG 72TS4060' in Latin letters"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Left",
+        "DesignElement": "#Element_Emblem",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "車体の左側面",
+            "value_EN": "Left side of the chassis"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "型番に添えたシンフォニー.XVIのロゴ",
+            "value_EN": "Logo of Symphony.XVI shown with the model number"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "ラテン文字の型番「AM-LG 72TS4060」",
+            "value_EN": "Model number 'AM-LG 72TS4060' in Latin letters"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": "#Lat_Right",
+        "DesignElement": "#Element_NumberMark",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Position",
+            "value_JP": "車体の右側面",
+            "value_EN": "Right side of the chassis"
+          },
+          {
+            "AttrLabel": "#DesignAttr_Notation",
+            "value_JP": "上段に「72」、下段に「TS」を小さく組み、右に大きく「4060」を並べた番号",
+            "value_EN": "Small '72' stacked over 'TS', followed by a large '4060' on the right"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": ["#BodyPart_Back"],
+        "Laterality": "#Lat_Rear",
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Shape",
+            "value_JP": "丸窓の付いた扉の奥にコアの格納部があり、坂路を伸ばしてコアを後ろへ降ろす",
+            "value_EN": "Core bay behind a door with a round window; a ramp extends and the core is lowered to the rear"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      },
+      {
+        "Formation": "armoredBody",
+        "BodyPart": null,
+        "Laterality": null,
+        "DesignElement": "#Element_BodyType",
+        "Attrs": [
+          {
+            "AttrLabel": "#DesignAttr_Overview",
+            "value_JP": "左右の履帯で走る白い車体の上に、赤い巻胴を囲む白い装甲の輪を支柱で立て、その上端から太い筒を1門、前へ突き出した姿",
+            "value_EN": "White tracked chassis carrying an upright ring of white armor plates around a red drum on struts, with one thick tube projecting forward from its top"
+          }
+        ],
+        "img_PNGName": null,
+        "Note_JP": "3Dモデルに準拠",
+        "Note_EN": "Based on the 3D model"
+      }
     ],
     "ExistingRarity": { "Rarity": "C" },
     "LogicspecStats": {

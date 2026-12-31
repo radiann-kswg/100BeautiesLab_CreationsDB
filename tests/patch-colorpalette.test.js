@@ -404,7 +404,7 @@ describe('listImageFields / readCommonColors — スキーマ由来の宣言読�
         expect(readCommonColors(work, 'Mobs7274')).toHaveLength(15);
         expect(readCommonColors(work, 'Mobs755')).toHaveLength(9);
         expect(readCommonColors(work, 'Mobs72IUS')).toHaveLength(9);
-        expect(readCommonColors(work, 'Mobs72TS')).toEqual([]);
+        expect(readCommonColors(work, 'Mobs72TS')).toHaveLength(16);
         expect(readCommonColors(NTS_WORK, 'Primary')).toEqual(readCommonColors(NTS_WORK));
     });
 
