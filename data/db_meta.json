@@ -165,6 +165,54 @@
         ]
       }
     },
+    "#Works_UnauthedLogica": {
+      "Title_JP": "アンオースドロジカ",
+      "CalendarColorId": "8",
+      "Title_EN": "UnauthedLogica",
+      "Works_Code": "UAL",
+      "Works_Summary_JP": "汎用オートマトンとその後継改良存在たち。\n主に汎用ロジックを基にしたモブ種族、および「ナンバーテールズ」のパラレル存在にある妖獣型カスタムオートマトンの「人形兵ゼロイド」が存在する。",
+      "Works_Summary_EN": "General-purpose automatons and their improved successor entities.\nIt mainly features mob races based on generic logic, along with 'AttackerZeroids,' beast-type custom automatons that exist as a parallel lineage to NumberTales.",
+      "Works_OfficialLinks": [
+        {
+          "LinkType": "HP",
+          "URL": "http://www.unauthedlogica-radiann.com",
+          "Label_JP": "公式サイト",
+          "Label_EN": "Official Site (JAPANESE ONLY)"
+        }
+      ],
+      "$DetailLayout": {
+        "headerPills": ["Progress"],
+        "basicFields": [
+          "FormalName",
+          "ModelNumber",
+          "ModelName",
+          "RaceType",
+          "GenderType",
+          "Belonging",
+          "Class",
+          "Height_cm",
+          "Weight_kg",
+          "Age",
+          "AnivDay",
+          "FirstPersonCalling",
+          "SecondPersonCalling",
+          "ThirdPersonCalling",
+          "ForMasterCalling"
+        ],
+        "subFields": [
+          "ExistingRarity",
+          "LogicspecStats",
+          "AppearanceDetail",
+          "ColorPalette",
+          "ConversationPattern",
+          "VRMs",
+          "MP4s",
+          "SameLogica_DBLink",
+          "AnotherVersions_DBLink",
+          "AnotherRegions_DBLink"
+        ]
+      }
+    },
     "#Works_UnibyteLive": {
       "Title_JP": "ハンカクライブ",
       "CalendarColorId": "4",
@@ -262,46 +310,6 @@
           "AnivDay"
         ],
         "subFields": ["ConversationPattern", "AnotherRegions_DBLink"]
-      }
-    },
-    "#Works_UnauthedLogica": {
-      "Title_JP": "アンオースドロジカ",
-      "CalendarColorId": "8",
-      "Title_EN": "UnauthedLogica",
-      "Works_Code": "UAL",
-      "Works_Summary_JP": "汎用オートマトンとその後継改良存在たち。\n主に汎用ロジックを基にしたモブ種族、および「ナンバーテールズ」のパラレル存在にある妖獣型カスタムオートマトンの「人形兵ゼロイド」が存在する。",
-      "Works_Summary_EN": "General-purpose automatons and their improved successor entities.\nIt mainly features mob races based on generic logic, along with 'AttackerZeroids,' beast-type custom automatons that exist as a parallel lineage to NumberTales.",
-      "$DetailLayout": {
-        "headerPills": ["Progress"],
-        "basicFields": [
-          "FormalName",
-          "ModelNumber",
-          "ModelName",
-          "RaceType",
-          "GenderType",
-          "Belonging",
-          "Class",
-          "Height_cm",
-          "Weight_kg",
-          "Age",
-          "AnivDay",
-          "FirstPersonCalling",
-          "SecondPersonCalling",
-          "ThirdPersonCalling",
-          "ForMasterCalling"
-        ],
-        "subFields": [
-          "ExistingRarity",
-          "LogicspecStats",
-          "AppearanceDetail",
-          "ColorPalette",
-          "ConversationPattern",
-          "VRMs",
-          "MP4s",
-          "SameLogica_DBLink",
-          "AnotherVersions_DBLink",
-          "AnotherRegions_DBLink"
-        ]
       }
     },
     "#Works_PastDivers": {
