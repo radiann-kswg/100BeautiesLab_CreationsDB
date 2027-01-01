@@ -11,7 +11,7 @@ JsonCharacterDB-Framework    (public / CC BY-NC 4.0 / 創作データを持た�
             │
             │  フレームワーク部分だけを流す
             ▼
-RadianNs_SecondaryWorksDB    (private / 二次創作 DB)
+非公開DB    (private / 二次創作 DB)
 ```
 
 **一方向のみ**です。下流でフレームワークのバグが見つかった場合も、**修正は本リポジトリで行い**、

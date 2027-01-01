@@ -13,7 +13,7 @@
 
 - `DB_PrimaryMobs7274`／`72TS`／`755` を `DB_Mobs7274`／`72TS`／`755` に改名した。以下の本文は分割時点の名前のまま残す。
 - 古い直リンクは、分割前の `PrimaryMobs` と分割後の `PrimaryMobs7274` などの両方を読み替える。
-- 下流（`addon-ai-tag`・CreationsAI・UnauthedLogica-GeneratorsAI・CharacterVRMs など）のパスは、最初から新しい名前に合わせる。
+- 下流（`addon-ai-tag`・CreationsAI・非公開の生成ツール・CharacterVRMs など）のパスは、最初から新しい名前に合わせる。
 
 ## 振り分け
 
@@ -50,7 +50,7 @@
 
 - `addon-ai-tag`：マージする（User 担当）。専用テスト `cloudflare-ai-composite-index` に `PrimaryMobs` の名前があるので確かめる。
 - CreationsAI：データは生成物なので再ビルドで変わる。スクリプトに DB 名の直書きは見つからなかった。
-- UnauthedLogica-GeneratorsAI：`AGENTS.md` と `docs/` 5 ファイルのパス。
+- 非公開の生成ツール：`AGENTS.md` と `docs/` 5 ファイルのパス。
 - CharacterVRMs：`WIP09`・`WIP10` の `verify_delivery.py` が JSON のパスを直書きしている。手順書のパスも直す。
 - GeneratorsAI・ShapeChangerAI：説明文とテストの見本だけ。動作には影響しない見込み。
 - JsonCharacterDB-Framework：説明文と予備の一覧だけ。変更不要。

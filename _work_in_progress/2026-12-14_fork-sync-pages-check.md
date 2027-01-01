@@ -12,7 +12,7 @@
 | 点検日時 | 2026-12-14 00:40〜 UTC（09:40〜 JST。scheduled task「JSONDBフォーク同期＆Pages軽量化点検」・Claude Code クラウド） |
 | 最上流 `100BeautiesLab_CreationsDB` `develop` | `aeb23ff`（前回点検時 `fccf0f5`。間に 91 コミット） |
 | 中流 `JsonCharacterDB-Framework` `develop` | `4f86eec`（12-07 に上流 `fccf0f5` を `911ffdc` で取り込み済み） |
-| 下流 `RadianNs_SecondaryWorksDB` `develop` | `3a33b79` |
+| 下流 非公開DB `develop` | `3a33b79` |
 | 中流の比較基準 | 取り込み済みベンダーコミット `911ffdc`（上流 `fccf0f5`）。**「比較基準: HEAD」ではない（正常）** |
 | 下流の比較基準 | 取り込み済みベンダーコミット `c98d965`（中流 `32508b3`）。正常 |
 | 前回の結果 | 最上流 `2026-12-07_pages-perf.md`、中流 `_work_in_progress/2026-12-07_upstream-sync.md`（`*_fork-sync-pages-check.md` は今回が初回） |

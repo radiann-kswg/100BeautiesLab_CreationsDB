@@ -22,7 +22,7 @@
  *
  * @example
  *   node tools/sync-roleplay-consumers.mjs --root ..               # 差分の一覧（書き込みなし）
- *   node tools/sync-roleplay-consumers.mjs --root .. --repo NTsMedalGame --write
+ *   node tools/sync-roleplay-consumers.mjs --root .. --repo <dir> --write
  *   node tools/sync-roleplay-consumers.mjs --root .. --check       # 差分があれば終了コード 1
  *   node tools/sync-roleplay-consumers.mjs --paths my-paths.json   # クローンの場所をリポジトリごとに指定
  *   node tools/sync-roleplay-consumers.mjs --extra ../x/roleplay-consumers.json   # 非公開の対応表を足す

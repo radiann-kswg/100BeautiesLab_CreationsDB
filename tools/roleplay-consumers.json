@@ -28,32 +28,6 @@
       ]
     },
     {
-      "repo": "radiann-kswg/ShauErRider-HTML_CSS",
-      "dir": "ShauErRider-HTML_CSS",
-      "base": "main",
-      "draft": true,
-      "targets": [
-        {
-          "path": "SOUL.md",
-          "source": "hatsuharu",
-          "mode": "full",
-          "replace": [["GitHub Copilot", "AIエージェント"]]
-        },
-        {
-          "path": ".github/_roleplay-datas/roleplay-prompt.md",
-          "source": "hatsuharu",
-          "mode": "full",
-          "replace": [["GitHub Copilot", "AIエージェント"]]
-        },
-        {
-          "path": ".github/instructions/roleplay.instructions.md",
-          "source": "hatsuharu",
-          "mode": "notify",
-          "note": "Copilot 自動ロード用の再掲版。原本が新しくなったら人が見直す"
-        }
-      ]
-    },
-    {
       "repo": "radiann-kswg/100BeautiesLab_GeneratorsAI",
       "dir": "100BeautiesLab_GeneratorsAI",
       "base": "develop",
@@ -92,56 +66,6 @@
       ]
     },
     {
-      "repo": "radiann-kswg/NumberTales-GeneratorsAI",
-      "dir": "NumberTales-GeneratorsAI",
-      "base": "main",
-      "draft": true,
-      "targets": [
-        {
-          "path": "SOUL.md",
-          "source": "nts-3x11",
-          "mode": "character-block",
-          "keep": ["## 「トレッド」の性格"]
-        },
-        {
-          "path": ".roleplay-datas/roleplay-prompt.md",
-          "source": "nts-3x11",
-          "mode": "character-block",
-          "keep": ["## 「トレッド」の性格"]
-        },
-        {
-          "path": ".github/instructions/roleplay-tred.instructions.md",
-          "source": "nts-3x11",
-          "mode": "notify",
-          "note": "Copilot 自動ロード用の圧縮版。正本が新しくなったら人が見直す"
-        }
-      ]
-    },
-    {
-      "repo": "radiann-kswg/NumberTales-HTML_CSS",
-      "dir": "NumberTales-HTML_CSS",
-      "base": "main",
-      "draft": true,
-      "targets": [
-        { "path": "SOUL.md", "source": "nts-0", "mode": "character-block" },
-        {
-          "path": ".github/_roleplay-datas/claude-roleplay-prompt.md",
-          "source": "nts-0",
-          "mode": "character-block"
-        },
-        {
-          "path": ".github/_roleplay-datas/copilot-roleplay-prompt.md",
-          "source": "nts-00",
-          "mode": "character-block"
-        },
-        {
-          "path": ".github/instructions/roleplay.instructions.md",
-          "source": "nts-00",
-          "mode": "character-block"
-        }
-      ]
-    },
-    {
       "repo": "radiann-kswg/APHRNTs_100",
       "dir": "APHRNTs_100",
       "base": "develop",
@@ -164,35 +88,6 @@
           "path": "docs/roleplay/roleplay-prompt-5.md",
           "source": "nts-5",
           "mode": "character-block"
-        }
-      ]
-    },
-    {
-      "repo": "radiann-kswg/SeventyEight-HTML_CSS",
-      "dir": "SeventyEight-HTML_CSS",
-      "base": "main",
-      "draft": true,
-      "targets": [
-        {
-          "path": "SOUL.md",
-          "source": "fli-80",
-          "mode": "sections",
-          "drop": ["## 「錦野歌嫁」の性格"],
-          "note": "声カード（Voice Card）の表は手で見直す"
-        },
-        {
-          "path": ".github/_roleplay-datas/character-utaka.md",
-          "source": "fli-80",
-          "mode": "sections",
-          "drop": ["## 「錦野歌嫁」の性格"],
-          "note": "声カード（Voice Card）の表は手で見直す"
-        },
-        {
-          "path": ".github/_roleplay-datas/character-mai.md",
-          "source": "fli-79",
-          "mode": "sections",
-          "drop": ["## 「錦野舞」の性格"],
-          "note": "声カード（Voice Card）の表は手で見直す"
         }
       ]
     },
@@ -226,14 +121,6 @@
     {
       "repo": "radiann-kswg/NTsLotteryEngine",
       "dir": "NTsLotteryEngine",
-      "base": "develop",
-      "targets": [
-        { "path": "SOUL.md", "source": "nts-0", "mode": "character-block" }
-      ]
-    },
-    {
-      "repo": "radiann-kswg/NTsMedalGame",
-      "dir": "NTsMedalGame",
       "base": "develop",
       "targets": [
         { "path": "SOUL.md", "source": "nts-0", "mode": "character-block" }
